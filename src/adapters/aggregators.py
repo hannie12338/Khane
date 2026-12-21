@@ -51,8 +51,73 @@ def _parse_mmdd_deadline(text: str) -> Optional[str]:
     return None
 
 
+_EXCLUDE_ALWAYS = ("치과", "한의원", "한방", "동물", "수의", "안경", "약국", "어린이집", "요양원", "성형외과", "피부과", "안과")
+_CLINIC_ALLOW = (
+    "의원", "클리닉", "정형외과", "신경외과", "통증의학", "마취통증", "내과",
+    "영상의학", "검진", "재활", "산부인과", "유방", "척추", "관절", "병원",
+)
+
+
+def _extract_salary_from_text(text: str) -> Tuple[str, int]:
+    """Parse Korean salary text into (clean_label, estimated_annual_manwon)."""
+    if not text:
+        return "", 0
+    # 1. 연봉 4,000~4,800만원 or 연봉 4,200만원
+    m_yr = re.search(r"연봉\s*([2-9],?\d{3})\s*(?:~\s*([2-9],?\d{3}|1[0-2],?\d{3}))?\s*만", text)
+    if m_yr:
+        lo = int(m_yr.group(1).replace(",", ""))
+        hi = int(m_yr.group(2).replace(",", "")) if m_yr.group(2) else lo
+        if 2000 <= lo <= 12000 and 2000 <= hi <= 12000:
+            est = (lo + hi) // 2
+            lbl = f"연봉 {lo:,}~{hi:,}만" if hi > lo + 50 else f"연봉 {lo:,}만"
+            return lbl, est
+    # 2. 월급 320~350만원 or 월 330만원
+    m_mo = re.search(r"(?:월급|월)\s*([2-9]\d{2})\s*(?:~\s*([2-9]\d{2}))?\s*만", text)
+    if m_mo:
+        lo = int(m_mo.group(1))
+        hi = int(m_mo.group(2)) if m_mo.group(2) else lo
+        if 180 <= lo <= 900 and 180 <= hi <= 900:
+            est = ((lo + hi) // 2) * 12
+            lbl = f"월 {lo}~{hi}만 (연 ~{est:,}만)" if hi > lo else f"월 {lo}만 (연 ~{est:,}만)"
+            return lbl, est
+    return "", 0
+
+
+def _extract_salary_from_jsonld(raw_html: str) -> Tuple[str, int]:
+    """Parse Schema.org JSON-LD baseSalary (JobKorea / Incruit detail pages)."""
+    m_bs = re.search(r'"baseSalary"\s*:\s*\{.{0,400}?"value"\s*:\s*\{([^}]+)\}', raw_html, re.S)
+    if not m_bs:
+        return "", 0
+    blk = m_bs.group(1)
+    m_unit = re.search(r'"unitText"\s*:\s*"([A-Z]+)"', blk)
+    unit = m_unit.group(1) if m_unit else "YEAR"
+    m_min = re.search(r'"minValue"\s*:\s*(\d+)', blk)
+    m_max = re.search(r'"maxValue"\s*:\s*(\d+)', blk)
+    m_val = re.search(r'"value"\s*:\s*(\d+)', blk)
+    lo = int(m_min.group(1)) if m_min else (int(m_val.group(1)) if m_val else 0)
+    hi = int(m_max.group(1)) if m_max else lo
+    if lo <= 0:
+        return "", 0
+    if unit == "YEAR":
+        lo_m, hi_m = lo // 10000, hi // 10000
+        if 2000 <= lo_m <= 12000:
+            hi_m = hi_m if (lo_m <= hi_m <= 12000) else lo_m
+            est = (lo_m + hi_m) // 2
+            # JobKorea often encodes exact salary as e.g. 43000000..43010000
+            lbl = f"연봉 {lo_m:,}~{hi_m:,}만" if hi_m > lo_m + 50 else f"연봉 {lo_m:,}만"
+            return lbl, est
+    elif unit == "MONTH":
+        lo_m, hi_m = lo // 10000, hi // 10000
+        if 180 <= lo_m <= 900:
+            hi_m = hi_m if (lo_m <= hi_m <= 900) else lo_m
+            est = ((lo_m + hi_m) // 2) * 12
+            lbl = f"월 {lo_m}~{hi_m}만 (연 ~{est:,}만)" if hi_m > lo_m + 5 else f"월 {lo_m}만 (연 ~{est:,}만)"
+            return lbl, est
+    return "", 0
+
+
 def _classify_aggregator_org(org: str, title: str, extra: str) -> Optional[str]:
-    """Return '공공·의료원', '2차대학', '일반종합', or None (exclude clinics/요양병원/etc.)."""
+    """Return '공공·의료원', '2차대학', '일반종합', '의원·로컬', or None."""
     rules = load_json(
         ROOT / "data" / "general_hospitals.json",
         {"public_keywords": [], "exclude_facility_keywords": [], "general_hospital_whitelist": []},
@@ -60,22 +125,30 @@ def _classify_aggregator_org(org: str, title: str, extra: str) -> Optional[str]:
     combined = f"{org} {title}"
     org_clean = org.strip()
 
-    for bad in rules.get("exclude_facility_keywords", []):
-        if bad in org_clean:
-            return None
-        if bad in ("요양병원", "노인병원", "한방병원", "의원", "클리닉") and bad in title:
-            return None
+    # 1. Always exclude non-radiographer facilities (dental, oriental, vet, optical, etc.)
+    if any(b in org_clean for b in _EXCLUDE_ALWAYS):
+        return None
 
+    # 2. University / Public / General Hospitals (priority tiers)
     if any(k in org_clean for k in ("대학교의료원", "대학의료원", "대학교병원", "대학병원")):
         return "2차대학"
     if any(pub in combined for pub in rules.get("public_keywords", [])):
         return "공공·의료원"
-    if "종합병원" in combined or "종합병원" in extra:
-        return "일반종합"
-    if any(wl and (wl in org_clean or wl in title) for wl in rules.get("general_hospital_whitelist", [])):
-        return "일반종합"
-    if any(k in org_clean for k in ("의료법인", "의료재단", "학교법인")) and "병원" in org_clean:
-        return "일반종합"
+
+    is_excluded_from_general = any(bad in org_clean for bad in rules.get("exclude_facility_keywords", [])) or any(
+        bad in title for bad in ("요양병원", "노인병원", "한방병원", "의원", "클리닉")
+    )
+    if not is_excluded_from_general:
+        if "종합병원" in combined or "종합병원" in extra:
+            return "일반종합"
+        if any(wl and (wl in org_clean or wl in title) for wl in rules.get("general_hospital_whitelist", [])):
+            return "일반종합"
+        if any(k in org_clean for k in ("의료법인", "의료재단", "학교법인")) and "병원" in org_clean:
+            return "일반종합"
+
+    # 3. Remaining radiographer-hiring clinics & local hospitals -> '의원·로컬' (non-alert benchmark tier)
+    if any(k in org_clean or k in title for k in _CLINIC_ALLOW):
+        return "의원·로컬"
     return None
 
 
@@ -158,9 +231,9 @@ def scrape_alio(portal: Dict[str, Any]) -> List[RawJob]:
 
 
 def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
-    """잡코리아 통합 수집기 (전국 일반 종합병원 + 의료원 방사선사)."""
+    """잡코리아 통합 수집기 (전국 일반 종합병원 + 의료원 + 의원·로컬 시세)."""
     responses = _fetch_query_pages(
-        [("종합병원 방사선사", (1, 2)), ("의료원 방사선사", (1,)), ("방사선사", (1, 2, 3, 4))],
+        [("종합병원 방사선사", (1, 2)), ("의료원 방사선사", (1,)), ("방사선사 의원", (1,)), ("방사선사", (1, 2, 3, 4))],
         lambda kw, pg: f"https://www.jobkorea.co.kr/Search/?stext={urllib.parse.quote(kw)}&Ord=RegDtDesc&Page_No={pg}",
     )
     jobs: List[RawJob] = []
@@ -205,6 +278,7 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
 
             region, place = _extract_region(card_text)
             deadline = _parse_mmdd_deadline(raw_card_text)
+            salary_lbl, salary_est = _extract_salary_from_text(raw_card_text)
             note = "잡코리아 수집"
             if not deadline and has_ongoing:
                 deadline = "2099-12-31"
@@ -221,6 +295,8 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
                     tier_override=tier,
                     region_override=region,
                     place_override=place,
+                    salary=salary_lbl,
+                    salary_est=salary_est,
                 )
             )
     return jobs
@@ -265,6 +341,7 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
 
             region, place = _extract_region(row_text)
             deadline = _parse_mmdd_deadline(row_text)
+            salary_lbl, salary_est = _extract_salary_from_text(row_text)
             note = "인크루트 수집"
             if not deadline and ("채용시" in row_text or "상시" in row_text):
                 deadline = "2099-12-31"
@@ -281,25 +358,31 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
                     tier_override=tier,
                     region_override=region,
                     place_override=place,
+                    salary=salary_lbl,
+                    salary_est=salary_est,
                 )
             )
     return jobs
 
 
-def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool]:
-    """Fetch a single job detail page and return (deadline_ymd, note_hint, is_closed)."""
+def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool, str, int]:
+    """Fetch a single job detail page and return (deadline_ymd, note_hint, is_closed, salary_label, salary_est)."""
     if not url or not url.startswith("http"):
-        return None, None, False
+        return None, None, False, "", 0
     try:
         resp = fetch(url, timeout=10, retries=0)
     except Exception:
-        return None, None, False
+        return None, None, False, "", 0
 
     raw = resp.text
     clean = _clean_text(raw)
 
+    sal_lbl, sal_est = _extract_salary_from_jsonld(raw)
+    if not sal_lbl:
+        sal_lbl, sal_est = _extract_salary_from_text(clean)
+
     if re.search(r"접수가\s*마감되었|마감된\s*(?:채용)?공고|채용이\s*마감|지원이\s*마감되었|공고가\s*마감", clean):
-        return None, None, True
+        return None, None, True, sal_lbl, sal_est
 
     m_vt = re.search(r'"validThrough"\s*:\s*"(20\d{2}-\d{2}-\d{2})', raw)
     if m_vt:
@@ -309,14 +392,14 @@ def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool]:
         except ValueError:
             days_ahead = 0
         if dl >= "2090-01-01" or days_ahead > 180:
-            return "2099-12-31", "채용시 마감", False
-        return dl, None, False
+            return "2099-12-31", "채용시 마감", False, sal_lbl, sal_est
+        return dl, None, False, sal_lbl, sal_est
 
     m_dl = re.search(r"(?:마감일|접수마감|지원마감|모집마감)\s*[:：]?\s*(20\d{2}[.\-/년]\s*\d{1,2}[.\-/월]\s*\d{1,2})", clean)
     if m_dl:
         dl = parse_date_str(m_dl.group(1))
         if dl:
-            return dl, None, False
+            return dl, None, False, sal_lbl, sal_est
 
     m_range = re.search(
         r"(?:접수기간|모집기간|지원기간)\s*[:：]?.{0,40}?(20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}).{0,25}?~\s*(20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2})",
@@ -325,9 +408,9 @@ def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool]:
     if m_range:
         dl = parse_date_str(m_range.group(2))
         if dl:
-            return dl, None, False
+            return dl, None, False, sal_lbl, sal_est
 
     if re.search(r"(?:마감일|접수기간|모집기간).{0,30}(?:채용\s*시\s*마감|채용\s*시\s*까지|상시\s*채용)", clean):
-        return "2099-12-31", "채용시 마감", False
+        return "2099-12-31", "채용시 마감", False, sal_lbl, sal_est
 
-    return None, None, False
+    return None, None, False, sal_lbl, sal_est

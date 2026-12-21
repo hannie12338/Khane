@@ -270,6 +270,28 @@
     box-shadow:0 2px 6px rgba(15,23,42,0.16);
   }
   .chip.star-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+  .chip.clinic-chip[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+  .sal-badge{
+    display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;
+    padding:1px 7px;border-radius:5px;font-variant-numeric:tabular-nums;
+    background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);line-height:18px;
+  }
+  .sal-badge.muted{background:transparent;color:var(--faint);border-color:var(--line);font-weight:500}
+  .clinic-banner{
+    background:var(--card);border:1px solid var(--ok-line);border-left:3.5px solid var(--ok);
+    border-radius:var(--r-lg);padding:14px 18px;margin-bottom:13px;box-shadow:var(--shadow-card);
+  }
+  .clinic-banner-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .clinic-kpi{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .clinic-kpi-val{font-size:21px;font-weight:750;color:var(--ok);letter-spacing:-0.025em;font-variant-numeric:tabular-nums}
+  .clinic-kpi-meta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .clinic-reg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .clinic-reg-chip{
+    height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-subtle);
+    color:var(--ink-2);font:inherit;font-size:12px;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums;
+    transition:all .12s;
+  }
+  .clinic-reg-chip:hover,.clinic-reg-chip.active{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok);font-weight:650}
   .chip .n{
     font-size:11px;padding:0 6px;border-radius:999px;font-variant-numeric:tabular-nums;
     background:var(--surface-2);color:var(--muted);
@@ -703,11 +725,12 @@
         <input type="search" id="q" placeholder="병원명, 공고명, MR·CT·초음파 검색">
       </div>
       <select id="fTier">
-        <option value="">전체 등급</option>
+        <option value="">병원 4등급 전체</option>
         <option value="상급종합">상급종합병원 (47)</option>
         <option value="2차대학">2차 대학병원</option>
         <option value="공공·의료원">공공·의료원·보훈</option>
         <option value="일반종합">일반 종합병원</option>
+        <option value="의원·로컬">의원·로컬 (알림없음·시세)</option>
       </select>
       <select id="fRegion"><option value="">전체 지역</option></select>
       <select id="fType">
@@ -719,11 +742,14 @@
       <select id="sort">
         <option value="tier" selected>병원 등급순 (기본)</option>
         <option value="deadline">마감 임박순</option>
+        <option value="salary">예상 연봉순</option>
         <option value="seen">최근 발견순</option>
         <option value="org">병원명순</option>
       </select>
       <label class="chk-inline"><input type="checkbox" id="hideClosed" checked> 마감 제외</label>
     </div>
+
+    <div class="clinic-banner" id="clinicBanner" hidden></div>
 
     <div class="table-shell">
       <table>
@@ -1134,7 +1160,7 @@ const DAY = 86400000;
 const ALL_REGIONS = ["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"];
 const ALL_DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","방사선종양학과","건강검진","기타"];
 const STAGES = ["", "관심", "지원예정", "지원완료", "서류합격", "면접", "불합격"];
-const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원"};
+const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원","의원·로컬":"의원·로컬 (알림없음·시세 참고)"};
 
 let LOCAL_MODE = false;
 let APP = { docs:{jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, intel:{hospitals:{},general:[],stats:{}}, all_hospitals:[] };
@@ -1198,11 +1224,12 @@ function fmtDate(j){
   return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`;
 }
 function isNewJob(j){ if (!j.first_seen || j.left < 0) return false; const dm = dayMs(j.first_seen); return dm !== null && (kstTodayMs() - dm) <= DAY; }
-function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : 3; }
+function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : 4; }
 function tierMeta(t){
   if (t === "상급종합") return { cls:"t1", desc:"보건복지부 지정 47개 상급종합" };
   if (t === "2차대학") return { cls:"t2", desc:"전국 2차 대학·부속병원" };
   if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
+  if (t === "의원·로컬") return { cls:"t2", desc:"텔레그램 알림 미발송 · 연봉 시세 및 비상 지원 참고" };
   return { cls:"t4", desc:"주요 일반 종합병원" };
 }
 function deadlineBucket(j){ const dl = j.deadline || ""; return !dl ? 2 : dl >= "2090-01-01" ? 1 : 0; }
@@ -1427,24 +1454,58 @@ async function addJobToCalendar(job){
 }
 
 function drawDeptChips(){
-  const jobs = (APP.docs.jobs || []).filter(j => dleft(j) >= 0);
+  const allOpen = (APP.docs.jobs || []).filter(j => dleft(j) >= 0);
+  const clinicOpen = allOpen.filter(j => j.tier === "의원·로컬");
+  const hospOpen = allOpen.filter(j => j.tier !== "의원·로컬");
+  const isClinicView = $("fTier").value === "의원·로컬";
+  const baseJobs = isClinicView ? clinicOpen : hospOpen;
   const cnt = {};
   let starCnt = 0;
-  jobs.forEach(j => {
-    const d = j.dept || "기타";
-    cnt[d] = (cnt[d]||0) + 1;
-    const bm = getBookmark(j.id);
-    if (bm.starred || bm.stage) starCnt++;
-  });
-  const items = [["","전체",jobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
+  allOpen.forEach(j => { const bm = getBookmark(j.id); if (bm.starred || bm.stage) starCnt++; });
+  baseJobs.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
+  const items = [["","전체",baseJobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
   const starBtn = `<button type="button" class="chip star-chip" data-star="1" aria-pressed="${STAR_ONLY}">★ 관심·지원<span class="n">${starCnt}</span></button>`;
+  const clinicBtn = `<button type="button" class="chip clinic-chip" data-clinic="1" aria-pressed="${isClinicView}">의원·로컬 시세<span class="n">${clinicOpen.length}</span></button>`;
   $("deptChips").innerHTML = starBtn + items.map(([v,l,n]) =>
-    `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && DEPT===v}">${l}<span class="n">${n}</span></button>`
-  ).join("");
+    `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && !isClinicView && DEPT===v}">${l}<span class="n">${n}</span></button>`
+  ).join("") + clinicBtn;
   $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     if (b.dataset.star){ STAR_ONLY = !STAR_ONLY; }
+    else if (b.dataset.clinic){
+      STAR_ONLY = false; DEPT = "";
+      $("fTier").value = isClinicView ? "" : "의원·로컬";
+      $("sort").value = $("fTier").value === "의원·로컬" ? "salary" : "tier";
+    }
     else { STAR_ONLY = false; DEPT = b.dataset.d; }
     drawDeptChips(); renderJobs();
+  }));
+}
+
+function renderClinicBanner(show){
+  const el = $("clinicBanner");
+  if (!show){ el.hidden = true; return; }
+  const cs = APP.docs.clinic_stats || {};
+  const avgTxt = cs.avg_annual ? `약 ${Number(cs.avg_annual).toLocaleString()}만 원` : "집계 중";
+  const rangeTxt = (cs.min_annual && cs.max_annual)
+    ? `중앙값 ${Number(cs.median_annual||0).toLocaleString()}만 · 범위 ${Number(cs.min_annual).toLocaleString()}~${Number(cs.max_annual).toLocaleString()}만 · 급여 공개 ${cs.with_salary||0}/${cs.total_open||0}건`
+    : `접수 중 의원·로컬 공고 ${cs.total_open||0}건`;
+  const curReg = $("fRegion").value;
+  const regChips = Object.entries(cs.by_region || {}).slice(0, 8).map(([r, st]) =>
+    `<button type="button" class="clinic-reg-chip ${curReg===r?"active":""}" data-creg="${esc(r)}">${esc(r)} ~${Number(st.avg).toLocaleString()}만 (${st.count})</button>`
+  ).join("");
+  el.innerHTML = `<div class="clinic-banner-top">
+    <div class="clinic-kpi">
+      <span style="font-size:12.5px;font-weight:700;color:var(--ink)">의원·로컬 예상 연봉 평균</span>
+      <span class="clinic-kpi-val">${avgTxt}</span>
+      <span class="clinic-kpi-meta">${rangeTxt}</span>
+    </div>
+    <span style="font-size:11.5px;color:var(--faint)">텔레그램 알림 미발송 · 시세 파악 전용</span>
+  </div>
+  ${regChips ? `<div class="clinic-reg-chips"><button type="button" class="clinic-reg-chip ${!curReg?"active":""}" data-creg="">전국 전체</button>${regChips}</div>` : ""}`;
+  el.hidden = false;
+  el.querySelectorAll("[data-creg]").forEach(b => b.addEventListener("click", () => {
+    $("fRegion").value = b.dataset.creg;
+    renderJobs();
   }));
 }
 
@@ -1457,23 +1518,30 @@ function renderJobs(){
   const sort = $("sort").value;
 
   let list = (APP.docs.jobs || []).map(j => ({...j, left: dleft(j)}));
-  const openList = list.filter(j => j.left >= 0);
-  const soonCount = openList.filter(j => j.left <= 3).length;
-  $("sOpen").textContent = openList.length + "건";
-  $("sOpenSub").textContent = soonCount > 0 ? `3일 이내 마감 임박 ${soonCount}건` : "내 설정 범위 기준";
+  const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬");
+  const soonCount = openHospList.filter(j => j.left <= 3).length;
+  $("sOpen").textContent = openHospList.length + "건";
+  $("sOpenSub").textContent = soonCount > 0 ? `3일 이내 마감 임박 ${soonCount}건` : "병원 4등급 기준";
   $("sOpenSub").classList.toggle("soon-alert", soonCount > 0);
-  $("bJobs").textContent = openList.length;
+  $("bJobs").textContent = openHospList.length;
+
+  renderClinicBanner(tier === "의원·로컬");
 
   list = list.filter(j => {
     const bm = getBookmark(j.id);
     if (STAR_ONLY && !bm.starred && !bm.stage) return false;
     if (hide && j.left < 0) return false;
-    if (tier && j.tier !== tier) return false;
+    if (tier){
+      if (j.tier !== tier) return false;
+    } else if (!STAR_ONLY){
+      // Keep default 4-tier hospital view clean; clinics appear when '의원·로컬' is selected
+      if (j.tier === "의원·로컬") return false;
+    }
     if (reg && j.region !== reg) return false;
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
     if (typ && typeGroup(j) !== typ) return false;
     if (q){
-      const hay = `${j.org} ${j.field} ${j.place} ${j.dept} ${j.type} ${(j.specs||[]).join(" ")} ${j.note||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
+      const hay = `${j.org} ${j.field} ${j.place} ${j.dept} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1482,6 +1550,11 @@ function renderJobs(){
   list.sort((a,b) => {
     const ac = a.left < 0 ? 1 : 0, bc = b.left < 0 ? 1 : 0;
     if (ac !== bc) return ac - bc;
+    if (sort === "salary"){
+      const sa = Number(a.salary_est||0), sb = Number(b.salary_est||0);
+      if (sa !== sb) return sb - sa;
+      return a.left - b.left;
+    }
     if (sort === "org") return a.org.localeCompare(b.org, "ko");
     if (sort === "seen") return (b.first_seen||"").localeCompare(a.first_seen||"");
     if (sort === "deadline"){
@@ -1526,6 +1599,9 @@ function renderJobs(){
     if (j.type && j.type !== "채용공고" && j.type !== "정규직") metaParts.push(j.type);
     if (j.sub) metaParts.push(j.sub);
     const regChip = j.type === "정규직" ? '<span class="emp-reg">정규직</span>' : "";
+    const salBadge = j.salary
+      ? `<span class="sal-badge">${esc(j.salary)}</span>`
+      : (j.tier === "의원·로컬" ? '<span class="sal-badge muted">급여 협의</span>' : "");
     const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
     const tierMicro = grouped ? "" : `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
     const specsHtml = (j.specs && j.specs.length)
@@ -1560,7 +1636,7 @@ function renderJobs(){
       </td>
       <td>
         <div class="job-title">${esc(j.field)}${newBadge}</div>
-        <div class="job-meta">${regChip}<span>${esc(metaParts.join(" · "))}</span></div>
+        <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
         ${specsHtml}
         ${j.note ? `<div class="job-note">${esc(j.note)}</div>` : ""}
         ${memoPreview}
@@ -1920,7 +1996,8 @@ $("btnStaticTheme").addEventListener("click", () => {
   applyTheme(eff === "dark" ? "light" : "dark");
 });
 
-["q","fTier","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
+["q","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
+$("fTier").addEventListener("input", () => { drawDeptChips(); renderJobs(); });
 ["hq","hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", renderHospitals));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 

@@ -312,9 +312,11 @@ def _run_scan_locked(
             dept = classify_dept(raw.title, raw.note or raw.extra_text)
             specs = extract_job_specs(raw.title, raw.note, raw.extra_text)
 
-            # Reuse cached enriched deadline from state.json when list page omits it
+            # Reuse cached enriched deadline & salary from state.json when list page omits them
             cached = seen_jobs.get(jid, {})
             deadline_val = raw.deadline or cached.get("deadline") or ""
+            salary_val = raw.salary or cached.get("salary") or ""
+            salary_est_val = raw.salary_est or int(cached.get("salary_est") or 0)
             note_val = raw.note
             if not raw.deadline and cached.get("deadline") == "2099-12-31" and "채용시" not in note_val:
                 note_val = f"{note_val} · 채용시 마감".strip(" ·")
@@ -330,6 +332,8 @@ def _run_scan_locked(
                 "type": emp_type,
                 "sub": sub,
                 "specs": specs,
+                "salary": salary_val,
+                "salary_est": salary_est_val,
                 "start": raw.start or now_str[:10],
                 "deadline": deadline_val,
                 "closed": raw.closed,
@@ -346,20 +350,29 @@ def _run_scan_locked(
                 continue
             candidates.append(job_obj)
 
-    # Phase 2: Enrich missing deadlines BEFORE computing closed status, dedup, counts, new_jobs, or seen_jobs!
-    need_enrich = [j for j in candidates if not j["closed"] and not j["deadline"] and j.get("url")]
+    # Phase 2: Enrich missing deadlines (and missing clinic salaries, cached in state.json)
+    need_dl = [j for j in candidates if not j["closed"] and not j["deadline"] and j.get("url")]
+    need_sal = [
+        j for j in candidates
+        if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
+        and j.get("url") and j not in need_dl and j["id"] not in seen_jobs
+    ][:25]
+    need_enrich = need_dl + need_sal
     if need_enrich:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as epool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as epool:
             efuts = {epool.submit(enrich_job_deadline, j["url"]): j for j in need_enrich}
             for efut in concurrent.futures.as_completed(efuts):
                 j = efuts[efut]
                 try:
-                    dl, hint, is_cl = efut.result()
+                    dl, hint, is_cl, sal_lbl, sal_est = efut.result()
                 except Exception:
                     continue
+                if sal_lbl and not j.get("salary"):
+                    j["salary"] = sal_lbl
+                    j["salary_est"] = sal_est
                 if is_cl:
                     j["closed"] = True
-                elif dl:
+                elif dl and not j.get("deadline"):
                     j["deadline"] = dl
                     if hint and hint not in (j.get("note") or ""):
                         j["note"] = f"{j['note']} · {hint}".strip(" ·")
@@ -409,15 +422,17 @@ def _run_scan_locked(
         clean_job = {k: v for k, v in j.items() if not k.startswith("_")}
         all_rad_jobs.append(clean_job)
 
+        is_clinic = clean_job["tier"] == "의원·로컬"
         if not is_closed:
-            portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
-            fp = make_job_fingerprint(clean_job["org"], clean_job["field"])
-            if clean_job["id"] not in seen_jobs and fp not in seen_fps:
-                new_jobs.append(clean_job)
+            if not is_clinic:
+                portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
+                fp = make_job_fingerprint(clean_job["org"], clean_job["field"])
+                if clean_job["id"] not in seen_jobs and fp not in seen_fps:
+                    new_jobs.append(clean_job)
 
-        # Detect deadline extension / shortening / early close on previously-seen open postings
+        # Detect deadline extension / shortening / early close on previously-seen open postings (never for clinics)
         prev_info = prev_seen_snapshot.get(clean_job["id"])
-        if prev_info and not prev_info.get("closed"):
+        if prev_info and not prev_info.get("closed") and not is_clinic:
             old_dl = str(prev_info.get("deadline") or "")
             new_dl = str(clean_job.get("deadline") or "")
             is_watched = clean_job.get("tier") in sound_tiers_cfg or clean_job["id"] in bookmarks
@@ -428,28 +443,28 @@ def _run_scan_locked(
                     kind = "마감연장" if new_dl > old_dl else "마감변경"
                     deadline_changes.append({"job": clean_job, "kind": kind, "old_deadline": old_dl, "new_deadline": new_dl})
 
-        # Update lightweight per-hospital hiring history archive
-        h_org = clean_job["org"]
-        h_list = history.setdefault(h_org, [])
-        h_month = (clean_job.get("start") or clean_job.get("first_seen") or now_str)[:7]
-        h_key = (clean_job["id"], h_month, clean_job["field"])
-        existing_h = next((x for x in h_list if x.get("id") == clean_job["id"] or (x.get("month") == h_month and x.get("field") == clean_job["field"])), None)
-        if existing_h:
-            existing_h["deadline"] = clean_job.get("deadline") or existing_h.get("deadline") or ""
-        else:
-            h_list.insert(
-                0,
-                {
-                    "id": clean_job["id"],
-                    "month": h_month,
-                    "field": clean_job["field"],
-                    "type": clean_job["type"],
-                    "dept": clean_job["dept"],
-                    "deadline": clean_job.get("deadline") or "",
-                },
-            )
-            if len(h_list) > 40:
-                history[h_org] = h_list[:40]
+        # Update lightweight per-hospital hiring history archive (hospitals only)
+        if not is_clinic:
+            h_org = clean_job["org"]
+            h_list = history.setdefault(h_org, [])
+            h_month = (clean_job.get("start") or clean_job.get("first_seen") or now_str)[:7]
+            existing_h = next((x for x in h_list if x.get("id") == clean_job["id"] or (x.get("month") == h_month and x.get("field") == clean_job["field"])), None)
+            if existing_h:
+                existing_h["deadline"] = clean_job.get("deadline") or existing_h.get("deadline") or ""
+            else:
+                h_list.insert(
+                    0,
+                    {
+                        "id": clean_job["id"],
+                        "month": h_month,
+                        "field": clean_job["field"],
+                        "type": clean_job["type"],
+                        "dept": clean_job["dept"],
+                        "deadline": clean_job.get("deadline") or "",
+                    },
+                )
+                if len(h_list) > 40:
+                    history[h_org] = h_list[:40]
 
         fp_all = make_job_fingerprint(clean_job["org"], clean_job["field"])
         seen_fps[fp_all] = now_str
@@ -457,6 +472,8 @@ def _run_scan_locked(
             "org": clean_job["org"],
             "field": clean_job["field"],
             "deadline": clean_job["deadline"],
+            "salary": clean_job.get("salary") or "",
+            "salary_est": int(clean_job.get("salary_est") or 0),
             "closed": is_closed,
             "first_seen": clean_job["first_seen"],
             "last_seen": now_str,
@@ -529,7 +546,7 @@ def _run_scan_locked(
                     }
                 )
 
-    tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3}
+    tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3, "의원·로컬": 4}
 
     def sort_key(j: Dict[str, Any]) -> Tuple[int, int, int, int, str, str]:
         closed_flag = 1 if j.get("closed") else 0
@@ -541,7 +558,30 @@ def _run_scan_locked(
         return (closed_flag, tr, dl_bucket, src_rank, dl or "9999-12-31", j["org"])
 
     all_rad_jobs.sort(key=sort_key)
-    open_jobs = [j for j in all_rad_jobs if not j.get("closed")]
+    open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
+    clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
+
+    # Compute real-time clinic/local salary benchmark statistics
+    sal_vals = sorted(int(j["salary_est"]) for j in clinic_open_jobs if int(j.get("salary_est") or 0) >= 2000)
+    by_region_raw: Dict[str, List[int]] = {}
+    for j in clinic_open_jobs:
+        est = int(j.get("salary_est") or 0)
+        if est >= 2000:
+            reg = j.get("region") or "전국"
+            by_region_raw.setdefault(reg, []).append(est)
+    by_region_stats = {
+        reg: {"count": len(vals), "avg": round(sum(vals) / len(vals), -1)}
+        for reg, vals in sorted(by_region_raw.items(), key=lambda kv: -len(kv[1]))
+    }
+    clinic_stats = {
+        "total_open": len(clinic_open_jobs),
+        "with_salary": len(sal_vals),
+        "avg_annual": int(round(sum(sal_vals) / len(sal_vals), -1)) if sal_vals else 0,
+        "median_annual": int(sal_vals[len(sal_vals) // 2]) if sal_vals else 0,
+        "min_annual": int(sal_vals[0]) if sal_vals else 0,
+        "max_annual": int(sal_vals[-1]) if sal_vals else 0,
+        "by_region": by_region_stats,
+    }
 
     active_statuses = [h for h in hospital_statuses if h["active"]]
     total_active = len(active_statuses)
@@ -551,7 +591,7 @@ def _run_scan_locked(
 
     print(
         f"Done! Active: {ok_hospitals}/{total_active} OK ({warn_hospitals} empty/SPA, {err_hospitals} error) | "
-        f"Radiographer jobs: {len(open_jobs)} open, {len(all_rad_jobs)} total, {len(new_jobs)} new"
+        f"Hospital jobs: {len(open_jobs)} open ({len(new_jobs)} new) | Clinic jobs: {len(clinic_open_jobs)} open ({len(sal_vals)} with salary, avg {clinic_stats['avg_annual']}만)"
     )
 
     docs_payload = {
@@ -565,8 +605,10 @@ def _run_scan_locked(
             "warning_hospitals": warn_hospitals,
             "error_hospitals": err_hospitals,
             "open_jobs": len(open_jobs),
+            "clinic_open_jobs": len(clinic_open_jobs),
             "new_jobs": len(new_jobs),
         },
+        "clinic_stats": clinic_stats,
         "settings": {
             "tiers": settings.get("tiers", []),
             "regions": settings.get("regions", []),

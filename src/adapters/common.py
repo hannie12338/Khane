@@ -23,6 +23,8 @@ class RawJob:
     tier_override: str = ""
     region_override: str = ""
     place_override: str = ""
+    salary: str = ""
+    salary_est: int = 0
 
 
 def _clean_text(s: str) -> str:

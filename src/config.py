@@ -85,6 +85,9 @@ def employment_group_of(emp_type: str, sub: str = "") -> str:
 
 def job_matches_settings(job: Dict[str, Any], settings: Dict[str, Any]) -> bool:
     """Return True if a job matches the user's configured tracking/alert scope."""
+    # '의원·로컬' is always kept for silent salary benchmarking & browsing (never alerts)
+    if job.get("tier") == "의원·로컬":
+        return True
     tiers = settings.get("tiers") or []
     if tiers and job.get("tier") not in tiers:
         return False
