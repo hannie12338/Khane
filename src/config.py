@@ -85,6 +85,12 @@ def employment_group_of(emp_type: str, sub: str = "") -> str:
 
 def job_matches_settings(job: Dict[str, Any], settings: Dict[str, Any]) -> bool:
     """Return True if a job matches the user's configured tracking/alert scope."""
+    ex_kws = [kw.strip().lower() for kw in (settings.get("exclude_keywords") or []) if kw and kw.strip()]
+    if ex_kws:
+        hay = f"{job.get('org', '')} {job.get('field', '')} {job.get('note', '')}".lower()
+        if any(kw in hay for kw in ex_kws):
+            return False
+
     # '의원·로컬' is always kept for silent salary benchmarking & browsing (never alerts)
     if job.get("tier") == "의원·로컬":
         return True
@@ -109,11 +115,5 @@ def job_matches_settings(job: Dict[str, Any], settings: Dict[str, Any]) -> bool:
     disabled = set(settings.get("disabled_hospitals") or [])
     if job.get("org") in disabled:
         return False
-
-    ex_kws = [kw.strip().lower() for kw in (settings.get("exclude_keywords") or []) if kw and kw.strip()]
-    if ex_kws:
-        hay = f"{job.get('org', '')} {job.get('field', '')} {job.get('note', '')}".lower()
-        if any(kw in hay for kw in ex_kws):
-            return False
 
     return True

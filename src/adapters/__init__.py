@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List
 
-from .aggregators import enrich_job_deadline, scrape_alio, scrape_incruit, scrape_jobkorea
+from .aggregators import enrich_job_deadline, scrape_alio, scrape_incruit, scrape_jobkorea, scrape_saramin
 from .common import RawJob
 from .hospitals import (
     scrape_amc,
@@ -32,6 +32,7 @@ ADAPTERS: Dict[str, Callable[[Dict[str, Any]], List[RawJob]]] = {
     "alio": scrape_alio,
     "jobkorea": scrape_jobkorea,
     "incruit": scrape_incruit,
+    "saramin": scrape_saramin,
 }
 
 

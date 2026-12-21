@@ -119,7 +119,15 @@ def scrape_ninehire(portal: Dict[str, Any]) -> List[RawJob]:
             deadline = "2099-12-31"
             note_parts = ["채용시 마감"]
         else:
-            deadline = parse_date_str(end_raw)
+            # Convert ISO UTC timestamp (e.g. 2026-12-23T14:59:59Z) to KST date
+            m_iso = re.match(r"^(20\d{2}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})(?:\.\d+)?Z$", end_raw.strip())
+            if m_iso:
+                import datetime as _dt
+                from ..classifier import KST as _KST
+                utc_dt = _dt.datetime.strptime(f"{m_iso.group(1)}T{m_iso.group(2)}", "%Y-%m-%dT%H:%M:%S").replace(tzinfo=_dt.timezone.utc)
+                deadline = utc_dt.astimezone(_KST).strftime("%Y-%m-%d")
+            else:
+                deadline = parse_date_str(end_raw)
             note_parts = []
 
         status_str = str(it.get("status") or "").lower()

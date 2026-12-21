@@ -192,7 +192,7 @@
 
   /* Tabs */
   .tabbar{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,0.025)}
-  .tabs{display:flex;gap:4px;margin:0;padding:0}
+  .tabs{display:flex;gap:4px;margin:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .tabs button{
     position:relative;border:none;background:transparent;color:var(--muted);
     padding:12px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
@@ -1270,8 +1270,9 @@ function setTab(name){
 
 function normOrgKey(s){
   return String(s||"").replace(/\([^)]*\)|\[[^\]]*\]|\s+/g,"")
-    .replace(/의료법인|학교법인|사회복지법인|재단법인|국립|서울특별시|부산광역시|인천광역시/g,"")
-    .replace("대학교의과대학부속","대").replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
+    .replace(/의료법인|학교법인|사회복지법인|재단법인|[가-힣]{1,5}의료재단|한국원자력의학원|한국보훈복지의료공단|가톨릭학원|가톨릭대학교|가톨릭대|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도/g,"")
+    .replace("국민건강보험공단","국민건강보험").replace("이화여자대학교의과대학부속","이대").replace("이화여자대","이대")
+    .replace("대학교의과대학부속","대").replace("대학교부속","대").replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
 }
 
 function findHospitalIntel(orgName){
@@ -1334,7 +1335,10 @@ function renderIntelSheet(){
   if (btnJobs) btnJobs.addEventListener("click", () => {
     $("intelModal").hidden = true;
     setTab("jobs");
-    $("q").value = found.name.replace(/대학교병원|병원/g, "").slice(0, 6);
+    STAR_ONLY = false; DEPT = "";
+    $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = "";
+    $("q").value = hospMeta?.name || found.name;
+    drawDeptChips();
     renderJobs();
   });
 }
@@ -1357,7 +1361,7 @@ function renderIntelTab(){
       if (tier && h.tier !== tier) return false;
       if (cat && !(h[cat] && h[cat].length)) return false;
       if (q){
-        const hay = (h.name + " " + (h.summary||"") + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => x.text).join(" ")).join(" ")).toLowerCase();
+        const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1401,21 +1405,24 @@ function renderIntelTab(){
 }
 
 function getBookmark(id){ return (APP.bookmarks && APP.bookmarks[id]) || {}; }
+function isBookmarked(bm){ return !!(bm && (bm.starred || bm.stage || bm.memo)); }
 async function saveBookmark(id, patch){
   const cur = {...getBookmark(id), ...patch};
-  if (LOCAL_MODE){
-    const res = await api("/api/bookmarks", { id, ...cur });
-    APP.bookmarks = res.bookmarks || {};
-  } else {
-    const next = {...(APP.bookmarks || {})};
-    if (!cur.starred && !cur.stage && !cur.memo) delete next[id];
-    else next[id] = cur;
-    APP.bookmarks = next;
-    try { localStorage.setItem("radBookmarks", JSON.stringify(next)); } catch(e){}
-  }
-  updateSummaryCards();
-  drawDeptChips();
-  renderJobs();
+  try {
+    if (LOCAL_MODE){
+      const res = await api("/api/bookmarks", { id, ...cur });
+      APP.bookmarks = res.bookmarks || {};
+    } else {
+      const next = {...(APP.bookmarks || {})};
+      if (!cur.starred && !cur.stage && !cur.memo) delete next[id];
+      else next[id] = cur;
+      APP.bookmarks = next;
+      try { localStorage.setItem("radBookmarks", JSON.stringify(next)); } catch(e){}
+    }
+    updateSummaryCards();
+    drawDeptChips();
+    renderJobs();
+  } catch (e) { toast("관심 공고 저장에 실패했습니다.", "err"); }
 }
 
 function downloadIcsBrowser(job){
@@ -1424,20 +1431,23 @@ function downloadIcsBrowser(job){
   const ymd = dl.replace(/-/g, "");
   const next = new Date(dayMs(dl) + DAY);
   const nextYmd = `${next.getUTCFullYear()}${String(next.getUTCMonth()+1).padStart(2,"0")}${String(next.getUTCDate()).padStart(2,"0")}`;
-  const escIcs = s => String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const nowUtc = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+  const escIcs = s => String(s||"").replace(/\r\n?/g,"\n").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
   const summary = escIcs(`[마감] ${job.org} — ${job.field}`);
-  const url = job.url || job.site || "";
+  const url = (job.url || job.site || "").startsWith("http") ? (job.url || job.site) : "";
   const ics = [
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RadJobTracker//KR","BEGIN:VEVENT",
-    `UID:radjob-${job.id}@radtracker`,`DTSTART;VALUE=DATE:${ymd}`,`DTEND;VALUE=DATE:${nextYmd}`,
+    `UID:radjob-${job.id}@radtracker`,`DTSTAMP:${nowUtc}`,`DTSTART;VALUE=DATE:${ymd}`,`DTEND;VALUE=DATE:${nextYmd}`,
     `SUMMARY:${summary}`,`DESCRIPTION:${escIcs(url)}`, url ? `URL:${url}` : "",
     "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY",`DESCRIPTION:${summary} 마감 1일 전`,"END:VALARM",
     "END:VEVENT","END:VCALENDAR"
   ].filter(Boolean).join("\r\n");
+  const blobUrl = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
-  a.download = `${job.org}_${dl}.ics`;
+  a.href = blobUrl;
+  a.download = `${String(job.org||"job").replace(/[\\/:*?"<>|]/g,"_")}_${dl}.ics`;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
   toast("캘린더 일정(.ics)을 다운로드했습니다.", "ok");
 }
 
@@ -1461,16 +1471,19 @@ function drawDeptChips(){
   const baseJobs = isClinicView ? clinicOpen : hospOpen;
   const cnt = {};
   let starCnt = 0;
-  allOpen.forEach(j => { const bm = getBookmark(j.id); if (bm.starred || bm.stage) starCnt++; });
+  allOpen.forEach(j => { if (isBookmarked(getBookmark(j.id))) starCnt++; });
   baseJobs.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
   const items = [["","전체",baseJobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
   const starBtn = `<button type="button" class="chip star-chip" data-star="1" aria-pressed="${STAR_ONLY}">★ 관심·지원<span class="n">${starCnt}</span></button>`;
   const clinicBtn = `<button type="button" class="chip clinic-chip" data-clinic="1" aria-pressed="${isClinicView}">의원·로컬 시세<span class="n">${clinicOpen.length}</span></button>`;
   $("deptChips").innerHTML = starBtn + items.map(([v,l,n]) =>
-    `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && !isClinicView && DEPT===v}">${l}<span class="n">${n}</span></button>`
+    `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && DEPT===v}">${l}<span class="n">${n}</span></button>`
   ).join("") + clinicBtn;
   $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    if (b.dataset.star){ STAR_ONLY = !STAR_ONLY; }
+    if (b.dataset.star){
+      STAR_ONLY = !STAR_ONLY;
+      if (STAR_ONLY){ DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = ""; }
+    }
     else if (b.dataset.clinic){
       STAR_ONLY = false; DEPT = "";
       $("fTier").value = isClinicView ? "" : "의원·로컬";
@@ -1529,7 +1542,7 @@ function renderJobs(){
 
   list = list.filter(j => {
     const bm = getBookmark(j.id);
-    if (STAR_ONLY && !bm.starred && !bm.stage) return false;
+    if (STAR_ONLY && !isBookmarked(bm)) return false;
     if (hide && j.left < 0) return false;
     if (tier){
       if (j.tier !== tier) return false;
@@ -1616,8 +1629,9 @@ function renderJobs(){
     const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
 
     const canCal = /^20\d{2}-\d{2}-\d{2}$/.test(j.deadline || "") && !isOngoing(j);
+    const calTitle = LOCAL_MODE ? "Apple 캘린더에 마감일 추가" : "캘린더 일정(.ics) 다운로드";
     const calBtn = canCal
-      ? `<button type="button" class="icon-act" data-cal-id="${esc(j.id)}" title="Apple 캘린더에 마감일 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>` : "";
+      ? `<button type="button" class="icon-act" data-cal-id="${esc(j.id)}" title="${calTitle}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>` : "";
     const memoBtn = `<button type="button" class="icon-act" data-bm-open="${esc(j.id)}" title="지원 상태 · 메모 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>`;
 
     const starSvg = bm.starred
@@ -1904,9 +1918,10 @@ function updateSummaryCards(){
   $("bHosp").classList.toggle("err", err > 0);
   $("bHosp").textContent = err > 0 ? `오류 ${err}` : `${active}`;
 
-  const bms = Object.values(APP.bookmarks || {});
-  const starTotal = bms.filter(b => b.starred || b.stage).length;
-  const appliedCnt = bms.filter(b => b.stage === "지원완료" || b.stage === "서류합격" || b.stage === "면접").length;
+  const openIds = new Set((APP.docs.jobs || []).filter(j => dleft(j) >= 0).map(j => j.id));
+  const openBms = Object.entries(APP.bookmarks || {}).filter(([id, b]) => openIds.has(id) && isBookmarked(b)).map(([, b]) => b);
+  const starTotal = openBms.length;
+  const appliedCnt = openBms.filter(b => b.stage === "지원완료" || b.stage === "서류합격" || b.stage === "면접").length;
   $("sStar").textContent = starTotal + "건";
   $("sStarSub").textContent = appliedCnt > 0 ? `지원 진행 ${appliedCnt}건 · 클릭해 모아보기` : "별표(★) 시 마감 D-1 알림";
 
@@ -1959,6 +1974,7 @@ async function runScanNow(){
     const sendAlerts = !!APP?.settings?.local_scan_send_alerts;
     const res = await api("/api/scan", { send_alerts: sendAlerts });
     if (!res.started){ toast("이미 스캔이 진행 중입니다."); return; }
+    if (res.scan) APP.scan = res.scan;
     toast(sendAlerts ? "활성 병원 스캔을 시작했습니다." : "화면 최신화 스캔 시작 (중복 방지를 위해 알림은 미발송)");
     updateSummaryCards();
     clearInterval(pollTimer);
@@ -1989,7 +2005,12 @@ document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListene
 }));
 ["iq","ifTier","ifCat"].forEach(id => $(id).addEventListener("input", renderIntelTab));
 $("btnQuickGuide").addEventListener("click", () => setTab("guide"));
-$("cStar").addEventListener("click", () => { setTab("jobs"); STAR_ONLY = !STAR_ONLY; drawDeptChips(); renderJobs(); });
+$("cStar").addEventListener("click", () => {
+  setTab("jobs");
+  STAR_ONLY = !STAR_ONLY;
+  if (STAR_ONLY){ DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = ""; }
+  drawDeptChips(); renderJobs();
+});
 $("cTg").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("btnScanNow").addEventListener("click", runScanNow);
 $("btnStaticTheme").addEventListener("click", () => {
@@ -1998,7 +2019,11 @@ $("btnStaticTheme").addEventListener("click", () => {
 });
 
 ["q","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
-$("fTier").addEventListener("input", () => { drawDeptChips(); renderJobs(); });
+$("fTier").addEventListener("input", () => {
+  STAR_ONLY = false; DEPT = "";
+  $("sort").value = $("fTier").value === "의원·로컬" ? "salary" : "tier";
+  drawDeptChips(); renderJobs();
+});
 ["hq","hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", renderHospitals));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 

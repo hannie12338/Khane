@@ -37,6 +37,7 @@ DEFAULT_PORT = 8765
 
 SCAN_LOCK = threading.Lock()
 GIT_LOCK = threading.Lock()
+DATA_LOCK = threading.Lock()
 SCAN_STATE: Dict[str, Any] = {"running": False, "last_error": "", "last_result": None}
 
 
@@ -148,15 +149,14 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
         if not get_git_status().get("remote_url"):
             return {"ok": False, "error": "먼저 GitHub 저장소 URL을 입력해 주세요."}
 
-        add_targets = ["data/settings.json", "data/hospitals.json", "data/general_hospitals.json"]
-        if (ROOT / "data" / "bookmarks.json").exists():
-            add_targets.append("data/bookmarks.json")
-        subprocess.run(
-            ["git", "-C", str(ROOT), "add", *add_targets],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
+        add_targets = [p for p in ("data/settings.json", "data/hospitals.json", "data/general_hospitals.json", "data/bookmarks.json") if (ROOT / p).exists()]
+        if add_targets:
+            subprocess.run(
+                ["git", "-C", str(ROOT), "add", *add_targets],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
         diff_chk = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet"], capture_output=True)
         if diff_chk.returncode != 0:
             c = subprocess.run(
@@ -195,27 +195,32 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
     finally:
         GIT_LOCK.release()
 def build_job_ics(job: Dict[str, Any]) -> str:
-    """Build an RFC 5545 .ics calendar event for a job posting's deadline."""
+    """Build an RFC 5545 .ics calendar event for a job posting's deadline (UTC timestamps, safe 24:00 handling)."""
     dl = str(job.get("deadline") or "")
     if not re.match(r"^20\d{2}-\d{2}-\d{2}$", dl) or dl >= "2090-01-01":
         raise ValueError("마감일이 확정된 공고만 캘린더에 추가할 수 있습니다.")
     ymd = dl.replace("-", "")
     note = str(job.get("note") or "")
+    kst_tz = dt.timezone(dt.timedelta(hours=9))
     m_hm = re.search(r"(\d{2}):(\d{2})", note)
+    dt_lines = []
     if m_hm:
         hh, mm = int(m_hm.group(1)), int(m_hm.group(2))
-        end_dt = dt.datetime.strptime(f"{ymd}{hh:02d}{mm:02d}", "%Y%m%d%H%M")
-        start_dt = end_dt - dt.timedelta(hours=1)
-        dt_lines = [
-            f"DTSTART;TZID=Asia/Seoul:{start_dt.strftime('%Y%m%dT%H%M%S')}",
-            f"DTEND;TZID=Asia/Seoul:{end_dt.strftime('%Y%m%dT%H%M%S')}",
-        ]
-    else:
+        if hh == 24 and mm == 0:
+            hh, mm = 23, 59
+        if 0 <= hh <= 23 and 0 <= mm <= 59:
+            end_kst = dt.datetime.strptime(f"{ymd}{hh:02d}{mm:02d}", "%Y%m%d%H%M").replace(tzinfo=kst_tz)
+            start_kst = end_kst - dt.timedelta(hours=1)
+            dt_lines = [
+                f"DTSTART:{start_kst.astimezone(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+                f"DTEND:{end_kst.astimezone(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+            ]
+    if not dt_lines:
         next_day = (dt.date.fromisoformat(dl) + dt.timedelta(days=1)).strftime("%Y%m%d")
         dt_lines = [f"DTSTART;VALUE=DATE:{ymd}", f"DTEND;VALUE=DATE:{next_day}"]
 
     def _esc(v: str) -> str:
-        return v.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+        return v.replace("\r\n", "\n").replace("\r", "\n").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
     org = str(job.get("org") or "")
     field = str(job.get("field") or "")
@@ -223,7 +228,7 @@ def build_job_ics(job: Dict[str, Any]) -> str:
     uid = re.sub(r"[^a-zA-Z0-9_-]", "", str(job.get("id") or "radjob"))
     summary = _esc(f"[마감] {org} — {field}")
     desc = _esc(f"병원: {org}\n공고: {field}\n링크: {url}" + (f"\n비고: {note}" if note else ""))
-    now_utc = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -234,7 +239,7 @@ def build_job_ics(job: Dict[str, Any]) -> str:
         *dt_lines,
         f"SUMMARY:{summary}",
         f"DESCRIPTION:{desc}",
-        f"URL:{url}" if url else "",
+        f"URL:{url}" if url.startswith(("http://", "https://")) else "",
         "BEGIN:VALARM",
         "TRIGGER:-P1D",
         "ACTION:DISPLAY",
@@ -358,8 +363,9 @@ class AppHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/settings":
-            prev = load_settings()
-            saved = save_settings(body)
+            with DATA_LOCK:
+                prev = load_settings()
+                saved = save_settings(body)
             # If LaunchAgent is active and interval changed, refresh LaunchAgent
             auto = get_autostart_status()
             if auto["enabled"] and saved.get("interval_minutes") != prev.get("interval_minutes"):
@@ -368,13 +374,13 @@ class AppHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/secrets":
-            cur = load_secrets()
-            new_tok = body.get("telegram_bot_token", "").strip()
-            new_cid = body.get("telegram_chat_id", "").strip()
-            # Keep existing token if user left token box blank while updating chat_id
-            if not new_tok and body.get("keep_existing_token"):
-                new_tok = cur.get("telegram_bot_token", "")
-            save_secrets(new_tok, new_cid)
+            with DATA_LOCK:
+                cur = load_secrets()
+                new_tok = (body.get("telegram_bot_token") or "").strip()
+                new_cid = (body.get("telegram_chat_id") or "").strip()
+                if not new_tok and body.get("keep_existing_token"):
+                    new_tok = cur.get("telegram_bot_token", "")
+                save_secrets(new_tok, new_cid)
             self._send_json(200, {"ok": True, "configured": bool(new_tok and new_cid)})
             return
 
@@ -435,20 +441,21 @@ class AppHandler(BaseHTTPRequestHandler):
             if not jid:
                 self._send_json(400, {"ok": False, "error": "Missing job id"})
                 return
-            bms = load_bookmarks()
-            cur = dict(bms.get(jid) or {})
-            if "starred" in body:
-                cur["starred"] = bool(body["starred"])
-            if "stage" in body:
-                cur["stage"] = str(body["stage"] or "").strip()
-            if "memo" in body:
-                cur["memo"] = str(body["memo"] or "").strip()[:300]
-            if not cur.get("starred") and not cur.get("stage") and not cur.get("memo"):
-                bms.pop(jid, None)
-            else:
-                cur["updated"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
-                bms[jid] = cur
-            save_bookmarks(bms)
+            with DATA_LOCK:
+                bms = load_bookmarks()
+                cur = dict(bms.get(jid) or {})
+                if "starred" in body:
+                    cur["starred"] = bool(body["starred"])
+                if "stage" in body:
+                    cur["stage"] = str(body["stage"] or "").strip()
+                if "memo" in body:
+                    cur["memo"] = str(body["memo"] or "").strip()[:300]
+                if not cur.get("starred") and not cur.get("stage") and not cur.get("memo"):
+                    bms.pop(jid, None)
+                else:
+                    cur["updated"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+                    bms[jid] = cur
+                save_bookmarks(bms)
             self._send_json(200, {"ok": True, "bookmarks": bms})
             return
 

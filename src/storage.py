@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
+import threading
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -22,16 +24,25 @@ def load_json(path: Path, default: Any) -> Any:
 
 
 def save_json(path: Path, data: Any, *, chmod_mode: Optional[int] = None) -> None:
-    """Atomically write JSON so concurrent readers never observe partial files."""
+    """Thread-safe atomic JSON write so concurrent HTTP requests never collide on a shared .tmp file."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if chmod_mode is not None:
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.{os.getpid()}.{threading.get_ident()}.", suffix=".tmp", dir=str(path.parent))
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        if chmod_mode is not None:
+            try:
+                os.chmod(tmp, chmod_mode)
+            except OSError:
+                pass
+        os.replace(tmp, path)
+    except Exception:
         try:
-            os.chmod(tmp, chmod_mode)
+            tmp.unlink()
         except OSError:
             pass
-    os.replace(tmp, path)
+        raise
 
 
 def load_bookmarks() -> Dict[str, Dict[str, Any]]:

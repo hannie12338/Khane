@@ -45,12 +45,12 @@ MAX_WORKERS = int(os.environ.get("TRACKER_WORKERS", "12"))
 def _norm_org(name: str) -> str:
     s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+", "", name)
     s = re.sub(
-        r"의료법인|학교법인|사회복지법인|재단법인|가톨릭학원|가톨릭대학교|가톨릭대|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도",
+        r"의료법인|학교법인|사회복지법인|재단법인|[가-힣]{1,5}의료재단|한국원자력의학원|한국보훈복지의료공단|가톨릭학원|가톨릭대학교|가톨릭대|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도",
         "",
         s,
     )
-    s = s.replace("국민건강보험공단", "국민건강보험")
-    s = s.replace("대학교의과대학부속", "대").replace("대학교병원", "대병원").replace("대학교의료원", "대병원").replace("대학의료원", "대병원")
+    s = s.replace("국민건강보험공단", "국민건강보험").replace("이화여자대학교의과대학부속", "이대").replace("이화여자대", "이대")
+    s = s.replace("대학교의과대학부속", "대").replace("대학교부속", "대").replace("대학교병원", "대병원").replace("대학교의료원", "대병원").replace("대학의료원", "대병원")
     return s
 
 
@@ -244,6 +244,7 @@ def _run_scan_locked(
             prev_jobs_by_org.setdefault(pj.get("org") or "", []).append(pj)
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     geo_carried_jobs: List[Dict[str, Any]] = []
+    carry_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
 
     # Phase 1: Collect portal health & candidate radiographer jobs (direct portals first, then aggregators)
     for portal in ordered_portals:
@@ -256,7 +257,7 @@ def _run_scan_locked(
         prev_h = portal_health.get(pid, {"consecutive_failures": 0, "alerted": False, "last_ok": ""})
 
         if err:
-            # Korean hospitals that firewall overseas US GitHub Actions runners -> mark kr_only & carry over prior jobs
+            # Korean portals that firewall overseas US GitHub Actions runners -> mark kr_only & safely carry over direct jobs
             if is_github_actions and portal.get("geo_restricted_kr"):
                 portal_health[pid] = {
                     "status": "kr_only",
@@ -268,11 +269,24 @@ def _run_scan_locked(
                     "total_scanned": 0,
                     "elapsed_sec": elapsed,
                 }
-                for h in portal["hospitals"]:
-                    for pj in prev_jobs_by_org.get(h["name"], []):
-                        lf = days_left(pj.get("deadline") or "")
-                        if lf is None or lf >= 0:
-                            geo_carried_jobs.append(dict(pj))
+                if not is_agg:
+                    for h in portal["hospitals"]:
+                        if not is_hospital_active(h, settings, False):
+                            continue
+                        for pj in prev_jobs_by_org.get(h["name"], []):
+                            if pj.get("site") != portal["site_url"] or not job_matches_settings(pj, settings):
+                                continue
+                            dl = str(pj.get("deadline") or "")
+                            lf = days_left(dl)
+                            # Expire carried-over undated/ongoing jobs after 14 days so they never live forever
+                            if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff:
+                                continue
+                            if lf is None or lf >= 0:
+                                cj = dict(pj)
+                                geo_carried_jobs.append(cj)
+                                c_org = _norm_org(cj["org"])
+                                direct_job_sigs.add((c_org, _norm_title_key(cj["field"])))
+                                direct_job_sigs.add((c_org, cj.get("dept", "기타"), "*"))
                 continue
 
             fails = int(prev_h.get("consecutive_failures", 0)) + 1
@@ -434,18 +448,16 @@ def _run_scan_locked(
                     direct_job_sigs.add(sig_dept_dl)
                 direct_job_sigs.add((norm_org, j["dept"], "*"))
         else:
-            # Skip aggregator entry only if an equivalent job already exists from direct portal or another aggregator
+            # Skip aggregator entry if equivalent job exists on direct portal or another aggregator (open jobs only)
             if (
                 sig_exact in direct_job_sigs
                 or (j["deadline"] and sig_dept_dl in direct_job_sigs)
                 or (norm_org, j["dept"], "*") in direct_job_sigs
                 or sig_exact in agg_seen_sigs
-                or (j["deadline"] and sig_dept_dl in agg_seen_sigs)
             ):
                 continue
-            agg_seen_sigs.add(sig_exact)
-            if j["deadline"]:
-                agg_seen_sigs.add(sig_dept_dl)
+            if not is_closed:
+                agg_seen_sigs.add(sig_exact)
 
         count_key = j["_hosp_count_key"]
         pid = j["_portal_id"]
@@ -468,7 +480,8 @@ def _run_scan_locked(
             new_dl = str(clean_job.get("deadline") or "")
             is_watched = clean_job.get("tier") in sound_tiers_cfg or clean_job["id"] in bookmarks
             if is_watched and "2000-01-01" <= old_dl < "2090-01-01":
-                if is_closed and old_dl >= today_iso:
+                # Only treat as '조기마감' when closed strictly BEFORE deadline day (not normal deadline-day closing!)
+                if is_closed and old_dl > today_iso:
                     deadline_changes.append({"job": clean_job, "kind": "조기마감", "old_deadline": old_dl, "new_deadline": "조기마감"})
                 elif not is_closed and "2000-01-01" <= new_dl < "2090-01-01" and new_dl != old_dl:
                     kind = "마감연장" if new_dl > old_dl else "마감변경"
@@ -594,7 +607,7 @@ def _run_scan_locked(
         dl = j.get("deadline") or ""
         dl_bucket = 2 if not dl else (1 if dl >= "2090-01-01" else 0)
         note = j.get("note") or ""
-        src_rank = 1 if ("잡코리아 수집" in note or "인크루트 수집" in note) else 0
+        src_rank = 1 if any(k in note for k in ("잡코리아 수집", "인크루트 수집", "사람인 수집")) else 0
         return (closed_flag, tr, dl_bucket, src_rank, dl or "9999-12-31", j["org"])
 
     all_rad_jobs.sort(key=sort_key)
@@ -608,18 +621,21 @@ def _run_scan_locked(
         est = int(j.get("salary_est") or 0)
         if est >= 2000:
             reg = j.get("region") or "전국"
-            by_region_raw.setdefault(reg, []).append(est)
+            if reg != "전국":
+                by_region_raw.setdefault(reg, []).append(est)
     by_region_stats = {
-        reg: {"count": len(vals), "avg": round(sum(vals) / len(vals), -1)}
+        reg: {"count": len(vals), "avg": int(round(sum(vals) / len(vals), -1))}
         for reg, vals in sorted(by_region_raw.items(), key=lambda kv: -len(kv[1]))
     }
+    n_sal = len(sal_vals)
+    med_annual = int((sal_vals[n_sal // 2 - 1] + sal_vals[n_sal // 2]) // 2) if (n_sal and n_sal % 2 == 0) else (int(sal_vals[n_sal // 2]) if n_sal else 0)
     clinic_stats = {
         "total_open": len(clinic_open_jobs),
-        "with_salary": len(sal_vals),
-        "avg_annual": int(round(sum(sal_vals) / len(sal_vals), -1)) if sal_vals else 0,
-        "median_annual": int(sal_vals[len(sal_vals) // 2]) if sal_vals else 0,
-        "min_annual": int(sal_vals[0]) if sal_vals else 0,
-        "max_annual": int(sal_vals[-1]) if sal_vals else 0,
+        "with_salary": n_sal,
+        "avg_annual": int(round(sum(sal_vals) / n_sal, -1)) if n_sal else 0,
+        "median_annual": med_annual,
+        "min_annual": int(sal_vals[0]) if n_sal else 0,
+        "max_annual": int(sal_vals[-1]) if n_sal else 0,
         "by_region": by_region_stats,
     }
 
@@ -745,11 +761,11 @@ def _run_scan_locked(
                         print(f"[Telegram recovery alert error] {e}")
 
             kst_hour = dt.datetime.now(KST).hour
-            # Morning D-1 / D-0 reminders for user-starred or planned-application bookmarks
+            # Morning D-1 / D-0 reminders for user-starred or planned-application bookmarks (including starred clinics)
             reminded_map: Dict[str, str] = dict(state.get("reminded_bookmarks") or {})
-            if bookmarks and (daily_summary or kst_hour >= 8):
+            if settings.get("alert_on_new_job", True) and bookmarks and (daily_summary or kst_hour >= 8):
                 due_reminders: List[Dict[str, Any]] = []
-                for j in open_jobs:
+                for j in open_jobs + clinic_open_jobs:
                     bm = bookmarks.get(j["id"])
                     if not isinstance(bm, dict):
                         continue

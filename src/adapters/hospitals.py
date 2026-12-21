@@ -107,7 +107,7 @@ def scrape_hallym(portal: Dict[str, Any]) -> List[RawJob]:
         start, deadline = extract_date_range(text)
         if start and not deadline:
             deadline, start = start, None
-        closed = "마감" in text and "D-" not in text and "마감일" not in text
+        closed = _is_closed_text(text)
         jobs.append(RawJob(title=title, url=href, start=start, deadline=deadline, closed=closed, extra_text=text))
     return jobs
 
@@ -282,7 +282,7 @@ def scrape_uuh(portal: Dict[str, Any]) -> List[RawJob]:
         norm_date_line = re.sub(r"(\d)\s+([년월일])", r"\1\2", date_line)
         start, deadline = extract_date_range(norm_date_line)
         status_str = " ".join(right_texts)
-        closed = "마감" in status_str and "D-" not in status_str
+        closed = _is_closed_text(status_str)
         jobs.append(
             RawJob(
                 title=title,
@@ -318,7 +318,7 @@ def scrape_chamc(portal: Dict[str, Any]) -> List[RawJob]:
         deadline = parse_date_str(str(it.get("rcritEndDt") or ""))
         if not deadline and str(it.get("recrDtTp") or "") == "all":
             deadline = "2099-12-31"
-        closed = str(it.get("closYn") or "").upper() == "Y" or "마감" in str(it.get("recrStatus") or "")
+        closed = str(it.get("closYn") or "").upper() == "Y" or _is_closed_text(str(it.get("recrStatus") or ""))
         recr_id = str(it.get("recrId") or "").strip()
         grp_id = str(it.get("recrGrpId") or "").strip()
         if recr_id and grp_id:

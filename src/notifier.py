@@ -127,7 +127,7 @@ class TelegramNotifier:
             lines.append(f"<i>{note}</i>")
 
         target_url = job.get("url") or job.get("site") or ""
-        buttons = [[{"text": "공고 바로가기 ↗", "url": target_url}]] if target_url else None
+        buttons = [[{"text": "공고 바로가기 ↗", "url": target_url}]] if target_url.startswith(("http://", "https://")) else None
         return self.send_message("\n".join(lines), buttons=buttons, silent=silent)
 
     def notify_new_jobs_digest(
@@ -177,7 +177,7 @@ class TelegramNotifier:
         if len(jobs) > shown:
             lines.append(f"\n… 외 {len(jobs) - shown}건 (앱/현황판에서 전체 확인)")
 
-        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
+        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url.startswith(("http://", "https://")) else None
         return self.send_message("\n".join(lines), buttons=buttons, silent=silent)
 
     def notify_first_run_summary(self, jobs: List[Dict[str, Any]], total_hospitals: int, ok_hospitals: int) -> bool:
@@ -200,7 +200,7 @@ class TelegramNotifier:
                     lines.append(f"• <b>{org}</b> — {fld} · {dl}")
             if len(jobs) > 8:
                 lines.append(f"… 외 {len(jobs) - 8}건")
-        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
+        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url.startswith(("http://", "https://")) else None
         return self.send_message("\n".join(lines), buttons=buttons)
 
     def notify_failures(self, failed_portals: List[Dict[str, Any]]) -> bool:
@@ -260,7 +260,7 @@ class TelegramNotifier:
                     lines.append(f"• <b>[{badge}]</b> <a href=\"{html.escape(url, quote=True)}\">{org} — {fld}</a>")
                 else:
                     lines.append(f"• <b>[{badge}]</b> {org} — {fld}")
-        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
+        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url.startswith(("http://", "https://")) else None
         return self.send_message("\n".join(lines), buttons=buttons)
 
     def notify_deadline_changes(self, changes: List[Dict[str, Any]]) -> bool:

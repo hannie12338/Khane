@@ -23,7 +23,7 @@ DIRECT_ROLE_RE = re.compile(
 
 # Roles to exclude unless explicitly also hiring radiographers (avoid dropping 청년인턴/체험형 인턴)
 EXCLUDE_OTHER_ROLE_RE = re.compile(
-    r"간호사|간호조무사|임상병리사|물리치료사|작업치료사|치과위생사|약사|의사|전문의|전공의|교수|교원|레지던트|임상강사|진료교수|수련의|연구원|행정직|사무직|원무|사회복지사|영양사|조리|미화|보안|시설|기사장|응급구조사|의무기록사|보건의료정보|안경사|언어재활|임상심리|의학물리|물리학자|도짐|선량|코디네이터|전산|개발자|주차|이송|보조사원|보조원|안내",
+    r"간호사|간호조무사|임상병리사|물리치료사|작업치료사|치과위생사|약사|의사|전문의|전공의|교수|교원|레지던트|임상강사|진료교수|수련의|연구원|행정직|사무직|원무|진료접수|수납|사회복지사|영양사|조리|미화|보안|시설|기사장|응급구조사|의무기록사|보건의료정보|안경사|언어재활|임상심리|의학물리|물리학자|도짐|선량|코디네이터|전산|개발자|주차|이송|보조사원|보조원|안내",
     re.I,
 )
 
@@ -159,6 +159,18 @@ def extract_date_range(text: str) -> Tuple[Optional[str], Optional[str]]:
         if d1 and d2:
             return d1, d2
 
+    # Fallback: year-omitted end date like "2026.12.21 ~ 12.28"
+    short_m = re.search(date_pat + r"[^~\n]{0,28}~\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)", text)
+    if short_m:
+        y1 = int(short_m.group(1)) if short_m.group(1) else 2000 + int(short_m.group(2))
+        mo1 = int(short_m.group(3))
+        d1 = _valid_ymd(y1, mo1, int(short_m.group(4)))
+        mo2, day2 = int(short_m.group(5)), int(short_m.group(6))
+        y2 = y1 + (1 if mo2 < mo1 and (mo1 - mo2) >= 6 else 0)
+        d2 = _valid_ymd(y2, mo2, day2)
+        if d1 and d2:
+            return d1, d2
+
     dates = []
     for m in re.finditer(date_pat, text):
         y = int(m.group(1)) if m.group(1) else 2000 + int(m.group(2))
@@ -201,7 +213,9 @@ def canonicalize_url(url: str) -> str:
         filtered = [(k, v) for k, v in q_pairs if k.lower() not in _VOLATILE_QUERY_KEYS]
         filtered.sort()
         new_query = urllib.parse.urlencode(filtered)
-        return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, new_query, ""))
+        # Preserve SPA job-id fragments (SCHMC #project=..., CHAMC #/recruit/...)
+        frag = parts.fragment if (parts.fragment.startswith("project=") or parts.fragment.startswith("/recruit/")) else ""
+        return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, new_query, frag))
     except Exception:
         return u
 
