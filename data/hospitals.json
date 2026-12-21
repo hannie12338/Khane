@@ -442,8 +442,8 @@
     },
     {
       "id": "uuh",
-      "adapter": "generic_html",
-      "list_url": "https://www.uuh.ulsan.kr/kr/index.php?pCode=recruit",
+      "adapter": "uuh",
+      "list_url": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
       "site_url": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
       "default_hospital": "울산대학교병원",
       "hospitals": [
@@ -462,12 +462,13 @@
     },
     {
       "id": "chamc",
-      "adapter": "generic_html",
+      "adapter": "chamc",
       "list_url": "https://recruit.chamc.co.kr/page.ckd",
-      "site_url": "https://recruit.chamc.co.kr/",
+      "site_url": "https://recruit.chamc.co.kr/page.ckd#/recruit/announcement",
       "default_hospital": "분당차병원",
       "hospitals": [
-        {"name": "분당차병원", "tier": "2차대학", "region": "경기", "place": "경기 성남시", "match": []}
+        {"name": "분당차병원", "tier": "2차대학", "region": "경기", "place": "경기 성남시", "match": ["분당차"]},
+        {"name": "강남차병원", "tier": "2차대학", "region": "서울", "place": "서울 강남구", "match": ["강남차"]}
       ]
     },
     {

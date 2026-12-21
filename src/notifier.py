@@ -1,4 +1,4 @@
-"""Telegram Bot notifier for instant job alerts, failure alerts, recovery, and daily summaries."""
+"""Telegram Bot notifier for clean editorial job alerts, grouped digests, failure alerts, and daily summaries."""
 from __future__ import annotations
 
 import html
@@ -11,6 +11,50 @@ from .classifier import days_left
 from .http_client import fetch
 
 
+def _format_deadline_short(deadline: str) -> str:
+    if not deadline:
+        return "공고 확인"
+    if deadline >= "2090-01-01":
+        return "상시채용"
+    md = deadline[5:].replace("-", "/") if len(deadline) >= 10 else deadline
+    left = days_left(deadline)
+    if left is None:
+        return md
+    if left == 0:
+        return f"오늘 마감 ({md})"
+    if left > 0:
+        return f"D-{left} ({md})"
+    return f"마감 ({md})"
+
+
+def _format_meta_pills(job: Dict[str, Any]) -> str:
+    parts: List[str] = []
+    dept = (job.get("dept") or "").strip()
+    emp = (job.get("type") or "").strip()
+    sub = (job.get("sub") or "").strip()
+    if dept and dept != "기타":
+        parts.append(dept)
+    if emp and emp != "채용공고":
+        parts.append(emp)
+    if sub and sub not in parts:
+        parts.append(sub)
+    return " · ".join(parts)
+
+
+def _clean_note(note: str, deadline: str) -> str:
+    if not note:
+        return ""
+    tokens = [t.strip() for t in note.split("·") if t.strip()]
+    out: List[str] = []
+    for t in tokens:
+        if deadline >= "2090-01-01" and "채용시" in t:
+            continue
+        if t in ("잡코리아 수집", "인크루트 수집"):
+            continue
+        out.append(t)
+    return " · ".join(out)
+
+
 class TelegramNotifier:
     def __init__(self, token: Optional[str] = None, chat_id: Optional[str] = None, dashboard_url: str = "") -> None:
         self.token = (token or os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
@@ -21,9 +65,15 @@ class TelegramNotifier:
     def enabled(self) -> bool:
         return bool(self.token and self.chat_id)
 
-    def send_message(self, text: str, buttons: Optional[List[List[Dict[str, str]]]] = None) -> bool:
+    def send_message(
+        self,
+        text: str,
+        buttons: Optional[List[List[Dict[str, str]]]] = None,
+        silent: bool = False,
+    ) -> bool:
         if not self.enabled:
-            print("[Telegram disabled - dry output]\n" + text + "\n---")
+            mode = "silent" if silent else "sound"
+            print(f"[Telegram disabled - dry output ({mode})]\n" + text + "\n---")
             return False
 
         payload: Dict[str, Any] = {
@@ -31,6 +81,7 @@ class TelegramNotifier:
             "text": text,
             "parse_mode": "HTML",
             "disable_web_page_preview": True,
+            "disable_notification": bool(silent),
         }
         if buttons:
             payload["reply_markup"] = {"inline_keyboard": buttons}
@@ -49,89 +100,115 @@ class TelegramNotifier:
         time.sleep(0.35)  # Respect Telegram rate limit comfortably
         return True
 
-    def notify_new_job(self, job: Dict[str, Any]) -> bool:
-        tier = job.get("tier", "")
-        tier_badge = {
-            "상급종합": "🔵 상급종합",
-            "2차대학": "🟢 2차대학",
-            "공공·의료원": "🟣 공공·의료원",
-            "일반종합": "🟠 일반종합",
-        }.get(tier, f"🏥 {tier}")
+    def notify_new_job(self, job: Dict[str, Any], silent: bool = False) -> bool:
+        """Ultra-slim editorial card for 1~3 immediate job alerts."""
+        tier = html.escape(job.get("tier") or "")
         org = html.escape(job["org"])
-        field = html.escape(job["field"])
-        dept = html.escape(job.get("dept", "기타"))
-        emp = html.escape(job.get("type", ""))
-        sub = html.escape(job.get("sub", ""))
         place = html.escape(job.get("place") or job.get("region") or "")
-        deadline = job.get("deadline") or ""
-        if deadline >= "2090-01-01":
-            dl_display = "상시채용 (채용시 마감)"
-        elif not deadline:
-            dl_display = "공고 확인"
-        else:
-            left = days_left(deadline)
-            if left is None:
-                dday_str = ""
-            elif left == 0:
-                dday_str = " (오늘 마감!)"
-            elif left > 0:
-                dday_str = f" (D-{left})"
-            else:
-                dday_str = " (마감)"
-            dl_display = f"{deadline}{dday_str}"
+        field = html.escape(job["field"])
+        dl_raw = job.get("deadline") or ""
+        dl_text = html.escape(_format_deadline_short(dl_raw))
+        meta = html.escape(_format_meta_pills(job))
+        note = html.escape(_clean_note(job.get("note") or "", dl_raw))
 
-        tags = f"#{dept}"
-        if emp:
-            tags += f" #{emp}"
-        if sub:
-            tags += f" #{sub}"
+        header = f"<b>[{tier}] {org}</b>" + (f" · {place}" if place else "")
+        detail_parts: List[str] = []
+        if meta:
+            detail_parts.append(f"<code>{meta}</code>")
+        detail_parts.append(f"마감 <b>{dl_text}</b>")
 
         lines = [
-            f"🚨 <b>[신규 방사선사 공고]</b> {tier_badge}",
-            f"🏥 <b>{org}</b> ({place})",
-            f"📌 {field}",
-            f"🏷 {tags}",
-            f"📅 마감: <b>{html.escape(dl_display)}</b>",
+            header,
+            field,
+            "",
+            "  |  ".join(detail_parts),
         ]
-        if job.get("note"):
-            lines.append(f"📝 {html.escape(job['note'])}")
+        if note:
+            lines.append(f"<i>{note}</i>")
 
-        row = []
-        if job.get("url"):
-            row.append({"text": "📄 공고 바로가기", "url": job["url"]})
-        if job.get("site") and job["site"] != job.get("url"):
-            row.append({"text": "🌐 채용사이트", "url": job["site"]})
-        buttons = [row] if row else None
-        if self.dashboard_url:
-            buttons = (buttons or []) + [[{"text": "📊 전체 현황판 보기", "url": self.dashboard_url}]]
+        target_url = job.get("url") or job.get("site") or ""
+        buttons = [[{"text": "공고 바로가기 ↗", "url": target_url}]] if target_url else None
+        return self.send_message("\n".join(lines), buttons=buttons, silent=silent)
 
-        return self.send_message("\n".join(lines), buttons=buttons)
+    def notify_new_jobs_digest(
+        self,
+        jobs: List[Dict[str, Any]],
+        silent: bool = False,
+        heading: Optional[str] = None,
+    ) -> bool:
+        """Grouped 1-message briefing when multiple jobs arrive together (prevents alert flooding)."""
+        if not jobs:
+            return False
+
+        tier_order = ["상급종합", "2차대학", "공공·의료원", "일반종합"]
+        grouped: Dict[str, List[Dict[str, Any]]] = {}
+        for j in jobs:
+            grouped.setdefault(j.get("tier") or "기타", []).append(j)
+
+        title = heading or f"신규 방사선사 공고 {len(jobs)}건"
+        lines = [f"<b>{html.escape(title)}</b>"]
+        shown = 0
+        max_items = 20
+
+        ordered_tiers = [t for t in tier_order if t in grouped] + [t for t in grouped if t not in tier_order]
+        for tier in ordered_tiers:
+            tjobs = grouped[tier]
+            if shown >= max_items:
+                break
+            lines.append("")
+            lines.append(f"<b>▸ {html.escape(tier)} ({len(tjobs)})</b>")
+            for j in tjobs:
+                if shown >= max_items:
+                    break
+                org = html.escape(j["org"])
+                fld = html.escape(j["field"][:44] + ("…" if len(j["field"]) > 44 else ""))
+                url = j.get("url") or j.get("site") or ""
+                dl = html.escape(_format_deadline_short(j.get("deadline") or ""))
+                meta = html.escape(_format_meta_pills(j))
+                if url:
+                    item_head = f"• <a href=\"{html.escape(url, quote=True)}\"><b>{org}</b> — {fld}</a>"
+                else:
+                    item_head = f"• <b>{org}</b> — {fld}"
+                sub_line = f"  {meta} · {dl}" if meta else f"  {dl}"
+                lines.append(item_head)
+                lines.append(sub_line)
+                shown += 1
+
+        if len(jobs) > shown:
+            lines.append(f"\n… 외 {len(jobs) - shown}건 (앱/현황판에서 전체 확인)")
+
+        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
+        return self.send_message("\n".join(lines), buttons=buttons, silent=silent)
 
     def notify_first_run_summary(self, jobs: List[Dict[str, Any]], total_hospitals: int, ok_hospitals: int) -> bool:
         lines = [
-            "🚀 <b>방사선사 채용 트래커가 시작되었습니다!</b>",
-            f"• 모니터링 병원: <b>{ok_hospitals}/{total_hospitals}개</b> 정상 확인",
-            f"• 현재 접수 중 공고: <b>{len(jobs)}건</b> (초기 기준선 저장 완료)",
-            "",
-            "앞으로 새로운 방사선사 공고가 등록되면 즉시 알림을 보내드립니다.",
+            "<b>방사선사 채용 트래커 시작</b>",
+            f"모니터링 병원 <b>{ok_hospitals}/{total_hospitals}개</b> 정상 · 접수 중 <b>{len(jobs)}건</b> (기준선 저장 완료)",
+            "앞으로 새로운 방사선사 공고가 올라오면 즉시 알려드립니다.",
         ]
         if jobs:
-            lines.append("\n<b>[현재 접수 중 주요 공고]</b>")
+            lines.append("")
+            lines.append("<b>현재 접수 중 주요 공고</b>")
             for j in jobs[:8]:
-                raw_dl = j.get("deadline") or ""
-                dl = "상시" if raw_dl >= "2090-01-01" else (raw_dl or "확인")
-                lines.append(f"• {html.escape(j['org'])} — {html.escape(j['field'][:40])} (~{dl})")
+                dl = html.escape(_format_deadline_short(j.get("deadline") or ""))
+                org = html.escape(j["org"])
+                fld = html.escape(j["field"][:38])
+                url = j.get("url") or j.get("site") or ""
+                if url:
+                    lines.append(f"• <a href=\"{html.escape(url, quote=True)}\"><b>{org}</b> — {fld}</a> · {dl}")
+                else:
+                    lines.append(f"• <b>{org}</b> — {fld} · {dl}")
             if len(jobs) > 8:
                 lines.append(f"… 외 {len(jobs) - 8}건")
-        buttons = [[{"text": "📊 전체 현황판 열기", "url": self.dashboard_url}]] if self.dashboard_url else None
+        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
         return self.send_message("\n".join(lines), buttons=buttons)
 
     def notify_failures(self, failed_portals: List[Dict[str, Any]]) -> bool:
         if not failed_portals:
             return False
         lines = [
-            "⚠️ <b>[수집 실패 감지]</b>",
-            "아래 병원 채용 페이지에서 연속 수집 오류가 발생했습니다. 사이트 개편 또는 일시 장애 여부를 확인해 주세요.",
+            "<b>[수집 오류 감지]</b>",
+            "아래 병원 채용 페이지에서 연속 수집 오류가 발생했습니다.",
             "",
         ]
         for p in failed_portals:
@@ -139,16 +216,16 @@ class TelegramNotifier:
             if len(p["hospitals"]) > 3:
                 hospitals_str += f" 외 {len(p['hospitals']) - 3}곳"
             err = html.escape(str(p.get("error", ""))[:120])
-            lines.append(f"• <b>{html.escape(hospitals_str)}</b> (연속 {p['consecutive_failures']}회)\n  └ <code>{err}</code>")
-        buttons = [[{"text": "📊 현황판에서 상태 확인", "url": self.dashboard_url}]] if self.dashboard_url else None
-        return self.send_message("\n".join(lines), buttons=buttons)
+            lines.append(f"• <b>{html.escape(hospitals_str)}</b> (연속 {p['consecutive_failures']}회)\n  <code>{err}</code>")
+        buttons = [[{"text": "현황판에서 확인 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
+        return self.send_message("\n".join(lines), buttons=buttons, silent=True)
 
     def notify_recoveries(self, recovered_portals: List[Dict[str, Any]]) -> bool:
         if not recovered_portals:
             return False
         names = [", ".join(p["hospitals"][:2]) for p in recovered_portals]
-        text = "✅ <b>[수집 정상 복구]</b>\n• " + "\n• ".join(html.escape(n) for n in names)
-        return self.send_message(text)
+        text = "<b>[수집 정상 복구]</b>\n• " + "\n• ".join(html.escape(n) for n in names)
+        return self.send_message(text, silent=True)
 
     def notify_daily_summary(
         self,
@@ -167,15 +244,21 @@ class TelegramNotifier:
                 soon.append((lf, j))
         soon.sort(key=lambda x: x[0])
         lines = [
-            "☀️ <b>[일일 방사선사 채용 현황 요약]</b>",
-            f"• 병원 모니터링: 정상 <b>{ok_hospitals}</b> / 오류 <b>{failed_hospitals}</b> (총 {total_hospitals}개)",
-            f"• 현재 접수 중 공고: <b>{len(open_jobs)}건</b>",
-            f"• 3일 이내 마감 임박: <b>{len(soon)}건</b>",
+            "<b>일일 방사선사 채용 브리핑</b>",
+            f"병원 <b>{ok_hospitals}/{total_hospitals}</b> 정상" + (f" (오류 {failed_hospitals})" if failed_hospitals else ""),
+            f"접수 중 <b>{len(open_jobs)}건</b> · 3일 내 마감 <b>{len(soon)}건</b>",
         ]
         if soon:
-            lines.append("\n<b>[⏰ 마감 임박 공고]</b>")
+            lines.append("")
+            lines.append("<b>마감 임박 (3일 이내)</b>")
             for left, j in soon[:8]:
                 badge = "오늘 마감" if left == 0 else f"D-{left}"
-                lines.append(f"• [{badge}] <b>{html.escape(j['org'])}</b> — {html.escape(j['field'][:38])}")
-        buttons = [[{"text": "📊 전체 현황판 열기", "url": self.dashboard_url}]] if self.dashboard_url else None
+                org = html.escape(j["org"])
+                fld = html.escape(j["field"][:36])
+                url = j.get("url") or j.get("site") or ""
+                if url:
+                    lines.append(f"• <b>[{badge}]</b> <a href=\"{html.escape(url, quote=True)}\">{org} — {fld}</a>")
+                else:
+                    lines.append(f"• <b>[{badge}]</b> {org} — {fld}")
+        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
         return self.send_message("\n".join(lines), buttons=buttons)

@@ -419,33 +419,206 @@ def scrape_amc(portal: Dict[str, Any]) -> List[RawJob]:
 
 
 # ---------------------------------------------------------------------------
-# 6. 순천향대의료원 (SCHMC)
+# 6. 순천향대의료원 (SCHMC — 부천/서울/천안/구미 4개 병원 통합 JSON API)
 # ---------------------------------------------------------------------------
 def scrape_schmc(portal: Dict[str, Any]) -> List[RawJob]:
-    # Try fetching the page first and also common JSON endpoint
-    base = "https://jobapplication.schmc.ac.kr"
-    for ep in (
-        f"{base}/recruit/biz/job/recruitList",
-        f"{base}/recruit/biz/job/selectRecruitList",
-    ):
-        try:
-            r = fetch(ep, method="POST", form_data={"pageIndex": 1, "recordCountPerPage": 30}, headers={"X-Requested-With": "XMLHttpRequest", "Referer": portal["list_url"]})
-            if r.text.strip().startswith(("{", "[")):
-                d = json.loads(r.text)
-                items = d if isinstance(d, list) else (d.get("list") or d.get("resultList") or d.get("data") or [])
-                if items:
-                    out = []
-                    for it in items:
-                        title = str(it.get("TITLE") or it.get("title") or it.get("NOTI_NM") or it.get("recruitNm") or "").strip()
-                        if not title:
-                            continue
-                        start = parse_date_str(str(it.get("START_DT") or it.get("startDt") or it.get("RCPT_ST_DT") or ""))
-                        deadline = parse_date_str(str(it.get("END_DT") or it.get("endDt") or it.get("RCPT_ED_DT") or ""))
-                        out.append(RawJob(title=title, url=portal["site_url"], start=start, deadline=deadline, extra_text=json.dumps(it, ensure_ascii=False)))
-                    return out
-        except Exception:
-            pass
-    return scrape_generic_html(portal)
+    ep = "https://jobapplication.schmc.ac.kr/recruit/biz/job/getJobAllListFromFrontNew"
+    payload = json.dumps(
+        {
+            "searchword": "",
+            "currentpage": 1,
+            "recordnumberperpage": 60,
+            "totalcount": 0,
+            "departmentidx": 0,
+            "careeridx": 0,
+        }
+    ).encode("utf-8")
+    r = fetch(
+        ep,
+        method="POST",
+        json_bytes=payload,
+        headers={
+            "X-Requested-With": "XMLHttpRequest",
+            "Referer": portal["list_url"],
+        },
+        timeout=15,
+    )
+    items = json.loads(r.text)
+    if not isinstance(items, list):
+        return []
+
+    out: List[RawJob] = []
+    for it in items:
+        title = str(it.get("jobtitle") or it.get("jobtitle2") or "").strip()
+        if not title:
+            continue
+        start = parse_date_str(str(it.get("sdate") or ""))
+        deadline = parse_date_str(str(it.get("edate") or it.get("realedate") or ""))
+        closed = str(it.get("isclosed") or "") == "1" or str(it.get("ddaystr") or "").strip() == "마감"
+        dept_nm = str(it.get("departmentname") or it.get("departmentnm") or "").strip()
+        proj_id = str(it.get("projectidx") or it.get("jobidx") or "").strip()
+        job_url = f"{portal['site_url']}#project={proj_id}" if proj_id else portal["site_url"]
+        note = ""
+        realedate = str(it.get("realedate") or "")
+        m_tm = re.search(r"(\d{2}:\d{2})", realedate)
+        if m_tm and m_tm.group(1) not in ("00:00", "23:59", "23:00"):
+            note = f"{m_tm.group(1)} 마감"
+        out.append(
+            RawJob(
+                title=title,
+                url=job_url,
+                start=start,
+                deadline=deadline,
+                note=note,
+                closed=closed,
+                extra_text=f"{dept_nm} {it.get('brandname') or ''}".strip(),
+            )
+        )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 6b. 울산대학교병원 (UUH — Vaadin UIDL 초기 부트스트랩 POST)
+# ---------------------------------------------------------------------------
+def scrape_uuh(portal: Dict[str, Any]) -> List[RawJob]:
+    base = "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/"
+    ts_ms = str(int(dt.datetime.now(KST).timestamp() * 1000))
+    resp = fetch(
+        f"{base}?v-{ts_ms}",
+        method="POST",
+        form_data={
+            "v-browserDetails": "1",
+            "theme": "dashboard",
+            "v-appId": "uuhrecruit-589680522",
+            "v-sh": "1080",
+            "v-sw": "1920",
+            "v-cw": "1440",
+            "v-ch": "900",
+            "v-curdate": ts_ms,
+            "v-tzo": "-540",
+            "v-dstd": "0",
+            "v-rtzo": "-540",
+            "v-dston": "false",
+            "v-vw": "1440",
+            "v-vh": "900",
+            "v-loc": base,
+            "v-wn": "uuhrecruit",
+        },
+        headers={"Referer": base},
+        timeout=15,
+    )
+    outer = json.loads(resp.text)
+    uidl = json.loads(outer.get("uidl") or "{}")
+    state = uidl.get("state") or {}
+    hierarchy = uidl.get("hierarchy") or {}
+
+    def _collect_text(cid: str) -> List[str]:
+        texts: List[str] = []
+        node = state.get(cid) or {}
+        for k in ("text", "caption"):
+            val = node.get(k)
+            if isinstance(val, str) and val.strip():
+                texts.append(_clean_text(val))
+        for child in hierarchy.get(cid) or []:
+            texts.extend(_collect_text(str(child)))
+        return texts
+
+    # Find Vaadin table rows from changes array
+    rows_found: List[Tuple[str, str]] = []
+
+    def _walk_changes(node: Any) -> None:
+        if isinstance(node, list) and node:
+            if node[0] == "tr" and len(node) >= 4:
+                c1_id = str(node[2][1].get("id")) if isinstance(node[2], list) and len(node[2]) > 1 and isinstance(node[2][1], dict) else ""
+                c2_id = str(node[3][1].get("id")) if isinstance(node[3], list) and len(node[3]) > 1 and isinstance(node[3][1], dict) else ""
+                if c1_id:
+                    rows_found.append((c1_id, c2_id))
+            for sub in node:
+                _walk_changes(sub)
+
+    _walk_changes(uidl.get("changes") or [])
+
+    jobs: List[RawJob] = []
+    for c1_id, c2_id in rows_found:
+        left_texts = _collect_text(c1_id)
+        right_texts = _collect_text(c2_id) if c2_id else []
+        date_line = next((t for t in left_texts if "지원기간" in t or "~" in t), "")
+        title_candidates = [t for t in left_texts if t != date_line and len(t) >= 4]
+        title = title_candidates[-1] if title_candidates else ""
+        if not title:
+            continue
+        # Vaadin pads single-digit month/day with a space like "2027년1 월31일"
+        norm_date_line = re.sub(r"(\d)\s+([년월일])", r"\1\2", date_line)
+        start, deadline = extract_date_range(norm_date_line)
+        status_str = " ".join(right_texts)
+        closed = "마감" in status_str and "D-" not in status_str
+        jobs.append(
+            RawJob(
+                title=title,
+                url=portal["site_url"],
+                start=start,
+                deadline=deadline,
+                closed=closed,
+                extra_text=f"{norm_date_line} {status_str}".strip(),
+            )
+        )
+    return jobs
+
+
+# ---------------------------------------------------------------------------
+# 6c. 차병원그룹 (CHAMC — 분당차병원/강남차병원 등 JSON API)
+# ---------------------------------------------------------------------------
+def scrape_chamc(portal: Dict[str, Any]) -> List[RawJob]:
+    ep = "https://recruit.chamc.co.kr/recruit/announcement/recruitAnnouncementListRe.ckd"
+    resp = fetch(
+        ep,
+        method="POST",
+        json_bytes=json.dumps({"pageIndex": 1, "pageSize": 100, "recordCountPerPage": 100}).encode("utf-8"),
+        headers={
+            "Referer": "https://recruit.chamc.co.kr/page.ckd",
+            "X-Requested-With": "XMLHttpRequest",
+        },
+        timeout=15,
+    )
+    data = json.loads(resp.text)
+    items = data.get("recruitAnnouncementListRe") or []
+
+    # Include hospital branches only (exclude non-hospital corporate subsidiaries like 차바이오텍)
+    hosp_keywords = ("분당차병원", "강남차병원", "일산차병원", "구미차병원", "차병원")
+    jobs: List[RawJob] = []
+    for it in items:
+        psitn = str(it.get("psitnNm") or "").strip()
+        title = str(it.get("recrNm") or "").strip()
+        if not title:
+            continue
+        if not any(k in psitn or k in title for k in hosp_keywords):
+            continue
+        start = parse_date_str(str(it.get("rcritStaDt") or ""))
+        end_raw = str(it.get("rcritEndDt") or "")
+        deadline = parse_date_str(end_raw)
+        if not deadline and str(it.get("recrDtTp") or "") == "all":
+            deadline = "2099-12-31"
+        closed = str(it.get("closYn") or "").upper() == "Y" or "마감" in str(it.get("recrStatus") or "")
+        recr_id = str(it.get("recrId") or "").strip()
+        grp_id = str(it.get("recrGrpId") or "").strip()
+        if recr_id and grp_id:
+            job_url = f"https://recruit.chamc.co.kr/page.ckd#/recruit/announcement/{recr_id}/{grp_id}"
+        elif recr_id:
+            job_url = f"https://recruit.chamc.co.kr/page.ckd#/recruit/announcement/{recr_id}"
+        else:
+            job_url = portal["site_url"]
+        full_title = f"[{psitn}] {title}" if psitn and psitn not in title else title
+        jobs.append(
+            RawJob(
+                title=full_title,
+                url=job_url,
+                start=start,
+                deadline=deadline,
+                closed=closed,
+                extra_text=f"{psitn} {it.get('recrTpNm') or ''}".strip(),
+            )
+        )
+    return jobs
 
 
 # ---------------------------------------------------------------------------
@@ -926,6 +1099,8 @@ ADAPTERS = {
     "smc": scrape_smc,
     "amc": scrape_amc,
     "schmc": scrape_schmc,
+    "uuh": scrape_uuh,
+    "chamc": scrape_chamc,
     "generic_html": scrape_generic_html,
     "alio": scrape_alio,
     "jobkorea": scrape_jobkorea,

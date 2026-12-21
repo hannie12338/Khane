@@ -332,8 +332,11 @@ class AppHandler(BaseHTTPRequestHandler):
             try:
                 notifier = TelegramNotifier(token=tok, chat_id=cid)
                 notifier.send_message(
-                    "✅ <b>방사선사 채용 트래커 텔레그램 연동 성공!</b>\n"
-                    "설정한 범위의 신규 방사선사 공고가 등록되면 이 채팅으로 즉시 알림이 도착합니다."
+                    "<b>[연동 확인] 방사선사 채용 트래커</b>\n"
+                    "텔레그램 알림이 정상 연결되었습니다.\n\n"
+                    "<code>상급종합 · 2차대학</code>  |  소리 알림 ON\n"
+                    "<code>공공 · 일반종합</code>  |  무음 요약\n"
+                    "<i>4건 이상 동시 감지 시 1통으로 묶어 전송됩니다.</i>"
                 )
                 self._send_json(200, {"ok": True})
             except Exception as e:
@@ -341,9 +344,12 @@ class AppHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/scan":
-            send_alerts = bool(body.get("send_alerts", True))
+            if "send_alerts" in body:
+                send_alerts = bool(body.get("send_alerts"))
+            else:
+                send_alerts = bool(load_settings().get("local_scan_send_alerts", False))
             started = trigger_scan_async(send_alerts=send_alerts)
-            self._send_json(200, {"ok": True, "started": started, "scan": SCAN_STATE})
+            self._send_json(200, {"ok": True, "started": started, "send_alerts": send_alerts, "scan": SCAN_STATE})
             return
 
         if path == "/api/autostart":

@@ -68,6 +68,11 @@ def _norm_title_key(title: str) -> str:
     return t[:24]
 
 
+def make_job_fingerprint(org: str, title: str) -> str:
+    """Stable content fingerprint immune to URL/crawler changes."""
+    return f"{_norm_org(org)}|{_norm_title_key(title)}"
+
+
 def attribute_hospital(portal: Dict[str, Any], raw: RawJob) -> Dict[str, Any]:
     """Match a posting on a multi-hospital portal (e.g. YUHS, KUMC, CMC) to its specific hospital.
 
@@ -147,6 +152,15 @@ def _prune_seen_jobs(seen_jobs: Dict[str, Any], current_open_ids: set) -> Dict[s
     return pruned
 
 
+def _prune_seen_fingerprints(seen_fps: Dict[str, str], current_open_fps: set) -> Dict[str, str]:
+    cutoff = (kst_today() - dt.timedelta(days=60)).isoformat()
+    pruned: Dict[str, str] = {}
+    for fp, ts in seen_fps.items():
+        if fp in current_open_fps or not ts or str(ts)[:10] >= cutoff:
+            pruned[fp] = ts
+    return pruned
+
+
 def run_scan(
     *,
     dry_run: bool = False,
@@ -212,6 +226,12 @@ def _run_scan_locked(
             results[pid] = (items, err, elapsed)
 
     seen_jobs: Dict[str, Any] = dict(state.get("seen_jobs", {}))
+    seen_fps: Dict[str, str] = dict(state.get("seen_fingerprints", {}))
+    # Backfill fingerprints from existing seen_jobs so URL/crawler updates never re-alert already-seen postings
+    for info in seen_jobs.values():
+        if isinstance(info, dict) and info.get("org") and info.get("field"):
+            old_fp = make_job_fingerprint(str(info["org"]), str(info["field"]))
+            seen_fps.setdefault(old_fp, str(info.get("last_seen") or info.get("first_seen") or now_str))
     portal_health: Dict[str, Any] = dict(state.get("portal_health", {}))
 
     candidates: List[Dict[str, Any]] = []
@@ -393,9 +413,12 @@ def _run_scan_locked(
 
         if not is_closed:
             portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
-            if clean_job["id"] not in seen_jobs:
+            fp = make_job_fingerprint(clean_job["org"], clean_job["field"])
+            if clean_job["id"] not in seen_jobs and fp not in seen_fps:
                 new_jobs.append(clean_job)
 
+        fp_all = make_job_fingerprint(clean_job["org"], clean_job["field"])
+        seen_fps[fp_all] = now_str
         seen_jobs[clean_job["id"]] = {
             "org": clean_job["org"],
             "field": clean_job["field"],
@@ -523,12 +546,46 @@ def _run_scan_locked(
                     except Exception as e:
                         print(f"[Telegram first-run error] {e}")
                 else:
-                    for j in new_jobs:
-                        try:
-                            if notifier.notify_new_job(j):
-                                alerts_sent += 1
-                        except Exception as e:
-                            print(f"[Telegram job alert error] {j['org']}: {e}")
+                    new_jobs.sort(key=sort_key)
+                    sound_tiers = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
+                    digest_threshold = max(2, int(settings.get("digest_threshold") or 4))
+
+                    priority_new = [j for j in new_jobs if j.get("tier") in sound_tiers]
+                    secondary_new = [j for j in new_jobs if j.get("tier") not in sound_tiers]
+
+                    if priority_new:
+                        if len(priority_new) >= digest_threshold:
+                            try:
+                                if notifier.notify_new_jobs_digest(priority_new, silent=False):
+                                    alerts_sent += 1
+                            except Exception as e:
+                                print(f"[Telegram priority digest error] {e}")
+                        else:
+                            for j in priority_new:
+                                try:
+                                    if notifier.notify_new_job(j, silent=False):
+                                        alerts_sent += 1
+                                except Exception as e:
+                                    print(f"[Telegram job alert error] {j['org']}: {e}")
+
+                    if secondary_new:
+                        if len(secondary_new) >= 3:
+                            try:
+                                if notifier.notify_new_jobs_digest(
+                                    secondary_new,
+                                    silent=True,
+                                    heading=f"신규 공공·종합병원 공고 {len(secondary_new)}건",
+                                ):
+                                    alerts_sent += 1
+                            except Exception as e:
+                                print(f"[Telegram secondary digest error] {e}")
+                        else:
+                            for j in secondary_new:
+                                try:
+                                    if notifier.notify_new_job(j, silent=True):
+                                        alerts_sent += 1
+                                except Exception as e:
+                                    print(f"[Telegram job alert error] {j['org']}: {e}")
 
             if settings.get("alert_on_failure", True):
                 if newly_failed_portals:
@@ -560,9 +617,11 @@ def _run_scan_locked(
                     print(f"[Telegram daily summary error] {e}")
         finally:
             open_ids = {j["id"] for j in open_jobs}
+            open_fps = {make_job_fingerprint(j["org"], j["field"]) for j in open_jobs}
             state["initialized"] = True
             state["last_run"] = now_str
             state["seen_jobs"] = _prune_seen_jobs(seen_jobs, open_ids)
+            state["seen_fingerprints"] = _prune_seen_fingerprints(seen_fps, open_fps)
             state["portal_health"] = portal_health
             save_json(STATE_PATH, state)
 

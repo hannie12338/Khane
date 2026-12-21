@@ -21,6 +21,9 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "fail_alert_threshold": 3,
     "alert_on_failure": True,
     "alert_on_new_job": True,
+    "alert_sound_tiers": ["상급종합", "2차대학"],
+    "digest_threshold": 4,
+    "local_scan_send_alerts": False,
     "dashboard_url": "",
     "theme": "system",
 }

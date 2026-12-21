@@ -852,6 +852,40 @@
           </div>
 
           <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">소리·진동 알림 등급</div>
+              <div class="pref-desc">선택한 등급은 소리 알림으로, 나머지는 무음(진동 없음)으로 도착합니다.</div>
+            </div>
+            <div class="pill-check-group">
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="상급종합"><span>상급종합</span></label>
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="2차대학"><span>2차대학</span></label>
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="공공·의료원"><span>공공·의료원</span></label>
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="일반종합"><span>일반종합</span></label>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">다건 감지 시 1통으로 묶기</div>
+              <div class="pref-desc">한 번 스캔에서 여러 건이 동시에 잡히면 도배 대신 등급별 요약 1통으로 묶어 보냅니다.</div>
+            </div>
+            <select class="input" id="setDigestThreshold" style="width:155px">
+              <option value="2">2건 이상 묶음</option>
+              <option value="3">3건 이상 묶음</option>
+              <option value="4">4건 이상 묶음</option>
+              <option value="6">6건 이상 묶음</option>
+            </select>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">Mac 앱 수동 스캔 시 알림 발송</div>
+              <div class="pref-desc">GitHub Actions 24시간 알림 사용 중에는 이중 발송 방지를 위해 끄는 것을 권장합니다. (꺼도 대시보드는 즉시 갱신됩니다)</div>
+            </div>
+            <input type="checkbox" class="switch" id="setLocalScanAlert">
+          </div>
+
+          <div class="pref-row stack">
             <div class="form-two">
               <div class="field-sm">
                 <label for="tgToken">Bot Token</label>
@@ -1369,6 +1403,12 @@ function renderSettingsForm(){
   $("setFailThreshold").value = String(s.fail_alert_threshold || 3);
   $("setAlertFail").checked = s.alert_on_failure !== false;
   $("setAlertNew").checked = s.alert_on_new_job !== false;
+  const soundTiers = s.alert_sound_tiers || ["상급종합", "2차대학"];
+  document.querySelectorAll('input[name="setSoundTier"]').forEach(cb => {
+    cb.checked = soundTiers.includes(cb.value);
+  });
+  $("setDigestThreshold").value = String(s.digest_threshold || 4);
+  $("setLocalScanAlert").checked = s.local_scan_send_alerts === true;
   $("setInterval").value = String(s.interval_minutes || 15);
 
   const tg = APP.telegram || {};
@@ -1402,6 +1442,7 @@ function drawToggleChips(containerId, items, targetSet){
 function collectScopePayload(){
   const tiers = [...document.querySelectorAll('input[name="setTier"]:checked')].map(c => c.value);
   const emps = [...document.querySelectorAll('input[name="setEmp"]:checked')].map(c => c.value);
+  const soundTiers = [...document.querySelectorAll('input[name="setSoundTier"]:checked')].map(c => c.value);
   const ex = $("setExcludeKw").value.split(",").map(x => x.trim()).filter(Boolean);
   return {
     tiers: tiers.length ? tiers : ["상급종합"],
@@ -1412,6 +1453,9 @@ function collectScopePayload(){
     fail_alert_threshold: Number($("setFailThreshold").value || 3),
     alert_on_failure: $("setAlertFail").checked,
     alert_on_new_job: $("setAlertNew").checked,
+    alert_sound_tiers: soundTiers,
+    digest_threshold: Number($("setDigestThreshold").value || 4),
+    local_scan_send_alerts: $("setLocalScanAlert").checked,
     interval_minutes: Number($("setInterval").value || 15),
   };
 }
@@ -1500,9 +1544,10 @@ async function refresh(updateForm=false){
 
 async function runScanNow(){
   try {
-    const res = await api("/api/scan", { send_alerts: true });
+    const sendAlerts = !!APP?.settings?.local_scan_send_alerts;
+    const res = await api("/api/scan", { send_alerts: sendAlerts });
     if (!res.started){ toast("이미 스캔이 진행 중입니다."); return; }
-    toast("활성 병원 스캔을 시작했습니다.");
+    toast(sendAlerts ? "활성 병원 스캔을 시작했습니다." : "화면 최신화 스캔 시작 (중복 방지를 위해 알림은 미발송)");
     updateSummaryCards();
     clearInterval(pollTimer);
     pollTimer = setInterval(async () => {
@@ -1579,7 +1624,13 @@ $("btnSaveTg").addEventListener("click", async () => {
       return;
     }
     const res = await api("/api/secrets", { telegram_bot_token: tok, telegram_chat_id: cid, keep_existing_token: true });
-    await api("/api/settings", { alert_on_new_job: $("setAlertNew").checked });
+    const soundTiers = [...document.querySelectorAll('input[name="setSoundTier"]:checked')].map(c => c.value);
+    await api("/api/settings", {
+      alert_on_new_job: $("setAlertNew").checked,
+      alert_sound_tiers: soundTiers,
+      digest_threshold: Number($("setDigestThreshold").value || 4),
+      local_scan_send_alerts: $("setLocalScanAlert").checked,
+    });
     if (res.ok){
       $("tgToken").value = "";
       setStatusBox("tgStatus", "텔레그램 설정이 저장되었습니다. 테스트 발송으로 수신을 확인해 보세요.", "ok");
