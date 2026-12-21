@@ -39,23 +39,46 @@ def _clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _is_closed_text(text: str) -> bool:
+    """Detect closed status without false-positives on '마감일', '오늘 마감', '17:00 마감', '채용시 마감'."""
+    if re.search(r"접수\s*중|진행\s*중|D-\d+|오늘\s*마감|채용\s*시|상시\s*채용", text):
+        return False
+    return bool(
+        re.search(
+            r"접수\s*마감|채용\s*마감|모집\s*마감|지원\s*마감|모집\s*완료|접수\s*종료|(?<![가-힣0-9:])마감(?![일임박시까지])",
+            text,
+        )
+    )
+
+
 def _epoch_ms_to_kst_date(obj: Any) -> Tuple[Optional[str], Optional[str]]:
     """Convert recruiter.co.kr date dict to (YYYY-MM-DD, HH:MM note)."""
     if not isinstance(obj, dict):
         return None, None
     ts = obj.get("time")
     if isinstance(ts, (int, float)):
-        d = dt.datetime.fromtimestamp(ts / 1000.0, tz=KST)
-        hm = f"{d.hour:02d}:{d.minute:02d}" if (d.hour, d.minute) not in ((0, 0), (23, 59)) else None
-        return d.strftime("%Y-%m-%d"), hm
+        try:
+            d = dt.datetime.fromtimestamp(ts / 1000.0, tz=KST)
+            if d.year >= 2090:
+                return "2099-12-31", None
+            hm = f"{d.hour:02d}:{d.minute:02d}" if (d.hour, d.minute) not in ((0, 0), (23, 59)) else None
+            return d.strftime("%Y-%m-%d"), hm
+        except (OverflowError, OSError, ValueError):
+            return "2099-12-31", None
     year = obj.get("year")
     month = obj.get("month")
     day = obj.get("date")
     if year is not None and month is not None and day is not None:
         y = 1900 + int(year) if int(year) < 500 else int(year)
+        if y >= 2090:
+            return "2099-12-31", None
         m = int(month) + 1
         d_val = int(day)
-        return f"{y:04d}-{m:02d}-{d_val:02d}", None
+        try:
+            dt.date(y, m, d_val)
+            return f"{y:04d}-{m:02d}-{d_val:02d}", None
+        except ValueError:
+            return None, None
     return None, None
 
 
@@ -67,7 +90,7 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
     url = f"https://{host}/app/jobnotice/list.json"
     jobs: List[RawJob] = []
 
-    for page in (1, 2):
+    for page in (1, 2, 3):
         resp = fetch(
             url,
             method="POST",
@@ -82,6 +105,7 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
         if not items:
             break
 
+        page_open = 0
         for it in items:
             sn = it.get("jobnoticeSn")
             title = (it.get("jobnoticeName") or "").strip()
@@ -91,6 +115,8 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
             deadline, end_hm = _epoch_ms_to_kst_date(it.get("applyEndDate"))
             state = (it.get("receiptState") or "").strip()
             closed = state in ("마감", "접수마감", "종료")
+            if not closed:
+                page_open += 1
 
             notes = []
             if end_hm:
@@ -109,7 +135,7 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
             )
             extra = " ".join(
                 str(it.get(k) or "")
-                for k in ("recruitTypeName", "careerTypeName", "jobGroupName", "recruitPartName")
+                for k in ("recruitTypeName", "careerTypeName", "jobGroupName", "recruitPartName", "workPlaceName", "companyName")
             )
             jobs.append(
                 RawJob(
@@ -122,7 +148,7 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
                     extra_text=extra,
                 )
             )
-        if len(items) < 25:
+        if len(items) < 25 or (page >= 2 and page_open == 0):
             break
     return jobs
 
@@ -241,7 +267,7 @@ def scrape_yumc(portal: Dict[str, Any]) -> List[RawJob]:
             if not deadline and "채용시" in row_text:
                 deadline = "2099-12-31"
                 note = "채용시 마감"
-            closed = ("마감" in row_text and "접수중" not in row_text and "채용시" not in row_text)
+            closed = _is_closed_text(row_text)
             m_href = re.search(r'href=["\']([^"\']+)["\']', tr, re.I)
             href = url
             if m_href and not m_href.group(1).lower().startswith(("javascript", "#")):
@@ -270,7 +296,6 @@ def scrape_cmc(portal: Dict[str, Any]) -> List[RawJob]:
     jobs: List[RawJob] = []
     seen = set()
 
-    # CMC renders job cards as <li> items with <strong class="reduce">...</strong>
     for block in re.findall(r"<li\b[^>]*>.*?</li>", body, re.S | re.I):
         if "reduce" not in block and "info_wrap" not in block:
             continue
@@ -278,16 +303,19 @@ def scrape_cmc(portal: Dict[str, Any]) -> List[RawJob]:
         if not m_title:
             continue
         title = _clean_text(m_title.group(1))
-        if len(title) < 5 or title in seen:
+        if len(title) < 5:
             continue
-        seen.add(title)
         text = _clean_text(block)
         m_href = re.search(r'<a\b[^>]*href=["\']([^"\']+)["\']', block, re.I)
         href = portal["site_url"]
         if m_href and not m_href.group(1).lower().startswith(("javascript", "#")):
             href = urllib.parse.urljoin(resp.url, html.unescape(m_href.group(1)))
+        key = (href, title)
+        if key in seen:
+            continue
+        seen.add(key)
         start, deadline = extract_date_range(text)
-        closed = "마감" in text and "접수중" not in text and "진행" not in text
+        closed = _is_closed_text(text)
         jobs.append(RawJob(title=title, url=href, start=start, deadline=deadline, closed=closed, extra_text=text))
     return jobs
 
@@ -320,15 +348,16 @@ def scrape_hallym(portal: Dict[str, Any]) -> List[RawJob]:
 
 
 # ---------------------------------------------------------------------------
-# 4. 삼성서울병원 (SMC) - multi-page scan
+# 4. 삼성서울병원 (SMC) - multi-page scan (up to 5 pages with early stop)
 # ---------------------------------------------------------------------------
 def scrape_smc(portal: Dict[str, Any]) -> List[RawJob]:
     jobs: List[RawJob] = []
     seen = set()
-    for page in (1, 2, 3):
+    for page in range(1, 6):
         url = portal["list_url"] if page == 1 else f"{portal['list_url']}?cPage={page}"
         resp = fetch(url)
         found_on_page = 0
+        open_on_page = 0
         for block in re.findall(r"<tr\b[^>]*>.*?</tr>", resp.text, re.S | re.I):
             m = re.search(r'<a[^>]+href=["\']([^"\']*recruitNoticeView\.do[^"\']*)["\'][^>]*>(.*?)</a>', block, re.S | re.I)
             if not m:
@@ -341,32 +370,34 @@ def scrape_smc(portal: Dict[str, Any]) -> List[RawJob]:
             title = _clean_text(m.group(2))
             row_text = _clean_text(block)
             start, deadline = extract_date_range(row_text)
-            closed = "마감" in row_text and "접수중" not in row_text and "진행" not in row_text
+            closed = _is_closed_text(row_text)
+            if not closed:
+                open_on_page += 1
             jobs.append(RawJob(title=title, url=href, start=start, deadline=deadline, closed=closed, extra_text=row_text))
-        if found_on_page == 0:
+        if found_on_page == 0 or (page >= 2 and open_on_page == 0):
             break
     return jobs
 
 
 # ---------------------------------------------------------------------------
-# 5. 서울아산병원 (AMC) - multi-page scan
+# 5. 서울아산병원 (AMC) - multi-page scan with fnDetail deep links
 # ---------------------------------------------------------------------------
 def scrape_amc(portal: Dict[str, Any]) -> List[RawJob]:
     jobs: List[RawJob] = []
     seen = set()
-    for page in (1, 2, 3):
+    for page in (1, 2, 3, 4):
         url = portal["list_url"] if page == 1 else f"{portal['list_url']}?pageIndex={page}"
         resp = fetch(url)
         found_on_page = 0
         for block in re.findall(r"<(?:li|tr)\b[^>]*>.*?</(?:li|tr)>", resp.text, re.S | re.I):
-            if "dayListTitle" not in block and "view.do" not in block and "fn_view" not in block:
+            if "dayListTitle" not in block and "fnDetail" not in block and "view.do" not in block:
                 continue
             row_text = _clean_text(block)
             if len(row_text) < 8:
                 continue
-            m_title = re.search(r'class=["\'][^"\']*dayListTitle[^"\']*["\'][^>]*>(.*?)</', block, re.S | re.I)
+            m_title = re.search(r'class=["\'][^"\']*dayListTitle[^"\']*["\'][^>]*>(.*?)</div', block, re.S | re.I)
             m_href = re.search(r'href=["\']([^"\']*view\.do[^"\']*)["\']', block, re.I)
-            m_fn = re.search(r"fn_view\(\s*['\"]?(\d+)['\"]?\s*,\s*['\"]?(\d+)['\"]?", block)
+            m_fn = re.search(r"(?:fnDetail|fn_view)\(\s*['\"]?(\d+)['\"]?\s*,\s*['\"]?(\d+)['\"]?", block)
             title = _clean_text(m_title.group(1)) if m_title else row_text[:100]
             if m_href:
                 href = urllib.parse.urljoin(resp.url, html.unescape(m_href.group(1)))
@@ -380,7 +411,7 @@ def scrape_amc(portal: Dict[str, Any]) -> List[RawJob]:
             seen.add(key)
             found_on_page += 1
             start, deadline = extract_date_range(row_text)
-            closed = "마감" in row_text and "접수중" not in row_text and "진행" not in row_text
+            closed = _is_closed_text(row_text)
             jobs.append(RawJob(title=title, url=href, start=start, deadline=deadline, closed=closed, extra_text=row_text))
         if found_on_page == 0:
             break
@@ -511,22 +542,29 @@ def _extract_region(text: str) -> Tuple[str, str]:
 
 
 def _parse_mmdd_deadline(text: str) -> Optional[str]:
-    """Parse ~12.31 or ~01/05 into YYYY-MM-DD relative to KST today."""
-    full = parse_date_str(text)
-    if full:
-        return full
-    m = re.search(r"~\s*(\d{1,2})\s*[./]\s*(\d{1,2})", text)
-    if not m:
-        return None
-    mo, day = int(m.group(1)), int(m.group(2))
-    if not (1 <= mo <= 12 and 1 <= day <= 31):
-        return None
-    today = dt.datetime.now(KST).date()
-    year = today.year
-    # If deadline month is way earlier than current month (e.g. today Dec, deadline Jan), it's next year
-    if mo < today.month - 2:
-        year += 1
-    return f"{year:04d}-{mo:02d}-{day:02d}"
+    """Parse ~YYYY.MM.DD or ~MM.DD into validated YYYY-MM-DD with bidirectional Jan/Dec rollover."""
+    # Prefer explicit '~' deadline markers before falling back to arbitrary dates in the card
+    m_full = re.search(r"~\s*(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})", text)
+    if m_full:
+        try:
+            d = dt.date(int(m_full.group(1)), int(m_full.group(2)), int(m_full.group(3)))
+            return d.isoformat()
+        except ValueError:
+            pass
+    m = re.search(r"~\s*(\d{1,2})\s*[./]\s*(\d{1,2})(?!\d)", text)
+    if m:
+        mo, day = int(m.group(1)), int(m.group(2))
+        today = dt.datetime.now(KST).date()
+        year = today.year
+        if today.month - mo > 6:
+            year += 1
+        elif mo - today.month > 6:
+            year -= 1
+        try:
+            return dt.date(year, mo, day).isoformat()
+        except ValueError:
+            return None
+    return None
 
 
 def _load_general_rules() -> Dict[str, Any]:
@@ -537,18 +575,19 @@ def _load_general_rules() -> Dict[str, Any]:
 
 
 def _classify_aggregator_org(org: str, title: str, extra: str) -> Optional[str]:
-    """Return '공공·의료원', '일반종합', or None (exclude clinics/요양병원/etc.)."""
+    """Return '공공·의료원', '2차대학', '일반종합', or None (exclude clinics/요양병원/etc.)."""
     rules = _load_general_rules()
     combined = f"{org} {title}"
     org_clean = org.strip()
 
-    # 1. Exclude non-general facilities (의원, 치과, 한방, 요양병원, 노인병원, 아웃소싱 등)
+    # 1. Exclude non-general facilities (scope 치과 to org name so university dental dept isn't falsely excluded)
     for bad in rules.get("exclude_facility_keywords", []):
-        if bad in org_clean or (bad in ("요양병원", "노인병원", "한방병원", "치과", "의원", "클리닉") and bad in title):
-            # Allow "의료원" even though "의원" is not a substring of "의료원"
+        if bad in org_clean:
+            return None
+        if bad in ("요양병원", "노인병원", "한방병원", "의원", "클리닉") and bad in title:
             return None
 
-    # 2. University medical centers (대학교의료원) -> keep university tier (avoid mislabeling as 지방의료원)
+    # 2. University medical centers (대학교의료원) -> keep university tier
     if "대학교의료원" in org_clean or "대학의료원" in org_clean or "대학교병원" in org_clean or "대학병원" in org_clean:
         return "2차대학"
 
@@ -557,7 +596,7 @@ def _classify_aggregator_org(org: str, title: str, extra: str) -> Optional[str]:
         if pub in combined:
             return "공공·의료원"
 
-    # 3. General Hospitals (종합병원): explicit mention OR whitelist OR 의료법인/의료재단 hospital
+    # 4. General Hospitals (종합병원): explicit mention OR whitelist OR 의료법인/의료재단 hospital
     if "종합병원" in combined or "종합병원" in extra:
         return "일반종합"
     for wl in rules.get("general_hospital_whitelist", []):
@@ -572,63 +611,70 @@ def _classify_aggregator_org(org: str, title: str, extra: str) -> Optional[str]:
 # 9. 잡알리오 (공공기관 채용정보 — 보훈병원, 산재병원, 일산병원, 국립암센터 등)
 # ---------------------------------------------------------------------------
 def scrape_alio(portal: Dict[str, Any]) -> List[RawJob]:
-    url = "https://job.alio.go.kr/recruit.do?keyword=" + urllib.parse.quote("방사선")
-    resp = fetch(url)
     jobs: List[RawJob] = []
     seen = set()
+    queries = [("방사선", (1, 2)), ("영상의학", (1,))]
 
-    for tr in re.findall(r"<tr\b[^>]*>.*?</tr>", resp.text, re.S | re.I):
-        m_a = re.search(r'<a\b[^>]*href=["\'](/recruitview\.do\?idx=\d+[^"\']*)["\'][^>]*>(.*?)</a>', tr, re.S | re.I)
-        if not m_a:
-            continue
-        href = urllib.parse.urljoin(resp.url, html.unescape(m_a.group(1)))
-        if href in seen:
-            continue
-        seen.add(href)
+    for kw, pages in queries:
+        for pg in pages:
+            url = f"https://job.alio.go.kr/recruit.do?keyword={urllib.parse.quote(kw)}&pageNo={pg}"
+            try:
+                resp = fetch(url)
+            except Exception:
+                if pg == 1 and kw == "방사선":
+                    raise
+                continue
 
-        title = _clean_text(m_a.group(2))
-        cells = [_clean_text(c) for c in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", tr, re.S | re.I)]
-        row_text = _clean_text(tr)
+            for tr in re.findall(r"<tr\b[^>]*>.*?</tr>", resp.text, re.S | re.I):
+                m_a = re.search(r'<a\b[^>]*href=["\'](/recruitview\.do\?idx=\d+[^"\']*)["\'][^>]*>(.*?)</a>', tr, re.S | re.I)
+                if not m_a:
+                    continue
+                href = urllib.parse.urljoin(resp.url, html.unescape(m_a.group(1)))
+                if href in seen:
+                    continue
+                seen.add(href)
 
-        # Find cell index matching title; org is the next cell, region after that
-        org = "공공의료기관"
-        region_raw = ""
-        emp_raw = ""
-        for idx, c in enumerate(cells):
-            if title and title in c:
-                if idx + 1 < len(cells):
-                    org = cells[idx + 1]
-                if idx + 2 < len(cells):
-                    region_raw = cells[idx + 2]
-                if idx + 3 < len(cells):
-                    emp_raw = cells[idx + 3]
-                break
+                title = _clean_text(m_a.group(2))
+                cells = [_clean_text(c) for c in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", tr, re.S | re.I)]
+                row_text = _clean_text(tr)
 
-        # Refine org name when title starts with [대전병원], [광주보훈병원], [중앙보훈병원]
-        m_br = re.match(r"^\[([^\]]+병원[^\]]*)\]", title)
-        if m_br and ("보훈" in org or "근로복지" in org):
-            org = f"{org} {m_br.group(1)}"
+                org = "공공의료기관"
+                region_raw = ""
+                emp_raw = ""
+                for idx, c in enumerate(cells):
+                    if title and title in c:
+                        if idx + 1 < len(cells):
+                            org = cells[idx + 1]
+                        if idx + 2 < len(cells):
+                            region_raw = cells[idx + 2]
+                        if idx + 3 < len(cells):
+                            emp_raw = cells[idx + 3]
+                        break
 
-        region, place = _extract_region(region_raw + " " + org)
-        start, deadline = extract_date_range(row_text)
-        closed = "마감" in row_text and "진행중" not in row_text and "접수중" not in row_text
+                m_br = re.match(r"^\[([^\]]+병원[^\]]*)\]", title)
+                if m_br and ("보훈" in org or "근로복지" in org):
+                    org = f"{org} {m_br.group(1)}"
 
-        tier = "2차대학" if "대학교병원" in org else "공공·의료원"
-        jobs.append(
-            RawJob(
-                title=title,
-                url=href,
-                start=start,
-                deadline=deadline,
-                note=f"잡알리오 · {emp_raw}".strip(" ·"),
-                closed=closed,
-                extra_text=row_text,
-                org_override=org,
-                tier_override=tier,
-                region_override=region,
-                place_override=place,
-            )
-        )
+                region, place = _extract_region(region_raw + " " + org)
+                start, deadline = extract_date_range(row_text)
+                closed = _is_closed_text(row_text)
+
+                tier = "2차대학" if "대학교병원" in org else "공공·의료원"
+                jobs.append(
+                    RawJob(
+                        title=title,
+                        url=href,
+                        start=start,
+                        deadline=deadline,
+                        note=f"잡알리오 · {emp_raw}".strip(" ·"),
+                        closed=closed,
+                        extra_text=row_text,
+                        org_override=org,
+                        tier_override=tier,
+                        region_override=region,
+                        place_override=place,
+                    )
+                )
     return jobs
 
 
@@ -643,6 +689,8 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
     ]
     jobs: List[RawJob] = []
     seen_ids = set()
+    success_fetches = 0
+    last_err: Optional[Exception] = None
 
     for kw, pages in query_pages:
         for page in pages:
@@ -653,7 +701,9 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
             )
             try:
                 resp = fetch(url, timeout=14, retries=1)
-            except Exception:
+                success_fetches += 1
+            except Exception as e:
+                last_err = e
                 continue
 
             cards = resp.text.split('data-sentry-component="CardJob"')[1:]
@@ -668,11 +718,12 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
                 seen_ids.add(gno)
                 job_url = f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gno}"
 
-                # Extract title from Title component or first anchor text
+                raw_card_text = _clean_text(card_chunk)
+                has_ongoing = bool(re.search(r"상시\s*채용|채용\s*시\s*마감|채용\s*시까지", raw_card_text))
+
                 m_title = re.search(r'data-sentry-component="Title"[^>]*>(.*?)</a>', card_chunk, re.S)
                 title = _clean_text(m_title.group(1)) if m_title else ""
 
-                # Extract ordered visible tokens between tags to find company name & location
                 tokens = [
                     t.strip()
                     for t in re.split(r"\s*\|\s*", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", card_chunk)))
@@ -683,7 +734,6 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
                 if not title:
                     continue
 
-                # Company name usually appears right after Title
                 org = ""
                 for idx, tok in enumerate(tokens):
                     if tok == title and idx + 1 < len(tokens):
@@ -703,14 +753,18 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
                     continue
 
                 region, place = _extract_region(card_text)
-                deadline = _parse_mmdd_deadline(card_text)
-                closed = "접수마감" in card_text or "채용마감" in card_text
+                deadline = _parse_mmdd_deadline(raw_card_text)
+                note = "잡코리아 수집"
+                if not deadline and has_ongoing:
+                    deadline = "2099-12-31"
+                    note = "잡코리아 수집 · 채용시 마감"
+                closed = _is_closed_text(raw_card_text)
                 jobs.append(
                     RawJob(
                         title=title,
                         url=job_url,
                         deadline=deadline,
-                        note="잡코리아 수집",
+                        note=note,
                         closed=closed,
                         extra_text=f"{org} {card_text}",
                         org_override=org,
@@ -719,6 +773,8 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
                         place_override=place,
                     )
                 )
+    if success_fetches == 0 and last_err is not None:
+        raise last_err
     return jobs
 
 
@@ -733,6 +789,8 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
     ]
     jobs: List[RawJob] = []
     seen_ids = set()
+    success_fetches = 0
+    last_err: Optional[Exception] = None
 
     for kw, pages in query_pages:
         for page in pages:
@@ -742,7 +800,9 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
             )
             try:
                 resp = fetch(url, timeout=14, retries=1)
-            except Exception:
+                success_fetches += 1
+            except Exception as e:
+                last_err = e
                 continue
 
             rows = re.findall(r'<ul[^>]+class="[^"]*c_row[^"]*"[^>]*>.*?</ul>', resp.text, re.S | re.I)
@@ -763,7 +823,8 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
                 job_url = m_url.group(1)
 
                 m_org = re.search(r'class="[^"]*cpname[^"]*"[^>]*>(.*?)</', row, re.S | re.I)
-                m_title = re.search(r'href="' + re.escape(job_url) + r'"[^>]*>(.*?)</a>', row, re.S | re.I)
+                # Note: Incruit anchors often append &src=etc*search after job=NNNNN
+                m_title = re.search(r'<a[^>]+href="' + re.escape(job_url) + r'[^"]*"[^>]*>(.*?)</a>', row, re.S | re.I)
                 row_text = _clean_text(row)
                 org = _clean_text(m_org.group(1)) if m_org else ""
                 title = _clean_text(m_title.group(1)) if m_title else ""
@@ -784,7 +845,7 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
                 if not deadline and ("채용시" in row_text or "상시" in row_text):
                     deadline = "2099-12-31"
                     note = "인크루트 수집 · 채용시 마감"
-                closed = "마감" in row_text and "채용시" not in row_text and "상시" not in row_text
+                closed = _is_closed_text(row_text)
                 jobs.append(
                     RawJob(
                         title=title,
@@ -799,6 +860,8 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
                         place_override=place,
                     )
                 )
+    if success_fetches == 0 and last_err is not None:
+        raise last_err
     return jobs
 
 
@@ -815,16 +878,26 @@ def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool]:
         return None, None, False
 
     raw = resp.text
-    # 1. Schema.org JSON-LD validThrough (JobKorea & Incruit detail pages!)
+    clean = _clean_text(raw)
+
+    # 1. Check explicit closed markers FIRST (prevents expired old postings slipping through)
+    if re.search(r"접수가\s*마감되었|마감된\s*(?:채용)?공고|채용이\s*마감|지원이\s*마감되었|공고가\s*마감", clean):
+        return None, None, True
+
+    # 2. Schema.org JSON-LD validThrough (JobKorea & Incruit detail pages)
     m_vt = re.search(r'"validThrough"\s*:\s*"(20\d{2}-\d{2}-\d{2})', raw)
     if m_vt:
         dl = m_vt.group(1)
-        if dl >= "2090-01-01":
+        try:
+            days_ahead = (dt.date.fromisoformat(dl) - dt.datetime.now(KST).date()).days
+        except ValueError:
+            days_ahead = 0
+        # JobKorea sets validThrough to +1 year for '채용시 마감' postings; >180 days -> 상시/채용시
+        if dl >= "2090-01-01" or days_ahead > 180:
             return "2099-12-31", "채용시 마감", False
         return dl, None, False
 
-    clean = _clean_text(raw)
-    # 2. Explicit 마감일 / 접수기간 date extraction
+    # 3. Explicit 마감일 / 접수기간 date extraction
     m_dl = re.search(r"(?:마감일|접수마감|지원마감|모집마감)\s*[:：]?\s*(20\d{2}[.\-/년]\s*\d{1,2}[.\-/월]\s*\d{1,2})", clean)
     if m_dl:
         dl = parse_date_str(m_dl.group(1))
@@ -837,13 +910,9 @@ def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool]:
         if dl:
             return dl, None, False
 
-    # 3. Ongoing / until-filled markers
-    if re.search(r"채용\s*시\s*마감|채용\s*시\s*까지|상시\s*채용|수시\s*모집", clean):
+    # 4. Ongoing / until-filled markers (narrow window near 접수/마감 keywords to avoid sidebar hits)
+    if re.search(r"(?:마감일|접수기간|모집기간).{0,30}(?:채용\s*시\s*마감|채용\s*시\s*까지|상시\s*채용)", clean):
         return "2099-12-31", "채용시 마감", False
-
-    # 4. Closed marker
-    if re.search(r"접수가\s*마감되었|마감된\s*공고|채용이\s*마감", clean):
-        return None, None, True
 
     return None, None, False
 

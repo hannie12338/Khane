@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "전국 제5기 상급종합병원 47개소 전체 + 주요 2차 대학병원 24개소 (총 71개소) 채용 포털 마스터 목록",
+    "description": "전국 제5기 상급종합병원 47개소 전체 + 주요 2차 대학병원 28개소 + 공공·의료원 + 전국 일반 종합병원 통합 (총 86개 모니터링 대상)",
     "tertiary_count": 47
   },
   "portals": [
@@ -219,10 +219,10 @@
       "site_url": "https://paik.recruiter.co.kr/",
       "default_hospital": "인제대학교 부산백병원",
       "hospitals": [
-        {"name": "인제대학교 부산백병원", "tier": "상급종합", "region": "부산", "place": "부산 부산진구", "match": ["부산백"]},
-        {"name": "인제대학교 상계백병원", "tier": "2차대학", "region": "서울", "place": "서울 노원구", "match": ["상계백"]},
-        {"name": "인제대학교 일산백병원", "tier": "2차대학", "region": "경기", "place": "경기 고양시", "match": ["일산백"]},
-        {"name": "인제대학교 해운대백병원", "tier": "2차대학", "region": "부산", "place": "부산 해운대구", "match": ["해운대백"]}
+        {"name": "인제대학교 부산백병원", "tier": "상급종합", "region": "부산", "place": "부산 부산진구", "match": ["부산백", "[부산]", "(부산)"]},
+        {"name": "인제대학교 상계백병원", "tier": "2차대학", "region": "서울", "place": "서울 노원구", "match": ["상계백", "상계"]},
+        {"name": "인제대학교 일산백병원", "tier": "2차대학", "region": "경기", "place": "경기 고양시", "match": ["일산백", "일산"]},
+        {"name": "인제대학교 해운대백병원", "tier": "2차대학", "region": "부산", "place": "부산 해운대구", "match": ["해운대백", "해운대"]}
       ]
     },
     {
@@ -232,7 +232,8 @@
       "site_url": "https://gnuh.recruiter.co.kr/career/home",
       "default_hospital": "경상국립대학교병원",
       "hospitals": [
-        {"name": "경상국립대학교병원", "tier": "상급종합", "region": "경남", "place": "경남 진주시", "match": []}
+        {"name": "경상국립대학교병원", "tier": "상급종합", "region": "경남", "place": "경남 진주시", "match": ["본원", "진주"]},
+        {"name": "창원경상국립대학교병원", "tier": "2차대학", "region": "경남", "place": "경남 창원시", "match": ["창원"]}
       ]
     },
     {
@@ -329,7 +330,7 @@
       "default_hospital": "이대목동병원",
       "hospitals": [
         {"name": "이대목동병원", "tier": "상급종합", "region": "서울", "place": "서울 양천구", "match": ["목동"]},
-        {"name": "이대서울병원", "tier": "2차대학", "region": "서울", "place": "서울 강서구", "match": ["서울병원", "이대서울", "마곡"]}
+        {"name": "이대서울병원", "tier": "2차대학", "region": "서울", "place": "서울 강서구", "match": ["이대서울", "서울병원", "마곡", "[서울]", "(서울)"]}
       ]
     },
     {
@@ -340,10 +341,10 @@
       "default_hospital": "한림대학교성심병원",
       "hospitals": [
         {"name": "한림대학교성심병원", "tier": "상급종합", "region": "경기", "place": "경기 안양시", "match": ["평촌", "한림대학교성심"]},
-        {"name": "한림대학교강남성심병원", "tier": "2차대학", "region": "서울", "place": "서울 영등포구", "match": ["강남성심"]},
-        {"name": "한림대학교동탄성심병원", "tier": "2차대학", "region": "경기", "place": "경기 화성시", "match": ["동탄"]},
-        {"name": "한림대학교한강성심병원", "tier": "2차대학", "region": "서울", "place": "서울 영등포구", "match": ["한강성심"]},
-        {"name": "한림대학교춘천성심병원", "tier": "2차대학", "region": "강원", "place": "강원 춘천시", "match": ["춘천"]}
+        {"name": "한림대학교강남성심병원", "tier": "2차대학", "region": "서울", "place": "서울 영등포구", "match": ["강남성심", "강남"]},
+        {"name": "한림대학교동탄성심병원", "tier": "2차대학", "region": "경기", "place": "경기 화성시", "match": ["동탄성심", "동탄"]},
+        {"name": "한림대학교한강성심병원", "tier": "2차대학", "region": "서울", "place": "서울 영등포구", "match": ["한강성심", "한강"]},
+        {"name": "한림대학교춘천성심병원", "tier": "2차대학", "region": "강원", "place": "강원 춘천시", "match": ["춘천성심", "춘천"]}
       ]
     },
     {
@@ -487,6 +488,46 @@
       "default_hospital": "건국대학교 충주병원",
       "hospitals": [
         {"name": "건국대학교 충주병원", "tier": "2차대학", "region": "충북", "place": "충북 충주시", "match": []}
+      ]
+    },
+    {
+      "id": "jejunuh",
+      "adapter": "recruiter",
+      "host": "jejunuh.recruiter.co.kr",
+      "site_url": "https://jejunuh.recruiter.co.kr/",
+      "default_hospital": "제주대학교병원",
+      "hospitals": [
+        {"name": "제주대학교병원", "tier": "2차대학", "region": "제주", "place": "제주 제주시", "match": []}
+      ]
+    },
+    {
+      "id": "brmh",
+      "adapter": "recruiter",
+      "host": "brmh.recruiter.co.kr",
+      "site_url": "https://brmh.recruiter.co.kr/",
+      "default_hospital": "서울특별시 보라매병원",
+      "hospitals": [
+        {"name": "서울특별시 보라매병원", "tier": "2차대학", "region": "서울", "place": "서울 동작구", "match": []}
+      ]
+    },
+    {
+      "id": "khnmc",
+      "adapter": "generic_html",
+      "list_url": "https://recruit.incruit.com/khnmc/job/",
+      "site_url": "https://recruit.incruit.com/khnmc/job/",
+      "default_hospital": "강동경희대학교병원",
+      "hospitals": [
+        {"name": "강동경희대학교병원", "tier": "2차대학", "region": "서울", "place": "서울 강동구", "match": []}
+      ]
+    },
+    {
+      "id": "dirams",
+      "adapter": "recruiter",
+      "host": "diramsjob.recruiter.co.kr",
+      "site_url": "https://diramsjob.recruiter.co.kr/",
+      "default_hospital": "동남권원자력의학원",
+      "hospitals": [
+        {"name": "동남권원자력의학원", "tier": "공공·의료원", "region": "부산", "place": "부산 기장군", "match": []}
       ]
     },
     {

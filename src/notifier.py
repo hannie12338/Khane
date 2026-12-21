@@ -63,16 +63,22 @@ class TelegramNotifier:
         emp = html.escape(job.get("type", ""))
         sub = html.escape(job.get("sub", ""))
         place = html.escape(job.get("place") or job.get("region") or "")
-        deadline = job.get("deadline") or "공고 확인"
-        left = days_left(job.get("deadline"))
-        if left is None:
-            dday_str = ""
-        elif left == 0:
-            dday_str = " (오늘 마감!)"
-        elif left > 0:
-            dday_str = f" (D-{left})"
+        deadline = job.get("deadline") or ""
+        if deadline >= "2090-01-01":
+            dl_display = "상시채용 (채용시 마감)"
+        elif not deadline:
+            dl_display = "공고 확인"
         else:
-            dday_str = " (마감)"
+            left = days_left(deadline)
+            if left is None:
+                dday_str = ""
+            elif left == 0:
+                dday_str = " (오늘 마감!)"
+            elif left > 0:
+                dday_str = f" (D-{left})"
+            else:
+                dday_str = " (마감)"
+            dl_display = f"{deadline}{dday_str}"
 
         tags = f"#{dept}"
         if emp:
@@ -85,7 +91,7 @@ class TelegramNotifier:
             f"🏥 <b>{org}</b> ({place})",
             f"📌 {field}",
             f"🏷 {tags}",
-            f"📅 마감: <b>{html.escape(deadline)}{dday_str}</b>",
+            f"📅 마감: <b>{html.escape(dl_display)}</b>",
         ]
         if job.get("note"):
             lines.append(f"📝 {html.escape(job['note'])}")
@@ -112,7 +118,8 @@ class TelegramNotifier:
         if jobs:
             lines.append("\n<b>[현재 접수 중 주요 공고]</b>")
             for j in jobs[:8]:
-                dl = j.get("deadline") or "상시"
+                raw_dl = j.get("deadline") or ""
+                dl = "상시" if raw_dl >= "2090-01-01" else (raw_dl or "확인")
                 lines.append(f"• {html.escape(j['org'])} — {html.escape(j['field'][:40])} (~{dl})")
             if len(jobs) > 8:
                 lines.append(f"… 외 {len(jobs) - 8}건")
@@ -150,7 +157,15 @@ class TelegramNotifier:
         ok_hospitals: int,
         failed_hospitals: int,
     ) -> bool:
-        soon = [j for j in open_jobs if (days_left(j.get("deadline")) or 99) <= 3]
+        soon = []
+        for j in open_jobs:
+            raw_dl = j.get("deadline") or ""
+            if raw_dl >= "2090-01-01":
+                continue
+            lf = days_left(raw_dl)
+            if lf is not None and 0 <= lf <= 3:
+                soon.append((lf, j))
+        soon.sort(key=lambda x: x[0])
         lines = [
             "☀️ <b>[일일 방사선사 채용 현황 요약]</b>",
             f"• 병원 모니터링: 정상 <b>{ok_hospitals}</b> / 오류 <b>{failed_hospitals}</b> (총 {total_hospitals}개)",
@@ -159,8 +174,7 @@ class TelegramNotifier:
         ]
         if soon:
             lines.append("\n<b>[⏰ 마감 임박 공고]</b>")
-            for j in soon[:8]:
-                left = days_left(j.get("deadline"))
+            for left, j in soon[:8]:
                 badge = "오늘 마감" if left == 0 else f"D-{left}"
                 lines.append(f"• [{badge}] <b>{html.escape(j['org'])}</b> — {html.escape(j['field'][:38])}")
         buttons = [[{"text": "📊 전체 현황판 열기", "url": self.dashboard_url}]] if self.dashboard_url else None

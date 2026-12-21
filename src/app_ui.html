@@ -7,80 +7,111 @@
 <title>방사선사 채용 트래커</title>
 <style>
   :root{
-    --bg:#f6f7f9;
+    --bg:#f2f4f8;
+    --bg-glow:radial-gradient(ellipse 85% 260px at 50% -40px, rgba(37,99,235,0.06), transparent 72%);
     --card:#ffffff;
-    --surface-2:#f0f2f5;
-    --surface-subtle:#fafbfc;
-    --row-hover:#f8f9fb;
+    --surface-2:#eef1f6;
+    --surface-subtle:#f8f9fc;
+    --row-hover:rgba(37,99,235,0.036);
     --input-bg:#ffffff;
-    --chrome-bg:rgba(255,255,255,0.84);
+    --chrome-bg:rgba(255,255,255,0.82);
 
     --ink:#0f172a;
     --ink-2:#334155;
     --muted:#475569;
     --faint:#64748b;
 
-    --line:rgba(15,23,42,0.11);
-    --line-strong:rgba(15,23,42,0.20);
+    --line:rgba(15,23,42,0.095);
+    --line-strong:rgba(15,23,42,0.18);
 
     --accent:#2563eb;
     --accent-hover:#1d4ed8;
     --accent-soft:rgba(37,99,235,0.09);
-    --accent-line:rgba(37,99,235,0.22);
+    --accent-wash:linear-gradient(135deg, rgba(37,99,235,0.078) 0%, rgba(37,99,235,0.015) 65%, transparent 100%);
+    --accent-line:rgba(37,99,235,0.25);
 
-    --ok:#12804a;
-    --ok-soft:rgba(18,128,74,0.10);
+    --ok:#0f8a53;
+    --ok-soft:rgba(15,138,83,0.10);
+    --ok-line:rgba(15,138,83,0.24);
+
     --warn:#d92d20;
-    --warn-soft:rgba(217,45,32,0.09);
-    --warn-line:rgba(217,45,32,0.24);
+    --warn-soft:rgba(217,45,32,0.10);
+    --warn-wash:linear-gradient(135deg, rgba(217,45,32,0.078) 0%, rgba(217,45,32,0.015) 65%, transparent 100%);
+    --warn-line:rgba(217,45,32,0.28);
+
     --amber:#b45309;
     --amber-soft:rgba(180,83,9,0.10);
+    --amber-line:rgba(180,83,9,0.25);
 
-    --r-sm:6px;
-    --r-md:8px;
-    --r-lg:12px;
-    --shadow-sm:0 1px 2px rgba(17,19,24,0.04);
-    --shadow-pop:0 10px 30px rgba(17,19,24,0.14);
+    /* Calm 4-Tier Editorial Mineral Palette */
+    --t1:#1d4ed8; --t1-bg:rgba(37,99,235,0.058); --t1-pill:rgba(37,99,235,0.11); --t1-line:rgba(37,99,235,0.24);
+    --t2:#0f766e; --t2-bg:rgba(15,118,110,0.055); --t2-pill:rgba(15,118,110,0.11); --t2-line:rgba(15,118,110,0.24);
+    --t3:#4338ca; --t3-bg:rgba(67,56,202,0.050); --t3-pill:rgba(67,56,202,0.10); --t3-line:rgba(67,56,202,0.22);
+    --t4:#6b5f52; --t4-bg:rgba(120,108,94,0.058); --t4-pill:rgba(120,108,94,0.11); --t4-line:rgba(120,108,94,0.22);
+
+    --r-sm:6px; --r-md:9px; --r-lg:13px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,0.05), 0 1px 1px rgba(15,23,42,0.03);
+    --shadow-card:0 1px 2px rgba(15,23,42,0.045), 0 6px 18px -6px rgba(15,23,42,0.075);
+    --shadow-hover:0 2px 4px rgba(15,23,42,0.055), 0 10px 24px -6px rgba(15,23,42,0.11);
+    --shadow-btn:0 1px 1px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.85);
+    --shadow-primary:0 1px 2px rgba(29,78,216,0.34), inset 0 1px 0 rgba(255,255,255,0.22);
+    --shadow-pop:0 12px 32px rgba(15,23,42,0.18);
     --toast-bg:#181a1f;
     --toast-ink:#f2f4f7;
-    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23687282' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   }
 
   :root[data-theme="dark"]{
-    --bg:#0c0d10;
-    --card:#14161a;
-    --surface-2:#1c1f26;
-    --surface-subtle:#111317;
-    --row-hover:#191c22;
-    --input-bg:#101216;
-    --chrome-bg:rgba(12,13,16,0.84);
+    --bg:#0b0d12;
+    --bg-glow:radial-gradient(ellipse 80% 240px at 50% -40px, rgba(77,141,255,0.095), transparent 72%);
+    --card:#13161d;
+    --surface-2:#1b1f29;
+    --surface-subtle:#101319;
+    --row-hover:rgba(96,165,250,0.068);
+    --input-bg:#0f1218;
+    --chrome-bg:rgba(13,16,22,0.84);
 
     --ink:#f4f6fa;
     --ink-2:#d5dbe6;
     --muted:#a5b0c2;
-    --faint:#8591a6;
+    --faint:#7d8a9f;
 
-    --line:rgba(255,255,255,0.11);
-    --line-strong:rgba(255,255,255,0.20);
+    --line:rgba(255,255,255,0.095);
+    --line-strong:rgba(255,255,255,0.18);
 
     --accent:#4d8dff;
     --accent-hover:#6ba1ff;
-    --accent-soft:rgba(77,141,255,0.14);
-    --accent-line:rgba(77,141,255,0.30);
+    --accent-soft:rgba(77,141,255,0.15);
+    --accent-wash:linear-gradient(135deg, rgba(77,141,255,0.13) 0%, rgba(77,141,255,0.03) 65%, transparent 100%);
+    --accent-line:rgba(77,141,255,0.32);
 
     --ok:#34d399;
-    --ok-soft:rgba(52,211,153,0.12);
-    --warn:#f87171;
-    --warn-soft:rgba(248,113,113,0.13);
-    --warn-line:rgba(248,113,113,0.28);
-    --amber:#fbbf24;
-    --amber-soft:rgba(251,191,36,0.12);
+    --ok-soft:rgba(52,211,153,0.13);
+    --ok-line:rgba(52,211,153,0.30);
 
-    --shadow-sm:0 1px 2px rgba(0,0,0,0.35);
-    --shadow-pop:0 12px 32px rgba(0,0,0,0.55);
+    --warn:#f87171;
+    --warn-soft:rgba(248,113,113,0.14);
+    --warn-wash:linear-gradient(135deg, rgba(248,113,113,0.13) 0%, rgba(248,113,113,0.025) 65%, transparent 100%);
+    --warn-line:rgba(248,113,113,0.32);
+
+    --amber:#fbbf24;
+    --amber-soft:rgba(251,191,36,0.13);
+    --amber-line:rgba(251,191,36,0.28);
+
+    --t1:#60a5fa; --t1-bg:rgba(59,130,246,0.10); --t1-pill:rgba(59,130,246,0.18); --t1-line:rgba(96,165,250,0.30);
+    --t2:#2dd4bf; --t2-bg:rgba(45,212,191,0.088); --t2-pill:rgba(45,212,191,0.16); --t2-line:rgba(45,212,191,0.28);
+    --t3:#818cf8; --t3-bg:rgba(129,140,248,0.09); --t3-pill:rgba(129,140,248,0.17); --t3-line:rgba(129,140,248,0.28);
+    --t4:#b8afa6; --t4-bg:rgba(184,175,166,0.075); --t4-pill:rgba(184,175,166,0.14); --t4-line:rgba(184,175,166,0.24);
+
+    --shadow-sm:0 1px 2px rgba(0,0,0,0.40);
+    --shadow-card:0 1px 2px rgba(0,0,0,0.45), 0 8px 22px -6px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+    --shadow-hover:0 4px 10px rgba(0,0,0,0.50), 0 12px 28px -6px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
+    --shadow-btn:0 1px 2px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    --shadow-primary:0 1px 3px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.18);
+    --shadow-pop:0 14px 36px rgba(0,0,0,0.60);
     --toast-bg:#f2f4f7;
     --toast-ink:#111318;
-    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a93a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a5b0c2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   }
 
   *{box-sizing:border-box}
@@ -88,200 +119,262 @@
   html.font-large body{zoom:1.1}
   body{
     margin:0;
-    background:var(--bg);
+    background-color:var(--bg);
+    background-image:var(--bg-glow);
+    background-repeat:no-repeat;
     color:var(--ink);
     font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    line-height:1.58;
+    line-height:1.56;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
     word-break:keep-all;
     overflow-wrap:anywhere;
-    transition:background .15s ease, color .15s ease;
+    transition:background-color .15s ease, color .15s ease;
   }
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  .narrow{max-width:740px;margin:0 auto}
+  .wrap{max-width:1136px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:756px;margin:0 auto}
 
-  /* Sticky macOS-style top bar */
+  /* Sticky macOS Topbar */
   .topbar{
-    position:sticky;top:0;z-index:40;
-    height:56px;
+    position:sticky;top:0;z-index:40;height:58px;
     background:var(--chrome-bg);
     backdrop-filter:saturate(180%) blur(14px);
     -webkit-backdrop-filter:saturate(180%) blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .topbar-inner{
-    height:100%;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-  }
+  .topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .brand-mark{width:24px;height:24px;flex:none;border-radius:6px;display:block}
-  .brand h1{margin:0;font-size:15px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
-  .brand-sep{color:var(--faint);font-size:13px}
-  .brand-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-mark{
+    width:27px;height:27px;flex:none;border-radius:7px;display:block;
+    box-shadow:0 2px 6px rgba(29,78,216,0.26), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .brand h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-0.025em;white-space:nowrap}
+  .brand-sub{
+    font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+    background:var(--surface-2);border:1px solid var(--line);
+    padding:3px 10px;border-radius:999px;white-space:nowrap;
+  }
   .head-actions{display:flex;align-items:center;gap:8px;flex:none}
 
-  /* Buttons */
+  /* Tactile Buttons */
   .btn{
-    height:32px;padding:0 12px;border-radius:var(--r-md);
+    height:33px;padding:0 13px;border-radius:var(--r-md);
     border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
     font:inherit;font-size:13px;font-weight:500;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    white-space:nowrap;transition:background .12s, border-color .12s, color .12s;
+    white-space:nowrap;box-shadow:var(--shadow-btn);
+    transition:background .12s, border-color .12s, color .12s, transform .1s, box-shadow .12s;
   }
-  .btn:hover{background:var(--surface-2)}
+  .btn:hover{background:var(--surface-2);border-color:var(--line-strong)}
+  .btn:active:not(:disabled){transform:translateY(0.5px)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-  .btn.subtle{background:transparent;border-color:transparent;color:var(--muted)}
+  .btn.primary{
+    background:linear-gradient(180deg, var(--accent) 0%, var(--accent-hover) 100%);
+    border-color:var(--accent-hover);color:#fff;font-weight:600;box-shadow:var(--shadow-primary);
+  }
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.subtle{background:transparent;border-color:transparent;color:var(--muted);box-shadow:none}
   .btn.subtle:hover{background:var(--surface-2);color:var(--ink)}
-  .btn.danger-ghost{background:transparent;border-color:var(--line-strong);color:var(--warn)}
+  .btn.danger-ghost{background:transparent;border-color:var(--line-strong);color:var(--warn);box-shadow:none}
   .btn.danger-ghost:hover{background:var(--warn-soft);border-color:var(--warn-line)}
   .btn.sm{height:28px;padding:0 10px;font-size:12px;border-radius:var(--r-sm)}
   .btn svg{width:14px;height:14px;flex:none}
   .spin{animation:spin .85s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  /* Semantic 6px status dots */
+  /* Semantic 6px dots */
   .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none;background:var(--faint)}
   .dot.ok{background:var(--ok)}
   .dot.err{background:var(--warn)}
   .dot.accent{background:var(--accent)}
+  .dot.amber{background:var(--amber)}
   .dot.muted{background:var(--faint)}
 
-  /* Underline Tabs */
+  /* Accent-Anchored Underline Tabs */
   .tabbar{
-    background:var(--card);
-    border-bottom:1px solid var(--line);
+    background:var(--card);border-bottom:1px solid var(--line);
+    box-shadow:0 1px 3px rgba(15,23,42,0.025);
   }
-  .tabs{display:flex;gap:2px;margin:0;padding:0}
+  .tabs{display:flex;gap:4px;margin:0;padding:0}
   .tabs button{
     position:relative;border:none;background:transparent;color:var(--muted);
     padding:12px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
-    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-    transition:color .12s;
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:color .12s;
   }
   .tabs button:hover{color:var(--ink)}
-  .tabs button[aria-selected="true"]{color:var(--ink);font-weight:600}
+  .tabs button[aria-selected="true"]{color:var(--accent);font-weight:650}
   .tabs button[aria-selected="true"]::after{
-    content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;
-    background:var(--ink);border-radius:2px 2px 0 0;
+    content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2.5px;
+    background:var(--accent);border-radius:3px 3px 0 0;
   }
   .tabs .badge{
-    font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;
-    padding:1px 6px;border-radius:999px;background:var(--surface-2);color:var(--muted);
+    font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;
+    padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);
   }
-  .tabs button[aria-selected="true"] .badge{color:var(--ink-2)}
+  .tabs button[aria-selected="true"] .badge:not(.err){background:var(--accent-soft);color:var(--accent)}
   .tabs .badge.err{background:var(--warn-soft);color:var(--warn)}
 
-  main{padding:18px 0 48px}
+  main{padding:18px 0 52px}
 
-  /* Unified 4-cell status strip */
+  /* Upgraded 4-Cell KPI Strip with Icon-Wells & Focal Hierarchy */
   .strip{
     display:grid;grid-template-columns:repeat(4,1fr);
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:18px;
+    box-shadow:var(--shadow-card);overflow:hidden;margin-bottom:18px;
   }
   .strip-cell{
-    padding:13px 16px;min-width:0;
-    border-right:1px solid var(--line);
-    transition:background .12s;
+    position:relative;padding:15px 18px;min-width:0;
+    border-right:1px solid var(--line);transition:background .15s ease;
   }
   .strip-cell:last-child{border-right:none}
+  .strip-cell.primary{background:var(--accent-wash);box-shadow:inset 0 2px 0 var(--accent)}
+  .strip-cell.err, .strip-cell.urgent{background:var(--warn-wash);box-shadow:inset 0 2px 0 var(--warn)}
   .strip-cell.clickable{cursor:pointer}
   .strip-cell.clickable:hover{background:var(--row-hover)}
-  .strip-label{
-    font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:4px;
+  .strip-cell.clickable::after{
+    content:"";position:absolute;right:14px;top:18px;width:6px;height:6px;
+    border-right:1.5px solid var(--faint);border-top:1.5px solid var(--faint);
+    transform:rotate(45deg);opacity:.55;transition:transform .14s, opacity .14s, border-color .14s;
   }
-  .strip-val{
-    font-size:18px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;
-    color:var(--ink);line-height:1.25;
-  }
-  .strip-sub{font-size:11.5px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .strip-cell.err .strip-val{color:var(--warn)}
-  .strip-cell.err .strip-sub{color:var(--warn)}
+  .strip-cell.clickable:hover::after{opacity:1;transform:translateX(2px) rotate(45deg);border-color:var(--accent)}
 
-  /* Compact department filter strip */
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .strip-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .kpi-icon{
+    width:26px;height:26px;border-radius:7px;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+  }
+  .kpi-icon svg{width:14px;height:14px}
+  .kpi-icon.accent{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  .kpi-icon.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+  .kpi-icon.err{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+
+  .strip-label{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .strip-val{
+    font-size:23px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;
+    color:var(--ink);line-height:1.18;
+  }
+  .strip-cell.primary .strip-val{color:var(--accent)}
+  .strip-cell.err .strip-val, .strip-cell.urgent .strip-val{color:var(--warn)}
+  .strip-sub{font-size:12px;color:var(--faint);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .strip-sub.soon-alert{color:var(--warn);font-weight:600}
+
+  /* Refined Pill Department Filter Chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
   .chip{
-    height:30px;padding:0 11px;border-radius:7px;
+    height:31px;padding:0 12px;border-radius:999px;
     border:1px solid var(--line);background:var(--card);color:var(--ink-2);
     font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;user-select:none;
-    display:inline-flex;align-items:center;gap:5px;transition:all .12s;
+    display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);
+    transition:all .12s ease;
   }
-  .chip:hover{border-color:var(--line-strong);color:var(--ink)}
+  .chip:hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-0.5px)}
   .chip[aria-pressed="true"], .chip.active{
     background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:600;
+    box-shadow:0 2px 6px rgba(15,23,42,0.16);
   }
-  .chip .n{font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums}
+  .chip .n{
+    font-size:11px;padding:0 6px;border-radius:999px;font-variant-numeric:tabular-nums;
+    background:var(--surface-2);color:var(--muted);
+  }
+  .chip[aria-pressed="true"] .n, .chip.active .n{background:rgba(255,255,255,0.18);color:inherit}
 
-  /* Borderless toolbar directly over table */
-  .controls{
-    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-    margin:0 0 12px;padding:0;
-  }
+  /* Controls */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 13px}
   .search-wrap{position:relative;flex:1 1 240px;min-width:180px}
   .search-wrap svg{
-    position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    position:absolute;left:11px;top:50%;transform:translateY(-50%);
     width:14px;height:14px;color:var(--faint);pointer-events:none;
   }
-  .search-wrap input{width:100%;padding-left:32px}
+  .search-wrap input{width:100%;padding-left:33px}
   .input, .controls input[type=search], .controls select{
-    height:34px;padding:0 10px;border:1px solid var(--line-strong);border-radius:var(--r-md);
+    height:35px;padding:0 11px;border:1px solid var(--line-strong);border-radius:var(--r-md);
     background:var(--input-bg);color:var(--ink);font:inherit;font-size:13px;
+    transition:border-color .12s, box-shadow .12s;
+  }
+  .input:focus, .controls input[type=search]:focus, .controls select:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);
   }
   .input{width:100%}
   select.input, .controls select{
-    appearance:none;-webkit-appearance:none;
-    padding-right:28px;
+    appearance:none;-webkit-appearance:none;padding-right:28px;
     background-image:var(--chev);background-repeat:no-repeat;background-position:right 9px center;
     cursor:pointer;
   }
-  .chk-inline{
-    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
-    cursor:pointer;user-select:none;padding:0 4px;
-  }
+  .chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;padding:0 4px}
 
-  /* Crisp Job Table */
+  /* Tactile Job Table + 4-Tier Editorial Headers */
   .table-shell{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    box-shadow:var(--shadow-sm);overflow:hidden;
+    box-shadow:var(--shadow-card);overflow:hidden;
   }
   table{width:100%;border-collapse:collapse;table-layout:fixed}
   th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{
-    background:var(--surface-subtle);font-size:12.5px;font-weight:600;color:var(--muted);
-    letter-spacing:0.01em;padding-top:11px;padding-bottom:11px;
+    background:var(--surface-subtle);font-size:12px;font-weight:600;color:var(--faint);
+    letter-spacing:0.02em;padding-top:10px;padding-bottom:10px;
   }
   tbody tr:last-child td{border-bottom:none}
+  tbody tr.job-row td{transition:background .12s ease, box-shadow .12s ease}
   tbody tr.job-row:hover td{background:var(--row-hover)}
-  tbody tr.is-closed td{opacity:.58}
+  tbody tr.job-row:hover td:first-child{box-shadow:inset 2.5px 0 0 var(--accent)}
+  tbody tr.job-row.is-today td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+  tbody tr.job-row.is-today:hover td{background:rgba(217,45,32,0.038)}
+  tbody tr.is-closed td{opacity:.56}
 
-  /* Inline Tier Group Divider Row */
+  /* 4-Tier Editorial Group Dividers */
   tr.tier-group td{
-    background:var(--surface-2);
-    padding:9px 16px;
+    padding:10px 16px;
     border-top:1px solid var(--line-strong);
     border-bottom:1px solid var(--line);
   }
   tbody tr.tier-group:first-child td{border-top:none}
-  .tg-inner{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2)}
-  .tg-inner.t3{color:var(--ink)}
-  .tg-count{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+  tr.tier-group.t1 td{background:var(--t1-bg);box-shadow:inset 3.5px 0 0 var(--t1)}
+  tr.tier-group.t2 td{background:var(--t2-bg);box-shadow:inset 3.5px 0 0 var(--t2)}
+  tr.tier-group.t3 td{background:var(--t3-bg);box-shadow:inset 3.5px 0 0 var(--t3)}
+  tr.tier-group.t4 td{background:var(--t4-bg);box-shadow:inset 3.5px 0 0 var(--t4)}
+
+  .tg-inner{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:-0.01em}
+  .tg-dot{width:7px;height:7px;border-radius:50%;flex:none}
+  tr.tier-group.t1 .tg-dot{background:var(--t1)} tr.tier-group.t1 .tg-title{color:var(--t1)}
+  tr.tier-group.t2 .tg-dot{background:var(--t2)} tr.tier-group.t2 .tg-title{color:var(--t2)}
+  tr.tier-group.t3 .tg-dot{background:var(--t3)} tr.tier-group.t3 .tg-title{color:var(--t3)}
+  tr.tier-group.t4 .tg-dot{background:var(--t4)} tr.tier-group.t4 .tg-title{color:var(--t4)}
+
+  .tg-count{
+    font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;
+    padding:1px 8px;border-radius:999px;
+  }
+  tr.tier-group.t1 .tg-count{background:var(--t1-pill);color:var(--t1)}
+  tr.tier-group.t2 .tg-count{background:var(--t2-pill);color:var(--t2)}
+  tr.tier-group.t3 .tg-count{background:var(--t3-pill);color:var(--t3)}
+  tr.tier-group.t4 .tg-count{background:var(--t4-pill);color:var(--t4)}
+  .tg-desc{margin-left:auto;font-size:12px;font-weight:500;color:var(--faint)}
+
+  /* Matching Micro-Badges */
+  .tier-micro{
+    display:inline-flex;align-items:center;font-size:11.5px;font-weight:650;
+    padding:2px 7px;border-radius:5px;border:1px solid transparent;line-height:1.35;
+  }
+  .tier-micro.t1{background:var(--t1-pill);color:var(--t1);border-color:var(--t1-line)}
+  .tier-micro.t2{background:var(--t2-pill);color:var(--t2);border-color:var(--t2-line)}
+  .tier-micro.t3{background:var(--t3-pill);color:var(--t3);border-color:var(--t3-line)}
+  .tier-micro.t4{background:var(--t4-pill);color:var(--t4);border-color:var(--t4-line)}
 
   .org-name{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.4}
-  .org-sub{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .tier-micro{
-    font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;
-    background:var(--surface-2);color:var(--ink-2);
-  }
-  .tier-micro.t3{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .org-sub{margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
   .job-title{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+  .badge-new{
+    display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;
+    font-size:10px;font-weight:700;letter-spacing:0.04em;
+    padding:1px 6px;border-radius:999px;
+    background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);
+  }
   .job-meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .emp-reg{
-    font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;
+    font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px;
     border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);line-height:18px;
   }
   .job-note{font-size:12.5px;color:var(--faint);margin-top:4px;line-height:1.45}
@@ -290,96 +383,130 @@
   .dl-main{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap}
   .dl-sub{font-size:12px;color:var(--faint);margin-top:3px;font-variant-numeric:tabular-nums}
   .dday{
-    font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;font-variant-numeric:tabular-nums;
-    background:var(--surface-2);color:var(--ink);
+    font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+    font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--ink-2);
+    border:1px solid transparent;
   }
-  .dday.soon{background:var(--warn-soft);color:var(--warn)}
+  .dday.today{background:var(--warn);color:#fff;border-color:var(--warn);box-shadow:0 1px 3px rgba(217,45,32,0.34)}
+  .dday.soon{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+  .dday.muted{background:transparent;border-color:var(--line);color:var(--muted);font-weight:500}
   .dday.closed{color:var(--faint)}
-  .dday.muted{color:var(--muted);font-weight:600}
 
   .links{text-align:right;white-space:nowrap}
   .link-primary{
     display:inline-flex;align-items:center;gap:4px;
-    padding:5px 10px;border-radius:7px;font-size:13px;font-weight:600;
-    color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);background:var(--card);
-    transition:all .12s;
+    padding:5px 11px;border-radius:7px;font-size:12.5px;font-weight:600;
+    color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);
+    background:var(--card);box-shadow:var(--shadow-btn);transition:all .14s ease;
   }
-  .link-primary:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  tbody tr.job-row:hover .link-primary{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+  tbody tr.job-row:hover .link-primary:hover, .link-primary:hover{
+    background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow-primary);
+  }
   .link-sub{display:block;margin-top:5px;font-size:12px;color:var(--muted);text-decoration:none}
-  .link-sub:hover{color:var(--muted);text-decoration:underline}
+  .link-sub:hover{color:var(--accent);text-decoration:underline}
 
-  .empty{padding:44px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+  .empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
 
-  /* Hospital Status Grid */
-  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px}
+  /* Tactile Hospital Status Cards */
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
   .hcard{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:13px 15px;display:flex;flex-direction:column;gap:6px;
-    box-shadow:var(--shadow-sm);transition:border-color .12s;
+    padding:0;display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:var(--shadow-card);
+    transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
   }
-  .hcard:hover{border-color:var(--line-strong)}
-  .hcard.has-jobs{border-left:2.5px solid var(--accent)}
-  .hcard.is-err{border-color:var(--warn-line)}
-  .hcard.is-paused{opacity:.55;background:var(--surface-subtle)}
+  .hcard:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
+  .hcard-body{padding:14px 16px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .hcard.has-jobs{
+    border-color:var(--accent-line);
+    background:var(--accent-wash), var(--card);
+    box-shadow:inset 3px 0 0 var(--accent), var(--shadow-card);
+  }
+  .hcard.has-jobs:hover{box-shadow:inset 3px 0 0 var(--accent), var(--shadow-hover)}
+  .hcard.is-err{
+    border-color:var(--warn-line);
+    background:var(--warn-wash), var(--card);
+    box-shadow:inset 3px 0 0 var(--warn), var(--shadow-card);
+  }
+  .hcard.is-warn{
+    border-color:var(--amber-line);
+    box-shadow:inset 3px 0 0 var(--amber), var(--shadow-card);
+  }
+  .hcard.is-paused{opacity:.58;border-style:dashed;background:var(--surface-subtle);box-shadow:none}
+  .hcard.is-paused:hover{transform:none;box-shadow:none}
   .hcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-  .hcard h3{margin:0;font-size:13.5px;font-weight:600;color:var(--ink)}
-  .hcard-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
-  .hcard-jobs{font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:1px 7px;border-radius:999px}
-  .hcard-err{font-size:11.5px;color:var(--warn);background:var(--warn-soft);padding:5px 8px;border-radius:6px;word-break:break-all}
+  .hcard h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)}
+  .hcard-status{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .hcard-jobs{
+    font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);
+    padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;
+  }
+  .hcard-err{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:6px 9px;border-radius:6px;word-break:break-all}
   .hcard-foot{
-    margin-top:auto;padding-top:8px;border-top:1px solid var(--line);
+    margin-top:auto;padding:9px 16px;
+    background:var(--surface-subtle);border-top:1px solid var(--line);
     display:flex;justify-content:space-between;align-items:center;gap:8px;
   }
-  .hcard-foot a{font-size:12px;color:var(--muted);text-decoration:none;font-weight:500}
+  .hcard-foot a{font-size:12.5px;color:var(--muted);text-decoration:none;font-weight:600}
   .hcard-foot a:hover{color:var(--accent)}
 
-  /* macOS Inset Grouped Settings */
+  /* Crafted macOS Settings */
   .pref-section{margin-bottom:26px}
-  .pref-title{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 8px 4px;letter-spacing:-0.01em}
+  .pref-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;color:var(--ink-2);
+    margin:0 0 9px 2px;letter-spacing:-0.015em;
+  }
+  .pref-ico{
+    width:22px;height:22px;border-radius:6px;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);
+  }
+  .pref-ico svg{width:13px;height:13px}
   .pref-card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    box-shadow:var(--shadow-sm);overflow:hidden;
+    box-shadow:var(--shadow-card);overflow:hidden;
   }
   .pref-row{
     padding:14px 18px;border-bottom:1px solid var(--line);
     display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   }
   .pref-row:last-child{border-bottom:none}
+  .pref-row.foot{background:var(--surface-subtle)}
   .pref-row.stack{flex-direction:column;align-items:stretch;gap:10px}
   .pref-info{flex:1 1 240px;min-width:0}
   .pref-row.stack .pref-info{flex:0 0 auto}
   .pref-label{font-size:13.5px;font-weight:600;color:var(--ink)}
-  .pref-desc{font-size:12px;color:var(--muted);margin-top:2px}
+  .pref-desc{font-size:12.5px;color:var(--muted);margin-top:2px}
   .pref-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  [data-preset]:hover{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
 
-  /* Pill Checkboxes inside Settings */
-  .pill-check-group{display:flex;flex-wrap:wrap;gap:6px}
+  .pill-check-group{display:flex;flex-wrap:wrap;gap:7px}
   .pill-check{position:relative;display:inline-flex;align-items:center;cursor:pointer;user-select:none}
   .pill-check input{position:absolute;opacity:0;width:0;height:0}
   .pill-check span{
-    height:30px;padding:0 11px;border-radius:7px;font-size:12.5px;font-weight:500;
+    height:31px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:500;
     border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);
-    display:inline-flex;align-items:center;transition:all .12s;
+    display:inline-flex;align-items:center;box-shadow:var(--shadow-sm);transition:all .12s;
   }
   .pill-check input:checked + span{
-    background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:600;
+    background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:650;
   }
   .pill-check input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
 
-  /* macOS Toggle Switch */
   .switch{
     appearance:none;-webkit-appearance:none;position:relative;flex:none;
-    width:38px;height:22px;border-radius:999px;background:var(--line-strong);
+    width:40px;height:23px;border-radius:999px;background:var(--line-strong);
     cursor:pointer;transition:background .16s ease;margin:0;
   }
   .switch::after{
-    content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
-    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.22);transition:transform .16s ease;
+    content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.24);transition:transform .16s ease;
   }
   .switch:checked{background:var(--accent)}
-  .switch:checked::after{transform:translateX(16px)}
+  .switch:checked::after{transform:translateX(17px)}
 
-  /* macOS Segmented Theme Control */
   .seg{
     display:inline-flex;padding:3px;border-radius:9px;
     background:var(--surface-2);border:1px solid var(--line);
@@ -391,53 +518,51 @@
   }
   .seg button svg{width:13px;height:13px}
   .seg button:hover{color:var(--ink)}
-  .seg button[aria-pressed="true"]{
-    background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--shadow-sm);
-  }
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:650;box-shadow:var(--shadow-sm)}
 
   .form-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;width:100%}
   .field-sm{display:flex;flex-direction:column;gap:5px}
-  .field-sm label{font-size:12px;font-weight:600;color:var(--ink-2)}
-  .field-sm small{font-size:11.5px;color:var(--faint)}
+  .field-sm label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .field-sm small{font-size:12px;color:var(--faint)}
   .inline-input-row{display:flex;gap:8px;align-items:center}
 
   .status-box{
     font-size:12.5px;color:var(--ink-2);background:var(--surface-2);
-    border:1px solid var(--line);border-radius:var(--r-md);padding:9px 12px;
-    display:none;
+    border:1px solid var(--line);border-radius:var(--r-md);padding:9px 12px;display:none;
   }
-  .status-box.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+  .status-box.ok{color:var(--ok);background:var(--ok-soft);border-color:var(--ok-line)}
   .status-box.warn{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
 
   /* Guidelines */
   .guide-card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow-sm);
+    padding:20px 22px;margin-bottom:12px;box-shadow:var(--shadow-card);
   }
   .guide-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
   .step-num{
-    width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--ink);
+    width:24px;height:24px;border-radius:7px;
+    background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);
     font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;
     display:inline-flex;align-items:center;justify-content:center;flex:none;
   }
-  .guide-head h3{margin:0;font-size:14.5px;font-weight:600}
-  .guide-card p, .guide-card li{font-size:13.5px;color:var(--ink-2);margin:4px 0}
+  .guide-head h3{margin:0;font-size:14.5px;font-weight:700}
+  .guide-card p, .guide-card li{font-size:13.5px;color:var(--ink-2);margin:5px 0}
   .guide-card ol, .guide-card ul{margin:6px 0 0;padding-left:18px}
   .guide-note{
-    background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:14px 18px;font-size:13px;color:var(--ink-2);margin-bottom:12px;
+    background:var(--accent-soft);border:1px solid var(--accent-line);
+    border-left:3.5px solid var(--accent);border-radius:var(--r-lg);
+    padding:14px 18px;font-size:13px;color:var(--ink);margin-bottom:14px;
   }
   code{
     background:var(--surface-2);color:var(--ink);padding:1px 5px;border-radius:4px;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
   }
 
-  /* Inverted floating toast */
   .toast{
     position:fixed;bottom:20px;right:20px;z-index:999;
     background:var(--toast-bg);color:var(--toast-ink);
-    padding:10px 14px;border-radius:999px;font-size:13px;font-weight:500;
-    box-shadow:var(--shadow-pop);max-width:380px;
+    padding:10px 15px;border-radius:999px;font-size:13px;font-weight:500;
+    box-shadow:var(--shadow-pop);max-width:390px;
     display:inline-flex;align-items:center;gap:8px;
     opacity:0;transform:translateY(8px);transition:.18s ease;pointer-events:none;
   }
@@ -445,7 +570,7 @@
 
   [hidden]{display:none !important}
   @media (max-width:780px){
-    .brand-sep,.brand-sub{display:none}
+    .brand-sub,.tg-desc{display:none}
     .strip{grid-template-columns:repeat(2,1fr)}
     .strip-cell:nth-child(2){border-right:none}
     .strip-cell:nth-child(1),.strip-cell:nth-child(2){border-bottom:1px solid var(--line)}
@@ -453,7 +578,7 @@
     table,thead,tbody,tr,th,td{display:block;width:100%}
     thead{display:none}
     tr.tier-group td{border-radius:var(--r-md);margin:10px 0 6px;border:1px solid var(--line)}
-    tr.job-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:8px;padding:6px 0}
+    tr.job-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:9px;padding:7px 0;box-shadow:var(--shadow-card)}
     tr.job-row td{border:none;padding:4px 14px}
     .links{text-align:left;padding-top:6px}
   }
@@ -470,13 +595,12 @@
         <circle cx="49" cy="15" r="5.5" fill="#f5c542"/>
       </svg>
       <h1>방사선사 채용 트래커</h1>
-      <span class="brand-sep">/</span>
-      <span class="brand-sub" id="topMeta">전국 상급종합 · 대학 · 공공 · 종합병원</span>
+      <span class="brand-sub" id="topMeta">전국 병원 채용 모니터링</span>
     </div>
     <div class="head-actions">
       <button type="button" class="btn subtle" id="btnQuickGuide">가이드</button>
       <button type="button" class="btn primary" id="btnScanNow">
-        <svg id="scanIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <svg id="scanIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         <span id="scanBtnText">스캔</span>
       </button>
     </div>
@@ -496,23 +620,43 @@
 
 <main class="wrap">
   <div class="strip">
-    <div class="strip-cell">
-      <div class="strip-label"><span class="dot accent"></span>접수 중 공고</div>
+    <div class="strip-cell primary">
+      <div class="strip-head">
+        <span class="kpi-icon accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </span>
+        <div class="strip-label">접수 중 공고</div>
+      </div>
       <div class="strip-val" id="sOpen">-</div>
       <div class="strip-sub" id="sOpenSub">내 설정 범위 기준</div>
     </div>
     <div class="strip-cell" id="cHealth">
-      <div class="strip-label"><span class="dot ok" id="dHealth"></span>병원 수집 상태</div>
+      <div class="strip-head">
+        <span class="kpi-icon ok" id="iHealth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
+        <div class="strip-label"><span class="dot ok" id="dHealth"></span>병원 수집 상태</div>
+      </div>
       <div class="strip-val" id="sHealth">-</div>
       <div class="strip-sub" id="sHealthSub">최근 확인 대기</div>
     </div>
     <div class="strip-cell clickable" id="cAuto" title="설정에서 백그라운드 자동 실행 변경">
-      <div class="strip-label"><span class="dot muted" id="dAuto"></span>백그라운드 감시</div>
+      <div class="strip-head">
+        <span class="kpi-icon" id="iAuto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        </span>
+        <div class="strip-label"><span class="dot muted" id="dAuto"></span>백그라운드 감시</div>
+      </div>
       <div class="strip-val" id="sAuto">-</div>
       <div class="strip-sub" id="sAutoSub">설정에서 변경</div>
     </div>
     <div class="strip-cell clickable" id="cTg" title="설정에서 텔레그램 알림 연동">
-      <div class="strip-label"><span class="dot muted" id="dTg"></span>텔레그램 알림</div>
+      <div class="strip-head">
+        <span class="kpi-icon" id="iTg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </span>
+        <div class="strip-label"><span class="dot muted" id="dTg"></span>텔레그램 알림</div>
+      </div>
       <div class="strip-val" id="sTg">-</div>
       <div class="strip-sub" id="sTgSub">설정에서 연동</div>
     </div>
@@ -594,13 +738,15 @@
     <div class="empty" id="emptyHosp" hidden>조건에 맞는 병원이 없습니다.</div>
   </section>
 
-  <!-- TAB 3: SETTINGS (macOS Inset Grouped) -->
+  <!-- TAB 3: SETTINGS -->
   <section id="pSet" hidden>
     <div class="narrow">
 
-      <!-- Scope -->
       <div class="pref-section">
-        <div class="pref-title">수집 및 알림 범위</div>
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>
+          수집 및 알림 범위
+        </div>
         <div class="pref-card">
           <div class="pref-row stack">
             <div class="pref-info">
@@ -623,16 +769,14 @@
             </div>
             <div class="pill-check-group">
               <label class="pill-check"><input type="checkbox" name="setTier" value="상급종합"><span>상급종합 (47)</span></label>
-              <label class="pill-check"><input type="checkbox" name="setTier" value="2차대학"><span>2차 대학 (24)</span></label>
+              <label class="pill-check"><input type="checkbox" name="setTier" value="2차대학"><span>2차 대학병원</span></label>
               <label class="pill-check"><input type="checkbox" name="setTier" value="공공·의료원"><span>공공·의료원·보훈</span></label>
               <label class="pill-check"><input type="checkbox" name="setTier" value="일반종합"><span>일반 종합병원</span></label>
             </div>
           </div>
 
           <div class="pref-row stack">
-            <div class="pref-info">
-              <div class="pref-label">고용형태</div>
-            </div>
+            <div class="pref-info"><div class="pref-label">고용형태</div></div>
             <div class="pill-check-group">
               <label class="pill-check"><input type="checkbox" name="setEmp" value="정규직"><span>정규직</span></label>
               <label class="pill-check"><input type="checkbox" name="setEmp" value="계약직"><span>계약직·기간제·임시직</span></label>
@@ -683,7 +827,7 @@
             <input type="checkbox" class="switch" id="setAlertFail">
           </div>
 
-          <div class="pref-row">
+          <div class="pref-row foot">
             <div class="pref-desc" style="margin:0">변경한 범위는 저장 후 즉시 반영할 수 있습니다.</div>
             <div class="pref-actions">
               <button type="button" class="btn" id="btnSaveOnly">설정만 저장</button>
@@ -693,9 +837,11 @@
         </div>
       </div>
 
-      <!-- Telegram -->
       <div class="pref-section">
-        <div class="pref-title">텔레그램 알림</div>
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+          텔레그램 알림
+        </div>
         <div class="pref-card">
           <div class="pref-row">
             <div class="pref-info">
@@ -724,7 +870,7 @@
             <div id="tgStatus" class="status-box"></div>
           </div>
 
-          <div class="pref-row">
+          <div class="pref-row foot">
             <div class="pref-desc" style="margin:0">텔레그램 Bot API는 무료로 제공됩니다.</div>
             <div class="pref-actions">
               <button type="button" class="btn" id="btnTestTg">테스트 발송</button>
@@ -734,9 +880,11 @@
         </div>
       </div>
 
-      <!-- Background Autostart -->
       <div class="pref-section">
-        <div class="pref-title">PC 백그라운드 자동 실행 (macOS)</div>
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+          PC 백그라운드 자동 실행 (macOS)
+        </div>
         <div class="pref-card">
           <div class="pref-row">
             <div class="pref-info">
@@ -758,9 +906,11 @@
         </div>
       </div>
 
-      <!-- GitHub Actions Sync -->
       <div class="pref-section">
-        <div class="pref-title">GitHub Actions 원격 실행 (맥북 꺼놔도 24시간 알림)</div>
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+          GitHub Actions 원격 실행 (맥북 꺼놔도 24시간 알림)
+        </div>
         <div class="pref-card">
           <div class="pref-row stack">
             <div class="pref-info">
@@ -777,9 +927,11 @@
         </div>
       </div>
 
-      <!-- Theme -->
       <div class="pref-section">
-        <div class="pref-title">화면</div>
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          화면
+        </div>
         <div class="pref-card">
           <div class="pref-row">
             <div class="pref-info">
@@ -801,6 +953,7 @@
               </button>
             </div>
           </div>
+
           <div class="pref-row">
             <div class="pref-info">
               <div class="pref-label">글자 크기</div>
@@ -849,7 +1002,7 @@
         <div class="guide-head"><span class="step-num">3</span><h3>자동 감시 2가지 방식 (모두 무료)</h3></div>
         <ul>
           <li><strong>PC 백그라운드 실행 (macOS)</strong> — 설정에서 자동 실행을 켜두면 앱 창을 닫아도 맥북이 켜져 있는 동안 5분~1시간 간격으로 자동 감시합니다.</li>
-          <li><strong>GitHub Actions 원격 실행 (24시간)</strong> — GitHub 빈 저장소에 프로젝트를 연결하고 저장소 <code>Settings → Secrets → Actions</code>에 <code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code>를 등록하면 맥북이 꺼져 있어도 평일 08:00~20:45 매 15분마다 자동 실행됩니다.</li>
+          <li><strong>GitHub Actions 원격 실행 (24시간)</strong> — GitHub 저장소에 연결하고 <code>Settings → Secrets → Actions</code>에 <code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code>를 등록하면 맥북이 꺼져 있어도 평일 08:00~20:45 매 15분마다 자동 실행됩니다. (중복 알림을 막으려면 GitHub Actions 사용 시 PC 백그라운드 실행은 꺼 두는 것을 권장합니다.)</li>
         </ul>
       </div>
 
@@ -946,8 +1099,19 @@ function fmtDate(j){
   const d = new Date(dm);
   return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`;
 }
+function isNewJob(j){
+  if (!j.first_seen || j.left < 0) return false;
+  const dm = dayMs(j.first_seen);
+  return dm !== null && (kstTodayMs() - dm) <= DAY;
+}
 function tierOrder(t){
   return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : 3;
+}
+function tierMeta(t){
+  if (t === "상급종합") return { cls:"t1", desc:"보건복지부 지정 47개 상급종합" };
+  if (t === "2차대학") return { cls:"t2", desc:"전국 2차 대학·부속병원" };
+  if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
+  return { cls:"t4", desc:"주요 일반 종합병원" };
 }
 function deadlineBucket(j){
   const dl = j.deadline || "";
@@ -972,7 +1136,7 @@ async function api(path, body=null){
   try {
     r = await fetch(path, opt);
   } catch (e) {
-    toast("로컬 서버와 연결이 끊어졌습니다. 바탕화면 앱을 다시 실행해 주세요.", "err");
+    toast("로컬 서버와 연결이 끊어졌습니다. 앱을 다시 실행해 주세요.", "err");
     throw e;
   }
   const text = await r.text();
@@ -1024,7 +1188,8 @@ function renderJobs(){
   const openList = list.filter(j => j.left >= 0);
   const soonCount = openList.filter(j => j.left <= 3).length;
   $("sOpen").textContent = openList.length + "건";
-  $("sOpenSub").textContent = soonCount > 0 ? `3일 이내 마감 ${soonCount}건` : "내 설정 범위 기준";
+  $("sOpenSub").textContent = soonCount > 0 ? `3일 이내 마감 임박 ${soonCount}건` : "내 설정 범위 기준";
+  $("sOpenSub").classList.toggle("soon-alert", soonCount > 0);
   $("bJobs").textContent = openList.length;
 
   list = list.filter(j => {
@@ -1047,7 +1212,6 @@ function renderJobs(){
       if (a.left !== b.left) return a.left - b.left;
       return tierOrder(a.tier) - tierOrder(b.tier);
     }
-    // Default "tier": 상급종합 → 2차대학 → 공공·의료원 → 일반종합, then tracked deadline first → direct source → soonest deadline
     if (tierOrder(a.tier) !== tierOrder(b.tier)) return tierOrder(a.tier) - tierOrder(b.tier);
     if (deadlineBucket(a) !== deadlineBucket(b)) return deadlineBucket(a) - deadlineBucket(b);
     if (sourceRank(a) !== sourceRank(b)) return sourceRank(a) - sourceRank(b);
@@ -1063,11 +1227,11 @@ function renderJobs(){
   const htmlRows = [];
 
   list.forEach(j => {
+    const tm = tierMeta(j.tier);
     if (grouped && j.tier !== lastTier){
       lastTier = j.tier;
-      const isT3 = j.tier === "상급종합";
       htmlRows.push(
-        `<tr class="tier-group"><td colspan="5"><div class="tg-inner ${isT3?"t3":""}"><span class="dot ${isT3?"accent":"muted"}"></span>${esc(TIER_LABELS[j.tier] || j.tier)}<span class="tg-count">${tierCounts[j.tier]}</span></div></td></tr>`
+        `<tr class="tier-group ${tm.cls}"><td colspan="5"><div class="tg-inner"><span class="tg-dot"></span><span class="tg-title">${esc(TIER_LABELS[j.tier] || j.tier)}</span><span class="tg-count">${tierCounts[j.tier]}건</span><span class="tg-desc">${tm.desc}</span></div></td></tr>`
       );
     }
 
@@ -1075,26 +1239,27 @@ function renderJobs(){
     if (j.left < 0) badge = '<span class="dday closed">마감</span>';
     else if (j.left === 998) badge = '<span class="dday muted">상시</span>';
     else if (j.left === 999) badge = "";
-    else if (j.left === 0) badge = '<span class="dday soon">오늘</span>';
+    else if (j.left === 0) badge = '<span class="dday today">오늘 마감</span>';
     else badge = `<span class="dday ${j.left<=3?"soon":""}">D-${j.left}</span>`;
 
     const metaParts = [j.dept || "기타"];
     if (j.type && j.type !== "채용공고" && j.type !== "정규직") metaParts.push(j.type);
     if (j.sub) metaParts.push(j.sub);
     const regChip = j.type === "정규직" ? '<span class="emp-reg">정규직</span>' : "";
-    const tierMicro = grouped ? "" : `<span class="tier-micro ${j.tier==="상급종합"?"t3":""}">${esc(j.tier)}</span>`;
+    const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
+    const tierMicro = grouped ? "" : `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
 
     const links = j.site && j.site !== j.url
       ? `<a class="link-primary" href="${esc(j.url)}" target="_blank" rel="noopener">공고 &#8599;</a><a class="link-sub" href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>`
       : `<a class="link-primary" href="${esc(j.url||j.site)}" target="_blank" rel="noopener">사이트 &#8599;</a>`;
 
-    htmlRows.push(`<tr class="job-row ${j.left<0?"is-closed":""}">
+    htmlRows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
       <td>
         <div class="org-name">${esc(j.org)}</div>
         ${tierMicro ? `<div class="org-sub">${tierMicro}</div>` : ""}
       </td>
       <td>
-        <div class="job-title">${esc(j.field)}</div>
+        <div class="job-title">${esc(j.field)}${newBadge}</div>
         <div class="job-meta">${regChip}<span>${esc(metaParts.join(" · "))}</span></div>
         ${j.note ? `<div class="job-note">${esc(j.note)}</div>` : ""}
       </td>
@@ -1124,14 +1289,14 @@ function renderHospitals(){
     if (reg && h.region !== reg) return false;
     if (st === "active" && h.active === false) return false;
     if (st === "has_jobs" && !(h.open_rad_jobs > 0)) return false;
-    if (st === "error" && h.status !== "error") return false;
+    if (st === "error" && h.status !== "error" && h.status !== "warning") return false;
     if (st === "paused" && h.status !== "paused") return false;
     if (q && !`${h.name} ${h.region} ${h.place}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
   list.sort((a,b) => {
-    const rank = h => h.status === "error" ? 0 : h.open_rad_jobs > 0 ? 1 : h.status === "paused" ? 3 : 2;
+    const rank = h => h.status === "error" ? 0 : h.open_rad_jobs > 0 ? 1 : h.status === "warning" ? 2 : h.status === "paused" ? 4 : 3;
     if (rank(a) !== rank(b)) return rank(a) - rank(b);
     if (tierOrder(a.tier) !== tierOrder(b.tier)) return tierOrder(a.tier) - tierOrder(b.tier);
     return a.name.localeCompare(b.name, "ko");
@@ -1139,25 +1304,31 @@ function renderHospitals(){
 
   $("hgrid").innerHTML = list.map(h => {
     const isErr = h.status === "error";
+    const isWarn = h.status === "warning";
     const isPaused = h.status === "paused";
     const hasJobs = h.open_rad_jobs > 0;
     const isManuallyOff = disabledSet.has(h.name);
+    const tm = tierMeta(h.tier);
 
     const statusHtml = isErr
       ? `<span class="dot err"></span><span style="color:var(--warn)">오류 ${h.consecutive_failures}회</span>`
-      : isPaused
-        ? `<span class="dot muted"></span><span>범위 제외</span>`
-        : hasJobs
-          ? `<span class="dot accent"></span><span class="hcard-jobs">공고 ${h.open_rad_jobs}건</span>`
-          : `<span class="dot ok"></span><span>정상 · 공고 없음</span>`;
+      : isWarn
+        ? `<span class="dot amber"></span><span style="color:var(--amber)">목록 미수집 (직접 확인)</span>`
+        : isPaused
+          ? `<span class="dot muted"></span><span>범위 제외</span>`
+          : hasJobs
+            ? `<span class="dot accent"></span><span class="hcard-jobs">공고 ${h.open_rad_jobs}건</span>`
+            : `<span class="dot ok"></span><span>정상 · 공고 없음</span>`;
 
-    return `<div class="hcard ${isErr?"is-err":isPaused?"is-paused":hasJobs?"has-jobs":""}">
-      <div class="hcard-top">
-        <h3>${esc(h.name)}</h3>
-        <span class="tier-micro ${h.tier==="상급종합"?"t3":""}">${esc(h.tier)}</span>
+    return `<div class="hcard ${isErr?"is-err":isWarn?"is-warn":isPaused?"is-paused":hasJobs?"has-jobs":""}">
+      <div class="hcard-body">
+        <div class="hcard-top">
+          <h3>${esc(h.name)}</h3>
+          <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
+        </div>
+        <div class="hcard-status">${esc(h.place)} · ${statusHtml}</div>
+        ${isErr && h.last_error ? `<div class="hcard-err">${esc(h.last_error)}</div>` : ""}
       </div>
-      <div class="hcard-status">${esc(h.place)} · ${statusHtml}</div>
-      ${isErr && h.last_error ? `<div class="hcard-err">${esc(h.last_error)}</div>` : ""}
       <div class="hcard-foot">
         <button type="button" class="btn sm" data-toggle-hosp="${esc(h.name)}">${isManuallyOff ? "감시 재개" : "제외"}</button>
         <a href="${esc(h.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>
@@ -1284,6 +1455,7 @@ function updateSummaryCards(){
   $("sHealthSub").textContent = err > 0 ? `오류 ${err}곳 · ${updShort}` : `전체 정상 · ${updShort}`;
   $("cHealth").classList.toggle("err", err > 0);
   $("dHealth").className = "dot " + (err > 0 ? "err" : "ok");
+  $("iHealth").className = "kpi-icon " + (err > 0 ? "err" : "ok");
   $("bHosp").classList.toggle("err", err > 0);
   $("bHosp").textContent = err > 0 ? `오류 ${err}` : `${active}`;
 
@@ -1291,11 +1463,13 @@ function updateSummaryCards(){
   $("sAuto").textContent = auto.enabled ? `${auto.interval_minutes||15}분 간격` : "꺼짐";
   $("sAutoSub").textContent = auto.enabled ? "백그라운드 자동 감시 중" : "클릭하여 설정";
   $("dAuto").className = "dot " + (auto.enabled ? "ok" : "muted");
+  $("iAuto").className = "kpi-icon " + (auto.enabled ? "ok" : "");
 
   const tg = APP.telegram || {};
   $("sTg").textContent = tg.configured ? "연동됨" : "미연동";
   $("sTgSub").textContent = tg.configured ? "신규 공고 즉시 발송" : "클릭하여 연동";
   $("dTg").className = "dot " + (tg.configured ? "ok" : "muted");
+  $("iTg").className = "kpi-icon " + (tg.configured ? "ok" : "");
 
   const scan = APP.scan || {};
   $("btnScanNow").disabled = !!scan.running;
@@ -1361,28 +1535,14 @@ $("btnSaveOnly").addEventListener("click", async () => {
   try {
     await api("/api/settings", collectScopePayload());
     toast("설정을 저장했습니다.", "ok");
-    await document.querySelectorAll("#fontSeg button").forEach(b => {
-  b.addEventListener("click", () => {
-    applyFontSize(b.dataset.fontVal);
-    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
-  });
-});
-
-refresh(true);
+    await refresh(true);
   } catch (e) {}
 });
 $("btnSaveAndScan").addEventListener("click", async () => {
   try {
     await api("/api/settings", collectScopePayload());
     toast("설정을 저장하고 스캔을 시작합니다.", "ok");
-    await document.querySelectorAll("#fontSeg button").forEach(b => {
-  b.addEventListener("click", () => {
-    applyFontSize(b.dataset.fontVal);
-    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
-  });
-});
-
-refresh(true);
+    await refresh(true);
     await runScanNow();
   } catch (e) {}
 });
@@ -1424,14 +1584,7 @@ $("btnSaveTg").addEventListener("click", async () => {
       $("tgToken").value = "";
       setStatusBox("tgStatus", "텔레그램 설정이 저장되었습니다. 테스트 발송으로 수신을 확인해 보세요.", "ok");
       toast("텔레그램 설정 저장됨", "ok");
-      await document.querySelectorAll("#fontSeg button").forEach(b => {
-  b.addEventListener("click", () => {
-    applyFontSize(b.dataset.fontVal);
-    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
-  });
-});
-
-refresh(true);
+      await refresh(true);
     } else {
       setStatusBox("tgStatus", res.error || "저장하지 못했습니다.", "warn");
     }
@@ -1453,14 +1606,7 @@ $("btnTestTg").addEventListener("click", async () => {
       $("tgToken").value = "";
       setStatusBox("tgStatus", "테스트 알림을 발송했습니다. 텔레그램 앱에서 수신을 확인하세요.", "ok");
       toast("테스트 알림 발송됨", "ok");
-      await document.querySelectorAll("#fontSeg button").forEach(b => {
-  b.addEventListener("click", () => {
-    applyFontSize(b.dataset.fontVal);
-    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
-  });
-});
-
-refresh(true);
+      await refresh(true);
     } else {
       setStatusBox("tgStatus", "전송 실패: " + (res.error || "Bot Token과 Chat ID를 확인해 주세요."), "warn");
       toast("테스트 알림 전송 실패", "err");
@@ -1477,14 +1623,7 @@ $("btnAutoOn").addEventListener("click", async () => {
     const res = await api("/api/autostart", { enabled: true, interval_minutes: interval });
     if (res.ok) toast(`백그라운드 자동 실행 켜짐 (${interval}분 간격)`, "ok");
     else toast("등록 실패: " + (res.autostart?.error || ""), "err");
-    await document.querySelectorAll("#fontSeg button").forEach(b => {
-  b.addEventListener("click", () => {
-    applyFontSize(b.dataset.fontVal);
-    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
-  });
-});
-
-refresh(true);
+    await refresh(true);
   } catch (e) {}
 });
 
@@ -1492,18 +1631,11 @@ $("btnAutoOff").addEventListener("click", async () => {
   try {
     await api("/api/autostart", { enabled: false });
     toast("백그라운드 자동 실행 꺼짐");
-    await document.querySelectorAll("#fontSeg button").forEach(b => {
-  b.addEventListener("click", () => {
-    applyFontSize(b.dataset.fontVal);
-    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
-  });
-});
-
-refresh(true);
+    await refresh(true);
   } catch (e) {}
 });
 
-// GitHub Sync (single clean listener)
+// GitHub Sync
 $("btnGitSync").addEventListener("click", async () => {
   try {
     const url = $("gitRemote").value.trim();
@@ -1519,7 +1651,7 @@ $("btnGitSync").addEventListener("click", async () => {
   } catch (e) {}
 });
 
-// Theme
+// Theme & Font Size (single clean listeners)
 document.querySelectorAll("#themeSeg button").forEach(b => {
   b.addEventListener("click", async () => {
     const mode = b.dataset.themeVal;

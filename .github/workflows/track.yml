@@ -59,5 +59,6 @@ jobs:
           git add docs/jobs.json data/state.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radiographer jobs ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git pull --rebase origin main || true
             git push
           fi

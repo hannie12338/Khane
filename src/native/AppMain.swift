@@ -156,17 +156,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                 proc.environment = env
 
                 let logURL = URL(fileURLWithPath: "\(self.projectDir)/data/app_server.log")
-                FileManager.default.createFile(atPath: logURL.path, contents: nil)
+                if !FileManager.default.fileExists(atPath: logURL.path) {
+                    FileManager.default.createFile(atPath: logURL.path, contents: nil)
+                }
+                var logHandle: FileHandle?
                 if let fh = try? FileHandle(forWritingTo: logURL) {
                     fh.seekToEndOfFile()
                     proc.standardOutput = fh
                     proc.standardError = fh
+                    logHandle = fh
                 }
 
                 do {
                     try proc.run()
-                    self.serverProcess = proc
+                    try? logHandle?.close()
+                    DispatchQueue.main.async { self.serverProcess = proc }
                 } catch {
+                    try? logHandle?.close()
                     DispatchQueue.main.async {
                         self.webView.loadHTMLString(
                             "<html><body style='font-family:-apple-system;padding:32px'>서버 시작 실패: \(error.localizedDescription)</body></html>",
@@ -177,7 +183,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                 }
 
                 for _ in 0..<40 {
-                    if self.isServerUp() { break }
+                    if self.isServerUp() || !proc.isRunning { break }
                     Thread.sleep(forTimeInterval: 0.1)
                 }
             }
@@ -188,17 +194,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         }
     }
 
-    // Open target="_blank" external links in default browser
+    // Open target="_blank" external http/https links in default browser
     func webView(
         _ webView: WKWebView,
         createWebViewWith configuration: WKWebViewConfiguration,
         for navigationAction: WKNavigationAction,
         windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        if let url = navigationAction.request.url {
+        if let url = navigationAction.request.url,
+           let scheme = url.scheme?.lowercased(),
+           scheme == "http" || scheme == "https" {
             NSWorkspace.shared.open(url)
         }
         return nil
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        webView.loadHTMLString(
+            """
+            <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+            body{margin:0;height:100vh;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;
+            font-family:-apple-system,sans-serif;background:#f2f4f8;color:#334155;font-size:14px}
+            button{padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+            </style></head><body><div>로컬 서버 연결을 확인하지 못했습니다.</div>
+            <button onclick="location.href='http://127.0.0.1:\(port)/'">다시 연결</button></body></html>
+            """,
+            baseURL: nil
+        )
     }
 
     // Open non-localhost links in default browser

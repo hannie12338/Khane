@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Main parallel tracker engine: scrapes hospitals per user settings, updates dashboard JSON & state, sends Telegram alerts."""
+"""Main parallel tracker engine: scrapes all configured hospitals, enriches missing deadlines, updates dashboard & state, sends Telegram alerts."""
 from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import datetime as dt
+import fcntl
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -17,11 +20,13 @@ if str(ROOT) not in sys.path:
 
 from src.adapters import RawJob, enrich_job_deadline, scrape_portal
 from src.classifier import (
+    KST,
     classify_dept,
     classify_employment,
     days_left,
     is_radiographer_job,
     kst_now_str,
+    kst_today,
     make_job_id,
 )
 from src.config import job_matches_settings, load_secrets, load_settings
@@ -29,6 +34,7 @@ from src.notifier import TelegramNotifier
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
 STATE_PATH = ROOT / "data" / "state.json"
+LOCK_PATH = ROOT / "data" / ".tracker.lock"
 DOCS_JOBS_PATH = ROOT / "docs" / "jobs.json"
 
 MAX_WORKERS = int(os.environ.get("TRACKER_WORKERS", "12"))
@@ -41,24 +47,58 @@ def load_json(path: Path, default: Any) -> Any:
 
 
 def save_json(path: Path, data: Any) -> None:
+    """Atomically write JSON so concurrent readers never observe partial files."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _norm_org(name: str) -> str:
+    s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+", "", name)
+    s = re.sub(r"의료법인|학교법인|사회복지법인|재단법인|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도", "", s)
+    s = s.replace("대학교의과대학부속", "대").replace("대학교병원", "대병원").replace("대학교의료원", "대병원").replace("대학의료원", "대병원")
+    return s
+
+
+def _norm_title_key(title: str) -> str:
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", title)
+    t = re.sub(r"[^가-힣a-zA-Z0-9]", "", t).lower()
+    return t[:24]
 
 
 def attribute_hospital(portal: Dict[str, Any], raw: RawJob) -> Dict[str, Any]:
-    """Match a posting on a multi-hospital portal (e.g. YUHS, KUMC, CMC) to its specific hospital."""
+    """Match a posting on a multi-hospital portal (e.g. YUHS, KUMC, CMC) to its specific hospital.
+
+    Matches against raw.title ONLY first (longest keyword first) across ALL hospitals before falling
+    back to extra_text + note, preventing footer/metadata text from overriding explicit title branches.
+    """
     hospitals = portal["hospitals"]
     if len(hospitals) == 1:
         return hospitals[0]
 
-    haystack = f"{raw.title} {raw.extra_text}"
-    haystack_compact = "".join(haystack.split())
-    default_name = portal.get("default_hospital")
-    ordered = sorted(hospitals, key=lambda h: 1 if h["name"] == default_name else 0)
-    for h in ordered:
+    # Build (keyword_len, hospital, kw) pairs sorted by longest/most specific keyword first
+    kw_pairs: List[Tuple[int, Dict[str, Any], str]] = []
+    for h in hospitals:
         for kw in h.get("match") or []:
-            if kw and (kw in haystack or kw in haystack_compact):
-                return h
+            if kw:
+                kw_pairs.append((len(kw), h, kw))
+    kw_pairs.sort(key=lambda x: -x[0])
+
+    # Pass 1: Explicit match in title only (most reliable)
+    title_compact = "".join(raw.title.split())
+    for _, h, kw in kw_pairs:
+        if kw in raw.title or kw in title_compact:
+            return h
+
+    # Pass 2: Fallback match in extra_text + note (e.g. workPlaceName)
+    extra_hay = f"{raw.extra_text} {raw.note}"
+    extra_compact = "".join(extra_hay.split())
+    for _, h, kw in kw_pairs:
+        if kw in extra_hay or kw in extra_compact:
+            return h
+
+    default_name = portal.get("default_hospital")
     for h in hospitals:
         if h["name"] == default_name:
             return h
@@ -68,7 +108,6 @@ def attribute_hospital(portal: Dict[str, Any], raw: RawJob) -> Dict[str, Any]:
 def is_hospital_active(hosp: Dict[str, Any], settings: Dict[str, Any], is_aggregator: bool = False) -> bool:
     tiers = settings.get("tiers") or []
     if is_aggregator:
-        # Aggregator portals cover 공공·의료원 / 일반종합 (and Alio also covers some 2차대학 like 제주대병원)
         if hosp.get("tier") == "일반종합":
             return (not tiers) or ("일반종합" in tiers) or ("공공·의료원" in tiers)
         if hosp.get("tier") == "공공·의료원":
@@ -93,7 +132,36 @@ def run_portal(portal: Dict[str, Any]) -> Tuple[str, List[RawJob], str, float]:
         return portal["id"], [], f"{type(e).__name__}: {e}", round(time.monotonic() - t0, 2)
 
 
+def _prune_seen_jobs(seen_jobs: Dict[str, Any], current_open_ids: set) -> Dict[str, Any]:
+    """Prune expired seen_jobs older than 60 days so state.json never grows unbounded."""
+    cutoff = (kst_today() - dt.timedelta(days=60)).isoformat()
+    pruned: Dict[str, Any] = {}
+    for jid, info in seen_jobs.items():
+        if jid in current_open_ids:
+            pruned[jid] = info
+            continue
+        last_seen = str(info.get("last_seen") or info.get("first_seen") or "")[:10]
+        if not last_seen or last_seen >= cutoff:
+            pruned[jid] = info
+    return pruned
+
+
 def run_scan(
+    *,
+    dry_run: bool = False,
+    daily_summary: bool = False,
+    write_docs: bool = True,
+) -> Dict[str, Any]:
+    LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with LOCK_PATH.open("w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            return _run_scan_locked(dry_run=dry_run, daily_summary=daily_summary, write_docs=write_docs)
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def _run_scan_locked(
     *,
     dry_run: bool = False,
     daily_summary: bool = False,
@@ -115,24 +183,23 @@ def run_scan(
 
     now_str = kst_now_str()
 
-    # Map known hospital base names -> true tier (e.g. 동아대학교의료원 -> 상급종합, 영남대학교의료원 -> 상급종합)
+    # Exact canonical name -> true tier map (no bidirectional substring collisions!)
     known_tier_map: Dict[str, str] = {}
     for p in portals:
         if not p.get("is_aggregator"):
             for h in p["hospitals"]:
-                n = h["name"].replace(" ", "")
-                for variant in (n, n.replace("대학교", "대"), n.replace("병원", "의료원"), n.replace("대학교병원", "대학교의료원"), n.replace("대학교병원", "대의료원")):
-                    if len(variant) >= 4:
-                        known_tier_map[variant] = h["tier"]
+                k = _norm_org(h["name"])
+                if k:
+                    known_tier_map[k] = h["tier"]
 
-    direct_open_orgs: set = set()
+    # Always process direct hospital portals strictly before aggregators
+    ordered_portals = sorted(portals, key=lambda p: 1 if p.get("is_aggregator") else 0)
 
-    # Determine which portals have at least one active hospital under current settings
     active_portals = [
-        p for p in portals if any(is_hospital_active(h, settings, bool(p.get("is_aggregator"))) for h in p["hospitals"])
+        p for p in ordered_portals if any(is_hospital_active(h, settings, bool(p.get("is_aggregator"))) for h in p["hospitals"])
     ]
     active_hosp_count = sum(
-        1 for p in portals for h in p["hospitals"] if is_hospital_active(h, settings, bool(p.get("is_aggregator")))
+        1 for p in ordered_portals for h in p["hospitals"] if is_hospital_active(h, settings, bool(p.get("is_aggregator")))
     )
     print(f"[{now_str}] Scanning {len(active_portals)} active portals ({active_hosp_count} targets)...")
 
@@ -143,46 +210,24 @@ def run_scan(
             pid, items, err, elapsed = fut.result()
             results[pid] = (items, err, elapsed)
 
-    seen_jobs: Dict[str, Any] = state.get("seen_jobs", {})
-    portal_health: Dict[str, Any] = state.get("portal_health", {})
+    seen_jobs: Dict[str, Any] = dict(state.get("seen_jobs", {}))
+    portal_health: Dict[str, Any] = dict(state.get("portal_health", {}))
 
-    all_rad_jobs: List[Dict[str, Any]] = []
-    new_jobs: List[Dict[str, Any]] = []
+    candidates: List[Dict[str, Any]] = []
     newly_failed_portals: List[Dict[str, Any]] = []
     recovered_portals: List[Dict[str, Any]] = []
-    hospital_statuses: List[Dict[str, Any]] = []
-
     seen_in_run = set()
+    direct_job_sigs: set = set()  # (norm_org, norm_title_key) or (norm_org, dept, deadline)
 
-    for portal in portals:
+    # Phase 1: Collect portal health & candidate radiographer jobs (direct portals first, then aggregators)
+    for portal in ordered_portals:
         pid = portal["id"]
+        is_agg = bool(portal.get("is_aggregator"))
         if pid not in results:
-            # Portal skipped because user disabled all its hospitals (e.g. only 3rd-tier selected)
-            for h in portal["hospitals"]:
-                hospital_statuses.append(
-                    {
-                        "name": h["name"],
-                        "tier": h["tier"],
-                        "region": h["region"],
-                        "place": h["place"],
-                        "portal_id": pid,
-                        "adapter": portal.get("adapter", ""),
-                        "site": portal["site_url"],
-                        "status": "paused",
-                        "active": False,
-                        "consecutive_failures": 0,
-                        "last_error": "",
-                        "last_checked": now_str,
-                        "last_ok": portal_health.get(pid, {}).get("last_ok", ""),
-                        "total_scanned": 0,
-                        "open_rad_jobs": 0,
-                    }
-                )
             continue
 
         raw_items, err, elapsed = results[pid]
         prev_h = portal_health.get(pid, {"consecutive_failures": 0, "alerted": False, "last_ok": ""})
-        portal_rad_by_hosp: Dict[str, int] = {}
 
         if err:
             fails = int(prev_h.get("consecutive_failures", 0)) + 1
@@ -191,7 +236,7 @@ def run_scan(
                 newly_failed_portals.append(
                     {
                         "id": pid,
-                        "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings)],
+                        "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings, is_agg)],
                         "consecutive_failures": fails,
                         "error": err,
                         "site_url": portal["site_url"],
@@ -208,120 +253,81 @@ def run_scan(
                 "total_scanned": 0,
                 "elapsed_sec": elapsed,
             }
-        else:
-            if prev_h.get("alerted"):
-                recovered_portals.append(
-                    {"id": pid, "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings)]}
-                )
-            portal_health[pid] = {
-                "status": "ok",
-                "consecutive_failures": 0,
-                "alerted": False,
-                "last_error": "",
-                "last_checked": now_str,
-                "last_ok": now_str,
-                "total_scanned": len(raw_items),
-                "elapsed_sec": elapsed,
-            }
+            continue
 
-            for raw in raw_items:
-                if not is_radiographer_job(raw.title, raw.extra_text):
-                    continue
-                is_agg = bool(portal.get("is_aggregator"))
-                hosp = attribute_hospital(portal, raw)
-
-                org_name = raw.org_override or hosp["name"]
-                tier_val = raw.tier_override or hosp["tier"]
-                region_val = raw.region_override or hosp["region"]
-                place_val = raw.place_override or hosp["place"]
-
-                # When an aggregator finds a hospital, inherit true tier if known and skip only if direct portal already found open jobs for it
-                if is_agg:
-                    org_compact = org_name.replace(" ", "").replace("대학교", "대")
-                    for k_name, k_tier in known_tier_map.items():
-                        if k_name in org_compact or org_compact in k_name:
-                            tier_val = k_tier
-                            break
-                    if any(dk in org_compact or org_compact in dk for dk in direct_open_orgs if len(dk) >= 4):
-                        continue
-
-                dl_left = days_left(raw.deadline)
-                is_closed = raw.closed or (dl_left is not None and dl_left < 0)
-
-                jid = make_job_id(pid, raw.url, raw.title)
-                if jid in seen_in_run:
-                    continue
-                seen_in_run.add(jid)
-
-                emp_type, sub = classify_employment(raw.title, raw.note or raw.extra_text)
-                dept = classify_dept(raw.title, raw.note or raw.extra_text)
-
-                job_obj = {
-                    "id": jid,
-                    "org": org_name,
-                    "tier": tier_val,
-                    "region": region_val,
-                    "place": place_val,
-                    "field": raw.title,
-                    "dept": dept,
-                    "type": emp_type,
-                    "sub": sub,
-                    "start": raw.start or now_str[:10],
-                    "deadline": raw.deadline or "",
-                    "closed": is_closed,
-                    "note": raw.note,
-                    "url": raw.url,
-                    "site": portal["site_url"],
-                    "first_seen": seen_jobs.get(jid, {}).get("first_seen", now_str),
-                }
-
-                if not job_matches_settings(job_obj, settings):
-                    continue
-
-                all_rad_jobs.append(job_obj)
-                if not is_closed:
-                    count_key = hosp["name"] if is_agg else org_name
-                    portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
-                    if not is_agg:
-                        nc = org_name.replace(" ", "").replace("대학교", "대")
-                        direct_open_orgs.add(nc)
-                        direct_open_orgs.add(nc.replace("병원", "의료원"))
-                    if jid not in seen_jobs:
-                        new_jobs.append(job_obj)
-
-                seen_jobs[jid] = {
-                    "org": org_name,
-                    "field": raw.title,
-                    "deadline": raw.deadline or "",
-                    "first_seen": job_obj["first_seen"],
-                    "last_seen": now_str,
-                }
-
-        ph = portal_health[pid]
-        for h in portal["hospitals"]:
-            active = is_hospital_active(h, settings, bool(portal.get("is_aggregator")))
-            hospital_statuses.append(
-                {
-                    "name": h["name"],
-                    "tier": h["tier"],
-                    "region": h["region"],
-                    "place": h["place"],
-                    "portal_id": pid,
-                    "adapter": portal.get("adapter", ""),
-                    "site": portal["site_url"],
-                    "status": ph["status"] if active else "paused",
-                    "active": active,
-                    "consecutive_failures": ph["consecutive_failures"] if active else 0,
-                    "last_error": ph["last_error"] if active else "",
-                    "last_checked": ph["last_checked"],
-                    "last_ok": ph["last_ok"],
-                    "total_scanned": ph["total_scanned"] if active else 0,
-                    "open_rad_jobs": portal_rad_by_hosp.get(h["name"], 0) if active else 0,
-                }
+        if prev_h.get("alerted"):
+            recovered_portals.append(
+                {"id": pid, "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings, is_agg)]}
             )
+        # Mark 0-item HTTP 200 portals honestly as 'warning' instead of 'ok'
+        status_val = "ok" if len(raw_items) > 0 else "warning"
+        portal_health[pid] = {
+            "status": status_val,
+            "consecutive_failures": 0,
+            "alerted": False,
+            "last_error": "" if len(raw_items) > 0 else "목록 0건 (동적 페이지 또는 공고 없음)",
+            "last_checked": now_str,
+            "last_ok": now_str if len(raw_items) > 0 else prev_h.get("last_ok", ""),
+            "total_scanned": len(raw_items),
+            "elapsed_sec": elapsed,
+        }
 
-    # Enrich missing deadlines by fetching detail pages in parallel (only open jobs without deadline!)
-    need_enrich = [j for j in all_rad_jobs if not j.get("closed") and not j.get("deadline") and j.get("url")]
+        for raw in raw_items:
+            if not is_radiographer_job(raw.title, raw.extra_text):
+                continue
+            hosp = attribute_hospital(portal, raw)
+            org_name = raw.org_override or hosp["name"]
+            tier_val = raw.tier_override or hosp["tier"]
+            region_val = raw.region_override or hosp["region"]
+            place_val = raw.place_override or hosp["place"]
+
+            norm_org = _norm_org(org_name)
+            if is_agg and norm_org in known_tier_map:
+                tier_val = known_tier_map[norm_org]
+
+            jid = make_job_id(pid, raw.url, raw.title)
+            if jid in seen_in_run:
+                continue
+            seen_in_run.add(jid)
+
+            emp_type, sub = classify_employment(raw.title, raw.note or raw.extra_text)
+            dept = classify_dept(raw.title, raw.note or raw.extra_text)
+
+            # Reuse cached enriched deadline from state.json when list page omits it
+            cached = seen_jobs.get(jid, {})
+            deadline_val = raw.deadline or cached.get("deadline") or ""
+            note_val = raw.note
+            if not raw.deadline and cached.get("deadline") == "2099-12-31" and "채용시" not in note_val:
+                note_val = f"{note_val} · 채용시 마감".strip(" ·")
+
+            job_obj = {
+                "id": jid,
+                "org": org_name,
+                "tier": tier_val,
+                "region": region_val,
+                "place": place_val,
+                "field": raw.title,
+                "dept": dept,
+                "type": emp_type,
+                "sub": sub,
+                "start": raw.start or now_str[:10],
+                "deadline": deadline_val,
+                "closed": raw.closed,
+                "note": note_val,
+                "url": raw.url,
+                "site": portal["site_url"],
+                "first_seen": cached.get("first_seen", now_str),
+                "_portal_id": pid,
+                "_hosp_count_key": hosp["name"] if is_agg else org_name,
+                "_is_agg": is_agg,
+                "_norm_org": norm_org,
+            }
+            if not job_matches_settings(job_obj, settings):
+                continue
+            candidates.append(job_obj)
+
+    # Phase 2: Enrich missing deadlines BEFORE computing closed status, dedup, counts, new_jobs, or seen_jobs!
+    need_enrich = [j for j in candidates if not j["closed"] and not j["deadline"] and j.get("url")]
     if need_enrich:
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as epool:
             efuts = {epool.submit(enrich_job_deadline, j["url"]): j for j in need_enrich}
@@ -335,11 +341,109 @@ def run_scan(
                     j["closed"] = True
                 elif dl:
                     j["deadline"] = dl
-                    dl_left = days_left(dl)
-                    if dl_left is not None and dl_left < 0:
-                        j["closed"] = True
                     if hint and hint not in (j.get("note") or ""):
                         j["note"] = f"{j['note']} · {hint}".strip(" ·")
+
+    # Phase 3: Finalize closed status, cross-source deduplication, per-hospital counts, new_jobs & seen_jobs
+    all_rad_jobs: List[Dict[str, Any]] = []
+    new_jobs: List[Dict[str, Any]] = []
+    portal_rad_by_hosp: Dict[str, int] = {}
+    agg_seen_sigs: set = set()
+
+    for j in candidates:
+        dl_left = days_left(j["deadline"])
+        is_closed = bool(j["closed"]) or (dl_left is not None and dl_left < 0)
+        j["closed"] = is_closed
+
+        norm_org = j["_norm_org"]
+        title_key = _norm_title_key(j["field"])
+        sig_exact = (norm_org, title_key)
+        sig_dept_dl = (norm_org, j["dept"], j["deadline"] or "")
+
+        if not j["_is_agg"]:
+            if not is_closed:
+                direct_job_sigs.add(sig_exact)
+                if j["deadline"]:
+                    direct_job_sigs.add(sig_dept_dl)
+                direct_job_sigs.add((norm_org, j["dept"], "*"))
+        else:
+            # Skip aggregator entry only if an equivalent job already exists from direct portal or another aggregator
+            if (
+                sig_exact in direct_job_sigs
+                or (j["deadline"] and sig_dept_dl in direct_job_sigs)
+                or (norm_org, j["dept"], "*") in direct_job_sigs
+                or sig_exact in agg_seen_sigs
+            ):
+                continue
+            agg_seen_sigs.add(sig_exact)
+
+        count_key = j["_hosp_count_key"]
+        pid = j["_portal_id"]
+        # Strip internal helper keys before serializing
+        clean_job = {k: v for k, v in j.items() if not k.startswith("_")}
+        all_rad_jobs.append(clean_job)
+
+        if not is_closed:
+            portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
+            if clean_job["id"] not in seen_jobs:
+                new_jobs.append(clean_job)
+
+        seen_jobs[clean_job["id"]] = {
+            "org": clean_job["org"],
+            "field": clean_job["field"],
+            "deadline": clean_job["deadline"],
+            "first_seen": clean_job["first_seen"],
+            "last_seen": now_str,
+        }
+
+    # Build per-hospital status list in original hospitals.json order
+    hospital_statuses: List[Dict[str, Any]] = []
+    for portal in portals:
+        pid = portal["id"]
+        is_agg = bool(portal.get("is_aggregator"))
+        ph = portal_health.get(pid)
+        for h in portal["hospitals"]:
+            active = is_hospital_active(h, settings, is_agg)
+            if not active or pid not in results or not ph:
+                hospital_statuses.append(
+                    {
+                        "name": h["name"],
+                        "tier": h["tier"],
+                        "region": h["region"],
+                        "place": h["place"],
+                        "portal_id": pid,
+                        "adapter": portal.get("adapter", ""),
+                        "site": portal["site_url"],
+                        "status": "paused",
+                        "active": False,
+                        "consecutive_failures": 0,
+                        "last_error": "",
+                        "last_checked": now_str,
+                        "last_ok": (ph or {}).get("last_ok", ""),
+                        "total_scanned": 0,
+                        "open_rad_jobs": 0,
+                    }
+                )
+            else:
+                hospital_statuses.append(
+                    {
+                        "name": h["name"],
+                        "tier": h["tier"],
+                        "region": h["region"],
+                        "place": h["place"],
+                        "portal_id": pid,
+                        "adapter": portal.get("adapter", ""),
+                        "site": portal["site_url"],
+                        "status": ph["status"],
+                        "active": True,
+                        "consecutive_failures": ph["consecutive_failures"],
+                        "last_error": ph["last_error"],
+                        "last_checked": ph["last_checked"],
+                        "last_ok": ph["last_ok"],
+                        "total_scanned": ph["total_scanned"],
+                        "open_rad_jobs": portal_rad_by_hosp.get(h["name"], 0),
+                    }
+                )
 
     tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3}
 
@@ -347,10 +451,7 @@ def run_scan(
         closed_flag = 1 if j.get("closed") else 0
         tr = tier_rank.get(j.get("tier", ""), 9)
         dl = j.get("deadline") or ""
-        is_ongoing = dl >= "2090-01-01"
-        # 0: concrete tracked deadline, 1: ongoing(2099), 2: missing deadline ('공고 확인')
-        dl_bucket = 2 if not dl else (1 if is_ongoing else 0)
-        # Prefer direct hospital site tracking (0) over portal aggregator (1)
+        dl_bucket = 2 if not dl else (1 if dl >= "2090-01-01" else 0)
         note = j.get("note") or ""
         src_rank = 1 if ("잡코리아 수집" in note or "인크루트 수집" in note) else 0
         return (closed_flag, tr, dl_bucket, src_rank, dl or "9999-12-31", j["org"])
@@ -361,10 +462,11 @@ def run_scan(
     active_statuses = [h for h in hospital_statuses if h["active"]]
     total_active = len(active_statuses)
     ok_hospitals = sum(1 for h in active_statuses if h["status"] == "ok")
+    warn_hospitals = sum(1 for h in active_statuses if h["status"] == "warning")
     err_hospitals = sum(1 for h in active_statuses if h["status"] == "error")
 
     print(
-        f"Done! Active Hospitals: {ok_hospitals}/{total_active} OK ({err_hospitals} error) | "
+        f"Done! Active: {ok_hospitals}/{total_active} OK ({warn_hospitals} empty/SPA, {err_hospitals} error) | "
         f"Radiographer jobs: {len(open_jobs)} open, {len(all_rad_jobs)} total, {len(new_jobs)} new"
     )
 
@@ -376,6 +478,7 @@ def run_scan(
             "tertiary_hospitals": sum(1 for h in hospital_statuses if h["tier"] == "상급종합"),
             "secondary_hospitals": sum(1 for h in hospital_statuses if h["tier"] == "2차대학"),
             "ok_hospitals": ok_hospitals,
+            "warning_hospitals": warn_hospitals,
             "error_hospitals": err_hospitals,
             "open_jobs": len(open_jobs),
             "new_jobs": len(new_jobs),
@@ -403,30 +506,57 @@ def run_scan(
 
     alerts_sent = 0
     if not dry_run:
-        if settings.get("alert_on_new_job", True):
-            if not was_initialized and not alert_on_first:
-                if notifier.notify_first_run_summary(open_jobs, total_active, ok_hospitals):
-                    alerts_sent += 1
-            else:
-                for j in new_jobs:
-                    if notifier.notify_new_job(j):
+        try:
+            if settings.get("alert_on_new_job", True):
+                if not was_initialized and not alert_on_first:
+                    try:
+                        if notifier.notify_first_run_summary(open_jobs, total_active, ok_hospitals):
+                            alerts_sent += 1
+                    except Exception as e:
+                        print(f"[Telegram first-run error] {e}")
+                else:
+                    for j in new_jobs:
+                        try:
+                            if notifier.notify_new_job(j):
+                                alerts_sent += 1
+                        except Exception as e:
+                            print(f"[Telegram job alert error] {j['org']}: {e}")
+
+            if settings.get("alert_on_failure", True):
+                if newly_failed_portals:
+                    try:
+                        if notifier.notify_failures(newly_failed_portals):
+                            alerts_sent += 1
+                    except Exception as e:
+                        print(f"[Telegram failure alert error] {e}")
+                if recovered_portals:
+                    try:
+                        if notifier.notify_recoveries(recovered_portals):
+                            alerts_sent += 1
+                    except Exception as e:
+                        print(f"[Telegram recovery alert error] {e}")
+
+            today_iso = kst_today().isoformat()
+            kst_hour = dt.datetime.now(KST).hour
+            should_daily = daily_summary or (
+                bool(os.environ.get("GITHUB_ACTIONS"))
+                and kst_hour >= 9
+                and state.get("last_daily_summary_date") != today_iso
+            )
+            if should_daily:
+                try:
+                    if notifier.notify_daily_summary(open_jobs, total_active, ok_hospitals, err_hospitals):
                         alerts_sent += 1
-
-        if settings.get("alert_on_failure", True):
-            if newly_failed_portals and notifier.notify_failures(newly_failed_portals):
-                alerts_sent += 1
-            if recovered_portals and notifier.notify_recoveries(recovered_portals):
-                alerts_sent += 1
-
-        if daily_summary:
-            if notifier.notify_daily_summary(open_jobs, total_active, ok_hospitals, err_hospitals):
-                alerts_sent += 1
-
-        state["initialized"] = True
-        state["last_run"] = now_str
-        state["seen_jobs"] = seen_jobs
-        state["portal_health"] = portal_health
-        save_json(STATE_PATH, state)
+                        state["last_daily_summary_date"] = today_iso
+                except Exception as e:
+                    print(f"[Telegram daily summary error] {e}")
+        finally:
+            open_ids = {j["id"] for j in open_jobs}
+            state["initialized"] = True
+            state["last_run"] = now_str
+            state["seen_jobs"] = _prune_seen_jobs(seen_jobs, open_ids)
+            state["portal_health"] = portal_health
+            save_json(STATE_PATH, state)
 
     docs_payload["alerts_sent"] = alerts_sent
     return docs_payload

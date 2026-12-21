@@ -49,7 +49,9 @@ def save_settings(new_settings: Dict[str, Any]) -> Dict[str, Any]:
         if k in new_settings:
             merged[k] = new_settings[k]
     SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SETTINGS_PATH.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = SETTINGS_PATH.with_name(f".{SETTINGS_PATH.name}.{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, SETTINGS_PATH)
     return merged
 
 

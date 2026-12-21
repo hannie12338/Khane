@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import plistlib
+import signal
 import socket
 import subprocess
 import sys
@@ -31,6 +32,7 @@ HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 
 SCAN_LOCK = threading.Lock()
+GIT_LOCK = threading.Lock()
 SCAN_STATE: Dict[str, Any] = {"running": False, "last_error": "", "last_result": None}
 
 
@@ -104,10 +106,10 @@ def set_autostart(enabled: bool, interval_minutes: int) -> Dict[str, Any]:
 def trigger_scan_async(send_alerts: bool = True) -> bool:
     if not SCAN_LOCK.acquire(blocking=False):
         return False
+    SCAN_STATE["running"] = True
+    SCAN_STATE["last_error"] = ""
 
     def worker() -> None:
-        SCAN_STATE["running"] = True
-        SCAN_STATE["last_error"] = ""
         try:
             res = run_scan(dry_run=not send_alerts, write_docs=True)
             SCAN_STATE["last_result"] = res.get("summary")
@@ -132,26 +134,59 @@ def get_git_status() -> Dict[str, Any]:
 def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
     if not (ROOT / ".git").exists():
         return {"ok": False, "error": "Git 저장소가 초기화되지 않았습니다."}
-    if remote_url.strip():
-        cur = get_git_status().get("remote_url", "")
-        cmd = ["git", "-C", str(ROOT), "remote", "set-url" if cur else "add", "origin", remote_url.strip()]
-        subprocess.run(cmd, capture_output=True, text=True)
-    if not get_git_status().get("remote_url"):
-        return {"ok": False, "error": "먼저 GitHub 저장소 URL을 입력해 주세요."}
+    if not GIT_LOCK.acquire(blocking=False):
+        return {"ok": False, "error": "이미 GitHub 동기화가 진행 중입니다."}
+    try:
+        if remote_url.strip():
+            cur = get_git_status().get("remote_url", "")
+            cmd = ["git", "-C", str(ROOT), "remote", "set-url" if cur else "add", "origin", remote_url.strip()]
+            subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+        if not get_git_status().get("remote_url"):
+            return {"ok": False, "error": "먼저 GitHub 저장소 URL을 입력해 주세요."}
 
-    subprocess.run(["git", "-C", str(ROOT), "add", "data/settings.json", "data/hospitals.json", "data/general_hospitals.json"], capture_output=True, text=True)
-    subprocess.run(["git", "-C", str(ROOT), "commit", "-m", "chore: sync tracker settings from Mac app"], capture_output=True, text=True)
-    # Pull remote GitHub Actions commits cleanly before pushing local settings
-    subprocess.run(
-        ["git", "-C", str(ROOT), "pull", "--rebase", "--autostash", "-X", "ours", "origin", "main"],
-        capture_output=True,
-        text=True,
-        timeout=30,
-    )
-    p = subprocess.run(["git", "-C", str(ROOT), "push", "-u", "origin", "main"], capture_output=True, text=True, timeout=30)
-    if p.returncode != 0:
-        return {"ok": False, "error": (p.stderr or p.stdout or "git push 실패").strip()[:220]}
-    return {"ok": True, "remote_url": get_git_status().get("remote_url", "")}
+        subprocess.run(
+            ["git", "-C", str(ROOT), "add", "data/settings.json", "data/hospitals.json", "data/general_hospitals.json"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        diff_chk = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet"], capture_output=True)
+        if diff_chk.returncode != 0:
+            c = subprocess.run(
+                [
+                    "git", "-C", str(ROOT),
+                    "-c", "user.name=rad-tracker",
+                    "-c", "user.email=rad-tracker@users.noreply.github.com",
+                    "commit", "-m", "chore: sync tracker settings from Mac app",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if c.returncode != 0:
+                return {"ok": False, "error": (c.stderr or c.stdout or "git commit 실패").strip()[:220]}
+
+        # Pull remote GitHub Actions commits cleanly; in rebase, -X theirs preserves our local settings commits
+        pull = subprocess.run(
+            ["git", "-C", str(ROOT), "pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if pull.returncode != 0:
+            subprocess.run(["git", "-C", str(ROOT), "rebase", "--abort"], capture_output=True)
+            return {"ok": False, "error": (pull.stderr or pull.stdout or "git pull --rebase 실패").strip()[:220]}
+
+        p = subprocess.run(["git", "-C", str(ROOT), "push", "-u", "origin", "main"], capture_output=True, text=True, timeout=30)
+        if p.returncode != 0:
+            return {"ok": False, "error": (p.stderr or p.stdout or "git push 실패").strip()[:220]}
+        return {"ok": True, "remote_url": get_git_status().get("remote_url", "")}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "GitHub 연결 시간이 초과되었습니다. 네트워크를 확인해 주세요."}
+    except Exception as e:
+        return {"ok": False, "error": f"{type(e).__name__}: {e}"}
+    finally:
+        GIT_LOCK.release()
 def detect_telegram_chat_id(token: str) -> Dict[str, Any]:
     token = token.strip()
     if not token:
@@ -190,11 +225,16 @@ class AppHandler(BaseHTTPRequestHandler):
 
     def _read_json(self) -> Dict[str, Any]:
         length = int(self.headers.get("Content-Length", "0"))
+        if length > 262144:
+            raise ValueError("Request payload too large")
         raw = self.rfile.read(length) if length > 0 else b"{}"
         return json.loads(raw.decode("utf-8") or "{}")
 
     def do_GET(self) -> None:
         path = self.path.split("?")[0]
+        if path == "/api/health":
+            self._send_json(200, {"ok": True, "app": "rad-job-tracker"})
+            return
         if path in ("/", "/index.html"):
             html_bytes = APP_UI_PATH.read_bytes()
             self.send_response(200)
@@ -320,8 +360,9 @@ class AppHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/reset-baseline":
-            if STATE_PATH.exists():
-                STATE_PATH.unlink()
+            with SCAN_LOCK:
+                if STATE_PATH.exists():
+                    STATE_PATH.unlink()
             self._send_json(200, {"ok": True})
             return
 
@@ -347,6 +388,12 @@ def main() -> int:
         return 0
 
     server = ThreadingHTTPServer((HOST, port), AppHandler)
+    server.daemon_threads = True
+
+    def _handle_sigterm(signum: int, frame: Any) -> None:
+        threading.Thread(target=server.shutdown, daemon=True).start()
+
+    signal.signal(signal.SIGTERM, _handle_sigterm)
     print(f"Radiographer Job Tracker App running at {url}")
     if not no_browser:
         threading.Timer(0.4, lambda: webbrowser.open(url)).start()
