@@ -320,10 +320,19 @@ def run_scan(
                 }
             )
 
-    def sort_key(j: Dict[str, Any]) -> Tuple[int, str, str]:
+    tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3}
+
+    def sort_key(j: Dict[str, Any]) -> Tuple[int, int, int, int, str, str]:
         closed_flag = 1 if j.get("closed") else 0
-        dl = j.get("deadline") or "9999-12-31"
-        return (closed_flag, dl, j["org"])
+        tr = tier_rank.get(j.get("tier", ""), 9)
+        dl = j.get("deadline") or ""
+        is_ongoing = dl >= "2090-01-01"
+        # 0: concrete tracked deadline, 1: ongoing(2099), 2: missing deadline ('공고 확인')
+        dl_bucket = 2 if not dl else (1 if is_ongoing else 0)
+        # Prefer direct hospital site tracking (0) over portal aggregator (1)
+        note = j.get("note") or ""
+        src_rank = 1 if ("잡코리아 수집" in note or "인크루트 수집" in note) else 0
+        return (closed_flag, tr, dl_bucket, src_rank, dl or "9999-12-31", j["org"])
 
     all_rad_jobs.sort(key=sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed")]
