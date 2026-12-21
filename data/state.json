@@ -1,0 +1,881 @@
+{
+  "initialized": true,
+  "seen_jobs": {
+    "5b6ba08268ba12c4": {
+      "org": "용인세브란스병원",
+      "field": "[용인] 핵의학팀 방사선사(정규직 전환조건) 신규채용 26.12",
+      "deadline": "2026-12-27",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "da25cbc5dbfeff9f": {
+      "org": "세브란스병원",
+      "field": "[일반-신촌] 방사선사(계약직) 세브)영상의학2팀 26.12 모집 (육아휴직 대체)",
+      "deadline": "2026-12-26",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "b09dedf84ede12d8": {
+      "org": "세브란스병원",
+      "field": "[일반-신촌]방사선사(계약직;휴직대체) 연세암)방사선종양학팀 26.12 모집",
+      "deadline": "2026-12-26",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "8f5e143026148694": {
+      "org": "용인세브란스병원",
+      "field": "[일반-용인] 방사선종양학팀 방사선사(계약직) 신규채용 26.12",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "3c073aa26dda0ddc": {
+      "org": "강남세브란스병원",
+      "field": "[일반-강남] 방사선사(계약직) 영상의학팀 26.12 모집",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "155fed7605872a13": {
+      "org": "고려대학교 안암병원",
+      "field": "[안암병원 26-251]영상의학과 계약직 방사선사 모집",
+      "deadline": "2026-12-24",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "d28dd1b7237bbaa4": {
+      "org": "고려대학교 안암병원",
+      "field": "[안암병원 26-243]영상의학과(MRI) 계약직 방사선사 모집",
+      "deadline": "2026-12-20",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "2fbe0b5fd11c6a2b": {
+      "org": "고려대학교 안암병원",
+      "field": "[안암병원 26-240]영상의학과 계약직 방사선사 모집",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "d24cb6c532a3d638": {
+      "org": "고려대학교 구로병원",
+      "field": "[구로병원]핵의학과 계약직직원 모집",
+      "deadline": "2026-12-13",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "84ff2bf168d88757": {
+      "org": "고려대학교 구로병원",
+      "field": "고려대학교의료원(구로병원) 신입교직원(정규직) 모집 방사선종양학과 방사선사",
+      "deadline": "2026-12-14",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "59f7b753d45edc3f": {
+      "org": "중앙대학교광명병원",
+      "field": "중앙대학교의료원(광명병원) 순환기내과(심장초음파실) 직원 (휴직대체) 모집 (2026.12-1)",
+      "deadline": "2026-12-22",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "5db1e28f9888abc5": {
+      "org": "중앙대학교병원",
+      "field": "중앙대학교의료원(서울병원) 방사선종양학과 방사선사(계약직) 모집 (2026.12)",
+      "deadline": "2026-12-14",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "64713b8128f48e23": {
+      "org": "중앙대학교광명병원",
+      "field": "중앙대학교의료원(광명병원) 영상의학과 방사선사 (휴직대체) 모집 (2026.12)",
+      "deadline": "2026-12-10",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "d14a3a67a193967c": {
+      "org": "중앙대학교병원",
+      "field": "중앙대학교의료원(서울병원) 영상의학과 방사선사(계약직) 모집 (2026.12)",
+      "deadline": "2026-12-13",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "5cf28f6cc8536cad": {
+      "org": "중앙대학교광명병원",
+      "field": "중앙대학교의료원(광명병원) 순환기내과(심장초음파실) 직원 (휴직대체) 모집 (2026.12)",
+      "deadline": "2026-12-09",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "699f539efb1c6772": {
+      "org": "한양대학교병원",
+      "field": "백남심장센터 방사선사 (정규직)",
+      "deadline": "2026-12-10",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "39dbc99bf3bfc6db": {
+      "org": "한양대학교병원",
+      "field": "영상의학과 방사선사 (임시직)",
+      "deadline": "2026-11-26",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "56b169c8f0bbe13e": {
+      "org": "가천대 길병원",
+      "field": "가천대길병원 핵의학팀 방사선사(계약직) 채용",
+      "deadline": "2026-12-03",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "7f2819c5a7484db7": {
+      "org": "가천대 길병원",
+      "field": "가천대길병원 방사선사(정규직) 채용",
+      "deadline": "2026-11-18",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "aab6abee7eb0d1a1": {
+      "org": "가천대 길병원",
+      "field": "가천대길병원 영상의학팀 방사선사(계약직) 채용",
+      "deadline": "2026-11-12",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "b59eb6056d9945d2": {
+      "org": "인하대학교병원",
+      "field": "심장내과 심방세동부정맥센터(EP실) 방사선사 채용공고",
+      "deadline": "2026-10-08",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "46bd9944f7e4f8e5": {
+      "org": "인하대학교병원",
+      "field": "영상의학과 방사선사 채용공고",
+      "deadline": "2026-09-24",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "521662b515298851": {
+      "org": "가톨릭대학교 인천성모병원",
+      "field": "영상의학팀 방사선직 육아휴직대체(계약직) 모집",
+      "deadline": "2026-12-06",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "0de6fae95a4d1fa8": {
+      "org": "가톨릭대학교 인천성모병원",
+      "field": "영상의학팀 의료지원직(계약직) 모집",
+      "deadline": "2026-12-06",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "1ad8545f45f70803": {
+      "org": "가톨릭대학교 인천성모병원",
+      "field": "영상의학팀 방사선직(계약직) 모집",
+      "deadline": "2026-11-06",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "1c12b2fb4ed5a51a": {
+      "org": "아주대학교병원",
+      "field": "영상의학과 방사선사(정규직)",
+      "deadline": "2026-11-30",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "4a697bae441f66ab": {
+      "org": "연세대학교 원주세브란스기독병원",
+      "field": "핵의학과 방사선사(계약직) 채용",
+      "deadline": "2025-05-12",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "ce7a873a5f77c3d0": {
+      "org": "연세대학교 원주세브란스기독병원",
+      "field": "영상의학과 방사선사(계약직) 휴직 대체 채용",
+      "deadline": "2025-05-12",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "a204b09f38dcecea": {
+      "org": "전북대학교병원",
+      "field": "2026년 4분기 기간제근로자(영상의학과 지원(방사선사), 방사선종양학과 지원(방사선사)) 공개채용",
+      "deadline": "2026-11-10",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "8ed5e7b8e5f8c44b": {
+      "org": "전북대학교병원",
+      "field": "2026년 4분기 직원(보건직-임상병리사(진단검사), 방사선사(영상의학), 보건의료정보관리사) 공개채용",
+      "deadline": "2026-11-10",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "6c0c83e999e93a23": {
+      "org": "조선대학교병원",
+      "field": "정규직원[방사선사(영상의학팀), 임상병리사(병리팀)] 채용 공고",
+      "deadline": "2026-09-21",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "3afe2dc2797bd573": {
+      "org": "고신대학교복음병원",
+      "field": "[임시직] 방사선사",
+      "deadline": "2026-12-23",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "43fa98a794750038": {
+      "org": "양산부산대학교병원",
+      "field": "2026년도 블라인드 공개채용 청년인턴(방사선사, 일반행정, 임상병리사, 임상심리사) 모집 공고",
+      "deadline": "2026-09-03",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "cec6f0f5e7b93ae1": {
+      "org": "인제대학교 상계백병원",
+      "field": "[상계백병원] 영상의학과 비정규직 방사선사 채용 공고",
+      "deadline": "2026-12-29",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "bfaf259e50730078": {
+      "org": "인제대학교 상계백병원",
+      "field": "[상계백병원] 방사선종양학과 비정규직 방사선사 채용 공고",
+      "deadline": "2026-12-29",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "48e84d160c08c6ec": {
+      "org": "인제대학교 상계백병원",
+      "field": "[상계백병원] 영상의학과 비정규직 방사선사 채용 공고",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "7903708c90032620": {
+      "org": "인제대학교 부산백병원",
+      "field": "[부산백병원] 영상의학과 정규직 방사선사(신입) 채용공고(26.12.10~26.12.23)",
+      "deadline": "2026-12-23",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "397dba6b90a97ee4": {
+      "org": "인제대학교 일산백병원",
+      "field": "[일산백병원]  영상의학과 정규직 방사선사(신규) 모집 공고",
+      "deadline": "2026-12-01",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "41865a1e52ad0d4c": {
+      "org": "인제대학교 부산백병원",
+      "field": "[부산백병원] 영상의학과(산부인과 초음파실) 정규직 방사선사(신입) 채용공고(26.11.09~26.11.22)",
+      "deadline": "2026-11-22",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "adda36f9676cd308": {
+      "org": "가톨릭대학교 의정부성모병원",
+      "field": "[의정부성모] 영상의학팀 방사선직(계약직-초음파 업무) 모집",
+      "deadline": "",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "c08b1567d7bd049b": {
+      "org": "삼성서울병원",
+      "field": "심장혈관조영실 방사선사 경력직 채용",
+      "deadline": "2026-12-23",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "92110ea5bc91f516": {
+      "org": "삼성서울병원",
+      "field": "영상의학검사실 계약직 방사선사 채용",
+      "deadline": "2026-12-22",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "8d60f8850ddbf6a1": {
+      "org": "삼성서울병원",
+      "field": "산부인과 계약직 방사선사 채용",
+      "deadline": "2026-12-11",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "736495cb558e126a": {
+      "org": "서울아산병원",
+      "field": "영상의학팀(MR) 방사선사 모집",
+      "deadline": "2026-12-21",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "d7188b3474a26b00": {
+      "org": "서울아산병원",
+      "field": "영상의학팀(일반촬영) 방사선사 모집",
+      "deadline": "2026-12-21",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "dac0d74206069f99": {
+      "org": "서울아산병원",
+      "field": "산부인과 외래 초음파 방사선사 채용",
+      "deadline": "2026-12-27",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "ada13e9792446a89": {
+      "org": "서울아산병원",
+      "field": "핵의학팀 방사선사 모집",
+      "deadline": "2026-12-09",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "96e2fe646f060786": {
+      "org": "건국대학교병원",
+      "field": "[계약직] 영상의학팀 방사선사 채용",
+      "deadline": "2026-12-23",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "1368e9fd6dd70187": {
+      "org": "건국대학교병원",
+      "field": "[정규직] 영상의학팀 방사선사 채용",
+      "deadline": "2026-11-11",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "78799ef8ac4e1138": {
+      "org": "경희대학교병원",
+      "field": "마감2026.12.11 00:00~2026.12.17 23:59계약직 신입직원 [건강증진센터 오전근무 방사선사] 공개채용 모집공고 자세히 보기",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "e1579059f6cb1fe8": {
+      "org": "경희대학교병원",
+      "field": "마감2026.12.02 00:00~2026.12.08 23:59계약직 신입직원 [건강증진센터 오전근무 방사선사] 공개채용 모집공고 자세히 보기",
+      "deadline": "2026-12-08",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "33e89488b652d97e": {
+      "org": "경희대학교병원",
+      "field": "마감2026.11.25 00:00~2026.12.01 23:59계약직 신입직원 [건강증진센터 오전근무 방사선사] 공개채용 모집공고 자세히 보기",
+      "deadline": "2026-12-01",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "d382e3e3da36551b": {
+      "org": "경희대학교병원",
+      "field": "마감2026.10.16 13:00~2026.10.22 16:00정규직 신입직원 [영상의학과 방사선사] 공개채용 모집 자세히 보기",
+      "deadline": "2026-10-22",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "104dc5f7b400ce5a": {
+      "org": "한림대학교강남성심병원",
+      "field": "[한림대학교강남성심병원] 영상의학과 심뇌혈관조영실 정규직 방사선사 채용 공고",
+      "deadline": "2026-12-27",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "9c6e733e155f2314": {
+      "org": "강릉아산병원",
+      "field": "영상의학팀 방사선사 모집(기간직)",
+      "deadline": "2026-12-21",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "6b1836afd8329634": {
+      "org": "칠곡경북대학교병원",
+      "field": "칠곡경북대학교병원 2026년 12월 1차 임시직원 채용공고(방사선사, 수납, 전화예약)",
+      "deadline": "2026-12-04",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "837b07e5633bf23b": {
+      "org": "영남대학교병원",
+      "field": "기간제계약직(일반직) 의과학연구센터 의료기사지원직 채용",
+      "deadline": "2026-12-06",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "ae8e53eabec0ad2b": {
+      "org": "영남대학교병원",
+      "field": "기간제계약직(관리직) 방사선종양학과 방사선사 채용(휴직대체)",
+      "deadline": "2026-12-06",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    },
+    "0bb2cf77424c2b73": {
+      "org": "건국대학교 충주병원",
+      "field": "영상의학과 방사선사(계약직) 모집 공고",
+      "deadline": "",
+      "first_seen": "2026-12-21 10:50",
+      "last_seen": "2026-12-21 10:50"
+    }
+  },
+  "portal_health": {
+    "yuhs": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.59
+    },
+    "kumc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.43
+    },
+    "caumc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.4
+    },
+    "hyumc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.73
+    },
+    "snubh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.4
+    },
+    "gilhospital": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.58
+    },
+    "inhauh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.53
+    },
+    "cmcism": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 41,
+      "elapsed_sec": 0.55
+    },
+    "ajoumc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.71
+    },
+    "ywmc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.58
+    },
+    "cbnuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.7
+    },
+    "cnuhinsa": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.72
+    },
+    "jbuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.44
+    },
+    "wkuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 1,
+      "elapsed_sec": 0.19
+    },
+    "cnuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.32
+    },
+    "csuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.56
+    },
+    "dcmc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 6,
+      "elapsed_sec": 0.33
+    },
+    "kosinmed": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 10,
+      "elapsed_sec": 0.34
+    },
+    "pnuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.33
+    },
+    "pnuyh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.59
+    },
+    "paik": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.58
+    },
+    "gnuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 29,
+      "elapsed_sec": 0.66
+    },
+    "ish": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 8,
+      "elapsed_sec": 0.34
+    },
+    "cmc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 45,
+      "elapsed_sec": 0.26
+    },
+    "kbsmc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 1,
+      "elapsed_sec": 0.35
+    },
+    "smc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 30,
+      "elapsed_sec": 1.28
+    },
+    "amc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 28,
+      "elapsed_sec": 0.65
+    },
+    "snuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 12,
+      "elapsed_sec": 0.18
+    },
+    "kuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 19,
+      "elapsed_sec": 0.13
+    },
+    "khmc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 50,
+      "elapsed_sec": 0.26
+    },
+    "eumc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 9,
+      "elapsed_sec": 0.18
+    },
+    "hallym": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 10,
+      "elapsed_sec": 0.09
+    },
+    "schmc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 0,
+      "elapsed_sec": 0.31
+    },
+    "gnah": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 10,
+      "elapsed_sec": 0.21
+    },
+    "dkuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 1,
+      "elapsed_sec": 0.27
+    },
+    "kyuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 10,
+      "elapsed_sec": 0.12
+    },
+    "knuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 18,
+      "elapsed_sec": 0.34
+    },
+    "knuch": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 12,
+      "elapsed_sec": 0.32
+    },
+    "dsmc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 6,
+      "elapsed_sec": 0.53
+    },
+    "yumc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 17,
+      "elapsed_sec": 0.22
+    },
+    "damc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 9,
+      "elapsed_sec": 0.49
+    },
+    "uuh": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 0,
+      "elapsed_sec": 0.23
+    },
+    "smc_cw": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 4,
+      "elapsed_sec": 0.16
+    },
+    "chamc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 0,
+      "elapsed_sec": 0.06
+    },
+    "uemc": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 15,
+      "elapsed_sec": 0.49
+    },
+    "kuh_cj": {
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
+      "last_checked": "2026-12-21 10:50",
+      "last_ok": "2026-12-21 10:50",
+      "total_scanned": 10,
+      "elapsed_sec": 0.17
+    }
+  },
+  "last_run": "2026-12-21 10:50"
+}

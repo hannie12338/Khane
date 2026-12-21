@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e2452'/%3E%3Cstop offset='1' stop-color='%231a5fd0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M28 16h8v12h12v8H36v12h-8V36H16v-8h12z' fill='%23e8f6ff'/%3E%3Ccircle cx='49' cy='15' r='6' fill='%23f5c542'/%3E%3C/svg%3E">
+<title>방사선사 채용 트래커 · 컨트롤 센터</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#fff; --ink:#171d29; --muted:#5c6676; --line:#e1e6ef;
+    --accent:#1a5fd0; --accent-soft:#e8f0fe; --accent-dark:#12459c;
+    --ok:#137a42; --ok-soft:#e6f6ec;
+    --warn:#c4281c; --warn-soft:#fdeceb;
+    --amber:#9a5b00; --amber-soft:#fff4df;
+    --closed:#8d97a6;
+    --th-bg:#f1f4f9; --tag-bg:#eef1f6; --tag-ink:#394352;
+    --input-bg:#fff; --paused-bg:#f8f9fb; --err-card-bg:#fff9f8;
+    --callout-bg:#eef4ff; --callout-line:#c9ddff; --guide-ink:#2c3442;
+    --code-bg:#eef1f6;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#8b949e; --line:#2b323c;
+    --accent:#4f8cff; --accent-soft:#192a47; --accent-dark:#3a77eb;
+    --ok:#3fb950; --ok-soft:#132a1c;
+    --warn:#f85149; --warn-soft:#341819;
+    --amber:#e3b341; --amber-soft:#2d2412;
+    --closed:#6e7681;
+    --th-bg:#1c222b; --tag-bg:#222832; --tag-ink:#c9d1d9;
+    --input-bg:#0f141c; --paused-bg:#12171e; --err-card-bg:#241416;
+    --callout-bg:#152238; --callout-line:#284573; --guide-ink:#cdd6e0;
+    --code-bg:#222832;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.55;transition:background .15s,color .15s}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 1.1rem}
+
+  header{background:linear-gradient(135deg,#0c1932,#172f5c);color:#eef4ff;padding:1.25rem 0 1.1rem}
+  .head-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  header h1{margin:0 0 .2rem;font-size:1.4rem;letter-spacing:-.02em}
+  header p{margin:0;color:#b8cae8;font-size:.88rem}
+  .head-actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;
+    padding:.5rem .95rem;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;transition:.12s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark);color:#fff}
+  .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .btn.ok:hover{filter:brightness(.94);color:#fff}
+  .btn.danger{background:var(--warn-soft);border-color:#f2b5af;color:var(--warn)}
+  .btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.22);color:#fff}
+  .btn.sm{padding:.32rem .68rem;font-size:.8rem;border-radius:7px}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.75rem;margin:1rem 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+  .stat b{display:block;font-size:1.42rem;line-height:1.25}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  .stat.err{border-color:#f0b2ac;background:var(--warn-soft)}
+  .stat.err b{color:var(--warn)}
+  .stat.on{border-color:#a5dec0;background:var(--ok-soft)}
+  .stat.on b{color:var(--ok)}
+
+  .tabs{display:flex;gap:.45rem;margin:.8rem 0 1rem;border-bottom:2px solid var(--line);padding-bottom:.55rem;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:.48rem 1.05rem;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tabs .badge{display:inline-block;margin-left:.3rem;font-size:.76rem;padding:.05rem .45rem;border-radius:999px;background:rgba(128,128,128,.16)}
+  .tabs button[aria-selected="true"] .badge{background:rgba(255,255,255,.22)}
+  .tabs .badge.err{background:var(--warn);color:#fff}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.05rem 1.15rem;margin-bottom:.95rem}
+  .card h2{margin:0 0 .35rem;font-size:1.06rem}
+  .card .desc{margin:0 0 .8rem;font-size:.86rem;color:var(--muted)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .7rem}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:.35rem .82rem;font:inherit;font-size:.86rem;cursor:pointer;user-select:none}
+  .chip[aria-pressed="true"], .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .chip .n{opacity:.75;margin-left:.25rem;font-size:.82em}
+
+  .controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:.72rem;margin-bottom:.9rem}
+  .controls input[type=search], .input{flex:1 1 200px;padding:.5rem .72rem;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.9rem;background:var(--input-bg);color:var(--ink)}
+  .controls select, select.input{padding:.48rem .65rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--input-bg);color:var(--ink);font-size:.9rem}
+  .controls label.chk, label.chk{display:inline-flex;gap:.4rem;align-items:center;font-size:.88rem;cursor:pointer}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.91rem}
+  th{background:var(--th-bg);font-size:.8rem;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  tr.is-closed td{color:var(--closed)}
+  .org{font-weight:700}
+  .note{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+  .tag{display:inline-block;font-size:.73rem;padding:.08rem .45rem;border-radius:999px;margin:.15rem .2rem 0 0;background:var(--tag-bg);color:var(--tag-ink);font-weight:500}
+  .tag.t3{background:var(--accent-soft);color:var(--accent)}
+  .tag.t2{background:var(--ok-soft);color:var(--ok)}
+  .tag.tpub{background:#f0e8ff;color:#6c2bd9}
+  .tag.tgen{background:var(--amber-soft);color:var(--amber)}
+  :root[data-theme="dark"] .tag.tpub{background:#271b3d;color:#c29bff}
+  .tag.dept{background:var(--amber-soft);color:var(--amber)}
+  .tag.type{background:var(--accent-soft);color:var(--accent)}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.err{background:var(--warn-soft);color:var(--warn);font-weight:700}
+  .tag.paused{background:var(--tag-bg);color:var(--muted)}
+  .dday{display:inline-block;font-size:.75rem;font-weight:700;padding:.08rem .45rem;border-radius:6px;margin-left:.3rem}
+  .dday.soon{background:var(--warn-soft);color:var(--warn)}
+  .dday.open{background:var(--ok-soft);color:var(--ok)}
+  .dday.closed{background:var(--tag-bg);color:var(--closed)}
+  .links a{display:block;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:500}
+  .links a:hover{text-decoration:underline}
+  .links a+a{margin-top:.22rem;font-size:.82rem;color:var(--muted)}
+  .empty{padding:2.2rem 1rem;text-align:center;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px}
+
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:.7rem}
+  .hcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem .95rem;display:flex;flex-direction:column;gap:.35rem}
+  .hcard.has-jobs{border-color:var(--accent);box-shadow:0 1px 6px rgba(26,95,208,.12)}
+  .hcard.is-err{border-color:var(--warn);background:var(--err-card-bg)}
+  .hcard.is-paused{opacity:.62;background:var(--paused-bg)}
+  .hcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+  .hcard h3{margin:0;font-size:.96rem}
+  .hcard .sub{font-size:.81rem;color:var(--muted)}
+  .hcard .err-msg{font-size:.77rem;color:var(--warn);background:var(--warn-soft);padding:.3rem .5rem;border-radius:6px;word-break:break-all}
+  .hcard-foot{margin-top:auto;padding-top:.4rem;display:flex;justify-content:space-between;align-items:center;font-size:.79rem;color:var(--muted);gap:.4rem}
+  .hcard-foot a{color:var(--accent);text-decoration:none;font-weight:600}
+
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
+  .field{display:flex;flex-direction:column;gap:.32rem;margin-bottom:.75rem}
+  .field label{font-size:.86rem;font-weight:600}
+  .field small{font-size:.78rem;color:var(--muted)}
+  .row{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+
+  .preset-bar{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+  .guide-step{border-left:3px solid var(--accent);padding:.1rem 0 .1rem .9rem;margin-bottom:1.1rem}
+  .guide-step h3{margin:0 0 .35rem;font-size:1rem}
+  .guide-step p, .guide-step li{font-size:.9rem;color:var(--guide-ink);margin:.25rem 0}
+  .guide-step ul, .guide-step ol{margin:.3rem 0;padding-left:1.2rem}
+  .callout{background:var(--callout-bg);border:1px solid var(--callout-line);border-radius:10px;padding:.75rem 1rem;font-size:.88rem;margin:.7rem 0}
+  .callout.ok{background:var(--ok-soft);border-color:var(--ok)}
+  .callout.warn{background:var(--amber-soft);border-color:var(--amber)}
+  code{background:var(--code-bg);padding:.1rem .35rem;border-radius:5px;font-size:.85em}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--input-bg)}
+  .seg button{border:none;background:transparent;color:var(--ink);padding:.45rem .9rem;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+  .toast{position:fixed;bottom:1.3rem;right:1.3rem;background:#142038;color:#fff;padding:.75rem 1.1rem;
+    border-radius:10px;font-size:.88rem;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:999;max-width:360px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .toast.err{background:#a62016}
+  .toast.ok{background:#126b3a}
+
+  [hidden]{display:none !important}
+  @media (max-width:740px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    table{border:none;background:none}
+    tr{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;padding:.4rem 0}
+    td{border:none;padding:.26rem .9rem}
+    td[data-label]::before{content:attr(data-label);display:block;font-size:.73rem;color:var(--muted)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div>
+      <h1>방사선사 채용 트래커 · 컨트롤 센터</h1>
+      <p>상급종합(47) + 2차 대학(24) + 공공·지방의료원 + 전국 일반 종합병원 실시간 감시 · 무료 텔레그램 알림</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="btn ghost" id="btnScanNow">🔄 지금 바로 스캔</button>
+      <button type="button" class="btn primary" id="btnQuickGuide">📖 사용 가이드</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="sOpen">-</b><span>내 범위 접수 중 공고</span></div>
+    <div class="stat" id="cHealth"><b id="sHealth">-</b><span id="sHealthSub">활성 병원 수집 상태</span></div>
+    <div class="stat" id="cAuto"><b id="sAuto">-</b><span id="sAutoSub">PC 백그라운드 자동 실행</span></div>
+    <div class="stat" id="cTg"><b id="sTg">-</b><span id="sTgSub">텔레그램 무료 알림</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tJobs" aria-selected="true">📢 채용 공고 <span class="badge" id="bJobs">0</span></button>
+    <button type="button" role="tab" id="tHosp" aria-selected="false">🏥 병원 현황판 <span class="badge" id="bHosp">0</span></button>
+    <button type="button" role="tab" id="tSet" aria-selected="false">⚙️ 범위 · 알림 설정</button>
+    <button type="button" role="tab" id="tGuide" aria-selected="false">📖 사용 가이드라인</button>
+  </div>
+
+  <!-- TAB 1: JOBS -->
+  <section id="pJobs">
+    <div class="chips" id="deptChips"></div>
+    <div class="controls">
+      <input type="search" id="q" placeholder="병원명, 공고명, 부서(CT·MRI·초음파·핵의학) 검색">
+      <select id="fTier">
+        <option value="">전체 등급</option>
+        <option value="상급종합">3차 상급종합병원 (47)</option>
+        <option value="2차대학">2차 대학병원 (24)</option>
+        <option value="공공·의료원">공공·지방의료원·보훈</option>
+        <option value="일반종합">전국 일반 종합병원</option>
+      </select>
+      <select id="fRegion"><option value="">전체 지역</option></select>
+      <select id="fType">
+        <option value="">전체 고용형태</option>
+        <option value="정규직">정규직</option>
+        <option value="계약직">계약직·기간제·임시직</option>
+        <option value="대체">휴직대체</option>
+      </select>
+      <select id="sort">
+        <option value="deadline">마감 임박순</option>
+        <option value="seen">최근 발견순</option>
+        <option value="org">병원명순</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="hideClosed" checked> 마감 숨기기</label>
+    </div>
+    <table>
+      <thead><tr><th>병원</th><th>채용 공고</th><th>지역</th><th>접수 마감</th><th>바로가기</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="emptyJobs">공고를 불러오는 중…</div>
+  </section>
+
+  <!-- TAB 2: HOSPITAL STATUS + PER-HOSPITAL TOGGLE -->
+  <section id="pHosp" hidden>
+    <div class="controls">
+      <input type="search" id="hq" placeholder="병원명 또는 지역 검색">
+      <select id="hfTier">
+        <option value="">전체 등급</option>
+        <option value="상급종합">3차 상급종합 (47)</option>
+        <option value="2차대학">2차 대학병원 (24)</option>
+        <option value="공공·의료원">공공·지방의료원·보훈</option>
+        <option value="일반종합">전국 일반 종합병원 통합</option>
+      </select>
+      <select id="hfStatus">
+        <option value="">전체 상태</option>
+        <option value="active">감시 중</option>
+        <option value="has_jobs">공고 있음</option>
+        <option value="error">수집 오류</option>
+        <option value="paused">범위 제외됨</option>
+      </select>
+      <select id="hfRegion"><option value="">전체 지역</option></select>
+    </div>
+    <div class="hgrid" id="hgrid"></div>
+    <div class="empty" id="emptyHosp" hidden>조건에 맞는 병원이 없습니다.</div>
+  </section>
+
+  <!-- TAB 3: SETTINGS -->
+  <section id="pSet" hidden>
+    <!-- 3-1. SCOPE SETTINGS -->
+    <div class="card">
+      <h2>1. 수집 · 알림 범위 설정</h2>
+      <p class="desc">원하는 병원 등급·지역·고용형태·부서만 골라서 스캔하고 텔레그램 알림을 받을 수 있습니다. 변경 후 <b>[설정 저장 후 즉시 스캔]</b>을 누르면 바로 반영됩니다.</p>
+
+      <div class="field">
+        <label>빠른 프리셋 (원클릭 적용)</label>
+        <div class="preset-bar">
+          <button type="button" class="btn sm" data-preset="tertiary_all">🎯 3차 상급종합만 (47)</button>
+          <button type="button" class="btn sm" data-preset="all_univ">🏥 대학+공공·의료원 전체</button>
+          <button type="button" class="btn sm" data-preset="nationwide_all">🌐 전국 종합병원 전체 (일반종합 포함)</button>
+          <button type="button" class="btn sm" data-preset="metro_tertiary">🏙️ 수도권 3차 상급종합만</button>
+          <button type="button" class="btn sm" data-preset="tertiary_regular">💼 3차 상급종합 · 정규직만</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>병원 등급</label>
+          <div class="row">
+            <label class="chk"><input type="checkbox" name="setTier" value="상급종합"> 3차 상급종합 (47)</label>
+            <label class="chk"><input type="checkbox" name="setTier" value="2차대학"> 2차 대학 (24)</label>
+            <label class="chk"><input type="checkbox" name="setTier" value="공공·의료원"> 공공·의료원·보훈</label>
+            <label class="chk"><input type="checkbox" name="setTier" value="일반종합"> 전국 일반 종합병원</label>
+          </div>
+          <small>원하는 등급만 체크하세요. (예: 3차 종병만 보고 싶으면 3차 상급종합만 체크!)</small>
+        </div>
+
+        <div class="field">
+          <label>고용형태</label>
+          <div class="row">
+            <label class="chk"><input type="checkbox" name="setEmp" value="정규직"> 정규직</label>
+            <label class="chk"><input type="checkbox" name="setEmp" value="계약직"> 계약직·기간제·임시직</label>
+            <label class="chk"><input type="checkbox" name="setEmp" value="대체"> 휴직·육아휴직 대체</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>지역 필터 <small>(아무것도 선택하지 않으면 전국 전체)</small></label>
+        <div class="chips" id="setRegions"></div>
+      </div>
+
+      <div class="field">
+        <label>부서 필터 <small>(아무것도 선택하지 않으면 전체 부서)</small></label>
+        <div class="chips" id="setDepts"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="setExcludeKw">제외할 키워드 (쉼표로 구분)</label>
+          <input type="text" class="input" id="setExcludeKw" placeholder="예: 파트타임, 야간전담, 단시간">
+          <small>공고 제목에 이 단어가 들어가면 목록과 알림에서 제외합니다.</small>
+        </div>
+        <div class="field">
+          <label for="setFailThreshold">수집 실패 감지 기준</label>
+          <div class="row">
+            <select class="input" id="setFailThreshold" style="flex:0 0 150px">
+              <option value="2">연속 2회 실패 시 알림</option>
+              <option value="3">연속 3회 실패 시 알림 (추천)</option>
+              <option value="5">연속 5회 실패 시 알림</option>
+            </select>
+            <label class="chk"><input type="checkbox" id="setAlertFail"> 실패 감지 알림 켜기</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:.4rem">
+        <button type="button" class="btn primary" id="btnSaveAndScan">💾 설정 저장 후 즉시 스캔</button>
+        <button type="button" class="btn" id="btnSaveOnly">설정만 저장</button>
+      </div>
+    </div>
+
+    <!-- 3-2. TELEGRAM SETTINGS -->
+    <div class="card">
+      <h2>2. 텔레그램 무료 알림 연동 (평생 0원)</h2>
+      <p class="desc">봇 토큰은 과금용 AI 토큰이 아니라 내 텔레그램 봇 접속용 무료 비밀번호입니다. 처음이시면 상단 <b>[📖 사용 가이드라인]</b>을 보며 1분 만에 설정해 보세요.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="tgToken">Bot Token (봇 비밀번호)</label>
+          <input type="password" class="input" id="tgToken" placeholder="예: 123456789:ABCdefGHIjkl...">
+          <small id="tgTokenHint">로컬 PC의 data/secrets.json에만 안전하게 저장됩니다.</small>
+        </div>
+        <div class="field">
+          <label for="tgChatId">Chat ID (내 텔레그램 수신 번호)</label>
+          <div class="row">
+            <input type="text" class="input" id="tgChatId" placeholder="예: 987654321">
+            <button type="button" class="btn" id="btnDetectChatId">🔍 자동 찾기</button>
+          </div>
+          <small>봇에게 <code>/start</code>를 보낸 뒤 <b>[자동 찾기]</b>를 누르면 자동으로 채워집니다.</small>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="setAlertNew"> 신규 공고 즉시 알림 켜기</label>
+      </div>
+
+      <div class="row" style="margin-top:.75rem">
+        <button type="button" class="btn primary" id="btnSaveTg">💾 텔레그램 설정 저장</button>
+        <button type="button" class="btn ok" id="btnTestTg">🔔 테스트 알림 보내기</button>
+      </div>
+      <div id="tgStatus" class="callout" style="margin-top:.75rem;display:none"></div>
+    </div>
+
+    <!-- 3-3. MAC BACKGROUND AUTOSTART -->
+    <div class="card">
+      <h2>3. PC 백그라운드 자동 실행 (macOS 무료 상시 감시)</h2>
+      <p class="desc">켜 두면 이 앱 창을 닫아도 맥북이 켜져 있는 동안 설정한 주기마다 자동으로 71개 병원을 스캔하고, 새 공고가 뜨면 즉시 텔레그램으로 알려줍니다.</p>
+
+      <div class="row">
+        <label for="setInterval" style="font-size:.88rem;font-weight:600">자동 스캔 주기:</label>
+        <select class="input" id="setInterval" style="flex:0 0 150px">
+          <option value="5">5분마다 (초고속)</option>
+          <option value="10">10분마다</option>
+          <option value="15">15분마다 (추천)</option>
+          <option value="30">30분마다</option>
+          <option value="60">1시간마다</option>
+        </select>
+        <button type="button" class="btn ok" id="btnAutoOn">▶️ 백그라운드 자동 실행 켜기</button>
+        <button type="button" class="btn danger" id="btnAutoOff">⏹ 자동 실행 끄기</button>
+      </div>
+      <p class="desc" id="autoDetail" style="margin-top:.65rem;margin-bottom:0"></p>
+    </div>
+
+    <!-- 3-4. CLOUD GITHUB ACTIONS SYNC -->
+    <div class="card">
+      <h2>4. 맥북 꺼놔도 24시간 15분 알림 (GitHub Actions 무료 연동)</h2>
+      <p class="desc">GitHub 저장소를 연결해 두면 맥북 전원을 꺼 놔도 GitHub 무료 서버가 평일 08:00~20:45 매 15분마다 텔레그램 알림을 보냅니다. 여기서 바꾼 범위 설정(3차만 보기 등)도 버튼 한 번으로 클라우드에 동기화됩니다.</p>
+      <div class="field">
+        <label for="gitRemote">내 GitHub 저장소 주소</label>
+        <div class="row">
+          <input type="text" class="input" id="gitRemote" placeholder="예: https://github.com/내아이디/rad-job-tracker.git">
+          <button type="button" class="btn primary" id="btnGitSync">☁️ 내 설정 GitHub에 동기화</button>
+        </div>
+        <small>로컬 텔레그램 토큰(<code>data/secrets.json</code>)은 <code>.gitignore</code>로 차단되어 절대 업로드되지 않습니다. 토큰은 GitHub 저장소 <code>Settings → Secrets → Actions</code>에 등록하세요.</small>
+      </div>
+      <div id="gitStatus" class="callout" style="display:none"></div>
+    </div>
+
+    <!-- 3-5. APPEARANCE / THEME SETTINGS -->
+    <div class="card">
+      <h2>5. 화면 테마 설정</h2>
+      <p class="desc">눈이 편한 모드를 선택하세요. 변경 즉시 적용되며 다음 실행 때도 유지됩니다.</p>
+      <div class="seg" role="group" aria-label="화면 테마 선택" id="themeSeg">
+        <button type="button" data-theme-val="light" aria-pressed="false">☀️ 일반 모드</button>
+        <button type="button" data-theme-val="dark" aria-pressed="false">🌙 다크 모드</button>
+        <button type="button" data-theme-val="system" aria-pressed="true">💻 시스템 설정에 맞추기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: GUIDELINES -->
+  <section id="pGuide" hidden>
+    <div class="card">
+      <h2>📖 방사선사 채용 트래커 사용 가이드라인</h2>
+      <p class="desc">처음 설치하신 분도 3분 안에 무료 텔레그램 실시간 알림을 켜실 수 있도록 단계별로 정리했습니다.</p>
+
+      <div class="callout ok">
+        <b>💡 완전 무료(0원) 안내</b><br>
+        이 프로그램은 유료 AI API나 유료 서버를 전혀 사용하지 않습니다. 텔레그램의 <b>Bot Token</b>은 과금 토큰이 아니라 <b>내 텔레그램 봇에 접속하는 무료 열쇠(비밀번호)</b>입니다. 하루에 수백 건 알림을 받아도 평생 무료입니다.
+      </div>
+
+      <div class="guide-step">
+        <h3>STEP 1. 텔레그램 무료 봇 만들고 연동하기 (1분)</h3>
+        <ol>
+          <li>텔레그램 앱에서 <code>@BotFather</code> 를 검색해 대화를 시작합니다.</li>
+          <li>채팅창에 <code>/newbot</code> 을 입력하고, 원하는 봇 이름(예: <code>내 방사선사 알림</code>)과 아이디(끝이 <code>bot</code>으로 끝나야 함, 예: <code>my_rad_jobs_bot</code>)를 입력합니다.</li>
+          <li>발급된 긴 문자열(<b>HTTP API Token</b>)을 복사해 이 앱의 <b>[⚙️ 범위 · 알림 설정] → Bot Token</b> 칸에 붙여넣습니다.</li>
+          <li>텔레그램에서 방금 만든 내 봇을 검색해 들어가서 <b>[시작]</b> (<code>/start</code>) 버튼을 한 번 누릅니다.</li>
+          <li>다시 이 앱으로 돌아와 <b>[🔍 자동 찾기]</b> 버튼을 누르면 내 <code>Chat ID</code>가 자동으로 채워집니다!</li>
+          <li><b>[💾 텔레그램 설정 저장]</b> → <b>[🔔 테스트 알림 보내기]</b>를 눌러 휴대폰에 알림이 오는지 확인하면 끝!</li>
+        </ol>
+      </div>
+
+      <div class="guide-step">
+        <h3>STEP 2. 내 취업 전략에 맞게 범위 설정하기</h3>
+        <ul>
+          <li><b>3차 상급종합병원만 보고 싶을 때</b>: [⚙️ 범위 · 알림 설정]에서 <b>"🎯 전국 3차 상급종합만 (47개소)"</b> 프리셋 버튼을 클릭하세요. 2차 대학병원은 스캔 및 알림에서 자동 제외됩니다.</li>
+          <li><b>특정 병원만 빼거나 넣고 싶을 때</b>: [🏥 병원 현황판] 탭에서 각 병원 카드 아래의 <b>[감시 중 / 제외됨]</b> 버튼을 눌러 병원 단위로 ON/OFF 할 수 있습니다.</li>
+          <li><b>정규직만 받고 싶을 때</b>: 고용형태에서 <code>정규직</code>만 체크하고 저장하세요.</li>
+          <li><b>첫 스캔 알림 규칙</b>: 처음 텔레그램을 켜고 스캔할 때는 기존 공고가 한꺼번에 쏟아지지 않도록 <b>요약 1건</b>만 오고, 그 다음 스캔부터 <b>새로 올라온 공고만 1건씩 즉시 알림</b>이 옵니다.</li>
+        </ul>
+      </div>
+
+      <div class="guide-step">
+        <h3>STEP 3. 알림을 자동으로 받는 2가지 무료 방법</h3>
+        <ul>
+          <li><b>방법 A — 내 Mac 백그라운드 자동 실행 (가장 쉽고 빠름, 5분 간격 추천!)</b><br>
+            [⚙️ 범위 · 알림 설정] → <b>[▶️ 백그라운드 자동 실행 켜기]</b>만 누르면 끝입니다. 앱 창을 닫아도 맥북이 켜져 있는 동안 5분/15분마다 자동으로 스캔해 텔레그램 알림을 보냅니다.</li>
+          <li><b>방법 B — GitHub Actions 24시간 클라우드 실행 (맥북 꺼놔도 15분마다 무료 알림!)</b><br>
+            맥북을 꺼 놓거나 외출 중에도 <b>평일 08:00~20:45 매 15분마다</b> GitHub 무료 서버가 자동 감시해 텔레그램으로 보냅니다.<br>
+            1) GitHub 무료 저장소 생성 후 프로젝트 폴더 푸시 → 2) 저장소 <code>Settings → Secrets → Actions</code>에 <code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code> 등록 → 3) 완료! (로컬에서 바꾼 범위 설정은 <code>data/settings.json</code>을 GitHub에 푸시하면 그대로 반영됩니다.)</li>
+        </ul>
+      </div>
+
+      <div class="guide-step">
+        <h3>STEP 4. 실패 감지 알림 &amp; 주의사항</h3>
+        <ul>
+          <li><b>수집 오류 경고가 뜰 때</b>: 일시적 네트워크 끊김에는 알림이 오지 않고, 같은 병원 사이트에서 <b>연속 3회 이상 실패</b>할 때만 텔레그램 경고가 발송됩니다. 병원 채용 사이트가 개편되었거나 일시 점검 중일 수 있으니 [🏥 병원 현황판]에서 오류 내용을 확인하고 [채용사이트 →] 링크로 직접 체크해 주세요.</li>
+          <li><b>일부 동적(SPA) 병원 안내</b>: 전체 71개 병원 중 65개 병원은 실시간 공고 목록까지 자동 수집되며, 동적 JS 방식을 쓰는 3개 포털(순천향대의료원, 울산대학교병원, 분당차병원)은 현황판의 바로가기 링크를 통해 수시로 함께 확인하시는 것을 권장합니다.</li>
+          <li><b>지원 전 원문 확인 필수</b>: 자동 수집된 마감일·근무조건은 참고용이며, 지원 전 반드시 각 병원 공식 공고 원문의 마감 시각(예: 오전 9시, 오후 5시 마감)과 자격요건을 확인하세요.</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <b>📁 프로젝트 저장 위치:</b> <code id="guideProjectPath">-</code><br>
+        병원을 더 추가하고 싶다면 위 폴더 안의 <code>data/hospitals.json</code> 파일에 병원명과 채용 URL을 추가하면 됩니다.
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const ALL_REGIONS = ["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남"];
+const ALL_DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","방사선종양학과","건강검진","기타"];
+
+let APP = null;
+let DEPT = "";
+let selRegions = new Set();
+let selDepts = new Set();
+let pollTimer = null;
+let currentTheme = localStorage.getItem("radTheme") || "system";
+
+const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(mode){
+  currentTheme = (mode === "light" || mode === "dark" || mode === "system") ? mode : "system";
+  try { localStorage.setItem("radTheme", currentTheme); } catch(e){}
+  const effective = currentTheme === "system" ? (darkMql.matches ? "dark" : "light") : currentTheme;
+  document.documentElement.setAttribute("data-theme", effective);
+  $("btnGitSync").addEventListener("click", async () => {
+  try {
+    const url = $("gitRemote").value.trim();
+    const box = $("gitStatus");
+    box.style.display = "block";
+    box.className = "callout";
+    box.textContent = "☁️ GitHub에 최신 범위 설정을 동기화하는 중…";
+    const res = await api("/api/git/sync", { remote_url: url });
+    if (res.ok){
+      box.className = "callout ok";
+      box.textContent = "✅ GitHub 동기화 완료! 이제 맥북을 꺼도 방금 저장한 설정 그대로 15분마다 텔레그램 알림이 옵니다.";
+      toast("GitHub 동기화 완료!", "ok");
+    } else {
+      box.className = "callout warn";
+      box.textContent = "⚠️ 동기화 실패: " + (res.error || "GitHub 로그인/저장소 주소를 확인해 주세요.");
+      toast("GitHub 동기화 실패", "err");
+    }
+  } catch (e) {}
+});
+
+document.querySelectorAll("#themeSeg button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.themeVal === currentTheme));
+  });
+}
+darkMql.addEventListener("change", () => { if (currentTheme === "system") applyTheme("system"); });
+applyTheme(currentTheme);
+
+function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function toast(msg, cls=""){
+  const el = $("toast");
+  el.textContent = msg;
+  el.className = "toast show " + cls;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 3600);
+}
+function kstTodayMs(){
+  const n = new Date(Date.now() + 9*3600000);
+  return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+}
+function dayMs(s){
+  if (!s || s.length < 10) return null;
+  const [y,m,d] = s.slice(0,10).split("-").map(Number);
+  return Date.UTC(y, m-1, d);
+}
+function dleft(j){
+  if (j.closed) return -1;
+  const dm = dayMs(j.deadline);
+  if (dm === null) return 999;
+  return Math.round((dm - kstTodayMs()) / DAY);
+}
+function fmtDate(s){
+  const dm = dayMs(s);
+  if (dm === null) return "공고 확인";
+  const d = new Date(dm);
+  return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`;
+}
+function tierClass(t){
+  return t === "상급종합" ? "t3" : t === "2차대학" ? "t2" : t === "공공·의료원" ? "tpub" : "tgen";
+}
+function tierOrder(t){
+  return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : 3;
+}
+function typeGroup(j){
+  if ((j.sub||"").includes("대체")) return "대체";
+  return j.type === "정규직" ? "정규직" : "계약직";
+}
+
+async function api(path, body=null){
+  const opt = body === null ? {cache:"no-store"} : {
+    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)
+  };
+  let r;
+  try {
+    r = await fetch(path, opt);
+  } catch (e) {
+    toast("로컬 앱 서버와 연결이 끊어졌습니다. 바탕화면의 '방사선사 채용 트래커' 앱을 다시 실행해 주세요.", "err");
+    throw e;
+  }
+  const text = await r.text();
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    toast("서버 응답 오류(" + r.status + ")", "err");
+    throw e;
+  }
+}
+
+function setTgStatus(msg, kind=""){
+  const el = $("tgStatus");
+  el.style.display = "block";
+  el.className = "callout " + kind;
+  el.textContent = msg;
+}
+
+function setTab(name){
+  const map = {jobs:["tJobs","pJobs"], hosp:["tHosp","pHosp"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  Object.entries(map).forEach(([k,[t,p]]) => {
+    $(t).setAttribute("aria-selected", String(k===name));
+    $(p).hidden = k !== name;
+  });
+}
+
+function drawDeptChips(){
+  const jobs = (APP.docs.jobs || []).filter(j => dleft(j) >= 0);
+  const cnt = {};
+  jobs.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
+  const items = [["","전체",jobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
+  $("deptChips").innerHTML = items.map(([v,l,n]) =>
+    `<button type="button" class="chip" data-d="${v}" aria-pressed="${DEPT===v}">${l}<span class="n">${n}</span></button>`
+  ).join("");
+  $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    DEPT = b.dataset.d; drawDeptChips(); renderJobs();
+  }));
+}
+
+function renderJobs(){
+  const q = $("q").value.trim().toLowerCase();
+  const tier = $("fTier").value;
+  const reg = $("fRegion").value;
+  const typ = $("fType").value;
+  const hide = $("hideClosed").checked;
+  const sort = $("sort").value;
+
+  let list = (APP.docs.jobs || []).map(j => ({...j, left: dleft(j)}));
+  const openList = list.filter(j => j.left >= 0);
+  $("sOpen").textContent = openList.length + "건";
+  $("bJobs").textContent = openList.length;
+
+  list = list.filter(j => {
+    if (hide && j.left < 0) return false;
+    if (tier && j.tier !== tier) return false;
+    if (reg && j.region !== reg) return false;
+    if (DEPT && (j.dept||"기타") !== DEPT) return false;
+    if (typ && typeGroup(j) !== typ) return false;
+    if (q && !`${j.org} ${j.field} ${j.place} ${j.dept} ${j.type} ${j.note||""}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list.sort((a,b) => {
+    if (sort === "org") return a.org.localeCompare(b.org, "ko");
+    if (sort === "seen") return (b.first_seen||"").localeCompare(a.first_seen||"");
+    const ac = a.left < 0, bc = b.left < 0;
+    if (ac !== bc) return ac ? 1 : -1;
+    return a.left - b.left;
+  });
+
+  $("rows").innerHTML = list.map(j => {
+    let badge = "";
+    if (j.left < 0) badge = '<span class="dday closed">마감</span>';
+    else if (j.left === 999) badge = '<span class="dday open">상시/확인</span>';
+    else if (j.left === 0) badge = '<span class="dday soon">오늘 마감</span>';
+    else badge = `<span class="dday ${j.left<=3?"soon":"open"}">D-${j.left}</span>`;
+    const tierCls = tierClass(j.tier);
+    const links = j.site && j.site !== j.url
+      ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">공고 보기 →</a><a href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>`
+      : `<a href="${esc(j.url||j.site)}" target="_blank" rel="noopener">채용사이트 →</a>`;
+    return `<tr class="${j.left<0?"is-closed":""}">
+      <td data-label="병원"><div class="org">${esc(j.org)}</div><span class="tag ${tierCls}">${esc(j.tier)}</span></td>
+      <td data-label="채용 공고">
+        <div>${esc(j.field)}</div>
+        <div><span class="tag dept">${esc(j.dept||"기타")}</span>${j.type?`<span class="tag type">${esc(j.type)}</span>`:""}${j.sub?`<span class="tag type">${esc(j.sub)}</span>`:""}</div>
+        ${j.note?`<div class="note">${esc(j.note)}</div>`:""}
+      </td>
+      <td data-label="지역"><span class="tag">${esc(j.region)}</span> ${esc(j.place)}</td>
+      <td data-label="접수 마감">${fmtDate(j.deadline)} ${badge}<div class="note">발견 ${esc((j.first_seen||"").slice(5,16))}</div></td>
+      <td data-label="바로가기" class="links">${links}</td>
+    </tr>`;
+  }).join("");
+
+  $("emptyJobs").textContent = "현재 설정된 조건에 맞는 접수 중 방사선사 공고가 없습니다.";
+  $("emptyJobs").hidden = list.length > 0;
+}
+
+function renderHospitals(){
+  const q = $("hq").value.trim().toLowerCase();
+  const tier = $("hfTier").value;
+  const st = $("hfStatus").value;
+  const reg = $("hfRegion").value;
+  const disabledSet = new Set(APP.settings.disabled_hospitals || []);
+
+  let list = [...(APP.docs.hospitals || [])].filter(h => {
+    if (tier && h.tier !== tier) return false;
+    if (reg && h.region !== reg) return false;
+    if (st === "active" && h.active === false) return false;
+    if (st === "has_jobs" && !(h.open_rad_jobs > 0)) return false;
+    if (st === "error" && h.status !== "error") return false;
+    if (st === "paused" && h.status !== "paused") return false;
+    if (q && !`${h.name} ${h.region} ${h.place}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list.sort((a,b) => {
+    const rank = h => h.status === "error" ? 0 : h.open_rad_jobs > 0 ? 1 : h.status === "paused" ? 3 : 2;
+    if (rank(a) !== rank(b)) return rank(a) - rank(b);
+    if (tierOrder(a.tier) !== tierOrder(b.tier)) return tierOrder(a.tier) - tierOrder(b.tier);
+    return a.name.localeCompare(b.name, "ko");
+  });
+
+  $("hgrid").innerHTML = list.map(h => {
+    const isErr = h.status === "error";
+    const isPaused = h.status === "paused";
+    const hasJobs = h.open_rad_jobs > 0;
+    const isManuallyOff = disabledSet.has(h.name);
+    const tierCls = tierClass(h.tier);
+    const badge = isErr
+      ? `<span class="tag err">⚠️ 오류 (${h.consecutive_failures}회)</span>`
+      : isPaused
+        ? `<span class="tag paused">⏸️ 범위 제외</span>`
+        : hasJobs
+          ? `<span class="tag type">📢 공고 ${h.open_rad_jobs}건</span>`
+          : `<span class="tag ok">✅ 정상 · 공고 없음</span>`;
+
+    return `<div class="hcard ${isErr?"is-err":isPaused?"is-paused":hasJobs?"has-jobs":""}">
+      <div class="hcard-top">
+        <h3>${esc(h.name)}</h3>
+        <span class="tag ${tierCls}">${esc(h.tier)}</span>
+      </div>
+      <div class="sub">${esc(h.place)} · ${badge}</div>
+      ${isErr && h.last_error ? `<div class="err-msg">${esc(h.last_error)}</div>` : ""}
+      <div class="hcard-foot">
+        <button type="button" class="btn sm" data-toggle-hosp="${esc(h.name)}">${isManuallyOff ? "➕ 감시 포함" : "➖ 이 병원 제외"}</button>
+        <a href="${esc(h.site)}" target="_blank" rel="noopener">채용사이트 →</a>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("hgrid").querySelectorAll("[data-toggle-hosp]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const name = btn.dataset.toggleHosp;
+      const cur = new Set(APP.settings.disabled_hospitals || []);
+      if (cur.has(name)) cur.delete(name); else cur.add(name);
+      await api("/api/settings", { disabled_hospitals: [...cur] });
+      toast(cur.has(name) ? `'${name}'을(를) 감시에서 제외했습니다. 스캔 시 반영됩니다.` : `'${name}'을(를) 다시 감시에 포함했습니다.`, "ok");
+      await refresh();
+    });
+  });
+
+  $("emptyHosp").hidden = list.length > 0;
+}
+
+function renderSettingsForm(){
+  const s = APP.settings;
+  document.querySelectorAll('input[name="setTier"]').forEach(cb => {
+    cb.checked = (s.tiers || []).includes(cb.value);
+  });
+  document.querySelectorAll('input[name="setEmp"]').forEach(cb => {
+    cb.checked = (s.employment_groups || []).includes(cb.value);
+  });
+  selRegions = new Set(s.regions || []);
+  selDepts = new Set(s.depts || []);
+  drawToggleChips("setRegions", ALL_REGIONS, selRegions);
+  drawToggleChips("setDepts", ALL_DEPTS, selDepts);
+
+  $("setExcludeKw").value = (s.exclude_keywords || []).join(", ");
+  $("setFailThreshold").value = String(s.fail_alert_threshold || 3);
+  $("setAlertFail").checked = s.alert_on_failure !== false;
+  $("setAlertNew").checked = s.alert_on_new_job !== false;
+  $("setInterval").value = String(s.interval_minutes || 15);
+
+  const tg = APP.telegram || {};
+  $("tgChatId").value = tg.chat_id || "";
+  $("tgToken").placeholder = tg.has_token ? `현재 저장됨 (${tg.token_masked}) — 변경할 때만 입력` : "예: 123456789:ABCdefGHIjkl...";
+  $("tgTokenHint").textContent = tg.configured
+    ? "✅ 텔레그램 연동 설정이 저장되어 있습니다."
+    : "로컬 PC의 data/secrets.json에만 안전하게 저장됩니다.";
+
+  const auto = APP.autostart || {};
+  $("autoDetail").textContent = auto.enabled
+    ? `✅ 현재 macOS 백그라운드 자동 실행이 켜져 있습니다 (매 ${auto.interval_minutes || s.interval_minutes}분마다 자동 실행 · LaunchAgent 등록됨).`
+    : "⏸️ 현재 백그라운드 자동 실행이 꺼져 있습니다. 켜면 앱 창을 닫아도 맥북이 켜져 있는 동안 자동 감시합니다.";
+  $("guideProjectPath").textContent = APP.project_path || "-";
+  if (APP.git && APP.git.remote_url && !$("gitRemote").value) $("gitRemote").value = APP.git.remote_url;
+  if (s.theme) applyTheme(s.theme);
+}
+
+function drawToggleChips(containerId, items, targetSet){
+  const el = $(containerId);
+  el.innerHTML = items.map(v =>
+    `<button type="button" class="chip ${targetSet.has(v)?"active":""}" data-v="${esc(v)}">${esc(v)}</button>`
+  ).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.v;
+    if (targetSet.has(v)) targetSet.delete(v); else targetSet.add(v);
+    b.classList.toggle("active", targetSet.has(v));
+  }));
+}
+
+function collectScopePayload(){
+  const tiers = [...document.querySelectorAll('input[name="setTier"]:checked')].map(c => c.value);
+  const emps = [...document.querySelectorAll('input[name="setEmp"]:checked')].map(c => c.value);
+  const ex = $("setExcludeKw").value.split(",").map(x => x.trim()).filter(Boolean);
+  return {
+    tiers: tiers.length ? tiers : ["상급종합"],
+    regions: [...selRegions],
+    depts: [...selDepts],
+    employment_groups: emps,
+    exclude_keywords: ex,
+    fail_alert_threshold: Number($("setFailThreshold").value || 3),
+    alert_on_failure: $("setAlertFail").checked,
+    alert_on_new_job: $("setAlertNew").checked,
+    interval_minutes: Number($("setInterval").value || 15),
+  };
+}
+
+function applyPreset(name){
+  if (name === "tertiary_all"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = c.value === "상급종합");
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions.clear(); selDepts.clear();
+  } else if (name === "all_univ"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = ["상급종합","2차대학","공공·의료원"].includes(c.value));
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions.clear(); selDepts.clear();
+  } else if (name === "nationwide_all"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = true);
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions.clear(); selDepts.clear();
+  } else if (name === "metro_tertiary"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = c.value === "상급종합");
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions = new Set(["서울","경기","인천"]); selDepts.clear();
+  } else if (name === "tertiary_regular"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = c.value === "상급종합");
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = c.value === "정규직");
+    selRegions.clear(); selDepts.clear();
+  }
+  drawToggleChips("setRegions", ALL_REGIONS, selRegions);
+  drawToggleChips("setDepts", ALL_DEPTS, selDepts);
+  toast("프리셋을 적용했습니다. [설정 저장 후 즉시 스캔]을 눌러 반영하세요!");
+}
+
+function updateSummaryCards(){
+  const s = APP.docs.summary || {};
+  const active = s.active_hospitals ?? s.total_hospitals ?? 0;
+  const ok = s.ok_hospitals ?? 0;
+  const err = s.error_hospitals ?? 0;
+
+  $("sHealth").textContent = `${ok} / ${active}곳`;
+  $("sHealthSub").textContent = err > 0
+    ? `정상 수집 (⚠️ 오류 ${err}곳 · 최근 ${(APP.docs.updated||"").slice(5,16)})`
+    : `전체 정상 · 최근 ${(APP.docs.updated||"").slice(5,16)}`;
+  $("cHealth").classList.toggle("err", err > 0);
+  $("bHosp").classList.toggle("err", err > 0);
+  $("bHosp").textContent = err > 0 ? `오류 ${err}` : `${active}`;
+
+  const auto = APP.autostart || {};
+  $("sAuto").textContent = auto.enabled ? `ON (${auto.interval_minutes||15}분)` : "OFF";
+  $("sAutoSub").textContent = auto.enabled ? "백그라운드 자동 감시 중" : "설정 탭에서 켤 수 있어요";
+  $("cAuto").classList.toggle("on", !!auto.enabled);
+
+  const tg = APP.telegram || {};
+  $("sTg").textContent = tg.configured ? "연동됨 ✅" : "미연동";
+  $("sTgSub").textContent = tg.configured ? "신규 공고 즉시 푸시 대기" : "설정 탭에서 1분 무료 연동";
+  $("cTg").classList.toggle("on", !!tg.configured);
+
+  const scan = APP.scan || {};
+  $("btnScanNow").disabled = !!scan.running;
+  $("btnScanNow").textContent = scan.running ? "⏳ 스캔 진행 중…" : "🔄 지금 바로 스캔";
+}
+
+function fillRegionSelects(){
+  const regs = [...new Set((APP.all_hospitals || []).map(h => h.region))].sort();
+  ["fRegion","hfRegion"].forEach(id => {
+    const el = $(id);
+    if (el.options.length > 1) return;
+    regs.forEach(r => {
+      const o = document.createElement("option"); o.value = r; o.textContent = r; el.appendChild(o);
+    });
+  });
+}
+
+async function refresh(updateForm=false){
+  APP = await api("/api/state");
+  fillRegionSelects();
+  updateSummaryCards();
+  drawDeptChips();
+  renderJobs();
+  renderHospitals();
+  if (updateForm) renderSettingsForm();
+}
+
+async function runScanNow(){
+  const res = await api("/api/scan", { send_alerts: true });
+  if (!res.started){ toast("이미 스캔이 진행 중입니다."); return; }
+  toast("전체 활성 병원 스캔을 시작했습니다 (약 5~10초 소요)…");
+  updateSummaryCards();
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    await refresh(false);
+    if (!APP.scan.running){
+      clearInterval(pollTimer);
+      if (APP.scan.last_error) toast("스캔 중 오류: " + APP.scan.last_error, "err");
+      else toast(`스캔 완료! 접수 중 공고 ${APP.docs.summary.open_jobs}건 확인됨`, "ok");
+    }
+  }, 1500);
+}
+
+// Event wiring
+$("tJobs").addEventListener("click", () => setTab("jobs"));
+$("tHosp").addEventListener("click", () => setTab("hosp"));
+$("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
+$("tGuide").addEventListener("click", () => setTab("guide"));
+$("btnQuickGuide").addEventListener("click", () => setTab("guide"));
+$("btnScanNow").addEventListener("click", runScanNow);
+
+["q","fTier","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
+["hq","hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", renderHospitals));
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
+
+$("btnSaveOnly").addEventListener("click", async () => {
+  try {
+    await api("/api/settings", collectScopePayload());
+    toast("범위 설정을 저장했습니다.", "ok");
+    await refresh(true);
+  } catch (e) {}
+});
+$("btnSaveAndScan").addEventListener("click", async () => {
+  try {
+    await api("/api/settings", collectScopePayload());
+    toast("설정을 저장하고 즉시 스캔을 시작합니다…", "ok");
+    await refresh(true);
+    await runScanNow();
+  } catch (e) {}
+});
+
+$("btnDetectChatId").addEventListener("click", async () => {
+  try {
+    const tok = $("tgToken").value.trim();
+    setTgStatus("🔍 텔레그램에서 Chat ID를 찾는 중…");
+    const res = await api("/api/telegram/detect-chat-id", { telegram_bot_token: tok });
+    if (res.ok){
+      $("tgChatId").value = res.chat_id;
+      setTgStatus(`✅ Chat ID(${res.chat_id})를 찾았습니다! 아래 [💾 텔레그램 설정 저장] 또는 [🔔 테스트 알림 보내기]를 눌러 주세요.`, "ok");
+      toast(`Chat ID(${res.chat_id})를 찾았습니다!`, "ok");
+    } else {
+      setTgStatus("⚠️ " + (res.error || "Chat ID를 찾지 못했습니다."), "warn");
+      toast(res.error || "Chat ID를 찾지 못했습니다.", "err");
+    }
+  } catch (e) {
+    setTgStatus("❌ 서버 연결 실패 — 바탕화면 앱을 다시 실행해 주세요.", "warn");
+  }
+});
+
+$("btnSaveTg").addEventListener("click", async () => {
+  try {
+    const tok = $("tgToken").value.trim();
+    const cid = $("tgChatId").value.trim();
+    if (!tok && !APP?.telegram?.has_token){
+      setTgStatus("⚠️ Bot Token을 먼저 입력해 주세요.", "warn");
+      toast("Bot Token을 먼저 입력해 주세요.", "err");
+      return;
+    }
+    if (!cid){
+      setTgStatus("⚠️ Chat ID를 입력하거나 [🔍 자동 찾기] 버튼을 눌러 주세요.", "warn");
+      toast("Chat ID를 입력하거나 [자동 찾기]를 눌러 주세요.", "err");
+      return;
+    }
+    const res = await api("/api/secrets", { telegram_bot_token: tok, telegram_chat_id: cid, keep_existing_token: true });
+    await api("/api/settings", { alert_on_new_job: $("setAlertNew").checked });
+    if (res.ok){
+      $("tgToken").value = "";
+      setTgStatus("✅ 텔레그램 설정이 저장되었습니다! 이제 [🔔 테스트 알림 보내기]를 눌러 확인해 보세요.", "ok");
+      toast("텔레그램 설정을 저장했습니다.", "ok");
+      await refresh(true);
+    } else {
+      setTgStatus("❌ 저장 실패: " + (res.error || "알 수 없는 오류"), "warn");
+    }
+  } catch (e) {
+    setTgStatus("❌ 서버 연결 실패 — 바탕화면 앱을 다시 실행해 주세요.", "warn");
+  }
+});
+
+$("btnTestTg").addEventListener("click", async () => {
+  try {
+    const tok = $("tgToken").value.trim();
+    const cid = $("tgChatId").value.trim();
+    setTgStatus("📤 텔레그램 테스트 메시지를 보내는 중…");
+    // Auto-save if user entered values directly before clicking Test
+    if (tok || cid){
+      await api("/api/secrets", { telegram_bot_token: tok, telegram_chat_id: cid, keep_existing_token: true });
+    }
+    const res = await api("/api/telegram/test", { telegram_bot_token: tok, telegram_chat_id: cid });
+    if (res.ok){
+      $("tgToken").value = "";
+      setTgStatus("✅ 테스트 알림을 보냈습니다! 지금 텔레그램 앱을 확인해 보세요.", "ok");
+      toast("테스트 알림을 보냈습니다! 텔레그램을 확인해 보세요.", "ok");
+      await refresh(true);
+    } else {
+      setTgStatus("❌ 전송 실패: " + (res.error || "Bot Token과 Chat ID를 확인해 주세요."), "warn");
+      toast("전송 실패: " + (res.error || "설정을 확인해 주세요."), "err");
+    }
+  } catch (e) {
+    setTgStatus("❌ 서버 연결 실패 — 바탕화면 앱을 다시 실행해 주세요.", "warn");
+  }
+});
+
+$("btnAutoOn").addEventListener("click", async () => {
+  try {
+    const interval = Number($("setInterval").value || 15);
+    const res = await api("/api/autostart", { enabled: true, interval_minutes: interval });
+    if (res.ok) toast(`PC 백그라운드 자동 실행 ON! (매 ${interval}분마다 자동 스캔)`, "ok");
+    else toast("자동 실행 등록 오류: " + (res.autostart?.error || ""), "err");
+    await refresh(true);
+  } catch (e) {}
+});
+
+$("btnAutoOff").addEventListener("click", async () => {
+  try {
+    await api("/api/autostart", { enabled: false });
+    toast("PC 백그라운드 자동 실행을 껐습니다.");
+    await refresh(true);
+  } catch (e) {}
+});
+
+$("btnGitSync").addEventListener("click", async () => {
+  try {
+    const url = $("gitRemote").value.trim();
+    const box = $("gitStatus");
+    box.style.display = "block";
+    box.className = "callout";
+    box.textContent = "☁️ GitHub에 최신 범위 설정을 동기화하는 중…";
+    const res = await api("/api/git/sync", { remote_url: url });
+    if (res.ok){
+      box.className = "callout ok";
+      box.textContent = "✅ GitHub 동기화 완료! 이제 맥북을 꺼도 방금 저장한 설정 그대로 15분마다 텔레그램 알림이 옵니다.";
+      toast("GitHub 동기화 완료!", "ok");
+    } else {
+      box.className = "callout warn";
+      box.textContent = "⚠️ 동기화 실패: " + (res.error || "GitHub 로그인/저장소 주소를 확인해 주세요.");
+      toast("GitHub 동기화 실패", "err");
+    }
+  } catch (e) {}
+});
+
+document.querySelectorAll("#themeSeg button").forEach(b => {
+  b.addEventListener("click", async () => {
+    const mode = b.dataset.themeVal;
+    applyTheme(mode);
+    const label = mode === "dark" ? "다크 모드" : mode === "light" ? "일반 모드" : "시스템 설정 자동";
+    try {
+      await api("/api/settings", { theme: mode });
+      toast(`화면 테마를 '${label}'(으)로 변경했습니다.`, "ok");
+    } catch (e) {}
+  });
+});
+
+refresh(true);
+</script>
+</body>
+</html>

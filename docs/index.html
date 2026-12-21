@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>전국 상급종합·대학병원 방사선사 채용 트래커</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#fff; --ink:#171c26; --muted:#5b6574; --line:#e1e6ee;
+    --accent:#1a5fd0; --accent-soft:#e8f0fe;
+    --ok:#147a44; --ok-soft:#e6f6ec;
+    --warn:#c4281c; --warn-soft:#fdeceb;
+    --amber:#9a5b00; --amber-soft:#fff4df;
+    --closed:#8a94a3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.55}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 1rem}
+  header{background:#0d1a33;color:#eef4ff;padding:1.4rem 0 1.2rem}
+  header h1{margin:0 0 .3rem;font-size:1.45rem;letter-spacing:-.02em}
+  header p{margin:0;color:#b8c8e8;font-size:.92rem}
+  .meta-bar{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.84rem;color:#9cb2db}
+  .meta-bar strong{color:#ffd25a}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem;margin:1.1rem 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+  .stat b{display:block;font-size:1.5rem;line-height:1.2}
+  .stat span{font-size:.84rem;color:var(--muted)}
+  .stat.has-err{border-color:#f3b5af;background:var(--warn-soft)}
+  .stat.has-err b{color:var(--warn)}
+
+  .tabs{display:flex;gap:.5rem;margin:1rem 0 .8rem;border-bottom:2px solid var(--line);padding-bottom:.5rem}
+  .tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:.48rem 1.1rem;font:inherit;font-weight:600;font-size:.94rem;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tabs .badge{display:inline-block;margin-left:.35rem;font-size:.78rem;padding:.05rem .45rem;border-radius:999px;background:rgba(0,0,0,.08)}
+  .tabs button[aria-selected="true"] .badge{background:rgba(255,255,255,.22)}
+  .tabs .badge.err{background:var(--warn);color:#fff}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .75rem}
+  .chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:.36rem .85rem;font:inherit;font-size:.88rem;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .chips button .n{opacity:.75;margin-left:.25rem;font-size:.82em}
+
+  .controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:.75rem;margin-bottom:.9rem}
+  .controls input[type=search]{flex:1 1 220px;padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+  .controls select{padding:.48rem .6rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .controls label.chk{display:flex;gap:.35rem;align-items:center;font-size:.88rem;color:var(--muted);cursor:pointer}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:.72rem .82rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.93rem}
+  th{background:#f1f4f8;font-size:.82rem;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  tr.is-closed td{color:var(--closed)}
+  .org{font-weight:700}
+  .note{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+  .tag{display:inline-block;font-size:.74rem;padding:.08rem .46rem;border-radius:999px;margin:.18rem .22rem 0 0;background:#eef1f6;color:#394352;font-weight:500}
+  .tag.t3{background:#e4eeff;color:#1249a8}
+  .tag.t2{background:#e6f6ec;color:#147a44}
+  .tag.tpub{background:#f0e8ff;color:#6c2bd9}
+  .tag.tgen{background:var(--amber-soft);color:var(--amber)}
+  .tag.dept{background:var(--amber-soft);color:var(--amber)}
+  .tag.type{background:var(--accent-soft);color:var(--accent)}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.err{background:var(--warn-soft);color:var(--warn);font-weight:700}
+  .dday{display:inline-block;font-size:.76rem;font-weight:700;padding:.08rem .46rem;border-radius:6px;margin-left:.3rem}
+  .dday.soon{background:var(--warn-soft);color:var(--warn)}
+  .dday.open{background:var(--ok-soft);color:var(--ok)}
+  .dday.closed{background:#eceff4;color:var(--closed)}
+  .links a{display:block;color:var(--accent);text-decoration:none;white-space:nowrap;font-weight:500}
+  .links a:hover{text-decoration:underline}
+  .links a+a{margin-top:.25rem;font-size:.84rem;color:var(--muted)}
+  .empty{padding:2.2rem 1rem;text-align:center;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px}
+
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:.7rem}
+  .hcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+  .hcard.has-jobs{border-color:#93baf7;box-shadow:0 1px 6px rgba(26,95,208,.08)}
+  .hcard.is-err{border-color:#f0a8a1;background:#fff9f8}
+  .hcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+  .hcard h3{margin:0;font-size:.98rem}
+  .hcard .sub{font-size:.82rem;color:var(--muted)}
+  .hcard .err-msg{font-size:.78rem;color:var(--warn);background:var(--warn-soft);padding:.3rem .5rem;border-radius:6px;word-break:break-all}
+  .hcard-foot{margin-top:auto;padding-top:.4rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+  .hcard-foot a{color:var(--accent);text-decoration:none;font-weight:600}
+
+  footer{color:var(--muted);font-size:.82rem;padding:1.8rem 0 2.5rem;text-align:center}
+  [hidden]{display:none !important}
+  @media (max-width:740px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    table{border:none;background:none}
+    tr{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;padding:.45rem 0}
+    td{border:none;padding:.28rem .9rem}
+    td[data-label]::before{content:attr(data-label);display:block;font-size:.74rem;color:var(--muted)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>전국 상급종합·대학병원 방사선사 채용 트래커</h1>
+    <p>전국 제5기 상급종합병원 47개소 전체 + 주요 2차 대학병원 실시간 자동 모니터링 &amp; 텔레그램 알림</p>
+    <div class="meta-bar">
+      <span>마지막 확인: <strong id="updFull">-</strong></span>
+      <span>모니터링 대상: <strong id="totalHospMeta">-</strong></span>
+      <span>평일 주간 15분 간격 자동 스캔 · 신규 공고 즉시 텔레그램 발송</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="sOpen">-</b><span>접수 중 방사선사 공고</span></div>
+    <div class="stat"><b id="sSoon">-</b><span>3일 이내 마감 임박</span></div>
+    <div class="stat" id="healthCard"><b id="sHealth">-</b><span id="sHealthSub">병원 수집 상태</span></div>
+    <div class="stat"><b id="sUpd">-</b><span>최근 스캔 시각 (KST)</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
+    <button type="button" role="tab" id="tabHosp" aria-selected="false">병원 현황판 <span class="badge" id="bHosp">0</span></button>
+  </div>
+
+  <!-- TAB 1: JOBS -->
+  <section id="paneJobs">
+    <div class="chips" id="deptChips"></div>
+    <div class="controls">
+      <input type="search" id="q" placeholder="병원명, 공고명, 부서(CT·MRI·초음파·핵의학 등) 검색">
+      <select id="fTier">
+        <option value="">전체 등급</option>
+        <option value="상급종합">상급종합병원 (47)</option>
+        <option value="2차대학">2차 대학병원</option>
+        <option value="공공·의료원">공공·지방의료원·보훈</option>
+        <option value="일반종합">전국 일반 종합병원</option>
+      </select>
+      <select id="fRegion"><option value="">전체 지역</option></select>
+      <select id="fType">
+        <option value="">전체 고용형태</option>
+        <option value="정규직">정규직</option>
+        <option value="계약직">계약직·기간제·임시직</option>
+        <option value="대체">휴직대체</option>
+      </select>
+      <select id="sort">
+        <option value="deadline">마감 임박순</option>
+        <option value="seen">최근 발견순</option>
+        <option value="org">병원명순</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="hideClosed" checked> 마감 숨기기</label>
+    </div>
+    <table>
+      <thead><tr><th>병원</th><th>채용 공고</th><th>지역</th><th>접수 마감</th><th>바로가기</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="emptyJobs">공고를 불러오는 중…</div>
+  </section>
+
+  <!-- TAB 2: HOSPITAL HEALTH DASHBOARD -->
+  <section id="paneHosp" hidden>
+    <div class="controls">
+      <input type="search" id="hq" placeholder="병원명 또는 지역 검색">
+      <select id="hfTier">
+        <option value="">전체 등급</option>
+        <option value="상급종합">상급종합병원 (47)</option>
+        <option value="2차대학">2차 대학병원</option>
+        <option value="공공·의료원">공공·지방의료원·보훈</option>
+        <option value="일반종합">전국 일반 종합병원 통합</option>
+      </select>
+      <select id="hfStatus">
+        <option value="">전체 상태</option>
+        <option value="has_jobs">공고 있음</option>
+        <option value="ok">정상 수집</option>
+        <option value="error">수집 오류</option>
+      </select>
+      <select id="hfRegion"><option value="">전체 지역</option></select>
+    </div>
+    <div class="hgrid" id="hgrid"></div>
+    <div class="empty" id="emptyHosp" hidden>조건에 맞는 병원이 없습니다.</div>
+  </section>
+
+  <footer>
+    각 병원 공식 채용 페이지에서 자동 수집합니다. 지원 전 반드시 원문 공고에서 정확한 자격요건과 마감 시각을 확인하세요.
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","방사선종양학과","건강검진","기타"];
+let DATA = { updated: "", summary: {}, jobs: [], hospitals: [] };
+let DEPT = "";
+
+function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function kstTodayMs(){
+  const n = new Date(Date.now() + 9*3600000);
+  return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+}
+function dayMs(s){
+  if (!s || s.length < 10) return null;
+  const [y,m,d] = s.slice(0,10).split("-").map(Number);
+  return Date.UTC(y, m-1, d);
+}
+function dleft(j){
+  if (j.closed) return -1;
+  const dm = dayMs(j.deadline);
+  if (dm === null) return 999;
+  return Math.round((dm - kstTodayMs()) / DAY);
+}
+function fmtDate(s){
+  const dm = dayMs(s);
+  if (dm === null) return "공고 확인";
+  const d = new Date(dm);
+  return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`;
+}
+function typeGroup(j){
+  if ((j.sub||"").includes("대체")) return "대체";
+  return j.type === "정규직" ? "정규직" : "계약직";
+}
+
+function drawDeptChips(){
+  const open = DATA.jobs.filter(j => dleft(j) >= 0);
+  const cnt = {};
+  open.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
+  const items = [["","전체",open.length], ...DEPTS.map(d => [d, d, cnt[d]||0])];
+  $("deptChips").innerHTML = items.map(([v,l,n]) =>
+    `<button type="button" data-d="${v}" aria-pressed="${DEPT===v}">${l}<span class="n">${n}</span></button>`
+  ).join("");
+  $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    DEPT = b.dataset.d; drawDeptChips(); renderJobs();
+  }));
+}
+
+function renderJobs(){
+  const q = $("q").value.trim().toLowerCase();
+  const tier = $("fTier").value;
+  const reg = $("fRegion").value;
+  const typ = $("fType").value;
+  const hide = $("hideClosed").checked;
+  const sort = $("sort").value;
+
+  let list = DATA.jobs.map(j => ({...j, left: dleft(j)}));
+  const openList = list.filter(j => j.left >= 0);
+  $("sOpen").textContent = openList.length;
+  $("bJobs").textContent = openList.length;
+  $("sSoon").textContent = openList.filter(j => j.left <= 3).length;
+
+  list = list.filter(j => {
+    if (hide && j.left < 0) return false;
+    if (tier && j.tier !== tier) return false;
+    if (reg && j.region !== reg) return false;
+    if (DEPT && (j.dept||"기타") !== DEPT) return false;
+    if (typ && typeGroup(j) !== typ) return false;
+    if (q && !`${j.org} ${j.field} ${j.place} ${j.dept} ${j.type} ${j.note||""}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list.sort((a,b) => {
+    if (sort === "org") return a.org.localeCompare(b.org, "ko");
+    if (sort === "seen") return (b.first_seen||"").localeCompare(a.first_seen||"");
+    const ac = a.left < 0, bc = b.left < 0;
+    if (ac !== bc) return ac ? 1 : -1;
+    return a.left - b.left;
+  });
+
+  $("rows").innerHTML = list.map(j => {
+    let badge = "";
+    if (j.left < 0) badge = '<span class="dday closed">마감</span>';
+    else if (j.left === 999) badge = '<span class="dday open">상시/확인</span>';
+    else if (j.left === 0) badge = '<span class="dday soon">오늘 마감</span>';
+    else badge = `<span class="dday ${j.left<=3?"soon":"open"}">D-${j.left}</span>`;
+
+    const tierCls = j.tier === "상급종합" ? "t3" : j.tier === "2차대학" ? "t2" : j.tier === "공공·의료원" ? "tpub" : "tgen";
+    const links = j.site && j.site !== j.url
+      ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">공고 보기 →</a><a href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>`
+      : `<a href="${esc(j.url||j.site)}" target="_blank" rel="noopener">채용사이트 →</a>`;
+
+    return `<tr class="${j.left<0?"is-closed":""}">
+      <td data-label="병원"><div class="org">${esc(j.org)}</div><span class="tag ${tierCls}">${esc(j.tier)}</span></td>
+      <td data-label="채용 공고">
+        <div>${esc(j.field)}</div>
+        <div><span class="tag dept">${esc(j.dept||"기타")}</span>${j.type?`<span class="tag type">${esc(j.type)}</span>`:""}${j.sub?`<span class="tag type">${esc(j.sub)}</span>`:""}</div>
+        ${j.note?`<div class="note">${esc(j.note)}</div>`:""}
+      </td>
+      <td data-label="지역"><span class="tag">${esc(j.region)}</span> ${esc(j.place)}</td>
+      <td data-label="접수 마감">${fmtDate(j.deadline)} ${badge}<div class="note">최초 발견 ${esc((j.first_seen||"").slice(5,16))}</div></td>
+      <td data-label="바로가기" class="links">${links}</td>
+    </tr>`;
+  }).join("");
+
+  $("emptyJobs").textContent = "조건에 맞는 방사선사 공고가 없습니다.";
+  $("emptyJobs").hidden = list.length > 0;
+}
+
+function renderHospitals(){
+  const q = $("hq").value.trim().toLowerCase();
+  const tier = $("hfTier").value;
+  const st = $("hfStatus").value;
+  const reg = $("hfRegion").value;
+
+  let list = [...DATA.hospitals].filter(h => {
+    if (tier && h.tier !== tier) return false;
+    if (reg && h.region !== reg) return false;
+    if (st === "has_jobs" && !(h.open_rad_jobs > 0)) return false;
+    if (st === "ok" && h.status !== "ok") return false;
+    if (st === "error" && h.status === "ok") return false;
+    if (q && !`${h.name} ${h.region} ${h.place}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  // Sort: errors first, then open jobs desc, then 상급종합 first, then name
+  list.sort((a,b) => {
+    const ae = a.status !== "ok" ? 0 : 1, be = b.status !== "ok" ? 0 : 1;
+    if (ae !== be) return ae - be;
+    if ((b.open_rad_jobs||0) !== (a.open_rad_jobs||0)) return (b.open_rad_jobs||0) - (a.open_rad_jobs||0);
+    if (a.tier !== b.tier) return a.tier === "상급종합" ? -1 : 1;
+    return a.name.localeCompare(b.name, "ko");
+  });
+
+  $("hgrid").innerHTML = list.map(h => {
+    const isErr = h.status !== "ok";
+    const hasJobs = h.open_rad_jobs > 0;
+    const tierCls = h.tier === "상급종합" ? "t3" : h.tier === "2차대학" ? "t2" : h.tier === "공공·의료원" ? "tpub" : "tgen";
+    const statusBadge = isErr
+      ? `<span class="tag err">⚠️ 오류 (${h.consecutive_failures}회)</span>`
+      : hasJobs
+        ? `<span class="tag type">📢 공고 ${h.open_rad_jobs}건</span>`
+        : `<span class="tag ok">✅ 정상 · 공고 없음</span>`;
+
+    return `<div class="hcard ${isErr?"is-err":hasJobs?"has-jobs":""}">
+      <div class="hcard-top">
+        <h3>${esc(h.name)}</h3>
+        <span class="tag ${tierCls}">${esc(h.tier)}</span>
+      </div>
+      <div class="sub">${esc(h.place)} · ${statusBadge}</div>
+      ${isErr && h.last_error ? `<div class="err-msg">${esc(h.last_error)}</div>` : ""}
+      <div class="hcard-foot">
+        <span>확인 ${esc((h.last_checked||"").slice(5,16))} (전체 ${h.total_scanned||0}건 스캔)</span>
+        <a href="${esc(h.site)}" target="_blank" rel="noopener">채용사이트 →</a>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("emptyHosp").hidden = list.length > 0;
+}
+
+function setTab(which){
+  const isJobs = which === "jobs";
+  $("tabJobs").setAttribute("aria-selected", String(isJobs));
+  $("tabHosp").setAttribute("aria-selected", String(!isJobs));
+  $("paneJobs").hidden = !isJobs;
+  $("paneHosp").hidden = isJobs;
+}
+$("tabJobs").addEventListener("click", () => setTab("jobs"));
+$("tabHosp").addEventListener("click", () => setTab("hosp"));
+["q","fTier","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
+["hq","hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", renderHospitals));
+
+fetch("jobs.json?t=" + Date.now(), {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => {
+    DATA = d;
+    const s = d.summary || {};
+    $("updFull").textContent = d.updated || "-";
+    $("sUpd").textContent = (d.updated || "-").slice(5, 16);
+    $("totalHospMeta").textContent = `상급종합 ${s.tertiary_hospitals||0} + 2차대학 ${s.secondary_hospitals||0} = 총 ${s.total_hospitals||0}개소`;
+    $("sHealth").textContent = `${s.ok_hospitals||0} / ${s.total_hospitals||0}`;
+    $("sHealthSub").textContent = s.error_hospitals > 0 ? `정상 수집 (⚠️ 오류 ${s.error_hospitals}곳)` : "전체 병원 정상 수집";
+    if (s.error_hospitals > 0) {
+      $("healthCard").classList.add("has-err");
+      $("bHosp").classList.add("err");
+      $("bHosp").textContent = `오류 ${s.error_hospitals}`;
+    } else {
+      $("bHosp").textContent = `${s.total_hospitals||0}`;
+    }
+
+    const regions = [...new Set((d.hospitals||[]).map(h => h.region))].sort();
+    regions.forEach(r => {
+      ["fRegion","hfRegion"].forEach(sel => {
+        const o = document.createElement("option"); o.value = r; o.textContent = r; $(sel).appendChild(o);
+      });
+    });
+
+    drawDeptChips();
+    renderJobs();
+    renderHospitals();
+  })
+  .catch(() => {
+    $("emptyJobs").textContent = "jobs.json 데이터를 불러오지 못했습니다. 먼저 tracker.py를 실행해 주세요.";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Local desktop control-center server for Radiographer Job Tracker (macOS)."""
+from __future__ import annotations
+
+import json
+import os
+import plistlib
+import socket
+import subprocess
+import sys
+import threading
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any, Dict
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.config import load_secrets, load_settings, save_secrets, save_settings
+from src.http_client import fetch
+from src.notifier import TelegramNotifier
+from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, STATE_PATH, load_json, run_scan
+
+APP_UI_PATH = ROOT / "src" / "app_ui.html"
+PLIST_LABEL = "com.radtracker.agent"
+PLIST_PATH = Path.home() / "Library" / "LaunchAgents" / f"{PLIST_LABEL}.plist"
+LOG_PATH = ROOT / "data" / "background.log"
+HOST = "127.0.0.1"
+DEFAULT_PORT = 8765
+
+SCAN_LOCK = threading.Lock()
+SCAN_STATE: Dict[str, Any] = {"running": False, "last_error": "", "last_result": None}
+
+
+def get_autostart_status() -> Dict[str, Any]:
+    installed = PLIST_PATH.exists()
+    interval = None
+    if installed:
+        try:
+            with PLIST_PATH.open("rb") as f:
+                pl = plistlib.load(f)
+            interval = int(pl.get("StartInterval", 900)) // 60
+        except Exception:
+            pass
+    loaded = False
+    if installed:
+        try:
+            r = subprocess.run(
+                ["launchctl", "list", PLIST_LABEL],
+                capture_output=True,
+                text=True,
+                timeout=3,
+            )
+            loaded = r.returncode == 0
+        except Exception:
+            loaded = False
+    return {
+        "enabled": installed and loaded,
+        "installed": installed,
+        "interval_minutes": interval,
+        "plist_path": str(PLIST_PATH),
+    }
+
+
+def set_autostart(enabled: bool, interval_minutes: int) -> Dict[str, Any]:
+    interval_sec = max(1, min(1440, int(interval_minutes))) * 60
+    PLIST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    # Always unload existing agent first
+    if PLIST_PATH.exists():
+        subprocess.run(["launchctl", "unload", str(PLIST_PATH)], capture_output=True)
+
+    if not enabled:
+        if PLIST_PATH.exists():
+            PLIST_PATH.unlink()
+        return get_autostart_status()
+
+    plist_data = {
+        "Label": PLIST_LABEL,
+        "ProgramArguments": [sys.executable, str(ROOT / "src" / "tracker.py")],
+        "WorkingDirectory": str(ROOT),
+        "StartInterval": interval_sec,
+        "RunAtLoad": True,
+        "StandardOutPath": str(LOG_PATH),
+        "StandardErrorPath": str(LOG_PATH),
+        "EnvironmentVariables": {
+            "PATH": "/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin",
+            "PYTHONUNBUFFERED": "1",
+        },
+    }
+    with PLIST_PATH.open("wb") as f:
+        plistlib.dump(plist_data, f)
+
+    r = subprocess.run(["launchctl", "load", str(PLIST_PATH)], capture_output=True, text=True)
+    status = get_autostart_status()
+    if r.returncode != 0:
+        status["error"] = (r.stderr or r.stdout or "launchctl load failed").strip()
+    return status
+
+
+def trigger_scan_async(send_alerts: bool = True) -> bool:
+    if not SCAN_LOCK.acquire(blocking=False):
+        return False
+
+    def worker() -> None:
+        SCAN_STATE["running"] = True
+        SCAN_STATE["last_error"] = ""
+        try:
+            res = run_scan(dry_run=not send_alerts, write_docs=True)
+            SCAN_STATE["last_result"] = res.get("summary")
+        except Exception as e:
+            SCAN_STATE["last_error"] = f"{type(e).__name__}: {e}"
+        finally:
+            SCAN_STATE["running"] = False
+            SCAN_LOCK.release()
+
+    threading.Thread(target=worker, daemon=True).start()
+    return True
+
+
+def get_git_status() -> Dict[str, Any]:
+    if not (ROOT / ".git").exists():
+        return {"initialized": False, "remote_url": ""}
+    r = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], capture_output=True, text=True)
+    remote = r.stdout.strip() if r.returncode == 0 else ""
+    return {"initialized": True, "remote_url": remote}
+
+
+def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
+    if not (ROOT / ".git").exists():
+        return {"ok": False, "error": "Git 저장소가 초기화되지 않았습니다."}
+    if remote_url.strip():
+        cur = get_git_status().get("remote_url", "")
+        cmd = ["git", "-C", str(ROOT), "remote", "set-url" if cur else "add", "origin", remote_url.strip()]
+        subprocess.run(cmd, capture_output=True, text=True)
+    if not get_git_status().get("remote_url"):
+        return {"ok": False, "error": "먼저 GitHub 저장소 URL을 입력해 주세요."}
+
+    subprocess.run(["git", "-C", str(ROOT), "add", "data/settings.json", "data/hospitals.json", "data/general_hospitals.json", "docs/jobs.json"], capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(ROOT), "commit", "-m", "chore: sync tracker settings from Mac app"], capture_output=True, text=True)
+    p = subprocess.run(["git", "-C", str(ROOT), "push", "-u", "origin", "main"], capture_output=True, text=True, timeout=30)
+    if p.returncode != 0:
+        return {"ok": False, "error": (p.stderr or p.stdout or "git push 실패").strip()[:220]}
+    return {"ok": True, "remote_url": get_git_status().get("remote_url", "")}
+def detect_telegram_chat_id(token: str) -> Dict[str, Any]:
+    token = token.strip()
+    if not token:
+        return {"ok": False, "error": "먼저 봇 토큰(Bot Token)을 입력해 주세요."}
+    url = f"https://api.telegram.org/bot{token}/getUpdates"
+    resp = fetch(url, timeout=10, retries=0)
+    data = json.loads(resp.text)
+    if not data.get("ok"):
+        return {"ok": False, "error": data.get("description", "토큰이 올바르지 않습니다.")}
+    results = data.get("result") or []
+    for upd in reversed(results):
+        msg = upd.get("message") or upd.get("channel_post") or upd.get("my_chat_member") or {}
+        chat = msg.get("chat") or {}
+        if chat.get("id") is not None:
+            name = chat.get("first_name") or chat.get("title") or chat.get("username") or ""
+            return {"ok": True, "chat_id": str(chat["id"]), "name": name}
+    return {
+        "ok": False,
+        "error": "최근 메시지가 없습니다. 텔레그램에서 본인 봇을 열고 '/start' 또는 아무 메시지 1개를 보낸 뒤 다시 눌러 주세요.",
+    }
+
+
+class AppHandler(BaseHTTPRequestHandler):
+    def log_message(self, format: str, *args: Any) -> None:
+        # Quiet console logging
+        pass
+
+    def _send_json(self, code: int, payload: Any) -> None:
+        raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _read_json(self) -> Dict[str, Any]:
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length) if length > 0 else b"{}"
+        return json.loads(raw.decode("utf-8") or "{}")
+
+    def do_GET(self) -> None:
+        path = self.path.split("?")[0]
+        if path in ("/", "/index.html"):
+            html_bytes = APP_UI_PATH.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(html_bytes)))
+            self.end_headers()
+            self.wfile.write(html_bytes)
+            return
+
+        if path == "/api/state":
+            docs = load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []})
+            hospitals_cfg = load_json(HOSPITALS_PATH, {"portals": []})
+            all_hospitals = [
+                {
+                    "name": h["name"],
+                    "tier": h["tier"],
+                    "region": h["region"],
+                    "place": h["place"],
+                    "site": p["site_url"],
+                }
+                for p in hospitals_cfg.get("portals", [])
+                for h in p.get("hospitals", [])
+            ]
+            secrets = load_secrets()
+            tok = secrets.get("telegram_bot_token", "")
+            masked = (tok[:8] + "…" + tok[-4:]) if len(tok) > 14 else ("설정됨" if tok else "")
+            self._send_json(
+                200,
+                {
+                    "docs": docs,
+                    "settings": load_settings(),
+                    "telegram": {
+                        "configured": bool(tok and secrets.get("telegram_chat_id")),
+                        "token_masked": masked,
+                        "has_token": bool(tok),
+                        "chat_id": secrets.get("telegram_chat_id", ""),
+                    },
+                    "all_hospitals": all_hospitals,
+                    "autostart": get_autostart_status(),
+                    "git": get_git_status(),
+                    "scan": SCAN_STATE,
+                    "project_path": str(ROOT),
+                },
+            )
+            return
+
+        self._send_json(404, {"error": "Not found"})
+
+    def do_POST(self) -> None:
+        path = self.path.split("?")[0]
+        try:
+            body = self._read_json()
+        except Exception as e:
+            self._send_json(400, {"ok": False, "error": f"Invalid JSON: {e}"})
+            return
+
+        if path == "/api/settings":
+            prev = load_settings()
+            saved = save_settings(body)
+            # If LaunchAgent is active and interval changed, refresh LaunchAgent
+            auto = get_autostart_status()
+            if auto["enabled"] and saved.get("interval_minutes") != prev.get("interval_minutes"):
+                auto = set_autostart(True, int(saved.get("interval_minutes", 15)))
+            self._send_json(200, {"ok": True, "settings": saved, "autostart": auto})
+            return
+
+        if path == "/api/secrets":
+            cur = load_secrets()
+            new_tok = body.get("telegram_bot_token", "").strip()
+            new_cid = body.get("telegram_chat_id", "").strip()
+            # Keep existing token if user left token box blank while updating chat_id
+            if not new_tok and body.get("keep_existing_token"):
+                new_tok = cur.get("telegram_bot_token", "")
+            save_secrets(new_tok, new_cid)
+            self._send_json(200, {"ok": True, "configured": bool(new_tok and new_cid)})
+            return
+
+        if path == "/api/telegram/detect-chat-id":
+            tok = (body.get("telegram_bot_token") or "").strip() or load_secrets().get("telegram_bot_token", "")
+            try:
+                res = detect_telegram_chat_id(tok)
+                self._send_json(200, res)
+            except Exception as e:
+                self._send_json(200, {"ok": False, "error": str(e)})
+            return
+
+        if path == "/api/telegram/test":
+            sec = load_secrets()
+            tok = (body.get("telegram_bot_token") or "").strip() or sec.get("telegram_bot_token", "")
+            cid = (body.get("telegram_chat_id") or "").strip() or sec.get("telegram_chat_id", "")
+            if not tok or not cid:
+                self._send_json(200, {"ok": False, "error": "Bot Token과 Chat ID를 모두 입력하고 저장해 주세요."})
+                return
+            try:
+                notifier = TelegramNotifier(token=tok, chat_id=cid)
+                notifier.send_message(
+                    "✅ <b>방사선사 채용 트래커 텔레그램 연동 성공!</b>\n"
+                    "설정한 범위의 신규 방사선사 공고가 등록되면 이 채팅으로 즉시 알림이 도착합니다."
+                )
+                self._send_json(200, {"ok": True})
+            except Exception as e:
+                self._send_json(200, {"ok": False, "error": str(e)})
+            return
+
+        if path == "/api/scan":
+            send_alerts = bool(body.get("send_alerts", True))
+            started = trigger_scan_async(send_alerts=send_alerts)
+            self._send_json(200, {"ok": True, "started": started, "scan": SCAN_STATE})
+            return
+
+        if path == "/api/autostart":
+            enabled = bool(body.get("enabled", False))
+            interval = int(body.get("interval_minutes") or load_settings().get("interval_minutes") or 15)
+            save_settings({"interval_minutes": interval})
+            status = set_autostart(enabled, interval)
+            self._send_json(200, {"ok": "error" not in status, "autostart": status})
+            return
+
+        if path == "/api/git/sync":
+            res = sync_settings_to_github(str(body.get("remote_url") or ""))
+            self._send_json(200, res)
+            return
+
+        if path == "/api/reset-baseline":
+            if STATE_PATH.exists():
+                STATE_PATH.unlink()
+            self._send_json(200, {"ok": True})
+            return
+
+        self._send_json(404, {"error": "Not found"})
+
+
+def is_port_in_use(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.3)
+        return s.connect_ex((HOST, port)) == 0
+
+
+def main() -> int:
+    port = int(os.environ.get("RAD_APP_PORT", str(DEFAULT_PORT)))
+    no_browser = "--no-browser" in sys.argv
+    url = f"http://{HOST}:{port}/"
+
+    # If already running, just open the browser window and exit cleanly!
+    if is_port_in_use(port):
+        if not no_browser:
+            webbrowser.open(url)
+        print(f"Already running at {url}")
+        return 0
+
+    server = ThreadingHTTPServer((HOST, port), AppHandler)
+    print(f"Radiographer Job Tracker App running at {url}")
+    if not no_browser:
+        threading.Timer(0.4, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

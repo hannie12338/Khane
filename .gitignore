@@ -1,0 +1,9 @@
+# Local secrets & logs (never commit Telegram tokens to Git!)
+data/secrets.json
+data/*.log
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+방사선사 채용 트래커.app/
+assets/

@@ -1,0 +1,22 @@
+{
+  "tiers": [
+    "상급종합",
+    "2차대학",
+    "공공·의료원",
+    "일반종합"
+  ],
+  "regions": [],
+  "depts": [],
+  "employment_groups": [
+    "정규직",
+    "계약직",
+    "대체"
+  ],
+  "disabled_hospitals": [],
+  "exclude_keywords": [],
+  "interval_minutes": 15,
+  "fail_alert_threshold": 3,
+  "alert_on_failure": true,
+  "alert_on_new_job": true,
+  "dashboard_url": ""
+}

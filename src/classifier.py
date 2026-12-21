@@ -1,0 +1,152 @@
+"""Radiographer job filtering, department/employment classification, and date parsing."""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import re
+from typing import Optional, Tuple
+
+KST = dt.timezone(dt.timedelta(hours=9))
+
+# Positive patterns indicating a radiographer (방사선사 / 방사선직) position
+INCLUDE_RE = re.compile(
+    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|영상의학팀|영상의학과|핵의학팀|핵의학과|방사선종양|방사선치료|혈관조영실|심장혈관촬영|심혈관촬영|초음파실",
+    re.I,
+)
+
+# Strict check when title only mentions a department (e.g. "방사선종양학과 간호사" must be excluded!)
+DIRECT_ROLE_RE = re.compile(r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|의료기사", re.I)
+
+# Roles to exclude unless explicitly also hiring radiographers
+EXCLUDE_OTHER_ROLE_RE = re.compile(
+    r"간호사|간호조무사|임상병리사|물리치료사|작업치료사|치과위생사|약사|의사|전문의|전공의|교수|교원|인턴|레지던트|임상강사|진료교수|연구원|행정직|사무직|원무|사회복지사|영양사|조리|미화|보안|시설|기사장|응급구조사|의무기록사|보건의료정보|안경사|언어재활|임상심리|의학물리|물리학자|도짐|선량|코디네이터|전산|개발자|주차|이송|보조원|안내",
+    re.I,
+)
+
+
+def is_radiographer_job(title: str, extra_text: str = "") -> bool:
+    """Return True if the posting is for a radiographer (방사선사)."""
+    t = f"{title} {extra_text}".strip()
+    if not t:
+        return False
+    # Explicit radiographer role mentioned -> always include (unless clearly only doctor/nurse title)
+    if DIRECT_ROLE_RE.search(title):
+        # Still guard against "의료기사(임상병리사)" without 방사선사
+        if "의료기사" in title and "방사선" not in t and EXCLUDE_OTHER_ROLE_RE.search(title):
+            return False
+        return True
+    if DIRECT_ROLE_RE.search(extra_text):
+        # e.g., title is "2026년 12월 직원 공개채용" and extra mentions 방사선사
+        if EXCLUDE_OTHER_ROLE_RE.search(title) and "방사선" not in title:
+            return False
+        return True
+    # Only department mentioned (e.g. "영상의학과 계약직 모집" vs "영상의학과 간호사 모집")
+    if INCLUDE_RE.search(title):
+        if EXCLUDE_OTHER_ROLE_RE.search(title):
+            return False
+        return True
+    return False
+
+
+def classify_dept(title: str, note: str = "") -> str:
+    t = f"{title} {note}"
+    if re.search(r"초음파", t):
+        return "초음파"
+    if re.search(r"혈관조영|인터벤션|심혈관|심장혈관|조영실|angio", t, re.I):
+        return "혈관조영"
+    if re.search(r"핵의학|PET|동위원소", t, re.I):
+        return "핵의학과"
+    if re.search(r"방사선종양|방사선치료|선형가속|치료실", t):
+        return "방사선종양학과"
+    if re.search(r"건강증진|검진|건진", t):
+        return "건강검진"
+    if re.search(r"영상|CT|MRI|MR|일반촬영|촬영", t, re.I):
+        return "영상의학과"
+    return "기타"
+
+
+def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
+    """Return (employment_type, sub_tag)."""
+    t = f"{title} {note}"
+    sub = ""
+    if re.search(r"휴직\s*대체|육아\s*휴직|출산\s*휴가|분만|대체\s*인력|대체근로", t):
+        sub = "휴직대체"
+    elif re.search(r"전환\s*조건|전환형|정규직\s*전환", t):
+        sub = "정규직전환형"
+    elif re.search(r"신입", t):
+        sub = "신입"
+    elif re.search(r"경력", t):
+        sub = "경력"
+
+    if re.search(r"정규직", t) and not re.search(r"비정규직|정규직\s*전환|전환\s*조건", t):
+        emp_type = "정규직"
+    elif re.search(r"파트타임|시간제|단시간|아르바이트|오전근무|오후근무", t):
+        emp_type = "파트타임"
+    elif re.search(r"임시직", t):
+        emp_type = "임시직"
+    elif re.search(r"기간제|기간직", t):
+        emp_type = "기간제"
+    elif re.search(r"계약직|촉탁|비정규|대체|인턴", t):
+        emp_type = "계약직"
+    else:
+        emp_type = "채용공고"
+    return emp_type, sub
+
+
+def parse_date_str(raw: str) -> Optional[str]:
+    """Normalize a date string like 2026.12.23 or 2026-12-23 or 26.12.23 to YYYY-MM-DD."""
+    if not raw:
+        return None
+    m = re.search(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})", raw)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    m2 = re.search(r"(?<!\d)(\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})(?!\d)", raw)
+    if m2:
+        y, mo, d = 2000 + int(m2.group(1)), int(m2.group(2)), int(m2.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return f"{y:04d}-{mo:02d}-{d:02d}"
+    return None
+
+
+def extract_date_range(text: str) -> Tuple[Optional[str], Optional[str]]:
+    """Extract (start_date, deadline_date) from text containing 1 or 2 dates (YYYY or YY)."""
+    if not text:
+        return None, None
+    dates = []
+    for m in re.finditer(r"(?:(20\d{2})|(?<!\d)(2[4-9]|3\d))\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)", text):
+        y = int(m.group(1)) if m.group(1) else 2000 + int(m.group(2))
+        mo, d = int(m.group(3)), int(m.group(4))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            dates.append(f"{y:04d}-{mo:02d}-{d:02d}")
+    if len(dates) >= 2:
+        return dates[0], dates[1]
+    if len(dates) == 1:
+        return dates[0], None
+    return None, None
+
+
+def kst_today() -> dt.date:
+    return dt.datetime.now(KST).date()
+
+
+def kst_now_str() -> str:
+    return dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+
+
+def days_left(deadline: Optional[str]) -> Optional[int]:
+    if not deadline:
+        return None
+    try:
+        d = dt.date.fromisoformat(deadline[:10])
+        return (d - kst_today()).days
+    except ValueError:
+        return None
+
+
+def make_job_id(source_id: str, url: str, title: str) -> str:
+    """Stable unique ID per job posting for deduplication & Telegram alert tracking."""
+    norm_title = re.sub(r"\s+", " ", title).strip()
+    key = f"{source_id}|{url.strip()}|{norm_title}"
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
