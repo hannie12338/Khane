@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.adapters import RawJob, scrape_portal
+from src.adapters import RawJob, enrich_job_deadline, scrape_portal
 from src.classifier import (
     classify_dept,
     classify_employment,
@@ -319,6 +319,27 @@ def run_scan(
                     "open_rad_jobs": portal_rad_by_hosp.get(h["name"], 0) if active else 0,
                 }
             )
+
+    # Enrich missing deadlines by fetching detail pages in parallel (only open jobs without deadline!)
+    need_enrich = [j for j in all_rad_jobs if not j.get("closed") and not j.get("deadline") and j.get("url")]
+    if need_enrich:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as epool:
+            efuts = {epool.submit(enrich_job_deadline, j["url"]): j for j in need_enrich}
+            for efut in concurrent.futures.as_completed(efuts):
+                j = efuts[efut]
+                try:
+                    dl, hint, is_cl = efut.result()
+                except Exception:
+                    continue
+                if is_cl:
+                    j["closed"] = True
+                elif dl:
+                    j["deadline"] = dl
+                    dl_left = days_left(dl)
+                    if dl_left is not None and dl_left < 0:
+                        j["closed"] = True
+                    if hint and hint not in (j.get("note") or ""):
+                        j["note"] = f"{j['note']} · {hint}".strip(" ·")
 
     tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3}
 

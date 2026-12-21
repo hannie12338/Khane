@@ -132,6 +132,7 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
 # ---------------------------------------------------------------------------
 def scrape_ninehire(portal: Dict[str, Any]) -> List[RawJob]:
     list_url = portal["list_url"].rstrip("/")
+    origin = "/".join(list_url.split("/")[:3])
     resp = fetch(list_url)
     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', resp.text, re.S)
     if not m:
@@ -140,43 +141,123 @@ def scrape_ninehire(portal: Dict[str, Any]) -> List[RawJob]:
     page_props = nd.get("props", {}).get("pageProps", {})
 
     raw_list: List[Dict[str, Any]] = []
-    fallback = page_props.get("jobPostingsFallback")
-    if isinstance(fallback, dict):
-        for v in fallback.values():
-            if isinstance(v, list):
-                raw_list.extend(x for x in v if isinstance(x, dict))
-            elif isinstance(v, dict) and isinstance(v.get("results"), list):
-                raw_list.extend(x for x in v["results"] if isinstance(x, dict))
-    elif isinstance(fallback, list):
-        raw_list.extend(x for x in fallback if isinstance(x, dict))
 
-    # Also recursively scan for dicts that look like job postings if fallback empty
-    if not raw_list:
-        def walk(node: Any) -> None:
-            if isinstance(node, dict):
-                if "title" in node and ("id" in node or "jobPostingId" in node) and ("deadline" in node or "endDate" in node or "recruitmentType" in node):
-                    raw_list.append(node)
-                for v in node.values():
-                    walk(v)
-            elif isinstance(node, list):
-                for x in node:
-                    walk(x)
-        walk(page_props)
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            if "title" in node and ("addressKey" in node or "deadlineType" in node or "reception" in node or "jobPostingIsActive" in node):
+                raw_list.append(node)
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for x in node:
+                walk(x)
 
+    walk(page_props)
+
+    emp_map = {"contractor": "계약직", "full_time": "정규직", "part_time": "파트타임", "intern": "인턴"}
     jobs: List[RawJob] = []
     seen = set()
     for it in raw_list:
-        title = (it.get("title") or "").strip()
-        jid = it.get("id") or it.get("jobPostingId") or ""
-        if not title or jid in seen:
+        title = (it.get("externalTitle") or it.get("title") or "").strip()
+        key = it.get("addressKey") or it.get("id") or it.get("jobPostingId") or title
+        if not title or key in seen:
             continue
-        seen.add(jid)
-        start = parse_date_str(str(it.get("startDate") or it.get("createdAt") or ""))
-        deadline = parse_date_str(str(it.get("deadline") or it.get("endDate") or ""))
-        closed = bool(it.get("isClosed")) or str(it.get("status", "")).upper() in ("CLOSED", "ENDED")
-        job_url = f"{list_url}/job_posting/{jid}" if jid else list_url
-        extra = " ".join(str(it.get(k) or "") for k in ("jobGroup", "employmentType", "department", "career"))
-        jobs.append(RawJob(title=title, url=job_url, start=start, deadline=deadline, closed=closed, extra_text=extra))
+        seen.add(key)
+
+        rec = it.get("reception") if isinstance(it.get("reception"), dict) else {}
+        start_raw = str(rec.get("startAt") or it.get("startAt") or it.get("startDate") or "")
+        end_raw = str(rec.get("endAt") or it.get("endAt") or it.get("deadline") or "")
+        start = parse_date_str(start_raw)
+        dl_type = str(it.get("deadlineType") or "")
+        if dl_type in ("until_filled", "always") or (not end_raw and it.get("status") == "in_progress"):
+            deadline = "2099-12-31"
+            note_parts = ["채용시 마감"]
+        else:
+            deadline = parse_date_str(end_raw)
+            note_parts = []
+
+        status_str = str(it.get("status") or "").lower()
+        closed = (
+            bool(it.get("isClosed"))
+            or (it.get("jobPostingIsActive") is False)
+            or status_str in ("closed", "ended", "expired")
+            or (rec.get("canSubmit") is False)
+        )
+
+        emp_types = it.get("employmentType") or []
+        emp_kr = [emp_map.get(str(e).lower(), str(e)) for e in emp_types] if isinstance(emp_types, list) else []
+        if emp_kr:
+            note_parts.append("/".join(emp_kr))
+
+        jg = it.get("jobGroup", {}).get("title", "") if isinstance(it.get("jobGroup"), dict) else ""
+        jt = it.get("jobTask", {}).get("title", "") if isinstance(it.get("jobTask"), dict) else ""
+        tags = " ".join(t.get("content", "") for t in (it.get("tags") or []) if isinstance(t, dict))
+
+        addr_key = it.get("addressKey")
+        job_url = f"{origin}/job_posting/{addr_key}" if addr_key else list_url
+        extra = f"{jg} {jt} {' '.join(emp_kr)} {tags}"
+        jobs.append(
+            RawJob(
+                title=title,
+                url=job_url,
+                start=start,
+                deadline=deadline,
+                note=" · ".join(note_parts),
+                closed=closed,
+                extra_text=extra,
+            )
+        )
+    return jobs
+
+
+# ---------------------------------------------------------------------------
+# 2b. 영남대학교병원 (정규직 agp=10 + 계약직 agp=20 통합 수집)
+# ---------------------------------------------------------------------------
+def scrape_yumc(portal: Dict[str, Any]) -> List[RawJob]:
+    jobs: List[RawJob] = []
+    seen = set()
+    for agp, label in (("10", "정규직"), ("20", "계약직")):
+        url = f"https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp={agp}"
+        resp = fetch(url)
+        for tr in re.findall(r"<tr\b[^>]*>.*?</tr>", resp.text, re.S | re.I):
+            row_text = _clean_text(tr)
+            if len(row_text) < 10 or "접수기간" in row_text:
+                continue
+            tds = [_clean_text(td) for td in re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S | re.I)]
+            if len(tds) < 5:
+                continue
+            emp_col = tds[1] if len(tds) > 1 else label
+            role_col = tds[2] if len(tds) > 2 else ""
+            title = tds[3] if len(tds) > 3 else row_text[:100]
+            if not title:
+                continue
+            full_title = f"[{emp_col}] {title}" if emp_col and emp_col not in title else title
+            if full_title in seen:
+                continue
+            seen.add(full_title)
+
+            start, deadline = extract_date_range(row_text)
+            note = ""
+            if not deadline and "채용시" in row_text:
+                deadline = "2099-12-31"
+                note = "채용시 마감"
+            closed = ("마감" in row_text and "접수중" not in row_text and "채용시" not in row_text)
+            m_href = re.search(r'href=["\']([^"\']+)["\']', tr, re.I)
+            href = url
+            if m_href and not m_href.group(1).lower().startswith(("javascript", "#")):
+                href = urllib.parse.urljoin(resp.url, html.unescape(m_href.group(1)))
+
+            jobs.append(
+                RawJob(
+                    title=full_title,
+                    url=href,
+                    start=start,
+                    deadline=deadline,
+                    note=note,
+                    closed=closed,
+                    extra_text=f"{emp_col} {role_col} {row_text}",
+                )
+            )
     return jobs
 
 
@@ -555,12 +636,16 @@ def scrape_alio(portal: Dict[str, Any]) -> List[RawJob]:
 # 10. 잡코리아 통합 수집기 (전국 일반 종합병원 + 의료원 방사선사)
 # ---------------------------------------------------------------------------
 def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
-    queries = ["종합병원 방사선사", "의료원 방사선사", "방사선사"]
+    query_pages = [
+        ("종합병원 방사선사", (1, 2)),
+        ("의료원 방사선사", (1,)),
+        ("방사선사", (1, 2, 3, 4)),
+    ]
     jobs: List[RawJob] = []
     seen_ids = set()
 
-    for kw in queries:
-        for page in (1, 2) if kw == "종합병원 방사선사" else (1,):
+    for kw, pages in query_pages:
+        for page in pages:
             url = (
                 "https://www.jobkorea.co.kr/Search/?stext="
                 + urllib.parse.quote(kw)
@@ -641,75 +726,132 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
 # 11. 인크루트 통합 수집기 (전국 일반 종합병원 + 의료원 방사선사)
 # ---------------------------------------------------------------------------
 def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
-    queries = ["종합병원 방사선사", "의료원 방사선사"]
+    query_pages = [
+        ("종합병원 방사선사", (1,)),
+        ("의료원 방사선사", (1,)),
+        ("방사선사", (1, 2)),
+    ]
     jobs: List[RawJob] = []
     seen_ids = set()
 
-    for kw in queries:
-        url = "https://search.incruit.com/list/search.asp?col=job&kw=" + urllib.parse.quote(kw)
-        try:
-            resp = fetch(url, timeout=14, retries=1)
-        except Exception:
-            continue
-
-        # Each posting row has <ul class="c_row"> ... </ul>
-        rows = re.findall(r'<ul[^>]+class="[^"]*c_row[^"]*"[^>]*>.*?</ul>', resp.text, re.S | re.I)
-        if not rows:
-            # Fallback: split around jobpost.asp links
-            for m in re.finditer(r'https?://job\.incruit\.com/jobdb_info/jobpost\.asp\?job=(\d+)', resp.text):
-                s = max(0, m.start() - 500)
-                e = min(len(resp.text), m.end() + 700)
-                rows.append(resp.text[s:e])
-
-        for row in rows:
-            m_url = re.search(r'(https?://job\.incruit\.com/jobdb_info/jobpost\.asp\?job=(\d+))', row)
-            if not m_url:
-                continue
-            jid = m_url.group(2)
-            if jid in seen_ids:
-                continue
-            seen_ids.add(jid)
-            job_url = m_url.group(1)
-
-            m_org = re.search(r'class="[^"]*cpname[^"]*"[^>]*>(.*?)</', row, re.S | re.I)
-            m_title = re.search(r'href="' + re.escape(job_url) + r'"[^>]*>(.*?)</a>', row, re.S | re.I)
-            row_text = _clean_text(row)
-            org = _clean_text(m_org.group(1)) if m_org else ""
-            title = _clean_text(m_title.group(1)) if m_title else ""
-
-            if not org:
-                m_hosp = re.search(r"(?:\([^)]+\))?[가-힣A-Za-z0-9\s]{2,20}(?:종합병원|의료원|병원)", row_text)
-                org = m_hosp.group(0).strip() if m_hosp else ""
-            if not title or not org:
-                continue
-
-            tier = _classify_aggregator_org(org, title, row_text)
-            if not tier:
-                continue
-
-            region, place = _extract_region(row_text)
-            deadline = _parse_mmdd_deadline(row_text)
-            closed = "마감" in row_text and "채용시" not in row_text and "상시" not in row_text
-            jobs.append(
-                RawJob(
-                    title=title,
-                    url=job_url,
-                    deadline=deadline,
-                    note="인크루트 수집",
-                    closed=closed,
-                    extra_text=f"{org} {row_text}",
-                    org_override=org,
-                    tier_override=tier,
-                    region_override=region,
-                    place_override=place,
-                )
+    for kw, pages in query_pages:
+        for page in pages:
+            url = (
+                "https://search.incruit.com/list/search.asp?col=job&psize=60&sortfield=reg"
+                + f"&page={page}&kw=" + urllib.parse.quote(kw)
             )
+            try:
+                resp = fetch(url, timeout=14, retries=1)
+            except Exception:
+                continue
+
+            rows = re.findall(r'<ul[^>]+class="[^"]*c_row[^"]*"[^>]*>.*?</ul>', resp.text, re.S | re.I)
+            if not rows:
+                for m in re.finditer(r'https?://job\.incruit\.com/jobdb_info/jobpost\.asp\?job=(\d+)', resp.text):
+                    s = max(0, m.start() - 500)
+                    e = min(len(resp.text), m.end() + 700)
+                    rows.append(resp.text[s:e])
+
+            for row in rows:
+                m_url = re.search(r'(https?://job\.incruit\.com/jobdb_info/jobpost\.asp\?job=(\d+))', row)
+                if not m_url:
+                    continue
+                jid = m_url.group(2)
+                if jid in seen_ids:
+                    continue
+                seen_ids.add(jid)
+                job_url = m_url.group(1)
+
+                m_org = re.search(r'class="[^"]*cpname[^"]*"[^>]*>(.*?)</', row, re.S | re.I)
+                m_title = re.search(r'href="' + re.escape(job_url) + r'"[^>]*>(.*?)</a>', row, re.S | re.I)
+                row_text = _clean_text(row)
+                org = _clean_text(m_org.group(1)) if m_org else ""
+                title = _clean_text(m_title.group(1)) if m_title else ""
+
+                if not org:
+                    m_hosp = re.search(r"(?:\([^)]+\))?[가-힣A-Za-z0-9\s]{2,20}(?:종합병원|의료원|병원)", row_text)
+                    org = m_hosp.group(0).strip() if m_hosp else ""
+                if not title or not org:
+                    continue
+
+                tier = _classify_aggregator_org(org, title, row_text)
+                if not tier:
+                    continue
+
+                region, place = _extract_region(row_text)
+                deadline = _parse_mmdd_deadline(row_text)
+                note = "인크루트 수집"
+                if not deadline and ("채용시" in row_text or "상시" in row_text):
+                    deadline = "2099-12-31"
+                    note = "인크루트 수집 · 채용시 마감"
+                closed = "마감" in row_text and "채용시" not in row_text and "상시" not in row_text
+                jobs.append(
+                    RawJob(
+                        title=title,
+                        url=job_url,
+                        deadline=deadline,
+                        note=note,
+                        closed=closed,
+                        extra_text=f"{org} {row_text}",
+                        org_override=org,
+                        tier_override=tier,
+                        region_override=region,
+                        place_override=place,
+                    )
+                )
     return jobs
+
+
+# ---------------------------------------------------------------------------
+# 12. Detail Page Deadline Enricher (resolves '공고 확인' -> exact YYYY-MM-DD)
+# ---------------------------------------------------------------------------
+def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool]:
+    """Fetch a single job detail page and return (deadline_ymd, note_hint, is_closed)."""
+    if not url or not url.startswith("http"):
+        return None, None, False
+    try:
+        resp = fetch(url, timeout=10, retries=0)
+    except Exception:
+        return None, None, False
+
+    raw = resp.text
+    # 1. Schema.org JSON-LD validThrough (JobKorea & Incruit detail pages!)
+    m_vt = re.search(r'"validThrough"\s*:\s*"(20\d{2}-\d{2}-\d{2})', raw)
+    if m_vt:
+        dl = m_vt.group(1)
+        if dl >= "2090-01-01":
+            return "2099-12-31", "채용시 마감", False
+        return dl, None, False
+
+    clean = _clean_text(raw)
+    # 2. Explicit 마감일 / 접수기간 date extraction
+    m_dl = re.search(r"(?:마감일|접수마감|지원마감|모집마감)\s*[:：]?\s*(20\d{2}[.\-/년]\s*\d{1,2}[.\-/월]\s*\d{1,2})", clean)
+    if m_dl:
+        dl = parse_date_str(m_dl.group(1))
+        if dl:
+            return dl, None, False
+
+    m_range = re.search(r"(?:접수기간|모집기간|지원기간)\s*[:：]?.{0,40}?(20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}).{0,25}?~\s*(20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2})", clean)
+    if m_range:
+        dl = parse_date_str(m_range.group(2))
+        if dl:
+            return dl, None, False
+
+    # 3. Ongoing / until-filled markers
+    if re.search(r"채용\s*시\s*마감|채용\s*시\s*까지|상시\s*채용|수시\s*모집", clean):
+        return "2099-12-31", "채용시 마감", False
+
+    # 4. Closed marker
+    if re.search(r"접수가\s*마감되었|마감된\s*공고|채용이\s*마감", clean):
+        return None, None, True
+
+    return None, None, False
 
 
 ADAPTERS = {
     "recruiter": scrape_recruiter,
     "ninehire": scrape_ninehire,
+    "yumc": scrape_yumc,
     "cmc": scrape_cmc,
     "hallym": scrape_hallym,
     "smc": scrape_smc,

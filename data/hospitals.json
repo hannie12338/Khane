@@ -421,9 +421,9 @@
     },
     {
       "id": "yumc",
-      "adapter": "generic_html",
-      "list_url": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=20",
-      "site_url": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=20",
+      "adapter": "yumc",
+      "list_url": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
+      "site_url": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
       "default_hospital": "영남대학교병원",
       "hospitals": [
         {"name": "영남대학교병원", "tier": "상급종합", "region": "대구", "place": "대구 남구", "match": []}
