@@ -51,10 +51,23 @@ def _parse_mmdd_deadline(text: str) -> Optional[str]:
     return None
 
 
-_EXCLUDE_ALWAYS = ("치과", "한의원", "한방", "동물", "수의", "안경", "약국", "어린이집", "요양원", "성형외과", "피부과", "안과")
+_EXCLUDE_ALWAYS = (
+    "치과", "한의원", "한방", "동물", "수의", "안경", "약국", "어린이집", "요양원",
+    "성형외과", "피부과", "안과", "요양병원", "노인병원", "노인전문",
+    "주식회사", "(주)", "㈜", "유한회사", "파견", "아웃소싱", "헤드헌팅", "채용대행", "커리어",
+)
+_EXCLUDE_SALES_TITLE = ("영업", "솔루션", "세일즈", "국내영업", "해외영업", "마케팅")
+_UNIV_KEYWORDS = (
+    "대학교의료원", "대학의료원", "대학교병원", "대학병원", "가톨릭학원",
+    "서울성모병원", "여의도성모병원", "의정부성모병원", "부천성모병원", "은평성모병원",
+    "인천성모병원", "성빈센트병원", "대전성모병원", "국제성모병원",
+    "세브란스", "삼성서울병원", "강북삼성병원", "서울아산병원", "강릉아산병원",
+    "분당차병원", "강남차병원", "일산차병원", "구미차병원",
+)
 _CLINIC_ALLOW = (
     "의원", "클리닉", "정형외과", "신경외과", "통증의학", "마취통증", "내과",
-    "영상의학", "검진", "재활", "산부인과", "유방", "척추", "관절", "병원",
+    "영상의학", "검진", "한국의학연구소", "메디피움", "재활", "산부인과",
+    "유방", "척추", "관절", "어린이병원",
 )
 
 
@@ -103,7 +116,6 @@ def _extract_salary_from_jsonld(raw_html: str) -> Tuple[str, int]:
         if 2000 <= lo_m <= 12000:
             hi_m = hi_m if (lo_m <= hi_m <= 12000) else lo_m
             est = (lo_m + hi_m) // 2
-            # JobKorea often encodes exact salary as e.g. 43000000..43010000
             lbl = f"연봉 {lo_m:,}~{hi_m:,}만" if hi_m > lo_m + 50 else f"연봉 {lo_m:,}만"
             return lbl, est
     elif unit == "MONTH":
@@ -125,20 +137,23 @@ def _classify_aggregator_org(org: str, title: str, extra: str) -> Optional[str]:
     combined = f"{org} {title}"
     org_clean = org.strip()
 
-    # 1. Always exclude non-radiographer facilities (dental, oriental, vet, optical, etc.)
-    if any(b in org_clean for b in _EXCLUDE_ALWAYS):
+    # 1. Exclude non-radiographer / sales / agency / nursing-home facilities
+    if any(b in org_clean for b in _EXCLUDE_ALWAYS) or any(s in title for s in _EXCLUDE_SALES_TITLE):
+        return None
+    if any(b in title for b in ("요양병원", "노인병원", "한방병원", "치과병원", "치과의원")):
         return None
 
-    # 2. University / Public / General Hospitals (priority tiers)
-    if any(k in org_clean for k in ("대학교의료원", "대학의료원", "대학교병원", "대학병원")):
+    # 2. University hospitals (keeps university hospitals out of '의원·로컬' & enables direct-portal dedup!)
+    if any(k in org_clean or k in title for k in _UNIV_KEYWORDS):
         return "2차대학"
+
+    # 3. Public / Regional Medical Centers / Veterans Hospitals
     if any(pub in combined for pub in rules.get("public_keywords", [])):
         return "공공·의료원"
 
-    is_excluded_from_general = any(bad in org_clean for bad in rules.get("exclude_facility_keywords", [])) or any(
-        bad in title for bad in ("요양병원", "노인병원", "한방병원", "의원", "클리닉")
-    )
-    if not is_excluded_from_general:
+    # 4. General Hospitals (종합병원) — check BEFORE '의원·로컬' so general hospitals never leak into clinics
+    is_clinic_explicit = any(bad in org_clean for bad in ("의원", "클리닉"))
+    if not is_clinic_explicit:
         if "종합병원" in combined or "종합병원" in extra:
             return "일반종합"
         if any(wl and (wl in org_clean or wl in title) for wl in rules.get("general_hospital_whitelist", [])):
@@ -146,7 +161,7 @@ def _classify_aggregator_org(org: str, title: str, extra: str) -> Optional[str]:
         if any(k in org_clean for k in ("의료법인", "의료재단", "학교법인")) and "병원" in org_clean:
             return "일반종합"
 
-    # 3. Remaining radiographer-hiring clinics & local hospitals -> '의원·로컬' (non-alert benchmark tier)
+    # 5. Genuine Clinics & Local Specialty Hospitals -> '의원·로컬' (non-alert benchmark tier)
     if any(k in org_clean or k in title for k in _CLINIC_ALLOW):
         return "의원·로컬"
     return None

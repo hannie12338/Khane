@@ -363,6 +363,7 @@
     {
       "id": "gnah",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/list.do?mCode=MN122",
       "site_url": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/list.do?mCode=MN122",
       "default_hospital": "강릉아산병원",
@@ -423,6 +424,7 @@
     {
       "id": "yumc",
       "adapter": "yumc",
+      "geo_restricted_kr": true,
       "list_url": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
       "site_url": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
       "default_hospital": "영남대학교병원",
@@ -433,6 +435,7 @@
     {
       "id": "damc",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://www.damc.or.kr/05/03_2017.php",
       "site_url": "https://www.damc.or.kr/05/03_2017.php",
       "default_hospital": "동아대학교병원",
@@ -443,6 +446,7 @@
     {
       "id": "uuh",
       "adapter": "uuh",
+      "geo_restricted_kr": true,
       "list_url": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
       "site_url": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
       "default_hospital": "울산대학교병원",
@@ -453,6 +457,7 @@
     {
       "id": "smc_cw",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://smc.skku.edu/recruit/main/main.do?mId=1",
       "site_url": "https://smc.skku.edu/recruit/main/main.do?mId=1",
       "default_hospital": "성균관대학교 삼성창원병원",
@@ -468,7 +473,9 @@
       "default_hospital": "분당차병원",
       "hospitals": [
         {"name": "분당차병원", "tier": "2차대학", "region": "경기", "place": "경기 성남시", "match": ["분당차"]},
-        {"name": "강남차병원", "tier": "2차대학", "region": "서울", "place": "서울 강남구", "match": ["강남차"]}
+        {"name": "강남차병원", "tier": "2차대학", "region": "서울", "place": "서울 강남구", "match": ["강남차"]},
+        {"name": "일산차병원", "tier": "2차대학", "region": "경기", "place": "경기 고양시", "match": ["일산차"]},
+        {"name": "구미차병원", "tier": "2차대학", "region": "경북", "place": "경북 구미시", "match": ["구미차"]}
       ]
     },
     {

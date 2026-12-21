@@ -44,7 +44,11 @@ MAX_WORKERS = int(os.environ.get("TRACKER_WORKERS", "12"))
 
 def _norm_org(name: str) -> str:
     s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+", "", name)
-    s = re.sub(r"의료법인|학교법인|사회복지법인|재단법인|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도", "", s)
+    s = re.sub(
+        r"의료법인|학교법인|사회복지법인|재단법인|가톨릭학원|가톨릭대학교|가톨릭대|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도",
+        "",
+        s,
+    )
     s = s.replace("국민건강보험공단", "국민건강보험")
     s = s.replace("대학교의과대학부속", "대").replace("대학교병원", "대병원").replace("대학교의료원", "대병원").replace("대학의료원", "대병원")
     return s
@@ -233,6 +237,14 @@ def _run_scan_locked(
     seen_in_run = set()
     direct_job_sigs: set = set()  # (norm_org, norm_title_key) or (norm_org, dept, deadline)
 
+    prev_docs = load_json(DOCS_JOBS_PATH, {})
+    prev_jobs_by_org: Dict[str, List[Dict[str, Any]]] = {}
+    for pj in prev_docs.get("jobs") or []:
+        if isinstance(pj, dict) and not pj.get("closed"):
+            prev_jobs_by_org.setdefault(pj.get("org") or "", []).append(pj)
+    is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
+    geo_carried_jobs: List[Dict[str, Any]] = []
+
     # Phase 1: Collect portal health & candidate radiographer jobs (direct portals first, then aggregators)
     for portal in ordered_portals:
         pid = portal["id"]
@@ -244,6 +256,25 @@ def _run_scan_locked(
         prev_h = portal_health.get(pid, {"consecutive_failures": 0, "alerted": False, "last_ok": ""})
 
         if err:
+            # Korean hospitals that firewall overseas US GitHub Actions runners -> mark kr_only & carry over prior jobs
+            if is_github_actions and portal.get("geo_restricted_kr"):
+                portal_health[pid] = {
+                    "status": "kr_only",
+                    "consecutive_failures": 0,
+                    "alerted": False,
+                    "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
+                    "last_checked": now_str,
+                    "last_ok": prev_h.get("last_ok", ""),
+                    "total_scanned": 0,
+                    "elapsed_sec": elapsed,
+                }
+                for h in portal["hospitals"]:
+                    for pj in prev_jobs_by_org.get(h["name"], []):
+                        lf = days_left(pj.get("deadline") or "")
+                        if lf is None or lf >= 0:
+                            geo_carried_jobs.append(dict(pj))
+                continue
+
             fails = int(prev_h.get("consecutive_failures", 0)) + 1
             alerted = bool(prev_h.get("alerted", False))
             if fails >= fail_threshold and not alerted:
@@ -479,6 +510,15 @@ def _run_scan_locked(
             "last_seen": now_str,
         }
 
+    # Merge carried-over open jobs from KR-only portals during GitHub Actions runs
+    if geo_carried_jobs:
+        existing_ids = {j["id"] for j in all_rad_jobs}
+        for cj in geo_carried_jobs:
+            if cj.get("id") not in existing_ids:
+                all_rad_jobs.append(cj)
+                existing_ids.add(cj["id"])
+                portal_rad_by_hosp[cj["org"]] = portal_rad_by_hosp.get(cj["org"], 0) + 1
+
     def _history_summary(h_name: str) -> Dict[str, Any]:
         entries = history.get(h_name) or []
         if not entries:
@@ -585,7 +625,7 @@ def _run_scan_locked(
 
     active_statuses = [h for h in hospital_statuses if h["active"]]
     total_active = len(active_statuses)
-    ok_hospitals = sum(1 for h in active_statuses if h["status"] == "ok")
+    ok_hospitals = sum(1 for h in active_statuses if h["status"] in ("ok", "kr_only"))
     warn_hospitals = sum(1 for h in active_statuses if h["status"] == "warning")
     err_hospitals = sum(1 for h in active_statuses if h["status"] == "error")
 

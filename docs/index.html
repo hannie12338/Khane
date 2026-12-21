@@ -1733,12 +1733,13 @@ function renderHospitals(){
   });
 
   $("hgrid").innerHTML = list.map(h => {
-    const isErr = h.status === "error", isWarn = h.status === "warning", isPaused = h.status === "paused", hasJobs = h.open_rad_jobs > 0;
+    const isErr = h.status === "error", isWarn = h.status === "warning", isKr = h.status === "kr_only", isPaused = h.status === "paused", hasJobs = h.open_rad_jobs > 0;
     const isManuallyOff = disabledSet.has(h.name);
     const tm = tierMeta(h.tier);
-    const cls = isErr ? "is-err" : isWarn ? "is-warn" : isPaused ? "is-paused" : hasJobs ? "has-jobs" : "";
-    const dotCls = isErr ? "err" : isWarn ? "amber" : isPaused ? "muted" : "ok";
+    const cls = isErr ? "is-err" : (isWarn || isKr) ? "is-warn" : isPaused ? "is-paused" : hasJobs ? "has-jobs" : "";
+    const dotCls = isErr ? "err" : (isWarn || isKr) ? "amber" : isPaused ? "muted" : "ok";
     const statusText = isErr ? `오류 (연속 ${h.consecutive_failures}회)`
+      : isKr ? "국내 전용 · Mac 앱에서 직접 수집"
       : isWarn ? "목록 미수집 (직접 확인)"
       : isPaused ? (isManuallyOff ? "개별 제외됨" : "설정 범위 외")
       : `정상 · 전체 ${h.total_scanned}건 확인`;
