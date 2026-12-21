@@ -3093,10 +3093,10 @@
       "elapsed_sec": 5.48
     },
     "snuh": {
-      "status": "error",
-      "consecutive_failures": 3,
-      "alerted": true,
-      "last_error": "URLError: <urlopen error timed out>",
+      "status": "ok",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "",
       "last_checked": "2026-12-21 20:28",
       "last_ok": "2026-12-21 17:48",
       "total_scanned": 0,

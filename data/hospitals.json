@@ -295,6 +295,7 @@
     {
       "id": "snuh",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://recruit.snuh.org/joining/recruit/list.do",
       "site_url": "https://recruit.snuh.org/joining/recruit/list.do",
       "default_hospital": "서울대학교병원",
