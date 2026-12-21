@@ -57,6 +57,7 @@ def save_json(path: Path, data: Any) -> None:
 def _norm_org(name: str) -> str:
     s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+", "", name)
     s = re.sub(r"의료법인|학교법인|사회복지법인|재단법인|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도", "", s)
+    s = s.replace("국민건강보험공단", "국민건강보험")
     s = s.replace("대학교의과대학부속", "대").replace("대학교병원", "대병원").replace("대학교의료원", "대병원").replace("대학의료원", "대병원")
     return s
 
@@ -277,6 +278,10 @@ def _run_scan_locked(
                 continue
             hosp = attribute_hospital(portal, raw)
             org_name = raw.org_override or hosp["name"]
+            if is_agg and org_name in ("근로복지공단", "한국보훈복지의료공단"):
+                m_br = re.search(r"([가-힣]{2,6}(?:보훈)?병원)", raw.title)
+                if m_br and m_br.group(1) not in org_name:
+                    org_name = f"{org_name} {m_br.group(1)}"
             tier_val = raw.tier_override or hosp["tier"]
             region_val = raw.region_override or hosp["region"]
             place_val = raw.place_override or hosp["place"]
@@ -373,9 +378,12 @@ def _run_scan_locked(
                 or (j["deadline"] and sig_dept_dl in direct_job_sigs)
                 or (norm_org, j["dept"], "*") in direct_job_sigs
                 or sig_exact in agg_seen_sigs
+                or (j["deadline"] and sig_dept_dl in agg_seen_sigs)
             ):
                 continue
             agg_seen_sigs.add(sig_exact)
+            if j["deadline"]:
+                agg_seen_sigs.add(sig_dept_dl)
 
         count_key = j["_hosp_count_key"]
         pid = j["_portal_id"]

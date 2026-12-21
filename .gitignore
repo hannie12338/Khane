@@ -1,5 +1,6 @@
 # Local secrets & logs (never commit Telegram tokens to Git!)
 data/secrets.json
+data/.tracker.lock
 data/*.log
 *.log
 __pycache__/
