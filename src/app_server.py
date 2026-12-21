@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
 from src.config import load_secrets, load_settings, save_secrets, save_settings
 from src.http_client import fetch
 from src.notifier import TelegramNotifier
-from src.storage import load_bookmarks, load_json, save_bookmarks
+from src.storage import load_bookmarks, load_intel, load_json, save_bookmarks
 from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, run_scan
 
 APP_UI_PATH = ROOT / "docs" / "index.html"
@@ -331,6 +331,7 @@ class AppHandler(BaseHTTPRequestHandler):
                     "docs": docs,
                     "settings": load_settings(),
                     "bookmarks": load_bookmarks(),
+                    "intel": load_intel(),
                     "telegram": {
                         "configured": bool(tok and secrets.get("telegram_chat_id")),
                         "token_masked": masked,

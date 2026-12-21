@@ -9,6 +9,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parent.parent
 BOOKMARKS_PATH = ROOT / "data" / "bookmarks.json"
 HISTORY_PATH = ROOT / "data" / "history.json"
+INTEL_PATH = ROOT / "data" / "hospital_intel.json"
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -41,3 +42,8 @@ def load_bookmarks() -> Dict[str, Dict[str, Any]]:
 def save_bookmarks(data: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     save_json(BOOKMARKS_PATH, data)
     return data
+
+
+def load_intel() -> Dict[str, Any]:
+    data = load_json(INTEL_PATH, {"hospitals": {}, "general": [], "stats": {"hospitals": 0, "total_items": 0, "general_cards": 0}})
+    return data if isinstance(data, dict) else {"hospitals": {}, "general": [], "stats": {}}

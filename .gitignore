@@ -1,5 +1,6 @@
-# Local secrets & logs (never commit Telegram tokens to Git!)
+# Local secrets, private chat intel & logs (never commit to Public Git!)
 data/secrets.json
+data/hospital_intel.json
 data/.tracker.lock
 data/*.log
 *.log

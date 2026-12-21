@@ -451,6 +451,87 @@
   }
   .hcard-foot a{font-size:12.5px;color:var(--muted);text-decoration:none;font-weight:600}
   .hcard-foot a:hover{color:var(--accent)}
+  .hcard-foot-acts{display:flex;align-items:center;gap:6px}
+
+  /* Hospital Intel Pills, Directory & Slide-Over Drawer */
+  .intel-pill{
+    display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+    font-size:11px;font-weight:650;padding:1.5px 7px;border-radius:999px;
+    border:1px solid var(--t3-line);background:var(--t3-pill);color:var(--t3);
+    transition:all .12s;
+  }
+  .intel-pill:hover{background:var(--t3);color:#fff;border-color:var(--t3)}
+  .btn.intel-btn{border-color:var(--t3-line);background:var(--t3-pill);color:var(--t3);font-weight:600}
+  .btn.intel-btn:hover{background:var(--t3);color:#fff;border-color:var(--t3)}
+
+  .intel-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--t3);
+    border-radius:var(--r-lg);padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+    font-size:12.5px;color:var(--ink-2);
+  }
+  .intel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .icard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:15px 17px;display:flex;flex-direction:column;gap:8px;cursor:pointer;
+    box-shadow:var(--shadow-card);transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  }
+  .icard:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover);border-color:var(--t3-line)}
+  .icard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .icard h3{margin:0;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .icard-sum{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin:0}
+  .icard-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+  .icat-tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--surface-2);color:var(--ink-2)}
+  .gcard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:16px 18px;box-shadow:var(--shadow-card);
+  }
+  .gcard h3{margin:6px 0 8px;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .gcard ul{margin:0;padding-left:18px}
+  .gcard li{font-size:13px;color:var(--ink-2);margin:4px 0;line-height:1.5}
+
+  .sheet-backdrop{
+    position:fixed;inset:0;z-index:100;background:rgba(15,23,42,0.42);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    display:flex;justify-content:flex-end;
+  }
+  .sheet{
+    width:min(540px, 100vw);height:100%;background:var(--card);
+    border-left:1px solid var(--line-strong);box-shadow:var(--shadow-pop);
+    display:flex;flex-direction:column;overflow:hidden;
+  }
+  .sheet-head{
+    padding:18px 20px 14px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+    background:var(--surface-subtle);
+  }
+  .sheet-head h2{margin:0;font-size:17px;font-weight:750;letter-spacing:-0.02em}
+  .sheet-close{
+    width:30px;height:30px;border-radius:8px;border:1px solid var(--line-strong);
+    background:var(--card);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .sheet-close:hover{background:var(--surface-2)}
+  .sheet-body{flex:1;overflow-y:auto;padding:16px 20px 28px}
+  .sheet-sum{
+    background:var(--t3-bg);border:1px solid var(--t3-line);border-left:3px solid var(--t3);
+    border-radius:var(--r-md);padding:11px 13px;font-size:13px;color:var(--ink);line-height:1.52;margin-bottom:14px;
+  }
+  .sheet-sec{margin-bottom:16px}
+  .sheet-sec-title{
+    font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 8px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .sheet-item{
+    background:var(--surface-subtle);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:10px 12px;margin-bottom:7px;font-size:13px;color:var(--ink);line-height:1.52;
+  }
+  .sheet-item-meta{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:11.5px;color:var(--faint)}
+  .sheet-tag{padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);font-weight:600}
+  .sheet-foot{
+    padding:12px 20px;border-top:1px solid var(--line);background:var(--surface-subtle);
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
 
   /* Settings */
   .pref-section{margin-bottom:26px}
@@ -563,6 +644,7 @@
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
       <button type="button" role="tab" id="tHosp" aria-selected="false">병원 현황 <span class="badge" id="bHosp">0</span></button>
+      <button type="button" role="tab" id="tIntel" aria-selected="false" class="local-only">병원 인텔 <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
     </div>
@@ -687,6 +769,49 @@
     </div>
     <div class="hgrid" id="hgrid"></div>
     <div class="empty" id="emptyHosp" hidden>조건에 맞는 병원이 없습니다.</div>
+  </section>
+
+  <!-- TAB 2.5: HOSPITAL INTEL (LOCAL APP ONLY) -->
+  <section id="pIntel" hidden class="local-only">
+    <div class="intel-banner">
+      <div><strong>방사선사 채팅방 취업 인텔 (로컬 전용)</strong> · 닉네임·개인정보 익명화 완료 · GitHub 공개 저장소 업로드 차단</div>
+      <div class="seg" role="group" id="intelModeSeg">
+        <button type="button" data-imode="hosp" aria-pressed="true">병원별 인텔</button>
+        <button type="button" data-imode="general" aria-pressed="false">공통 취준 가이드</button>
+      </div>
+    </div>
+
+    <div id="intelHospPane">
+      <div class="controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="iq" placeholder="병원명, 연봉, 면접 질문, 스펙 키워드 검색">
+        </div>
+        <select id="ifTier">
+          <option value="">전체 등급</option>
+          <option value="상급종합">상급종합병원</option>
+          <option value="2차대학">2차 대학병원</option>
+          <option value="공공·의료원">공공·의료원·보훈</option>
+          <option value="일반종합">일반 종합병원</option>
+        </select>
+        <select id="ifCat">
+          <option value="">전체 항목</option>
+          <option value="salary">연봉·복지 있음</option>
+          <option value="interview">면접·기출 있음</option>
+          <option value="spec">합격 스펙 있음</option>
+          <option value="conversion">정규직 전환 있음</option>
+          <option value="culture">분위기·당직 있음</option>
+          <option value="tips">채용 팁 있음</option>
+        </select>
+      </div>
+      <div class="intel-grid" id="intelGrid"></div>
+      <div class="empty" id="emptyIntel" hidden>조건에 맞는 병원 인텔이 없습니다.</div>
+    </div>
+
+    <div id="intelGenPane" hidden>
+      <div class="chips" id="genCatChips"></div>
+      <div class="intel-grid" id="genGrid"></div>
+    </div>
   </section>
 
   <!-- TAB 3: SETTINGS (LOCAL APP ONLY) -->
@@ -985,6 +1110,23 @@
   </section>
 </main>
 
+<div class="sheet-backdrop" id="intelModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">-</h2>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap" id="sheetSub"></div>
+      </div>
+      <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="닫기">&times;</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot">
+      <span style="font-size:11.5px;color:var(--faint)">채팅방 익명 수집 · 참고용 정보</span>
+      <div style="display:flex;gap:8px" id="sheetFootActs"></div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"><span class="dot" id="toastDot"></span><span id="toastMsg"></span></div>
 
 <script>
@@ -996,10 +1138,22 @@ const STAGES = ["", "관심", "지원예정", "지원완료", "서류합격", "�
 const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원"};
 
 let LOCAL_MODE = false;
-let APP = { docs:{jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, all_hospitals:[] };
+let APP = { docs:{jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, intel:{hospitals:{},general:[],stats:{}}, all_hospitals:[] };
 let DEPT = "";
 let STAR_ONLY = false;
 let OPEN_DRAWER_ID = null;
+let INTEL_MODE = "hosp";
+let GEN_CAT = "";
+let SHEET_HOSP = "";
+let SHEET_CAT = "";
+const INTEL_CATS = [
+  ["salary", "연봉·복지"],
+  ["interview", "면접·전형"],
+  ["spec", "합격 스펙"],
+  ["conversion", "전환·계약"],
+  ["culture", "분위기·당직"],
+  ["tips", "채용 팁"],
+];
 let selRegions = new Set();
 let selDepts = new Set();
 let pollTimer = null;
@@ -1080,12 +1234,144 @@ function setStatusBox(id, msg, kind=""){
 }
 
 function setTab(name){
-  const map = {jobs:["tJobs","pJobs"], hosp:["tHosp","pHosp"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  const map = {jobs:["tJobs","pJobs"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
   Object.entries(map).forEach(([k,[t,p]]) => {
     if (!$(t) || !$(p)) return;
     $(t).setAttribute("aria-selected", String(k===name));
     $(p).hidden = k !== name;
   });
+}
+
+function normOrgKey(s){
+  return String(s||"").replace(/\([^)]*\)|\[[^\]]*\]|\s+/g,"")
+    .replace(/의료법인|학교법인|사회복지법인|재단법인|국립|서울특별시|부산광역시|인천광역시/g,"")
+    .replace("대학교의과대학부속","대").replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
+}
+
+function findHospitalIntel(orgName){
+  const map = APP.intel?.hospitals || {};
+  if (map[orgName]) return { name: orgName, data: map[orgName] };
+  const target = normOrgKey(orgName);
+  if (!target) return null;
+  for (const [k, v] of Object.entries(map)){
+    if (normOrgKey(k) === target) return { name: k, data: v };
+  }
+  return null;
+}
+
+function openIntelSheet(orgName, initialCat=""){
+  const found = findHospitalIntel(orgName);
+  if (!found){ toast("해당 병원의 수집된 인텔이 아직 없습니다."); return; }
+  SHEET_HOSP = found.name;
+  SHEET_CAT = initialCat;
+  renderIntelSheet();
+  $("intelModal").hidden = false;
+}
+
+function renderIntelSheet(){
+  const found = findHospitalIntel(SHEET_HOSP);
+  if (!found) return;
+  const h = found.data;
+  const tm = tierMeta(h.tier);
+  $("sheetTitle").textContent = found.name;
+  $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
+    (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
+    `<span style="font-size:12px;color:var(--faint)">총 ${h.total_items||0}건 · 최신 ${esc(h.latest_date||"-")}</span>`;
+
+  const catChips = [["","전체",h.total_items||0], ...INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0)];
+  let html = h.summary ? `<div class="sheet-sum">${esc(h.summary)}</div>` : "";
+  html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
+    `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
+  ).join("")}</div>`;
+
+  INTEL_CATS.forEach(([k, label]) => {
+    if (SHEET_CAT && SHEET_CAT !== k) return;
+    const items = h[k] || [];
+    if (!items.length) return;
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${label} <span style="color:var(--faint);font-weight:500">(${items.length})</span></h3>`;
+    items.forEach(it => {
+      html += `<div class="sheet-item">${esc(it.text)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(it.date||"")}</span></div></div>`;
+    });
+    html += `</div>`;
+  });
+  $("sheetBody").innerHTML = html;
+  $("sheetBody").querySelectorAll("[data-scat]").forEach(b => b.addEventListener("click", () => {
+    SHEET_CAT = b.dataset.scat; renderIntelSheet();
+  }));
+
+  const hospMeta = (APP.docs.hospitals || []).find(x => normOrgKey(x.name) === normOrgKey(found.name));
+  const openCnt = (APP.docs.jobs || []).filter(j => dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)).length;
+  $("sheetFootActs").innerHTML =
+    (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
+    (hospMeta?.site ? `<a class="btn sm" style="text-decoration:none" href="${esc(hospMeta.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
+  const btnJobs = $("btnSheetJobs");
+  if (btnJobs) btnJobs.addEventListener("click", () => {
+    $("intelModal").hidden = true;
+    setTab("jobs");
+    $("q").value = found.name.replace(/대학교병원|병원/g, "").slice(0, 6);
+    renderJobs();
+  });
+}
+
+function renderIntelTab(){
+  if (!LOCAL_MODE) return;
+  const hmap = APP.intel?.hospitals || {};
+  const totalHosps = Object.keys(hmap).length;
+  $("bIntel").textContent = totalHosps;
+
+  $("intelHospPane").hidden = INTEL_MODE !== "hosp";
+  $("intelGenPane").hidden = INTEL_MODE !== "general";
+
+  if (INTEL_MODE === "hosp"){
+    const q = ($("iq")?.value || "").trim().toLowerCase();
+    const tier = $("ifTier")?.value || "";
+    const cat = $("ifCat")?.value || "";
+    let list = Object.entries(hmap).map(([name, d]) => ({ name, ...d }));
+    list = list.filter(h => {
+      if (tier && h.tier !== tier) return false;
+      if (cat && !(h[cat] && h[cat].length)) return false;
+      if (q){
+        const hay = (h.name + " " + (h.summary||"") + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => x.text).join(" ")).join(" ")).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    list.sort((a,b) => (tierOrder(a.tier) - tierOrder(b.tier)) || ((b.total_items||0) - (a.total_items||0)));
+    $("intelGrid").innerHTML = list.map(h => {
+      const tm = tierMeta(h.tier);
+      const tags = INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("");
+      return `<div class="icard" data-intel-hosp="${esc(h.name)}">
+        <div class="icard-top">
+          <h3>${esc(h.name)}</h3>
+          <span class="intel-pill">인텔 ${h.total_items}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
+          <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")} · 최신 ${esc(h.latest_date||"-")}</span>
+        </div>
+        <p class="icard-sum">${esc(h.summary || "클릭하여 연봉·면접·스펙 인텔을 확인하세요.")}</p>
+        <div class="icard-tags">${tags}</div>
+      </div>`;
+    }).join("");
+    $("intelGrid").querySelectorAll("[data-intel-hosp]").forEach(el => el.addEventListener("click", () => openIntelSheet(el.dataset.intelHosp)));
+    $("emptyIntel").hidden = list.length > 0;
+  } else {
+    const gens = APP.intel?.general || [];
+    const cats = [...new Set(gens.map(g => g.category))];
+    $("genCatChips").innerHTML = [["","전체",gens.length], ...cats.map(c => [c, c, gens.filter(g => g.category === c).length])].map(([v,l,n]) =>
+      `<button type="button" class="chip" data-gc="${esc(v)}" aria-pressed="${GEN_CAT===v}">${esc(l)}<span class="n">${n}</span></button>`
+    ).join("");
+    $("genCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { GEN_CAT = b.dataset.gc; renderIntelTab(); }));
+    const shown = GEN_CAT ? gens.filter(g => g.category === GEN_CAT) : gens;
+    $("genGrid").innerHTML = shown.map(g => `<div class="gcard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
+        <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
+      </div>
+      <h3>${esc(g.title)}</h3>
+      <ul>${(g.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    </div>`).join("");
+  }
 }
 
 function getBookmark(id){ return (APP.bookmarks && APP.bookmarks[id]) || {}; }
@@ -1248,6 +1534,10 @@ function renderJobs(){
     const stagePill = bm.stage
       ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
       : "";
+    const intelMatch = LOCAL_MODE ? findHospitalIntel(j.org) : null;
+    const intelPill = intelMatch
+      ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="채팅방 연봉·면접·스펙 인텔 보기">인텔 ${intelMatch.data.total_items}</button>`
+      : "";
     const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
 
     const canCal = /^20\d{2}-\d{2}-\d{2}$/.test(j.deadline || "") && !isOngoing(j);
@@ -1265,7 +1555,7 @@ function renderJobs(){
           <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표 (마감 D-1 알림)">${starSvg}</button>
           <div>
             <div class="org-name">${esc(j.org)}</div>
-            <div class="org-sub">${tierMicro}${stagePill}</div>
+            <div class="org-sub">${tierMicro}${intelPill}${stagePill}</div>
           </div>
         </div>
       </td>
@@ -1313,7 +1603,8 @@ function renderJobs(){
     const id = btn.dataset.starId;
     const cur = getBookmark(id);
     const nextStar = !cur.starred;
-    await saveBookmark(id, { starred: nextStar, stage: nextStar && !cur.stage ? "관심" : cur.stage });
+    const nextStage = nextStar ? (cur.stage || "관심") : (cur.stage === "관심" ? "" : (cur.stage || ""));
+    await saveBookmark(id, { starred: nextStar, stage: nextStage });
     toast(nextStar ? "관심 공고에 추가했습니다 (마감 D-1 알림 대상)" : "관심 공고에서 해제했습니다.");
   }));
   $("rows").querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
@@ -1336,6 +1627,9 @@ function renderJobs(){
   $("rows").querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
     const job = jobById[btn.dataset.calId];
     if (job) addJobToCalendar(job);
+  }));
+  $("rows").querySelectorAll("[data-intel-hosp]").forEach(btn => btn.addEventListener("click", () => {
+    openIntelSheet(btn.dataset.intelHosp);
   }));
 }
 
@@ -1383,6 +1677,10 @@ function renderHospitals(){
     const toggleBtn = LOCAL_MODE
       ? `<button type="button" class="btn sm" data-toggle-hosp="${esc(h.name)}">${isManuallyOff ? "감시 재개" : "제외"}</button>`
       : "";
+    const hIntel = LOCAL_MODE ? findHospitalIntel(h.name) : null;
+    const hIntelBtn = hIntel
+      ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">인텔 ${hIntel.data.total_items}</button>`
+      : "";
 
     return `<div class="hcard ${cls}">
       <div class="hcard-body">
@@ -1400,10 +1698,14 @@ function renderHospitals(){
       </div>
       <div class="hcard-foot">
         <a href="${esc(h.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>
-        ${toggleBtn}
+        <div class="hcard-foot-acts">${hIntelBtn}${toggleBtn}</div>
       </div>
     </div>`;
   }).join("");
+
+  $("hgrid").querySelectorAll("[data-intel-hosp]").forEach(btn => btn.addEventListener("click", () => {
+    openIntelSheet(btn.dataset.intelHosp);
+  }));
 
   $("hgrid").querySelectorAll("[data-toggle-hosp]").forEach(btn => {
     btn.addEventListener("click", async () => {
@@ -1572,6 +1874,7 @@ async function refresh(updateForm=false){
   drawDeptChips();
   renderJobs();
   renderHospitals();
+  if (LOCAL_MODE) renderIntelTab();
   if (updateForm && LOCAL_MODE) renderSettingsForm();
 }
 
@@ -1598,8 +1901,18 @@ async function runScanNow(){
 // Navigation & Filters
 $("tJobs").addEventListener("click", () => setTab("jobs"));
 $("tHosp").addEventListener("click", () => setTab("hosp"));
+$("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });
 $("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tGuide").addEventListener("click", () => setTab("guide"));
+$("btnCloseSheet").addEventListener("click", () => { $("intelModal").hidden = true; });
+$("intelModal").addEventListener("click", e => { if (e.target === $("intelModal")) $("intelModal").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("intelModal").hidden = true; });
+document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListener("click", () => {
+  INTEL_MODE = b.dataset.imode;
+  document.querySelectorAll("#intelModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.imode === INTEL_MODE)));
+  renderIntelTab();
+}));
+["iq","ifTier","ifCat"].forEach(id => $(id).addEventListener("input", renderIntelTab));
 $("btnQuickGuide").addEventListener("click", () => setTab("guide"));
 $("cStar").addEventListener("click", () => { setTab("jobs"); STAR_ONLY = !STAR_ONLY; drawDeptChips(); renderJobs(); });
 $("cTg").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
