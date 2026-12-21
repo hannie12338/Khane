@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 12:57",
+  "updated": "2026-12-21 13:10",
   "summary": {
     "total_hospitals": 87,
     "active_hospitals": 87,
@@ -37,6 +37,9 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "MR"
+      ],
       "start": "2026-12-14",
       "deadline": "2026-12-21",
       "closed": false,
@@ -55,6 +58,9 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "일반촬영"
+      ],
       "start": "2026-12-14",
       "deadline": "2026-12-21",
       "closed": false,
@@ -73,6 +79,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-14",
       "deadline": "2026-12-22",
       "closed": false,
@@ -91,6 +98,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-17",
       "deadline": "2026-12-23",
       "closed": false,
@@ -109,6 +117,7 @@
       "dept": "기타",
       "type": "임시직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-16",
       "deadline": "2026-12-23",
       "closed": false,
@@ -127,6 +136,10 @@
       "dept": "혈관조영",
       "type": "채용공고",
       "sub": "경력",
+      "specs": [
+        "혈관조영",
+        "경력"
+      ],
       "start": "2026-12-16",
       "deadline": "2026-12-23",
       "closed": false,
@@ -145,6 +158,9 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "신입",
+      "specs": [
+        "신입"
+      ],
       "start": "2026-12-10",
       "deadline": "2026-12-23",
       "closed": false,
@@ -163,6 +179,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-18",
       "deadline": "2026-12-24",
       "closed": false,
@@ -181,13 +198,14 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-17",
       "deadline": "2026-12-24",
       "closed": false,
       "note": "",
       "url": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
       "site": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
-      "first_seen": "2026-12-21 12:57"
+      "first_seen": "2026-12-21 13:10"
     },
     {
       "id": "a08ed88226d6fcb0",
@@ -199,6 +217,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-12-16",
       "deadline": "2026-12-26",
       "closed": false,
@@ -217,6 +236,9 @@
       "dept": "방사선종양학과",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [
+        "방사선종양"
+      ],
       "start": "2026-12-16",
       "deadline": "2026-12-26",
       "closed": false,
@@ -235,6 +257,9 @@
       "dept": "초음파",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "초음파"
+      ],
       "start": "2026-12-14",
       "deadline": "2026-12-27",
       "closed": false,
@@ -253,6 +278,10 @@
       "dept": "혈관조영",
       "type": "정규직",
       "sub": "",
+      "specs": [
+        "혈관조영",
+        "신입"
+      ],
       "start": "2026-12-17",
       "deadline": "2026-12-28",
       "closed": false,
@@ -271,6 +300,9 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [
+        "신입"
+      ],
       "start": "2026-12-17",
       "deadline": "2026-12-28",
       "closed": false,
@@ -289,13 +321,16 @@
       "dept": "건강검진",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "단시간"
+      ],
       "start": "2026-10-29",
       "deadline": "2027-01-31",
       "closed": false,
       "note": "07:30 마감",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15780",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 12:57"
+      "first_seen": "2026-12-21 13:10"
     },
     {
       "id": "1c4938e29acbc2d2",
@@ -307,6 +342,7 @@
       "dept": "건강검진",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-17",
       "deadline": "2099-12-31",
       "closed": false,
@@ -325,6 +361,7 @@
       "dept": "건강검진",
       "type": "임시직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2099-12-31",
       "closed": false,
@@ -343,6 +380,9 @@
       "dept": "초음파",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [
+        "초음파"
+      ],
       "start": "2026-12-15",
       "deadline": "2026-12-22",
       "closed": false,
@@ -361,13 +401,14 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-10",
       "deadline": "2026-12-23",
       "closed": false,
       "note": "14:00 마감",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15872",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 12:57"
+      "first_seen": "2026-12-21 13:10"
     },
     {
       "id": "6f9d4844edfb1d54",
@@ -379,6 +420,9 @@
       "dept": "초음파",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "초음파"
+      ],
       "start": "2026-12-15",
       "deadline": "2026-12-27",
       "closed": false,
@@ -397,6 +441,11 @@
       "dept": "핵의학과",
       "type": "채용공고",
       "sub": "정규직전환형",
+      "specs": [
+        "핵의학",
+        "신입",
+        "전환형"
+      ],
       "start": "2026-12-17",
       "deadline": "2026-12-27",
       "closed": false,
@@ -415,6 +464,9 @@
       "dept": "혈관조영",
       "type": "정규직",
       "sub": "",
+      "specs": [
+        "혈관조영"
+      ],
       "start": "2026-12-21",
       "deadline": "2026-12-27",
       "closed": false,
@@ -433,6 +485,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-15",
       "deadline": "2026-12-28",
       "closed": false,
@@ -451,6 +504,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-16",
       "deadline": "2026-12-29",
       "closed": false,
@@ -469,6 +523,9 @@
       "dept": "방사선종양학과",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "방사선종양"
+      ],
       "start": "2026-12-16",
       "deadline": "2026-12-29",
       "closed": false,
@@ -487,6 +544,9 @@
       "dept": "초음파",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "초음파"
+      ],
       "start": "2026-12-21",
       "deadline": "2027-01-04",
       "closed": false,
@@ -505,6 +565,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-12-17",
       "deadline": "2026-12-27",
       "closed": false,
@@ -523,6 +584,9 @@
       "dept": "기타",
       "type": "기간제",
       "sub": "",
+      "specs": [
+        "야간·당직"
+      ],
       "start": "2026-12-18",
       "deadline": "2026-12-28",
       "closed": false,
@@ -541,6 +605,7 @@
       "dept": "기타",
       "type": "기간제",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2027-01-04",
       "closed": false,
@@ -559,6 +624,7 @@
       "dept": "기타",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2027-01-04",
       "closed": false,
@@ -577,6 +643,7 @@
       "dept": "기타",
       "type": "기간제",
       "sub": "",
+      "specs": [],
       "start": "2026-08-19",
       "deadline": "2027-01-04",
       "closed": false,
@@ -595,6 +662,9 @@
       "dept": "영상의학과",
       "type": "파트타임",
       "sub": "",
+      "specs": [
+        "단시간"
+      ],
       "start": "2026-12-17",
       "deadline": "2099-12-31",
       "closed": false,
@@ -613,6 +683,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2026-12-29",
       "closed": false,
@@ -631,6 +702,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2026-12-30",
       "closed": false,
@@ -649,6 +721,10 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "신입",
+      "specs": [
+        "신입",
+        "경력"
+      ],
       "start": "2026-12-21",
       "deadline": "2026-12-31",
       "closed": false,
@@ -667,6 +743,9 @@
       "dept": "혈관조영",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "혈관조영"
+      ],
       "start": "2026-12-21",
       "deadline": "2027-01-02",
       "closed": false,
@@ -685,6 +764,9 @@
       "dept": "혈관조영",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "혈관조영"
+      ],
       "start": "2026-12-21",
       "deadline": "2027-01-09",
       "closed": false,
@@ -703,6 +785,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2027-01-14",
       "closed": false,
@@ -721,6 +804,7 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2027-01-15",
       "closed": false,
@@ -739,6 +823,7 @@
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2027-01-15",
       "closed": false,
@@ -757,6 +842,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2027-01-15",
       "closed": false,
@@ -775,6 +861,9 @@
       "dept": "초음파",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "초음파"
+      ],
       "start": "2026-12-21",
       "deadline": "2027-01-17",
       "closed": false,
@@ -793,6 +882,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2027-01-24",
       "closed": false,
@@ -811,6 +901,9 @@
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "경력"
+      ],
       "start": "2026-12-21",
       "deadline": "2099-12-31",
       "closed": false,
@@ -829,6 +922,7 @@
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2099-12-31",
       "closed": false,
@@ -847,6 +941,7 @@
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "2099-12-31",
       "closed": false,
@@ -865,6 +960,7 @@
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-12-21",
       "deadline": "",
       "closed": false,
@@ -883,6 +979,9 @@
       "dept": "핵의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "핵의학"
+      ],
       "start": "2025-05-08",
       "deadline": "2025-05-12",
       "closed": true,
@@ -901,6 +1000,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2025-05-08",
       "deadline": "2025-05-12",
       "closed": true,
@@ -919,6 +1019,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-08-20",
       "deadline": "2026-09-03",
       "closed": true,
@@ -937,6 +1038,10 @@
       "dept": "방사선종양학과",
       "type": "정규직",
       "sub": "",
+      "specs": [
+        "방사선종양",
+        "신입"
+      ],
       "start": "2026-09-11",
       "deadline": "2026-09-15",
       "closed": true,
@@ -955,6 +1060,7 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-09-15",
       "deadline": "2026-09-21",
       "closed": true,
@@ -973,6 +1079,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-09-18",
       "deadline": "2026-09-24",
       "closed": true,
@@ -991,6 +1098,7 @@
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-10-02",
       "deadline": "2026-10-08",
       "closed": true,
@@ -1009,6 +1117,9 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "신입",
+      "specs": [
+        "신입"
+      ],
       "start": "2026-10-16",
       "deadline": "2026-10-22",
       "closed": true,
@@ -1027,6 +1138,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-10-27",
       "deadline": "2026-11-06",
       "closed": true,
@@ -1045,6 +1157,9 @@
       "dept": "방사선종양학과",
       "type": "기간제",
       "sub": "",
+      "specs": [
+        "방사선종양"
+      ],
       "start": "2026-10-27",
       "deadline": "2026-11-10",
       "closed": true,
@@ -1063,6 +1178,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-10-27",
       "deadline": "2026-11-10",
       "closed": true,
@@ -1081,6 +1197,7 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-02",
       "deadline": "2026-11-11",
       "closed": true,
@@ -1099,6 +1216,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-06",
       "deadline": "2026-11-12",
       "closed": true,
@@ -1117,6 +1235,7 @@
       "dept": "기타",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-10",
       "deadline": "2026-11-18",
       "closed": true,
@@ -1135,6 +1254,10 @@
       "dept": "초음파",
       "type": "정규직",
       "sub": "신입",
+      "specs": [
+        "초음파",
+        "신입"
+      ],
       "start": "2026-11-09",
       "deadline": "2026-11-22",
       "closed": true,
@@ -1153,6 +1276,7 @@
       "dept": "영상의학과",
       "type": "임시직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-13",
       "deadline": "2026-11-26",
       "closed": true,
@@ -1171,6 +1295,7 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-18",
       "deadline": "2026-11-30",
       "closed": true,
@@ -1189,6 +1314,10 @@
       "dept": "건강검진",
       "type": "파트타임",
       "sub": "신입",
+      "specs": [
+        "신입",
+        "단시간"
+      ],
       "start": "2026-11-25",
       "deadline": "2026-12-01",
       "closed": true,
@@ -1207,6 +1336,9 @@
       "dept": "핵의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "핵의학"
+      ],
       "start": "2026-11-28",
       "deadline": "2026-12-03",
       "closed": true,
@@ -1225,6 +1357,7 @@
       "dept": "기타",
       "type": "임시직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-01",
       "deadline": "2026-12-04",
       "closed": true,
@@ -1243,6 +1376,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-11-24",
       "deadline": "2026-12-06",
       "closed": true,
@@ -1261,6 +1395,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-24",
       "deadline": "2026-12-06",
       "closed": true,
@@ -1279,6 +1414,9 @@
       "dept": "방사선종양학과",
       "type": "기간제",
       "sub": "휴직대체",
+      "specs": [
+        "방사선종양"
+      ],
       "start": "2026-11-30",
       "deadline": "2026-12-06",
       "closed": true,
@@ -1297,6 +1435,9 @@
       "dept": "핵의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "핵의학"
+      ],
       "start": "2026-11-27",
       "deadline": "2026-12-07",
       "closed": true,
@@ -1315,6 +1456,10 @@
       "dept": "건강검진",
       "type": "파트타임",
       "sub": "신입",
+      "specs": [
+        "신입",
+        "단시간"
+      ],
       "start": "2026-12-02",
       "deadline": "2026-12-08",
       "closed": true,
@@ -1333,6 +1478,9 @@
       "dept": "핵의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [
+        "핵의학"
+      ],
       "start": "2026-12-03",
       "deadline": "2026-12-09",
       "closed": true,
@@ -1351,6 +1499,7 @@
       "dept": "기타",
       "type": "임시직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-05",
       "deadline": "2026-12-10",
       "closed": true,
@@ -1369,6 +1518,7 @@
       "dept": "혈관조영",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-27",
       "deadline": "2026-12-10",
       "closed": true,
@@ -1387,6 +1537,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-04",
       "deadline": "2026-12-11",
       "closed": true,
@@ -1405,6 +1556,9 @@
       "dept": "핵의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "핵의학"
+      ],
       "start": "2026-12-09",
       "deadline": "2026-12-13",
       "closed": true,
@@ -1423,6 +1577,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-07",
       "deadline": "2026-12-13",
       "closed": true,
@@ -1441,6 +1596,10 @@
       "dept": "방사선종양학과",
       "type": "정규직",
       "sub": "신입",
+      "specs": [
+        "방사선종양",
+        "신입"
+      ],
       "start": "2026-12-08",
       "deadline": "2026-12-14",
       "closed": true,
@@ -1459,6 +1618,9 @@
       "dept": "방사선종양학과",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "방사선종양"
+      ],
       "start": "2026-12-08",
       "deadline": "2026-12-14",
       "closed": true,
@@ -1477,6 +1639,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-11",
       "deadline": "2026-12-17",
       "closed": true,
@@ -1495,6 +1658,10 @@
       "dept": "건강검진",
       "type": "파트타임",
       "sub": "신입",
+      "specs": [
+        "신입",
+        "단시간"
+      ],
       "start": "2026-12-11",
       "deadline": "2026-12-17",
       "closed": true,
@@ -1513,6 +1680,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-11",
       "deadline": "2026-12-17",
       "closed": true,
@@ -1531,6 +1699,9 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "MR"
+      ],
       "start": "2026-12-14",
       "deadline": "2026-12-20",
       "closed": true,
@@ -1549,6 +1720,7 @@
       "dept": "영상의학과",
       "type": "기간제",
       "sub": "",
+      "specs": [],
       "start": "2026-12-16",
       "deadline": "2026-12-21",
       "closed": true,
@@ -1567,6 +1739,7 @@
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2023-04-26",
       "deadline": "2023-05-02",
       "closed": true,
@@ -1585,6 +1758,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2023-11-16",
       "deadline": "2023-11-22",
       "closed": true,
@@ -1603,6 +1777,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2023-11-24",
       "deadline": "2023-11-30",
       "closed": true,
@@ -1621,6 +1796,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-02-03",
       "deadline": "2026-02-12",
       "closed": true,
@@ -1639,6 +1815,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-23",
       "deadline": "2026-11-29",
       "closed": true,
@@ -1657,6 +1834,7 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-11",
       "deadline": "2026-12-01",
       "closed": true,
@@ -1675,6 +1853,9 @@
       "dept": "초음파",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [
+        "초음파"
+      ],
       "start": "2026-11-24",
       "deadline": "2026-12-09",
       "closed": true,
@@ -1693,6 +1874,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-12-04",
       "deadline": "2026-12-10",
       "closed": true,
@@ -1711,6 +1893,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-12-08",
       "deadline": "2026-12-14",
       "closed": true,
@@ -1729,13 +1912,14 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-09",
       "deadline": "2026-12-15",
       "closed": true,
       "note": "",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15865",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 12:57"
+      "first_seen": "2026-12-21 13:10"
     },
     {
       "id": "65bec3fc8db085e2",
@@ -1747,13 +1931,14 @@
       "dept": "건강검진",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-09",
       "deadline": "2026-12-15",
       "closed": true,
       "note": "",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15863",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 12:57"
+      "first_seen": "2026-12-21 13:10"
     },
     {
       "id": "374b97846ec17c54",
@@ -1765,6 +1950,10 @@
       "dept": "방사선종양학과",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "방사선종양",
+        "신입"
+      ],
       "start": "2026-12-11",
       "deadline": "2026-12-17",
       "closed": true,
@@ -1783,13 +1972,14 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-14",
       "deadline": "2026-12-20",
       "closed": true,
       "note": "",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15874",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 12:57"
+      "first_seen": "2026-12-21 13:10"
     },
     {
       "id": "7199cf9e5a5e76fa",
@@ -1801,6 +1991,9 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "야간·당직"
+      ],
       "start": "2025-12-10",
       "deadline": "2025-12-19",
       "closed": true,
@@ -1819,6 +2012,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-06-24",
       "deadline": "2026-07-05",
       "closed": true,
@@ -1837,6 +2031,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-07-22",
       "deadline": "2026-08-02",
       "closed": true,
@@ -1855,6 +2050,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-08-06",
       "deadline": "2026-08-16",
       "closed": true,
@@ -1873,6 +2069,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-08-27",
       "deadline": "2026-09-06",
       "closed": true,
@@ -1891,6 +2088,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-09-14",
       "deadline": "2026-09-25",
       "closed": true,
@@ -1909,6 +2107,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-09-30",
       "deadline": "2026-10-11",
       "closed": true,
@@ -1927,6 +2126,7 @@
       "dept": "영상의학과",
       "type": "기간제",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-10-02",
       "deadline": "2026-10-12",
       "closed": true,
@@ -1945,6 +2145,7 @@
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "",
+      "specs": [],
       "start": "2026-10-02",
       "deadline": "2026-10-12",
       "closed": true,
@@ -1963,6 +2164,9 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [
+        "야간·당직"
+      ],
       "start": "2026-10-12",
       "deadline": "2026-10-22",
       "closed": true,
@@ -1981,6 +2185,7 @@
       "dept": "영상의학과",
       "type": "기간제",
       "sub": "",
+      "specs": [],
       "start": "2026-09-23",
       "deadline": "2026-10-23",
       "closed": true,
@@ -1999,6 +2204,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-10-21",
       "deadline": "2026-10-31",
       "closed": true,
@@ -2017,6 +2223,7 @@
       "dept": "영상의학과",
       "type": "채용공고",
       "sub": "",
+      "specs": [],
       "start": "2026-11-05",
       "deadline": "2026-11-20",
       "closed": true,
@@ -2035,6 +2242,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-11-13",
       "deadline": "2026-11-22",
       "closed": true,
@@ -2053,6 +2261,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-11-18",
       "deadline": "2026-11-27",
       "closed": true,
@@ -2071,6 +2280,7 @@
       "dept": "기타",
       "type": "계약직",
       "sub": "",
+      "specs": [],
       "start": "2026-12-04",
       "deadline": "2026-12-14",
       "closed": true,
@@ -2089,6 +2299,9 @@
       "dept": "기타",
       "type": "파트타임",
       "sub": "",
+      "specs": [
+        "단시간"
+      ],
       "start": "2026-12-03",
       "deadline": "2026-12-15",
       "closed": true,
@@ -2107,6 +2320,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-12-03",
       "deadline": "2026-12-17",
       "closed": true,
@@ -2125,6 +2339,7 @@
       "dept": "영상의학과",
       "type": "계약직",
       "sub": "휴직대체",
+      "specs": [],
       "start": "2026-12-03",
       "deadline": "2026-12-17",
       "closed": true,
@@ -2147,10 +2362,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 2
+      "open_rad_jobs": 2,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[일반-신촌]방사선사(계약직;휴직대체) 연세암)방사선종양학팀 26.12 모집",
+            "type": "계약직",
+            "dept": "방사선종양학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[일반-신촌] 방사선사(계약직) 세브)영상의학2팀 26.12 모집 (육아휴직 대체)",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "강남세브란스병원",
@@ -2164,10 +2398,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[일반-강남] 방사선사(계약직) 영상의학팀 26.12 모집",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "용인세브란스병원",
@@ -2181,10 +2428,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[일반-용인] 방사선종양학팀 방사선사(계약직) 신규채용 26.12",
+            "type": "계약직",
+            "dept": "방사선종양학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[용인] 핵의학팀 방사선사(정규직 전환조건) 신규채용 26.12",
+            "type": "채용공고",
+            "dept": "핵의학과"
+          }
+        ]
+      }
     },
     {
       "name": "고려대학교 안암병원",
@@ -2198,10 +2464,35 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 3,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[안암병원 26-240]영상의학과 계약직 방사선사 모집",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[안암병원 26-243]영상의학과(MRI) 계약직 방사선사 모집",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[안암병원 26-251]영상의학과 계약직 방사선사 모집",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "고려대학교 구로병원",
@@ -2215,10 +2506,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 2,
+        "regular": 1,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "고려대학교의료원(구로병원) 신입교직원(정규직) 모집 방사선종양학과 방사선사",
+            "type": "정규직",
+            "dept": "방사선종양학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[구로병원]핵의학과 계약직직원 모집",
+            "type": "계약직",
+            "dept": "핵의학과"
+          }
+        ]
+      }
     },
     {
       "name": "고려대학교 안산병원",
@@ -2232,10 +2542,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "중앙대학교병원",
@@ -2249,10 +2565,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "중앙대학교의료원(서울병원) 영상의학과 방사선사(계약직) 모집 (2026.12)",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "중앙대학교의료원(서울병원) 방사선종양학과 방사선사(계약직) 모집 (2026.12)",
+            "type": "계약직",
+            "dept": "방사선종양학과"
+          }
+        ]
+      }
     },
     {
       "name": "중앙대학교광명병원",
@@ -2266,10 +2601,35 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 3,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "중앙대학교의료원(광명병원) 순환기내과(심장초음파실) 직원 (휴직대체) 모집 (202",
+            "type": "계약직",
+            "dept": "초음파"
+          },
+          {
+            "month": "2026-12",
+            "field": "중앙대학교의료원(광명병원) 영상의학과 방사선사 (휴직대체) 모집 (2026.12)",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "중앙대학교의료원(광명병원) 순환기내과(심장초음파실) 직원 (휴직대체) 모집 (202",
+            "type": "계약직",
+            "dept": "초음파"
+          }
+        ]
+      }
     },
     {
       "name": "한양대학교병원",
@@ -2283,10 +2643,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 2,
+        "regular": 1,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "영상의학과 방사선사 (임시직)",
+            "type": "임시직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-11",
+            "field": "백남심장센터 방사선사 (정규직)",
+            "type": "정규직",
+            "dept": "혈관조영"
+          }
+        ]
+      }
     },
     {
       "name": "한양대학교구리병원",
@@ -2300,10 +2679,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "분당서울대학교병원",
@@ -2317,10 +2702,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "가천대 길병원",
@@ -2334,10 +2725,35 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 3,
+        "regular": 1,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "가천대길병원 영상의학팀 방사선사(계약직) 채용",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-11",
+            "field": "가천대길병원 방사선사(정규직) 채용",
+            "type": "정규직",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-11",
+            "field": "가천대길병원 핵의학팀 방사선사(계약직) 채용",
+            "type": "계약직",
+            "dept": "핵의학과"
+          }
+        ]
+      }
     },
     {
       "name": "인하대학교병원",
@@ -2351,10 +2767,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2026-10",
+        "recent": [
+          {
+            "month": "2026-09",
+            "field": "영상의학과 방사선사 채용공고",
+            "type": "채용공고",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-10",
+            "field": "심장내과 심방세동부정맥센터(EP실) 방사선사 채용공고",
+            "type": "채용공고",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "가톨릭대학교 인천성모병원",
@@ -2368,10 +2803,35 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 42,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 3,
+        "regular": 0,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-10",
+            "field": "영상의학팀 방사선직(계약직) 모집",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-11",
+            "field": "영상의학팀 의료지원직(계약직) 모집",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-11",
+            "field": "영상의학팀 방사선직 육아휴직대체(계약직) 모집",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "아주대학교병원",
@@ -2385,10 +2845,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 1,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "영상의학과 방사선사(정규직)",
+            "type": "정규직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "연세대학교 원주세브란스기독병원",
@@ -2402,10 +2875,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2025-05",
+        "recent": [
+          {
+            "month": "2025-05",
+            "field": "영상의학과 방사선사(계약직) 휴직 대체 채용",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2025-05",
+            "field": "핵의학과 방사선사(계약직) 채용",
+            "type": "계약직",
+            "dept": "핵의학과"
+          }
+        ]
+      }
     },
     {
       "name": "충북대학교병원",
@@ -2419,10 +2911,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "충남대학교병원",
@@ -2436,10 +2934,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "세종충남대학교병원",
@@ -2453,10 +2957,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "전북대학교병원",
@@ -2470,10 +2980,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2026-10",
+        "recent": [
+          {
+            "month": "2026-10",
+            "field": "2026년 4분기 직원(보건직-임상병리사(진단검사), 방사선사(영상의학), 보건의료",
+            "type": "채용공고",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-10",
+            "field": "2026년 4분기 기간제근로자(영상의학과 지원(방사선사), 방사선종양학과 지원(방사",
+            "type": "기간제",
+            "dept": "방사선종양학과"
+          }
+        ]
+      }
     },
     {
       "name": "원광대학교병원",
@@ -2487,10 +3016,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 1,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "전남대학교병원",
@@ -2504,10 +3039,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "화순전남대학교병원",
@@ -2521,10 +3062,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "조선대학교병원",
@@ -2538,10 +3085,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 1,
+        "last_month": "2026-09",
+        "recent": [
+          {
+            "month": "2026-09",
+            "field": "정규직원[방사선사(영상의학팀), 임상병리사(병리팀)] 채용 공고",
+            "type": "정규직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "대구가톨릭대학교병원",
@@ -2555,10 +3115,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 6,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "고신대학교복음병원",
@@ -2572,10 +3138,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
-      "total_scanned": 10,
-      "open_rad_jobs": 1
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
+      "total_scanned": 9,
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[임시직] 방사선사",
+            "type": "임시직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "부산대학교병원",
@@ -2589,10 +3168,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "양산부산대학교병원",
@@ -2606,10 +3191,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-08",
+        "recent": [
+          {
+            "month": "2026-08",
+            "field": "2026년도 블라인드 공개채용 청년인턴(방사선사, 일반행정, 임상병리사, 임상심리사",
+            "type": "계약직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "인제대학교 부산백병원",
@@ -2623,10 +3221,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 2,
+        "regular": 2,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "[부산백병원] 영상의학과(산부인과 초음파실) 정규직 방사선사(신입) 채용공고(26.",
+            "type": "정규직",
+            "dept": "초음파"
+          },
+          {
+            "month": "2026-12",
+            "field": "[부산백병원] 영상의학과 정규직 방사선사(신입) 채용공고(26.12.10~26.12",
+            "type": "정규직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "인제대학교 상계백병원",
@@ -2640,10 +3257,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 3
+      "open_rad_jobs": 3,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[상계백병원] 방사선종양학과 비정규직 방사선사 채용 공고",
+            "type": "계약직",
+            "dept": "방사선종양학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[상계백병원] 영상의학과 비정규직 방사선사 채용 공고",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "인제대학교 일산백병원",
@@ -2657,10 +3293,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 1,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "[일산백병원]  영상의학과 정규직 방사선사(신규) 모집 공고",
+            "type": "정규직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "인제대학교 해운대백병원",
@@ -2674,10 +3323,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "경상국립대학교병원",
@@ -2691,10 +3346,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 29,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "창원경상국립대학교병원",
@@ -2708,10 +3369,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 29,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "가톨릭관동대학교 국제성모병원",
@@ -2725,10 +3392,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
-      "total_scanned": 9,
-      "open_rad_jobs": 1
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
+      "total_scanned": 10,
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[계약직] 기능검사팀 유방갑상선초음파실 방사선사 모집",
+            "type": "계약직",
+            "dept": "초음파"
+          }
+        ]
+      }
     },
     {
       "name": "가톨릭대학교 서울성모병원",
@@ -2742,10 +3422,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "가톨릭대학교 성빈센트병원",
@@ -2759,10 +3445,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "가톨릭대학교 은평성모병원",
@@ -2776,10 +3468,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "가톨릭대학교 여의도성모병원",
@@ -2793,10 +3491,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "가톨릭대학교 의정부성모병원",
@@ -2810,10 +3514,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[의정부성모] 영상의학팀 방사선직(계약직-초음파 업무) 모집",
+            "type": "계약직",
+            "dept": "초음파"
+          }
+        ]
+      }
     },
     {
       "name": "가톨릭대학교 부천성모병원",
@@ -2827,10 +3544,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "가톨릭대학교 대전성모병원",
@@ -2844,10 +3567,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "강북삼성병원",
@@ -2861,10 +3590,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "예방건진센터 기업건진파트 방사선사 모집",
+            "type": "계약직",
+            "dept": "건강검진"
+          }
+        ]
+      }
     },
     {
       "name": "삼성서울병원",
@@ -2878,10 +3620,35 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 30,
-      "open_rad_jobs": 2
+      "open_rad_jobs": 2,
+      "history": {
+        "total": 3,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "산부인과 계약직 방사선사 채용",
+            "type": "계약직",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-12",
+            "field": "영상의학검사실 계약직 방사선사 채용",
+            "type": "계약직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "심장혈관조영실 방사선사 경력직 채용",
+            "type": "채용공고",
+            "dept": "혈관조영"
+          }
+        ]
+      }
     },
     {
       "name": "서울아산병원",
@@ -2895,10 +3662,41 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 40,
-      "open_rad_jobs": 3
+      "open_rad_jobs": 3,
+      "history": {
+        "total": 5,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "핵의학과 특수전문학자 초빙",
+            "type": "채용공고",
+            "dept": "핵의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "핵의학팀 방사선사 모집",
+            "type": "채용공고",
+            "dept": "핵의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "산부인과 외래 초음파 방사선사 채용",
+            "type": "채용공고",
+            "dept": "초음파"
+          },
+          {
+            "month": "2026-12",
+            "field": "영상의학팀(일반촬영) 방사선사 모집",
+            "type": "채용공고",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "서울대학교병원",
@@ -2912,10 +3710,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 12,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "건국대학교병원",
@@ -2929,10 +3733,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 19,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 2,
+        "regular": 1,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "[정규직] 영상의학팀 방사선사 채용",
+            "type": "정규직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[계약직] 영상의학팀 방사선사 채용",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "경희대학교병원",
@@ -2946,10 +3769,41 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 51,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 4,
+        "regular": 1,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-10",
+            "field": "마감2026.10.16 13:00~2026.10.22 16:00정규직 신입직원 [영",
+            "type": "정규직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-11",
+            "field": "마감2026.11.25 00:00~2026.12.01 23:59계약직 신입직원 [건",
+            "type": "파트타임",
+            "dept": "건강검진"
+          },
+          {
+            "month": "2026-12",
+            "field": "마감2026.12.02 00:00~2026.12.08 23:59계약직 신입직원 [건",
+            "type": "파트타임",
+            "dept": "건강검진"
+          },
+          {
+            "month": "2026-12",
+            "field": "마감2026.12.11 00:00~2026.12.17 23:59계약직 신입직원 [건",
+            "type": "파트타임",
+            "dept": "건강검진"
+          }
+        ]
+      }
     },
     {
       "name": "이대목동병원",
@@ -2963,10 +3817,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 9,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "이대서울병원",
@@ -2980,10 +3840,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 9,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "한림대학교성심병원",
@@ -2997,10 +3863,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "한림대학교강남성심병원",
@@ -3014,10 +3886,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 1,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[한림대학교강남성심병원] 영상의학과 심뇌혈관조영실 정규직 방사선사 채용 공고",
+            "type": "정규직",
+            "dept": "혈관조영"
+          }
+        ]
+      }
     },
     {
       "name": "한림대학교동탄성심병원",
@@ -3031,10 +3916,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "한림대학교한강성심병원",
@@ -3048,10 +3939,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "한림대학교춘천성심병원",
@@ -3065,10 +3962,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "순천향대학교 부천병원",
@@ -3082,10 +3985,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 60,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-10",
+        "recent": [
+          {
+            "month": "2026-10",
+            "field": "[부천병원] 검진팀 계약직 방사선사(4시간 근무자) 채용공고",
+            "type": "계약직",
+            "dept": "건강검진"
+          }
+        ]
+      }
     },
     {
       "name": "순천향대학교 서울병원",
@@ -3099,10 +4015,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 60,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "순천향대학교 천안병원",
@@ -3116,10 +4038,35 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 60,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 3,
+        "regular": 2,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[천안병원] 검진팀 정규직(8급) 방사선사 채용공고",
+            "type": "정규직",
+            "dept": "건강검진"
+          },
+          {
+            "month": "2026-12",
+            "field": "[천안병원] 영상의학팀 정규직(8급) 방사선사 채용공고",
+            "type": "정규직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[천안병원] 영상의학팀 계약직 방사선사 채용공고",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "순천향대학교 구미병원",
@@ -3133,10 +4080,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 60,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "[구미병원] 영상의학팀 계약직 방사선사 채용공고",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "강릉아산병원",
@@ -3150,10 +4110,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "영상의학팀 방사선사 모집(기간직)",
+            "type": "기간제",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "단국대학교병원",
@@ -3167,10 +4140,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 1,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "건양대학교병원",
@@ -3184,10 +4163,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "경북대학교병원",
@@ -3201,10 +4186,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 18,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "칠곡경북대학교병원 2026년 12월 1차 임시직원 채용공고(방사선사, 수납, 전화예",
+            "type": "임시직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "칠곡경북대학교병원",
@@ -3218,10 +4216,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 12,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "칠곡경북대학교병원 2026년 12월 1차 임시직원 채용공고(방사선사, 수납, 전화예",
+            "type": "임시직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "계명대학교 동산병원",
@@ -3235,10 +4246,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 6,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "영남대학교병원",
@@ -3252,10 +4269,41 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 31,
-      "open_rad_jobs": 2
+      "open_rad_jobs": 2,
+      "history": {
+        "total": 4,
+        "regular": 3,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "기간제계약직(관리직) 방사선종양학과 방사선사 채용(휴직대체)",
+            "type": "기간제",
+            "dept": "방사선종양학과"
+          },
+          {
+            "month": "2026-09",
+            "field": "[정규직] 방사선사(방사선종양학과) 신규채용",
+            "type": "정규직",
+            "dept": "방사선종양학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[정규직] 방사선사(영상의학팀) 신규채용",
+            "type": "정규직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-12",
+            "field": "[정규직] 방사선사(심장혈관센터) 신규채용",
+            "type": "정규직",
+            "dept": "혈관조영"
+          }
+        ]
+      }
     },
     {
       "name": "동아대학교병원",
@@ -3269,10 +4317,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "울산대학교병원",
@@ -3286,10 +4340,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "직업환경보건팀 계약직 방사선사 채용",
+            "type": "계약직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "성균관대학교 삼성창원병원",
@@ -3303,10 +4370,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 4,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "분당차병원",
@@ -3320,10 +4393,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 22,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "강남차병원",
@@ -3337,10 +4416,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 22,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "의정부을지대학교병원",
@@ -3354,10 +4439,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 15,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "건국대학교 충주병원",
@@ -3371,10 +4462,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 10,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "영상의학과 방사선사(계약직) 모집 공고",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "제주대학교병원",
@@ -3388,10 +4492,41 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 4,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "제주대학교병원 휴직대체 계약직(방사선사) 모집공고",
+            "type": "계약직",
+            "dept": "기타"
+          },
+          {
+            "month": "2023-04",
+            "field": "행정, 임상병리사, 방사선사 블라인드 모집공고",
+            "type": "채용공고",
+            "dept": "기타"
+          },
+          {
+            "month": "2023-11",
+            "field": "조리원 또는 배식원, 간호조무사, 업무지원직(세탁), 휴직대체 계약직(방사선사, 간",
+            "type": "계약직",
+            "dept": "기타"
+          },
+          {
+            "month": "2023-11",
+            "field": "단기간 계약직(방사선사), 계약직(사업인력) 블라인드 모집공고",
+            "type": "계약직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "서울특별시 보라매병원",
@@ -3405,10 +4540,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 47,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-02",
+        "recent": [
+          {
+            "month": "2026-02",
+            "field": "보라매병원 2026년 2월 블라인드 직원 추가채용 (방사선사) 공고 (촉탁 보건직)",
+            "type": "계약직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "강동경희대학교병원",
@@ -3422,10 +4570,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 7,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "동남권원자력의학원",
@@ -3439,10 +4593,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 20,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "[직원채용] 무기계약직 연구기술직(방사선융복합연구팀(하전입자)) 공개 채용(재공고)",
+            "type": "계약직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "국립중앙의료원",
@@ -3456,10 +4623,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "계약직 방사선사-대체인력(영상의학과) 채용 공고",
+            "type": "계약직",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "서울특별시 서울의료원",
@@ -3473,10 +4653,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 2,
+        "regular": 1,
+        "last_month": "2026-10",
+        "recent": [
+          {
+            "month": "2026-10",
+            "field": "2026년 제31회 정규직 방사선사(영상의학과) 직원 모집 공고",
+            "type": "정규직",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-10",
+            "field": "2026년 제48회 기간제근로자 방사선사(영상의학과 휴직대체) 직원 모집 공고",
+            "type": "기간제",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "국립암센터",
@@ -3490,10 +4689,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "국민건강보험 일산병원",
@@ -3507,10 +4712,41 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 74,
-      "open_rad_jobs": 3
+      "open_rad_jobs": 3,
+      "history": {
+        "total": 4,
+        "regular": 1,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-09",
+            "field": "(상시공고) 기간제근로자-진료접수(영상의학과)채용공고",
+            "type": "기간제",
+            "dept": "영상의학과"
+          },
+          {
+            "month": "2026-08",
+            "field": "(상시공고) 기간제근로자 - 국가유공자 채용(간호사, 방사선사, 진료지원, 청소관리",
+            "type": "기간제",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-12",
+            "field": "2027년도 상반기 정규직(보건직-방사선사) 채용공고",
+            "type": "정규직",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-12",
+            "field": "2026년 12월 기간제근로자 채용공고 - 보건직(치과위생사, 방사선사)",
+            "type": "기간제",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "한국원자력의학원 원자력병원",
@@ -3524,10 +4760,23 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 29,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 1,
+        "regular": 0,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2026-11",
+            "field": "[제2026-5회] 2. 영상의학과 5급 의료기사(방사선사)",
+            "type": "채용공고",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "경상북도 안동의료원",
@@ -3541,10 +4790,41 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 50,
-      "open_rad_jobs": 0
+      "open_rad_jobs": 0,
+      "history": {
+        "total": 10,
+        "regular": 0,
+        "last_month": "2026-11",
+        "recent": [
+          {
+            "month": "2025-12",
+            "field": "계약직 야간전담 방사선사 채용 공고",
+            "type": "계약직",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-06",
+            "field": "육아휴직 대체 계약직 방사선사 채용공고",
+            "type": "계약직",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-07",
+            "field": "육아휴직 대체 계약직 방사선사 채용 재공고",
+            "type": "계약직",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-08",
+            "field": "육아휴직 대체 계약직 방사선사 채용 2차 재공고",
+            "type": "계약직",
+            "dept": "기타"
+          }
+        ]
+      }
     },
     {
       "name": "경상북도 김천의료원",
@@ -3558,10 +4838,29 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 14,
-      "open_rad_jobs": 2
+      "open_rad_jobs": 2,
+      "history": {
+        "total": 2,
+        "regular": 0,
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "방사선사 임금피크제 대체인력 채용",
+            "type": "계약직",
+            "dept": "기타"
+          },
+          {
+            "month": "2026-12",
+            "field": "[영상의학팀] 초단시간 근로자(단기간 아르바이트) 모집",
+            "type": "파트타임",
+            "dept": "영상의학과"
+          }
+        ]
+      }
     },
     {
       "name": "잡알리오 (보훈·산재·공공병원 통합)",
@@ -3575,10 +4874,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 25,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "잡코리아 (전국 일반 종합병원 통합)",
@@ -3592,10 +4897,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 17,
-      "open_rad_jobs": 15
+      "open_rad_jobs": 15,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     },
     {
       "name": "인크루트 (전국 일반 종합병원 통합)",
@@ -3609,10 +4920,16 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 12:57",
-      "last_ok": "2026-12-21 12:57",
+      "last_checked": "2026-12-21 13:10",
+      "last_ok": "2026-12-21 13:10",
       "total_scanned": 14,
-      "open_rad_jobs": 1
+      "open_rad_jobs": 1,
+      "history": {
+        "total": 0,
+        "regular": 0,
+        "last_month": "",
+        "recent": []
+      }
     }
   ]
 }

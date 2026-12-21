@@ -3,145 +3,321 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e2452'/%3E%3Cstop offset='1' stop-color='%231a5fd0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M28 16h8v12h12v8H36v12h-8V36H16v-8h12z' fill='%23e8f6ff'/%3E%3Ccircle cx='49' cy='15' r='6' fill='%23f5c542'/%3E%3C/svg%3E">
-<title>방사선사 채용 현황판</title>
+<title>방사선사 채용 트래커</title>
 <style>
   :root{
-    --bg:#f2f4f8; --bg-glow:radial-gradient(ellipse 85% 260px at 50% -40px, rgba(37,99,235,0.06), transparent 72%);
-    --card:#ffffff; --surface-2:#eef1f6; --surface-subtle:#f8f9fc; --row-hover:rgba(37,99,235,0.036);
-    --input-bg:#ffffff; --chrome-bg:rgba(255,255,255,0.82);
-    --ink:#0f172a; --ink-2:#334155; --muted:#475569; --faint:#64748b;
-    --line:rgba(15,23,42,0.095); --line-strong:rgba(15,23,42,0.18);
-    --accent:#2563eb; --accent-soft:rgba(37,99,235,0.09); --accent-line:rgba(37,99,235,0.25);
+    --bg:#f2f4f8;
+    --bg-glow:radial-gradient(ellipse 85% 260px at 50% -40px, rgba(37,99,235,0.06), transparent 72%);
+    --card:#ffffff;
+    --surface-2:#eef1f6;
+    --surface-subtle:#f8f9fc;
+    --row-hover:rgba(37,99,235,0.036);
+    --input-bg:#ffffff;
+    --chrome-bg:rgba(255,255,255,0.82);
+
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#475569;
+    --faint:#64748b;
+
+    --line:rgba(15,23,42,0.095);
+    --line-strong:rgba(15,23,42,0.18);
+
+    --accent:#2563eb;
+    --accent-hover:#1d4ed8;
+    --accent-soft:rgba(37,99,235,0.09);
     --accent-wash:linear-gradient(135deg, rgba(37,99,235,0.078) 0%, rgba(37,99,235,0.015) 65%, transparent 100%);
-    --ok:#0f8a53; --ok-soft:rgba(15,138,83,0.10); --ok-line:rgba(15,138,83,0.24);
-    --warn:#d92d20; --warn-soft:rgba(217,45,32,0.10); --warn-line:rgba(217,45,32,0.28);
+    --accent-line:rgba(37,99,235,0.25);
+
+    --ok:#0f8a53;
+    --ok-soft:rgba(15,138,83,0.10);
+    --ok-line:rgba(15,138,83,0.24);
+
+    --warn:#d92d20;
+    --warn-soft:rgba(217,45,32,0.10);
     --warn-wash:linear-gradient(135deg, rgba(217,45,32,0.078) 0%, rgba(217,45,32,0.015) 65%, transparent 100%);
-    --amber:#b45309; --amber-line:rgba(180,83,9,0.25);
+    --warn-line:rgba(217,45,32,0.28);
+
+    --amber:#b45309;
+    --amber-soft:rgba(180,83,9,0.10);
+    --amber-line:rgba(180,83,9,0.25);
+
+    /* Calm 4-Tier Editorial Mineral Palette */
     --t1:#1d4ed8; --t1-bg:rgba(37,99,235,0.058); --t1-pill:rgba(37,99,235,0.11); --t1-line:rgba(37,99,235,0.24);
     --t2:#0f766e; --t2-bg:rgba(15,118,110,0.055); --t2-pill:rgba(15,118,110,0.11); --t2-line:rgba(15,118,110,0.24);
     --t3:#4338ca; --t3-bg:rgba(67,56,202,0.050); --t3-pill:rgba(67,56,202,0.10); --t3-line:rgba(67,56,202,0.22);
     --t4:#6b5f52; --t4-bg:rgba(120,108,94,0.058); --t4-pill:rgba(120,108,94,0.11); --t4-line:rgba(120,108,94,0.22);
+
     --r-sm:6px; --r-md:9px; --r-lg:13px;
-    --shadow-sm:0 1px 2px rgba(15,23,42,0.05);
+    --shadow-sm:0 1px 2px rgba(15,23,42,0.05), 0 1px 1px rgba(15,23,42,0.03);
     --shadow-card:0 1px 2px rgba(15,23,42,0.045), 0 6px 18px -6px rgba(15,23,42,0.075);
     --shadow-hover:0 2px 4px rgba(15,23,42,0.055), 0 10px 24px -6px rgba(15,23,42,0.11);
     --shadow-btn:0 1px 1px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.85);
     --shadow-primary:0 1px 2px rgba(29,78,216,0.34), inset 0 1px 0 rgba(255,255,255,0.22);
+    --shadow-pop:0 12px 32px rgba(15,23,42,0.18);
+    --toast-bg:#181a1f;
+    --toast-ink:#f2f4f7;
     --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0b0d12; --bg-glow:radial-gradient(ellipse 80% 240px at 50% -40px, rgba(77,141,255,0.095), transparent 72%);
-      --card:#13161d; --surface-2:#1b1f29; --surface-subtle:#101319; --row-hover:rgba(96,165,250,0.068);
-      --input-bg:#0f1218; --chrome-bg:rgba(13,16,22,0.84);
-      --ink:#f4f6fa; --ink-2:#d5dbe6; --muted:#a5b0c2; --faint:#7d8a9f;
-      --line:rgba(255,255,255,0.095); --line-strong:rgba(255,255,255,0.18);
-      --accent:#4d8dff; --accent-soft:rgba(77,141,255,0.15); --accent-line:rgba(77,141,255,0.32);
-      --accent-wash:linear-gradient(135deg, rgba(77,141,255,0.13) 0%, rgba(77,141,255,0.03) 65%, transparent 100%);
-      --ok:#34d399; --ok-soft:rgba(52,211,153,0.13); --ok-line:rgba(52,211,153,0.30);
-      --warn:#f87171; --warn-soft:rgba(248,113,113,0.14); --warn-line:rgba(248,113,113,0.32);
-      --warn-wash:linear-gradient(135deg, rgba(248,113,113,0.13) 0%, rgba(248,113,113,0.025) 65%, transparent 100%);
-      --amber:#fbbf24; --amber-line:rgba(251,191,36,0.28);
-      --t1:#60a5fa; --t1-bg:rgba(59,130,246,0.10); --t1-pill:rgba(59,130,246,0.18); --t1-line:rgba(96,165,250,0.30);
-      --t2:#2dd4bf; --t2-bg:rgba(45,212,191,0.088); --t2-pill:rgba(45,212,191,0.16); --t2-line:rgba(45,212,191,0.28);
-      --t3:#818cf8; --t3-bg:rgba(129,140,248,0.09); --t3-pill:rgba(129,140,248,0.17); --t3-line:rgba(129,140,248,0.28);
-      --t4:#b8afa6; --t4-bg:rgba(184,175,166,0.075); --t4-pill:rgba(184,175,166,0.14); --t4-line:rgba(184,175,166,0.24);
-      --shadow-sm:0 1px 2px rgba(0,0,0,0.40);
-      --shadow-card:0 1px 2px rgba(0,0,0,0.45), 0 8px 22px -6px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
-      --shadow-hover:0 4px 10px rgba(0,0,0,0.50), 0 12px 28px -6px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
-      --shadow-btn:0 1px 2px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
-      --shadow-primary:0 1px 3px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.18);
-      --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a5b0c2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    }
+
+  :root[data-theme="dark"]{
+    --bg:#0b0d12;
+    --bg-glow:radial-gradient(ellipse 80% 240px at 50% -40px, rgba(77,141,255,0.095), transparent 72%);
+    --card:#13161d;
+    --surface-2:#1b1f29;
+    --surface-subtle:#101319;
+    --row-hover:rgba(96,165,250,0.068);
+    --input-bg:#0f1218;
+    --chrome-bg:rgba(13,16,22,0.84);
+
+    --ink:#f4f6fa;
+    --ink-2:#d5dbe6;
+    --muted:#a5b0c2;
+    --faint:#7d8a9f;
+
+    --line:rgba(255,255,255,0.095);
+    --line-strong:rgba(255,255,255,0.18);
+
+    --accent:#4d8dff;
+    --accent-hover:#6ba1ff;
+    --accent-soft:rgba(77,141,255,0.15);
+    --accent-wash:linear-gradient(135deg, rgba(77,141,255,0.13) 0%, rgba(77,141,255,0.03) 65%, transparent 100%);
+    --accent-line:rgba(77,141,255,0.32);
+
+    --ok:#34d399;
+    --ok-soft:rgba(52,211,153,0.13);
+    --ok-line:rgba(52,211,153,0.30);
+
+    --warn:#f87171;
+    --warn-soft:rgba(248,113,113,0.14);
+    --warn-wash:linear-gradient(135deg, rgba(248,113,113,0.13) 0%, rgba(248,113,113,0.025) 65%, transparent 100%);
+    --warn-line:rgba(248,113,113,0.32);
+
+    --amber:#fbbf24;
+    --amber-soft:rgba(251,191,36,0.13);
+    --amber-line:rgba(251,191,36,0.28);
+
+    --t1:#60a5fa; --t1-bg:rgba(59,130,246,0.10); --t1-pill:rgba(59,130,246,0.18); --t1-line:rgba(96,165,250,0.30);
+    --t2:#2dd4bf; --t2-bg:rgba(45,212,191,0.088); --t2-pill:rgba(45,212,191,0.16); --t2-line:rgba(45,212,191,0.28);
+    --t3:#818cf8; --t3-bg:rgba(129,140,248,0.09); --t3-pill:rgba(129,140,248,0.17); --t3-line:rgba(129,140,248,0.28);
+    --t4:#b8afa6; --t4-bg:rgba(184,175,166,0.075); --t4-pill:rgba(184,175,166,0.14); --t4-line:rgba(184,175,166,0.24);
+
+    --shadow-sm:0 1px 2px rgba(0,0,0,0.40);
+    --shadow-card:0 1px 2px rgba(0,0,0,0.45), 0 8px 22px -6px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+    --shadow-hover:0 4px 10px rgba(0,0,0,0.50), 0 12px 28px -6px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
+    --shadow-btn:0 1px 2px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    --shadow-primary:0 1px 3px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.18);
+    --shadow-pop:0 14px 36px rgba(0,0,0,0.60);
+    --toast-bg:#f2f4f7;
+    --toast-ink:#111318;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a5b0c2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   }
+
   *{box-sizing:border-box}
   html{font-size:15.5px}
+  html.font-large body{zoom:1.1}
   body{
-    margin:0;background-color:var(--bg);background-image:var(--bg-glow);background-repeat:no-repeat;color:var(--ink);
+    margin:0;
+    background-color:var(--bg);
+    background-image:var(--bg-glow);
+    background-repeat:no-repeat;
+    color:var(--ink);
     font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    line-height:1.56;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;
+    line-height:1.56;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    transition:background-color .15s ease, color .15s ease;
   }
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .wrap{max-width:1136px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:756px;margin:0 auto}
 
+  /* Sticky macOS Topbar */
   .topbar{
-    position:sticky;top:0;z-index:40;height:58px;background:var(--chrome-bg);
-    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    position:sticky;top:0;z-index:40;height:58px;
+    background:var(--chrome-bg);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
     border-bottom:1px solid var(--line);
   }
   .topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .brand-mark{width:27px;height:27px;border-radius:7px;flex:none;box-shadow:0 2px 6px rgba(29,78,216,0.26), inset 0 1px 0 rgba(255,255,255,0.25)}
+  .brand-mark{
+    width:27px;height:27px;flex:none;border-radius:7px;display:block;
+    box-shadow:0 2px 6px rgba(29,78,216,0.26), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
   .brand h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-0.025em;white-space:nowrap}
-  .meta-right{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;background:var(--surface-2);border:1px solid var(--line);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .brand-sub{
+    font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+    background:var(--surface-2);border:1px solid var(--line);
+    padding:3px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .head-actions{display:flex;align-items:center;gap:8px;flex:none}
 
+  /* Tactile Buttons */
+  .btn{
+    height:33px;padding:0 13px;border-radius:var(--r-md);
+    border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+    font:inherit;font-size:13px;font-weight:500;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    white-space:nowrap;box-shadow:var(--shadow-btn);
+    transition:background .12s, border-color .12s, color .12s, transform .1s, box-shadow .12s;
+  }
+  .btn:hover{background:var(--surface-2);border-color:var(--line-strong)}
+  .btn:active:not(:disabled){transform:translateY(0.5px)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.primary{
+    background:linear-gradient(180deg, var(--accent) 0%, var(--accent-hover) 100%);
+    border-color:var(--accent-hover);color:#fff;font-weight:600;box-shadow:var(--shadow-primary);
+  }
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.subtle{background:transparent;border-color:transparent;color:var(--muted);box-shadow:none}
+  .btn.subtle:hover{background:var(--surface-2);color:var(--ink)}
+  .btn.danger-ghost{background:transparent;border-color:var(--line-strong);color:var(--warn);box-shadow:none}
+  .btn.danger-ghost:hover{background:var(--warn-soft);border-color:var(--warn-line)}
+  .btn.sm{height:28px;padding:0 10px;font-size:12px;border-radius:var(--r-sm)}
+  .btn svg{width:14px;height:14px;flex:none}
+  .spin{animation:spin .85s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none;background:var(--faint)}
+  .dot.ok{background:var(--ok)}
+  .dot.err{background:var(--warn)}
+  .dot.accent{background:var(--accent)}
+  .dot.amber{background:var(--amber)}
+  .dot.muted{background:var(--faint)}
+
+  /* Tabs */
   .tabbar{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,0.025)}
-  .tabs{display:flex;gap:4px}
-  .tabs button{position:relative;border:none;background:transparent;color:var(--muted);padding:12px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .tabs{display:flex;gap:4px;margin:0;padding:0}
+  .tabs button{
+    position:relative;border:none;background:transparent;color:var(--muted);
+    padding:12px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:color .12s;
+  }
   .tabs button:hover{color:var(--ink)}
   .tabs button[aria-selected="true"]{color:var(--accent);font-weight:650}
-  .tabs button[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2.5px;background:var(--accent);border-radius:3px 3px 0 0}
-  .tabs .badge{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+  .tabs button[aria-selected="true"]::after{
+    content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2.5px;
+    background:var(--accent);border-radius:3px 3px 0 0;
+  }
+  .tabs .badge{
+    font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;
+    padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);
+  }
   .tabs button[aria-selected="true"] .badge:not(.err){background:var(--accent-soft);color:var(--accent)}
   .tabs .badge.err{background:var(--warn-soft);color:var(--warn)}
 
-  main{padding:18px 0 44px}
-  .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none;background:var(--faint)}
-  .dot.ok{background:var(--ok)} .dot.err{background:var(--warn)} .dot.accent{background:var(--accent)} .dot.amber{background:var(--amber)}
+  main{padding:18px 0 52px}
 
-  .strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-card);overflow:hidden;margin-bottom:18px}
-  .strip-cell{padding:15px 18px;border-right:1px solid var(--line)}
+  /* 4-Cell KPI Strip */
+  .strip{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-card);overflow:hidden;margin-bottom:18px;
+  }
+  .strip.static-mode{grid-template-columns:repeat(3,1fr)}
+  .strip-cell{
+    position:relative;padding:15px 18px;min-width:0;
+    border-right:1px solid var(--line);transition:background .15s ease;
+  }
   .strip-cell:last-child{border-right:none}
   .strip-cell.primary{background:var(--accent-wash);box-shadow:inset 0 2px 0 var(--accent)}
-  .strip-cell.urgent,.strip-cell.has-err{background:var(--warn-wash);box-shadow:inset 0 2px 0 var(--warn)}
+  .strip-cell.err{background:var(--warn-wash);box-shadow:inset 0 2px 0 var(--warn)}
+  .strip-cell.clickable{cursor:pointer}
+  .strip-cell.clickable:hover{background:var(--row-hover)}
+  .strip-cell.clickable::after{
+    content:"";position:absolute;right:14px;top:18px;width:6px;height:6px;
+    border-right:1.5px solid var(--faint);border-top:1.5px solid var(--faint);
+    transform:rotate(45deg);opacity:.55;transition:transform .14s, opacity .14s, border-color .14s;
+  }
+  .strip-cell.clickable:hover::after{opacity:1;transform:translateX(2px) rotate(45deg);border-color:var(--accent)}
+
   .strip-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-  .kpi-icon{width:26px;height:26px;border-radius:7px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .kpi-icon{
+    width:26px;height:26px;border-radius:7px;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+  }
   .kpi-icon svg{width:14px;height:14px}
   .kpi-icon.accent{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
   .kpi-icon.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
   .kpi-icon.err{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+  .kpi-icon.amber{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+
   .strip-label{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
-  .strip-val{font-size:23px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1.18}
+  .strip-val{font-size:23px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.18}
   .strip-cell.primary .strip-val{color:var(--accent)}
-  .strip-cell.urgent .strip-val,.strip-cell.has-err .strip-val{color:var(--warn)}
-  .strip-sub{font-size:12px;color:var(--faint);margin-top:4px}
+  .strip-cell.err .strip-val{color:var(--warn)}
+  .strip-sub{font-size:12px;color:var(--faint);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .strip-sub.soon-alert{color:var(--warn);font-weight:600}
 
+  /* Filter Chips */
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
-  .chips button{height:31px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);transition:all .12s}
-  .chips button:hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-0.5px)}
-  .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:600;box-shadow:0 2px 6px rgba(15,23,42,0.16)}
-  .chips button .n{font-size:11px;padding:0 6px;border-radius:999px;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--muted)}
-  .chips button[aria-pressed="true"] .n{background:rgba(255,255,255,0.18);color:inherit}
+  .chip{
+    height:31px;padding:0 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;user-select:none;
+    display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);
+    transition:all .12s ease;
+  }
+  .chip:hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-0.5px)}
+  .chip[aria-pressed="true"], .chip.active{
+    background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:600;
+    box-shadow:0 2px 6px rgba(15,23,42,0.16);
+  }
+  .chip.star-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+  .chip .n{
+    font-size:11px;padding:0 6px;border-radius:999px;font-variant-numeric:tabular-nums;
+    background:var(--surface-2);color:var(--muted);
+  }
+  .chip[aria-pressed="true"] .n, .chip.active .n{background:rgba(255,255,255,0.18);color:inherit}
 
+  /* Controls */
   .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 13px}
   .search-wrap{position:relative;flex:1 1 240px;min-width:180px}
   .search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--faint);pointer-events:none}
   .search-wrap input{width:100%;padding-left:33px}
-  .controls input[type=search],.controls select{height:35px;padding:0 11px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--input-bg);color:var(--ink);font:inherit;font-size:13px}
-  .controls input[type=search]:focus,.controls select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .controls select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 9px center;cursor:pointer}
-  .chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+  .input, .controls input[type=search], .controls select{
+    height:35px;padding:0 11px;border:1px solid var(--line-strong);border-radius:var(--r-md);
+    background:var(--input-bg);color:var(--ink);font:inherit;font-size:13px;
+    transition:border-color .12s, box-shadow .12s;
+  }
+  .input:focus, .controls input[type=search]:focus, .controls select:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);
+  }
+  .input{width:100%}
+  select.input, .controls select{
+    appearance:none;-webkit-appearance:none;padding-right:28px;
+    background-image:var(--chev);background-repeat:no-repeat;background-position:right 9px center;
+    cursor:pointer;
+  }
+  .chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;padding:0 4px}
 
+  /* Job Table */
   .table-shell{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-card);overflow:hidden}
   table{width:100%;border-collapse:collapse;table-layout:fixed}
-  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{background:var(--surface-subtle);font-size:12px;font-weight:600;color:var(--faint);letter-spacing:0.02em;padding-top:10px;padding-bottom:10px}
   tbody tr:last-child td{border-bottom:none}
   tbody tr.job-row td{transition:background .12s ease, box-shadow .12s ease}
   tbody tr.job-row:hover td{background:var(--row-hover)}
   tbody tr.job-row:hover td:first-child{box-shadow:inset 2.5px 0 0 var(--accent)}
   tbody tr.job-row.is-today td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+  tbody tr.job-row.is-today:hover td{background:rgba(217,45,32,0.038)}
   tbody tr.is-closed td{opacity:.56}
 
+  /* 4-Tier Editorial Group Dividers */
   tr.tier-group td{padding:10px 16px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
   tbody tr.tier-group:first-child td{border-top:none}
   tr.tier-group.t1 td{background:var(--t1-bg);box-shadow:inset 3.5px 0 0 var(--t1)}
   tr.tier-group.t2 td{background:var(--t2-bg);box-shadow:inset 3.5px 0 0 var(--t2)}
   tr.tier-group.t3 td{background:var(--t3-bg);box-shadow:inset 3.5px 0 0 var(--t3)}
   tr.tier-group.t4 td{background:var(--t4-bg);box-shadow:inset 3.5px 0 0 var(--t4)}
-  .tg-inner{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+  .tg-inner{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:-0.01em}
   .tg-dot{width:7px;height:7px;border-radius:50%;flex:none}
   tr.tier-group.t1 .tg-dot{background:var(--t1)} tr.tier-group.t1 .tg-title{color:var(--t1)}
   tr.tier-group.t2 .tg-dot{background:var(--t2)} tr.tier-group.t2 .tg-title{color:var(--t2)}
@@ -160,12 +336,55 @@
   .tier-micro.t3{background:var(--t3-pill);color:var(--t3);border-color:var(--t3-line)}
   .tier-micro.t4{background:var(--t4-pill);color:var(--t4);border-color:var(--t4-line)}
 
-  .org-name{font-size:14.5px;font-weight:700;color:var(--ink)}
-  .job-title{font-size:14.5px;font-weight:600;line-height:1.45}
-  .badge-new{display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;font-size:10px;font-weight:700;letter-spacing:0.04em;padding:1px 6px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
-  .job-meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .org-row{display:flex;align-items:flex-start;gap:7px}
+  .star-btn{
+    width:24px;height:24px;flex:none;margin-top:1px;padding:0;border-radius:6px;
+    border:1px solid transparent;background:transparent;color:var(--faint);cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;transition:all .12s;
+  }
+  .star-btn:hover{background:var(--surface-2);color:var(--amber)}
+  .star-btn.on{color:var(--amber);background:var(--amber-soft);border-color:var(--amber-line)}
+  .star-btn svg{width:14px;height:14px}
+  .org-name{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.38}
+  .org-sub{margin-top:4px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+
+  .stage-pill{
+    display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+    font-size:11px;font-weight:650;padding:1.5px 7px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);
+    transition:all .12s;
+  }
+  .stage-pill:hover{border-color:var(--accent-line);color:var(--accent)}
+  .stage-pill.s-plan{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+  .stage-pill.s-applied{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  .stage-pill.s-pass{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+  .stage-pill.s-drop{opacity:.65}
+
+  .job-title{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.42}
+  .badge-new{
+    display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;
+    font-size:10px;font-weight:700;letter-spacing:0.04em;padding:1px 6px;border-radius:999px;
+    background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);
+  }
+  .job-meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .emp-reg{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);line-height:18px}
-  .job-note{font-size:12.5px;color:var(--faint);margin-top:4px}
+  .spec-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .spec-chip{
+    font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;
+    background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
+  }
+  .job-note{font-size:12px;color:var(--faint);margin-top:4px;line-height:1.45}
+  .bm-memo-preview{
+    margin-top:5px;padding:4px 8px;border-radius:6px;font-size:12px;color:var(--ink-2);
+    background:var(--amber-soft);border-left:2.5px solid var(--amber);
+  }
+
+  /* Inline Bookmark/Memo Drawer Row */
+  tr.bm-drawer td{background:var(--surface-subtle);padding:11px 16px;border-bottom:1px solid var(--line)}
+  .bm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .bm-bar select{width:130px;height:31px;font-size:12.5px}
+  .bm-bar input{flex:1 1 240px;height:31px;font-size:12.5px}
+
   .place-txt{font-size:13.5px;color:var(--ink-2);font-weight:500}
   .dl-main{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap}
   .dl-sub{font-size:12px;color:var(--faint);margin-top:3px;font-variant-numeric:tabular-nums}
@@ -176,34 +395,132 @@
   .dday.closed{color:var(--faint)}
 
   .links{text-align:right;white-space:nowrap}
-  .link-primary{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);background:var(--card);box-shadow:var(--shadow-btn);transition:all .14s ease}
+  .link-stack{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .link-btn-row{display:inline-flex;align-items:center;gap:5px}
+  .link-primary{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:5px 10px;border-radius:7px;font-size:12.5px;font-weight:600;
+    color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);
+    background:var(--card);box-shadow:var(--shadow-btn);transition:all .14s ease;
+  }
   tbody tr.job-row:hover .link-primary{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
-  tbody tr.job-row:hover .link-primary:hover,.link-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow-primary)}
-  .link-sub{display:block;margin-top:5px;font-size:12px;color:var(--muted);text-decoration:none}
+  tbody tr.job-row:hover .link-primary:hover, .link-primary:hover{
+    background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow-primary);
+  }
+  .icon-act{
+    width:29px;height:29px;padding:0;border-radius:7px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    display:inline-flex;align-items:center;justify-content:center;transition:all .12s;
+  }
+  .icon-act:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+  .icon-act svg{width:13.5px;height:13.5px}
+  .link-sub{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .link-sub:hover{color:var(--accent);text-decoration:underline}
+
   .empty{padding:48px 16px;text-align:center;color:var(--muted);font-size:14px}
 
-  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
-  .hcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-card);transition:transform .14s ease, box-shadow .14s ease}
+  /* Hospital Status Cards + History Pattern */
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .hcard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:0;display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:var(--shadow-card);transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+  }
   .hcard:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
   .hcard-body{padding:14px 16px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
   .hcard.has-jobs{border-color:var(--accent-line);background:var(--accent-wash), var(--card);box-shadow:inset 3px 0 0 var(--accent), var(--shadow-card)}
+  .hcard.has-jobs:hover{box-shadow:inset 3px 0 0 var(--accent), var(--shadow-hover)}
   .hcard.is-err{border-color:var(--warn-line);background:var(--warn-wash), var(--card);box-shadow:inset 3px 0 0 var(--warn), var(--shadow-card)}
   .hcard.is-warn{border-color:var(--amber-line);box-shadow:inset 3px 0 0 var(--amber), var(--shadow-card)}
   .hcard.is-paused{opacity:.58;border-style:dashed;background:var(--surface-subtle);box-shadow:none}
+  .hcard.is-paused:hover{transform:none;box-shadow:none}
   .hcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-  .hcard h3{margin:0;font-size:14px;font-weight:700}
+  .hcard h3{margin:0;font-size:14px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)}
   .hcard-status{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
   .hcard-jobs{font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
   .hcard-err{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:6px 9px;border-radius:6px;word-break:break-all}
-  .hcard-foot{margin-top:auto;padding:9px 16px;background:var(--surface-subtle);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--faint)}
-  .hcard-foot a{color:var(--muted);text-decoration:none;font-weight:600}
+  .hcard-hist{margin-top:2px;font-size:12px;color:var(--faint)}
+  .hcard-hist summary{cursor:pointer;color:var(--muted);font-weight:500;list-style:none;display:flex;align-items:center;gap:5px}
+  .hcard-hist summary::-webkit-details-marker{display:none}
+  .hcard-hist summary:hover{color:var(--accent)}
+  .hcard-hist ul{margin:6px 0 0;padding:6px 0 0 14px;border-top:1px dashed var(--line)}
+  .hcard-hist li{margin:2px 0;font-size:11.5px;color:var(--ink-2)}
+  .hcard-foot{
+    margin-top:auto;padding:9px 16px;background:var(--surface-subtle);border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
+  .hcard-foot a{font-size:12.5px;color:var(--muted);text-decoration:none;font-weight:600}
   .hcard-foot a:hover{color:var(--accent)}
 
-  footer{color:var(--faint);font-size:12px;padding:28px 0 12px;text-align:center}
+  /* Settings */
+  .pref-section{margin-bottom:26px}
+  .pref-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 9px 2px;letter-spacing:-0.015em}
+  .pref-ico{width:22px;height:22px;border-radius:6px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+  .pref-ico svg{width:13px;height:13px}
+  .pref-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-card);overflow:hidden}
+  .pref-row{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .pref-row:last-child{border-bottom:none}
+  .pref-row.foot{background:var(--surface-subtle)}
+  .pref-row.stack{flex-direction:column;align-items:stretch;gap:10px}
+  .pref-info{flex:1 1 240px;min-width:0}
+  .pref-row.stack .pref-info{flex:0 0 auto}
+  .pref-label{font-size:13.5px;font-weight:600;color:var(--ink)}
+  .pref-desc{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .pref-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  [data-preset]:hover{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+
+  .pill-check-group{display:flex;flex-wrap:wrap;gap:7px}
+  .pill-check{position:relative;display:inline-flex;align-items:center;cursor:pointer;user-select:none}
+  .pill-check input{position:absolute;opacity:0;width:0;height:0}
+  .pill-check span{height:31px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:500;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);display:inline-flex;align-items:center;box-shadow:var(--shadow-sm);transition:all .12s}
+  .pill-check input:checked + span{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:650}
+  .pill-check input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+
+  .switch{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:40px;height:23px;border-radius:999px;background:var(--line-strong);cursor:pointer;transition:background .16s ease;margin:0}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.24);transition:transform .16s ease}
+  .switch:checked{background:var(--accent)}
+  .switch:checked::after{transform:translateX(17px)}
+
+  .seg{display:inline-flex;padding:3px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line)}
+  .seg button{border:none;background:transparent;color:var(--muted);height:28px;padding:0 12px;border-radius:6px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .12s}
+  .seg button svg{width:13px;height:13px}
+  .seg button:hover{color:var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:650;box-shadow:var(--shadow-sm)}
+
+  .form-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;width:100%}
+  .field-sm{display:flex;flex-direction:column;gap:5px}
+  .field-sm label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .field-sm small{font-size:12px;color:var(--faint)}
+  .inline-input-row{display:flex;gap:8px;align-items:center}
+
+  .status-box{font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 12px;display:none}
+  .status-box.ok{color:var(--ok);background:var(--ok-soft);border-color:var(--ok-line)}
+  .status-box.warn{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
+
+  /* Guidelines */
+  .guide-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:12px;box-shadow:var(--shadow-card)}
+  .guide-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .step-num{width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .guide-head h3{margin:0;font-size:14.5px;font-weight:700}
+  .guide-card p, .guide-card li{font-size:13.5px;color:var(--ink-2);margin:5px 0}
+  .guide-card ol, .guide-card ul{margin:6px 0 0;padding-left:18px}
+  .guide-note{background:var(--accent-soft);border:1px solid var(--accent-line);border-left:3.5px solid var(--accent);border-radius:var(--r-lg);padding:14px 18px;font-size:13px;color:var(--ink);margin-bottom:14px}
+  code{background:var(--surface-2);color:var(--ink);padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+
+  .toast{
+    position:fixed;bottom:20px;right:20px;z-index:999;
+    background:var(--toast-bg);color:var(--toast-ink);
+    padding:10px 15px;border-radius:999px;font-size:13px;font-weight:500;
+    box-shadow:var(--shadow-pop);max-width:400px;
+    display:inline-flex;align-items:center;gap:8px;
+    opacity:0;transform:translateY(8px);transition:.18s ease;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+
   [hidden]{display:none !important}
   @media (max-width:780px){
-    .tg-desc{display:none}
-    .strip{grid-template-columns:repeat(2,1fr)}
+    .brand-sub,.tg-desc{display:none}
+    .strip,.strip.static-mode{grid-template-columns:repeat(2,1fr)}
     .strip-cell:nth-child(2){border-right:none}
     .strip-cell:nth-child(1),.strip-cell:nth-child(2){border-bottom:1px solid var(--line)}
     .table-shell{border:none;background:transparent;box-shadow:none}
@@ -213,6 +530,7 @@
     tr.job-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:9px;padding:7px 0;box-shadow:var(--shadow-card)}
     tr.job-row td{border:none;padding:4px 14px}
     .links{text-align:left;padding-top:6px}
+    .link-stack{align-items:flex-start}
   }
 </style>
 </head>
@@ -226,63 +544,82 @@
         <path d="M28 16h8v12h12v8H36v12h-8V36H16v-8h12z" fill="#eef6ff"/>
         <circle cx="49" cy="15" r="5.5" fill="#f5c542"/>
       </svg>
-      <h1>방사선사 채용 현황판</h1>
+      <h1>방사선사 채용 트래커</h1>
+      <span class="brand-sub" id="topMeta">전국 병원 채용 모니터링</span>
     </div>
-    <div class="meta-right"><span id="totalHospMeta">-</span> · <span id="updFull">-</span></div>
+    <div class="head-actions">
+      <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="다크/라이트 모드 전환">테마</button>
+      <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
+      <button type="button" class="btn primary local-only" id="btnScanNow">
+        <svg id="scanIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span id="scanBtnText">스캔</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<nav class="tabbar">
+<nav class="tabbar" aria-label="주요 메뉴">
   <div class="wrap">
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tabJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
-      <button type="button" role="tab" id="tabHosp" aria-selected="false">병원 현황 <span class="badge" id="bHosp">0</span></button>
+      <button type="button" role="tab" id="tJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
+      <button type="button" role="tab" id="tHosp" aria-selected="false">병원 현황 <span class="badge" id="bHosp">0</span></button>
+      <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
+      <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
     </div>
   </div>
 </nav>
 
 <main class="wrap">
-  <div class="strip">
+  <div class="strip" id="kpiStrip">
     <div class="strip-cell primary">
       <div class="strip-head">
-        <span class="kpi-icon accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+        <span class="kpi-icon accent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </span>
         <div class="strip-label">접수 중 공고</div>
       </div>
       <div class="strip-val" id="sOpen">-</div>
-      <div class="strip-sub">상급종합 · 대학 · 공공 · 종합</div>
+      <div class="strip-sub" id="sOpenSub">내 설정 범위 기준</div>
     </div>
-    <div class="strip-cell" id="cSoon">
+    <div class="strip-cell" id="cHealth">
       <div class="strip-head">
-        <span class="kpi-icon" id="iSoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
-        <div class="strip-label">3일 이내 마감</div>
-      </div>
-      <div class="strip-val" id="sSoon">-</div>
-      <div class="strip-sub">마감 임박 공고</div>
-    </div>
-    <div class="strip-cell" id="healthCard">
-      <div class="strip-head">
-        <span class="kpi-icon ok" id="iHealth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="kpi-icon ok" id="iHealth">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
         <div class="strip-label"><span class="dot ok" id="dHealth"></span>병원 수집 상태</div>
       </div>
       <div class="strip-val" id="sHealth">-</div>
-      <div class="strip-sub" id="sHealthSub">정상 확인</div>
+      <div class="strip-sub" id="sHealthSub">최근 확인 대기</div>
     </div>
-    <div class="strip-cell">
+    <div class="strip-cell clickable" id="cStar" title="관심 공고만 모아보기">
       <div class="strip-head">
-        <span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
-        <div class="strip-label">최근 스캔 (KST)</div>
+        <span class="kpi-icon amber" id="iStar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <div class="strip-label">관심 · 지원 현황</div>
       </div>
-      <div class="strip-val" id="sUpd">-</div>
-      <div class="strip-sub">평일 주간 15분 간격</div>
+      <div class="strip-val" id="sStar">0건</div>
+      <div class="strip-sub" id="sStarSub">공고에 별표해 마감 D-1 알림</div>
+    </div>
+    <div class="strip-cell clickable local-only" id="cTg" title="설정에서 텔레그램 알림 연동">
+      <div class="strip-head">
+        <span class="kpi-icon" id="iTg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </span>
+        <div class="strip-label"><span class="dot muted" id="dTg"></span>텔레그램 알림</div>
+      </div>
+      <div class="strip-val" id="sTg">-</div>
+      <div class="strip-sub" id="sTgSub">설정에서 연동</div>
     </div>
   </div>
 
-  <section id="paneJobs">
+  <!-- TAB 1: JOBS -->
+  <section id="pJobs">
     <div class="chips" id="deptChips"></div>
     <div class="controls">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="q" placeholder="병원명, 공고명, 부서 검색">
+        <input type="search" id="q" placeholder="병원명, 공고명, MR·CT·초음파 검색">
       </div>
       <select id="fTier">
         <option value="">전체 등급</option>
@@ -311,19 +648,22 @@
       <table>
         <colgroup>
           <col style="width:23%">
-          <col style="width:41%">
-          <col style="width:12%">
+          <col style="width:39%">
+          <col style="width:11%">
           <col style="width:15%">
-          <col style="width:9%">
+          <col style="width:12%">
         </colgroup>
-        <thead><tr><th>병원</th><th>채용 공고</th><th>지역</th><th>마감일</th><th style="text-align:right">원문</th></tr></thead>
+        <thead>
+          <tr><th>병원</th><th>채용 공고</th><th>지역</th><th>마감일</th><th style="text-align:right">원문 · 일정</th></tr>
+        </thead>
         <tbody id="rows"></tbody>
       </table>
       <div class="empty" id="emptyJobs">공고를 불러오는 중…</div>
     </div>
   </section>
 
-  <section id="paneHosp" hidden>
+  <!-- TAB 2: HOSPITAL STATUS -->
+  <section id="pHosp" hidden>
     <div class="controls">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -338,9 +678,10 @@
       </select>
       <select id="hfStatus">
         <option value="">전체 상태</option>
+        <option value="active">감시 중</option>
         <option value="has_jobs">공고 있음</option>
-        <option value="ok">정상 수집</option>
         <option value="error">수집 오류</option>
+        <option value="paused">범위 제외</option>
       </select>
       <select id="hfRegion"><option value="">전체 지역</option></select>
     </div>
@@ -348,23 +689,361 @@
     <div class="empty" id="emptyHosp" hidden>조건에 맞는 병원이 없습니다.</div>
   </section>
 
-  <footer>각 병원 공식 채용 페이지 및 채용 포털에서 자동 수집합니다. 지원 전 반드시 원문 공고를 확인하세요.</footer>
+  <!-- TAB 3: SETTINGS (LOCAL APP ONLY) -->
+  <section id="pSet" hidden class="local-only">
+    <div class="narrow">
+
+      <div class="pref-section">
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>
+          수집 및 알림 범위
+        </div>
+        <div class="pref-card">
+          <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">빠른 프리셋</div>
+              <div class="pref-desc">자주 쓰는 조합을 한 번에 적용합니다.</div>
+            </div>
+            <div class="pref-actions">
+              <button type="button" class="btn sm" data-preset="tertiary_all">상급종합 (47)</button>
+              <button type="button" class="btn sm" data-preset="all_univ">대학 · 공공 전체</button>
+              <button type="button" class="btn sm" data-preset="nationwide_all">전국 종합병원 전체</button>
+              <button type="button" class="btn sm" data-preset="metro_tertiary">수도권 상급종합</button>
+              <button type="button" class="btn sm" data-preset="tertiary_regular">상급종합 · 정규직</button>
+            </div>
+          </div>
+
+          <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">병원 등급</div>
+              <div class="pref-desc">선택한 등급의 병원만 스캔하고 텔레그램 알림을 받습니다.</div>
+            </div>
+            <div class="pill-check-group">
+              <label class="pill-check"><input type="checkbox" name="setTier" value="상급종합"><span>상급종합 (47)</span></label>
+              <label class="pill-check"><input type="checkbox" name="setTier" value="2차대학"><span>2차 대학병원</span></label>
+              <label class="pill-check"><input type="checkbox" name="setTier" value="공공·의료원"><span>공공·의료원·보훈</span></label>
+              <label class="pill-check"><input type="checkbox" name="setTier" value="일반종합"><span>일반 종합병원</span></label>
+            </div>
+          </div>
+
+          <div class="pref-row stack">
+            <div class="pref-info"><div class="pref-label">고용형태</div></div>
+            <div class="pill-check-group">
+              <label class="pill-check"><input type="checkbox" name="setEmp" value="정규직"><span>정규직</span></label>
+              <label class="pill-check"><input type="checkbox" name="setEmp" value="계약직"><span>계약직·기간제·임시직</span></label>
+              <label class="pill-check"><input type="checkbox" name="setEmp" value="대체"><span>휴직·육아휴직 대체</span></label>
+            </div>
+          </div>
+
+          <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">지역 필터</div>
+              <div class="pref-desc">선택하지 않으면 전국 전체를 대상으로 합니다.</div>
+            </div>
+            <div class="chips" id="setRegions" style="margin:0"></div>
+          </div>
+
+          <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">부서 필터</div>
+              <div class="pref-desc">선택하지 않으면 전체 부서를 포함합니다.</div>
+            </div>
+            <div class="chips" id="setDepts" style="margin:0"></div>
+          </div>
+
+          <div class="pref-row stack">
+            <div class="form-two">
+              <div class="field-sm">
+                <label for="setExcludeKw">제외 키워드</label>
+                <input type="text" class="input" id="setExcludeKw" placeholder="예: 파트타임, 야간전담">
+                <small>쉼표로 구분하여 입력합니다.</small>
+              </div>
+              <div class="field-sm">
+                <label for="setFailThreshold">수집 실패 경보 기준</label>
+                <select class="input" id="setFailThreshold">
+                  <option value="2">연속 2회 실패 시 알림</option>
+                  <option value="3">연속 3회 실패 시 알림</option>
+                  <option value="5">연속 5회 실패 시 알림</option>
+                </select>
+                <small>일시적 네트워크 오류는 무시합니다.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">수집 실패 경보 알림</div>
+              <div class="pref-desc">병원 사이트 개편 등으로 연속 오류 발생 시 텔레그램으로 알립니다.</div>
+            </div>
+            <input type="checkbox" class="switch" id="setAlertFail">
+          </div>
+
+          <div class="pref-row foot">
+            <div class="pref-desc" style="margin:0">변경한 범위는 저장 후 즉시 반영할 수 있습니다.</div>
+            <div class="pref-actions">
+              <button type="button" class="btn" id="btnSaveOnly">설정만 저장</button>
+              <button type="button" class="btn primary" id="btnSaveAndScan">저장 및 스캔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pref-section">
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+          텔레그램 알림
+        </div>
+        <div class="pref-card">
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">신규 공고 · 마감 변경 · 관심 공고 D-1 알림</div>
+              <div class="pref-desc">새 공고, 마감일 연장/조기마감, 별표(★) 공고 마감 D-1·당일 리마인드를 전송합니다.</div>
+            </div>
+            <input type="checkbox" class="switch" id="setAlertNew">
+          </div>
+
+          <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">소리·진동 알림 등급</div>
+              <div class="pref-desc">선택한 등급은 소리 알림으로, 나머지는 무음(진동 없음)으로 도착합니다.</div>
+            </div>
+            <div class="pill-check-group">
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="상급종합"><span>상급종합</span></label>
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="2차대학"><span>2차대학</span></label>
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="공공·의료원"><span>공공·의료원</span></label>
+              <label class="pill-check"><input type="checkbox" name="setSoundTier" value="일반종합"><span>일반종합</span></label>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">다건 감지 시 1통으로 묶기</div>
+              <div class="pref-desc">한 번 스캔에서 여러 건이 동시에 잡히면 도배 대신 등급별 요약 1통으로 묶어 보냅니다.</div>
+            </div>
+            <select class="input" id="setDigestThreshold" style="width:155px">
+              <option value="2">2건 이상 묶음</option>
+              <option value="3">3건 이상 묶음</option>
+              <option value="4">4건 이상 묶음</option>
+              <option value="6">6건 이상 묶음</option>
+            </select>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">Mac 앱 수동 스캔 시 알림 발송</div>
+              <div class="pref-desc">GitHub Actions 24시간 알림 사용 중에는 이중 발송 방지를 위해 끄는 것을 권장합니다.</div>
+            </div>
+            <input type="checkbox" class="switch" id="setLocalScanAlert">
+          </div>
+
+          <div class="pref-row stack">
+            <div class="form-two">
+              <div class="field-sm">
+                <label for="tgToken">Bot Token</label>
+                <input type="password" class="input" id="tgToken" placeholder="123456789:ABCdef...">
+                <small id="tgTokenHint">로컬 PC의 data/secrets.json에만 저장됩니다.</small>
+              </div>
+              <div class="field-sm">
+                <label for="tgChatId">Chat ID</label>
+                <div class="inline-input-row">
+                  <input type="text" class="input" id="tgChatId" placeholder="987654321">
+                  <button type="button" class="btn" id="btnDetectChatId">자동 찾기</button>
+                </div>
+                <small>봇에 /start 전송 후 자동 찾기를 누르세요.</small>
+              </div>
+            </div>
+            <div id="tgStatus" class="status-box"></div>
+          </div>
+
+          <div class="pref-row foot">
+            <div class="pref-desc" style="margin:0">텔레그램 Bot API는 무료로 제공됩니다.</div>
+            <div class="pref-actions">
+              <button type="button" class="btn" id="btnTestTg">테스트 발송</button>
+              <button type="button" class="btn primary" id="btnSaveTg">저장</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pref-section">
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+          PC 백그라운드 자동 실행 (macOS)
+        </div>
+        <div class="pref-card">
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">자동 스캔 주기</div>
+              <div class="pref-desc" id="autoDetail">창을 닫아도 맥북이 켜져 있는 동안 백그라운드에서 주기적으로 확인합니다.</div>
+            </div>
+            <div class="pref-actions">
+              <select class="input" id="setInterval" style="width:120px">
+                <option value="5">5분마다</option>
+                <option value="10">10분마다</option>
+                <option value="15">15분마다</option>
+                <option value="30">30분마다</option>
+                <option value="60">1시간마다</option>
+              </select>
+              <button type="button" class="btn primary" id="btnAutoOn">켜기</button>
+              <button type="button" class="btn danger-ghost" id="btnAutoOff">끄기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pref-section">
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+          GitHub Actions 원격 실행 (맥북 꺼놔도 24시간 알림)
+        </div>
+        <div class="pref-card">
+          <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">GitHub 저장소 동기화</div>
+              <div class="pref-desc">설정과 관심 공고(★)를 동기화하면 맥북이 꺼져 있어도 평일 08:00~20:45 매 15분마다 자동 감시 및 D-1 리마인드를 보냅니다.</div>
+            </div>
+            <div class="inline-input-row">
+              <input type="text" class="input" id="gitRemote" placeholder="https://github.com/아이디/rad-job-tracker.git">
+              <button type="button" class="btn primary" id="btnGitSync">GitHub 동기화</button>
+            </div>
+            <div class="pref-desc" style="margin:0">로컬 <code>data/secrets.json</code>은 <code>.gitignore</code>로 차단되어 업로드되지 않습니다. 토큰은 GitHub 저장소의 <code>Settings → Secrets → Actions</code>에 등록하세요.</div>
+            <div id="gitStatus" class="status-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pref-section">
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          화면
+        </div>
+        <div class="pref-card">
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">화면 테마</div>
+              <div class="pref-desc">일반, 다크 또는 macOS 시스템 설정에 맞춥니다.</div>
+            </div>
+            <div class="seg" role="group" aria-label="화면 테마 선택" id="themeSeg">
+              <button type="button" data-theme-val="light" aria-pressed="false">일반</button>
+              <button type="button" data-theme-val="dark" aria-pressed="false">다크</button>
+              <button type="button" data-theme-val="system" aria-pressed="true">시스템</button>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">글자 크기</div>
+              <div class="pref-desc">화면이 작게 느껴지면 크게 모드로 전환하세요.</div>
+            </div>
+            <div class="seg" role="group" aria-label="글자 크기 선택" id="fontSeg">
+              <button type="button" data-font-val="normal" aria-pressed="true">보통</button>
+              <button type="button" data-font-val="large" aria-pressed="false">크게</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAB 4: GUIDE (LOCAL APP ONLY) -->
+  <section id="pGuide" hidden class="local-only">
+    <div class="narrow">
+      <div class="guide-note">
+        <strong>비용 안내</strong> — 유료 AI API나 별도 서버 없이 텔레그램 Bot API와 GitHub Actions 무료 플랜으로 동작합니다.
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">1</span><h3>관심 공고(★) · 지원 관리 · Apple 캘린더</h3></div>
+        <ul>
+          <li>공고 좌측의 <strong>별표(★)</strong>를 누르거나 상태 버튼을 클릭해 <code>관심 → 지원예정 → 지원완료 → 서류합격 → 면접</code> 단계와 메모를 기록할 수 있습니다.</li>
+          <li><strong>★ 관심·지원예정</strong> 공고는 마감 전날(D-1)과 당일 아침 텔레그램으로 한 번 더 리마인드해 드립니다. (GitHub 동기화 시 맥북이 꺼져 있어도 발송)</li>
+          <li>우측의 <strong>캘린더 아이콘</strong>을 누르면 마감일·마감시간과 공고 링크가 Apple 캘린더에 바로 추가됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">2</span><h3>알림 중복 방지 & 등급별 소리 분리</h3></div>
+        <ul>
+          <li><code>상급종합 · 2차대학</code> 신규 공고는 소리 알림으로, <code>공공·의료원 · 일반종합</code>은 무음으로 도착하며 4건 이상 몰리면 1통 요약으로 자동 묶입니다.</li>
+          <li>이미 발송한 공고는 URL과 제목 지문으로 이중 기억해 재알림을 차단하며, 마감일 연장이나 조기마감이 생기면 별도로 알려드립니다.</li>
+        </ul>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">3</span><h3>전국 87개 병원 직접 수집 & 채용 이력</h3></div>
+        <ul>
+          <li>전국 <strong>제5기 상급종합병원 47개소 전체</strong>와 주요 2차 대학병원(순천향대 4곳·울산대·분당/강남차병원 포함), 공공의료원, 일반 종합병원까지 <strong>87/87곳 직접 수집</strong>합니다.</li>
+          <li><strong>병원 현황</strong> 탭의 각 병원 카드에서 최근 누적 채용 이력(정규직/계약직 패턴)을 펼쳐볼 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="guide-note">
+        프로젝트 폴더: <code id="guideProjectPath">-</code> · 병원 목록은 <code>data/hospitals.json</code>에서 편집할 수 있습니다.
+      </div>
+    </div>
+  </section>
 </main>
+
+<div class="toast" id="toast"><span class="dot" id="toastDot"></span><span id="toastMsg"></span></div>
 
 <script>
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
-const DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","방사선종양학과","건강검진","기타"];
+const ALL_REGIONS = ["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"];
+const ALL_DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","방사선종양학과","건강검진","기타"];
+const STAGES = ["", "관심", "지원예정", "지원완료", "서류합격", "면접", "불합격"];
 const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원"};
-let DATA = { updated:"", summary:{}, jobs:[], hospitals:[] };
+
+let LOCAL_MODE = false;
+let APP = { docs:{jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, all_hospitals:[] };
 let DEPT = "";
+let STAR_ONLY = false;
+let OPEN_DRAWER_ID = null;
+let selRegions = new Set();
+let selDepts = new Set();
+let pollTimer = null;
+let currentTheme = localStorage.getItem("radTheme") || "system";
+
+const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(mode){
+  currentTheme = (mode === "light" || mode === "dark" || mode === "system") ? mode : "system";
+  try { localStorage.setItem("radTheme", currentTheme); } catch(e){}
+  const eff = currentTheme === "system" ? (darkMql.matches ? "dark" : "light") : currentTheme;
+  document.documentElement.setAttribute("data-theme", eff);
+  document.querySelectorAll("#themeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeVal === currentTheme)));
+}
+darkMql.addEventListener("change", () => { if (currentTheme === "system") applyTheme("system"); });
+applyTheme(currentTheme);
+
+function applyFontSize(sz){
+  const large = sz === "large";
+  document.documentElement.classList.toggle("font-large", large);
+  try { localStorage.setItem("radFont", large ? "large" : "normal"); } catch(e){}
+  document.querySelectorAll("#fontSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fontVal === (large ? "large" : "normal"))));
+}
+applyFontSize(localStorage.getItem("radFont") || "normal");
 
 function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function toast(msg, kind=""){
+  $("toastMsg").textContent = msg;
+  $("toastDot").className = "dot " + (kind === "ok" ? "ok" : kind === "err" ? "err" : "accent");
+  const el = $("toast");
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 3400);
+}
 function kstTodayMs(){ const n = new Date(Date.now() + 9*3600000); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); }
 function dayMs(s){ if (!s || s.length < 10) return null; const [y,m,d] = s.slice(0,10).split("-").map(Number); return Date.UTC(y, m-1, d); }
 function isOngoing(j){ return (j.deadline || "") >= "2090-01-01"; }
 function dleft(j){ if (j.closed) return -1; if (isOngoing(j)) return 998; const dm = dayMs(j.deadline); return dm === null ? 999 : Math.round((dm - kstTodayMs()) / DAY); }
-function fmtDate(j){ if (isOngoing(j)) return "상시채용"; const dm = dayMs(j.deadline); if (dm === null) return "공고 확인"; const d = new Date(dm); return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`; }
+function fmtDate(j){
+  if (isOngoing(j)) return "상시채용";
+  const dm = dayMs(j.deadline);
+  if (dm === null) return "공고 확인";
+  const d = new Date(dm);
+  return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`;
+}
 function isNewJob(j){ if (!j.first_seen || j.left < 0) return false; const dm = dayMs(j.first_seen); return dm !== null && (kstTodayMs() - dm) <= DAY; }
 function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : 3; }
 function tierMeta(t){
@@ -373,37 +1052,145 @@ function tierMeta(t){
   if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
   return { cls:"t4", desc:"주요 일반 종합병원" };
 }
-function deadlineBucket(j){ const dl = j.deadline || ""; return !dl ? 2 : (dl >= "2090-01-01" ? 1 : 0); }
+function deadlineBucket(j){ const dl = j.deadline || ""; return !dl ? 2 : dl >= "2090-01-01" ? 1 : 0; }
 function sourceRank(j){ const n = j.note || ""; return (n.includes("잡코리아 수집") || n.includes("인크루트 수집")) ? 1 : 0; }
-function typeGroup(j){ if ((j.sub||"").includes("대체")) return "대체"; return j.type === "정규직" ? "정규직" : "계약직"; }
+function typeGroup(j){ if ((j.sub||"").includes("대체")) return "대체"; if (j.type === "정규직") return "정규직"; return "계약직"; }
+function stageClass(st){
+  if (st === "지원예정" || st === "관심") return "s-plan";
+  if (st === "지원완료") return "s-applied";
+  if (st === "서류합격" || st === "면접") return "s-pass";
+  if (st === "불합격") return "s-drop";
+  return "";
+}
+
+async function api(path, body){
+  const opt = body !== undefined
+    ? { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) }
+    : { method:"GET" };
+  const r = await fetch(path, opt);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+function setStatusBox(id, msg, kind=""){
+  const el = $(id);
+  el.style.display = "block";
+  el.className = "status-box " + kind;
+  el.textContent = msg;
+}
+
+function setTab(name){
+  const map = {jobs:["tJobs","pJobs"], hosp:["tHosp","pHosp"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  Object.entries(map).forEach(([k,[t,p]]) => {
+    if (!$(t) || !$(p)) return;
+    $(t).setAttribute("aria-selected", String(k===name));
+    $(p).hidden = k !== name;
+  });
+}
+
+function getBookmark(id){ return (APP.bookmarks && APP.bookmarks[id]) || {}; }
+async function saveBookmark(id, patch){
+  const cur = {...getBookmark(id), ...patch};
+  if (LOCAL_MODE){
+    const res = await api("/api/bookmarks", { id, ...cur });
+    APP.bookmarks = res.bookmarks || {};
+  } else {
+    const next = {...(APP.bookmarks || {})};
+    if (!cur.starred && !cur.stage && !cur.memo) delete next[id];
+    else next[id] = cur;
+    APP.bookmarks = next;
+    try { localStorage.setItem("radBookmarks", JSON.stringify(next)); } catch(e){}
+  }
+  updateSummaryCards();
+  drawDeptChips();
+  renderJobs();
+}
+
+function downloadIcsBrowser(job){
+  const dl = job.deadline || "";
+  if (!/^20\d{2}-\d{2}-\d{2}$/.test(dl) || dl >= "2090-01-01"){ toast("마감일이 확정된 공고만 추가할 수 있습니다.", "err"); return; }
+  const ymd = dl.replace(/-/g, "");
+  const next = new Date(dayMs(dl) + DAY);
+  const nextYmd = `${next.getUTCFullYear()}${String(next.getUTCMonth()+1).padStart(2,"0")}${String(next.getUTCDate()).padStart(2,"0")}`;
+  const escIcs = s => String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const summary = escIcs(`[마감] ${job.org} — ${job.field}`);
+  const url = job.url || job.site || "";
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RadJobTracker//KR","BEGIN:VEVENT",
+    `UID:radjob-${job.id}@radtracker`,`DTSTART;VALUE=DATE:${ymd}`,`DTEND;VALUE=DATE:${nextYmd}`,
+    `SUMMARY:${summary}`,`DESCRIPTION:${escIcs(url)}`, url ? `URL:${url}` : "",
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY",`DESCRIPTION:${summary} 마감 1일 전`,"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"
+  ].filter(Boolean).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
+  a.download = `${job.org}_${dl}.ics`;
+  a.click();
+  toast("캘린더 일정(.ics)을 다운로드했습니다.", "ok");
+}
+
+async function addJobToCalendar(job){
+  if (LOCAL_MODE){
+    try {
+      const res = await api("/api/calendar/open", job);
+      if (res.ok) toast("Apple 캘린더에서 일정을 열었습니다.", "ok");
+      else toast(res.error || "캘린더 추가 실패", "err");
+    } catch (e) { toast("캘린더 열기 실패", "err"); }
+  } else {
+    downloadIcsBrowser(job);
+  }
+}
 
 function drawDeptChips(){
-  const open = DATA.jobs.filter(j => dleft(j) >= 0);
-  const cnt = {}; open.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
-  $("deptChips").innerHTML = [["","전체",open.length], ...DEPTS.map(d => [d, d, cnt[d]||0])].map(([v,l,n]) =>
-    `<button type="button" data-d="${v}" aria-pressed="${DEPT===v}">${l}<span class="n">${n}</span></button>`
+  const jobs = (APP.docs.jobs || []).filter(j => dleft(j) >= 0);
+  const cnt = {};
+  let starCnt = 0;
+  jobs.forEach(j => {
+    const d = j.dept || "기타";
+    cnt[d] = (cnt[d]||0) + 1;
+    const bm = getBookmark(j.id);
+    if (bm.starred || bm.stage) starCnt++;
+  });
+  const items = [["","전체",jobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
+  const starBtn = `<button type="button" class="chip star-chip" data-star="1" aria-pressed="${STAR_ONLY}">★ 관심·지원<span class="n">${starCnt}</span></button>`;
+  $("deptChips").innerHTML = starBtn + items.map(([v,l,n]) =>
+    `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && DEPT===v}">${l}<span class="n">${n}</span></button>`
   ).join("");
-  $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { DEPT = b.dataset.d; drawDeptChips(); renderJobs(); }));
+  $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.star){ STAR_ONLY = !STAR_ONLY; }
+    else { STAR_ONLY = false; DEPT = b.dataset.d; }
+    drawDeptChips(); renderJobs();
+  }));
 }
 
 function renderJobs(){
-  const q = $("q").value.trim().toLowerCase(), tier = $("fTier").value, reg = $("fRegion").value, typ = $("fType").value, hide = $("hideClosed").checked, sort = $("sort").value;
-  let list = DATA.jobs.map(j => ({...j, left: dleft(j)}));
+  const q = $("q").value.trim().toLowerCase();
+  const tier = $("fTier").value;
+  const reg = $("fRegion").value;
+  const typ = $("fType").value;
+  const hide = $("hideClosed").checked;
+  const sort = $("sort").value;
+
+  let list = (APP.docs.jobs || []).map(j => ({...j, left: dleft(j)}));
   const openList = list.filter(j => j.left >= 0);
-  const soonCnt = openList.filter(j => j.left <= 3).length;
+  const soonCount = openList.filter(j => j.left <= 3).length;
   $("sOpen").textContent = openList.length + "건";
+  $("sOpenSub").textContent = soonCount > 0 ? `3일 이내 마감 임박 ${soonCount}건` : "내 설정 범위 기준";
+  $("sOpenSub").classList.toggle("soon-alert", soonCount > 0);
   $("bJobs").textContent = openList.length;
-  $("sSoon").textContent = soonCnt + "건";
-  $("cSoon").classList.toggle("urgent", soonCnt > 0);
-  $("iSoon").className = "kpi-icon " + (soonCnt > 0 ? "err" : "");
 
   list = list.filter(j => {
+    const bm = getBookmark(j.id);
+    if (STAR_ONLY && !bm.starred && !bm.stage) return false;
     if (hide && j.left < 0) return false;
     if (tier && j.tier !== tier) return false;
     if (reg && j.region !== reg) return false;
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
     if (typ && typeGroup(j) !== typ) return false;
-    if (q && !`${j.org} ${j.field} ${j.place} ${j.dept} ${j.type} ${j.note||""}`.toLowerCase().includes(q)) return false;
+    if (q){
+      const hay = `${j.org} ${j.field} ${j.place} ${j.dept} ${j.type} ${(j.specs||[]).join(" ")} ${j.note||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
 
@@ -425,16 +1212,24 @@ function renderJobs(){
   });
 
   const grouped = sort === "tier";
-  const tierCounts = {}; if (grouped) list.forEach(j => { tierCounts[j.tier] = (tierCounts[j.tier]||0) + 1; });
+  const tierCounts = {};
+  if (grouped) list.forEach(j => { tierCounts[j.tier] = (tierCounts[j.tier]||0) + 1; });
+
   let lastTier = null;
-  const rows = [];
+  const htmlRows = [];
+  const jobById = {};
 
   list.forEach(j => {
+    jobById[j.id] = j;
     const tm = tierMeta(j.tier);
+    const bm = getBookmark(j.id);
     if (grouped && j.tier !== lastTier){
       lastTier = j.tier;
-      rows.push(`<tr class="tier-group ${tm.cls}"><td colspan="5"><div class="tg-inner"><span class="tg-dot"></span><span class="tg-title">${esc(TIER_LABELS[j.tier]||j.tier)}</span><span class="tg-count">${tierCounts[j.tier]}건</span><span class="tg-desc">${tm.desc}</span></div></td></tr>`);
+      htmlRows.push(
+        `<tr class="tier-group ${tm.cls}"><td colspan="5"><div class="tg-inner"><span class="tg-dot"></span><span class="tg-title">${esc(TIER_LABELS[j.tier] || j.tier)}</span><span class="tg-count">${tierCounts[j.tier]}건</span><span class="tg-desc">${tm.desc}</span></div></td></tr>`
+      );
     }
+
     let badge = "";
     if (j.left < 0) badge = '<span class="dday closed">마감</span>';
     else if (j.left === 998) badge = '<span class="dday muted">상시</span>';
@@ -447,36 +1242,121 @@ function renderJobs(){
     if (j.sub) metaParts.push(j.sub);
     const regChip = j.type === "정규직" ? '<span class="emp-reg">정규직</span>' : "";
     const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
-    const tierMicro = grouped ? "" : `<div style="margin-top:4px"><span class="tier-micro ${tm.cls}">${esc(j.tier)}</span></div>`;
-    const links = j.site && j.site !== j.url
-      ? `<a class="link-primary" href="${esc(j.url)}" target="_blank" rel="noopener">공고 &#8599;</a><a class="link-sub" href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>`
-      : `<a class="link-primary" href="${esc(j.url||j.site)}" target="_blank" rel="noopener">사이트 &#8599;</a>`;
+    const tierMicro = grouped ? "" : `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
+    const specsHtml = (j.specs && j.specs.length)
+      ? `<div class="spec-row">${j.specs.map(s => `<span class="spec-chip">${esc(s)}</span>`).join("")}</div>` : "";
+    const stagePill = bm.stage
+      ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
+      : "";
+    const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
 
-    rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
-      <td><div class="org-name">${esc(j.org)}</div>${tierMicro}</td>
-      <td><div class="job-title">${esc(j.field)}${newBadge}</div><div class="job-meta">${regChip}<span>${esc(metaParts.join(" · "))}</span></div>${j.note?`<div class="job-note">${esc(j.note)}</div>`:""}</td>
-      <td><span class="place-txt">${esc(j.place||j.region)}</span></td>
-      <td><div class="dl-main"><span>${fmtDate(j)}</span>${badge}</div><div class="dl-sub">발견 ${esc((j.first_seen||"").slice(5,16))}</div></td>
-      <td class="links">${links}</td>
+    const canCal = /^20\d{2}-\d{2}-\d{2}$/.test(j.deadline || "") && !isOngoing(j);
+    const calBtn = canCal
+      ? `<button type="button" class="icon-act" data-cal-id="${esc(j.id)}" title="Apple 캘린더에 마감일 추가"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>` : "";
+    const memoBtn = `<button type="button" class="icon-act" data-bm-open="${esc(j.id)}" title="지원 상태 · 메모 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>`;
+
+    const starSvg = bm.starred
+      ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    htmlRows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
+      <td>
+        <div class="org-row">
+          <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표 (마감 D-1 알림)">${starSvg}</button>
+          <div>
+            <div class="org-name">${esc(j.org)}</div>
+            <div class="org-sub">${tierMicro}${stagePill}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="job-title">${esc(j.field)}${newBadge}</div>
+        <div class="job-meta">${regChip}<span>${esc(metaParts.join(" · "))}</span></div>
+        ${specsHtml}
+        ${j.note ? `<div class="job-note">${esc(j.note)}</div>` : ""}
+        ${memoPreview}
+      </td>
+      <td><span class="place-txt">${esc(j.place || j.region)}</span></td>
+      <td>
+        <div class="dl-main"><span>${fmtDate(j)}</span>${badge}</div>
+        <div class="dl-sub">발견 ${esc((j.first_seen||"").slice(5,16))}</div>
+      </td>
+      <td class="links">
+        <div class="link-stack">
+          <div class="link-btn-row">
+            ${calBtn}${memoBtn}
+            <a class="link-primary" href="${esc(j.url||j.site)}" target="_blank" rel="noopener">공고 &#8599;</a>
+          </div>
+          ${j.site && j.site !== j.url ? `<a class="link-sub" href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>` : ""}
+        </div>
+      </td>
     </tr>`);
+
+    if (OPEN_DRAWER_ID === j.id){
+      const opts = STAGES.map(s => `<option value="${esc(s)}" ${(bm.stage||"")===s?"selected":""}>${s || "상태 없음"}</option>`).join("");
+      htmlRows.push(`<tr class="bm-drawer"><td colspan="5">
+        <div class="bm-bar">
+          <select class="input" id="bmStage_${esc(j.id)}">${opts}</select>
+          <input type="text" class="input" id="bmMemo_${esc(j.id)}" value="${esc(bm.memo||"")}" placeholder="메모 (예: 자소서 12/22까지, 면접 일정 등)">
+          <button type="button" class="btn sm primary" data-bm-save="${esc(j.id)}">저장</button>
+          <button type="button" class="btn sm" data-bm-close="1">닫기</button>
+        </div>
+      </td></tr>`);
+    }
   });
 
-  $("rows").innerHTML = rows.join("");
-  $("emptyJobs").textContent = "조건에 맞는 방사선사 공고가 없습니다.";
+  $("rows").innerHTML = htmlRows.join("");
+  $("emptyJobs").textContent = STAR_ONLY ? "별표(★)하거나 상태를 기록한 관심 공고가 없습니다." : "조건에 맞는 접수 중 공고가 없습니다.";
   $("emptyJobs").hidden = list.length > 0;
+
+  $("rows").querySelectorAll("[data-star-id]").forEach(btn => btn.addEventListener("click", async () => {
+    const id = btn.dataset.starId;
+    const cur = getBookmark(id);
+    const nextStar = !cur.starred;
+    await saveBookmark(id, { starred: nextStar, stage: nextStar && !cur.stage ? "관심" : cur.stage });
+    toast(nextStar ? "관심 공고에 추가했습니다 (마감 D-1 알림 대상)" : "관심 공고에서 해제했습니다.");
+  }));
+  $("rows").querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
+    const id = btn.dataset.bmOpen;
+    OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
+    renderJobs();
+  }));
+  $("rows").querySelectorAll("[data-bm-close]").forEach(btn => btn.addEventListener("click", () => {
+    OPEN_DRAWER_ID = null; renderJobs();
+  }));
+  $("rows").querySelectorAll("[data-bm-save]").forEach(btn => btn.addEventListener("click", async () => {
+    const id = btn.dataset.bmSave;
+    const stage = $("bmStage_" + id)?.value || "";
+    const memo = $("bmMemo_" + id)?.value || "";
+    const cur = getBookmark(id);
+    OPEN_DRAWER_ID = null;
+    await saveBookmark(id, { starred: cur.starred || !!stage, stage, memo });
+    toast("지원 상태와 메모를 저장했습니다.", "ok");
+  }));
+  $("rows").querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
+    const job = jobById[btn.dataset.calId];
+    if (job) addJobToCalendar(job);
+  }));
 }
 
 function renderHospitals(){
-  const q = $("hq").value.trim().toLowerCase(), tier = $("hfTier").value, st = $("hfStatus").value, reg = $("hfRegion").value;
-  let list = [...DATA.hospitals].filter(h => {
+  const q = $("hq").value.trim().toLowerCase();
+  const tier = $("hfTier").value;
+  const st = $("hfStatus").value;
+  const reg = $("hfRegion").value;
+  const disabledSet = new Set(APP.settings.disabled_hospitals || []);
+
+  let list = [...(APP.docs.hospitals || [])].filter(h => {
     if (tier && h.tier !== tier) return false;
     if (reg && h.region !== reg) return false;
+    if (st === "active" && h.active === false) return false;
     if (st === "has_jobs" && !(h.open_rad_jobs > 0)) return false;
-    if (st === "ok" && h.status !== "ok") return false;
     if (st === "error" && h.status !== "error" && h.status !== "warning") return false;
+    if (st === "paused" && h.status !== "paused") return false;
     if (q && !`${h.name} ${h.region} ${h.place}`.toLowerCase().includes(q)) return false;
     return true;
   });
+
   list.sort((a,b) => {
     const rank = h => h.status === "error" ? 0 : h.open_rad_jobs > 0 ? 1 : h.status === "warning" ? 2 : h.status === "paused" ? 4 : 3;
     if (rank(a) !== rank(b)) return rank(a) - rank(b);
@@ -486,61 +1366,347 @@ function renderHospitals(){
 
   $("hgrid").innerHTML = list.map(h => {
     const isErr = h.status === "error", isWarn = h.status === "warning", isPaused = h.status === "paused", hasJobs = h.open_rad_jobs > 0;
+    const isManuallyOff = disabledSet.has(h.name);
     const tm = tierMeta(h.tier);
-    const statusHtml = isErr ? `<span class="dot err"></span><span style="color:var(--warn)">오류 ${h.consecutive_failures}회</span>`
-      : isWarn ? `<span class="dot amber"></span><span style="color:var(--amber)">목록 미수집 (직접 확인)</span>`
-      : isPaused ? `<span class="dot"></span><span>범위 제외</span>`
-      : hasJobs ? `<span class="dot accent"></span><span class="hcard-jobs">공고 ${h.open_rad_jobs}건</span>`
-      : `<span class="dot ok"></span><span>정상 · 공고 없음</span>`;
-    return `<div class="hcard ${isErr?"is-err":isWarn?"is-warn":isPaused?"is-paused":hasJobs?"has-jobs":""}">
+    const cls = isErr ? "is-err" : isWarn ? "is-warn" : isPaused ? "is-paused" : hasJobs ? "has-jobs" : "";
+    const dotCls = isErr ? "err" : isWarn ? "amber" : isPaused ? "muted" : "ok";
+    const statusText = isErr ? `오류 (연속 ${h.consecutive_failures}회)`
+      : isWarn ? "목록 미수집 (직접 확인)"
+      : isPaused ? (isManuallyOff ? "개별 제외됨" : "설정 범위 외")
+      : `정상 · 전체 ${h.total_scanned}건 확인`;
+
+    const hist = h.history || {};
+    const histHtml = hist.total > 0
+      ? `<details class="hcard-hist"><summary>채용 이력 ${hist.total}건${hist.regular ? ` (정규직 ${hist.regular})` : ""} · 최근 ${esc(hist.last_month)}</summary><ul>${(hist.recent||[]).map(r => `<li><b>${esc(r.month)}</b> · ${esc(r.type)} · ${esc(r.field)}</li>`).join("")}</ul></details>`
+      : "";
+
+    const toggleBtn = LOCAL_MODE
+      ? `<button type="button" class="btn sm" data-toggle-hosp="${esc(h.name)}">${isManuallyOff ? "감시 재개" : "제외"}</button>`
+      : "";
+
+    return `<div class="hcard ${cls}">
       <div class="hcard-body">
-        <div class="hcard-top"><h3>${esc(h.name)}</h3><span class="tier-micro ${tm.cls}">${esc(h.tier)}</span></div>
-        <div class="hcard-status">${esc(h.place)} · ${statusHtml}</div>
+        <div class="hcard-top">
+          <h3>${esc(h.name)}</h3>
+          ${hasJobs ? `<span class="hcard-jobs">공고 ${h.open_rad_jobs}</span>` : ""}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
+          <span style="font-size:12px;color:var(--faint)">${esc(h.place || h.region)}</span>
+        </div>
+        <div class="hcard-status"><span class="dot ${dotCls}"></span><span>${statusText}</span></div>
         ${isErr && h.last_error ? `<div class="hcard-err">${esc(h.last_error)}</div>` : ""}
+        ${histHtml}
       </div>
-      <div class="hcard-foot"><span>확인 ${esc((h.last_checked||"").slice(5,16))}</span><a href="${esc(h.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a></div>
+      <div class="hcard-foot">
+        <a href="${esc(h.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>
+        ${toggleBtn}
+      </div>
     </div>`;
   }).join("");
+
+  $("hgrid").querySelectorAll("[data-toggle-hosp]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const name = btn.dataset.toggleHosp;
+      const cur = new Set(APP.settings.disabled_hospitals || []);
+      if (cur.has(name)) cur.delete(name); else cur.add(name);
+      await api("/api/settings", { disabled_hospitals: [...cur] });
+      toast(cur.has(name) ? `${name} 감시 제외됨` : `${name} 감시 재개됨`, "ok");
+      await refresh(false);
+    });
+  });
+
   $("emptyHosp").hidden = list.length > 0;
 }
 
-function setTab(which){
-  const isJobs = which === "jobs";
-  $("tabJobs").setAttribute("aria-selected", String(isJobs));
-  $("tabHosp").setAttribute("aria-selected", String(!isJobs));
-  $("paneJobs").hidden = !isJobs;
-  $("paneHosp").hidden = isJobs;
+function renderSettingsForm(){
+  if (!LOCAL_MODE) return;
+  const s = APP.settings || {};
+  document.querySelectorAll('input[name="setTier"]').forEach(cb => cb.checked = (s.tiers || []).includes(cb.value));
+  document.querySelectorAll('input[name="setEmp"]').forEach(cb => cb.checked = (s.employment_groups || []).includes(cb.value));
+  selRegions = new Set(s.regions || []);
+  selDepts = new Set(s.depts || []);
+  drawToggleChips("setRegions", ALL_REGIONS, selRegions);
+  drawToggleChips("setDepts", ALL_DEPTS, selDepts);
+
+  $("setExcludeKw").value = (s.exclude_keywords || []).join(", ");
+  $("setFailThreshold").value = String(s.fail_alert_threshold || 3);
+  $("setAlertFail").checked = s.alert_on_failure !== false;
+  $("setAlertNew").checked = s.alert_on_new_job !== false;
+  const soundTiers = s.alert_sound_tiers || ["상급종합", "2차대학"];
+  document.querySelectorAll('input[name="setSoundTier"]').forEach(cb => cb.checked = soundTiers.includes(cb.value));
+  $("setDigestThreshold").value = String(s.digest_threshold || 4);
+  $("setLocalScanAlert").checked = s.local_scan_send_alerts === true;
+  $("setInterval").value = String(s.interval_minutes || 15);
+
+  const tg = APP.telegram || {};
+  $("tgChatId").value = tg.chat_id || "";
+  $("tgToken").placeholder = tg.has_token ? `저장됨 (${tg.token_masked}) · 변경 시에만 입력` : "123456789:ABCdef...";
+  $("tgTokenHint").textContent = tg.configured ? "연동 정보가 로컬 PC에 저장되어 있습니다." : "로컬 PC의 data/secrets.json에만 저장됩니다.";
+
+  const auto = APP.autostart || {};
+  $("autoDetail").textContent = auto.enabled
+    ? `활성화됨 · 매 ${auto.interval_minutes || s.interval_minutes}분마다 백그라운드 자동 실행 중`
+    : "창을 닫아도 맥북이 켜져 있는 동안 백그라운드에서 주기적으로 확인합니다.";
+  $("guideProjectPath").textContent = APP.project_path || "-";
+  if (APP.git && APP.git.remote_url && !$("gitRemote").value) $("gitRemote").value = APP.git.remote_url;
+  if (s.theme) applyTheme(s.theme);
 }
-$("tabJobs").addEventListener("click", () => setTab("jobs"));
-$("tabHosp").addEventListener("click", () => setTab("hosp"));
+
+function drawToggleChips(containerId, items, targetSet){
+  const el = $(containerId);
+  el.innerHTML = items.map(v => `<button type="button" class="chip ${targetSet.has(v)?"active":""}" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.v;
+    if (targetSet.has(v)) targetSet.delete(v); else targetSet.add(v);
+    b.classList.toggle("active", targetSet.has(v));
+  }));
+}
+
+function collectScopePayload(){
+  const tiers = [...document.querySelectorAll('input[name="setTier"]:checked')].map(c => c.value);
+  const emps = [...document.querySelectorAll('input[name="setEmp"]:checked')].map(c => c.value);
+  const soundTiers = [...document.querySelectorAll('input[name="setSoundTier"]:checked')].map(c => c.value);
+  const ex = $("setExcludeKw").value.split(",").map(x => x.trim()).filter(Boolean);
+  return {
+    tiers: tiers.length ? tiers : ["상급종합"],
+    regions: [...selRegions],
+    depts: [...selDepts],
+    employment_groups: emps,
+    exclude_keywords: ex,
+    fail_alert_threshold: Number($("setFailThreshold").value || 3),
+    alert_on_failure: $("setAlertFail").checked,
+    alert_on_new_job: $("setAlertNew").checked,
+    alert_sound_tiers: soundTiers,
+    digest_threshold: Number($("setDigestThreshold").value || 4),
+    local_scan_send_alerts: $("setLocalScanAlert").checked,
+    interval_minutes: Number($("setInterval").value || 15),
+  };
+}
+
+function applyPreset(name){
+  if (name === "tertiary_all"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = c.value === "상급종합");
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions.clear(); selDepts.clear();
+  } else if (name === "all_univ"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = ["상급종합","2차대학","공공·의료원"].includes(c.value));
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions.clear(); selDepts.clear();
+  } else if (name === "nationwide_all"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = true);
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions.clear(); selDepts.clear();
+  } else if (name === "metro_tertiary"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = c.value === "상급종합");
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = true);
+    selRegions = new Set(["서울","경기","인천"]); selDepts.clear();
+  } else if (name === "tertiary_regular"){
+    document.querySelectorAll('input[name="setTier"]').forEach(c => c.checked = c.value === "상급종합");
+    document.querySelectorAll('input[name="setEmp"]').forEach(c => c.checked = c.value === "정규직");
+    selRegions.clear(); selDepts.clear();
+  }
+  drawToggleChips("setRegions", ALL_REGIONS, selRegions);
+  drawToggleChips("setDepts", ALL_DEPTS, selDepts);
+  toast("프리셋을 선택했습니다. 저장 및 스캔을 눌러 반영하세요.");
+}
+
+function updateSummaryCards(){
+  const s = APP.docs.summary || {};
+  const active = s.active_hospitals ?? s.total_hospitals ?? 0;
+  const ok = s.ok_hospitals ?? 0;
+  const err = s.error_hospitals ?? 0;
+  const updShort = (APP.docs.updated || "").slice(5, 16);
+
+  $("topMeta").textContent = updShort ? `최근 확인 ${updShort}` : "전국 병원 채용 모니터링";
+  $("sHealth").textContent = `${ok} / ${active}`;
+  $("sHealthSub").textContent = err > 0 ? `오류 ${err}곳 · ${updShort}` : `전체 정상 · ${updShort}`;
+  $("cHealth").classList.toggle("err", err > 0);
+  $("dHealth").className = "dot " + (err > 0 ? "err" : "ok");
+  $("iHealth").className = "kpi-icon " + (err > 0 ? "err" : "ok");
+  $("bHosp").classList.toggle("err", err > 0);
+  $("bHosp").textContent = err > 0 ? `오류 ${err}` : `${active}`;
+
+  const bms = Object.values(APP.bookmarks || {});
+  const starTotal = bms.filter(b => b.starred || b.stage).length;
+  const appliedCnt = bms.filter(b => b.stage === "지원완료" || b.stage === "서류합격" || b.stage === "면접").length;
+  $("sStar").textContent = starTotal + "건";
+  $("sStarSub").textContent = appliedCnt > 0 ? `지원 진행 ${appliedCnt}건 · 클릭해 모아보기` : "별표(★) 시 마감 D-1 알림";
+
+  if (LOCAL_MODE){
+    const tg = APP.telegram || {};
+    $("sTg").textContent = tg.configured ? "연동됨" : "미연동";
+    $("sTgSub").textContent = tg.configured ? "등급별 차등·요약 발송" : "클릭하여 연동";
+    $("dTg").className = "dot " + (tg.configured ? "ok" : "muted");
+    $("iTg").className = "kpi-icon " + (tg.configured ? "ok" : "");
+
+    const scan = APP.scan || {};
+    $("btnScanNow").disabled = !!scan.running;
+    $("scanBtnText").textContent = scan.running ? "스캔 중…" : "스캔";
+    $("scanIcon").classList.toggle("spin", !!scan.running);
+  }
+}
+
+function fillRegionSelects(){
+  const hosps = APP.all_hospitals?.length ? APP.all_hospitals : (APP.docs.hospitals || []);
+  const regs = [...new Set(hosps.map(h => h.region))].filter(r => r && r !== "전국").sort();
+  ["fRegion","hfRegion"].forEach(id => {
+    const el = $(id);
+    if (el.options.length > 1) return;
+    regs.forEach(r => { const o = document.createElement("option"); o.value = r; o.textContent = r; el.appendChild(o); });
+  });
+}
+
+async function refresh(updateForm=false){
+  if (LOCAL_MODE){
+    APP = await api("/api/state");
+  } else {
+    const r = await fetch("./jobs.json?t=" + Date.now());
+    const docs = await r.json();
+    let localBms = {};
+    try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
+    APP = { docs, settings:{}, bookmarks: localBms, all_hospitals: docs.hospitals || [] };
+  }
+  fillRegionSelects();
+  updateSummaryCards();
+  drawDeptChips();
+  renderJobs();
+  renderHospitals();
+  if (updateForm && LOCAL_MODE) renderSettingsForm();
+}
+
+async function runScanNow(){
+  if (!LOCAL_MODE) return;
+  try {
+    const sendAlerts = !!APP?.settings?.local_scan_send_alerts;
+    const res = await api("/api/scan", { send_alerts: sendAlerts });
+    if (!res.started){ toast("이미 스캔이 진행 중입니다."); return; }
+    toast(sendAlerts ? "활성 병원 스캔을 시작했습니다." : "화면 최신화 스캔 시작 (중복 방지를 위해 알림은 미발송)");
+    updateSummaryCards();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      await refresh(false);
+      if (!APP.scan.running){
+        clearInterval(pollTimer);
+        if (APP.scan.last_error) toast("스캔 오류: " + APP.scan.last_error, "err");
+        else toast(`스캔 완료 · 접수 중 ${APP.docs.summary.open_jobs}건`, "ok");
+      }
+    }, 1500);
+  } catch (e) {}
+}
+
+// Navigation & Filters
+$("tJobs").addEventListener("click", () => setTab("jobs"));
+$("tHosp").addEventListener("click", () => setTab("hosp"));
+$("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
+$("tGuide").addEventListener("click", () => setTab("guide"));
+$("btnQuickGuide").addEventListener("click", () => setTab("guide"));
+$("cStar").addEventListener("click", () => { setTab("jobs"); STAR_ONLY = !STAR_ONLY; drawDeptChips(); renderJobs(); });
+$("cTg").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
+$("btnScanNow").addEventListener("click", runScanNow);
+$("btnStaticTheme").addEventListener("click", () => {
+  const eff = document.documentElement.getAttribute("data-theme");
+  applyTheme(eff === "dark" ? "light" : "dark");
+});
+
 ["q","fTier","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
 ["hq","hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", renderHospitals));
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 
-fetch("jobs.json?t=" + Date.now(), {cache: "no-store"})
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => {
-    DATA = d;
-    const s = d.summary || {};
-    const active = s.active_hospitals ?? s.total_hospitals ?? 0;
-    $("updFull").textContent = (d.updated || "-").slice(5, 16);
-    $("sUpd").textContent = (d.updated || "-").slice(5, 16);
-    $("totalHospMeta").textContent = `총 ${active}개 기관`;
-    $("sHealth").textContent = `${s.ok_hospitals||0} / ${active}`;
-    $("sHealthSub").textContent = s.error_hospitals > 0 ? `오류 ${s.error_hospitals}곳` : "전체 정상 수집";
-    $("dHealth").className = "dot " + (s.error_hospitals > 0 ? "err" : "ok");
-    $("iHealth").className = "kpi-icon " + (s.error_hospitals > 0 ? "err" : "ok");
-    if (s.error_hospitals > 0){
-      $("healthCard").classList.add("has-err");
-      $("bHosp").classList.add("err");
-      $("bHosp").textContent = `오류 ${s.error_hospitals}`;
-    } else {
-      $("bHosp").textContent = `${active}`;
-    }
-    const regions = [...new Set((d.hospitals||[]).map(h => h.region))].filter(r => r && r !== "전국").sort();
-    regions.forEach(r => { ["fRegion","hfRegion"].forEach(sel => { const o = document.createElement("option"); o.value = r; o.textContent = r; $(sel).appendChild(o); }); });
-    drawDeptChips(); renderJobs(); renderHospitals();
-  })
-  .catch(() => { $("emptyJobs").textContent = "공고 데이터를 불러오지 못했습니다."; });
+// Scope Save
+$("btnSaveOnly").addEventListener("click", async () => {
+  try { await api("/api/settings", collectScopePayload()); toast("설정을 저장했습니다.", "ok"); await refresh(true); } catch (e) {}
+});
+$("btnSaveAndScan").addEventListener("click", async () => {
+  try { await api("/api/settings", collectScopePayload()); toast("설정을 저장하고 스캔을 시작합니다.", "ok"); await refresh(true); await runScanNow(); } catch (e) {}
+});
+
+// Telegram
+$("btnDetectChatId").addEventListener("click", async () => {
+  try {
+    setStatusBox("tgStatus", "텔레그램에서 Chat ID를 조회하는 중…");
+    const res = await api("/api/telegram/detect-chat-id", { telegram_bot_token: $("tgToken").value.trim() });
+    if (res.ok){ $("tgChatId").value = res.chat_id; setStatusBox("tgStatus", `Chat ID(${res.chat_id})를 찾았습니다.`, "ok"); toast(`Chat ID(${res.chat_id}) 확인됨`, "ok"); }
+    else { setStatusBox("tgStatus", res.error || "Chat ID를 찾지 못했습니다.", "warn"); toast("Chat ID 조회 실패", "err"); }
+  } catch (e) { setStatusBox("tgStatus", "로컬 서버와 연결할 수 없습니다.", "warn"); }
+});
+
+$("btnSaveTg").addEventListener("click", async () => {
+  try {
+    const tok = $("tgToken").value.trim(), cid = $("tgChatId").value.trim();
+    if (!tok && !APP?.telegram?.has_token){ setStatusBox("tgStatus", "Bot Token을 먼저 입력해 주세요.", "warn"); return; }
+    if (!cid){ setStatusBox("tgStatus", "Chat ID를 입력하거나 자동 찾기를 눌러 주세요.", "warn"); return; }
+    const res = await api("/api/secrets", { telegram_bot_token: tok, telegram_chat_id: cid, keep_existing_token: true });
+    const soundTiers = [...document.querySelectorAll('input[name="setSoundTier"]:checked')].map(c => c.value);
+    await api("/api/settings", {
+      alert_on_new_job: $("setAlertNew").checked,
+      alert_sound_tiers: soundTiers,
+      digest_threshold: Number($("setDigestThreshold").value || 4),
+      local_scan_send_alerts: $("setLocalScanAlert").checked,
+    });
+    if (res.ok){ $("tgToken").value = ""; setStatusBox("tgStatus", "텔레그램 설정이 저장되었습니다.", "ok"); toast("텔레그램 설정 저장됨", "ok"); await refresh(true); }
+  } catch (e) { setStatusBox("tgStatus", "로컬 서버와 연결할 수 없습니다.", "warn"); }
+});
+
+$("btnTestTg").addEventListener("click", async () => {
+  try {
+    const tok = $("tgToken").value.trim(), cid = $("tgChatId").value.trim();
+    setStatusBox("tgStatus", "테스트 메시지를 전송하는 중…");
+    if (tok || cid) await api("/api/secrets", { telegram_bot_token: tok, telegram_chat_id: cid, keep_existing_token: true });
+    const res = await api("/api/telegram/test", { telegram_bot_token: tok, telegram_chat_id: cid });
+    if (res.ok){ $("tgToken").value = ""; setStatusBox("tgStatus", "테스트 알림을 발송했습니다.", "ok"); toast("테스트 알림 발송됨", "ok"); await refresh(true); }
+    else { setStatusBox("tgStatus", "전송 실패: " + (res.error || "설정을 확인해 주세요."), "warn"); toast("테스트 알림 전송 실패", "err"); }
+  } catch (e) { setStatusBox("tgStatus", "로컬 서버와 연결할 수 없습니다.", "warn"); }
+});
+
+// Autostart & GitHub Sync
+$("btnAutoOn").addEventListener("click", async () => {
+  try {
+    const interval = Number($("setInterval").value || 15);
+    const res = await api("/api/autostart", { enabled: true, interval_minutes: interval });
+    if (res.ok) toast(`백그라운드 자동 실행 켜짐 (${interval}분 간격)`, "ok");
+    else toast("등록 실패: " + (res.autostart?.error || ""), "err");
+    await refresh(true);
+  } catch (e) {}
+});
+$("btnAutoOff").addEventListener("click", async () => {
+  try { await api("/api/autostart", { enabled: false }); toast("백그라운드 자동 실행 꺼짐"); await refresh(true); } catch (e) {}
+});
+$("btnGitSync").addEventListener("click", async () => {
+  try {
+    setStatusBox("gitStatus", "GitHub 저장소로 설정 및 관심 공고를 동기화하는 중…");
+    const res = await api("/api/git/sync", { remote_url: $("gitRemote").value.trim() });
+    if (res.ok){ setStatusBox("gitStatus", "동기화 완료. 맥북이 꺼져 있어도 15분마다 자동 감시 및 D-1 리마인드가 동작합니다.", "ok"); toast("GitHub 동기화 완료", "ok"); }
+    else { setStatusBox("gitStatus", "동기화 실패: " + (res.error || "저장소 주소와 인증을 확인해 주세요."), "warn"); toast("GitHub 동기화 실패", "err"); }
+  } catch (e) {}
+});
+
+// Theme & Font Size
+document.querySelectorAll("#themeSeg button").forEach(b => b.addEventListener("click", async () => {
+  applyTheme(b.dataset.themeVal);
+  if (LOCAL_MODE) try { await api("/api/settings", { theme: b.dataset.themeVal }); } catch(e){}
+  toast(`테마: ${b.textContent.trim()}`, "ok");
+}));
+document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("click", () => {
+  applyFontSize(b.dataset.fontVal);
+  toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+}));
+
+// Boot: detect Local Control-Center mode vs Static GitHub Pages mode
+(async function boot(){
+  try {
+    const h = await fetch("/api/health", { cache:"no-store" });
+    LOCAL_MODE = h.ok;
+  } catch (e) { LOCAL_MODE = false; }
+
+  if (!LOCAL_MODE){
+    document.querySelectorAll(".local-only").forEach(el => el.hidden = true);
+    $("kpiStrip").classList.add("static-mode");
+    $("btnStaticTheme").hidden = false;
+  }
+  try { await refresh(true); }
+  catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
+})();
 </script>
 </body>
 </html>

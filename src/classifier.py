@@ -5,7 +5,7 @@ import datetime as dt
 import hashlib
 import re
 import urllib.parse
-from typing import Optional, Tuple
+from typing import List, Optional, Tuple
 
 KST = dt.timezone(dt.timedelta(hours=9))
 
@@ -93,6 +93,32 @@ def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
     else:
         emp_type = "채용공고"
     return emp_type, sub
+
+
+_SPEC_RULES = [
+    ("MR", re.compile(r"\bMR[IA]?\b|자기공명", re.I)),
+    ("CT", re.compile(r"(?<![A-Z])CT(?![A-Z])|전산화단층", re.I)),
+    ("초음파", re.compile(r"초음파|소노그래퍼|sonographer", re.I)),
+    ("혈관조영", re.compile(r"혈관조영|혈관중재|심뇌혈관|심장혈관|심혈관|인터벤션|angio", re.I)),
+    ("핵의학", re.compile(r"핵의학|\bPET\b|동위원소", re.I)),
+    ("방사선종양", re.compile(r"방사선종양|방사선치료|선형가속")),
+    ("일반촬영", re.compile(r"일반촬영|X-?ray", re.I)),
+    ("신입", re.compile(r"신입|신규\s*채용")),
+    ("경력", re.compile(r"경력")),
+    ("전환형", re.compile(r"전환\s*조건|전환형|정규직\s*전환")),
+    ("야간·당직", re.compile(r"야간\s*전담|야간\s*근무|당직|교대\s*근무")),
+    ("단시간", re.compile(r"단시간|초단시간|4시간|시간제|파트타임|오전\s*근무|오후\s*근무")),
+]
+
+
+def extract_job_specs(title: str, note: str = "", extra: str = "") -> List[str]:
+    """Extract concise modality & work-condition micro-badges for fast scanning."""
+    hay = f"{title} {note} {extra}"
+    specs: List[str] = []
+    for label, pat in _SPEC_RULES:
+        if pat.search(hay) and label not in specs:
+            specs.append(label)
+    return specs[:5]
 
 
 def _valid_ymd(y: int, mo: int, d: int) -> Optional[str]:

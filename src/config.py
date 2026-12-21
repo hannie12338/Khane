@@ -1,12 +1,12 @@
 """User settings & local secrets management for the Radiographer Job Tracker app."""
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
 from typing import Any, Dict
 
-ROOT = Path(__file__).resolve().parent.parent
+from .storage import ROOT, load_json, save_json
+
 SETTINGS_PATH = ROOT / "data" / "settings.json"
 SECRETS_PATH = ROOT / "data" / "secrets.json"
 
@@ -36,13 +36,9 @@ DEFAULT_SECRETS: Dict[str, str] = {
 
 def load_settings() -> Dict[str, Any]:
     data = dict(DEFAULT_SETTINGS)
-    if SETTINGS_PATH.exists():
-        try:
-            loaded = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                data.update(loaded)
-        except Exception:
-            pass
+    loaded = load_json(SETTINGS_PATH, {})
+    if isinstance(loaded, dict):
+        data.update(loaded)
     return data
 
 
@@ -51,24 +47,17 @@ def save_settings(new_settings: Dict[str, Any]) -> Dict[str, Any]:
     for k in DEFAULT_SETTINGS:
         if k in new_settings:
             merged[k] = new_settings[k]
-    SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = SETTINGS_PATH.with_name(f".{SETTINGS_PATH.name}.{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, SETTINGS_PATH)
+    save_json(SETTINGS_PATH, merged)
     return merged
 
 
 def load_secrets() -> Dict[str, str]:
     data = dict(DEFAULT_SECRETS)
-    if SECRETS_PATH.exists():
-        try:
-            loaded = json.loads(SECRETS_PATH.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                for k in DEFAULT_SECRETS:
-                    if isinstance(loaded.get(k), str):
-                        data[k] = loaded[k].strip()
-        except Exception:
-            pass
+    loaded = load_json(SECRETS_PATH, {})
+    if isinstance(loaded, dict):
+        for k in DEFAULT_SECRETS:
+            if isinstance(loaded.get(k), str):
+                data[k] = loaded[k].strip()
     # Environment variables override local secrets (for GitHub Actions)
     if os.environ.get("TELEGRAM_BOT_TOKEN"):
         data["telegram_bot_token"] = os.environ["TELEGRAM_BOT_TOKEN"].strip()
@@ -82,12 +71,7 @@ def save_secrets(token: str, chat_id: str) -> Dict[str, str]:
         "telegram_bot_token": (token or "").strip(),
         "telegram_chat_id": (chat_id or "").strip(),
     }
-    SECRETS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SECRETS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    try:
-        os.chmod(SECRETS_PATH, 0o600)
-    except OSError:
-        pass
+    save_json(SECRETS_PATH, data, chmod_mode=0o600)
     return data
 
 

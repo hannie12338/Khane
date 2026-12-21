@@ -24,6 +24,7 @@ from src.classifier import (
     classify_dept,
     classify_employment,
     days_left,
+    extract_job_specs,
     is_radiographer_job,
     kst_now_str,
     kst_today,
@@ -31,6 +32,7 @@ from src.classifier import (
 )
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.notifier import TelegramNotifier
+from src.storage import HISTORY_PATH, load_bookmarks, load_json, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
 STATE_PATH = ROOT / "data" / "state.json"
@@ -38,20 +40,6 @@ LOCK_PATH = ROOT / "data" / ".tracker.lock"
 DOCS_JOBS_PATH = ROOT / "docs" / "jobs.json"
 
 MAX_WORKERS = int(os.environ.get("TRACKER_WORKERS", "12"))
-
-
-def load_json(path: Path, default: Any) -> Any:
-    if not path.exists():
-        return default
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def save_json(path: Path, data: Any) -> None:
-    """Atomically write JSON so concurrent readers never observe partial files."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
 
 
 def _norm_org(name: str) -> str:
@@ -226,7 +214,12 @@ def _run_scan_locked(
             results[pid] = (items, err, elapsed)
 
     seen_jobs: Dict[str, Any] = dict(state.get("seen_jobs", {}))
+    prev_seen_snapshot: Dict[str, Any] = {k: dict(v) for k, v in seen_jobs.items() if isinstance(v, dict)}
     seen_fps: Dict[str, str] = dict(state.get("seen_fingerprints", {}))
+    bookmarks = load_bookmarks()
+    history: Dict[str, List[Dict[str, Any]]] = load_json(HISTORY_PATH, {})
+    if not isinstance(history, dict):
+        history = {}
     # Backfill fingerprints from existing seen_jobs so URL/crawler updates never re-alert already-seen postings
     for info in seen_jobs.values():
         if isinstance(info, dict) and info.get("org") and info.get("field"):
@@ -317,6 +310,7 @@ def _run_scan_locked(
 
             emp_type, sub = classify_employment(raw.title, raw.note or raw.extra_text)
             dept = classify_dept(raw.title, raw.note or raw.extra_text)
+            specs = extract_job_specs(raw.title, raw.note, raw.extra_text)
 
             # Reuse cached enriched deadline from state.json when list page omits it
             cached = seen_jobs.get(jid, {})
@@ -335,6 +329,7 @@ def _run_scan_locked(
                 "dept": dept,
                 "type": emp_type,
                 "sub": sub,
+                "specs": specs,
                 "start": raw.start or now_str[:10],
                 "deadline": deadline_val,
                 "closed": raw.closed,
@@ -372,8 +367,11 @@ def _run_scan_locked(
     # Phase 3: Finalize closed status, cross-source deduplication, per-hospital counts, new_jobs & seen_jobs
     all_rad_jobs: List[Dict[str, Any]] = []
     new_jobs: List[Dict[str, Any]] = []
+    deadline_changes: List[Dict[str, Any]] = []
     portal_rad_by_hosp: Dict[str, int] = {}
     agg_seen_sigs: set = set()
+    today_iso = kst_today().isoformat()
+    sound_tiers_cfg = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
 
     for j in candidates:
         dl_left = days_left(j["deadline"])
@@ -417,14 +415,67 @@ def _run_scan_locked(
             if clean_job["id"] not in seen_jobs and fp not in seen_fps:
                 new_jobs.append(clean_job)
 
+        # Detect deadline extension / shortening / early close on previously-seen open postings
+        prev_info = prev_seen_snapshot.get(clean_job["id"])
+        if prev_info and not prev_info.get("closed"):
+            old_dl = str(prev_info.get("deadline") or "")
+            new_dl = str(clean_job.get("deadline") or "")
+            is_watched = clean_job.get("tier") in sound_tiers_cfg or clean_job["id"] in bookmarks
+            if is_watched and "2000-01-01" <= old_dl < "2090-01-01":
+                if is_closed and old_dl >= today_iso:
+                    deadline_changes.append({"job": clean_job, "kind": "조기마감", "old_deadline": old_dl, "new_deadline": "조기마감"})
+                elif not is_closed and "2000-01-01" <= new_dl < "2090-01-01" and new_dl != old_dl:
+                    kind = "마감연장" if new_dl > old_dl else "마감변경"
+                    deadline_changes.append({"job": clean_job, "kind": kind, "old_deadline": old_dl, "new_deadline": new_dl})
+
+        # Update lightweight per-hospital hiring history archive
+        h_org = clean_job["org"]
+        h_list = history.setdefault(h_org, [])
+        h_month = (clean_job.get("start") or clean_job.get("first_seen") or now_str)[:7]
+        h_key = (clean_job["id"], h_month, clean_job["field"])
+        existing_h = next((x for x in h_list if x.get("id") == clean_job["id"] or (x.get("month") == h_month and x.get("field") == clean_job["field"])), None)
+        if existing_h:
+            existing_h["deadline"] = clean_job.get("deadline") or existing_h.get("deadline") or ""
+        else:
+            h_list.insert(
+                0,
+                {
+                    "id": clean_job["id"],
+                    "month": h_month,
+                    "field": clean_job["field"],
+                    "type": clean_job["type"],
+                    "dept": clean_job["dept"],
+                    "deadline": clean_job.get("deadline") or "",
+                },
+            )
+            if len(h_list) > 40:
+                history[h_org] = h_list[:40]
+
         fp_all = make_job_fingerprint(clean_job["org"], clean_job["field"])
         seen_fps[fp_all] = now_str
         seen_jobs[clean_job["id"]] = {
             "org": clean_job["org"],
             "field": clean_job["field"],
             "deadline": clean_job["deadline"],
+            "closed": is_closed,
             "first_seen": clean_job["first_seen"],
             "last_seen": now_str,
+        }
+
+    def _history_summary(h_name: str) -> Dict[str, Any]:
+        entries = history.get(h_name) or []
+        if not entries:
+            return {"total": 0, "regular": 0, "last_month": "", "recent": []}
+        reg_cnt = sum(1 for e in entries if e.get("type") == "정규직")
+        months = sorted({str(e.get("month") or "") for e in entries if e.get("month")}, reverse=True)
+        return {
+            "total": len(entries),
+            "regular": reg_cnt,
+            "last_month": months[0] if months else "",
+            "recent": [
+                {"month": e.get("month", ""), "field": str(e.get("field", ""))[:46], "type": e.get("type", ""), "dept": e.get("dept", "")}
+                for e in entries[:4]
+            ],
         }
 
     # Build per-hospital status list in original hospitals.json order
@@ -453,6 +504,7 @@ def _run_scan_locked(
                         "last_ok": (ph or {}).get("last_ok", ""),
                         "total_scanned": 0,
                         "open_rad_jobs": 0,
+                        "history": _history_summary(h["name"]),
                     }
                 )
             else:
@@ -473,6 +525,7 @@ def _run_scan_locked(
                         "last_ok": ph["last_ok"],
                         "total_scanned": ph["total_scanned"],
                         "open_rad_jobs": portal_rad_by_hosp.get(h["name"], 0),
+                        "history": _history_summary(h["name"]),
                     }
                 )
 
@@ -526,6 +579,7 @@ def _run_scan_locked(
 
     if not dry_run or write_docs:
         save_json(DOCS_JOBS_PATH, docs_payload)
+        save_json(HISTORY_PATH, history)
 
     notifier = TelegramNotifier(
         token=secrets.get("telegram_bot_token"),
@@ -587,6 +641,13 @@ def _run_scan_locked(
                                 except Exception as e:
                                     print(f"[Telegram job alert error] {j['org']}: {e}")
 
+            if deadline_changes and was_initialized and settings.get("alert_on_new_job", True):
+                try:
+                    if notifier.notify_deadline_changes(deadline_changes):
+                        alerts_sent += 1
+                except Exception as e:
+                    print(f"[Telegram deadline change error] {e}")
+
             if settings.get("alert_on_failure", True):
                 if newly_failed_portals:
                     try:
@@ -601,8 +662,39 @@ def _run_scan_locked(
                     except Exception as e:
                         print(f"[Telegram recovery alert error] {e}")
 
-            today_iso = kst_today().isoformat()
             kst_hour = dt.datetime.now(KST).hour
+            # Morning D-1 / D-0 reminders for user-starred or planned-application bookmarks
+            reminded_map: Dict[str, str] = dict(state.get("reminded_bookmarks") or {})
+            if bookmarks and (daily_summary or kst_hour >= 8):
+                due_reminders: List[Dict[str, Any]] = []
+                for j in open_jobs:
+                    bm = bookmarks.get(j["id"])
+                    if not isinstance(bm, dict):
+                        continue
+                    stage = bm.get("stage") or ""
+                    if not bm.get("starred") and stage not in ("관심", "지원예정"):
+                        continue
+                    if stage in ("지원완료", "서류합격", "면접", "불합격"):
+                        continue
+                    dl = j.get("deadline") or ""
+                    if not dl or dl >= "2090-01-01":
+                        continue
+                    lf = days_left(dl)
+                    rkey = f"{j['id']}:{today_iso}"
+                    if lf is not None and 0 <= lf <= 1 and rkey not in reminded_map:
+                        due_reminders.append({"job": j, "days_left": lf, "stage": stage or "관심", "memo": bm.get("memo") or ""})
+                if due_reminders:
+                    try:
+                        if notifier.notify_bookmark_reminders(due_reminders):
+                            alerts_sent += 1
+                            for r in due_reminders:
+                                reminded_map[f"{r['job']['id']}:{today_iso}"] = now_str
+                    except Exception as e:
+                        print(f"[Telegram bookmark reminder error] {e}")
+            # Prune reminder keys older than 7 days
+            rem_cutoff = (kst_today() - dt.timedelta(days=7)).isoformat()
+            state["reminded_bookmarks"] = {k: v for k, v in reminded_map.items() if str(v)[:10] >= rem_cutoff}
+
             should_daily = daily_summary or (
                 bool(os.environ.get("GITHUB_ACTIONS"))
                 and kst_hour >= 9

@@ -1,0 +1,214 @@
+"""Reusable recruitment platform adapters: Recruiter.co.kr, Ninehire, and Generic HTML boards."""
+from __future__ import annotations
+
+import html
+import json
+import re
+import urllib.parse
+from typing import Any, Dict, List
+
+from ..classifier import extract_date_range, parse_date_str
+from ..http_client import fetch
+from .common import RawJob, _clean_text, _epoch_ms_to_kst_date, _is_closed_text
+
+
+def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
+    """Covers 23+ recruiter.co.kr hospital portals (35+ university hospitals)."""
+    host = portal["host"]
+    url = f"https://{host}/app/jobnotice/list.json"
+    jobs: List[RawJob] = []
+
+    for page in (1, 2, 3):
+        resp = fetch(
+            url,
+            method="POST",
+            form_data={"systemKindCode": "MRS2", "currentPage": page, "pageSize": 25},
+            headers={"X-Requested-With": "XMLHttpRequest", "Referer": f"https://{host}/"},
+        )
+        items = json.loads(resp.text).get("list") or []
+        if not items:
+            break
+
+        page_open = 0
+        for it in items:
+            sn = it.get("jobnoticeSn")
+            title = (it.get("jobnoticeName") or "").strip()
+            if not title:
+                continue
+            start, _ = _epoch_ms_to_kst_date(it.get("applyStartDate"))
+            deadline, end_hm = _epoch_ms_to_kst_date(it.get("applyEndDate"))
+            state = (it.get("receiptState") or "").strip()
+            closed = state in ("마감", "접수마감", "종료")
+            if not closed:
+                page_open += 1
+
+            notes = []
+            if end_hm:
+                notes.append(f"{end_hm} 마감")
+            if state and state != "접수중":
+                notes.append(state)
+            for k in ("recruitTypeName", "careerTypeName", "workPlaceName"):
+                val = (it.get(k) or "").strip() if isinstance(it.get(k), str) else ""
+                if val and val != "일반채용":
+                    notes.append(val)
+
+            job_url = (
+                f"https://{host}/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn={sn}"
+                if sn
+                else portal["site_url"]
+            )
+            extra = " ".join(
+                str(it.get(k) or "")
+                for k in ("recruitTypeName", "careerTypeName", "jobGroupName", "recruitPartName", "workPlaceName", "companyName")
+            )
+            jobs.append(
+                RawJob(
+                    title=title,
+                    url=job_url,
+                    start=start,
+                    deadline=deadline,
+                    note=" · ".join(notes),
+                    closed=closed,
+                    extra_text=extra,
+                )
+            )
+        if len(items) < 25 or (page >= 2 and page_open == 0):
+            break
+    return jobs
+
+
+def scrape_ninehire(portal: Dict[str, Any]) -> List[RawJob]:
+    """Ninehire SSR __NEXT_DATA__ scraper (강북삼성병원 등)."""
+    list_url = portal["list_url"].rstrip("/")
+    origin = "/".join(list_url.split("/")[:3])
+    resp = fetch(list_url)
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', resp.text, re.S)
+    if not m:
+        raise ValueError("Ninehire __NEXT_DATA__ not found")
+    page_props = json.loads(m.group(1)).get("props", {}).get("pageProps", {})
+
+    raw_list: List[Dict[str, Any]] = []
+
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            if "title" in node and ("addressKey" in node or "deadlineType" in node or "reception" in node or "jobPostingIsActive" in node):
+                raw_list.append(node)
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for x in node:
+                walk(x)
+
+    walk(page_props)
+
+    emp_map = {"contractor": "계약직", "full_time": "정규직", "part_time": "파트타임", "intern": "인턴"}
+    jobs: List[RawJob] = []
+    seen = set()
+    for it in raw_list:
+        title = (it.get("externalTitle") or it.get("title") or "").strip()
+        key = it.get("addressKey") or it.get("id") or it.get("jobPostingId") or title
+        if not title or key in seen:
+            continue
+        seen.add(key)
+
+        rec = it.get("reception") if isinstance(it.get("reception"), dict) else {}
+        start = parse_date_str(str(rec.get("startAt") or it.get("startAt") or it.get("startDate") or ""))
+        end_raw = str(rec.get("endAt") or it.get("endAt") or it.get("deadline") or "")
+        dl_type = str(it.get("deadlineType") or "")
+        if dl_type in ("until_filled", "always") or (not end_raw and it.get("status") == "in_progress"):
+            deadline = "2099-12-31"
+            note_parts = ["채용시 마감"]
+        else:
+            deadline = parse_date_str(end_raw)
+            note_parts = []
+
+        status_str = str(it.get("status") or "").lower()
+        closed = (
+            bool(it.get("isClosed"))
+            or (it.get("jobPostingIsActive") is False)
+            or status_str in ("closed", "ended", "expired")
+            or (rec.get("canSubmit") is False)
+        )
+
+        emp_types = it.get("employmentType") or []
+        emp_kr = [emp_map.get(str(e).lower(), str(e)) for e in emp_types] if isinstance(emp_types, list) else []
+        if emp_kr:
+            note_parts.append("/".join(emp_kr))
+
+        jg = it.get("jobGroup", {}).get("title", "") if isinstance(it.get("jobGroup"), dict) else ""
+        jt = it.get("jobTask", {}).get("title", "") if isinstance(it.get("jobTask"), dict) else ""
+        tags = " ".join(t.get("content", "") for t in (it.get("tags") or []) if isinstance(t, dict))
+
+        addr_key = it.get("addressKey")
+        job_url = f"{origin}/job_posting/{addr_key}" if addr_key else list_url
+        jobs.append(
+            RawJob(
+                title=title,
+                url=job_url,
+                start=start,
+                deadline=deadline,
+                note=" · ".join(note_parts),
+                closed=closed,
+                extra_text=f"{jg} {jt} {' '.join(emp_kr)} {tags}",
+            )
+        )
+    return jobs
+
+
+def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
+    """Generic HTML <tr>/<li> notice-board scraper."""
+    resp = fetch(portal["list_url"])
+    body = resp.text
+    jobs: List[RawJob] = []
+    seen_titles = set()
+
+    blocks = re.findall(r"<tr\b[^>]*>.*?</tr>", body, re.S | re.I)
+    blocks.extend(re.findall(r"<li\b[^>]*>.*?</li>", body, re.S | re.I))
+
+    for block in blocks:
+        if len(block) > 4000 or block.lower().count("<li") > 2 or block.lower().count("<tr") > 2:
+            continue
+        text = _clean_text(block)
+        if len(text) < 8:
+            continue
+
+        start, deadline = extract_date_range(text)
+        has_recruit_word = bool(re.search(r"채용|모집|공고|방사선|영상의학|핵의학|초음파", text))
+        if not start and not deadline and not has_recruit_word:
+            continue
+
+        anchors = re.findall(r'<a\b[^>]*href=["\']([^"\']*)["\'][^>]*>(.*?)</a>', block, re.S | re.I)
+        title = ""
+        href = portal["site_url"]
+        for raw_href, a_inner in anchors:
+            cand = _clean_text(a_inner)
+            if len(cand) >= 5 and cand not in ("자세히 보기", "자세히보기", "지원하기", "공고보기", "상세보기", "바로가기", "더보기"):
+                title = cand
+                raw_href_clean = html.unescape(raw_href).strip()
+                if raw_href_clean and not raw_href_clean.lower().startswith(("javascript", "#", "mailto:")):
+                    href = urllib.parse.urljoin(resp.url, raw_href_clean)
+                break
+
+        if not title:
+            if has_recruit_word and (start or deadline):
+                title = text[:120]
+            else:
+                continue
+
+        if len(title) > 200 or title in seen_titles:
+            continue
+        if re.match(r"^(채용공고|인재채용|채용안내|채용정보|입사지원|공지사항|지원서작성)$", title):
+            continue
+
+        seen_titles.add(title)
+        jobs.append(
+            RawJob(
+                title=title,
+                url=href,
+                start=start,
+                deadline=deadline,
+                closed=_is_closed_text(text),
+                extra_text=text,
+            )
+        )
+    return jobs

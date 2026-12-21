@@ -262,3 +262,39 @@ class TelegramNotifier:
                     lines.append(f"• <b>[{badge}]</b> {org} — {fld}")
         buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
         return self.send_message("\n".join(lines), buttons=buttons)
+
+    def notify_deadline_changes(self, changes: List[Dict[str, Any]]) -> bool:
+        """Notify when an existing job's deadline is extended, shortened, or closed early."""
+        if not changes:
+            return False
+        lines = [f"<b>[마감일 변경 감지] {len(changes)}건</b>", ""]
+        for c in changes[:10]:
+            j = c["job"]
+            kind = html.escape(c["kind"])
+            org = html.escape(j["org"])
+            fld = html.escape(j["field"][:40])
+            old_dl = html.escape(c.get("old_deadline") or "-")
+            new_dl = html.escape(c.get("new_deadline") or "조기마감")
+            url = j.get("url") or j.get("site") or ""
+            link = f'<a href="{html.escape(url, quote=True)}"><b>{org}</b> — {fld}</a>' if url else f"<b>{org}</b> — {fld}"
+            lines.append(f"• <code>{kind}</code> {link}\n  {old_dl} → <b>{new_dl}</b>")
+        return self.send_message("\n".join(lines), silent=False)
+
+    def notify_bookmark_reminders(self, reminders: List[Dict[str, Any]]) -> bool:
+        """Morning D-1 / D-0 reminder for user-starred or planned-application jobs."""
+        if not reminders:
+            return False
+        lines = [f"<b>[관심 공고 마감 리마인드] {len(reminders)}건</b>", ""]
+        for r in reminders[:10]:
+            j = r["job"]
+            left = r["days_left"]
+            badge = "오늘 마감" if left == 0 else f"D-{left}"
+            org = html.escape(j["org"])
+            fld = html.escape(j["field"][:42])
+            stage = html.escape(r.get("stage") or "관심")
+            memo = html.escape((r.get("memo") or "").strip()[:50])
+            url = j.get("url") or j.get("site") or ""
+            link = f'<a href="{html.escape(url, quote=True)}"><b>{org}</b> — {fld}</a>' if url else f"<b>{org}</b> — {fld}"
+            sub = f"  <code>{stage}</code>" + (f" · {memo}" if memo else "")
+            lines.append(f"• <b>[{badge}]</b> {link}\n{sub}")
+        return self.send_message("\n".join(lines), silent=False)

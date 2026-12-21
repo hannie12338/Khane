@@ -1,75 +1,71 @@
-# 전국 상급종합·대학병원 방사선사 채용 실시간 트래커
+# 전국 방사선사 채용 실시간 트래커
 
-전국 제5기 **상급종합병원 47개소 전체**와 **주요 2차 대학병원 24개소(총 71개 병원)**의 공식 채용 페이지를 자동 모니터링하는 **Mac 데스크톱 앱 + 무료 텔레그램 알림 트래커**입니다.
-
-## 0. Mac 앱 바로 실행하기 (가장 쉬운 방법 ⭐)
-
-1. 폴더 안의 **`방사선사 채용 트래커.app`** 을 더블클릭해 실행합니다.
-   *(원하시면 `/Applications`(응용 프로그램) 폴더로 복사하거나 Dock에 고정해 두고 일반 앱처럼 쓰실 수 있습니다.)*
-2. 앱 안에서 바로 가능한 기능:
-   * **📢 채용 공고**: 현재 내 설정 범위에 맞는 접수 중 공고 확인 & 즉시 스캔
-   * **🏥 병원 현황판**: 71개 병원별 정상/오류/미공고 확인 + 개별 병원 ON/OFF
-   * **⚙️ 범위 · 알림 설정**: "3차 상급종합만 보기", 지역/고용형태/부서/제외 키워드, 텔레그램 `Chat ID` 자동 찾기 & 테스트 알림, **Mac 백그라운드 자동 실행(5분~1시간 간격) 원클릭 ON/OFF**
-   * **📖 사용 가이드라인**: 텔레그램 무료 봇 생성부터 알림 활용 팁까지 앱 내 내장 가이드
+전국 **제5기 상급종합병원 47개소 전체**, 주요 **2차 대학병원**, **공공·지방의료원·보훈병원**, 그리고 **전국 일반 종합병원**(60개 포털 / **87개 모니터링 대상**)의 방사선사 채용 공고를 자동 수집하는 **macOS 네이티브 앱 + 무료 텔레그램 실시간 알림 + GitHub Actions 24시간 원격 트래커**입니다.
 
 ---
 
-## 1. 텔레그램 봇 만들기 (1분 · 평생 0원)
+## 주요 기능
 
-1. 텔레그램에서 **`@BotFather`** 검색 후 `/newbot` 입력
-2. 봇 이름과 아이디(`..._bot`)를 정하면 **Bot Token** 발급 (예: `123456789:ABCdef...`)
-3. 방금 만든 봇을 검색해서 **`/start`** 또는 아무 메시지 1개 전송
-4. 브라우저에서 아래 주소 열기 (`<TOKEN>`을 본인 토큰으로 교체):
-   ```
-   https://api.telegram.org/bot<TOKEN>/getUpdates
-   ```
-5. 응답 JSON에서 `"chat":{"id": 123456789}` 의 숫자(`Chat ID`) 복사
+- **4등급 병원 전수 수집 (87/87곳 직접 수집 · 외부 Python 패키지 0개)**
+  - `상급종합(47)` → `2차대학` → `공공·의료원` → `일반종합` 순 정렬, 등급 내 확정 마감일 우선.
+  - 순천향대의료원(4곳)·울산대학교병원·분당/강남차병원 등 SPA 포털까지 내부 API 직접 수집.
+- **스마트 텔레그램 알림 (중복 방지 · 등급별 소리/무음 · 묶음 발송)**
+  - URL + `(병원명·제목)` 이중 지문(`seen_fingerprints`)으로 재알림 차단.
+  - `상급종합·2차대학`은 소리 알림, `공공·일반종합`은 무음, 다건 동시 감지 시 1통 요약 브리핑 자동 전환.
+  - **마감일 변경 감지**: 기존 공고의 마감 연장·단축·조기마감 알림.
+- **취준 실전 관리 기능**
+  - **관심 공고(★) & 지원 단계/메모** (`관심 → 지원예정 → 지원완료 → 서류합격 → 면접`) 및 **마감 D-1 / 당일 아침 텔레그램 리마인드**.
+  - **Apple 캘린더(.ics) 원클릭 추가** (마감일·마감 시각·1일 전 알림·공고 링크 포함).
+  - **모달리티·조건 자동 배지** (`MR`, `CT`, `초음파`, `혈관조영`, `핵의학`, `방사선종양`, `신입`, `경력`, `전환형`, `야간·당직`).
+  - **병원별 채용 이력 아카이브** (`data/history.json`)로 최근 채용 패턴 확인.
 
 ---
 
-## 2. 로컬에서 텔레그램 테스트하기
+## 프로젝트 구조
 
-```bash
-# 드라이런 (텔레그램 안 보내고 수집 결과만 확인 + docs/jobs.json 생성)
-python3 src/tracker.py --dry-run --write-docs
-
-# 실제 텔레그램 연동 테스트 (최초 실행 시 기준선 요약 메시지 1건 발송)
-TELEGRAM_BOT_TOKEN="여기에_토큰" \
-TELEGRAM_CHAT_ID="여기에_챗ID" \
-python3 src/tracker.py
+```text
+├── docs/
+│   ├── index.html            # Mac 앱 & GitHub Pages 단일 통합 UI (자동 모드 감지)
+│   └── jobs.json             # 최신 스캔 결과 데이터
+├── src/
+│   ├── adapters/             # 수집 어댑터 (platforms / hospitals / aggregators)
+│   ├── native/AppMain.swift  # macOS 네이티브 WKWebView 데스크톱 앱
+│   ├── classifier.py         # 방사선사 필터 · 부서/고용형태/스펙 배지 · 날짜 파싱
+│   ├── config.py             # 사용자 설정 및 로컬 시크릿
+│   ├── http_client.py        # 표준 라이브러리 기반 HTTP 클라이언트 (재시도·인코딩)
+│   ├── notifier.py           # 텔레그램 알림 엔진 (초슬림 카드 · 묶음 · 리마인드)
+│   ├── storage.py            # 원자적 JSON 저장/로드 공용 유틸
+│   ├── tracker.py            # 병렬 수집 · 마감 보강 · 중복 제거 · 이력 아카이브
+│   └── app_server.py         # 로컬 제어센터 HTTP API (북마크·캘린더·GitHub 동기화)
+├── data/
+│   ├── hospitals.json        # 60개 포털 / 87개 병원 정의
+│   ├── general_hospitals.json# 일반 종합병원 분류 규칙
+│   ├── settings.json         # 수집·알림 범위 설정
+│   ├── bookmarks.json        # 관심 공고(★) · 지원 단계 · 메모
+│   ├── history.json          # 병원별 채용 이력 아카이브
+│   └── state.json            # 중복 방지 상태 및 포털 헬스
+├── scripts/build_app.sh      # macOS 네이티브 .app 빌드/서명 스크립트
+└── .github/workflows/track.yml # GitHub Actions 24시간 무료 자동 실행
 ```
 
 ---
 
-## 3. GitHub에 올려서 24시간 무료 자동 실행 + 현황판 배포하기
+## 빠른 실행
 
-1. GitHub에서 새 저장소 생성 (예: `rad-job-tracker`)
-   * **Public 저장소**: GitHub Actions 실행 시간 **무제한 무료** + GitHub Pages 무료 (토큰은 Secrets에 안전하게 숨겨짐)
-   * **Private 저장소**: 월 2,000분 무료 (이 트래커는 1회 ~20초라 월 ~700분 정도로 무료 한도 내 충분!)
-2. 이 프로젝트 폴더를 푸시:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial radiographer job tracker"
-   git branch -M main
-   git remote add origin https://github.com/<본인아이디>/rad-job-tracker.git
-   git push -u origin main
-   ```
-3. GitHub 저장소 **Settings → Secrets and variables → Actions** 에서 등록:
-   * **Repository secrets**:
-     * `TELEGRAM_BOT_TOKEN`: BotFather에서 받은 토큰
-     * `TELEGRAM_CHAT_ID`: 본인 Chat ID 숫자
-   * **Repository variables** (선택):
-     * `DASHBOARD_URL`: `https://<본인아이디>.github.io/rad-job-tracker/` (알림 하단에 현황판 버튼 추가됨)
-4. **Settings → Pages**:
-   * Source: `Deploy from a branch`
-   * Branch: `main`, Folder: `/docs` 선택 후 Save → 1~2분 뒤 나만의 현황판 웹페이지 오픈!
-5. **Actions** 탭에서 `Track Radiographer Jobs` → `Run workflow`로 즉시 첫 실행 테스트!
+```bash
+# 1) 드라이런 (텔레그램 미발송, docs/jobs.json + history.json 갱신)
+python3 src/tracker.py --dry-run --write-docs
 
----
+# 2) 로컬 Mac 제어센터 서버 직접 실행
+python3 src/app_server.py
 
-## 4. 병원 추가/수정 방법
+# 3) 바탕화면 Mac 네이티브 앱 재빌드
+bash scripts/build_app.sh
+```
 
-`data/hospitals.json` 파일에 병원과 URL만 추가하면 자동으로 모니터링 및 현황판에 반영됩니다.
-* `recruiter.co.kr`를 쓰는 병원은 `"adapter": "recruiter"` 와 `"host": "xxx.recruiter.co.kr"` 만 넣으면 끝납니다.
-* 일반 채용 게시판은 `"adapter": "generic_html"` 과 `"list_url"` 을 넣으면 자동 파싱합니다.
+## GitHub Actions 24시간 무료 알림 설정
+
+1. GitHub 저장소 **Settings → Secrets and variables → Actions**에 등록:
+   - `TELEGRAM_BOT_TOKEN`: `@BotFather`에서 발급받은 무료 봇 토큰
+   - `TELEGRAM_CHAT_ID`: 본인 텔레그램 Chat ID
+2. *(선택)* **Settings → Pages**에서 `main` 브랜치 `/docs` 폴더를 연결하면 웹 현황판도 자동 배포됩니다.

@@ -2,13 +2,16 @@
 """Local desktop control-center server for Radiographer Job Tracker (macOS)."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import plistlib
+import re
 import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,9 +25,10 @@ if str(ROOT) not in sys.path:
 from src.config import load_secrets, load_settings, save_secrets, save_settings
 from src.http_client import fetch
 from src.notifier import TelegramNotifier
-from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, STATE_PATH, load_json, run_scan
+from src.storage import load_bookmarks, load_json, save_bookmarks
+from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, run_scan
 
-APP_UI_PATH = ROOT / "src" / "app_ui.html"
+APP_UI_PATH = ROOT / "docs" / "index.html"
 PLIST_LABEL = "com.radtracker.agent"
 PLIST_PATH = Path.home() / "Library" / "LaunchAgents" / f"{PLIST_LABEL}.plist"
 LOG_PATH = ROOT / "data" / "background.log"
@@ -144,8 +148,11 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
         if not get_git_status().get("remote_url"):
             return {"ok": False, "error": "먼저 GitHub 저장소 URL을 입력해 주세요."}
 
+        add_targets = ["data/settings.json", "data/hospitals.json", "data/general_hospitals.json"]
+        if (ROOT / "data" / "bookmarks.json").exists():
+            add_targets.append("data/bookmarks.json")
         subprocess.run(
-            ["git", "-C", str(ROOT), "add", "data/settings.json", "data/hospitals.json", "data/general_hospitals.json"],
+            ["git", "-C", str(ROOT), "add", *add_targets],
             capture_output=True,
             text=True,
             timeout=10,
@@ -187,6 +194,58 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
         return {"ok": False, "error": f"{type(e).__name__}: {e}"}
     finally:
         GIT_LOCK.release()
+def build_job_ics(job: Dict[str, Any]) -> str:
+    """Build an RFC 5545 .ics calendar event for a job posting's deadline."""
+    dl = str(job.get("deadline") or "")
+    if not re.match(r"^20\d{2}-\d{2}-\d{2}$", dl) or dl >= "2090-01-01":
+        raise ValueError("마감일이 확정된 공고만 캘린더에 추가할 수 있습니다.")
+    ymd = dl.replace("-", "")
+    note = str(job.get("note") or "")
+    m_hm = re.search(r"(\d{2}):(\d{2})", note)
+    if m_hm:
+        hh, mm = int(m_hm.group(1)), int(m_hm.group(2))
+        end_dt = dt.datetime.strptime(f"{ymd}{hh:02d}{mm:02d}", "%Y%m%d%H%M")
+        start_dt = end_dt - dt.timedelta(hours=1)
+        dt_lines = [
+            f"DTSTART;TZID=Asia/Seoul:{start_dt.strftime('%Y%m%dT%H%M%S')}",
+            f"DTEND;TZID=Asia/Seoul:{end_dt.strftime('%Y%m%dT%H%M%S')}",
+        ]
+    else:
+        next_day = (dt.date.fromisoformat(dl) + dt.timedelta(days=1)).strftime("%Y%m%d")
+        dt_lines = [f"DTSTART;VALUE=DATE:{ymd}", f"DTEND;VALUE=DATE:{next_day}"]
+
+    def _esc(v: str) -> str:
+        return v.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+    org = str(job.get("org") or "")
+    field = str(job.get("field") or "")
+    url = str(job.get("url") or job.get("site") or "")
+    uid = re.sub(r"[^a-zA-Z0-9_-]", "", str(job.get("id") or "radjob"))
+    summary = _esc(f"[마감] {org} — {field}")
+    desc = _esc(f"병원: {org}\n공고: {field}\n링크: {url}" + (f"\n비고: {note}" if note else ""))
+    now_utc = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//RadJobTracker//KR",
+        "BEGIN:VEVENT",
+        f"UID:radjob-{uid}@radtracker.local",
+        f"DTSTAMP:{now_utc}",
+        *dt_lines,
+        f"SUMMARY:{summary}",
+        f"DESCRIPTION:{desc}",
+        f"URL:{url}" if url else "",
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        f"DESCRIPTION:{summary} 마감 1일 전",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+    ]
+    return "\r\n".join(l for l in lines if l) + "\r\n"
+
+
 def detect_telegram_chat_id(token: str) -> Dict[str, Any]:
     token = token.strip()
     if not token:
@@ -245,6 +304,10 @@ class AppHandler(BaseHTTPRequestHandler):
             self.wfile.write(html_bytes)
             return
 
+        if path == "/jobs.json":
+            self._send_json(200, load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []}))
+            return
+
         if path == "/api/state":
             docs = load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []})
             hospitals_cfg = load_json(HOSPITALS_PATH, {"portals": []})
@@ -267,6 +330,7 @@ class AppHandler(BaseHTTPRequestHandler):
                 {
                     "docs": docs,
                     "settings": load_settings(),
+                    "bookmarks": load_bookmarks(),
                     "telegram": {
                         "configured": bool(tok and secrets.get("telegram_chat_id")),
                         "token_masked": masked,
@@ -365,11 +429,38 @@ class AppHandler(BaseHTTPRequestHandler):
             self._send_json(200, res)
             return
 
-        if path == "/api/reset-baseline":
-            with SCAN_LOCK:
-                if STATE_PATH.exists():
-                    STATE_PATH.unlink()
-            self._send_json(200, {"ok": True})
+        if path == "/api/bookmarks":
+            jid = str(body.get("id") or "").strip()
+            if not jid:
+                self._send_json(400, {"ok": False, "error": "Missing job id"})
+                return
+            bms = load_bookmarks()
+            cur = dict(bms.get(jid) or {})
+            if "starred" in body:
+                cur["starred"] = bool(body["starred"])
+            if "stage" in body:
+                cur["stage"] = str(body["stage"] or "").strip()
+            if "memo" in body:
+                cur["memo"] = str(body["memo"] or "").strip()[:300]
+            if not cur.get("starred") and not cur.get("stage") and not cur.get("memo"):
+                bms.pop(jid, None)
+            else:
+                cur["updated"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+                bms[jid] = cur
+            save_bookmarks(bms)
+            self._send_json(200, {"ok": True, "bookmarks": bms})
+            return
+
+        if path == "/api/calendar/open":
+            try:
+                ics_text = build_job_ics(body)
+                safe_id = re.sub(r"[^a-zA-Z0-9_-]", "", str(body.get("id") or "job"))[:32] or "job"
+                ics_path = Path(tempfile.gettempdir()) / f"rad_job_{safe_id}.ics"
+                ics_path.write_text(ics_text, encoding="utf-8")
+                subprocess.Popen(["open", "-a", "Calendar", str(ics_path)])
+                self._send_json(200, {"ok": True})
+            except Exception as e:
+                self._send_json(200, {"ok": False, "error": str(e)})
             return
 
         self._send_json(404, {"error": "Not found"})
