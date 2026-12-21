@@ -5,6 +5,8 @@ from typing import Any, Callable, Dict, List
 
 from .aggregators import (
     _classify_aggregator_org,
+    _extract_region,
+    canonicalize_display_org,
     enrich_job_deadline,
     scrape_alio,
     scrape_incruit,
@@ -55,4 +57,4 @@ def scrape_portal(portal: Dict[str, Any]) -> List[RawJob]:
     return fn(portal)
 
 
-__all__ = ["RawJob", "ADAPTERS", "scrape_portal", "enrich_job_deadline", "_classify_aggregator_org"]
+__all__ = ["RawJob", "ADAPTERS", "scrape_portal", "enrich_job_deadline", "_classify_aggregator_org", "_extract_region", "canonicalize_display_org"]

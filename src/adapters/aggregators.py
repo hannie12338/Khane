@@ -69,6 +69,104 @@ def _strip_corp_prefix(s: str) -> str:
     return _CORP_PREFIX_RE.sub("", compact)
 
 
+_PROXY_ORGS = ("인재채움뱅크", "채용대행", "아웃소싱", "헤드헌팅")
+_PUBLIC_PARENTS = ("근로복지공단", "한국보훈복지의료공단", "경기도의료원")
+_FOUNDATION_TO_HOSPITAL = {
+    "영문의료재단": "다보스병원",
+    "거명의료재단": "영광기독병원",
+    "영성의료재단": "고흥종합병원",
+    "풍산의료재단동부제일": "동부제일병원",
+    "춘해학원": "춘해병원",
+    "대우의료재": "대우병원",
+    "대우의료재단": "대우병원",
+    "한마음국제의료재단": "창원한마음병원",
+    "양진의료재단": "평택성모병원",
+    "규웅의료재단": "대청종합병원",
+    "칠석의료재단": "안산사랑의병원",
+    "숭인의료재단": "김해복음병원",
+    "한양의료재단": "남양주한양병원",
+    "갈렌의료재단": "평택박병원",
+    "덕산의료재단": "김천제일병원",
+    "대산의료재단": "익산병원",
+    "현경의료재단": "광양서울병원",
+    "박애의료재단": "박애병원",
+    "동해동인의료재단": "동해동인병원",
+    "인화재단한국병원": "청주한국병원",
+}
+
+
+def canonicalize_display_org(org: str, title: str = "") -> str:
+    """Resolve proxy/parent/corporate-only org names (e.g. 인재채움뱅크, 근로복지공단, (의)OO의료재단) to clean hospital names."""
+    raw_org = _clean_text(org)
+    raw_title = _clean_text(title)
+    if not raw_org:
+        return ""
+
+    # 1. Proxy posting accounts (e.g. 인재채움뱅크 posting `[근로복지공단 대전병원] ...`)
+    if any(px in raw_org for px in _PROXY_ORGS):
+        m_br = re.search(r"\[([^\]]+(?:병원|의료원|의원|센터)[^\]]*)\]", raw_title)
+        if m_br:
+            return _clean_text(m_br.group(1))
+        m_h = re.search(r"([가-힣A-Za-z0-9\s]{2,20}(?:종합병원|대학교병원|대학병원|의료원|병원|의원))", raw_title)
+        return _clean_text(m_h.group(1)) if m_h else ""
+
+    # 2. Public parent bodies (근로복지공단 + `[대전병원]` -> `근로복지공단 대전병원`)
+    for parent in _PUBLIC_PARENTS:
+        if raw_org == parent or raw_org == f"{parent}(주사무소)":
+            m_br = re.search(r"\[([^\]]*(?:병원|의료원)[^\]]*)\]", raw_title)
+            if m_br:
+                branch = _clean_text(m_br.group(1))
+                return branch if parent in branch else f"{parent} {branch}"
+            m_h = re.search(r"([가-힣]{2,6}(?:보훈|산재)?병원)", raw_title)
+            if m_h:
+                branch = m_h.group(1)
+                return branch if parent in branch else f"{parent} {branch}"
+            return parent
+
+    # 3. Parenthetical hospital inside foundation org: `의료법인 토마스의료재단(안양윌스기념병원)` -> `안양윌스기념병원`
+    m_par = re.search(r"\(([^)]*(?:병원|의료원|의원|클리닉)[^)]*)\)", raw_org)
+    if m_par and any(k in raw_org for k in ("의료재단", "의료법인", "재단법인", "학교법인", "사회복지법인")):
+        return _clean_text(m_par.group(1))
+
+    # 4. Strip ugly leading corporate tags/foundations when a real facility name follows
+    cleaned = re.sub(r"^\s*(?:\((?:의|의료|재|사|학|주)\)|㈜)\s*", "", raw_org)
+    cleaned = re.sub(r"\((?:주사무소|분사무소|재)\)", "", cleaned).strip()
+    cleaned_no_corp = re.sub(
+        r"^(?:의료법인|재단법인|사회복지법인|학교법인|사단법인)\s*"
+        r"(?:[가-힣]{1,8}(?:의료재단|유지재단|장학재단|사회복지재단|공익재단|성직수도회|재단|학원)\s*)?",
+        "",
+        cleaned,
+    ).strip()
+    cleaned_no_corp = re.sub(
+        r"^[가-힣]{1,8}(?:의료재단|유지재단|장학재단|사회복지재단|공익재단|성직수도회|학원)\s*",
+        "",
+        cleaned_no_corp,
+    ).strip()
+
+    if cleaned_no_corp and any(k in cleaned_no_corp for k in ("병원", "의료원", "의원", "클리닉", "센터", "세브란스", "내과", "정형외과", "신경외과", "산부인과", "영상의학과", "한국의학연구소", "메디피움")):
+        return cleaned_no_corp
+
+    # 5. Corporate-only org (e.g. `(의)칠석의료재단`, `(의)구암의료재단`, `(학)춘해학원`): extract hospital name from title
+    m_br = re.search(r"\[([^\]]*(?:종합병원|병원|의료원|의원|클리닉|검진센터)[^\]]*)\]", raw_title)
+    if m_br:
+        cand = _clean_text(m_br.group(1))
+        if len(cand) <= 24:
+            return cand
+    m_t = re.search(r"(?<![가-힣A-Za-z])([가-힣A-Za-z0-9]{2,14}(?:종합병원|병원|의료원|의원))", raw_title)
+    if m_t:
+        cand = _clean_text(m_t.group(1))
+        if cand not in ("종합병원", "대학병원", "대학교병원", "일반병원", "로컬병원"):
+            return cand
+
+    # 6. Known foundation -> hospital lookup
+    comp = _norm_match_key(raw_org)
+    for fk, hv in _FOUNDATION_TO_HOSPITAL.items():
+        if _norm_match_key(fk) in comp:
+            return hv
+
+    return cleaned or raw_org
+
+
 def _get_rules() -> Dict[str, Any]:
     global _RULES_CACHE
     if _RULES_CACHE is None:
@@ -216,7 +314,7 @@ def _extract_salary_from_text(text: str) -> Tuple[str, int]:
             lbl = f"세후 월 {lo}~{hi}만 (연 ~{est:,}만)" if hi > lo else f"세후 월 {lo}만 (연 ~{est:,}만)"
             return lbl, est
 
-    # 3. Explicit monthly: 월급 276 만원 ~ 276 만원 / 월 300~350만원 (non-digit before 월 avoids "12월 250만")
+    # 3. Explicit monthly: 월급 276 만원 ~ 276 만원 / 월 300~350만원 / 기본급 340
     m_mo = re.search(
         r"(?:월급|월\s*보수|(?<![0-9])월)\s*([1-9]\d{2})\s*(?:만\s*원?|만)?\s*(?:~\s*([1-9]\d{2})\s*(?:만\s*원?|만)?)?\s*만",
         text,
@@ -225,6 +323,17 @@ def _extract_salary_from_text(text: str) -> Tuple[str, int]:
         lo = int(m_mo.group(1))
         hi = int(m_mo.group(2)) if m_mo.group(2) else lo
         if 180 <= lo <= 900 and 180 <= hi <= 900:
+            if hi < lo:
+                hi = lo
+            est = ((lo + hi) // 2) * 12
+            lbl = f"월 {lo}~{hi}만 (연 ~{est:,}만)" if hi > lo else f"월 {lo}만 (연 ~{est:,}만)"
+            return lbl, est
+
+    m_base = re.search(r"기본급\s*([2-8]\d{2})(?!\d)(?:\s*~\s*([2-8]\d{2}))?", text)
+    if m_base:
+        lo = int(m_base.group(1))
+        hi = int(m_base.group(2)) if m_base.group(2) else lo
+        if 200 <= lo <= 850 and 200 <= hi <= 850:
             if hi < lo:
                 hi = lo
             est = ((lo + hi) // 2) * 12
@@ -319,8 +428,21 @@ def _classify_aggregator_org(
     if any(b in title for b in ("요양병원", "노인병원", "한방병원", "치과병원", "치과의원", "정신병원", "안과병원")):
         return None
 
+    # 1.5 HARD BARRIER: Explicit clinics (`의원`/`클리닉` or bare specialty clinic without `병원`/`의료원`)
+    # MUST NEVER be promoted to 상급종합/2차대학/공공·의료원/일반종합 (prevents `양평세브란스내과의원` -> 2차대학!).
+    is_clinic_explicit = (
+        any(bad in org_clean for bad in ("의원", "클리닉"))
+        or (
+            any(bad in org_clean for bad in ("내과", "정형외과", "신경외과", "산부인과", "소아청소년과", "통증의학과", "영상의학과", "가정의학과"))
+            and not any(h in org_clean for h in ("병원", "의료원"))
+        )
+    )
+    if is_clinic_explicit:
+        return "의원·로컬"
+
     # 2. University hospitals (direct-portal known_tier_map will further upgrade 상급종합!)
-    if any(k in compact_full or k in stripped_org for k in _UNIV_KEYWORDS):
+    # Guard: 춘해병원(춘해보건대) is a 부산 일반종합병원, not a medical-school university hospital.
+    if "춘해" not in compact_full and any(k in compact_full or k in stripped_org for k in _UNIV_KEYWORDS):
         return "2차대학"
 
     # 3. Public / Regional Medical Centers / Veterans / Police / Red Cross Hospitals
@@ -328,10 +450,9 @@ def _classify_aggregator_org(
         return "공공·의료원"
 
     # 4. HIRA 종별코드 11 General Hospitals (strict homonym exclusions + global whitelist + region-qualified aliases)
-    is_clinic_explicit = any(bad in org_clean for bad in ("의원", "클리닉"))
     is_known_non_general = any(ex in compact_full for ex in rules.get("_non_gen_norm", []))
 
-    if not is_clinic_explicit and not is_known_non_general:
+    if not is_known_non_general:
         if "종합병원" in compact_full or "종합병원" in compact_extra:
             return "일반종합"
         if any(wl in compact_full or wl in stripped_org for wl in rules.get("_wl_norm", [])):
@@ -451,6 +572,9 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
             ("병원 방사선사", (1, 2)),
             ("방사선사 의원", (1, 2, 3)),
             ("정형외과 방사선사", (1, 2)),
+            ("대구 방사선사", (1, 2)),
+            ("부산 방사선사", (1,)),
+            ("대전 방사선사", (1,)),
             ("방사선사", (1, 2, 3, 4, 5, 6)),
         ]
         if deep
@@ -670,6 +794,8 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&job_cd=468&recruitPage=2&recruitSort=reg_dt&recruitPageCount=100",
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%9D%98%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
+            "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%8C%80%EA%B5%AC+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
+            "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%B6%80%EC%82%B0+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
         ]
     else:
         urls = [
@@ -741,7 +867,7 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
     jobs: List[RawJob] = []
     seen_ids = set()
     last_err: Optional[Exception] = None
-    pages = (1, 2, 3)
+    pages = (1, 2, 3, 4, 5)
     ok_pages = 0
 
     for pg in pages:
@@ -896,8 +1022,10 @@ def scrape_work24(portal: Dict[str, Any]) -> List[RawJob]:
 
             m_dt = re.search(r"var\s+date\s*=\s*'(20\d{2}-\d{2}-\d{2})'", tr)
             deadline = m_dt.group(1) if m_dt else _parse_mmdd_deadline(tr)
+            if deadline and deadline >= "2090-01-01":
+                deadline = "2099-12-31"
             note = "고용24 수집"
-            if not deadline and ("채용시" in tr or "상시" in tr):
+            if (not deadline and ("채용시" in tr or "상시" in tr)) or deadline == "2099-12-31":
                 deadline = "2099-12-31"
                 note = "고용24 수집 · 채용시 마감"
             sal_lbl, sal_est = _extract_salary_from_text(f"{info_td} {title}")

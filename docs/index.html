@@ -1274,7 +1274,7 @@ function setTab(name){
 
 function normOrgKey(s){
   return String(s||"").replace(/\([^)]*\)|\[[^\]]*\]|\s+/g,"")
-    .replace(/의료법인|학교법인|사회복지법인|재단법인|사단법인|[가-힣]{1,6}(?:의료재단|유지재단|공익재단|사회복지재단|재단|학원)|한국원자력의학원|한국보훈복지의료공단|가톨릭대학교|가톨릭대|한림대학교|한림대|인제대학교|인제대|가톨릭관동대학교|차의과학대학교|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도/g,"")
+    .replace(/의료법인|학교법인|사회복지법인|재단법인|사단법인|[가-힣]{1,6}(?:의료재단|유지재단|공익재단|사회복지재단|재단|학원)|한국원자력의학원|한국보훈복지의료공단|가톨릭대학교|가톨릭대|한림대학교|한림대|인제대학교|인제대|가톨릭관동대학교|차의과학대학교부속|차의과학대학교|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도/g,"")
     .replace("국민건강보험공단","국민건강보험").replace("이화여자대학교의과대학부속","이대").replace("이화여자대","이대")
     .replace("대학교의과대학부속","대").replace("대학교부속","대").replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
 }
@@ -1509,9 +1509,13 @@ function renderClinicBanner(show){
   const syncedShort = cs.synced_at ? cs.synced_at.slice(5, 16) : "";
   const srcTxt = Object.entries(cs.sources || {}).map(([k,v]) => `${k} ${v}`).join(" · ");
   const curReg = $("fRegion").value;
-  const regChips = Object.entries(cs.by_region || {}).slice(0, 10).map(([r, st]) =>
-    `<button type="button" class="clinic-reg-chip ${curReg===r?"active":""}" data-creg="${esc(r)}">${esc(r)} ~${Number(st.avg).toLocaleString()}만 (${st.count})</button>`
-  ).join("");
+  const regChips = Object.entries(cs.by_region || {}).map(([r, st]) => {
+    const tot = st.total ?? st.count ?? 0;
+    const lbl = st.avg
+      ? `${esc(r)} ~${Number(st.avg).toLocaleString()}만 (${st.count}/${tot})`
+      : `${esc(r)} (${tot}건)`;
+    return `<button type="button" class="clinic-reg-chip ${curReg===r?"active":""}" data-creg="${esc(r)}">${lbl}</button>`;
+  }).join("");
   const isClinicRefreshing = !!(APP.scan?.running && APP.scan?.mode === "clinics_only");
   const refreshBtn = LOCAL_MODE
     ? `<button type="button" class="btn sm" id="btnRefreshClinics" ${APP.scan?.running ? "disabled" : ""}>${isClinicRefreshing ? "표본 갱신 중…" : "의원·로컬 표본 갱신"}</button>`

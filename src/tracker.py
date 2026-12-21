@@ -17,7 +17,14 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.adapters import RawJob, _classify_aggregator_org, enrich_job_deadline, scrape_portal
+from src.adapters import (
+    RawJob,
+    _classify_aggregator_org,
+    _extract_region,
+    canonicalize_display_org,
+    enrich_job_deadline,
+    scrape_portal,
+)
 from src.classifier import (
     KST,
     classify_dept,
@@ -54,25 +61,191 @@ _PORTAL_SOURCE_LABELS = {
 
 
 def _norm_org(name: str) -> str:
-    s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+", "", name)
+    raw = str(name or "")
+    s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+", "", raw)
     s = re.sub(
         r"의료법인|학교법인|사회복지법인|재단법인|사단법인|"
         r"[가-힣]{1,6}(?:의료재단|유지재단|공익재단|사회복지재단|재단|학원)|"
         r"한국원자력의학원|한국보훈복지의료공단|가톨릭대학교|가톨릭대|한림대학교|한림대|"
-        r"인제대학교|인제대|가톨릭관동대학교|차의과학대학교|국립|"
+        r"인제대학교|인제대|가톨릭관동대학교|차의과학대학교부속|차의과학대학교|국립|"
         r"서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도",
         "",
         s,
     )
     s = s.replace("국민건강보험공단", "국민건강보험").replace("이화여자대학교의과대학부속", "이대").replace("이화여자대", "이대")
     s = s.replace("대학교의과대학부속", "대").replace("대학교부속", "대").replace("대학교병원", "대병원").replace("대학교의료원", "대병원").replace("대학의료원", "대병원")
+    if not s:
+        s = re.sub(r"[^가-힣a-zA-Z0-9]", "", raw)
     return s
 
 
-def _norm_title_key(title: str) -> str:
-    t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", title)
+_TITLE_FILLER_RE = re.compile(
+    r"채용공고|모집공고|공개채용|정기채용|수시채용|추가채용|증원모집|채용안내|채용합니다|모집합니다|구인합니다|구합니다|모십니다|모셔요|초빙합니다|"
+    r"채용|모집|구인|선생님들?|직원들?|사원급?|방사선사|방사선|에서|함께할|함께|근무하실|경력자우대|경력우대|경력무관|신입우대|주5일근무|주5일|정규직원|정규직|계약직"
+)
+
+
+def _norm_title_key(title: str, org: str = "") -> str:
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", str(title or ""))
     t = re.sub(r"[^가-힣a-zA-Z0-9]", "", t).lower()
+    if org:
+        no = _norm_org(org).lower()
+        if no and len(no) >= 2:
+            t = t.replace(no, "")
+            # Also strip trailing `의원`/`병원` stem when title omits it (e.g. `등정형외과의원` vs `등정형외과`)
+            stem = re.sub(r"(?:의원|클리닉|종합병원|병원)$", "", no)
+            if len(stem) >= 3:
+                t = t.replace(stem, "")
     return t[:24]
+
+
+def _core_title_key(title: str, org: str = "") -> str:
+    t = _norm_title_key(title, org)
+    return _TITLE_FILLER_RE.sub("", t)
+
+
+_SOURCE_ORDER = ("잡알리오", "잡코리아", "사람인", "인크루트", "메디잡", "고용24", "널스잡")
+
+
+def _extract_source_tags(note: str) -> List[str]:
+    found = [s for s in _SOURCE_ORDER if s in str(note or "")]
+    return found
+
+
+def _format_merged_note(sources: List[str], *, is_ongoing: bool = False, fallback_note: str = "") -> str:
+    uniq = [s for s in _SOURCE_ORDER if s in sources]
+    if not uniq:
+        return fallback_note
+    base = f"{', '.join(uniq)} 수집"
+    if is_ongoing:
+        return f"{base} · 채용시 마감"
+    return base
+
+
+def _is_parttime_job(j: Dict[str, Any]) -> bool:
+    hay = f"{j.get('field', '')} {j.get('type', '')} {j.get('sub', '')}"
+    return any(k in hay for k in ("알바", "아르바이트", "파트타임", "파트", "초단시간", "토요일", "주말", "오전"))
+
+
+def _text_bigram_overlap(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
+    if a == b or (min(len(a), len(b)) >= 4 and (a in b or b in a)):
+        return 1.0
+    if len(a) < 2 or len(b) < 2:
+        return 0.0
+    sa = {a[i : i + 2] for i in range(len(a) - 1)}
+    sb = {b[i : i + 2] for i in range(len(b) - 1)}
+    return len(sa & sb) / min(len(sa), len(sb))
+
+
+def _are_duplicate_agg_jobs(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    """Decide whether two aggregator postings from the SAME normalized org represent the same opening."""
+    na, nb = _norm_org(a.get("org", "")), _norm_org(b.get("org", ""))
+    if not na or na != nb:
+        return False
+    # Never merge part-time/alba with full-time postings
+    if _is_parttime_job(a) != _is_parttime_job(b):
+        return False
+
+    ka = _norm_title_key(a.get("field", ""), a.get("org", ""))
+    kb = _norm_title_key(b.get("field", ""), b.get("org", ""))
+    if ka and ka == kb:
+        return True
+
+    ca = _core_title_key(a.get("field", ""), a.get("org", ""))
+    cb = _core_title_key(b.get("field", ""), b.get("org", ""))
+    if ca and cb and (ca == cb or _text_bigram_overlap(ca, cb) >= 0.65):
+        return True
+
+    # Same hospital + same dept + same concrete deadline -> same posting
+    dla, dlb = str(a.get("deadline") or ""), str(b.get("deadline") or "")
+    real_a = "2000-01-01" <= dla < "2090-01-01"
+    real_b = "2000-01-01" <= dlb < "2090-01-01"
+    if real_a and real_b and dla == dlb and a.get("dept") == b.get("dept"):
+        return True
+
+    # Different portals posting for the exact same clinic/hospital with generic or overlapping titles
+    src_a = set(_extract_source_tags(a.get("note", "")))
+    src_b = set(_extract_source_tags(b.get("note", "")))
+    if src_a and src_b and src_a.isdisjoint(src_b):
+        if (not ca and not cb) or _text_bigram_overlap(ca, cb) >= 0.45:
+            return True
+        if a.get("tier") == "의원·로컬" and a.get("dept") == b.get("dept") and (len(ca) <= 8 or len(cb) <= 8):
+            return True
+    return False
+
+
+def _merge_two_agg_jobs(base: Dict[str, Any], other: Dict[str, Any]) -> Dict[str, Any]:
+    """Merge two duplicate aggregator postings into one richer record with combined source note."""
+    out = dict(base)
+    today_iso = kst_today().isoformat()
+
+    # Prefer valid OPEN future deadline over past/ongoing/empty; among two open deadlines prefer earlier authoritative one
+    dla, dlb = str(out.get("deadline") or ""), str(other.get("deadline") or "")
+    open_a = "2000-01-01" <= dla < "2090-01-01" and dla >= today_iso
+    open_b = "2000-01-01" <= dlb < "2090-01-01" and dlb >= today_iso
+    if not open_a and open_b:
+        out["deadline"] = dlb
+    elif open_a and open_b and dlb < dla:
+        out["deadline"] = dlb
+    elif not dla and dlb:
+        out["deadline"] = dlb
+
+    # Prefer higher/present salary
+    if int(other.get("salary_est") or 0) > int(out.get("salary_est") or 0):
+        out["salary"] = other.get("salary") or ""
+        out["salary_est"] = int(other.get("salary_est") or 0)
+        # Prefer the URL that actually displays the salary if base had none
+        if not int(base.get("salary_est") or 0) and other.get("url"):
+            out["url"] = other["url"]
+            out["site"] = other.get("site") or out.get("site", "")
+
+    # Prefer concrete region/place over '전국'
+    if (out.get("region") in ("", "전국") or out.get("place") in ("", "전국")) and other.get("region") not in ("", "전국"):
+        out["region"] = other["region"]
+        out["place"] = other["place"]
+
+    # Prefer cleaner/shorter canonical org name (without parentheses)
+    if "(" in str(out.get("org") or "") and "(" not in str(other.get("org") or ""):
+        out["org"] = other["org"]
+
+    # Union specs
+    merged_specs = list(dict.fromkeys((out.get("specs") or []) + (other.get("specs") or [])))
+    out["specs"] = merged_specs
+
+    # Combine source labels cleanly: e.g. "잡코리아, 사람인 수집"
+    srcs = _extract_source_tags(out.get("note", "")) + _extract_source_tags(other.get("note", ""))
+    is_ong = str(out.get("deadline") or "") >= "2090-01-01"
+    out["note"] = _format_merged_note(srcs, is_ongoing=is_ong, fallback_note=out.get("note", ""))
+    return out
+
+
+def _merge_duplicate_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Merge cross-aggregator duplicate postings while keeping direct hospital portal jobs intact."""
+    # Final safety: never merge closed jobs into open jobs
+    open_only = [j for j in jobs if not j.get("closed")]
+    closed_only = [j for j in jobs if j.get("closed")]
+    merged: List[Dict[str, Any]] = []
+    for j in open_only:
+        srcs = _extract_source_tags(j.get("note", ""))
+        if not srcs:
+            merged.append(j)
+            continue
+        hit_idx = -1
+        for idx, existing in enumerate(merged):
+            if not _extract_source_tags(existing.get("note", "")):
+                continue
+            if existing.get("tier") != j.get("tier"):
+                continue
+            if _are_duplicate_agg_jobs(existing, j):
+                hit_idx = idx
+                break
+        if hit_idx >= 0:
+            merged[hit_idx] = _merge_two_agg_jobs(merged[hit_idx], j)
+        else:
+            merged.append(j)
+    return merged + closed_only
 
 
 def make_job_fingerprint(org: str, title: str) -> str:
@@ -201,22 +374,27 @@ def _should_run_deep_clinics(
 
 def _compute_clinic_stats(clinic_open_jobs: List[Dict[str, Any]], cache: Dict[str, Any]) -> Dict[str, Any]:
     sal_vals = sorted(int(j["salary_est"]) for j in clinic_open_jobs if int(j.get("salary_est") or 0) >= 2000)
-    by_region_raw: Dict[str, List[int]] = {}
+    by_region_sal: Dict[str, List[int]] = {}
+    by_region_tot: Dict[str, int] = {}
     src_counts: Dict[str, int] = {}
     for j in clinic_open_jobs:
+        reg = j.get("region") or "전국"
+        if reg != "전국":
+            by_region_tot[reg] = by_region_tot.get(reg, 0) + 1
         est = int(j.get("salary_est") or 0)
-        if est >= 2000:
-            reg = j.get("region") or "전국"
-            if reg != "전국":
-                by_region_raw.setdefault(reg, []).append(est)
+        if est >= 2000 and reg != "전국":
+            by_region_sal.setdefault(reg, []).append(est)
         note = str(j.get("note") or "")
         for lbl in ("메디잡", "고용24", "널스잡", "사람인", "잡코리아", "인크루트"):
             if lbl in note:
                 src_counts[lbl] = src_counts.get(lbl, 0) + 1
-                break
     by_region_stats = {
-        reg: {"count": len(vals), "avg": int(round(sum(vals) / len(vals), -1))}
-        for reg, vals in sorted(by_region_raw.items(), key=lambda kv: -len(kv[1]))
+        reg: {
+            "total": tot,
+            "count": len(by_region_sal.get(reg, [])),
+            "avg": int(round(sum(by_region_sal[reg]) / len(by_region_sal[reg]), -1)) if by_region_sal.get(reg) else 0,
+        }
+        for reg, tot in sorted(by_region_tot.items(), key=lambda kv: (-kv[1], -len(by_region_sal.get(kv[0], []))))
     }
     n_sal = len(sal_vals)
     med_annual = (
@@ -249,21 +427,8 @@ def _job_sort_key(j: Dict[str, Any]) -> Tuple[int, int, int, int, str, str]:
 
 
 def _dedup_prefer_salary(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Deduplicate clinic/local jobs by (norm_org, norm_title_key), preferring the copy with salary_est > 0."""
-    by_sig: Dict[Tuple[str, str], Dict[str, Any]] = {}
-    order: List[Tuple[str, str]] = []
-    for j in jobs:
-        sig = (_norm_org(j.get("org", "")), _norm_title_key(j.get("field", "")))
-        prev = by_sig.get(sig)
-        if prev is None:
-            by_sig[sig] = j
-            order.append(sig)
-        else:
-            prev_score = (1 if int(prev.get("salary_est") or 0) > 0 else 0, 1 if prev.get("deadline") else 0)
-            cur_score = (1 if int(j.get("salary_est") or 0) > 0 else 0, 1 if j.get("deadline") else 0)
-            if cur_score > prev_score:
-                by_sig[sig] = j
-    return [by_sig[s] for s in order]
+    """Deduplicate & merge cross-portal jobs, preserving salary, best deadline, and combined source notes."""
+    return _merge_duplicate_jobs(jobs)
 
 
 def _sanitize_cached_job(
@@ -376,10 +541,17 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
             if not is_radiographer_job(raw.title, raw.extra_text):
                 continue
             hosp = attribute_hospital(portal, raw)
-            org_name = raw.org_override or hosp["name"]
+            raw_org = raw.org_override or hosp["name"]
+            org_name = canonicalize_display_org(raw_org, raw.title)
+            if not org_name:
+                continue
+            region_val = raw.region_override or hosp["region"]
+            place_val = raw.place_override or hosp["place"]
+            if region_val in ("", "전국"):
+                region_val, place_val = _extract_region(f"{org_name} {raw.title}")
             tier_val = raw.tier_override or hosp["tier"]
             norm_org = _norm_org(org_name)
-            if norm_org in known_tier_map:
+            if norm_org in known_tier_map and not any(bad in org_name for bad in ("의원", "클리닉")):
                 tier_val = known_tier_map[norm_org]
             jid = make_job_id(pid, raw.url, raw.title)
             if jid in seen_in_run:
@@ -401,8 +573,8 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
                 "id": jid,
                 "org": org_name,
                 "tier": tier_val,
-                "region": raw.region_override or hosp["region"],
-                "place": raw.place_override or hosp["place"],
+                "region": region_val,
+                "place": place_val,
                 "field": raw.title,
                 "dept": dept,
                 "type": emp_type,
@@ -421,12 +593,16 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
                 "_salary_checked": bool(cached.get("_salary_checked") or salary_val),
             })
 
-    # Enrich missing salaries/deadlines for new/unchecked items (cap 60 clinics + 20 general hospitals)
-    need_clinic_enrich = [
-        j for j in candidates
-        if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
-        and not j.get("_salary_checked") and j.get("url")
-    ][:60]
+    # Enrich missing salaries/deadlines — prioritize under-represented regional metros (대구·부산·대전·울산·광주) first!
+    _PRIORITY_ENRICH_REGIONS = {"대구", "부산", "대전", "울산", "광주", "충북", "전북", "강원"}
+    need_clinic_enrich = sorted(
+        [
+            j for j in candidates
+            if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
+            and not j.get("_salary_checked") and j.get("url")
+        ],
+        key=lambda x: (0 if x.get("region") in _PRIORITY_ENRICH_REGIONS else 1),
+    )[:80]
     need_gen_enrich = [
         j for j in candidates
         if not j["closed"] and j["tier"] == "일반종합" and (not j.get("deadline") or (not j.get("salary") and not j.get("_salary_checked")))
@@ -493,25 +669,16 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     # Merge updated clinics & extra deep general hospitals into existing docs/jobs.json cleanly
     docs = load_json(DOCS_JOBS_PATH, {"updated": now_str, "summary": {}, "jobs": [], "hospitals": []})
     existing_hosp_jobs = [j for j in (docs.get("jobs") or []) if j.get("tier") != "의원·로컬"]
-    existing_sigs = {(_norm_org(j.get("org", "")), _norm_title_key(j.get("field", ""))) for j in existing_hosp_jobs}
-    existing_dept_sigs = {(_norm_org(j.get("org", "")), j.get("dept", "기타"), "*") for j in existing_hosp_jobs if not j.get("closed")}
-
-    merged_jobs = list(existing_hosp_jobs)
-    added_deep_hosps = 0
+    merged_hosps = list(existing_hosp_jobs)
     for dh in fresh_deep_hosps:
         clean_dh = {k: v for k, v in dh.items() if not k.startswith("_")}
-        if not job_matches_settings(clean_dh, settings):
-            continue
-        sig = (_norm_org(clean_dh["org"]), _norm_title_key(clean_dh["field"]))
-        dsig = (_norm_org(clean_dh["org"]), clean_dh.get("dept", "기타"), "*")
-        if sig in existing_sigs or dsig in existing_dept_sigs:
-            continue
-        existing_sigs.add(sig)
-        merged_jobs.append(clean_dh)
-        added_deep_hosps += 1
+        if job_matches_settings(clean_dh, settings):
+            merged_hosps.append(clean_dh)
+    merged_hosps = _merge_duplicate_jobs(merged_hosps)
+    added_deep_hosps = max(0, len(merged_hosps) - len(existing_hosp_jobs))
 
     clean_clinics = [{k: v for k, v in cj.items() if not k.startswith("_")} for cj in fresh_clinics]
-    merged_jobs.extend(clean_clinics)
+    merged_jobs = merged_hosps + clean_clinics
     merged_jobs.sort(key=_job_sort_key)
 
     open_hosps = [j for j in merged_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
@@ -704,16 +871,18 @@ def _run_scan_locked(
                 continue
             hosp = attribute_hospital(portal, raw)
             org_name = raw.org_override or hosp["name"]
-            if is_agg and org_name in ("근로복지공단", "한국보훈복지의료공단"):
-                m_br = re.search(r"([가-힣]{2,6}(?:보훈)?병원)", raw.title)
-                if m_br and m_br.group(1) not in org_name:
-                    org_name = f"{org_name} {m_br.group(1)}"
+            if is_agg:
+                org_name = canonicalize_display_org(org_name, raw.title)
+                if not org_name:
+                    continue
             tier_val = raw.tier_override or hosp["tier"]
             region_val = raw.region_override or hosp["region"]
             place_val = raw.place_override or hosp["place"]
+            if is_agg and region_val in ("", "전국"):
+                region_val, place_val = _extract_region(f"{org_name} {raw.title}")
 
             norm_org = _norm_org(org_name)
-            if is_agg and norm_org in known_tier_map:
+            if is_agg and norm_org in known_tier_map and not any(bad in org_name for bad in ("의원", "클리닉")):
                 tier_val = known_tier_map[norm_org]
 
             # In fast 15-min runs, skip clinic rows (served cleanly from 24h clinic_cache.json)
@@ -774,11 +943,15 @@ def _run_scan_locked(
     need_dl = [j for j in candidates if not j["closed"] and j["tier"] != "의원·로컬" and not j["deadline"] and j.get("url")]
     need_sal: List[Dict[str, Any]] = []
     if do_deep:
-        need_sal = [
-            j for j in candidates
-            if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
-            and not j.get("_salary_checked") and j.get("url")
-        ][:60]
+        _PRIORITY_ENRICH_REGIONS = {"대구", "부산", "대전", "울산", "광주", "충북", "전북", "강원"}
+        need_sal = sorted(
+            [
+                j for j in candidates
+                if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
+                and not j.get("_salary_checked") and j.get("url")
+            ],
+            key=lambda x: (0 if x.get("region") in _PRIORITY_ENRICH_REGIONS else 1),
+        )[:80]
         need_gen_sal = [
             j for j in candidates
             if not j["closed"] and j["tier"] == "일반종합" and not j.get("salary")
@@ -824,14 +997,13 @@ def _run_scan_locked(
         j["closed"] = is_closed
 
         norm_org = j["_norm_org"]
-        title_key = _norm_title_key(j["field"])
+        title_key = _norm_title_key(j["field"], j["org"])
         sig_exact = (norm_org, title_key)
         sig_dept_dl = (norm_org, j["dept"], j["deadline"] or "")
         is_clinic = j["tier"] == "의원·로컬"
 
         if is_clinic:
             if not is_closed:
-                # Keep clinic items with metadata for clinic_cache.json (deduped below preferring salary!)
                 fresh_clinic_cache_items.append({
                     **{k: v for k, v in j.items() if not k.startswith("_")},
                     "_source_portal": j["_source_portal"],
@@ -850,10 +1022,21 @@ def _run_scan_locked(
                 sig_exact in direct_job_sigs
                 or (j["deadline"] and sig_dept_dl in direct_job_sigs)
                 or (norm_org, j["dept"], "*") in direct_job_sigs
-                or sig_exact in agg_seen_sigs
             ):
                 continue
+            # Merge into existing open aggregator posting if duplicate across portals (`잡코리아, 사람인 수집`)
             if not is_closed:
+                clean_tmp = {k: v for k, v in j.items() if not k.startswith("_")}
+                dup_idx = -1
+                for idx_e, ex in enumerate(all_rad_jobs):
+                    if not ex.get("closed") and ex.get("tier") == clean_tmp["tier"] and _extract_source_tags(ex.get("note", "")):
+                        if _are_duplicate_agg_jobs(ex, clean_tmp):
+                            dup_idx = idx_e
+                            break
+                if dup_idx >= 0:
+                    all_rad_jobs[dup_idx] = _merge_two_agg_jobs(all_rad_jobs[dup_idx], clean_tmp)
+                    agg_seen_sigs.add(sig_exact)
+                    continue
                 agg_seen_sigs.add(sig_exact)
 
         count_key = j["_hosp_count_key"]
@@ -1090,6 +1273,7 @@ def _run_scan_locked(
                     }
                 )
 
+    all_rad_jobs = _merge_duplicate_jobs(all_rad_jobs)
     all_rad_jobs.sort(key=_job_sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
