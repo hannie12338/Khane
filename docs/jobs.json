@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-21 13:10",
+  "updated": "2026-12-21 13:21",
   "summary": {
     "total_hospitals": 87,
     "active_hospitals": 87,
     "tertiary_hospitals": 47,
     "secondary_hospitals": 29,
-    "ok_hospitals": 87,
-    "warning_hospitals": 0,
-    "error_hospitals": 0,
-    "open_jobs": 47,
-    "new_jobs": 3
+    "ok_hospitals": 81,
+    "warning_hospitals": 1,
+    "error_hospitals": 5,
+    "open_jobs": 46,
+    "new_jobs": 7
   },
   "settings": {
     "tiers": [
@@ -46,7 +46,7 @@
       "note": "",
       "url": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5601&scheduleno=20260481",
       "site": "https://recruit.amc.seoul.kr/recruit/career/list.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "d8722aa6d7f995aa",
@@ -67,7 +67,7 @@
       "note": "",
       "url": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5600&scheduleno=20260480",
       "site": "https://recruit.amc.seoul.kr/recruit/career/list.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "86a0e3ccb2daf9e9",
@@ -86,7 +86,7 @@
       "note": "",
       "url": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAC10035&cPage=2",
       "site": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNotice.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "96e2fe646f060786",
@@ -124,7 +124,7 @@
       "note": "11:00 마감",
       "url": "https://kosinmed.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275451",
       "site": "https://kosinmed.recruiter.co.kr/career/job",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "955f42a0eb3aaba2",
@@ -146,7 +146,7 @@
       "note": "",
       "url": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAC10036&cPage=1",
       "site": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNotice.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "e3a399daf58cb2c3",
@@ -167,7 +167,7 @@
       "note": "15:00 마감",
       "url": "https://paik.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275014",
       "site": "https://paik.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "8fdcf13b1986a03d",
@@ -186,26 +186,7 @@
       "note": "15:00 마감",
       "url": "https://kumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275717",
       "site": "https://kumc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
-    },
-    {
-      "id": "83eed019d89f1d7f",
-      "org": "울산대학교병원",
-      "tier": "상급종합",
-      "region": "울산",
-      "place": "울산 동구",
-      "field": "직업환경보건팀 계약직 방사선사 채용",
-      "dept": "기타",
-      "type": "계약직",
-      "sub": "",
-      "specs": [],
-      "start": "2026-12-17",
-      "deadline": "2026-12-24",
-      "closed": false,
-      "note": "",
-      "url": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
-      "site": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
-      "first_seen": "2026-12-21 13:10"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "a08ed88226d6fcb0",
@@ -224,7 +205,7 @@
       "note": "",
       "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275528",
       "site": "https://yuhs.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "a1e4d39876dfc468",
@@ -245,7 +226,7 @@
       "note": "",
       "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275189",
       "site": "https://yuhs.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "42dc7eebfa471948",
@@ -266,50 +247,7 @@
       "note": "",
       "url": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5596&scheduleno=20260476",
       "site": "https://recruit.amc.seoul.kr/recruit/career/list.do",
-      "first_seen": "2026-12-21 12:47"
-    },
-    {
-      "id": "244158344c6a6f7a",
-      "org": "영남대학교병원",
-      "tier": "상급종합",
-      "region": "대구",
-      "place": "대구 남구",
-      "field": "[정규직] 방사선사(심장혈관센터) 신규채용",
-      "dept": "혈관조영",
-      "type": "정규직",
-      "sub": "",
-      "specs": [
-        "혈관조영",
-        "신입"
-      ],
-      "start": "2026-12-17",
-      "deadline": "2026-12-28",
-      "closed": false,
-      "note": "",
-      "url": "https://yumc.ac.kr/apply/web/recruit/RecruitView.do?annum=1397&&agp=10",
-      "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
-      "first_seen": "2026-12-21 12:47"
-    },
-    {
-      "id": "8291c28b4a1e5561",
-      "org": "영남대학교병원",
-      "tier": "상급종합",
-      "region": "대구",
-      "place": "대구 남구",
-      "field": "[정규직] 방사선사(영상의학팀) 신규채용",
-      "dept": "영상의학과",
-      "type": "정규직",
-      "sub": "",
-      "specs": [
-        "신입"
-      ],
-      "start": "2026-12-17",
-      "deadline": "2026-12-28",
-      "closed": false,
-      "note": "",
-      "url": "https://yumc.ac.kr/apply/web/recruit/RecruitView.do?annum=1396&&agp=10",
-      "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "d79d15b4ef4aba0b",
@@ -330,7 +268,29 @@
       "note": "07:30 마감",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15780",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 13:10"
+      "first_seen": "2026-12-21 13:21"
+    },
+    {
+      "id": "e34e268d882ae653",
+      "org": "영남대학교의료원",
+      "tier": "상급종합",
+      "region": "대구",
+      "place": "대구 남구",
+      "field": "정규직 방사선사 신규채용 [영상의학팀, 심장혈관센터]",
+      "dept": "혈관조영",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "혈관조영",
+        "신입"
+      ],
+      "start": "2026-12-21",
+      "deadline": "2026-12-28",
+      "closed": false,
+      "note": "잡코리아 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50561503",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-21 11:21"
     },
     {
       "id": "1c4938e29acbc2d2",
@@ -389,7 +349,7 @@
       "note": "",
       "url": "https://caumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275435",
       "site": "https://caumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "6168cdfc66ffa6c4",
@@ -408,7 +368,7 @@
       "note": "14:00 마감",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15872",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 13:10"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "6f9d4844edfb1d54",
@@ -429,7 +389,26 @@
       "note": "",
       "url": "https://recruit.cmcnu.or.kr/cmc/application/appView.do?seq_no=16741&cPage=1",
       "site": "https://recruit.cmcnu.or.kr/cmc/index.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
+    },
+    {
+      "id": "289dabdd430288b8",
+      "org": "강동경희대학교병원",
+      "tier": "2차대학",
+      "region": "서울",
+      "place": "서울 강동구",
+      "field": "모집중2026.12.21 00:00~2026.12.27 23:59[147회차] 영상의학과 의료기술직 방사선사 채용 안내 자세히 보기",
+      "dept": "영상의학과",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "start": "2026-12-21",
+      "deadline": "2026-12-27",
+      "closed": false,
+      "note": "",
+      "url": "https://recruit.incruit.com/khnmc/job/",
+      "site": "https://recruit.incruit.com/khnmc/job/",
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "be4f96461101669f",
@@ -452,7 +431,7 @@
       "note": "",
       "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275597",
       "site": "https://yuhs.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "c60030f0eef89182",
@@ -473,7 +452,7 @@
       "note": "",
       "url": "https://recruit.hallym.or.kr/hrt_p20_detail.jsp?locate=3&adoptcnt=321&inggbn=ing&adoptyy=2026&innlist=1",
       "site": "https://recruit.hallym.or.kr/index.jsp",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "ee3f9447c4c651ae",
@@ -492,7 +471,7 @@
       "note": "17:00 마감",
       "url": "https://paik.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275215",
       "site": "https://paik.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "9c08fad53e22b95c",
@@ -511,7 +490,7 @@
       "note": "17:00 마감",
       "url": "https://paik.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275478",
       "site": "https://paik.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "fe0de20ecfa34972",
@@ -532,7 +511,7 @@
       "note": "17:00 마감",
       "url": "https://paik.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275475",
       "site": "https://paik.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "18f3f14b3c0091cf",
@@ -553,7 +532,7 @@
       "note": "",
       "url": "https://ish-recruiter.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275894",
       "site": "https://ish-recruiter.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "915bc6936b1da767",
@@ -572,7 +551,7 @@
       "note": "",
       "url": "https://gcmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275669",
       "site": "https://gcmc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "49d497f8bcf6d705",
@@ -612,7 +591,7 @@
       "note": "17:00 마감",
       "url": "https://nhimc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275855",
       "site": "https://nhimc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "757fdd0ec2bbc672",
@@ -631,7 +610,7 @@
       "note": "17:00 마감",
       "url": "https://nhimc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275558",
       "site": "https://nhimc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "bfca36772b77170f",
@@ -650,7 +629,7 @@
       "note": "17:01 마감",
       "url": "https://nhimc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=263523",
       "site": "https://nhimc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "b3599ea5983b5a96",
@@ -671,7 +650,7 @@
       "note": "",
       "url": "https://gcmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275680",
       "site": "https://gcmc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "30a6b5fe1049cccf",
@@ -910,7 +889,7 @@
       "note": "인크루트 수집 · 채용시 마감",
       "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612080001484",
       "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "71a65bf0105be653",
@@ -988,7 +967,7 @@
       "note": "15:00 마감 · 접수마감",
       "url": "https://ywmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=215924",
       "site": "https://ywmc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "3fe57186c8ec2bce",
@@ -1007,7 +986,7 @@
       "note": "15:00 마감 · 접수마감",
       "url": "https://ywmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=215923",
       "site": "https://ywmc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "282c83d561cdd59b",
@@ -1026,29 +1005,7 @@
       "note": "10:00 마감 · 접수마감",
       "url": "https://pnuyh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=263550",
       "site": "https://pnuyh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
-    },
-    {
-      "id": "e03170185079ed18",
-      "org": "영남대학교병원",
-      "tier": "상급종합",
-      "region": "대구",
-      "place": "대구 남구",
-      "field": "[정규직] 방사선사(방사선종양학과) 신규채용",
-      "dept": "방사선종양학과",
-      "type": "정규직",
-      "sub": "",
-      "specs": [
-        "방사선종양",
-        "신입"
-      ],
-      "start": "2026-09-11",
-      "deadline": "2026-09-15",
-      "closed": true,
-      "note": "",
-      "url": "https://yumc.ac.kr/apply/web/recruit/RecruitView.do?annum=1343&&agp=10",
-      "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "6cfb7818bbbcfba3",
@@ -1067,7 +1024,7 @@
       "note": "11:00 마감 · 접수마감",
       "url": "https://csuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=266305",
       "site": "https://csuh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "264deaf9ee51ae4b",
@@ -1086,7 +1043,7 @@
       "note": "10:00 마감 · 접수마감",
       "url": "https://inhauh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=266929",
       "site": "https://inhauh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "32c2a2b3b368ff1b",
@@ -1105,7 +1062,7 @@
       "note": "11:00 마감 · 접수마감",
       "url": "https://inhauh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=268399",
       "site": "https://inhauh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "d382e3e3da36551b",
@@ -1145,7 +1102,7 @@
       "note": "14:00 마감 · 접수마감",
       "url": "https://cmcism.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=270518",
       "site": "https://cmcism.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "71ac605cd29db9b5",
@@ -1166,7 +1123,7 @@
       "note": "09:00 마감 · 접수마감",
       "url": "https://jbuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=270360",
       "site": "https://jbuh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "435e76e7252d3e80",
@@ -1185,7 +1142,7 @@
       "note": "09:00 마감 · 접수마감",
       "url": "https://jbuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=270252",
       "site": "https://jbuh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "1368e9fd6dd70187",
@@ -1223,7 +1180,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=271540",
       "site": "https://gilhospital.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "ce576174f1d3bce9",
@@ -1242,7 +1199,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=271964",
       "site": "https://gilhospital.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "34760214eb7917cb",
@@ -1264,7 +1221,7 @@
       "note": "15:00 마감 · 접수마감",
       "url": "https://paik.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=271749",
       "site": "https://paik.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "0b28cb14bed03ff1",
@@ -1283,7 +1240,7 @@
       "note": "접수마감",
       "url": "https://hyumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272447",
       "site": "https://hyumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "6a864de02d5b2773",
@@ -1302,7 +1259,7 @@
       "note": "접수마감",
       "url": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272786",
       "site": "https://ajoumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "33e89488b652d97e",
@@ -1345,7 +1302,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273848",
       "site": "https://gilhospital.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "8821cd13c2f1b947",
@@ -1364,7 +1321,7 @@
       "note": "",
       "url": "https://www.knuch.kr/content/04info/11_01.asp?proc_type=view&b_num=5105&rtn_url=%2Fcontent%2F04info%2F11%5F01%2Easp",
       "site": "https://www.knuch.kr/content/04info/11_01.asp",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "1fc9a74709b78a9f",
@@ -1383,7 +1340,7 @@
       "note": "접수마감",
       "url": "https://cmcism.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273359",
       "site": "https://cmcism.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "3529a56cb1d96360",
@@ -1402,28 +1359,7 @@
       "note": "접수마감",
       "url": "https://cmcism.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273357",
       "site": "https://cmcism.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
-    },
-    {
-      "id": "e23f332939f8bddc",
-      "org": "영남대학교병원",
-      "tier": "상급종합",
-      "region": "대구",
-      "place": "대구 남구",
-      "field": "기간제계약직(관리직) 방사선종양학과 방사선사 채용(휴직대체)",
-      "dept": "방사선종양학과",
-      "type": "기간제",
-      "sub": "휴직대체",
-      "specs": [
-        "방사선종양"
-      ],
-      "start": "2026-11-30",
-      "deadline": "2026-12-06",
-      "closed": true,
-      "note": "",
-      "url": "https://yumc.ac.kr/apply/web/recruit/RecruitView.do?annum=1377&&agp=20",
-      "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "00faa013249e2ffa",
@@ -1444,7 +1380,7 @@
       "note": "",
       "url": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5563&scheduleno=20260445",
       "site": "https://recruit.amc.seoul.kr/recruit/career/list.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "e1579059f6cb1fe8",
@@ -1487,7 +1423,7 @@
       "note": "",
       "url": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5581&scheduleno=20260464",
       "site": "https://recruit.amc.seoul.kr/recruit/career/list.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "5f2d50f7ec0667e3",
@@ -1525,7 +1461,7 @@
       "note": "접수마감",
       "url": "https://hyumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273837",
       "site": "https://hyumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "e4ec8d24b7505006",
@@ -1544,7 +1480,7 @@
       "note": "",
       "url": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAC10034&cPage=3",
       "site": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNotice.do",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "b9c84f4eb085c91a",
@@ -1565,7 +1501,7 @@
       "note": "접수마감",
       "url": "https://kumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275030",
       "site": "https://kumc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "2877c0f1955ba831",
@@ -1584,7 +1520,7 @@
       "note": "접수마감",
       "url": "https://caumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274235",
       "site": "https://caumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "643082b49341d0f0",
@@ -1606,7 +1542,7 @@
       "note": "23:50 마감 · 접수마감",
       "url": "https://kumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274893",
       "site": "https://kumc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "3b7e879fbefbb43d",
@@ -1627,7 +1563,7 @@
       "note": "접수마감",
       "url": "https://caumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274815",
       "site": "https://caumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "5f23db6910e7f806",
@@ -1646,7 +1582,7 @@
       "note": "접수마감",
       "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275110",
       "site": "https://yuhs.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "78799ef8ac4e1138",
@@ -1687,7 +1623,7 @@
       "note": "15:00 마감 · 접수마감",
       "url": "https://kumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275068",
       "site": "https://kumc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "bd554afca235c74c",
@@ -1708,26 +1644,7 @@
       "note": "15:00 마감 · 접수마감",
       "url": "https://kumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275270",
       "site": "https://kumc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
-    },
-    {
-      "id": "9c6e733e155f2314",
-      "org": "강릉아산병원",
-      "tier": "상급종합",
-      "region": "강원",
-      "place": "강원 강릉시",
-      "field": "영상의학팀 방사선사 모집(기간직)",
-      "dept": "영상의학과",
-      "type": "기간제",
-      "sub": "",
-      "specs": [],
-      "start": "2026-12-16",
-      "deadline": "2026-12-21",
-      "closed": true,
-      "note": "",
-      "url": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1390",
-      "site": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/list.do?mCode=MN122",
-      "first_seen": "2026-12-21 10:50"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "00d07b8d78dc901f",
@@ -1746,7 +1663,7 @@
       "note": "18:00 마감 · 접수마감",
       "url": "https://jejunuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=141247",
       "site": "https://jejunuh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "47b84de1797dd628",
@@ -1765,7 +1682,7 @@
       "note": "18:00 마감 · 접수마감",
       "url": "https://jejunuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=162958",
       "site": "https://jejunuh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "879c8ed18dc37e17",
@@ -1784,7 +1701,7 @@
       "note": "18:00 마감 · 접수마감",
       "url": "https://jejunuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=163700",
       "site": "https://jejunuh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "b87454c36cccafd1",
@@ -1803,7 +1720,7 @@
       "note": "12:00 마감 · 접수마감",
       "url": "https://brmh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=243024",
       "site": "https://brmh.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "9bb0cf26bd9242b7",
@@ -1822,7 +1739,7 @@
       "note": "",
       "url": "https://www.kuh.co.kr/bbs/data/list.do?per_menu_idx=51&tabCnt=3&menu_idx=134",
       "site": "https://www.kuh.co.kr/bbs/data/list.do?per_menu_idx=51&tabCnt=3&menu_idx=134",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "167dab9ffedb5b5e",
@@ -1841,7 +1758,7 @@
       "note": "접수마감",
       "url": "https://paik.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272041",
       "site": "https://paik.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "37869c1a274e18a0",
@@ -1862,7 +1779,7 @@
       "note": "접수마감",
       "url": "https://caumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273421",
       "site": "https://caumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "ec61a3242e16ae90",
@@ -1881,7 +1798,7 @@
       "note": "접수마감",
       "url": "https://caumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274602",
       "site": "https://caumc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "8281c623f86a491e",
@@ -1919,7 +1836,7 @@
       "note": "",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15865",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 13:10"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "65bec3fc8db085e2",
@@ -1938,7 +1855,7 @@
       "note": "",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15863",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 13:10"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "374b97846ec17c54",
@@ -1960,7 +1877,7 @@
       "note": "접수마감",
       "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275171",
       "site": "https://yuhs.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "3b5319e43d2729e4",
@@ -1979,7 +1896,7 @@
       "note": "",
       "url": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList#project=15874",
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
-      "first_seen": "2026-12-21 13:10"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "7199cf9e5a5e76fa",
@@ -2000,7 +1917,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=236636",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "c1687ccd320b5358",
@@ -2019,7 +1936,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=257848",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "efd00f7289ac62da",
@@ -2038,7 +1955,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=260704",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "07ea47016fa1528f",
@@ -2057,7 +1974,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=262275",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "7cc5bd7a57f8eb7d",
@@ -2076,7 +1993,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=264498",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "4dd8b1bdd5ebb457",
@@ -2095,7 +2012,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=266412",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "78b3894bb13358c5",
@@ -2114,7 +2031,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=267968",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "98f393a32daf1057",
@@ -2133,7 +2050,7 @@
       "note": "16:00 마감 · 접수마감",
       "url": "https://smc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=268429",
       "site": "https://smc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "ddf07bd668d9522c",
@@ -2152,7 +2069,7 @@
       "note": "16:00 마감 · 접수마감",
       "url": "https://smc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=268426",
       "site": "https://smc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "b137bc373deaf087",
@@ -2173,7 +2090,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=268892",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "89347521e3026dc9",
@@ -2192,7 +2109,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://nhimc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=260889",
       "site": "https://nhimc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "d60b468d15fc1aad",
@@ -2211,7 +2128,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=269835",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "75ad8684cef52931",
@@ -2230,7 +2147,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://kirams.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=271396",
       "site": "https://kirams.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "a23dcdae3fa5520f",
@@ -2249,7 +2166,7 @@
       "note": "17:00 마감 · 접수마감",
       "url": "https://amc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272348",
       "site": "https://amc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "ba9a4157570f6037",
@@ -2268,7 +2185,7 @@
       "note": "접수마감",
       "url": "https://diramsjob.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272694",
       "site": "https://diramsjob.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "57d1c6098fdf6015",
@@ -2308,7 +2225,7 @@
       "note": "잡알리오 · 비정규직",
       "url": "https://job.alio.go.kr/recruitview.do?idx=307815",
       "site": "https://job.alio.go.kr/recruit.do?keyword=%EB%B0%A9%EC%82%AC%EC%84%A0",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "cbd6fc322faa3c3a",
@@ -2327,7 +2244,7 @@
       "note": "접수마감",
       "url": "https://nmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274358",
       "site": "https://nmc.recruiter.co.kr/",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     },
     {
       "id": "398360de79288fd5",
@@ -2346,7 +2263,7 @@
       "note": "잡알리오 · 비정규직",
       "url": "https://job.alio.go.kr/recruitview.do?idx=307785",
       "site": "https://job.alio.go.kr/recruit.do?keyword=%EB%B0%A9%EC%82%AC%EC%84%A0",
-      "first_seen": "2026-12-21 12:47"
+      "first_seen": "2026-12-21 13:21"
     }
   ],
   "hospitals": [
@@ -2362,8 +2279,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 2,
       "history": {
@@ -2398,8 +2315,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2428,8 +2345,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -2464,8 +2381,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -2506,8 +2423,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2542,8 +2459,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2565,8 +2482,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2601,8 +2518,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -2643,8 +2560,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2679,8 +2596,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2702,8 +2619,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2725,8 +2642,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2767,8 +2684,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2803,8 +2720,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 42,
       "open_rad_jobs": 0,
       "history": {
@@ -2845,8 +2762,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2875,8 +2792,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2911,8 +2828,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2934,8 +2851,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2957,8 +2874,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -2980,8 +2897,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3016,8 +2933,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 1,
       "open_rad_jobs": 0,
       "history": {
@@ -3039,8 +2956,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3062,8 +2979,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3085,8 +3002,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3115,8 +3032,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
@@ -3138,8 +3055,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 9,
       "open_rad_jobs": 1,
       "history": {
@@ -3168,8 +3085,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3191,8 +3108,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3221,8 +3138,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -3257,8 +3174,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 3,
       "history": {
@@ -3293,8 +3210,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3323,8 +3240,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -3346,8 +3263,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 29,
       "open_rad_jobs": 0,
       "history": {
@@ -3369,8 +3286,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 29,
       "open_rad_jobs": 0,
       "history": {
@@ -3392,8 +3309,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 1,
       "history": {
@@ -3422,8 +3339,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -3445,8 +3362,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -3468,8 +3385,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -3491,8 +3408,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -3514,8 +3431,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 1,
       "history": {
@@ -3544,8 +3461,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -3567,8 +3484,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -3590,8 +3507,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 1,
       "history": {
@@ -3620,8 +3537,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 30,
       "open_rad_jobs": 2,
       "history": {
@@ -3662,8 +3579,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 40,
       "open_rad_jobs": 3,
       "history": {
@@ -3710,8 +3627,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 12,
       "open_rad_jobs": 0,
       "history": {
@@ -3733,8 +3650,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 19,
       "open_rad_jobs": 1,
       "history": {
@@ -3769,8 +3686,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 51,
       "open_rad_jobs": 0,
       "history": {
@@ -3817,8 +3734,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -3840,8 +3757,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -3863,8 +3780,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -3886,8 +3803,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 1,
       "history": {
@@ -3916,8 +3833,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -3939,8 +3856,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -3962,8 +3879,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -3985,8 +3902,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 60,
       "open_rad_jobs": 1,
       "history": {
@@ -4015,8 +3932,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -4038,8 +3955,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -4080,8 +3997,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 60,
       "open_rad_jobs": 1,
       "history": {
@@ -4106,13 +4023,13 @@
       "portal_id": "gnah",
       "adapter": "generic_html",
       "site": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/list.do?mCode=MN122",
-      "status": "ok",
+      "status": "error",
       "active": true,
-      "consecutive_failures": 0,
-      "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
-      "total_scanned": 10,
+      "consecutive_failures": 1,
+      "last_error": "URLError: <urlopen error timed out>",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 11:35",
+      "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
         "total": 1,
@@ -4136,13 +4053,13 @@
       "portal_id": "dkuh",
       "adapter": "generic_html",
       "site": "https://www.dkuh.co.kr/html_2016/06/05.php",
-      "status": "ok",
+      "status": "warning",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
-      "total_scanned": 1,
+      "last_error": "목록 0건 (동적 페이지 또는 공고 없음)",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 11:35",
+      "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -4163,8 +4080,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -4186,8 +4103,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 18,
       "open_rad_jobs": 0,
       "history": {
@@ -4216,8 +4133,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 12,
       "open_rad_jobs": 0,
       "history": {
@@ -4246,8 +4163,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
@@ -4265,14 +4182,14 @@
       "portal_id": "yumc",
       "adapter": "yumc",
       "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
-      "status": "ok",
+      "status": "error",
       "active": true,
-      "consecutive_failures": 0,
-      "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
-      "total_scanned": 31,
-      "open_rad_jobs": 2,
+      "consecutive_failures": 1,
+      "last_error": "URLError: <urlopen error timed out>",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 11:35",
+      "total_scanned": 0,
+      "open_rad_jobs": 0,
       "history": {
         "total": 4,
         "regular": 3,
@@ -4313,13 +4230,13 @@
       "portal_id": "damc",
       "adapter": "generic_html",
       "site": "https://www.damc.or.kr/05/03_2017.php",
-      "status": "ok",
+      "status": "error",
       "active": true,
-      "consecutive_failures": 0,
-      "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
-      "total_scanned": 10,
+      "consecutive_failures": 1,
+      "last_error": "URLError: <urlopen error timed out>",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 11:35",
+      "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -4336,14 +4253,14 @@
       "portal_id": "uuh",
       "adapter": "uuh",
       "site": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
-      "status": "ok",
+      "status": "error",
       "active": true,
-      "consecutive_failures": 0,
-      "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
-      "total_scanned": 10,
-      "open_rad_jobs": 1,
+      "consecutive_failures": 1,
+      "last_error": "URLError: <urlopen error timed out>",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 11:35",
+      "total_scanned": 0,
+      "open_rad_jobs": 0,
       "history": {
         "total": 1,
         "regular": 0,
@@ -4366,13 +4283,13 @@
       "portal_id": "smc_cw",
       "adapter": "generic_html",
       "site": "https://smc.skku.edu/recruit/main/main.do?mId=1",
-      "status": "ok",
+      "status": "error",
       "active": true,
-      "consecutive_failures": 0,
-      "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
-      "total_scanned": 4,
+      "consecutive_failures": 1,
+      "last_error": "URLError: <urlopen error timed out>",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 11:35",
+      "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -4393,8 +4310,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 22,
       "open_rad_jobs": 0,
       "history": {
@@ -4416,8 +4333,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 22,
       "open_rad_jobs": 0,
       "history": {
@@ -4439,8 +4356,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 15,
       "open_rad_jobs": 0,
       "history": {
@@ -4462,8 +4379,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -4492,8 +4409,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -4540,8 +4457,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -4570,15 +4487,22 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
-      "total_scanned": 7,
-      "open_rad_jobs": 0,
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
+      "total_scanned": 8,
+      "open_rad_jobs": 1,
       "history": {
-        "total": 0,
+        "total": 1,
         "regular": 0,
-        "last_month": "",
-        "recent": []
+        "last_month": "2026-12",
+        "recent": [
+          {
+            "month": "2026-12",
+            "field": "모집중2026.12.21 00:00~2026.12.27 23:59[147회차] 영상",
+            "type": "채용공고",
+            "dept": "영상의학과"
+          }
+        ]
       }
     },
     {
@@ -4593,8 +4517,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -4623,8 +4547,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -4653,8 +4577,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -4689,8 +4613,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -4712,8 +4636,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 74,
       "open_rad_jobs": 3,
       "history": {
@@ -4760,8 +4684,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 29,
       "open_rad_jobs": 0,
       "history": {
@@ -4790,8 +4714,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -4838,8 +4762,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 14,
       "open_rad_jobs": 2,
       "history": {
@@ -4874,8 +4798,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 25,
       "open_rad_jobs": 1,
       "history": {
@@ -4897,10 +4821,10 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 17,
-      "open_rad_jobs": 15,
+      "open_rad_jobs": 16,
       "history": {
         "total": 0,
         "regular": 0,
@@ -4920,8 +4844,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-21 13:10",
-      "last_ok": "2026-12-21 13:10",
+      "last_checked": "2026-12-21 13:21",
+      "last_ok": "2026-12-21 13:21",
       "total_scanned": 14,
       "open_rad_jobs": 1,
       "history": {
