@@ -139,8 +139,15 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
     if not get_git_status().get("remote_url"):
         return {"ok": False, "error": "먼저 GitHub 저장소 URL을 입력해 주세요."}
 
-    subprocess.run(["git", "-C", str(ROOT), "add", "data/settings.json", "data/hospitals.json", "data/general_hospitals.json", "docs/jobs.json"], capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(ROOT), "add", "data/settings.json", "data/hospitals.json", "data/general_hospitals.json"], capture_output=True, text=True)
     subprocess.run(["git", "-C", str(ROOT), "commit", "-m", "chore: sync tracker settings from Mac app"], capture_output=True, text=True)
+    # Pull remote GitHub Actions commits cleanly before pushing local settings
+    subprocess.run(
+        ["git", "-C", str(ROOT), "pull", "--rebase", "--autostash", "-X", "ours", "origin", "main"],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
     p = subprocess.run(["git", "-C", str(ROOT), "push", "-u", "origin", "main"], capture_output=True, text=True, timeout=30)
     if p.returncode != 0:
         return {"ok": False, "error": (p.stderr or p.stdout or "git push 실패").strip()[:220]}

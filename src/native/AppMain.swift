@@ -1,0 +1,224 @@
+import Cocoa
+import WebKit
+
+final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate, NSWindowDelegate {
+    private var window: NSWindow!
+    private var webView: WKWebView!
+    private var serverProcess: Process?
+    private let projectDir = "/Users/kimhani/.gemini/antigravity/scratch/rad-job-tracker"
+    private let port: UInt16 = 8765
+    private var appURL: URL { URL(string: "http://127.0.0.1:\(port)/")! }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.setActivationPolicy(.regular)
+        buildMenus()
+        buildWindow()
+        startServerAndLoad()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag {
+            window.makeKeyAndOrderFront(nil)
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        return true
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        return false
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        if let proc = serverProcess, proc.isRunning {
+            proc.terminate()
+        }
+    }
+
+    private func buildMenus() {
+        let mainMenu = NSMenu()
+
+        // App menu
+        let appMenuItem = NSMenuItem()
+        mainMenu.addItem(appMenuItem)
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: "방사선사 채용 트래커 가리기", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(NSMenuItem.separator())
+        appMenu.addItem(withTitle: "방사선사 채용 트래커 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenuItem.submenu = appMenu
+
+        // Edit menu (essential for Cmd+C / Cmd+V / Cmd+A / Cmd+Z inside WKWebView!)
+        let editMenuItem = NSMenuItem()
+        mainMenu.addItem(editMenuItem)
+        let editMenu = NSMenu(title: "편집")
+        editMenu.addItem(withTitle: "실행 취소", action: Selector(("undo:")), keyEquivalent: "z")
+        editMenu.addItem(withTitle: "다시 실행", action: Selector(("redo:")), keyEquivalent: "Z")
+        editMenu.addItem(NSMenuItem.separator())
+        editMenu.addItem(withTitle: "오려두기", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: "복사", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: "붙여넣기", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: "모두 선택", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editMenuItem.submenu = editMenu
+
+        // View menu (Cmd+R reload)
+        let viewMenuItem = NSMenuItem()
+        mainMenu.addItem(viewMenuItem)
+        let viewMenu = NSMenu(title: "보기")
+        let reloadItem = NSMenuItem(title: "새로고침", action: #selector(reloadPage), keyEquivalent: "r")
+        reloadItem.target = self
+        viewMenu.addItem(reloadItem)
+        viewMenuItem.submenu = viewMenu
+
+        // Window menu
+        let winMenuItem = NSMenuItem()
+        mainMenu.addItem(winMenuItem)
+        let winMenu = NSMenu(title: "창")
+        winMenu.addItem(withTitle: "닫기", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        winMenu.addItem(withTitle: "최소화", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        winMenuItem.submenu = winMenu
+
+        NSApp.mainMenu = mainMenu
+    }
+
+    private func buildWindow() {
+        let frame = NSRect(x: 0, y: 0, width: 1200, height: 840)
+        window = NSWindow(
+            contentRect: frame,
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "방사선사 채용 트래커"
+        window.minSize = NSSize(width: 820, height: 580)
+        window.center()
+        window.setFrameAutosaveName("RadTrackerMainWindow")
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .default()
+        webView = WKWebView(frame: window.contentView!.bounds, configuration: config)
+        webView.autoresizingMask = [.width, .height]
+        webView.uiDelegate = self
+        webView.navigationDelegate = self
+        webView.loadHTMLString(
+            """
+            <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+            body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
+            font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f6f7f9;color:#556070;font-size:14px}
+            @media(prefers-color-scheme:dark){body{background:#0c0d10;color:#9aa3b2}}
+            </style></head><body>로컬 트래커 서버를 시작하는 중입니다…</body></html>
+            """,
+            baseURL: nil
+        )
+
+        window.contentView = webView
+        window.makeKeyAndOrderFront(nil)
+    }
+
+    @objc private func reloadPage() {
+        webView.load(URLRequest(url: appURL, cachePolicy: .reloadIgnoringLocalCacheData))
+    }
+
+    private func isServerUp() -> Bool {
+        let sock = socket(AF_INET, SOCK_STREAM, 0)
+        guard sock >= 0 else { return false }
+        defer { close(sock) }
+
+        var tv = timeval(tv_sec: 0, tv_usec: 200_000)
+        setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
+        setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
+
+        var addr = sockaddr_in()
+        addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        addr.sin_family = sa_family_t(AF_INET)
+        addr.sin_port = port.bigEndian
+        addr.sin_addr.s_addr = inet_addr("127.0.0.1")
+
+        let res = withUnsafePointer(to: &addr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                connect(sock, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        }
+        return res == 0
+    }
+
+    private func startServerAndLoad() {
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            guard let self = self else { return }
+            if !self.isServerUp() {
+                let proc = Process()
+                proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+                proc.arguments = ["-u", "\(self.projectDir)/src/app_server.py", "--no-browser"]
+                proc.currentDirectoryURL = URL(fileURLWithPath: self.projectDir)
+                var env = ProcessInfo.processInfo.environment
+                env["PYTHONUNBUFFERED"] = "1"
+                proc.environment = env
+
+                let logURL = URL(fileURLWithPath: "\(self.projectDir)/data/app_server.log")
+                FileManager.default.createFile(atPath: logURL.path, contents: nil)
+                if let fh = try? FileHandle(forWritingTo: logURL) {
+                    fh.seekToEndOfFile()
+                    proc.standardOutput = fh
+                    proc.standardError = fh
+                }
+
+                do {
+                    try proc.run()
+                    self.serverProcess = proc
+                } catch {
+                    DispatchQueue.main.async {
+                        self.webView.loadHTMLString(
+                            "<html><body style='font-family:-apple-system;padding:32px'>서버 시작 실패: \(error.localizedDescription)</body></html>",
+                            baseURL: nil
+                        )
+                    }
+                    return
+                }
+
+                for _ in 0..<40 {
+                    if self.isServerUp() { break }
+                    Thread.sleep(forTimeInterval: 0.1)
+                }
+            }
+
+            DispatchQueue.main.async {
+                self.webView.load(URLRequest(url: self.appURL, cachePolicy: .reloadIgnoringLocalCacheData))
+            }
+        }
+    }
+
+    // Open target="_blank" external links in default browser
+    func webView(
+        _ webView: WKWebView,
+        createWebViewWith configuration: WKWebViewConfiguration,
+        for navigationAction: WKNavigationAction,
+        windowFeatures: WKWindowFeatures
+    ) -> WKWebView? {
+        if let url = navigationAction.request.url {
+            NSWorkspace.shared.open(url)
+        }
+        return nil
+    }
+
+    // Open non-localhost links in default browser
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationAction: WKNavigationAction,
+        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+    ) {
+        if let url = navigationAction.request.url,
+           let host = url.host,
+           host != "127.0.0.1" && host != "localhost" {
+            NSWorkspace.shared.open(url)
+            decisionHandler(.cancel)
+            return
+        }
+        decisionHandler(.allow)
+    }
+}
+
+let app = NSApplication.shared
+let delegate = AppDelegate()
+app.delegate = delegate
+app.run()

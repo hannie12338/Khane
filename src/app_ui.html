@@ -15,13 +15,13 @@
     --input-bg:#ffffff;
     --chrome-bg:rgba(255,255,255,0.84);
 
-    --ink:#111318;
-    --ink-2:#3b4252;
-    --muted:#687282;
-    --faint:#9aa3b2;
+    --ink:#0f172a;
+    --ink-2:#334155;
+    --muted:#475569;
+    --faint:#64748b;
 
-    --line:rgba(17,19,24,0.09);
-    --line-strong:rgba(17,19,24,0.16);
+    --line:rgba(15,23,42,0.11);
+    --line-strong:rgba(15,23,42,0.20);
 
     --accent:#2563eb;
     --accent-hover:#1d4ed8;
@@ -55,13 +55,13 @@
     --input-bg:#101216;
     --chrome-bg:rgba(12,13,16,0.84);
 
-    --ink:#f2f4f7;
-    --ink-2:#c5cbd6;
-    --muted:#8a93a3;
-    --faint:#596170;
+    --ink:#f4f6fa;
+    --ink-2:#d5dbe6;
+    --muted:#a5b0c2;
+    --faint:#8591a6;
 
-    --line:rgba(255,255,255,0.08);
-    --line-strong:rgba(255,255,255,0.15);
+    --line:rgba(255,255,255,0.11);
+    --line-strong:rgba(255,255,255,0.20);
 
     --accent:#4d8dff;
     --accent-hover:#6ba1ff;
@@ -84,13 +84,14 @@
   }
 
   *{box-sizing:border-box}
-  html{font-size:15px}
+  html{font-size:15.5px}
+  html.font-large body{zoom:1.1}
   body{
     margin:0;
     background:var(--bg);
     color:var(--ink);
     font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    line-height:1.5;
+    line-height:1.58;
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
     word-break:keep-all;
@@ -248,63 +249,63 @@
     box-shadow:var(--shadow-sm);overflow:hidden;
   }
   table{width:100%;border-collapse:collapse;table-layout:fixed}
-  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{
-    background:var(--surface-subtle);font-size:11.5px;font-weight:600;color:var(--muted);
-    letter-spacing:0.01em;padding-top:9px;padding-bottom:9px;
+    background:var(--surface-subtle);font-size:12.5px;font-weight:600;color:var(--muted);
+    letter-spacing:0.01em;padding-top:11px;padding-bottom:11px;
   }
   tbody tr:last-child td{border-bottom:none}
   tbody tr.job-row:hover td{background:var(--row-hover)}
-  tbody tr.is-closed td{opacity:.52}
+  tbody tr.is-closed td{opacity:.58}
 
   /* Inline Tier Group Divider Row */
   tr.tier-group td{
-    background:var(--surface-subtle);
-    padding:7px 14px;
-    border-top:1px solid var(--line);
+    background:var(--surface-2);
+    padding:9px 16px;
+    border-top:1px solid var(--line-strong);
     border-bottom:1px solid var(--line);
   }
   tbody tr.tier-group:first-child td{border-top:none}
-  .tg-inner{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-2)}
+  .tg-inner{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2)}
   .tg-inner.t3{color:var(--ink)}
-  .tg-count{font-size:11.5px;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+  .tg-count{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 
-  .org-name{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
-  .org-sub{font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .org-name{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.4}
+  .org-sub{font-size:12.5px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .tier-micro{
-    font-size:11px;font-weight:500;padding:1px 6px;border-radius:4px;
-    background:var(--surface-2);color:var(--muted);
-  }
-  .tier-micro.t3{background:var(--accent-soft);color:var(--accent);font-weight:600}
-
-  .job-title{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.4}
-  .job-meta{font-size:12px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .emp-reg{
-    font-size:11px;font-weight:600;padding:0 5px;border-radius:4px;
-    border:1px solid var(--line-strong);color:var(--ink-2);line-height:18px;
-  }
-  .job-note{font-size:11.5px;color:var(--faint);margin-top:2px}
-
-  .place-txt{font-size:12.5px;color:var(--ink-2)}
-  .dl-main{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;flex-wrap:wrap}
-  .dl-sub{font-size:11.5px;color:var(--faint);margin-top:2px;font-variant-numeric:tabular-nums}
-  .dday{
-    font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;font-variant-numeric:tabular-nums;
+    font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;
     background:var(--surface-2);color:var(--ink-2);
+  }
+  .tier-micro.t3{background:var(--accent-soft);color:var(--accent);font-weight:700}
+
+  .job-title{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+  .job-meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .emp-reg{
+    font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;
+    border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);line-height:18px;
+  }
+  .job-note{font-size:12.5px;color:var(--faint);margin-top:4px;line-height:1.45}
+
+  .place-txt{font-size:13.5px;color:var(--ink-2);font-weight:500}
+  .dl-main{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+  .dl-sub{font-size:12px;color:var(--faint);margin-top:3px;font-variant-numeric:tabular-nums}
+  .dday{
+    font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;font-variant-numeric:tabular-nums;
+    background:var(--surface-2);color:var(--ink);
   }
   .dday.soon{background:var(--warn-soft);color:var(--warn)}
   .dday.closed{color:var(--faint)}
-  .dday.muted{color:var(--muted);font-weight:500}
+  .dday.muted{color:var(--muted);font-weight:600}
 
   .links{text-align:right;white-space:nowrap}
   .link-primary{
-    display:inline-flex;align-items:center;gap:3px;
-    padding:4px 9px;border-radius:6px;font-size:12.5px;font-weight:500;
+    display:inline-flex;align-items:center;gap:4px;
+    padding:5px 10px;border-radius:7px;font-size:13px;font-weight:600;
     color:var(--ink);text-decoration:none;border:1px solid var(--line-strong);background:var(--card);
     transition:all .12s;
   }
   .link-primary:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-  .link-sub{display:block;margin-top:4px;font-size:11.5px;color:var(--faint);text-decoration:none}
+  .link-sub{display:block;margin-top:5px;font-size:12px;color:var(--muted);text-decoration:none}
   .link-sub:hover{color:var(--muted);text-decoration:underline}
 
   .empty{padding:44px 16px;text-align:center;color:var(--muted);font-size:13.5px}
@@ -346,6 +347,7 @@
   .pref-row:last-child{border-bottom:none}
   .pref-row.stack{flex-direction:column;align-items:stretch;gap:10px}
   .pref-info{flex:1 1 240px;min-width:0}
+  .pref-row.stack .pref-info{flex:0 0 auto}
   .pref-label{font-size:13.5px;font-weight:600;color:var(--ink)}
   .pref-desc{font-size:12px;color:var(--muted);margin-top:2px}
   .pref-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -799,6 +801,16 @@
               </button>
             </div>
           </div>
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">글자 크기</div>
+              <div class="pref-desc">화면이 작게 느껴지면 크게 모드로 전환하세요.</div>
+            </div>
+            <div class="seg" role="group" aria-label="글자 크기 선택" id="fontSeg">
+              <button type="button" data-font-val="normal" aria-pressed="true">보통</button>
+              <button type="button" data-font-val="large" aria-pressed="false">크게</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -890,6 +902,16 @@ function applyTheme(mode){
 }
 darkMql.addEventListener("change", () => { if (currentTheme === "system") applyTheme("system"); });
 applyTheme(currentTheme);
+
+function applyFontSize(sz){
+  const large = sz === "large";
+  document.documentElement.classList.toggle("font-large", large);
+  try { localStorage.setItem("radFont", large ? "large" : "normal"); } catch(e){}
+  document.querySelectorAll("#fontSeg button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.fontVal === (large ? "large" : "normal")));
+  });
+}
+applyFontSize(localStorage.getItem("radFont") || "normal");
 
 function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function toast(msg, kind=""){
@@ -1339,14 +1361,28 @@ $("btnSaveOnly").addEventListener("click", async () => {
   try {
     await api("/api/settings", collectScopePayload());
     toast("설정을 저장했습니다.", "ok");
-    await refresh(true);
+    await document.querySelectorAll("#fontSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    applyFontSize(b.dataset.fontVal);
+    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+  });
+});
+
+refresh(true);
   } catch (e) {}
 });
 $("btnSaveAndScan").addEventListener("click", async () => {
   try {
     await api("/api/settings", collectScopePayload());
     toast("설정을 저장하고 스캔을 시작합니다.", "ok");
-    await refresh(true);
+    await document.querySelectorAll("#fontSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    applyFontSize(b.dataset.fontVal);
+    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+  });
+});
+
+refresh(true);
     await runScanNow();
   } catch (e) {}
 });
@@ -1388,7 +1424,14 @@ $("btnSaveTg").addEventListener("click", async () => {
       $("tgToken").value = "";
       setStatusBox("tgStatus", "텔레그램 설정이 저장되었습니다. 테스트 발송으로 수신을 확인해 보세요.", "ok");
       toast("텔레그램 설정 저장됨", "ok");
-      await refresh(true);
+      await document.querySelectorAll("#fontSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    applyFontSize(b.dataset.fontVal);
+    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+  });
+});
+
+refresh(true);
     } else {
       setStatusBox("tgStatus", res.error || "저장하지 못했습니다.", "warn");
     }
@@ -1410,7 +1453,14 @@ $("btnTestTg").addEventListener("click", async () => {
       $("tgToken").value = "";
       setStatusBox("tgStatus", "테스트 알림을 발송했습니다. 텔레그램 앱에서 수신을 확인하세요.", "ok");
       toast("테스트 알림 발송됨", "ok");
-      await refresh(true);
+      await document.querySelectorAll("#fontSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    applyFontSize(b.dataset.fontVal);
+    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+  });
+});
+
+refresh(true);
     } else {
       setStatusBox("tgStatus", "전송 실패: " + (res.error || "Bot Token과 Chat ID를 확인해 주세요."), "warn");
       toast("테스트 알림 전송 실패", "err");
@@ -1427,7 +1477,14 @@ $("btnAutoOn").addEventListener("click", async () => {
     const res = await api("/api/autostart", { enabled: true, interval_minutes: interval });
     if (res.ok) toast(`백그라운드 자동 실행 켜짐 (${interval}분 간격)`, "ok");
     else toast("등록 실패: " + (res.autostart?.error || ""), "err");
-    await refresh(true);
+    await document.querySelectorAll("#fontSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    applyFontSize(b.dataset.fontVal);
+    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+  });
+});
+
+refresh(true);
   } catch (e) {}
 });
 
@@ -1435,7 +1492,14 @@ $("btnAutoOff").addEventListener("click", async () => {
   try {
     await api("/api/autostart", { enabled: false });
     toast("백그라운드 자동 실행 꺼짐");
-    await refresh(true);
+    await document.querySelectorAll("#fontSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    applyFontSize(b.dataset.fontVal);
+    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+  });
+});
+
+refresh(true);
   } catch (e) {}
 });
 
@@ -1465,6 +1529,13 @@ document.querySelectorAll("#themeSeg button").forEach(b => {
       await api("/api/settings", { theme: mode });
       toast(`테마: ${label}`, "ok");
     } catch (e) {}
+  });
+});
+
+document.querySelectorAll("#fontSeg button").forEach(b => {
+  b.addEventListener("click", () => {
+    applyFontSize(b.dataset.fontVal);
+    toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
   });
 });
 
