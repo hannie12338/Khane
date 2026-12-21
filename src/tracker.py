@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Main parallel tracker engine: scrapes all configured hospitals, enriches missing deadlines, updates dashboard & state, sends Telegram alerts."""
+"""Main parallel tracker engine: 15-min fast hospital scans + 24h daily deep clinic/aggregator sweep."""
 from __future__ import annotations
 
 import argparse
 import concurrent.futures
 import datetime as dt
 import fcntl
-import json
 import os
 import re
 import sys
@@ -18,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.adapters import RawJob, enrich_job_deadline, scrape_portal
+from src.adapters import RawJob, _classify_aggregator_org, enrich_job_deadline, scrape_portal
 from src.classifier import (
     KST,
     classify_dept,
@@ -36,16 +35,32 @@ from src.storage import HISTORY_PATH, load_bookmarks, load_json, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
 STATE_PATH = ROOT / "data" / "state.json"
+CLINIC_CACHE_PATH = ROOT / "data" / "clinic_cache.json"
 LOCK_PATH = ROOT / "data" / ".tracker.lock"
 DOCS_JOBS_PATH = ROOT / "docs" / "jobs.json"
 
 MAX_WORKERS = int(os.environ.get("TRACKER_WORKERS", "12"))
+CLINIC_TTL_SECONDS = 24 * 3600
+
+_PORTAL_SOURCE_LABELS = {
+    "jobkorea_general": "잡코리아",
+    "saramin_general": "사람인",
+    "incruit_general": "인크루트",
+    "medijob_daily": "메디잡",
+    "work24_daily": "고용24",
+    "nursejob_daily": "널스잡",
+    "alio_public": "잡알리오",
+}
 
 
 def _norm_org(name: str) -> str:
     s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+", "", name)
     s = re.sub(
-        r"의료법인|학교법인|사회복지법인|재단법인|[가-힣]{1,5}의료재단|한국원자력의학원|한국보훈복지의료공단|가톨릭학원|가톨릭대학교|가톨릭대|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도",
+        r"의료법인|학교법인|사회복지법인|재단법인|사단법인|"
+        r"[가-힣]{1,6}(?:의료재단|유지재단|공익재단|사회복지재단|재단|학원)|"
+        r"한국원자력의학원|한국보훈복지의료공단|가톨릭대학교|가톨릭대|한림대학교|한림대|"
+        r"인제대학교|인제대|가톨릭관동대학교|차의과학대학교|국립|"
+        r"서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도",
         "",
         s,
     )
@@ -65,17 +80,28 @@ def make_job_fingerprint(org: str, title: str) -> str:
     return f"{_norm_org(org)}|{_norm_title_key(title)}"
 
 
-def attribute_hospital(portal: Dict[str, Any], raw: RawJob) -> Dict[str, Any]:
-    """Match a posting on a multi-hospital portal (e.g. YUHS, KUMC, CMC) to its specific hospital.
+def _build_known_tier_map(portals: List[Dict[str, Any]]) -> Dict[str, str]:
+    """Exact canonical name & branch-alias -> true tier map for direct hospital portals."""
+    kmap: Dict[str, str] = {}
+    for p in portals:
+        if not p.get("is_aggregator"):
+            for h in p["hospitals"]:
+                k = _norm_org(h["name"])
+                if k:
+                    kmap[k] = h["tier"]
+                for m in h.get("match") or []:
+                    mk = _norm_org(m)
+                    if mk and len(mk) >= 4 and ("병원" in mk or "의료원" in mk or "세브란스" in mk):
+                        kmap.setdefault(mk, h["tier"])
+    return kmap
 
-    Matches against raw.title ONLY first (longest keyword first) across ALL hospitals before falling
-    back to extra_text + note, preventing footer/metadata text from overriding explicit title branches.
-    """
+
+def attribute_hospital(portal: Dict[str, Any], raw: RawJob) -> Dict[str, Any]:
+    """Match a posting on a multi-hospital portal (e.g. YUHS, KUMC, CMC) to its specific hospital."""
     hospitals = portal["hospitals"]
     if len(hospitals) == 1:
         return hospitals[0]
 
-    # Build (keyword_len, hospital, kw) pairs sorted by longest/most specific keyword first
     kw_pairs: List[Tuple[int, Dict[str, Any], str]] = []
     for h in hospitals:
         for kw in h.get("match") or []:
@@ -83,13 +109,11 @@ def attribute_hospital(portal: Dict[str, Any], raw: RawJob) -> Dict[str, Any]:
                 kw_pairs.append((len(kw), h, kw))
     kw_pairs.sort(key=lambda x: -x[0])
 
-    # Pass 1: Explicit match in title only (most reliable)
     title_compact = "".join(raw.title.split())
     for _, h, kw in kw_pairs:
         if kw in raw.title or kw in title_compact:
             return h
 
-    # Pass 2: Fallback match in extra_text + note (e.g. workPlaceName)
     extra_hay = f"{raw.extra_text} {raw.note}"
     extra_compact = "".join(extra_hay.split())
     for _, h, kw in kw_pairs:
@@ -121,17 +145,17 @@ def is_hospital_active(hosp: Dict[str, Any], settings: Dict[str, Any], is_aggreg
     return True
 
 
-def run_portal(portal: Dict[str, Any]) -> Tuple[str, List[RawJob], str, float]:
+def run_portal(portal: Dict[str, Any], *, deep: bool = False) -> Tuple[str, List[RawJob], str, float]:
     t0 = time.monotonic()
+    p_call = {**portal, "_deep": deep}
     try:
-        items = scrape_portal(portal)
+        items = scrape_portal(p_call)
         return portal["id"], items, "", round(time.monotonic() - t0, 2)
     except Exception as e:
         return portal["id"], [], f"{type(e).__name__}: {e}", round(time.monotonic() - t0, 2)
 
 
 def _prune_seen_jobs(seen_jobs: Dict[str, Any], current_open_ids: set) -> Dict[str, Any]:
-    """Prune expired seen_jobs older than 60 days so state.json never grows unbounded."""
     cutoff = (kst_today() - dt.timedelta(days=60)).isoformat()
     pruned: Dict[str, Any] = {}
     for jid, info in seen_jobs.items():
@@ -153,19 +177,357 @@ def _prune_seen_fingerprints(seen_fps: Dict[str, str], current_open_fps: set) ->
     return pruned
 
 
+def _should_run_deep_clinics(
+    cache: Dict[str, Any],
+    *,
+    force: bool = False,
+    auto_deep: bool = True,
+) -> bool:
+    if force:
+        return True
+    if not auto_deep:
+        return False
+    synced_ts = float(cache.get("synced_ts") or 0)
+    if synced_ts <= 0 or not cache.get("clinic_jobs"):
+        return True
+    if time.time() - synced_ts >= CLINIC_TTL_SECONDS:
+        return True
+    kst_now = dt.datetime.now(KST)
+    synced_day = str(cache.get("synced_at") or "")[:10]
+    if kst_now.hour == 9 and synced_day != kst_now.date().isoformat():
+        return True
+    return False
+
+
+def _compute_clinic_stats(clinic_open_jobs: List[Dict[str, Any]], cache: Dict[str, Any]) -> Dict[str, Any]:
+    sal_vals = sorted(int(j["salary_est"]) for j in clinic_open_jobs if int(j.get("salary_est") or 0) >= 2000)
+    by_region_raw: Dict[str, List[int]] = {}
+    src_counts: Dict[str, int] = {}
+    for j in clinic_open_jobs:
+        est = int(j.get("salary_est") or 0)
+        if est >= 2000:
+            reg = j.get("region") or "전국"
+            if reg != "전국":
+                by_region_raw.setdefault(reg, []).append(est)
+        note = str(j.get("note") or "")
+        for lbl in ("메디잡", "고용24", "널스잡", "사람인", "잡코리아", "인크루트"):
+            if lbl in note:
+                src_counts[lbl] = src_counts.get(lbl, 0) + 1
+                break
+    by_region_stats = {
+        reg: {"count": len(vals), "avg": int(round(sum(vals) / len(vals), -1))}
+        for reg, vals in sorted(by_region_raw.items(), key=lambda kv: -len(kv[1]))
+    }
+    n_sal = len(sal_vals)
+    med_annual = (
+        int((sal_vals[n_sal // 2 - 1] + sal_vals[n_sal // 2]) // 2)
+        if (n_sal and n_sal % 2 == 0)
+        else (int(sal_vals[n_sal // 2]) if n_sal else 0)
+    )
+    return {
+        "total_open": len(clinic_open_jobs),
+        "with_salary": n_sal,
+        "avg_annual": int(round(sum(sal_vals) / n_sal, -1)) if n_sal else 0,
+        "median_annual": med_annual,
+        "min_annual": int(sal_vals[0]) if n_sal else 0,
+        "max_annual": int(sal_vals[-1]) if n_sal else 0,
+        "by_region": by_region_stats,
+        "synced_at": str(cache.get("synced_at") or ""),
+        "sources": dict(sorted(src_counts.items(), key=lambda kv: -kv[1])),
+    }
+
+
+def _job_sort_key(j: Dict[str, Any]) -> Tuple[int, int, int, int, str, str]:
+    tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3, "의원·로컬": 4}
+    closed_flag = 1 if j.get("closed") else 0
+    tr = tier_rank.get(j.get("tier", ""), 9)
+    dl = j.get("deadline") or ""
+    dl_bucket = 2 if not dl else (1 if dl >= "2090-01-01" else 0)
+    note = j.get("note") or ""
+    src_rank = 1 if any(k in note for k in ("잡코리아 수집", "인크루트 수집", "사람인 수집", "메디잡 수집", "고용24 수집", "널스잡 수집")) else 0
+    return (closed_flag, tr, dl_bucket, src_rank, dl or "9999-12-31", j["org"])
+
+
+def _dedup_prefer_salary(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Deduplicate clinic/local jobs by (norm_org, norm_title_key), preferring the copy with salary_est > 0."""
+    by_sig: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    order: List[Tuple[str, str]] = []
+    for j in jobs:
+        sig = (_norm_org(j.get("org", "")), _norm_title_key(j.get("field", "")))
+        prev = by_sig.get(sig)
+        if prev is None:
+            by_sig[sig] = j
+            order.append(sig)
+        else:
+            prev_score = (1 if int(prev.get("salary_est") or 0) > 0 else 0, 1 if prev.get("deadline") else 0)
+            cur_score = (1 if int(j.get("salary_est") or 0) > 0 else 0, 1 if j.get("deadline") else 0)
+            if cur_score > prev_score:
+                by_sig[sig] = j
+    return [by_sig[s] for s in order]
+
+
+def _sanitize_cached_job(
+    j: Dict[str, Any],
+    known_tier_map: Dict[str, str],
+    carry_cutoff: str,
+) -> Optional[Dict[str, Any]]:
+    """Re-validate cached clinic/deep jobs against expiry and updated HIRA general-hospital rules."""
+    dl = str(j.get("deadline") or "")
+    lf = days_left(dl)
+    if j.get("closed") or (lf is not None and lf < 0):
+        return None
+    if (not dl or dl >= "2090-01-01") and str(j.get("first_seen") or "")[:10] < carry_cutoff:
+        return None
+    out = dict(j)
+    norm_org = _norm_org(out.get("org", ""))
+    if norm_org in known_tier_map:
+        out["tier"] = known_tier_map[norm_org]
+    else:
+        re_tier = _classify_aggregator_org(
+            out.get("org", ""),
+            out.get("field", ""),
+            out.get("note", ""),
+            region=out.get("region", ""),
+            place=out.get("place", ""),
+        )
+        if re_tier is None:
+            return None
+        out["tier"] = re_tier
+    return out
+
+
 def run_scan(
     *,
     dry_run: bool = False,
     daily_summary: bool = False,
     write_docs: bool = True,
+    deep_clinics: bool = False,
+    auto_deep: bool = True,
 ) -> Dict[str, Any]:
     LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
     with LOCK_PATH.open("w", encoding="utf-8") as lock_file:
         fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
         try:
-            return _run_scan_locked(dry_run=dry_run, daily_summary=daily_summary, write_docs=write_docs)
+            return _run_scan_locked(
+                dry_run=dry_run,
+                daily_summary=daily_summary,
+                write_docs=write_docs,
+                deep_clinics=deep_clinics,
+                auto_deep=auto_deep,
+            )
         finally:
             fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def run_clinic_sweep(*, write_docs: bool = True) -> Dict[str, Any]:
+    """Refresh ONLY daily clinic/deep-aggregator cache & merge cleanly into docs/jobs.json (ZERO Telegram alerts)."""
+    LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with LOCK_PATH.open("w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            return _run_clinic_sweep_locked(write_docs=write_docs)
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
+    config = load_json(HOSPITALS_PATH, {})
+    portals: List[Dict[str, Any]] = config.get("portals", [])
+    settings = load_settings()
+    known_tier_map = _build_known_tier_map(portals)
+    now_str = kst_now_str()
+    carry_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
+    is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
+
+    prev_cache = load_json(CLINIC_CACHE_PATH, {})
+    prev_clinic_by_id: Dict[str, Dict[str, Any]] = {
+        str(j.get("id")): j
+        for j in (prev_cache.get("clinic_jobs") or []) + (prev_cache.get("deep_hospital_jobs") or [])
+        if isinstance(j, dict) and j.get("id")
+    }
+
+    agg_portals = [p for p in portals if p.get("is_aggregator") and p["id"] != "alio_public"]
+    print(f"[{now_str}] Deep clinic/aggregator sweep across {len(agg_portals)} portals...")
+
+    results: Dict[str, Tuple[List[RawJob], str, float]] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, MAX_WORKERS)) as pool:
+        futs = {pool.submit(run_portal, p, deep=True): p["id"] for p in agg_portals}
+        for fut in concurrent.futures.as_completed(futs):
+            pid, items, err, elapsed = fut.result()
+            results[pid] = (items, err, elapsed)
+
+    cache_health: Dict[str, Any] = dict(prev_cache.get("portal_health") or {})
+    candidates: List[Dict[str, Any]] = []
+    seen_in_run = set()
+    kr_failed_pids = set()
+
+    for portal in agg_portals:
+        pid = portal["id"]
+        raw_items, err, elapsed = results.get(pid, ([], "Not executed", 0.0))
+        if err:
+            if is_github_actions and portal.get("geo_restricted_kr"):
+                kr_failed_pids.add(pid)
+                cache_health[pid] = {"status": "kr_only", "count": 0, "elapsed_sec": elapsed, "last_checked": now_str}
+            else:
+                cache_health[pid] = {"status": "error", "error": err[:160], "count": 0, "elapsed_sec": elapsed, "last_checked": now_str}
+            continue
+        cache_health[pid] = {"status": "ok" if raw_items else "warning", "count": len(raw_items), "elapsed_sec": elapsed, "last_checked": now_str, "last_ok": now_str}
+        for raw in raw_items:
+            if not is_radiographer_job(raw.title, raw.extra_text):
+                continue
+            hosp = attribute_hospital(portal, raw)
+            org_name = raw.org_override or hosp["name"]
+            tier_val = raw.tier_override or hosp["tier"]
+            norm_org = _norm_org(org_name)
+            if norm_org in known_tier_map:
+                tier_val = known_tier_map[norm_org]
+            jid = make_job_id(pid, raw.url, raw.title)
+            if jid in seen_in_run:
+                continue
+            seen_in_run.add(jid)
+
+            emp_type, sub = classify_employment(raw.title, raw.note or raw.extra_text)
+            dept = classify_dept(raw.title, raw.note or raw.extra_text)
+            specs = extract_job_specs(raw.title, raw.note, raw.extra_text)
+            cached = prev_clinic_by_id.get(jid, {})
+            deadline_val = raw.deadline or cached.get("deadline") or ""
+            salary_val = raw.salary or cached.get("salary") or ""
+            salary_est_val = raw.salary_est or int(cached.get("salary_est") or 0)
+            note_val = raw.note
+            if not raw.deadline and cached.get("deadline") == "2099-12-31" and "채용시" not in note_val:
+                note_val = f"{note_val} · 채용시 마감".strip(" ·")
+
+            candidates.append({
+                "id": jid,
+                "org": org_name,
+                "tier": tier_val,
+                "region": raw.region_override or hosp["region"],
+                "place": raw.place_override or hosp["place"],
+                "field": raw.title,
+                "dept": dept,
+                "type": emp_type,
+                "sub": sub,
+                "specs": specs,
+                "salary": salary_val,
+                "salary_est": salary_est_val,
+                "start": raw.start or now_str[:10],
+                "deadline": deadline_val,
+                "closed": raw.closed,
+                "note": note_val,
+                "url": raw.url,
+                "site": portal["site_url"],
+                "first_seen": cached.get("first_seen", now_str),
+                "_source_portal": pid,
+                "_salary_checked": bool(cached.get("_salary_checked") or salary_val),
+            })
+
+    # Enrich missing salaries/deadlines for new/unchecked items (cap 60 clinics + 20 general hospitals)
+    need_clinic_enrich = [
+        j for j in candidates
+        if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
+        and not j.get("_salary_checked") and j.get("url")
+    ][:60]
+    need_gen_enrich = [
+        j for j in candidates
+        if not j["closed"] and j["tier"] == "일반종합" and (not j.get("deadline") or (not j.get("salary") and not j.get("_salary_checked")))
+        and j.get("url")
+    ][:20]
+    to_enrich = need_clinic_enrich + need_gen_enrich
+    if to_enrich:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as epool:
+            efuts = {epool.submit(enrich_job_deadline, j["url"]): j for j in to_enrich}
+            for efut in concurrent.futures.as_completed(efuts):
+                j = efuts[efut]
+                j["_salary_checked"] = True
+                try:
+                    dl, hint, is_cl, sal_lbl, sal_est = efut.result()
+                except Exception:
+                    continue
+                if sal_lbl and not j.get("salary"):
+                    j["salary"] = sal_lbl
+                    j["salary_est"] = sal_est
+                if is_cl:
+                    j["closed"] = True
+                elif dl and not j.get("deadline"):
+                    j["deadline"] = dl
+                    if hint and hint not in (j.get("note") or ""):
+                        j["note"] = f"{j['note']} · {hint}".strip(" ·")
+
+    fresh_clinics: List[Dict[str, Any]] = []
+    fresh_deep_hosps: List[Dict[str, Any]] = []
+    for j in candidates:
+        lf = days_left(j["deadline"])
+        if j["closed"] or (lf is not None and lf < 0):
+            continue
+        if j["tier"] == "의원·로컬":
+            fresh_clinics.append(j)
+        elif j["tier"] in ("일반종합", "공공·의료원", "2차대학", "상급종합"):
+            fresh_deep_hosps.append(j)
+
+    # Preserve unexpired jobs from geo_restricted_kr portals that failed on GitHub Actions
+    if kr_failed_pids:
+        for old in prev_cache.get("clinic_jobs") or []:
+            if old.get("_source_portal") in kr_failed_pids:
+                san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
+                if san and san.get("tier") == "의원·로컬":
+                    fresh_clinics.append(san)
+        for old in prev_cache.get("deep_hospital_jobs") or []:
+            if old.get("_source_portal") in kr_failed_pids:
+                san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
+                if san and san.get("tier") != "의원·로컬":
+                    fresh_deep_hosps.append(san)
+
+    fresh_clinics = _dedup_prefer_salary(fresh_clinics)
+    fresh_deep_hosps = _dedup_prefer_salary(fresh_deep_hosps)
+
+    cache_payload = {
+        "synced_at": now_str,
+        "synced_ts": int(time.time()),
+        "runner": "gha" if is_github_actions else "local",
+        "portal_health": cache_health,
+        "clinic_jobs": fresh_clinics,
+        "deep_hospital_jobs": fresh_deep_hosps,
+    }
+    save_json(CLINIC_CACHE_PATH, cache_payload)
+
+    # Merge updated clinics & extra deep general hospitals into existing docs/jobs.json cleanly
+    docs = load_json(DOCS_JOBS_PATH, {"updated": now_str, "summary": {}, "jobs": [], "hospitals": []})
+    existing_hosp_jobs = [j for j in (docs.get("jobs") or []) if j.get("tier") != "의원·로컬"]
+    existing_sigs = {(_norm_org(j.get("org", "")), _norm_title_key(j.get("field", ""))) for j in existing_hosp_jobs}
+    existing_dept_sigs = {(_norm_org(j.get("org", "")), j.get("dept", "기타"), "*") for j in existing_hosp_jobs if not j.get("closed")}
+
+    merged_jobs = list(existing_hosp_jobs)
+    added_deep_hosps = 0
+    for dh in fresh_deep_hosps:
+        clean_dh = {k: v for k, v in dh.items() if not k.startswith("_")}
+        if not job_matches_settings(clean_dh, settings):
+            continue
+        sig = (_norm_org(clean_dh["org"]), _norm_title_key(clean_dh["field"]))
+        dsig = (_norm_org(clean_dh["org"]), clean_dh.get("dept", "기타"), "*")
+        if sig in existing_sigs or dsig in existing_dept_sigs:
+            continue
+        existing_sigs.add(sig)
+        merged_jobs.append(clean_dh)
+        added_deep_hosps += 1
+
+    clean_clinics = [{k: v for k, v in cj.items() if not k.startswith("_")} for cj in fresh_clinics]
+    merged_jobs.extend(clean_clinics)
+    merged_jobs.sort(key=_job_sort_key)
+
+    open_hosps = [j for j in merged_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
+    clinic_stats = _compute_clinic_stats(clean_clinics, cache_payload)
+    docs["jobs"] = merged_jobs
+    docs["clinic_stats"] = clinic_stats
+    docs.setdefault("summary", {})["open_jobs"] = len(open_hosps)
+    docs["summary"]["clinic_open_jobs"] = len(clean_clinics)
+    if write_docs:
+        save_json(DOCS_JOBS_PATH, docs)
+
+    print(
+        f"Clinic sweep done! Clinics: {len(clean_clinics)} open ({clinic_stats['with_salary']} with salary, "
+        f"avg {clinic_stats['avg_annual']}만) | Extra general/hospital jobs merged: +{added_deep_hosps}"
+    )
+    return {"summary": docs["summary"], "clinic_stats": clinic_stats}
 
 
 def _run_scan_locked(
@@ -173,6 +535,8 @@ def _run_scan_locked(
     dry_run: bool = False,
     daily_summary: bool = False,
     write_docs: bool = True,
+    deep_clinics: bool = False,
+    auto_deep: bool = True,
 ) -> Dict[str, Any]:
     config = load_json(HOSPITALS_PATH, {})
     portals: List[Dict[str, Any]] = config.get("portals", [])
@@ -187,32 +551,31 @@ def _run_scan_locked(
         STATE_PATH,
         {"initialized": False, "seen_jobs": {}, "portal_health": {}, "last_run": ""},
     )
+    prev_cache: Dict[str, Any] = load_json(CLINIC_CACHE_PATH, {})
+    do_deep = _should_run_deep_clinics(prev_cache, force=deep_clinics, auto_deep=auto_deep)
 
     now_str = kst_now_str()
-
-    # Exact canonical name -> true tier map (no bidirectional substring collisions!)
-    known_tier_map: Dict[str, str] = {}
-    for p in portals:
-        if not p.get("is_aggregator"):
-            for h in p["hospitals"]:
-                k = _norm_org(h["name"])
-                if k:
-                    known_tier_map[k] = h["tier"]
+    known_tier_map = _build_known_tier_map(portals)
 
     # Always process direct hospital portals strictly before aggregators
     ordered_portals = sorted(portals, key=lambda p: 1 if p.get("is_aggregator") else 0)
 
-    active_portals = [
-        p for p in ordered_portals if any(is_hospital_active(h, settings, bool(p.get("is_aggregator"))) for h in p["hospitals"])
-    ]
+    active_portals = []
+    for p in ordered_portals:
+        if p.get("cadence") == "daily" and not do_deep:
+            continue
+        if any(is_hospital_active(h, settings, bool(p.get("is_aggregator"))) for h in p["hospitals"]):
+            active_portals.append(p)
+
     active_hosp_count = sum(
-        1 for p in ordered_portals for h in p["hospitals"] if is_hospital_active(h, settings, bool(p.get("is_aggregator")))
+        1 for p in active_portals for h in p["hospitals"] if is_hospital_active(h, settings, bool(p.get("is_aggregator")))
     )
-    print(f"[{now_str}] Scanning {len(active_portals)} active portals ({active_hosp_count} targets)...")
+    mode_tag = "DEEP+DAILY" if do_deep else "FAST-15M"
+    print(f"[{now_str}] [{mode_tag}] Scanning {len(active_portals)} active portals ({active_hosp_count} targets)...")
 
     results: Dict[str, Tuple[List[RawJob], str, float]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(run_portal, p): p["id"] for p in active_portals}
+        futs = {pool.submit(run_portal, p, deep=do_deep): p["id"] for p in active_portals}
         for fut in concurrent.futures.as_completed(futs):
             pid, items, err, elapsed = fut.result()
             results[pid] = (items, err, elapsed)
@@ -224,18 +587,24 @@ def _run_scan_locked(
     history: Dict[str, List[Dict[str, Any]]] = load_json(HISTORY_PATH, {})
     if not isinstance(history, dict):
         history = {}
-    # Backfill fingerprints from existing seen_jobs so URL/crawler updates never re-alert already-seen postings
     for info in seen_jobs.values():
         if isinstance(info, dict) and info.get("org") and info.get("field"):
             old_fp = make_job_fingerprint(str(info["org"]), str(info["field"]))
             seen_fps.setdefault(old_fp, str(info.get("last_seen") or info.get("first_seen") or now_str))
     portal_health: Dict[str, Any] = dict(state.get("portal_health", {}))
 
+    prev_clinic_by_id: Dict[str, Dict[str, Any]] = {
+        str(j.get("id")): j
+        for j in (prev_cache.get("clinic_jobs") or []) + (prev_cache.get("deep_hospital_jobs") or [])
+        if isinstance(j, dict) and j.get("id")
+    }
+
     candidates: List[Dict[str, Any]] = []
     newly_failed_portals: List[Dict[str, Any]] = []
     recovered_portals: List[Dict[str, Any]] = []
     seen_in_run = set()
-    direct_job_sigs: set = set()  # (norm_org, norm_title_key) or (norm_org, dept, deadline)
+    direct_job_sigs: set = set()
+    kr_failed_deep_pids = set()
 
     prev_docs = load_json(DOCS_JOBS_PATH, {})
     prev_jobs_by_org: Dict[str, List[Dict[str, Any]]] = {}
@@ -246,7 +615,7 @@ def _run_scan_locked(
     geo_carried_jobs: List[Dict[str, Any]] = []
     carry_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
 
-    # Phase 1: Collect portal health & candidate radiographer jobs (direct portals first, then aggregators)
+    # Phase 1: Collect portal health & candidate radiographer jobs
     for portal in ordered_portals:
         pid = portal["id"]
         is_agg = bool(portal.get("is_aggregator"))
@@ -257,8 +626,9 @@ def _run_scan_locked(
         prev_h = portal_health.get(pid, {"consecutive_failures": 0, "alerted": False, "last_ok": ""})
 
         if err:
-            # Korean portals that firewall overseas US GitHub Actions runners -> mark kr_only & safely carry over direct jobs
             if is_github_actions and portal.get("geo_restricted_kr"):
+                if is_agg:
+                    kr_failed_deep_pids.add(pid)
                 portal_health[pid] = {
                     "status": "kr_only",
                     "consecutive_failures": 0,
@@ -278,7 +648,6 @@ def _run_scan_locked(
                                 continue
                             dl = str(pj.get("deadline") or "")
                             lf = days_left(dl)
-                            # Expire carried-over undated/ongoing jobs after 14 days so they never live forever
                             if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff:
                                 continue
                             if lf is None or lf >= 0:
@@ -291,7 +660,7 @@ def _run_scan_locked(
 
             fails = int(prev_h.get("consecutive_failures", 0)) + 1
             alerted = bool(prev_h.get("alerted", False))
-            if fails >= fail_threshold and not alerted:
+            if fails >= fail_threshold and not alerted and portal.get("cadence") != "daily":
                 newly_failed_portals.append(
                     {
                         "id": pid,
@@ -318,7 +687,6 @@ def _run_scan_locked(
             recovered_portals.append(
                 {"id": pid, "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings, is_agg)]}
             )
-        # Mark 0-item HTTP 200 portals honestly as 'warning' instead of 'ok'
         status_val = "ok" if len(raw_items) > 0 else "warning"
         portal_health[pid] = {
             "status": status_val,
@@ -348,6 +716,10 @@ def _run_scan_locked(
             if is_agg and norm_org in known_tier_map:
                 tier_val = known_tier_map[norm_org]
 
+            # In fast 15-min runs, skip clinic rows (served cleanly from 24h clinic_cache.json)
+            if not do_deep and tier_val == "의원·로컬":
+                continue
+
             jid = make_job_id(pid, raw.url, raw.title)
             if jid in seen_in_run:
                 continue
@@ -357,8 +729,9 @@ def _run_scan_locked(
             dept = classify_dept(raw.title, raw.note or raw.extra_text)
             specs = extract_job_specs(raw.title, raw.note, raw.extra_text)
 
-            # Reuse cached enriched deadline & salary from state.json when list page omits them
-            cached = seen_jobs.get(jid, {})
+            cached = prev_clinic_by_id.get(jid) if tier_val == "의원·로컬" else seen_jobs.get(jid, {})
+            if not isinstance(cached, dict):
+                cached = {}
             deadline_val = raw.deadline or cached.get("deadline") or ""
             salary_val = raw.salary or cached.get("salary") or ""
             salary_est_val = raw.salary_est or int(cached.get("salary_est") or 0)
@@ -387,27 +760,39 @@ def _run_scan_locked(
                 "site": portal["site_url"],
                 "first_seen": cached.get("first_seen", now_str),
                 "_portal_id": pid,
+                "_source_portal": pid,
                 "_hosp_count_key": hosp["name"] if is_agg else org_name,
                 "_is_agg": is_agg,
                 "_norm_org": norm_org,
+                "_salary_checked": bool(cached.get("_salary_checked") or salary_val),
             }
-            if not job_matches_settings(job_obj, settings):
+            if tier_val != "의원·로컬" and not job_matches_settings(job_obj, settings):
                 continue
             candidates.append(job_obj)
 
-    # Phase 2: Enrich missing deadlines (and missing clinic salaries, cached in state.json)
-    need_dl = [j for j in candidates if not j["closed"] and not j["deadline"] and j.get("url")]
-    need_sal = [
-        j for j in candidates
-        if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
-        and j.get("url") and j not in need_dl and j["id"] not in seen_jobs
-    ][:25]
+    # Phase 2: Enrich missing deadlines (always for hospitals) & clinic/general salaries (only on deep daily runs)
+    need_dl = [j for j in candidates if not j["closed"] and j["tier"] != "의원·로컬" and not j["deadline"] and j.get("url")]
+    need_sal: List[Dict[str, Any]] = []
+    if do_deep:
+        need_sal = [
+            j for j in candidates
+            if not j["closed"] and j["tier"] == "의원·로컬" and not j.get("salary")
+            and not j.get("_salary_checked") and j.get("url")
+        ][:60]
+        need_gen_sal = [
+            j for j in candidates
+            if not j["closed"] and j["tier"] == "일반종합" and not j.get("salary")
+            and not j.get("_salary_checked") and j.get("url") and j not in need_dl
+        ][:20]
+        need_sal.extend(need_gen_sal)
+
     need_enrich = need_dl + need_sal
     if need_enrich:
         with concurrent.futures.ThreadPoolExecutor(max_workers=10) as epool:
             efuts = {epool.submit(enrich_job_deadline, j["url"]): j for j in need_enrich}
             for efut in concurrent.futures.as_completed(efuts):
                 j = efuts[efut]
+                j["_salary_checked"] = True
                 try:
                     dl, hint, is_cl, sal_lbl, sal_est = efut.result()
                 except Exception:
@@ -424,6 +809,8 @@ def _run_scan_locked(
 
     # Phase 3: Finalize closed status, cross-source deduplication, per-hospital counts, new_jobs & seen_jobs
     all_rad_jobs: List[Dict[str, Any]] = []
+    fresh_clinic_cache_items: List[Dict[str, Any]] = []
+    fresh_deep_hosp_cache_items: List[Dict[str, Any]] = []
     new_jobs: List[Dict[str, Any]] = []
     deadline_changes: List[Dict[str, Any]] = []
     portal_rad_by_hosp: Dict[str, int] = {}
@@ -440,6 +827,17 @@ def _run_scan_locked(
         title_key = _norm_title_key(j["field"])
         sig_exact = (norm_org, title_key)
         sig_dept_dl = (norm_org, j["dept"], j["deadline"] or "")
+        is_clinic = j["tier"] == "의원·로컬"
+
+        if is_clinic:
+            if not is_closed:
+                # Keep clinic items with metadata for clinic_cache.json (deduped below preferring salary!)
+                fresh_clinic_cache_items.append({
+                    **{k: v for k, v in j.items() if not k.startswith("_")},
+                    "_source_portal": j["_source_portal"],
+                    "_salary_checked": j["_salary_checked"],
+                })
+            continue
 
         if not j["_is_agg"]:
             if not is_closed:
@@ -448,7 +846,6 @@ def _run_scan_locked(
                     direct_job_sigs.add(sig_dept_dl)
                 direct_job_sigs.add((norm_org, j["dept"], "*"))
         else:
-            # Skip aggregator entry if equivalent job exists on direct portal or another aggregator (open jobs only)
             if (
                 sig_exact in direct_job_sigs
                 or (j["deadline"] and sig_dept_dl in direct_job_sigs)
@@ -460,55 +857,59 @@ def _run_scan_locked(
                 agg_seen_sigs.add(sig_exact)
 
         count_key = j["_hosp_count_key"]
-        pid = j["_portal_id"]
-        # Strip internal helper keys before serializing
         clean_job = {k: v for k, v in j.items() if not k.startswith("_")}
         all_rad_jobs.append(clean_job)
 
-        is_clinic = clean_job["tier"] == "의원·로컬"
-        if not is_closed:
-            if not is_clinic:
-                portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
-                fp = make_job_fingerprint(clean_job["org"], clean_job["field"])
-                if clean_job["id"] not in seen_jobs and fp not in seen_fps:
-                    new_jobs.append(clean_job)
+        if do_deep and j["_is_agg"] and not is_closed and j["_portal_id"] != "alio_public":
+            fresh_deep_hosp_cache_items.append({
+                **clean_job,
+                "_source_portal": j["_source_portal"],
+                "_salary_checked": j["_salary_checked"],
+            })
 
-        # Detect deadline extension / shortening / early close on previously-seen open postings (never for clinics)
+        if not is_closed:
+            portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
+            fp = make_job_fingerprint(clean_job["org"], clean_job["field"])
+            if clean_job["id"] not in seen_jobs and fp not in seen_fps:
+                new_jobs.append(clean_job)
+
+        # Detect deadline extension / shortening / early close on previously-seen open postings
         prev_info = prev_seen_snapshot.get(clean_job["id"])
-        if prev_info and not prev_info.get("closed") and not is_clinic:
+        if prev_info and not prev_info.get("closed"):
             old_dl = str(prev_info.get("deadline") or "")
             new_dl = str(clean_job.get("deadline") or "")
             is_watched = clean_job.get("tier") in sound_tiers_cfg or clean_job["id"] in bookmarks
             if is_watched and "2000-01-01" <= old_dl < "2090-01-01":
-                # Only treat as '조기마감' when closed strictly BEFORE deadline day (not normal deadline-day closing!)
                 if is_closed and old_dl > today_iso:
                     deadline_changes.append({"job": clean_job, "kind": "조기마감", "old_deadline": old_dl, "new_deadline": "조기마감"})
                 elif not is_closed and "2000-01-01" <= new_dl < "2090-01-01" and new_dl != old_dl:
                     kind = "마감연장" if new_dl > old_dl else "마감변경"
                     deadline_changes.append({"job": clean_job, "kind": kind, "old_deadline": old_dl, "new_deadline": new_dl})
 
-        # Update lightweight per-hospital hiring history archive (hospitals only)
-        if not is_clinic:
-            h_org = clean_job["org"]
-            h_list = history.setdefault(h_org, [])
-            h_month = (clean_job.get("start") or clean_job.get("first_seen") or now_str)[:7]
-            existing_h = next((x for x in h_list if x.get("id") == clean_job["id"] or (x.get("month") == h_month and x.get("field") == clean_job["field"])), None)
-            if existing_h:
-                existing_h["deadline"] = clean_job.get("deadline") or existing_h.get("deadline") or ""
-            else:
-                h_list.insert(
-                    0,
-                    {
-                        "id": clean_job["id"],
-                        "month": h_month,
-                        "field": clean_job["field"],
-                        "type": clean_job["type"],
-                        "dept": clean_job["dept"],
-                        "deadline": clean_job.get("deadline") or "",
-                    },
-                )
-                if len(h_list) > 40:
-                    history[h_org] = h_list[:40]
+        # Update lightweight per-hospital hiring history archive
+        h_org = clean_job["org"]
+        h_list = history.setdefault(h_org, [])
+        h_month = (clean_job.get("start") or clean_job.get("first_seen") or now_str)[:7]
+        existing_h = next(
+            (x for x in h_list if x.get("id") == clean_job["id"] or (x.get("month") == h_month and x.get("field") == clean_job["field"])),
+            None,
+        )
+        if existing_h:
+            existing_h["deadline"] = clean_job.get("deadline") or existing_h.get("deadline") or ""
+        else:
+            h_list.insert(
+                0,
+                {
+                    "id": clean_job["id"],
+                    "month": h_month,
+                    "field": clean_job["field"],
+                    "type": clean_job["type"],
+                    "dept": clean_job["dept"],
+                    "deadline": clean_job.get("deadline") or "",
+                },
+            )
+            if len(h_list) > 40:
+                history[h_org] = h_list[:40]
 
         fp_all = make_job_fingerprint(clean_job["org"], clean_job["field"])
         seen_fps[fp_all] = now_str
@@ -523,7 +924,7 @@ def _run_scan_locked(
             "last_seen": now_str,
         }
 
-    # Merge carried-over open jobs from KR-only portals during GitHub Actions runs
+    # Merge carried-over open jobs from KR-only direct portals during GitHub Actions runs
     if geo_carried_jobs:
         existing_ids = {j["id"] for j in all_rad_jobs}
         for cj in geo_carried_jobs:
@@ -531,6 +932,72 @@ def _run_scan_locked(
                 all_rad_jobs.append(cj)
                 existing_ids.add(cj["id"])
                 portal_rad_by_hosp[cj["org"]] = portal_rad_by_hosp.get(cj["org"], 0) + 1
+
+    # Phase 3.5: Daily Clinic Cache Update (if do_deep) OR Cache Merge (if fast 15-min run)
+    active_cache: Dict[str, Any] = dict(prev_cache)
+    if do_deep:
+        if kr_failed_deep_pids:
+            for old in prev_cache.get("clinic_jobs") or []:
+                if old.get("_source_portal") in kr_failed_deep_pids:
+                    san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
+                    if san and san.get("tier") == "의원·로컬":
+                        fresh_clinic_cache_items.append(san)
+            for old in prev_cache.get("deep_hospital_jobs") or []:
+                if old.get("_source_portal") in kr_failed_deep_pids:
+                    san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
+                    if san and san.get("tier") != "의원·로컬":
+                        fresh_deep_hosp_cache_items.append(san)
+
+        dedup_clinics = _dedup_prefer_salary(fresh_clinic_cache_items)
+        dedup_deep_hosps = _dedup_prefer_salary(fresh_deep_hosp_cache_items)
+        daily_health = {
+            pid: portal_health[pid]
+            for pid in portal_health
+            if pid in _PORTAL_SOURCE_LABELS and pid != "alio_public"
+        }
+        active_cache = {
+            "synced_at": now_str,
+            "synced_ts": int(time.time()),
+            "runner": "gha" if is_github_actions else "local",
+            "portal_health": daily_health,
+            "clinic_jobs": dedup_clinics,
+            "deep_hospital_jobs": dedup_deep_hosps,
+        }
+        if not dry_run or write_docs:
+            save_json(CLINIC_CACHE_PATH, active_cache)
+
+        for cj in dedup_clinics:
+            all_rad_jobs.append({k: v for k, v in cj.items() if not k.startswith("_")})
+    else:
+        # Fast 15-min run: merge surviving cached clinics + deep general hospitals cleanly without re-scraping
+        for cached_c in prev_cache.get("clinic_jobs") or []:
+            san = _sanitize_cached_job(cached_c, known_tier_map, carry_cutoff)
+            if not san:
+                continue
+            clean_c = {k: v for k, v in san.items() if not k.startswith("_")}
+            if clean_c["tier"] == "의원·로컬":
+                all_rad_jobs.append(clean_c)
+            elif job_matches_settings(clean_c, settings):
+                # Promoted by updated HIRA whitelist!
+                sig = (_norm_org(clean_c["org"]), _norm_title_key(clean_c["field"]))
+                dsig = (_norm_org(clean_c["org"]), clean_c.get("dept", "기타"), "*")
+                if sig not in direct_job_sigs and dsig not in direct_job_sigs and sig not in agg_seen_sigs:
+                    agg_seen_sigs.add(sig)
+                    all_rad_jobs.append(clean_c)
+
+        for cached_dh in prev_cache.get("deep_hospital_jobs") or []:
+            san = _sanitize_cached_job(cached_dh, known_tier_map, carry_cutoff)
+            if not san or san.get("tier") == "의원·로컬":
+                continue
+            clean_dh = {k: v for k, v in san.items() if not k.startswith("_")}
+            if not job_matches_settings(clean_dh, settings):
+                continue
+            sig = (_norm_org(clean_dh["org"]), _norm_title_key(clean_dh["field"]))
+            dsig = (_norm_org(clean_dh["org"]), clean_dh.get("dept", "기타"), "*")
+            if sig in direct_job_sigs or dsig in direct_job_sigs or sig in agg_seen_sigs:
+                continue
+            agg_seen_sigs.add(sig)
+            all_rad_jobs.append(clean_dh)
 
     def _history_summary(h_name: str) -> Dict[str, Any]:
         entries = history.get(h_name) or []
@@ -550,13 +1017,37 @@ def _run_scan_locked(
 
     # Build per-hospital status list in original hospitals.json order
     hospital_statuses: List[Dict[str, Any]] = []
+    cache_ph = active_cache.get("portal_health") or {}
     for portal in portals:
         pid = portal["id"]
         is_agg = bool(portal.get("is_aggregator"))
-        ph = portal_health.get(pid)
+        is_daily_only = portal.get("cadence") == "daily"
+        ph = portal_health.get(pid) or (cache_ph.get(pid) if is_daily_only else None)
         for h in portal["hospitals"]:
             active = is_hospital_active(h, settings, is_agg)
-            if not active or pid not in results or not ph:
+            if is_daily_only and active and pid not in results and ph:
+                # Daily-cadence portal served from 24h cache during fast 15-min run
+                hospital_statuses.append(
+                    {
+                        "name": h["name"],
+                        "tier": h["tier"],
+                        "region": h["region"],
+                        "place": h["place"],
+                        "portal_id": pid,
+                        "adapter": portal.get("adapter", ""),
+                        "site": portal["site_url"],
+                        "status": ph.get("status", "ok"),
+                        "active": True,
+                        "consecutive_failures": 0,
+                        "last_error": ph.get("last_error", ""),
+                        "last_checked": ph.get("last_checked") or active_cache.get("synced_at", now_str),
+                        "last_ok": ph.get("last_ok") or active_cache.get("synced_at", ""),
+                        "total_scanned": int(ph.get("total_scanned") or ph.get("count") or 0),
+                        "open_rad_jobs": portal_rad_by_hosp.get(h["name"], 0),
+                        "history": _history_summary(h["name"]),
+                    }
+                )
+            elif not active or pid not in results or not ph:
                 hospital_statuses.append(
                     {
                         "name": h["name"],
@@ -599,45 +1090,10 @@ def _run_scan_locked(
                     }
                 )
 
-    tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3, "의원·로컬": 4}
-
-    def sort_key(j: Dict[str, Any]) -> Tuple[int, int, int, int, str, str]:
-        closed_flag = 1 if j.get("closed") else 0
-        tr = tier_rank.get(j.get("tier", ""), 9)
-        dl = j.get("deadline") or ""
-        dl_bucket = 2 if not dl else (1 if dl >= "2090-01-01" else 0)
-        note = j.get("note") or ""
-        src_rank = 1 if any(k in note for k in ("잡코리아 수집", "인크루트 수집", "사람인 수집")) else 0
-        return (closed_flag, tr, dl_bucket, src_rank, dl or "9999-12-31", j["org"])
-
-    all_rad_jobs.sort(key=sort_key)
+    all_rad_jobs.sort(key=_job_sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
-
-    # Compute real-time clinic/local salary benchmark statistics
-    sal_vals = sorted(int(j["salary_est"]) for j in clinic_open_jobs if int(j.get("salary_est") or 0) >= 2000)
-    by_region_raw: Dict[str, List[int]] = {}
-    for j in clinic_open_jobs:
-        est = int(j.get("salary_est") or 0)
-        if est >= 2000:
-            reg = j.get("region") or "전국"
-            if reg != "전국":
-                by_region_raw.setdefault(reg, []).append(est)
-    by_region_stats = {
-        reg: {"count": len(vals), "avg": int(round(sum(vals) / len(vals), -1))}
-        for reg, vals in sorted(by_region_raw.items(), key=lambda kv: -len(kv[1]))
-    }
-    n_sal = len(sal_vals)
-    med_annual = int((sal_vals[n_sal // 2 - 1] + sal_vals[n_sal // 2]) // 2) if (n_sal and n_sal % 2 == 0) else (int(sal_vals[n_sal // 2]) if n_sal else 0)
-    clinic_stats = {
-        "total_open": len(clinic_open_jobs),
-        "with_salary": n_sal,
-        "avg_annual": int(round(sum(sal_vals) / n_sal, -1)) if n_sal else 0,
-        "median_annual": med_annual,
-        "min_annual": int(sal_vals[0]) if n_sal else 0,
-        "max_annual": int(sal_vals[-1]) if n_sal else 0,
-        "by_region": by_region_stats,
-    }
+    clinic_stats = _compute_clinic_stats(clinic_open_jobs, active_cache)
 
     active_statuses = [h for h in hospital_statuses if h["active"]]
     total_active = len(active_statuses)
@@ -646,8 +1102,9 @@ def _run_scan_locked(
     err_hospitals = sum(1 for h in active_statuses if h["status"] == "error")
 
     print(
-        f"Done! Active: {ok_hospitals}/{total_active} OK ({warn_hospitals} empty/SPA, {err_hospitals} error) | "
-        f"Hospital jobs: {len(open_jobs)} open ({len(new_jobs)} new) | Clinic jobs: {len(clinic_open_jobs)} open ({len(sal_vals)} with salary, avg {clinic_stats['avg_annual']}만)"
+        f"Done! [{mode_tag}] Active: {ok_hospitals}/{total_active} OK ({warn_hospitals} empty/SPA, {err_hospitals} error) | "
+        f"Hospital jobs: {len(open_jobs)} open ({len(new_jobs)} new) | "
+        f"Clinic jobs: {len(clinic_open_jobs)} open ({clinic_stats['with_salary']} with salary, avg {clinic_stats['avg_annual']}만)"
     )
 
     docs_payload = {
@@ -698,7 +1155,7 @@ def _run_scan_locked(
                     except Exception as e:
                         print(f"[Telegram first-run error] {e}")
                 else:
-                    new_jobs.sort(key=sort_key)
+                    new_jobs.sort(key=_job_sort_key)
                     sound_tiers = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
                     digest_threshold = max(2, int(settings.get("digest_threshold") or 4))
 
@@ -761,7 +1218,6 @@ def _run_scan_locked(
                         print(f"[Telegram recovery alert error] {e}")
 
             kst_hour = dt.datetime.now(KST).hour
-            # Morning D-1 / D-0 reminders for user-starred or planned-application bookmarks (including starred clinics)
             reminded_map: Dict[str, str] = dict(state.get("reminded_bookmarks") or {})
             if settings.get("alert_on_new_job", True) and bookmarks and (daily_summary or kst_hour >= 8):
                 due_reminders: List[Dict[str, Any]] = []
@@ -789,7 +1245,6 @@ def _run_scan_locked(
                                 reminded_map[f"{r['job']['id']}:{today_iso}"] = now_str
                     except Exception as e:
                         print(f"[Telegram bookmark reminder error] {e}")
-            # Prune reminder keys older than 7 days
             rem_cutoff = (kst_today() - dt.timedelta(days=7)).isoformat()
             state["reminded_bookmarks"] = {k: v for k, v in reminded_map.items() if str(v)[:10] >= rem_cutoff}
 
@@ -824,8 +1279,20 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Do not send Telegram alerts or overwrite state.json")
     parser.add_argument("--daily-summary", action="store_true", help="Send daily Telegram summary")
     parser.add_argument("--write-docs", action="store_true", help="Write docs/jobs.json even in dry-run mode")
+    parser.add_argument("--deep-clinics", action="store_true", help="Force deep multi-page clinic & general hospital sweep")
+    parser.add_argument("--clinics-only", action="store_true", help="Refresh only daily clinic/deep cache (no alerts)")
+    parser.add_argument("--no-auto-deep", action="store_true", help="Skip automatic 24h deep clinic sweep")
     args = parser.parse_args()
-    run_scan(dry_run=args.dry_run, daily_summary=args.daily_summary, write_docs=args.write_docs)
+    if args.clinics_only:
+        run_clinic_sweep(write_docs=True)
+        return 0
+    run_scan(
+        dry_run=args.dry_run,
+        daily_summary=args.daily_summary,
+        write_docs=args.write_docs,
+        deep_clinics=args.deep_clinics,
+        auto_deep=not args.no_auto_deep,
+    )
     return 0
 
 

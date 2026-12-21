@@ -26,7 +26,7 @@ from src.config import load_secrets, load_settings, save_secrets, save_settings
 from src.http_client import fetch
 from src.notifier import TelegramNotifier
 from src.storage import load_bookmarks, load_intel, load_json, save_bookmarks
-from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, run_scan
+from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, run_clinic_sweep, run_scan
 
 APP_UI_PATH = ROOT / "docs" / "index.html"
 PLIST_LABEL = "com.radtracker.agent"
@@ -38,7 +38,7 @@ DEFAULT_PORT = 8765
 SCAN_LOCK = threading.Lock()
 GIT_LOCK = threading.Lock()
 DATA_LOCK = threading.Lock()
-SCAN_STATE: Dict[str, Any] = {"running": False, "last_error": "", "last_result": None}
+SCAN_STATE: Dict[str, Any] = {"running": False, "mode": "", "last_error": "", "last_result": None}
 
 
 def get_autostart_status() -> Dict[str, Any]:
@@ -108,20 +108,27 @@ def set_autostart(enabled: bool, interval_minutes: int) -> Dict[str, Any]:
     return status
 
 
-def trigger_scan_async(send_alerts: bool = True) -> bool:
+def trigger_scan_async(send_alerts: bool = True, mode: str = "fast") -> bool:
     if not SCAN_LOCK.acquire(blocking=False):
         return False
     SCAN_STATE["running"] = True
+    SCAN_STATE["mode"] = mode
     SCAN_STATE["last_error"] = ""
 
     def worker() -> None:
         try:
-            res = run_scan(dry_run=not send_alerts, write_docs=True)
+            if mode == "clinics_only":
+                res = run_clinic_sweep(write_docs=True)
+            elif mode == "full":
+                res = run_scan(dry_run=not send_alerts, write_docs=True, deep_clinics=True, auto_deep=True)
+            else:
+                res = run_scan(dry_run=not send_alerts, write_docs=True, deep_clinics=False, auto_deep=False)
             SCAN_STATE["last_result"] = res.get("summary")
         except Exception as e:
             SCAN_STATE["last_error"] = f"{type(e).__name__}: {e}"
         finally:
             SCAN_STATE["running"] = False
+            SCAN_STATE["mode"] = ""
             SCAN_LOCK.release()
 
     threading.Thread(target=worker, daemon=True).start()
@@ -415,12 +422,17 @@ class AppHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/scan":
+            mode = str(body.get("mode") or "fast").strip()
+            if mode not in ("fast", "clinics_only", "full"):
+                mode = "fast"
             if "send_alerts" in body:
                 send_alerts = bool(body.get("send_alerts"))
             else:
                 send_alerts = bool(load_settings().get("local_scan_send_alerts", False))
-            started = trigger_scan_async(send_alerts=send_alerts)
-            self._send_json(200, {"ok": True, "started": started, "send_alerts": send_alerts, "scan": SCAN_STATE})
+            if mode == "clinics_only":
+                send_alerts = False
+            started = trigger_scan_async(send_alerts=send_alerts, mode=mode)
+            self._send_json(200, {"ok": True, "started": started, "mode": mode, "send_alerts": send_alerts, "scan": SCAN_STATE})
             return
 
         if path == "/api/autostart":

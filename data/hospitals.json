@@ -724,6 +724,40 @@
       "hospitals": [
         {"name": "사람인 (전국 일반 종합병원 통합)", "tier": "일반종합", "region": "전국", "place": "전국 종합병원", "match": []}
       ]
+    },
+    {
+      "id": "medijob_daily",
+      "adapter": "medijob",
+      "is_aggregator": true,
+      "cadence": "daily",
+      "site_url": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "default_hospital": "메디잡 병·의원 통합 (일일)",
+      "hospitals": [
+        {"name": "메디잡 (전국 병·의원 일일 수집)", "tier": "일반종합", "region": "전국", "place": "전국 병·의원", "match": []}
+      ]
+    },
+    {
+      "id": "work24_daily",
+      "adapter": "work24",
+      "is_aggregator": true,
+      "cadence": "daily",
+      "geo_restricted_kr": true,
+      "site_url": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "default_hospital": "고용24 병·의원 통합 (일일)",
+      "hospitals": [
+        {"name": "고용24/워크넷 (임금 공개 일일 수집)", "tier": "일반종합", "region": "전국", "place": "전국 병·의원", "match": []}
+      ]
+    },
+    {
+      "id": "nursejob_daily",
+      "adapter": "nursejob",
+      "is_aggregator": true,
+      "cadence": "daily",
+      "site_url": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "default_hospital": "널스잡 방사선사 통합 (일일)",
+      "hospitals": [
+        {"name": "널스잡 (방사선사 직종관 일일 수집)", "tier": "일반종합", "region": "전국", "place": "전국 병·의원", "match": []}
+      ]
     }
   ]
 }

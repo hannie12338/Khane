@@ -3,7 +3,17 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List
 
-from .aggregators import enrich_job_deadline, scrape_alio, scrape_incruit, scrape_jobkorea, scrape_saramin
+from .aggregators import (
+    _classify_aggregator_org,
+    enrich_job_deadline,
+    scrape_alio,
+    scrape_incruit,
+    scrape_jobkorea,
+    scrape_medijob,
+    scrape_nursejob,
+    scrape_saramin,
+    scrape_work24,
+)
 from .common import RawJob
 from .hospitals import (
     scrape_amc,
@@ -33,6 +43,9 @@ ADAPTERS: Dict[str, Callable[[Dict[str, Any]], List[RawJob]]] = {
     "jobkorea": scrape_jobkorea,
     "incruit": scrape_incruit,
     "saramin": scrape_saramin,
+    "medijob": scrape_medijob,
+    "work24": scrape_work24,
+    "nursejob": scrape_nursejob,
 }
 
 
@@ -42,4 +55,4 @@ def scrape_portal(portal: Dict[str, Any]) -> List[RawJob]:
     return fn(portal)
 
 
-__all__ = ["RawJob", "ADAPTERS", "scrape_portal", "enrich_job_deadline"]
+__all__ = ["RawJob", "ADAPTERS", "scrape_portal", "enrich_job_deadline", "_classify_aggregator_org"]
