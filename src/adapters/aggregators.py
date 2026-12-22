@@ -870,85 +870,88 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
 
 
 def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
-    """메디잡 (medijob.cc — 전국 병·의원 방사선사 특화 구인보드, 일일 딥 수집)."""
-    jobs: List[RawJob] = []
-    seen_ids = set()
-    last_err: Optional[Exception] = None
-    pages = (1, 2, 3, 4, 5)
-    ok_pages = 0
+    """메디잡 방사선사 직종관 (medijob.cc/rec/cag/rec_cag_101 — MJ001AC02 전수 수집, 목록에서 연봉·월급 직접 파싱)."""
+    import concurrent.futures
 
-    for pg in pages:
-        form = {
-            "formId": "comSchForm02",
-            "formType": "comSchForm02",
+    def _fetch_page(pg: int) -> HttpResponse:
+        q = urllib.parse.urlencode({
             "paging": "Y",
             "page": str(pg),
             "rows": "50",
             "sidx": "recruitJumpDate",
             "sord": "DESC",
-            "searchText": "방사선사",
-            "codeStr": "{'basis': 'MJ017,MJ031'}",
-        }
-        try:
-            resp = fetch(
-                "https://www.medijob.cc/com/sch/sub/com_sch_100_list_01",
-                method="POST",
-                form_data=form,
-                headers={
-                    "X-Requested-With": "XMLHttpRequest",
-                    "Referer": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-                },
-                timeout=14,
-                retries=1,
-            )
-            ok_pages += 1
-        except Exception as e:
-            last_err = e
-            continue
+            "loginId": "pass",
+            "recruitRegistYn": "Y",
+            "jobDetailCodeArr": "MJ001AC02",
+        })
+        return fetch(
+            f"https://www.medijob.cc/rec/com/rec_rem_list_01?{q}",
+            headers={
+                "X-Requested-With": "XMLHttpRequest",
+                "Referer": "https://www.medijob.cc/rec/cag/rec_cag_101",
+            },
+            timeout=14,
+            retries=1,
+        )
 
-        blocks = resp.text.split('<div class="US_li">')[1:]
-        if not blocks:
-            break
-        for blk in blocks:
-            m_seq = re.search(r"recruitSeqno=(\d+)", blk)
-            if not m_seq or m_seq.group(1) in seen_ids:
+    first_resp = _fetch_page(1)
+    responses: List[HttpResponse] = [first_resp]
+    m_tot = re.search(r'data-tot-pages="(\d+)"', first_resp.text)
+    tot_pages = min(int(m_tot.group(1)), 22) if m_tot else 10
+    if tot_pages > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+            futs = [pool.submit(_fetch_page, pg) for pg in range(2, tot_pages + 1)]
+            for fut in futs:
+                try:
+                    responses.append(fut.result())
+                except Exception:
+                    continue
+
+    jobs: List[RawJob] = []
+    seen_ids = set()
+    for resp in responses:
+        for li in re.findall(r'<li\s+id="(\d+)"[^>]*>(.*?)</li>', resp.text, re.S):
+            seq, blk = li[0], li[1]
+            if seq in seen_ids:
                 continue
-            seen_ids.add(m_seq.group(1))
-            job_url = f"https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno={m_seq.group(1)}"
+            seen_ids.add(seq)
+            job_url = f"https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno={seq}"
 
-            def _p(cls: str) -> str:
-                m = re.search(rf'<p\s+class="{cls}"[^>]*>(.*?)</p>', blk, re.S | re.I)
-                return _clean_text(m.group(1)) if m else ""
-
-            org = _p("US2")
-            loc_raw = _p("US3")
-            occ = _p("US4")
-            title = _p("US5")
-            dl_raw = _p("US6")
+            m_org = re.search(r'class="[^"]*text-caption-bold[^"]*"[^>]*>(.*?)</a>', blk, re.S)
+            m_tit = re.search(r'class="[^"]*text-card-title[^"]*"[^>]*>(.*?)</span>', blk, re.S)
+            org = _clean_text(m_org.group(1)) if m_org else ""
+            title = _clean_text(m_tit.group(1)) if m_tit else ""
             if not org or not title:
                 continue
-            if "방사선" not in occ and "방사선" not in title and "영상의학" not in title:
-                continue
 
+            row_clean = _clean_text(blk)
+            # Extract region token like `경기 > 하남시` or `대구 > 수성구`
+            m_loc = re.search(
+                r"(?:서울|경기|인천|부산|대구|대전|광주|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주)\s*>\s*[가-힣\s]{2,14}",
+                row_clean,
+            )
+            loc_raw = m_loc.group(0).strip() if m_loc else row_clean
             region, place = _extract_region(f"{org} {title}", prefer_text=loc_raw)
-            tier = _classify_aggregator_org(org, title, f"{loc_raw} {occ}", region=region, place=place)
+            tier = _classify_aggregator_org(org, title, row_clean, region=region, place=place)
             if not tier:
                 continue
 
-            deadline = _parse_mmdd_deadline(dl_raw)
+            deadline = _parse_mmdd_deadline(row_clean)
             note = "메디잡 수집"
-            if not deadline and ("채용시" in dl_raw or "상시" in dl_raw):
+            if not deadline and ("채용시" in row_clean or "상시" in row_clean):
                 deadline = "2099-12-31"
                 note = "메디잡 수집 · 채용시 마감"
-            sal_lbl, sal_est = _extract_salary_from_text(title)
+
+            # Extract salary directly from list card (`방사선사 연봉 4,200 ~ 4,500만원`, `방사선사 월급 360 ~ 360만원`)
+            sal_lbl, sal_est = _extract_salary_from_text(row_clean)
             jobs.append(
                 RawJob(
                     title=title,
                     url=job_url,
                     deadline=deadline,
                     note=note,
-                    closed=_is_closed_text(dl_raw),
-                    extra_text=f"{org} {loc_raw} {occ}",
+                    closed=_is_closed_text(row_clean),
+                    extra_text=f"{org} {row_clean[:240]}",
                     org_override=org,
                     tier_override=tier,
                     region_override=region,
@@ -957,8 +960,6 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
                     salary_est=sal_est,
                 )
             )
-    if ok_pages == 0 and last_err is not None:
-        raise last_err
     return jobs
 
 

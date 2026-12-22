@@ -732,7 +732,7 @@
       "is_aggregator": true,
       "cadence": "daily",
       "geo_restricted_kr": true,
-      "site_url": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "site_url": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "default_hospital": "메디잡 병·의원 통합 (일일)",
       "hospitals": [
         {"name": "메디잡 (전국 병·의원 일일 수집)", "tier": "일반종합", "region": "전국", "place": "전국 병·의원", "match": []}
