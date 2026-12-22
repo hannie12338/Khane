@@ -144,6 +144,12 @@ def canonicalize_display_org(org: str, title: str = "") -> str:
     ).strip()
 
     if cleaned_no_corp and any(k in cleaned_no_corp for k in ("병원", "의료원", "의원", "클리닉", "센터", "세브란스", "내과", "정형외과", "신경외과", "산부인과", "영상의학과", "한국의학연구소", "메디피움")):
+        # Prefer more specific branch name in leading `[제천명지병원]` when org is a shorter suffix like `명지병원`
+        m_spec = re.match(r"^\s*\[([^\]]{3,20}(?:병원|의료원))\]", raw_title)
+        if m_spec:
+            br = _clean_text(m_spec.group(1))
+            if br.endswith(cleaned_no_corp) and len(br) > len(cleaned_no_corp):
+                return br
         return cleaned_no_corp
 
     # 5. Corporate-only org (e.g. `(의)칠석의료재단`, `(의)구암의료재단`, `(학)춘해학원`): extract hospital name from title

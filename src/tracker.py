@@ -350,6 +350,17 @@ def _prune_seen_fingerprints(seen_fps: Dict[str, str], current_open_fps: set) ->
     return pruned
 
 
+_GEO_BLOCK_ERR_MARKERS = (
+    "timed out", "timeout", "No route to host", "Connection refused",
+    "Connection reset", "HTTP Error 403", "RemoteDisconnected", "EOF occurred",
+)
+
+
+def _is_geo_block_error(err: str) -> bool:
+    low = str(err or "").lower()
+    return any(m.lower() in low for m in _GEO_BLOCK_ERR_MARKERS)
+
+
 def _should_run_deep_clinics(
     cache: Dict[str, Any],
     *,
@@ -530,7 +541,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
         pid = portal["id"]
         raw_items, err, elapsed = results.get(pid, ([], "Not executed", 0.0))
         if err:
-            if is_github_actions and portal.get("geo_restricted_kr"):
+            if is_github_actions and (portal.get("geo_restricted_kr") or _is_geo_block_error(err)):
                 kr_failed_pids.add(pid)
                 cache_health[pid] = {"status": "kr_only", "count": 0, "elapsed_sec": elapsed, "last_checked": now_str}
             else:
@@ -778,6 +789,9 @@ def _run_scan_locked(
     for pj in prev_docs.get("jobs") or []:
         if isinstance(pj, dict) and not pj.get("closed"):
             prev_jobs_by_org.setdefault(pj.get("org") or "", []).append(pj)
+            # Backfill fingerprints from already-published docs/jobs.json so local --dry-run / renamed orgs never re-alert on GHA!
+            if state.get("initialized") and pj.get("tier") != "의원·로컬" and pj.get("org") and pj.get("field"):
+                seen_fps.setdefault(make_job_fingerprint(str(pj["org"]), str(pj["field"])), str(pj.get("first_seen") or now_str))
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     geo_carried_jobs: List[Dict[str, Any]] = []
     carry_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
@@ -793,7 +807,15 @@ def _run_scan_locked(
         prev_h = portal_health.get(pid, {"consecutive_failures": 0, "alerted": False, "last_ok": ""})
 
         if err:
-            if is_github_actions and portal.get("geo_restricted_kr"):
+            # Self-healing overseas firewall handler on GitHub Actions (US runner IP):
+            # Any portal marked geo_restricted_kr, daily-cadence, or previously healthy that hits timeout/403/reset on GHA
+            # is treated as kr_only with automatic cache carry-over instead of noisy false alerts or wiping clinic samples.
+            auto_kr_block = (
+                is_github_actions
+                and _is_geo_block_error(err)
+                and (portal.get("geo_restricted_kr") or portal.get("cadence") == "daily" or bool(prev_h.get("last_ok")))
+            )
+            if (is_github_actions and portal.get("geo_restricted_kr")) or auto_kr_block:
                 if is_agg:
                     kr_failed_deep_pids.add(pid)
                 portal_health[pid] = {
@@ -854,12 +876,14 @@ def _run_scan_locked(
             recovered_portals.append(
                 {"id": pid, "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings, is_agg)]}
             )
-        status_val = "ok" if len(raw_items) > 0 else "warning"
+        # If HTTP 200 succeeded with 0 items on a previously working or known structured portal, it's legitimately 0 postings (ok), not a broken error!
+        is_legit_empty = len(raw_items) == 0 and (bool(prev_h.get("last_ok")) or portal.get("adapter") in ("recruiter", "ninehire"))
+        status_val = "ok" if (len(raw_items) > 0 or is_legit_empty) else "warning"
         portal_health[pid] = {
             "status": status_val,
             "consecutive_failures": 0,
             "alerted": False,
-            "last_error": "" if len(raw_items) > 0 else "목록 0건 (동적 페이지 또는 공고 없음)",
+            "last_error": "" if status_val == "ok" else "목록 0건 (동적 페이지 점검 필요)",
             "last_checked": now_str,
             "last_ok": now_str if len(raw_items) > 0 else prev_h.get("last_ok", ""),
             "total_scanned": len(raw_items),

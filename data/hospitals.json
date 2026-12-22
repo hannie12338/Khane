@@ -375,8 +375,8 @@
     {
       "id": "dkuh",
       "adapter": "generic_html",
-      "list_url": "https://www.dkuh.co.kr/html_2016/06/05.php",
-      "site_url": "https://www.dkuh.co.kr/html_2016/06/05.php",
+      "list_url": "https://www.dkuh.co.kr/board5/bbs/board?bo_table=01_03_05",
+      "site_url": "https://www.dkuh.co.kr/board5/bbs/board?bo_table=01_03_05",
       "default_hospital": "단국대학교병원",
       "hospitals": [
         {"name": "단국대학교병원", "tier": "상급종합", "region": "충남", "place": "충남 천안시", "match": []}
@@ -731,6 +731,7 @@
       "adapter": "medijob",
       "is_aggregator": true,
       "cadence": "daily",
+      "geo_restricted_kr": true,
       "site_url": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "default_hospital": "메디잡 병·의원 통합 (일일)",
       "hospitals": [
@@ -754,6 +755,7 @@
       "adapter": "nursejob",
       "is_aggregator": true,
       "cadence": "daily",
+      "geo_restricted_kr": true,
       "site_url": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
       "default_hospital": "널스잡 방사선사 통합 (일일)",
       "hospitals": [
