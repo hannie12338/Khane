@@ -5,9 +5,10 @@
     "total_items": 533,
     "general_cards": 35,
     "hospitals_count": 109,
-    "equipment_count": 63,
+    "equipment_count": 104,
     "core_values_count": 63,
-    "apply_meta_count": 61
+    "apply_meta_count": 61,
+    "hira_counts_mapped": 104
   },
   "hospitals": {
     "세브란스병원": {
@@ -130,6 +131,13 @@
         "dorm": null,
         "pension": "사학연금",
         "perk": "영상의학과 주말당직 12시간 등 업무강도 매우 높은 편, 구내식당 식권 운영"
+      },
+      "equipment_counts": {
+        "CT": 17,
+        "MRI": 14,
+        "RT": 11,
+        "NM": 12,
+        "Angio": 20
       }
     },
     "대전을지대학교병원": {
@@ -167,6 +175,41 @@
         "dorm": null,
         "pension": "사학연금",
         "perk": "구내식당 식비 직원할인 후 약 4,500~4,800원(4,700원), 상여금 없음"
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 2,
+        "Angio": 4
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(100kW) (심평원)",
+          "SOMATOM Definition Edge (심평원)",
+          "SOMATOM X.cite (심평원)",
+          "SOMATOM go.Sim (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Lumina (심평원)",
+          "MAGNETOM Skyra (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [
+          "Leksell Gamma Knife C (심평원)",
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "Discovery PET/CT 690 (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Ceiling (2대 · 심평원)",
+          "Artis Q Biplane (심평원)",
+          "Artis zee PURE ceiling (심평원)"
+        ],
+        "upcoming": []
       }
     },
     "성균관대학교 삼성창원병원": {
@@ -271,8 +314,16 @@
           "Varian TrueBeam STx (HyperArc)",
           "Varian Clinac iX"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Discovery PET/CT 710 (심평원)",
+          "E.CAM (심평원)",
+          "NM 830 (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20/15 model AlluraClarity (2대 · 심평원)",
+          "Allura Xper FD10 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -299,6 +350,13 @@
         "dorm": "기숙사 있으나 방사선사 이용 불가",
         "pension": "사학연금",
         "perk": "창원 시내 지역 통근버스 다수 운행, 원내 직원 주차 불가, 영상 토요근무 월 1~3회(계약직 야간·당직 없음)"
+      },
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 4
       }
     },
     "이대목동병원": {
@@ -438,6 +496,13 @@
         "dorm": null,
         "pension": "사학연금 본인부담금 지원 복지 언급(상세 비율·대상은 입사 시 확인)",
         "perk": "이대서울병원과 급여·복지 동일, 3교대·시간외 수당 우수"
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 4,
+        "RT": 2,
+        "NM": 4,
+        "Angio": 4
       }
     },
     "한양대학교병원": {
@@ -482,7 +547,10 @@
         "RT": [
           "배리안 TrueBeam STx (HyperArc·ExacTrac Dynamic 연동)"
         ],
-        "NM": [],
+        "NM": [
+          "Biograph Vision 600 (심평원)",
+          "NM/CT 870 DR (심평원)"
+        ],
         "Angio": [
           "필립스 Azurion 시리즈"
         ],
@@ -508,7 +576,14 @@
         "test": "AI역량검사(AI면접) 실시, 별도 전공 필기시험 없음",
         "essay": "총 5문항 계열: 성장과정·가치관, 학교생활, 성격 장단점, 경력·실습·기타활동, 지원동기 및 입사 후 포부"
       },
-      "group_policy": "한양대학교병원(서울)과 한양대학교구리병원은 별도 독립 채용 진행으로 일정 중복 없을 시 원칙적 복수지원 가능 (단, 해당 연도 공고 유의사항 재확인 필요)"
+      "group_policy": "한양대학교병원(서울)과 한양대학교구리병원은 별도 독립 채용 진행으로 일정 중복 없을 시 원칙적 복수지원 가능 (단, 해당 연도 공고 유의사항 재확인 필요)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 2,
+        "Angio": 6
+      }
     },
     "건국대학교병원": {
       "summary": "계약직도 기본 연봉 4천만 원 이상으로 정규직과 급여 차이가 크지 않으며, 면접은 6:2 다대다 형식으로 갈등 해결·희망 파트·경력 기반 질문을 중점적으로 봅니다.",
@@ -564,8 +639,20 @@
           "배리안 Halcyon HyperSight (서울 최초 도입)",
           "배리안 TrueBeam"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Discovery NM 630 (2대 · 심평원)",
+          "Dilon 6800 (심평원)",
+          "Ingenuity TF (심평원)",
+          "NM/CT 870 DR (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD10/10 model AlluraClarity (심평원)",
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -587,7 +674,14 @@
         "test": "잡다(JOBDA) 신역검(AI역량검사: 성향·전략게임·영상면접) 서류 합격 후 실시, 필기시험 없음",
         "essay": "총 5문항 (각 500자 이내): 1) 성장과정, 2) 장단점, 3) 지원동기·입사 후 포부, 4) 대내외 주요 활동사항, 5) 본원의 현재와 미래에 대한 생각"
       },
-      "group_policy": "단독 병원 공채 (동일 병원 내 타 부서·전형 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 병원 내 타 부서·전형 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 5,
+        "RT": 2,
+        "NM": 5,
+        "Angio": 6
+      }
     },
     "가톨릭대학교 의정부성모병원": {
       "summary": "가톨릭중앙의료원 직할 성모병원 계열로 초봉 4천만 원 후반대의 높은 급여 체계를 갖추고 있으며, 면접은 자기소개와 이력·자소서·경력 중심으로 진행됩니다.",
@@ -660,7 +754,11 @@
         "RT": [
           "Varian RapidArc"
         ],
-        "NM": [],
+        "NM": [
+          "Biograph 40 TruePoint Positron Emission Tomography(PET)/Computed Tomography(CT) Scanner (심평원)",
+          "E.CAM (심평원)",
+          "Infinia (심평원)"
+        ],
         "Angio": [
           "Siemens AXIOM Artis dBA",
           "Siemens AXIOM Artis dFC"
@@ -680,6 +778,13 @@
           "[2026] 'Beyond Normal' 슬로건 아래 경기북부 중증·심뇌혈관 취약계층 대상 생명존중 의료비지원사업 및 두드림 프로젝트 전개",
           "[2026] 의료진 업무 부담 경감 및 환자 중심 케어 강화를 위한 AI 업무 혁신 시스템 본격 도입"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 4
       }
     },
     "명지병원": {
@@ -712,7 +817,47 @@
       "tips": [],
       "total_items": 3,
       "latest_date": "2026-07",
-      "beds": 600
+      "beds": 600,
+      "equipment_counts": {
+        "CT": 8,
+        "MRI": 6,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 7
+      },
+      "key_equipment": {
+        "CT": [
+          "Revolution Maxima (2대 · 심평원)",
+          "Brilliance™ CT 64-slice (심평원)",
+          "Brilliance™ CT Big Bore (심평원)",
+          "LIGHTSPEED VCT (심평원)",
+          "Revolution Apex Plus (심평원)",
+          "Revolution CT ES (심평원)"
+        ],
+        "MRI": [
+          "3.0T Signa HDxt (심평원)",
+          "MAGNETOM Vida (심평원)",
+          "OPTIMA MR360/M-1.5-S (심평원)",
+          "SIGNA Pioneer (심평원)",
+          "Signa 1.5T Excite HD Magnetic Resonanace Systems (심평원)",
+          "Signa Explorer (심평원)"
+        ],
+        "RT": [
+          "VitalBeam (심평원)"
+        ],
+        "NM": [
+          "Dilon 6800 (심평원)",
+          "GEMINI TF PET/CT Imaging System and accessories (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "Innova IGS 5 (4대 · 심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "INNOVA 3131 IQ (심평원)",
+          "Innova IGS 6 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "부산대학교병원": {
       "summary": "토익 600점 이상 자격 요건(가산점 없음) 충족 후 자체 필기시험으로 면접자를 선발하며, 계약직은 세후 월 200만 원대 중반이고 정규직은 고연차에서 급여 경쟁력이 높아집니다.",
@@ -793,7 +938,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "부산대학교병원(본원)-양산부산대학교병원 간 중복지원 엄격 금지 (적발 시 무효·불합격 처리) / 타 국립대병원과는 일정 미중복 시 중복지원 가능"
+      "group_policy": "부산대학교병원(본원)-양산부산대학교병원 간 중복지원 엄격 금지 (적발 시 무효·불합격 처리) / 타 국립대병원과는 일정 미중복 시 중복지원 가능",
+      "equipment_counts": {
+        "CT": 11,
+        "MRI": 6,
+        "RT": 6,
+        "NM": 5,
+        "Angio": 11
+      }
     },
     "국립중앙의료원": {
       "summary": "영상의학과 정규직 면접은 편안한 분위기에서 환자 협조 불가 시 대처와 좋은 영상의 기준을 묻고, CT 경력자에게는 조영제 부작용 대처 및 사전 검사를 질문한다.",
@@ -842,18 +994,35 @@
         ]
       },
       "key_equipment": {
-        "CT": [],
+        "CT": [
+          "Ingenuity CT (심평원)",
+          "Revolution CT (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
         "MRI": [
           "Siemens MAGNETOM Avanto"
         ],
-        "RT": [],
-        "NM": [],
+        "RT": [
+          "Elekta Synergy Platform (심평원)"
+        ],
+        "NM": [
+          "Biograph mCT Series Positron Emission (심평원)",
+          "E.CAM (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
         "Angio": [
           "Philips Allura Xper 20/20"
         ],
         "upcoming": [
           "방산동 신축이전·중앙감염병병원·중앙외상센터 (신규 첨단장비 도입 예정)"
         ]
+      },
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 3
       }
     },
     "영남대학교병원": {
@@ -911,7 +1080,14 @@
           "GE Discovery VCT (PET-CT)",
           "일체형 PET-MR"
         ],
-        "Angio": [],
+        "Angio": [
+          "ARTIS icono biplane (2대 · 심평원)",
+          "Allura Xper FD10 (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Azurion 7M20 (심평원)",
+          "Sonialvision G4 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -933,7 +1109,14 @@
         "test": "필기/쪽지시험 (직무지식·인성검사, 면접 단계 쪽지시험 병행)",
         "essay": "성장과정, 학창시절, 사회생활, 장단점, 지원동기 등 통합 서술형"
       },
-      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 4,
+        "RT": 2,
+        "NM": 6,
+        "Angio": 7
+      }
     },
     "계명대학교 동산병원": {
       "summary": "정규직 임용 시 4년제 학사와 3년제 전문학사 간 8급·9급으로 1급수 차이가 적용되며, 향후 3~4년 내 양성자 치료기 등 첨단 방사선 치료 시설 도입이 예정되어 있다.",
@@ -991,7 +1174,14 @@
         "NM": [
           "Siemens Biograph mCT 64 (PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Artis Q Ceiling (2대 · 심평원)",
+          "Azurion 7M12 (2대 · 심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Artis zee PURE biplane (심평원)",
+          "Azurion 7M20 (심평원)",
+          "Sonialvision G4 (심평원)"
+        ],
         "upcoming": [
           "ProTom Radiance 330 양성자 치료기 (비수도권 최초 도입 계약 체결, 2029년 12월 가동 목표)"
         ]
@@ -1015,7 +1205,14 @@
         "test": "온라인 AI역량검사(잡플렉스/JOBDA) 필수 응시, 별도 전공 필기시험 없음",
         "essay": "총 5문항 (각 500자 이내): 1) 성장과정, 2) 최종학교 재학시절(경력), 3) 직무 장단점·보완점, 4) 조직생활 중요 덕목과 이유, 5) 지원동기 및 입사 후 포부"
       },
-      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 3,
+        "NM": 7,
+        "Angio": 9
+      }
     },
     "창원경상국립대학교병원": {
       "summary": "토익 500점 이상 자격 요건(가산점 없음) 충족 시 자체 필기시험으로 면접자를 선발하며, 초임은 다소 낮으나 10년차 이상 장기 근속 시 급여 메리트가 커집니다.",
@@ -1063,7 +1260,41 @@
       "tips": [],
       "total_items": 6,
       "latest_date": "2026-11",
-      "beds": 682
+      "beds": 682,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 4,
+        "Angio": 6
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance™ CT Big Bore (심평원)",
+          "IQon Spectral CT (심평원)",
+          "SOMATOM Force (심평원)",
+          "TOSHIBA SCANNER Aquilion ONE MODEL TSX-301C (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T CX (심평원)",
+          "SIGNA Architect (심평원)"
+        ],
+        "RT": [
+          "TrueBeam STx (심평원)"
+        ],
+        "NM": [
+          "Discovery NM 630 (3대 · 심평원)",
+          "Discovery PET/CT 710 (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 model AlluraClarity (2대 · 심평원)",
+          "Allura Xper FD 10 model AlluraClarity (심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Discovery IGS 7 OR (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "강릉아산병원": {
       "summary": "정규직 채용은 실무진 면접과 임원진 면접으로 진행되며, 면접 진출자 중 기존 재직자 비율이 절반 수준으로 높습니다. 영상의학과는 경력·연구·협력 사례와 병원 소식을, 방사선종양학팀은 지원동기와 중입자 치료 등 직무 이해도를 주로 확인합니다.",
@@ -1158,6 +1389,13 @@
         "dorm": "기숙사·병원아파트 있음(단 전공의 복귀로 남성 기숙사 배정 불가 사례 있어 자취·자차 필요)",
         "pension": null,
         "perk": "격오지 입지로 자차 없을 시 출퇴근 불편(교동 번화가 기준 택시 약 1만 원)"
+      },
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 4,
+        "Angio": 6
       }
     },
     "가천대 길병원": {
@@ -1230,7 +1468,14 @@
         "NM": [
           "지멘스 Biograph Vision 600 (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Artis Zee Floor (2대 · 심평원)",
+          "Artis zee multi-purpose (2대 · 심평원)",
+          "Multipurpose Imaging System VersiFlex VISTA (2대 · 심평원)",
+          "Artis Q Biplane (심평원)",
+          "Artis Q Ceiling (심평원)",
+          "Artis Zee Biplane (심평원)"
+        ],
         "upcoming": [
           "가속기 기반 붕소중성자포획치료기(A-BNCT) 임상 2상·상용화 추진",
           "초고자장 11.7T 뇌전용 MRI 연구시스템 (송도 브레인밸리)"
@@ -1262,6 +1507,13 @@
         "dorm": null,
         "pension": "국민연금 (대학병원이지만 사학연금 미적용)",
         "perk": null
+      },
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 4,
+        "NM": 5,
+        "Angio": 14
       }
     },
     "서울특별시 보라매병원": {
@@ -1327,8 +1579,20 @@
         "RT": [
           "Varian TrueBeam"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Infinia (3대 · 심평원)",
+          "Biograph Vision 450 (심평원)",
+          "Symbia Pro.specta Q3 (심평원)",
+          "TRIAD XLT 9 (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Ceiling (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Azurion 7M20 (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)",
+          "ZEXIRA DREX-ZX80 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -1344,6 +1608,13 @@
           "[2025] 보건복지부 공공보건의료계획 평가 8년 연속 최우수 기관 선정 및 안심호흡기전문센터 착공",
           "[2026] '서울대학교 보라매병원캠퍼스' 교육·연구 기능 확장 및 AI 연계 퇴원환자 지역사회 통합돌봄 모델 고도화"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 6,
+        "Angio": 6
       }
     },
     "고려대학교 안산병원": {
@@ -1396,7 +1667,11 @@
           "배리안 Halcyon 5.0 (HyperSight·IDENTIFY 5.0 연동, 국내 최초 도입)",
           "배리안 TrueBeam STx (RapidArc Dynamic)"
         ],
-        "NM": [],
+        "NM": [
+          "Discovery MI Gen2 (심평원)",
+          "NM 830 (심평원)",
+          "NM/CT 870 DR (심평원)"
+        ],
         "Angio": [
           "지멘스 Artis zee (양면 혈관조영장치)"
         ],
@@ -1422,7 +1697,14 @@
         "test": "필기시험 없음, AI역량검사 없음 (서류 후 면접 직행)",
         "essay": "총 3문항: 1) 지원동기 및 입사 후 포부(100~500자), 2) 직무 전문성을 위한 노력과 성과(안산 100~1,000자), 3) 의료환경 팀워크 및 협력 사례(100~500자)"
       },
-      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)"
+      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)",
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 4,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 4
+      }
     },
     "가톨릭대학교 은평성모병원": {
       "summary": "신졸 기준 계약직과 정규직의 초기 급여 차이는 크지 않으나 만 1년 근무 이후부터 격차가 발생합니다. 면접은 인사팀과 영상의학팀장 2인 체제로 편안하게 진행되며, CT 파트는 심도 있는 전공 질문이, 혈관조영 휴직대체는 인성·지원서 기반 질문이 출제되었습니다.",
@@ -1499,6 +1781,13 @@
           "[2026] '은평 AX Summit 2026' 개최 및 현장 교직원 주도로 발굴한 41개 실무 맞춤형 AI 에이전트 도입",
           "[2026] 전신마취 수술 전 환자평가 AI·다제약물 검토(PolyCheck) 등 EMR 실시간 연동 진료 지원 체계 구축"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 4,
+        "Angio": 5
       }
     },
     "충북대학교병원": {
@@ -1565,7 +1854,14 @@
         "NM": [
           "GE Discovery MI Gen 2 (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Innova IGS 630 (2대 · 심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Azurion 7M20 (심평원)",
+          "INFX-8000C (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -1588,7 +1884,14 @@
         "test": "필기시험 실시 (국시 과목 전반 고난도) + AI역량검사(인성 검증·면접 참고용)",
         "essay": "블라인드 준수 시 서류 통과율 높음 (필기 비중 절대적)"
       },
-      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 내 중복지원 불가)"
+      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 4,
+        "RT": 3,
+        "NM": 2,
+        "Angio": 7
+      }
     },
     "한림대학교성심병원": {
       "summary": "한림대 성심병원 계열은 입사 순서에 따라 야간전담 근무에 배치되는 근무 체계를 운영하며, 초봉 수준은 약 4,100만 원대 이상으로 추정됩니다.",
@@ -1637,9 +1940,23 @@
           "Philips Ingenia",
           "Philips Achieva"
         ],
-        "RT": [],
-        "NM": [],
-        "Angio": [],
+        "RT": [
+          "CLINAC iX (심평원)",
+          "Elekta Infinity (심평원)"
+        ],
+        "NM": [
+          "Biograph Vision 600 (심평원)",
+          "E.CAM (심평원)",
+          "NM 830 (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7B20 (2대 · 심평원)",
+          "ARTIS icono biplane (심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Artis Q Ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7M12 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -1661,7 +1978,14 @@
         "test": "별도 전공 필기시험 없음, 온라인 AI면접(역량검사) 필수 응시",
         "essay": "총 4문항 (각 500자 이내): 1) 성장과정·장단점·생활신조, 2) 지원동기 및 입사 후 계획, 3) 성격 및 특기사항, 4) 자신의 역량 및 업적(실습경력 포함)"
       },
-      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 9
+      }
     },
     "분당차병원": {
       "summary": "급여는 호봉제로 운영되며, 과거 정규직 전환형 계약직 연봉은 4,000만 원 미만 수준이었습니다. 핵의학과 면접은 개별 부서면접(3:1) 후 인사팀 면접(7:5)의 2단계로 진행됩니다.",
@@ -1731,7 +2055,14 @@
         "NM": [
           "Siemens Biograph mCT 128"
         ],
-        "Angio": [],
+        "Angio": [
+          "AXIOM Artis dBA (심평원)",
+          "AXIOM Artis dBC (심평원)",
+          "Artis Q Ceiling (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Innova IGS 540 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -1747,6 +2078,13 @@
           "[2025] 네이처 인덱스(Nature Index) 한국 7대 연구 선도 의료기관 선정 및 국내 최초 습관성 유산 센터 개소",
           "[2026] 보건복지부 의료 AI 보건의료인 직무교육사업 최우수 교육운영기관(장관상) 선정 및 'AI Hospital TF' 중심 원내 AX 가속화"
         ]
+      },
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 4,
+        "RT": 3,
+        "NM": 3,
+        "Angio": 6
       }
     },
     "가톨릭대학교 인천성모병원": {
@@ -1807,7 +2145,12 @@
         "NM": [
           "아밀로이드 PET-CT"
         ],
-        "Angio": [],
+        "Angio": [
+          "INFX-8000V (2대 · 심평원)",
+          "Allura Xper FD20 (심평원)",
+          "Allura Xper FD20/15 (심평원)",
+          "Allura Xper FD20/20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -1833,6 +2176,13 @@
         "dorm": null,
         "pension": null,
         "perk": "온콜 출근 시 3시간 추가시간 부여"
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 4,
+        "RT": 3,
+        "NM": 4,
+        "Angio": 5
       }
     },
     "국민건강보험 일산병원": {
@@ -1923,6 +2273,13 @@
           "[2026] 개원 26주년 맞아 적정진료·지역네트워크·AI실증·데이터경영 기반 '플랫폼 병원' 대전환 선언",
           "[2026] 공공보건의료계획 시행결과 4년 연속 최우수 기관 및 간호·간병통합서비스 성과평가 S등급(전국 3위) 선정"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 6
       }
     },
     "울산대학교병원": {
@@ -1971,7 +2328,13 @@
         "NM": [
           "Siemens Biograph Vision 600 (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Artis Zee Ceiling (2대 · 심평원)",
+          "Artis Q Biplane (심평원)",
+          "Artis Q ceiling (심평원)",
+          "Artis Zee Biplane (심평원)",
+          "Artis zee PURE biplane (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -1988,6 +2351,13 @@
           "[2025] 상급종합병원 구조전환 안착·당일 검사 '제로 웨이팅' 도입, 국내 최초 로봇 기관지내시경 '아이온(Ion)' 100례 및 로봇수술 6,000례 돌파",
           "[2026] 암·뇌·심장 특화 중심 신관 부분 증축·리모델링 마스터플랜 추진 및 병원 직원 창업팀의 욕창 예방 'AI 하이브리드 모션 베드' 자체 개발"
         ]
+      },
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 2,
+        "NM": 4,
+        "Angio": 6
       }
     },
     "강북삼성병원": {
@@ -2044,8 +2414,19 @@
           "배리안 TrueBeam STx (HyperArc 탑재)",
           "배리안 Halcyon 3.1"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Discovery MI (심평원)",
+          "NM/CT 870 DR (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "ARTIS icono ceiling (심평원)",
+          "Allura Xper FD20/20 model AlluraClarity (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7M20 (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -2072,6 +2453,13 @@
         "dorm": null,
         "pension": "국민연금 (성균관대 부속병원 이관·사학연금 전환 추진 중이나 국가 승인 미확정)",
         "perk": null
+      },
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 6
       }
     },
     "가톨릭관동대학교 국제성모병원": {
@@ -2109,7 +2497,43 @@
       "tips": [],
       "total_items": 4,
       "latest_date": "2026-12",
-      "beds": 735
+      "beds": 735,
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 7
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(80kW) (2대 · 심평원)",
+          "SOMATOM Force (심평원)",
+          "SOMATOM X.cite (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)",
+          "MAGNETOM Skyra (심평원)",
+          "MR 7700 (심평원)"
+        ],
+        "RT": [
+          "Elekta Infinity (심평원)"
+        ],
+        "NM": [
+          "Biograph mCT Series Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)",
+          "Symbia E (심평원)"
+        ],
+        "Angio": [
+          "Artis Zee Biplane (2대 · 심평원)",
+          "ARCADIS Avantic (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Azurion 5M20 (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "전남대학교병원": {
       "summary": "필기시험에서 국가고시 1·2교시 이론뿐 아니라 3교시 실기(영상) 문제까지 출제되며, 영상의학 분야는 일반촬영 비중이 높고 핵의학과는 순수 핵의학 2·3교시 혼합형으로 출제되었습니다.",
@@ -2181,7 +2605,13 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "전남대병원-화순전남대병원 통합 공고·근무지 지망 형태 운영, 동일 기관 연계 유사 공고 중복지원 제한 / 타 국립대병원과는 일정 미중복 시 중복지원 가능"
+      "group_policy": "전남대병원-화순전남대병원 통합 공고·근무지 지망 형태 운영, 동일 기관 연계 유사 공고 중복지원 제한 / 타 국립대병원과는 일정 미중복 시 중복지원 가능",
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 4,
+        "NM": 4,
+        "Angio": 10
+      }
     },
     "대구가톨릭대학교병원": {
       "summary": "학점 3.94·토익 720점·대학병원 경력 7개월로 서류 합격한 사례가 있으며, 면접은 자기소개서 기반 질문과 직무 태도·경험 위주로 진행된다.",
@@ -2246,7 +2676,14 @@
         "test": "온라인 AI역량검사 필수 응시 (미응시·미완료 시 자동 불합격), 필기시험 없음",
         "essay": "총 5문항 (각 100~800자): 1) 전공·임상실습 기억에 남는 경험과 성장, 2) 직무 전문성 학습·노력, 3) 임상실습 난관 분석·해결 경험, 4) 임상현장 중요 가치와 사례, 5) 입사 후 목표와 구체적 계획"
       },
-      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 6
+      }
     },
     "칠곡경북대학교병원": {
       "summary": "정규직 채용은 경북대학교병원 본원과 통합 공고로 진행되며 칠곡 단독 공고는 임시·계약직 위주입니다. 면접에서는 계약직의 경우 응급 대처와 일반촬영 해부학 등 실무 질문을, 정규직은 인성과 직무 설명 능력을 평가합니다.",
@@ -2337,7 +2774,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "경북대학교병원 본원과 통합 선발 또는 동일 직종 중복지원 금지"
+      "group_policy": "경북대학교병원 본원과 통합 선발 또는 동일 직종 중복지원 금지",
+      "equipment_counts": {
+        "CT": 9,
+        "MRI": 5,
+        "RT": 6,
+        "NM": 8,
+        "Angio": 8
+      }
     },
     "순천향대학교 천안병원": {
       "summary": "정규직 초봉은 약 4,000만 원 선으로 순천향 의료원 내 타 분원보다 한 급수 낮게 시작하지만 정규직 입사 시 평생직장으로 평가됩니다. 방사선종양학과는 업무강도가 높은 편이며 1차 실무진 전공면접과 2차 경영진 심층면접을 거칩니다.",
@@ -2422,7 +2866,14 @@
         "NM": [
           "GE Discovery NM 630"
         ],
-        "Angio": [],
+        "Angio": [
+          "ARTIS icono biplane (심평원)",
+          "Allura Xper FD10 model AlluraClarity (심평원)",
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "Artis Q Ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -2436,6 +2887,13 @@
           "[2025] 지상 15층·지하 5층 총 1,000병상 규모 새병원 개원(5월) 및 옥상 헬리패드-응급실-수술실 수직 동선·하이브리드 수술실 구축",
           "[2026] 새병원 개원 1주년 맞아 전국 대학병원 최초 여성암 전용 방사선치료기 가동·다빈치Xi 로봇수술 400례 달성 및 상급종합병원 재진입 추진"
         ]
+      },
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 4,
+        "RT": 4,
+        "NM": 3,
+        "Angio": 7
       }
     },
     "양산부산대학교병원": {
@@ -2519,7 +2977,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "부산대학교병원 본원과 중복지원 엄격 금지 (적발 시 무효·불합격 처리)"
+      "group_policy": "부산대학교병원 본원과 중복지원 엄격 금지 (적발 시 무효·불합격 처리)",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 5,
+        "NM": 6,
+        "Angio": 9
+      }
     },
     "삼성서울병원": {
       "summary": "계약직 연봉 약 4,900만 원대 및 의약품 합성실 인센티브 포함 5,000만 원대 초반 등 업계 최상위권 처우를 갖추고 있으며, 정규직 공채 서류합격자 평균 학점 4.23·토익 870점으로 정량 스펙 기준이 매우 높습니다. 계약직 면접은 트루빔 장비 적응 계획·이전 경력 및 이직 사유·가치관 등을 구체적으로 확인하는 편입니다.",
@@ -2605,7 +3070,14 @@
         "NM": [
           "디지털 PET-CT"
         ],
-        "Angio": [],
+        "Angio": [
+          "Azurion 7M20 (5대 · 심평원)",
+          "Artis zee multi-purpose (2대 · 심평원)",
+          "ARTIS icono biplane (심평원)",
+          "Allura Xper FD10 model AlluraClarity (심평원)",
+          "Allura Xper FD10/10 model AlluraClarity (심평원)",
+          "Artis Q Ceiling (심평원)"
+        ],
         "upcoming": [
           "초고속 FLASH 방사선 치료 공동연구 추진"
         ]
@@ -2635,6 +3107,13 @@
         "dorm": null,
         "pension": "국민연금",
         "perk": "자녀 학자금 지원·복지포인트·어린이집 제공, 영상의학과 주말출근 월 약 3회 수준"
+      },
+      "equipment_counts": {
+        "CT": 24,
+        "MRI": 16,
+        "RT": 13,
+        "NM": 11,
+        "Angio": 15
       }
     },
     "서울아산병원": {
@@ -2720,7 +3199,14 @@
           "엘렉타 Gamma Knife Perfexion",
           "아큐레이 CyberKnife"
         ],
-        "NM": [],
+        "NM": [
+          "Symbia Evo Excel (5대 · 심평원)",
+          "Biograph Vision 600 (2대 · 심평원)",
+          "Discovery NM 630 (2대 · 심평원)",
+          "Symbia E (2대 · 심평원)",
+          "Discovery NM 530c (심평원)",
+          "Discovery PET/CT 690 (심평원)"
+        ],
         "Angio": [
           "지멘스 ARTIS icono floor",
           "지멘스 Artis Q Biplane",
@@ -2759,6 +3245,13 @@
         "dorm": "기숙사 있음(방 부족으로 입주 대기 기간이 긴 편)",
         "pension": "국민연금",
         "perk": "자녀 학자금 지원·복지포인트·어린이집 제공, 구내식당 식사 평판 우수"
+      },
+      "equipment_counts": {
+        "CT": 27,
+        "MRI": 19,
+        "RT": 14,
+        "NM": 16,
+        "Angio": 23
       }
     },
     "가톨릭대학교 부천성모병원": {
@@ -2849,8 +3342,17 @@
           "Varian Halcyon 3.1",
           "Elekta Infinity"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Biograph 40 TruePoint Positron Emission Tomography(PET)/Computed Tomography(CT) Scanner (심평원)",
+          "Discovery NM 630 (심평원)",
+          "Symbia E (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "ARTIS icono biplane (심평원)",
+          "Allura Xper FD20 (심평원)",
+          "Artis Q Ceiling (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -2866,6 +3368,13 @@
           "[2025] 광복 80주년 기념 카자흐스탄 고려인 독립운동가 후손 초청 무상 수술 등 나눔의료 실천",
           "[2026] '메디컬 코리아 2026' 글로벌 헬스케어 유공 보건복지부 장관상 수상 및 실시간 모니터링(thynC) 등 스마트 간호 인프라 확대"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 4,
+        "Angio": 3
       }
     },
     "아주대학교병원": {
@@ -2954,8 +3463,22 @@
           "배리안 TrueBeam (HyperSight·RapidArc Dynamic 탑재)",
           "배리안 Halcyon 5.0 (HyperSight·국내 최초 도입)"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "NM 830 (2대 · 심평원)",
+          "Discovery MI Gen2 (심평원)",
+          "Discovery NM/CT 670 (심평원)",
+          "Discovery STE PET/CT Imaging System (심평원)",
+          "Infinia (심평원)",
+          "Symbia E (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7M20 (3대 · 심평원)",
+          "Azurion 7M12 (2대 · 심평원)",
+          "Allura Xper FD10 model AlluraClarity (심평원)",
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Azurion 7B12 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -2976,7 +3499,14 @@
         "test": "서류 합격 후 AI역량검사(성향검사 위주) 실시, 필기시험 없음",
         "essay": "총 4문항: 1) 지원이유·발전계획(100~500자), 2) 직무수행 역량(100~1,000자), 3) 핵심가치(헌신·윤리성·탁월성) 중 1개 선택 사례(100~600자), 4) 예상치 못한 상황·스트레스 극복(500자)"
       },
-      "group_policy": "단독 의료원 공채 (동일 공고 내 중복지원 불가)"
+      "group_policy": "단독 의료원 공채 (동일 공고 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 8,
+        "MRI": 6,
+        "RT": 5,
+        "NM": 7,
+        "Angio": 10
+      }
     },
     "중앙대학교광명병원": {
       "summary": "계약직 월급은 세후 200만 원 중후반대로 정규직과 차이가 크지만, 내부 평가와 전환 시험(필기·면접)을 통한 정규직 전환 트랙이 운영됩니다. 1차 부서면접과 2차 임원면접을 당일에 편안한 분위기로 진행하며, 영상의학과는 MMPI 인성검사가 병행됩니다.",
@@ -3061,7 +3591,11 @@
         "RT": [
           "Elekta Versa HD"
         ],
-        "NM": [],
+        "NM": [
+          "Discovery MI Gen2 (심평원)",
+          "NM 830 (심평원)",
+          "NM/CT 870 DR (심평원)"
+        ],
         "Angio": [
           "Philips Azurion 7B20/15",
           "Philips Azurion 7M20"
@@ -3081,6 +3615,13 @@
           "[2026] 개원 5년 차 맞아 제6기 상급종합병원 신규 지정 도전 및 전공의 수련병원 체계 안착",
           "[2026] 부정맥센터 연간 시술 1,000건·누적 2,000례 조기 달성 및 의료 AI 보건의료인 직무교육 보건복지부 장관상 수상"
         ]
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 6
       }
     },
     "서울대학교병원": {
@@ -3214,6 +3755,13 @@
         "dorm": null,
         "pension": "사학연금",
         "perk": "UAE SKSH 파견 시 고연봉·주거비·3자녀 학비 무상지원 혜택, 정규직 교직원공제회 가입"
+      },
+      "equipment_counts": {
+        "CT": 18,
+        "MRI": 13,
+        "RT": 8,
+        "NM": 9,
+        "Angio": 17
       }
     },
     "인하대학교병원": {
@@ -3271,7 +3819,12 @@
           "배리안 RapidArc",
           "아큐레이 CyberKnife"
         ],
-        "NM": [],
+        "NM": [
+          "Discovery NM/CT 670 (심평원)",
+          "Discovery PET/CT 690 (심평원)",
+          "Symbia Evo Excel (심평원)",
+          "Symbia T6 (심평원)"
+        ],
         "Angio": [
           "지멘스 Artis Q Ceiling"
         ],
@@ -3295,7 +3848,14 @@
         "test": "AI역량검사 실시 (당락 영향력 높음, 전략게임·영상면접 포함), 필기시험 없음",
         "essay": "총 2문항 (각 최대 2,000자 장문): 1) 지원동기와 입사 후 이루고 싶은 꿈, 2) 직무 필요 역량 및 갖추기 위한 노력·특별한 경험"
       },
-      "group_policy": "단독 병원 공채 (동일 병원 내 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 병원 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 4,
+        "Angio": 6
+      }
     },
     "원광대학교병원": {
       "summary": "서류 전형 이후 인성검사와 전공 필기시험을 거쳐 면접을 진행하며, 8월 졸업예정자 지원 가능 공고도 열립니다. 종교 재단 병원이지만 직원의 약 95%가 비신자여서 종교로 인한 불이익은 없습니다.",
@@ -3365,7 +3925,14 @@
         "NM": [
           "Siemens Biograph Vision 600 (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Allia IGS 5 (심평원)",
+          "Allura Xper FD20 (심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "Artis Q Ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -3380,6 +3947,13 @@
           "[2025] 상급종합병원 구조전환 지원사업 선정·이행 및 네이버 헬스케어 등과 협력한 'Medical AI 센터' 구축 추진",
           "[2026] 중환자실 EMR 실시간 분석 AI 상태악화 예측 솔루션('바이탈케어') 도입 및 국가통합바이오빅데이터구축사업 1단계 목표 100% 달성"
         ]
+      },
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 4,
+        "RT": 2,
+        "NM": 5,
+        "Angio": 11
       }
     },
     "인제대학교 부산백병원": {
@@ -3445,7 +4019,14 @@
         "NM": [
           "GE Discovery MI (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Allura Xper FD20/15 OR table model AlluraClarity (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Artis zee PURE biplane (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -3471,7 +4052,14 @@
         "test": "필기시험 없음, 온라인 잡다(JOBDA) AI역량검사 필수 응시 (미응시 시 자동 불합격)",
         "essay": null
       },
-      "group_policy": "백중앙의료원 동일 재단 내 산하 병원(부산백·상계백·일산백·해운대백) 간 중복지원 엄격 금지 (1개 병원만 지원 가능)"
+      "group_policy": "백중앙의료원 동일 재단 내 산하 병원(부산백·상계백·일산백·해운대백) 간 중복지원 엄격 금지 (1개 병원만 지원 가능)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 6,
+        "Angio": 6
+      }
     },
     "이대서울병원": {
       "summary": "이대목동병원과 동일한 임금체계·복지를 적용받으며 사학연금 본인부담금 지원 복지 언급(상세 비율·대상은 입사 시 확인)과 영상 3교대 근무 환경이 강점으로 꼽힙니다. 면접은 5:2 다대다 형식으로 압박 질문과 자소서 꼬리질문 비중이 높은 편입니다.",
@@ -3606,6 +4194,13 @@
           "[2026] 개원 7주년 맞아 중증도 지표 만점 수준 달성하며 제6기 상급종합병원 신규 진입 총력전",
           "[2026] 정형외과 마코 숄더(Mako Shoulder) 활용 국내 최초 역행성 어깨 인공관절 로봇수술 성공"
         ]
+      },
+      "equipment_counts": {
+        "CT": 8,
+        "MRI": 4,
+        "RT": 1,
+        "NM": 4,
+        "Angio": 9
       }
     },
     "고려대학교 안암병원": {
@@ -3672,8 +4267,20 @@
           "배리안 Halcyon 2.0 (아시아 최초 도입·C-Rad SGRT 연동)",
           "배리안 VitalBeam"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Infinia (2대 · 심평원)",
+          "Discovery MI (심평원)",
+          "Discovery MI Gen2 (심평원)",
+          "NM 830 (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7M12 (4대 · 심평원)",
+          "Artis Zee Biplane (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -3696,7 +4303,14 @@
         "test": "필기시험 없음, AI역량검사 없음 (서류 후 면접 직행)",
         "essay": "총 3문항: 1) 지원동기 및 입사 후 포부(100~500자), 2) 직무 전문성을 위한 노력과 성과(안암 200~500자), 3) 의료환경 팀워크 및 협력 사례(100~500자)"
       },
-      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 지원 건 무효·불합격 처리)"
+      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 지원 건 무효·불합격 처리)",
+      "equipment_counts": {
+        "CT": 8,
+        "MRI": 6,
+        "RT": 3,
+        "NM": 5,
+        "Angio": 9
+      }
     },
     "가톨릭대학교 여의도성모병원": {
       "summary": "서류 전형에서 학점 비중이 높아 합격자 중 학점 4점대·토익 900점대 고스펙 지원자가 많으며, 영상의학과 면접은 2:1 개별 입실 방식으로 영상의학과 미래 트렌드와 회식 대처 등 인성 질문을 함께 확인합니다.",
@@ -3780,6 +4394,13 @@
           "[2026] 개원 90주년 맞아 '영성과 혁신으로 여는 미래' 경영방침 선포 및 림프종센터·안과병원·뇌건강센터 중점 육성",
           "[2026] 림프종센터 중심 국내 최초 첨단재생의료 치료 본격 시행"
         ]
+      },
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 4,
+        "Angio": 2
       }
     },
     "순천향대학교 서울병원": {
@@ -3882,6 +4503,13 @@
           "[2025] 심뇌혈관센터 통합·확장 개소, CAR-T 세포치료 시스템 도입 및 국제병원연맹(IHF) 김광태 박사상 명예상 수상",
           "[2026] 간호·간병통합서비스 성과평가 전국 1위(S등급), 의료질 평가 11년 연속 1등급 달성 및 AI 상태악화 예측 솔루션 '바이탈케어' 도입"
         ]
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 3,
+        "Angio": 6
       }
     },
     "건양대학교병원": {
@@ -3930,7 +4558,14 @@
         "NM": [
           "Philips Gemini TF (PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Allura Xper FD10 (심평원)",
+          "Allura Xper FD20 (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -3951,6 +4586,13 @@
         "dorm": "기숙사 있음(병원 바로 뒤 위치)",
         "pension": null,
         "perk": null
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 4,
+        "RT": 1,
+        "NM": 5,
+        "Angio": 6
       }
     },
     "강원대학교병원": {
@@ -3983,7 +4625,42 @@
       ],
       "total_items": 3,
       "latest_date": "2026-07",
-      "beds": 756
+      "beds": 756,
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 4
+      },
+      "key_equipment": {
+        "CT": [
+          "MX 16-slice (심평원)",
+          "SOMATOM Drive (심평원)",
+          "SOMATOM X.ceed (심평원)",
+          "SOMATOM go.Sim (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
+        "MRI": [
+          "Achieva 3.0T (심평원)",
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)"
+        ],
+        "NM": [
+          "Discovery PET/CT 600 (심평원)",
+          "Infinia (심평원)"
+        ],
+        "Angio": [
+          "ARTIS icono biplane (심평원)",
+          "Allura Xper FD10/10 model AlluraClarity (심평원)",
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Artis Q Ceiling (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "전북대학교병원": {
       "summary": "국립대병원 중 급여는 상대적으로 낮은 편이나 공채 입사 시 6개월~1년 계약 근무 후 정규직 자동 전환 구조로 운영됩니다. 최초 입사지원서에는 자소서 항목이 없고 최종 합격 후 제출하며, 영상의학과 필기는 영상 전반 과목에서 출제됩니다.",
@@ -4040,7 +4717,14 @@
         "NM": [
           "Siemens Biograph Vision 600 (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Artis Q Ceiling (2대 · 심평원)",
+          "Allura Xper FD10/10 (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -4062,7 +4746,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": "초기 지원 시 간소화(또는 필기 합격·최종합격 후 자소서 제출 방식 운영)"
       },
-      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 내 중복지원 불가)"
+      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 3,
+        "NM": 5,
+        "Angio": 7
+      }
     },
     "인제대학교 일산백병원": {
       "summary": "영상의학과 계약직 최종면접은 병원장·행정부장·부서장이 참석해 자기소개와 마지막 말 위주로 간결하게 진행됩니다. 6개월 단기 계약직은 연장이나 전환보다 기간 만료 퇴사를 전제로 지원하는 것이 현실적입니다.",
@@ -4112,7 +4803,43 @@
         "test": "필기시험 없음, 온라인 잡다(JOBDA) AI역량검사 필수 응시",
         "essay": null
       },
-      "group_policy": "백중앙의료원 동일 재단 내 산하 병원 간 중복지원 엄격 금지 (1개 병원만 지원 가능)"
+      "group_policy": "백중앙의료원 동일 재단 내 산하 병원 간 중복지원 엄격 금지 (1개 병원만 지원 가능)",
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 2,
+        "Angio": 5
+      },
+      "key_equipment": {
+        "CT": [
+          "CT SCANNER Aquilion ONE PRISM Edition MODEL TSX-306A (심평원)",
+          "LightSpeed RT16 (심평원)",
+          "TOSHIBA SCANNER Aquilion PRIME MODEL TSX-303A (심평원)",
+          "TSX-308A (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Avanto (심평원)",
+          "MR 7700 (심평원)",
+          "SIGNA Hero (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)",
+          "Novalis (심평원)"
+        ],
+        "NM": [
+          "Discovery STE PET/CT Imaging System (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Biplane (심평원)",
+          "Azurion 7B12 (심평원)",
+          "INFX-8000V (심평원)",
+          "Innova IGS 520 (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "충남대학교병원": {
       "summary": "정규직 초봉은 8급 공무원 수준인 연 4,000만 원 정도로 추정되나 계약직은 월 200만 원 초중반대이며, 계약직 면접은 3대3으로 편안한 분위기에서 적응력과 강점을 묻는다.",
@@ -4163,7 +4890,14 @@
         "NM": [
           "GE Discovery MI (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Azurion 7M20 (3대 · 심평원)",
+          "Allura Xper FD10/10 model AlluraClarity (심평원)",
+          "Allura Xper FD20/10 (심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -4186,7 +4920,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "충남대병원(대전 본원)-세종충남대병원 동시 진행 타 채용 중복지원 불가 (적발 시 면접 대상 제외 등 불이익) / 타 국립대병원과는 일정 미중복 시 중복지원 가능"
+      "group_policy": "충남대병원(대전 본원)-세종충남대병원 동시 진행 타 채용 중복지원 불가 (적발 시 면접 대상 제외 등 불이익) / 타 국립대병원과는 일정 미중복 시 중복지원 가능",
+      "equipment_counts": {
+        "CT": 8,
+        "MRI": 7,
+        "RT": 7,
+        "NM": 8,
+        "Angio": 8
+      }
     },
     "인천세종병원": {
       "summary": "심혈관조영술·시술 건수가 국내 10위권에 드는 심장전문 병원으로 실무를 체계적으로 익힐 수 있어 '대학병원 사관학교'로 불립니다. 최근 급여가 크게 개선되어 온콜 포함 시 대학병원급 처우를 받으며, 혈관조영실은 정규직으로 채용하는 추세입니다.",
@@ -4256,6 +4997,30 @@
         "dorm": null,
         "pension": null,
         "perk": "혈관조영 온콜 출근 시 건당 +10만 원·교통비·추가시간 1시간 지급"
+      },
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "Optima CT 660 (심평원)",
+          "Revolution CT (심평원)",
+          "SOMATOM go.Top (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Trinias (심평원)"
+        ],
+        "upcoming": []
       }
     },
     "한국원자력의학원 원자력병원": {
@@ -4289,7 +5054,45 @@
       ],
       "total_items": 3,
       "latest_date": "2026-12",
-      "beds": 483
+      "beds": 483,
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 2,
+        "RT": 6,
+        "NM": 9,
+        "Angio": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "Ingenuity CT (2대 · 심평원)",
+          "Discovery RT (심평원)",
+          "SOMATOM Definition AS(80kW) (심평원)",
+          "SOMATOM X.cite (심평원)"
+        ],
+        "MRI": [
+          "Achieva 3.0T (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (2대 · 심평원)",
+          "CyberKnife Robotic Radiosurgery System (2대 · 심평원)",
+          "Elekta Infinity (심평원)",
+          "TrueBeam (심평원)"
+        ],
+        "NM": [
+          "Symbia Evo Excel (2대 · 심평원)",
+          "Basiccam (심평원)",
+          "Biograph 6 TruePoint Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)",
+          "Discovery PET/CT 710 (심평원)",
+          "Symbia E (심평원)",
+          "Symbia Pro.specta X3 (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 (심평원)",
+          "Azurion 7B20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "인제대학교 해운대백병원": {
       "summary": "잡플렉스 주관 AI 역량검사는 게임이나 AI 면접 없이 성향 검사만 진행되며 결과표 확인 방법은 이메일로 안내된다.",
@@ -4322,7 +5125,49 @@
         "test": "필기시험 없음, 온라인 잡다(JOBDA) AI역량검사 필수 응시",
         "essay": null
       },
-      "group_policy": "백중앙의료원 동일 재단 내 산하 병원 간 중복지원 엄격 금지 (1개 병원만 지원 가능)"
+      "group_policy": "백중앙의료원 동일 재단 내 산하 병원 간 중복지원 엄격 금지 (1개 병원만 지원 가능)",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 5,
+        "Angio": 5
+      },
+      "key_equipment": {
+        "CT": [
+          "Somatom Sensation Open (2대 · 심평원)",
+          "Discovery CT750 HD (심평원)",
+          "Optima CT 660 (심평원)",
+          "Revolution Apex (심평원)",
+          "Revolution Apex Elite (심평원)",
+          "TOSHIBA SCANNER Aquilion ONE MODEL TSX-301A (심평원)"
+        ],
+        "MRI": [
+          "1.5T Signa HDxt (심평원)",
+          "Achieva 3.0T (심평원)",
+          "SIGNA Architect (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)",
+          "Leksell Gamma Knife Perfexion (심평원)",
+          "TrueBeam STx (심평원)"
+        ],
+        "NM": [
+          "Biograph 64 TruePoint Positron Emission Tomography(PET) / Computed Tomograhy(CT) Scanner (심평원)",
+          "Dilon 6800 (심평원)",
+          "Discovery MI Gen2 (심평원)",
+          "Symbia E (심평원)",
+          "Symbia T (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD10 (심평원)",
+          "Allura Xper FD10/10 (심평원)",
+          "Allura Xper FD20 (심평원)",
+          "Artis Zee Biplane (심평원)",
+          "Artis Zee Ceiling (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "고신대학교복음병원": {
       "summary": "신입 초봉은 세전 4,200만~4,500만 원 수준이며, 정규직 면접은 AI 면접과 대면 면접으로 구성되고 대면 면접은 간결하게 인성 및 경험 위주로 진행된다.",
@@ -4365,7 +5210,10 @@
         "RT": [
           "Varian TrueBeam STx"
         ],
-        "NM": [],
+        "NM": [
+          "Infinia (2대 · 심평원)",
+          "Biograph mCT Series Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)"
+        ],
         "Angio": [
           "Philips Azurion 7M12"
         ],
@@ -4390,7 +5238,14 @@
         "test": "AI역량검사 및 면접 중심, 별도 전공 필기시험 없음",
         "essay": "총 4문항 (각 최대 2,000자 장문): 1) 지원동기·입사 후 꿈, 2) 직무 필요 역량과 노력·경험, 3) 차별화된 강점과 보완 약점 사례, 4) 본원 핵심가치 중 부합 가치 선택 및 경험"
       },
-      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 5
+      }
     },
     "분당서울대학교병원": {
       "summary": "야간·당직 수당을 포함한 초봉이 5천만 원 이상으로 처우가 최상위권이며 정규직 전환형 인턴 제도를 운영하는 대표적인 상급종합병원입니다. 어학 기준 충족 후 필기시험, AI 면접, 최종 면접 순으로 선발하며 전반적인 조직 분위기와 직무 만족도가 매우 높습니다.",
@@ -4497,7 +5352,14 @@
           "지멘스 Biograph mCT 40",
           "디지털 PET-CT"
         ],
-        "Angio": [],
+        "Angio": [
+          "Azurion 7B20 (3대 · 심평원)",
+          "Allura Xper FD20 (2대 · 심평원)",
+          "Artis Q Ceiling (2대 · 심평원)",
+          "Artis zee multi-purpose (2대 · 심평원)",
+          "Azurion 7M20 (2대 · 심평원)",
+          "Allura Xper FD20 model AlluraClarity (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -4525,6 +5387,13 @@
         "dorm": "기숙사 있음(2025년 신축 '스누하우스', 계약직 포함 보건직 별도 배정, 1·2인실 월 30~40만 원 선, 취사 불가)",
         "pension": "사학연금",
         "perk": "미금·오리역 셔틀 06~09시 10분 간격 운행(잠실 몽촌토성 07:40·강동/천호 노선은 통상근무 기준이라 교대근무자 이용 제한)"
+      },
+      "equipment_counts": {
+        "CT": 13,
+        "MRI": 11,
+        "RT": 4,
+        "NM": 5,
+        "Angio": 14
       }
     },
     "가톨릭대학교 성빈센트병원": {
@@ -4603,7 +5472,14 @@
         "NM": [
           "Ga-68 PSMA PET-CT"
         ],
-        "Angio": [],
+        "Angio": [
+          "ARTIS icono biplane (심평원)",
+          "Allura Xper FD20 (심평원)",
+          "Artis Zee Floor (심평원)",
+          "Artis zee PURE ceiling (심평원)",
+          "Artis zee PURE floor (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -4627,7 +5503,14 @@
         "test": "인적성검사 또는 AI역량검사 (시즌별 공고 상이)",
         "essay": null
       },
-      "group_policy": "CMC 산하 타 기관 간 중복지원 가능 추세 (공고별 유의사항 및 면접일정 중복 확인 필요)"
+      "group_policy": "CMC 산하 타 기관 간 중복지원 가능 추세 (공고별 유의사항 및 면접일정 중복 확인 필요)",
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 4,
+        "RT": 3,
+        "NM": 5,
+        "Angio": 7
+      }
     },
     "용인세브란스병원": {
       "summary": "연세의료원 산하이나 신촌·강남세브란스병원과는 급여 체계가 다르게 운영됩니다. 면접 분위기는 대체로 편안하지만 영상의학과와 방사선종양학과 모두 기본 전공 지식, 환자 안전·컴플레인 대처, 실제 다뤄본 장비와 검사 역량을 폭넓게 질문합니다.",
@@ -4709,7 +5592,11 @@
           "Varian TrueBeam",
           "Elekta Versa HD"
         ],
-        "NM": [],
+        "NM": [
+          "Discovery MI (심평원)",
+          "NM 830 (심평원)",
+          "NM/CT 870 DR (심평원)"
+        ],
         "Angio": [
           "Philips Azurion"
         ],
@@ -4728,6 +5615,13 @@
           "[2026] 용인특례시 중증의료 공백 해소 위해 경기남부권 제6기 상급종합병원 신규 지정 도전",
           "[2026] 총사업비 약 374억 원 규모 지상 9층 암센터 착공(2028년 2월 준공 목표) 및 약 150병상 입원 병동 확충 추진"
         ]
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 4,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 5
       }
     },
     "중앙보훈병원": {
@@ -4800,7 +5694,13 @@
         "RT": [
           "Varian TrueBeam STx"
         ],
-        "NM": [],
+        "NM": [
+          "Biograph mCT Series Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)",
+          "Discovery MI Digital Ready (심평원)",
+          "Discovery NM 630 (심평원)",
+          "Infinia (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
         "Angio": [
           "Philips Azurion 7B20/15",
           "Philips Azurion 7M20"
@@ -4819,6 +5719,13 @@
           "[2025] 보건복지부 공공보건의료계획 시행결과 평가 9년 연속 최우수기관 선정",
           "[2026] AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진"
         ]
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 4,
+        "RT": 1,
+        "NM": 5,
+        "Angio": 4
       }
     },
     "고려대학교 구로병원": {
@@ -4900,7 +5807,14 @@
         "NM": [
           "GE Discovery MI (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Azurion 7M12 (2대 · 심평원)",
+          "Artis Q Ceiling (심평원)",
+          "Artis zee PURE biplane (심평원)",
+          "Azurion 7B12 (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -4923,7 +5837,14 @@
         "test": "필기시험 없음, AI역량검사 없음 (서류 후 면접 직행)",
         "essay": "총 3문항: 1) 지원동기 및 입사 후 포부(100~500자), 2) 직무 전문성을 위한 노력과 성과(구로 100~1,000자), 3) 의료환경 팀워크 및 협력 사례(100~500자)"
       },
-      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)"
+      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 6,
+        "RT": 4,
+        "NM": 4,
+        "Angio": 8
+      }
     },
     "가톨릭대학교 서울성모병원": {
       "summary": "영상의학과 직원 수만 100명이 넘는 초대형 빅5 병원으로 부서 분위기가 전반적으로 무난하고 양호합니다. 면접에서는 자기소개서 기반의 꼼꼼한 개인 질문과 특수촬영 희망 부서, 낙상사고 예방, 인터벤션 새벽근무 가능 여부 등 직무 적합성을 집중적으로 평가합니다.",
@@ -5001,8 +5922,21 @@
           "아큐레이 Radixact X9 (토모테라피, 국내 최초 도입)",
           "아큐레이 CyberKnife"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Symbia Evo Excel (3대 · 심평원)",
+          "Biograph Vision 600 (2대 · 심평원)",
+          "Symbia E (2대 · 심평원)",
+          "Symbia Intevo Bold (2대 · 심평원)",
+          "Discovery PET/CT 710 (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Ceiling (2대 · 심평원)",
+          "ARTIS icono biplane (심평원)",
+          "ARTIS icono floor (심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Artis Q Biplane (심평원)",
+          "Artis Zee Ceiling (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -5030,6 +5964,13 @@
         "dorm": null,
         "pension": "사학연금",
         "perk": "온콜 대기수당 없으나 출근 시 3시간 추가시간 부여, 명절·공휴일·개원기념일·성탄절 당직 시 추가수당 50% 가산"
+      },
+      "equipment_counts": {
+        "CT": 9,
+        "MRI": 9,
+        "RT": 5,
+        "NM": 10,
+        "Angio": 10
       }
     },
     "중앙대학교병원": {
@@ -5056,8 +5997,15 @@
         "RT": [
           "엘렉타 Versa HD (무표식 SGRT 탑재)"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "NM 830 (2대 · 심평원)",
+          "Discovery MI Gen2 (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Biplane (2대 · 심평원)",
+          "Azurion 7M20 (심평원)",
+          "Innova IGS 520 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -5080,7 +6028,14 @@
         "test": "AI역량검사 (서류 합격자 대상 필수 응시, 필기시험 없음)",
         "essay": "성장과정·지원동기, 핵심역량 및 성격 장단점(본인 키워드), 대인관계·소통·갈등해결 경험, 직무수행 태도 관련 문항"
       },
-      "group_policy": "동일 기간 내 중앙대학교의료원 서류 접수 중인 타 공고(서울병원-광명병원 간) 중복지원 엄격 불가 (최종 합격 후 병원 사정에 따라 서울/광명 배치 조정 가능 조항 포함)"
+      "group_policy": "동일 기간 내 중앙대학교의료원 서류 접수 중인 타 공고(서울병원-광명병원 간) 중복지원 엄격 불가 (최종 합격 후 병원 사정에 따라 서울/광명 배치 조정 가능 조항 포함)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 4
+      }
     },
     "동아대학교병원": {
       "summary": "부산 지역 주요 상급종합병원으로 면허 취득 전 졸업예정자도 지원 가능한 채용공고가 올라오는 편입니다. 핵의학과는 채용 빈도가 낮으며 정규직 경영진 면접에서는 순환근무 의향, 고령 환자 소통, RI 면허 보유 여부 등을 폭넓게 질문합니다.",
@@ -5122,7 +6077,13 @@
         "NM": [
           "GE Discovery 710 (PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Azurion 7M20 (2대 · 심평원)",
+          "Allura Xper FD10/10 (심평원)",
+          "Allura Xper FD20 (심평원)",
+          "Artis Q Biplane (심평원)",
+          "INFX-8000V (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -5145,7 +6106,14 @@
         "test": "별도 인적성·필기시험 없음 (서류 후 1·2차 다대다 심층면접 중심)",
         "essay": "총 5문항 (각 700자 이내): 1) 지원동기·목표, 2) 성장과정(큰 영향 사건·인물), 3) 직무관련 가장 어려웠던 과제와 해결방안, 4) 최근 의료계 이슈 견해, 5) 성격 장단점과 사례"
       },
-      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 3,
+        "RT": 5,
+        "NM": 6,
+        "Angio": 6
+      }
     },
     "순천향대학교 부천병원": {
       "summary": "계약직과 정규직 간의 급여 격차가 매우 큰 병원입니다. 순천향 계열 계약직은 실수령 190만 원대 수준으로 급여가 낮지만, 정규직은 서울병원과 같은 7급 채용으로 성과급이 반영되는 2년차부터 급여가 크게 상승하며 장기 근속 시 연봉 1억 원 달성도 가능합니다.",
@@ -5190,7 +6158,14 @@
         "NM": [
           "지멘스 New Biograph mCT 128 (128채널 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Allura Xper FD10 (심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "Allura Xper FD20/20 model AlluraClarity (심평원)",
+          "Artis zee PURE ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -5211,7 +6186,14 @@
         "test": "온라인 인성검사",
         "essay": "총 5문항 (각 100~600자): 1) 창의성, 2) 진취성, 3) 고객지향성, 4) 협조성, 5) 신뢰성 관련 경험"
       },
-      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지 (1개 병원만 선택)"
+      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지 (1개 병원만 선택)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 2,
+        "NM": 4,
+        "Angio": 6
+      }
     },
     "국립암센터": {
       "summary": "급여와 복리후생이 채용공고에 투명하게 공개되는 암 전문 공공의료기관으로, 방사선종양학과는 양성자 치료기 등 최첨단 장비를 보유하고 근무 강도는 높으나 분위기와 사수 역량이 우수합니다. 임시직 면접은 편안한 분위기에서 진행되며 비경력자에게는 종양 전공 질문을 함께 묻습니다.",
@@ -5280,8 +6262,19 @@
           "Varian Trilogy",
           "Varian Clinac 21iX"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Symbia E (2대 · 심평원)",
+          "Discovery MI Gen2 (심평원)",
+          "Discovery NM/CT 670 Pro (심평원)",
+          "Model 004 (심평원)",
+          "Omni Legend 32 (심평원)",
+          "Symbia Intevo Bold (심평원)"
+        ],
+        "Angio": [
+          "Artis Zee Ceiling (2대 · 심평원)",
+          "Artis Zee pure Ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)"
+        ],
         "upcoming": [
           "IBA Proteus ONE (양성자치료기, 2028년 가동 예정)"
         ]
@@ -5299,6 +6292,13 @@
           "[2025] 개원 25주년 맞아 면역세포유전자치료제 개발 연구단 출범 및 119병상 통원치료센터 신설",
           "[2026] 자체 개발 지방산 산화 표적 항암제 췌장암 다기관 임상 2상 진입 및 국내 의료기관 최초 AI 국제표준 인증 획득"
         ]
+      },
+      "equipment_counts": {
+        "CT": 9,
+        "MRI": 5,
+        "RT": 6,
+        "NM": 7,
+        "Angio": 4
       }
     },
     "한양대학교구리병원": {
@@ -5333,7 +6333,36 @@
         "test": "AI역량검사(AI면접) 실시, 별도 전공 필기시험 없음",
         "essay": "본원과 유사한 5문항 계열 (성장과정, 학교생활, 장단점, 경력·활동, 지원동기 및 포부)"
       },
-      "group_policy": "한양대학교병원(서울)과 별도 독립 채용으로 일정 중복 없을 시 원칙적 복수지원 가능 (공고 유의사항 확인 필요)"
+      "group_policy": "한양대학교병원(서울)과 별도 독립 채용으로 일정 중복 없을 시 원칙적 복수지원 가능 (공고 유의사항 확인 필요)",
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "NM": 3,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "CT SCANNER Aquilion ONE PRISM Edition MODEL TSX-306A (심평원)",
+          "SOMATOM Definition Edge (심평원)",
+          "SOMATOM Force (심평원)"
+        ],
+        "MRI": [
+          "Achieva 3.0T (심평원)",
+          "Ingenia 3.0T CX (심평원)"
+        ],
+        "RT": [],
+        "NM": [
+          "Discovery 670 DR (심평원)",
+          "Discovery PET/CT 600 (심평원)",
+          "Infinia (심평원)"
+        ],
+        "Angio": [
+          "ARTIS icono biplane (심평원)",
+          "Allura Xper FD10/10 model AlluraClarity (심평원)",
+          "Allura Xper FD20 model AlluraClarity (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "경북대학교병원": {
       "summary": "본원과 칠곡경북대학교병원이 정규직 통합 공고로 채용하며, 토익 600점 이상 요건과 석차 상위 10% 만점 기준 및 NCS 필기시험이 적용됩니다. 면접에서는 환자 응대, 손 씻기 시범, 조영제 부작용 및 흉통 응급 대처, 기본 촬영 해부학 등 실무·전공 질문이 폭넓게 출제됩니다.",
@@ -5404,8 +6433,20 @@
           "Varian VitalBeam",
           "Elekta Gamma Knife Perfexion"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Infinia (2대 · 심평원)",
+          "Biograph Vision 600 (심평원)",
+          "Discovery NM 530c (심평원)",
+          "Discovery NM/CT 670 (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Biplane (심평원)",
+          "Azurion 7B12 (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M20 (심평원)",
+          "Cios Fusion (심평원)",
+          "Trinias (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -5428,7 +6469,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "경북대병원(본원)-칠곡경북대병원 정규 공채 통합 선발 또는 근무지 선택 방식 운영, 동일 직종 간 중복지원 금지 / 타 국립대병원과는 독립 법인으로 일정 미중복 시 중복지원 가능"
+      "group_policy": "경북대병원(본원)-칠곡경북대병원 정규 공채 통합 선발 또는 근무지 선택 방식 운영, 동일 직종 간 중복지원 금지 / 타 국립대병원과는 독립 법인으로 일정 미중복 시 중복지원 가능",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 3,
+        "NM": 5,
+        "Angio": 8
+      }
     },
     "경상국립대학교병원": {
       "summary": "토익 500점 이상을 지원 자격 요건으로 적용하며 기준 점수 초과에 따른 추가 가점은 없고 자체 필기시험 성적을 중심으로 면접 대상자를 선발합니다.",
@@ -5467,8 +6515,20 @@
           "Elekta Versa HD",
           "Vision RT AlignRT (SGRT)"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Discovery PET/CT 710 (심평원)",
+          "Infinia (심평원)",
+          "NM 830 (심평원)",
+          "Symbia E (심평원)"
+        ],
+        "Angio": [
+          "Artis Zee Ceiling (2대 · 심평원)",
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Artis Q Ceiling (심평원)",
+          "Artis zee Biplane (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -5491,7 +6551,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 본·분원 내 중복지원 제한 여부 공고 확인 필요)"
+      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 본·분원 내 중복지원 제한 여부 공고 확인 필요)",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 4,
+        "NM": 4,
+        "Angio": 7
+      }
     },
     "순천향대학교 구미병원": {
       "summary": "정규직 7급 채용이며 급여는 서울·부천병원보다는 낮고 천안병원과 유사한 수준으로 알려져 있습니다. 면접은 3:4 다대다 형식으로 농담이 오갈 정도로 분위기가 매우 좋으며, 전공보다는 인성·가치관·자소서 경험과 타 지역 출퇴근 계획을 주로 질문합니다.",
@@ -5535,7 +6602,30 @@
         "test": "온라인 인성검사",
         "essay": "순천향대 공통 5문항 (각 100~600자: 창의성·진취성·고객지향성·협조성·신뢰성)"
       },
-      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지"
+      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지",
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 3,
+        "Angio": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(100kW) (심평원)",
+          "SOMATOM Force (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM SONATA (심평원)",
+          "MAGNETOM Skyra (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Allura XPER FD 20 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "강동경희대학교병원": {
       "summary": "별도의 정규직 직채 공고가 드문 대신 계약직 근무 중 6개월 주기로 평가에 따른 정규직 전환 기회가 주어진다.",
@@ -5573,7 +6663,41 @@
         "test": "전공 필기시험 없음, 인성검사/AI역검(시즌별 상이) 및 면접 진행",
         "essay": "각 500자 내외: 성장과정, 성격·생활신조, 세부경력, 지원동기·포부, 바람직한 의료기사/전문가상"
       },
-      "group_policy": "경희대학교병원과 법인 및 인사시스템이 분리되어 중복지원 가능"
+      "group_policy": "경희대학교병원과 법인 및 인사시스템이 분리되어 중복지원 가능",
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 4
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance™ CT Big Bore (심평원)",
+          "Revolution Apex (심평원)",
+          "Revolution CT (심평원)",
+          "Revolution Frontier (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)",
+          "MR 7700 (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)"
+        ],
+        "NM": [
+          "Discovery NM 630 (심평원)",
+          "GEMINI TF PET/CT Imaging System and accessories (심평원)",
+          "NM 830 (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Artis Q Biplane (심평원)",
+          "Artis Q Ceiling (심평원)",
+          "OEC 9900 Elite (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "강동성심병원": {
       "summary": "한림대의료원 계열에서 분리되어 운영되며 공고 기준 연봉은 약 4,100만 원 수준입니다. 남성 직원 비율이 높고 입사 후 2~3년가량 야간(나이트) 근무를 연속 전담하면서 정규직 전환이 이뤄지는 독특한 근무 구조가 특징입니다.",
@@ -5611,6 +6735,40 @@
         "dorm": null,
         "pension": null,
         "perk": "초기 2~3년 나이트 연속 근무 후 정규직 전환되는 구조"
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance iCT (심평원)",
+          "CT SCANNER Aquilion Lightning 160 MODEL TSX-036A (심평원)",
+          "Revolution Apex Elite (심평원)",
+          "SOMATOM Definition Edge (심평원)"
+        ],
+        "MRI": [
+          "Achieva 1.5T (심평원)",
+          "Achieva 3.0T (심평원)"
+        ],
+        "RT": [
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "Discovery STE PET/CT Imaging System (심평원)",
+          "MULTISPECT 2 (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 (심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Artis Zee Floor (심평원)",
+          "Artis zee multi-purpose (심평원)"
+        ],
+        "upcoming": []
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 5
       }
     },
     "강남차병원": {
@@ -5650,7 +6808,26 @@
         "test": "AI역량검사·전공필기 없음, 면접 후 온라인 인성검사 실시",
         "essay": "총 5문항 (각 최대 1,000자): 1) 성장과정, 2) 가치관·성격 장단점, 3) 지원동기·각오, 4) 업무상 강점, 5) 채용 인지 경로"
       },
-      "group_policy": "성광의료재단 차병원그룹 동일 시즌 내 복수 병원 중복지원 원칙적 불가"
+      "group_policy": "성광의료재단 차병원그룹 동일 시즌 내 복수 병원 중복지원 원칙적 불가",
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Pro.Pulse (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Lumina (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "ZEXIRA DREX-ZX80 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "동남권원자력의학원": {
       "summary": "공공의료기관으로 무기계약직은 초반에 야간 근무를 주로 담당하며 별도 자동 전환 없이 공개채용(필기·면접)을 거쳐야 정규직이 될 수 있습니다. 방사선종양학과 면접은 4:1 형식으로 전공 질문 없이 가치관과 인성 중심으로 진행됩니다.",
@@ -5698,7 +6875,37 @@
       "tips": [],
       "total_items": 6,
       "latest_date": "2026-11",
-      "beds": 254
+      "beds": 254,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 3,
+        "Angio": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance iCT SP (2대 · 심평원)",
+          "TSX-202A (심평원)"
+        ],
+        "MRI": [
+          "Ingenia Elition X (2대 · 심평원)",
+          "MAGNETOM Avanto (심평원)"
+        ],
+        "RT": [
+          "Elekta Infinity (2대 · 심평원)",
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "Symbia E (2대 · 심평원)",
+          "Biograph mCT Series Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "단국대학교병원": {
       "summary": "기간제 채용공고에 별도 명시가 없는 경우 정규직 전환은 기대하기 어렵습니다. 온라인 입사지원 시 첨부 서류는 PDF가 아닌 JPEG 형식만 업로드할 수 있어 사전 파일 변환이 필요합니다.",
@@ -5751,7 +6958,13 @@
         "NM": [
           "GE OMNI Legend 32 (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Artis Zee Biplane (2대 · 심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7M20 (심평원)",
+          "INNOVA 4100 (심평원)",
+          "Innova IGS 5 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -5769,6 +6982,13 @@
           "[2026] AI 알고리즘 탑재 차세대 디지털 PET-CT(OMNI Legend 32) 도입 및 충남 최초 권역정신응급의료센터 지정",
           "[2026] 심평원 제5차 환자경험평가 1등급(전국 상급종합병원 3위·대전충청권 1위) 달성 및 혁신형 미래의료연구센터 외상 AI 플랫폼 연구 추진"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 3,
+        "Angio": 6
       }
     },
     "부천세종병원": {
@@ -5850,7 +7070,10 @@
           "Philips Gyroscan Intera CV 1.5T"
         ],
         "RT": [],
-        "NM": [],
+        "NM": [
+          "Infinia (심평원)",
+          "NM 830 (심평원)"
+        ],
         "Angio": [
           "Philips AlluraClarity"
         ],
@@ -5868,6 +7091,12 @@
           "[2026] 혈관촬영실 5실→7실(40%) 확대 등 심장 진료 인프라 증설 및 57개 이상 기관 참여 '세종심혈관네트워크(SJ-CCN)' 고도화",
           "[2026] 국민건강보험공단 간호·간병통합서비스 성과평가 환자안전·교육 핵심 6개 부문 전 항목 만점 획득"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "NM": 2,
+        "Angio": 8
       }
     },
     "서울특별시 서울의료원": {
@@ -5911,7 +7140,40 @@
       ],
       "total_items": 5,
       "latest_date": "2026-10",
-      "beds": 655
+      "beds": 655,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 3,
+        "NM": 3,
+        "Angio": 5
+      },
+      "key_equipment": {
+        "CT": [
+          "CT SCANNER Aquilion ONE PRISM Edition MODEL TSX-306A (심평원)",
+          "Revolution Maxima (심평원)",
+          "SOMATOM Definition Edge (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
+        "MRI": [
+          "Achieva 3.0T (심평원)",
+          "MAGNETOM Vida (심평원)",
+          "SIGNA Architect (심평원)"
+        ],
+        "RT": [],
+        "NM": [
+          "BrightView XCT Imaging System (심평원)",
+          "GEMINI TF PET/CT Imaging System and accessories (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 (심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "성남시의료원": {
       "summary": "필기시험으로 전공시험 대신 NCS를 치르며, 정규직 6급 채용 및 경력직 우선 채용 이력이 있습니다.",
@@ -5942,7 +7204,29 @@
       ],
       "total_items": 3,
       "latest_date": "2026-07",
-      "beds": 299
+      "beds": 299,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition Edge (2대 · 심평원)",
+          "SOMATOM Force (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Essenza (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Artis zee PURE biplane (2대 · 심평원)",
+          "Cios Alpha (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "인천광역시의료원": {
       "summary": "인천광역시 지방의료원(공공의료기관) · 공무원 준용 호봉·안정적 근무환경",
@@ -5997,7 +7281,27 @@
       ],
       "total_items": 7,
       "latest_date": "2026-11",
-      "beds": 317
+      "beds": 317,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 2,
+        "Angio": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition Edge (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Lumina (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Azurion 7B20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "강원특별자치도 원주의료원": {
       "summary": "정규직은 통상근무 기반에 당직수당과 상여금이 별도 지급되며, 면접은 1분 자기소개와 인성 질문 중심으로 지원동기의 진정성이 핵심입니다.",
@@ -6041,7 +7345,26 @@
       ],
       "total_items": 5,
       "latest_date": "2026-05",
-      "beds": 279
+      "beds": 279,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "Ingenuity CT (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Azurion 7M20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "대구의료원": {
       "summary": "내·외부 면접관 4명이 참여하는 면접에서 병원 연혁·사업과 인성·응급대처 질문이 출제되며, 예비합격 유효기간은 1년으로 추가합격 사례가 있습니다.",
@@ -6079,7 +7402,26 @@
       ],
       "total_items": 4,
       "latest_date": "2026-06",
-      "beds": 433
+      "beds": 433,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition Edge (심평원)"
+        ],
+        "MRI": [
+          "1.5T Signa HDxt (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Azurion 7B20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "서울특별시 서남병원": {
       "summary": "서울시 운영 공공병원으로 평생직장으로 재직하기에는 무난하나, 대학병원 이직을 목표로 한다면 대학병원에서 직접 경력을 쌓는 편이 유리합니다.",
@@ -6100,7 +7442,23 @@
       "tips": [],
       "total_items": 1,
       "latest_date": "2026-07",
-      "beds": 297
+      "beds": 297,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance iCT SP (심평원)"
+        ],
+        "MRI": [
+          "Achieva 3.0T (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [],
+        "upcoming": []
+      }
     },
     "국립소방병원": {
       "summary": "신생 공공병원으로 개원 초기 처우와 복리가 확충 단계에 있으며, 서울대보라매병원 파견 인력이 시스템을 구축 중이고 경력 호봉 상한이 7호봉으로 상향 예정입니다.",
@@ -6154,6 +7512,19 @@
         "dorm": null,
         "pension": null,
         "perk": "상근 근무 기준 응급실 저녁 8시까지 1인 당직 후 익일 아침까지 병동 검사 콜당직 형태(응급실 24시간 확대 추진)"
+      },
+      "equipment_counts": {
+        "CT": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "Spectral CT 7500 (심평원)"
+        ],
+        "MRI": [],
+        "RT": [],
+        "NM": [],
+        "Angio": [],
+        "upcoming": []
       }
     },
     "경찰병원": {
@@ -6192,7 +7563,32 @@
       "tips": [],
       "total_items": 4,
       "latest_date": "2026-05",
-      "beds": 440
+      "beds": 440,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 3,
+        "NM": 3,
+        "Angio": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Force (심평원)",
+          "TOSHIBA SCANNER Aquilion ONE GENESIS EDITION MODEL TSX-305A (심평원)"
+        ],
+        "MRI": [
+          "Achieva 1.5T (2대 · 심평원)",
+          "Ingenia 3.0T CX (심평원)"
+        ],
+        "RT": [],
+        "NM": [
+          "Infinia (2대 · 심평원)",
+          "Biograph Vision 600 (심평원)"
+        ],
+        "Angio": [
+          "AXIOM ARTIS MP (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "대전보훈병원": {
       "summary": "초봉 4,000만~5,000만 원 미만 수준에 분위기가 좋은 편이며, 필기시험은 방사선이론 40문항과 한국사 20문항으로 구성됩니다.",
@@ -6236,7 +7632,29 @@
       ],
       "total_items": 5,
       "latest_date": "2026-09",
-      "beds": 380
+      "beds": 380,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 3,
+        "Angio": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Drive (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Skyra (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Sonialvision G4 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "인천보훈병원": {
       "summary": "급여가 높고 근무강도가 낮아 장기 재직하기 좋은 편이며, 블라인드 면접에서 고령 환자 응대·실수 대처·당직 가능 거리 등을 질문합니다.",
@@ -6269,7 +7687,23 @@
       "tips": [],
       "total_items": 3,
       "latest_date": "2026-03",
-      "beds": 137
+      "beds": 137,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "Revolution EVO (심평원)"
+        ],
+        "MRI": [
+          "SIGNA Pioneer (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [],
+        "upcoming": []
+      }
     },
     "부산보훈병원": {
       "summary": "초봉 4,000만~5,000만 원 이하 수준에 업무강도가 낮은 편이며, 필기는 방사선이론·응용 50문항과 한능검 1~3급 1% 가점으로 진행됩니다.",
@@ -6313,7 +7747,30 @@
       ],
       "total_items": 5,
       "latest_date": "2026-10",
-      "beds": 475
+      "beds": 475,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 3,
+        "Angio": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance iCT (심평원)",
+          "Brilliance iCT Elite (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Skyra (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "ARTIS icono ceiling (심평원)",
+          "Artis Zee Ceiling (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "근로복지공단 산재병원": {
       "summary": "공무원 임금테이블을 준용하며 국민연금 적용 및 당직 시 실수입이 증가하고, 면접에는 PT 면접과 엄격한 보안 검색이 포함됩니다.",
@@ -6371,7 +7828,27 @@
       "tips": [],
       "total_items": 2,
       "latest_date": "2026-07",
-      "beds": 583
+      "beds": 583,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition Edge (2대 · 심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Allura Xper FD20/15 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "지방의료원(공통)": {
       "summary": "실적과 검사 건수 압박이 적어 업무강도가 여유로운 편이며, 처우는 해당 지역 대학병원과 유사하되 연봉은 소폭 낮고 상위 기관 소속일수록 유리합니다.",
@@ -6444,7 +7921,40 @@
       "tips": [],
       "total_items": 5,
       "latest_date": "2026-12",
-      "beds": 1008
+      "beds": 1008,
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 4,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 5
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(100KW) (심평원)",
+          "SOMATOM Definition Edge (심평원)",
+          "SOMATOM Drive (심평원)",
+          "SOMATOM X.cite (심평원)",
+          "SOMATOM go.Sim (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Lumina (2대 · 심평원)",
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "Biograph Horizon (심평원)",
+          "Symbia E (심평원)"
+        ],
+        "Angio": [
+          "Artis Zee Ceiling (4대 · 심평원)",
+          "Artis Zee Biplane (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "보령아산병원": {
       "summary": "채용 공고가 드문 편이며, 계약직 공고에 정규직 전환 가능이 명시된 경우 사실상 정규직 자리로 보는 인식이 있습니다.",
@@ -6487,7 +7997,23 @@
       "tips": [],
       "total_items": 5,
       "latest_date": "2026-02",
-      "beds": 229
+      "beds": 229,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(80kW) (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Avanto (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [],
+        "upcoming": []
+      }
     },
     "정읍아산병원": {
       "summary": "면접에서 자기소개와 함께 출근 가능 시기, 이전 직장 장점, 장비 활용 경험 등 실무 중심 질문이 출제됩니다.",
@@ -6508,7 +8034,23 @@
       "tips": [],
       "total_items": 1,
       "latest_date": "2025-12",
-      "beds": 286
+      "beds": 286,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(80kW) (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [],
+        "upcoming": []
+      }
     },
     "포항세명기독병원": {
       "summary": "포항 지역에서 급여와 수당이 높은 편으로 꼽히며, 연장근무와 조기출근이 잦아 실수령액이 높은 편입니다.",
@@ -6545,7 +8087,45 @@
       "tips": [],
       "total_items": 4,
       "latest_date": "2026-08",
-      "beds": 734
+      "beds": 734,
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 2,
+        "NM": 2,
+        "Angio": 4
+      },
+      "key_equipment": {
+        "CT": [
+          "CT SCANNER Aquilion PRIME SP MODEL TSX-303B (2대 · 심평원)",
+          "CT SCANNER Aquilion Lightning MODEL TSX-035A (심평원)",
+          "CT SCANNER Aquilion ONE VISION EDITION MODEL TSX-301C (심평원)",
+          "SOMATOM go.Sim (심평원)",
+          "TOSHIBA SCANNER Aquilion ONE GENESIS EDITION MODEL TSX-305A (심평원)",
+          "TOSHIBA SCANNER Aquilion PRIME MODEL TSX-303A (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Vida (2대 · 심평원)",
+          "1.5T Signa HDxt (심평원)",
+          "Ingenia 3.0T (심평원)",
+          "MAGNETOM Lumina (심평원)"
+        ],
+        "RT": [
+          "TrueBeam (심평원)",
+          "VitalBeam (심평원)"
+        ],
+        "NM": [
+          "Biograph mCT Series Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 (심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "Azurion 7B20 (심평원)",
+          "INFX-8000C (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "포항성모병원": {
       "summary": "포항 지역에서 급여가 높은 편이며 연장근무와 조기출근이 많아 실수령액이 높은 편으로 알려져 있습니다.",
@@ -6577,7 +8157,39 @@
       "tips": [],
       "total_items": 3,
       "latest_date": "2026-08",
-      "beds": 500
+      "beds": 500,
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 1,
+        "Angio": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Confidence (심평원)",
+          "SOMATOM Definition AS(100kW) (심평원)",
+          "SOMATOM Definition AS(80kW) (심평원)",
+          "SOMATOM Drive (심평원)",
+          "SOMATOM Force (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Skyra (심평원)",
+          "MAGNETOM Verio (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [
+          "VitalBeam (심평원)"
+        ],
+        "NM": [
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD10 (심평원)",
+          "Azurion 7B20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "에스포항병원": {
       "summary": "포항 지역 내에서 보너스와 당직비가 높아 급여 수준이 센 편으로 언급되는 병원입니다.",
@@ -6603,6 +8215,28 @@
         "dorm": "교대근무자·타지 출신 기숙사 무료 제공",
         "pension": null,
         "perk": "직원 식사 3식 무료 제공, 자녀 학자금 및 초등 자녀 공부방 운영"
+      },
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance iCT (심평원)",
+          "Brilliance™ CT 64-slice (심평원)"
+        ],
+        "MRI": [
+          "Achieva 1.5T (심평원)",
+          "Ingenia 3.0T CX (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Artis Q Biplane (2대 · 심평원)",
+          "Allura Xper FD20/10 model AlluraClarity (심평원)"
+        ],
+        "upcoming": []
       }
     },
     "안양샘병원": {
@@ -6640,7 +8274,35 @@
       "tips": [],
       "total_items": 4,
       "latest_date": "2026-06",
-      "beds": 340
+      "beds": 340,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 1,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance CT 64-slice (심평원)",
+          "Brilliance iCT Elite (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)"
+        ],
+        "RT": [
+          "Elekta Synergy (심평원)"
+        ],
+        "NM": [
+          "Discovery STE PET/CT Imaging System (심평원)",
+          "FORTE™ Gamma Camera System (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20/20 (심평원)",
+          "Artis Q Ceiling (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "동국대학교 일산병원": {
       "summary": "신경외과에서 뇌종양 방사선치료 장비인 ZAP-X 담당 방사선사를 채용합니다.",
@@ -6661,7 +8323,43 @@
       "tips": [],
       "total_items": 1,
       "latest_date": "2026-06",
-      "beds": 652
+      "beds": 652,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 3,
+        "Angio": 4
+      },
+      "key_equipment": {
+        "CT": [
+          "Revolution EVO (심평원)",
+          "SOMATOM Definition AS(80kW) (심평원)",
+          "SOMATOM X.ceed (심평원)",
+          "Somatom Definition AS(100kW) (심평원)"
+        ],
+        "MRI": [
+          "Ingenia Elition X (심평원)",
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)",
+          "Versa HD (심평원)",
+          "ZAP-X (심평원)"
+        ],
+        "NM": [
+          "FORTE™ Gamma Camera System (2대 · 심평원)",
+          "Discovery MI Gen2 (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Ceiling (심평원)",
+          "Artis one (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "부산 온종합병원": {
       "summary": "급여가 최저임금 수준이고 근무 여건에 대한 평판이 좋지 않으나, 규모가 커서 실무를 배우기에는 나쁘지 않으며 영상 입사 후 엔지오 배치 가능성이 있습니다.",
@@ -6693,7 +8391,37 @@
       "tips": [],
       "total_items": 3,
       "latest_date": "2026-10",
-      "beds": 700
+      "beds": 700,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 1,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "Brilliance™ CT Big Bore (심평원)",
+          "Revolution EVO (심평원)",
+          "TOSHIBA SCANNER Alexion MODEL TSX-032A (심평원)",
+          "TOSHIBA SCANNER Aquilion PRIME MODEL TSX-303A (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Avanto (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "uMI 550 (심평원)"
+        ],
+        "Angio": [
+          "Azurion 5M20 (2대 · 심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "좋은삼선병원": {
       "summary": "혈관조영실 경력직 채용에서 고연차 경력을 요구하는 공고가 올라온 바 있습니다.",
@@ -6714,7 +8442,30 @@
       "tips": [],
       "total_items": 1,
       "latest_date": "2026-01",
-      "beds": 407
+      "beds": 407,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "Optima CT 660 (심평원)",
+          "SOMATOM Definition AS(100kW) (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Lumina (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Artis Zee Biplane (심평원)",
+          "Trinias (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "대자인병원": {
       "summary": "전주 지역에서는 근무할 만한 편이나 월급이 월 200만 원 초중반대로 적고, 나이·경력·업무 능력을 깐깐하게 보는 병원입니다.",
@@ -6741,7 +8492,36 @@
       "tips": [],
       "total_items": 2,
       "latest_date": "2026-08",
-      "beds": 537
+      "beds": 537,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 3,
+        "NM": 2,
+        "Angio": 4
+      },
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(100kW) (2대 · 심평원)",
+          "SOMATOM go.Top (심평원)"
+        ],
+        "MRI": [
+          "1.5T Signa HDxt Magnetic Resonance Systems (심평원)",
+          "MAGNETOM Lumina (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [],
+        "NM": [
+          "Discovery MI Gen2 (심평원)",
+          "E.CAM (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 (심평원)",
+          "Artis Q Biplane (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "INFX-8000V (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "천안충무병원": {
       "summary": "방사선종양학과 현직자 기준 세후 월 300만 원 초반이며 2개월 수습기간이 있고, 실무를 배우기 좋다는 평이 있습니다.",
@@ -6768,7 +8548,32 @@
       "tips": [],
       "total_items": 2,
       "latest_date": "2026-02",
-      "beds": 373
+      "beds": 373,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "NM": 1,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "Ingenuity CT (2대 · 심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)",
+          "Ingenia 3.0T CX (심평원)"
+        ],
+        "RT": [],
+        "NM": [
+          "GEMINI TF PET/CT Imaging System and accessories (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 (심평원)",
+          "Allura Xper FD20/15 model AlluraClarity (심평원)",
+          "Artis Zee Biplane (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "KMI 한국의학연구소": {
       "summary": "정규직 진입 장벽은 매우 높으나 연봉과 업무 강도 대비 처우가 우수하며, 계약직은 연 4,300만~4,400만 원 수준이고 토요일 매주 근무가 있습니다.",
@@ -6925,8 +8730,20 @@
           "배리안 TrueBeam",
           "아큐레이 TomoTherapy"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "Biograph Vision 600 (심평원)",
+          "Biograph mCT Series Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)",
+          "Symbia E (심평원)",
+          "Symbia Intevo 16 (심평원)",
+          "Symbia T16 (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7M12 (3대 · 심평원)",
+          "Allura Xper FD20/20 (심평원)",
+          "INFX-8000V (심평원)",
+          "Innova IGS 540 (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -6950,7 +8767,14 @@
         "test": "AI역량검사 (서류전형 단계 실시, 필기시험 없음)",
         "essay": "연세의료원 공통 6문항 (200~400자 단문형)"
       },
-      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한"
+      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한",
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 4,
+        "RT": 3,
+        "NM": 5,
+        "Angio": 7
+      }
     },
     "경희대학교병원": {
       "summary": "경희의료원 정규직 채용 시 합격 및 불합격 여부는 일괄적으로 안내된다.",
@@ -6986,8 +8810,20 @@
           "아큐레이 TomoTherapy",
           "엘렉타 Gamma Knife"
         ],
-        "NM": [],
-        "Angio": [],
+        "NM": [
+          "E.CAM (심평원)",
+          "GEMINI TF PET/CT Imaging System and accessories (심평원)",
+          "NM 830 (심평원)",
+          "Symbia E (심평원)"
+        ],
+        "Angio": [
+          "ALLURA XPER FD 20 (심평원)",
+          "Allura Xper FD10/10 model AlluraClarity (심평원)",
+          "Allura Xper FD20/10 (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -7009,7 +8845,14 @@
         "test": "전공 필기시험 없음, 서류 후 인성검사/AI역검(시즌별 상이) 및 면접 진행",
         "essay": "각 500자 내외: 성장과정, 성격·생활신조, 세부경력(실습·동아리·봉사), 지원동기·포부, 바람직한 의료기사/전문가상"
       },
-      "group_policy": "경희대학교병원(경희의료원)과 강동경희대학교병원은 법인 및 인사시스템이 분리되어 중복지원 가능"
+      "group_policy": "경희대학교병원(경희의료원)과 강동경희대학교병원은 법인 및 인사시스템이 분리되어 중복지원 가능",
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 4,
+        "Angio": 6
+      }
     },
     "인제대학교 상계백병원": {
       "summary": "산부인과 초음파 계약직은 방사선사가 직접 프로브를 잡고 초음파 검사를 시행한다.",
@@ -7037,7 +8880,38 @@
         "test": "필기시험 없음, 온라인 잡다(JOBDA) AI역량검사 필수 응시",
         "essay": null
       },
-      "group_policy": "백중앙의료원 동일 재단 내 산하 병원 간 중복지원 엄격 금지 (1개 병원만 지원 가능)"
+      "group_policy": "백중앙의료원 동일 재단 내 산하 병원 간 중복지원 엄격 금지 (1개 병원만 지원 가능)",
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 3
+      },
+      "key_equipment": {
+        "CT": [
+          "Revolution CT (심평원)",
+          "Somatom Sensation Open (심평원)",
+          "TOSHIBA SCANNER Aquilion ONE MODEL TSX-301A (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Skyra (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)"
+        ],
+        "NM": [
+          "Discovery PET/CT 710 (심평원)",
+          "Symbia Evo Excel (심평원)"
+        ],
+        "Angio": [
+          "Artis Zee Biplane (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Azurion 7M20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "일산차병원": {
       "summary": "고양 명지병원보다 급여 수준이 높은 편으로 알려져 있으며, 정형외과(OS)가 없어 일반촬영 업무 부담이 상대적으로 적다.",
@@ -7071,7 +8945,35 @@
         "test": "AI역량검사·전공필기 없음, 면접 후 온라인 인성검사 실시",
         "essay": "총 5문항 (각 최대 600자): 1) 성장과정, 2) 가치관·성격 장단점, 3) 지원동기·각오, 4) 업무상 강점, 5) 채용 인지 경로"
       },
-      "group_policy": "성광의료재단 차병원그룹 동일 시즌 내 복수 병원 중복지원 원칙적 불가"
+      "group_policy": "성광의료재단 차병원그룹 동일 시즌 내 복수 병원 중복지원 원칙적 불가",
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 1,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 1
+      },
+      "key_equipment": {
+        "CT": [
+          "CT SCANNER Aquilion Lightning 160 MODEL TSX-036A (2대 · 심평원)",
+          "Revolution Apex Elite (심평원)",
+          "Revolution EVO (심평원)"
+        ],
+        "MRI": [
+          "Discovery MR750w 3.0T (심평원)"
+        ],
+        "RT": [
+          "VitalBeam (심평원)"
+        ],
+        "NM": [
+          "Discovery MI Digital Ready (심평원)",
+          "NM/CT 870 DR (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7B20 (심평원)"
+        ],
+        "upcoming": []
+      }
     },
     "경북대학교치과병원": {
       "summary": "행정직 2명과 교수 2명이 참여하는 면접에서 단점, 임신 가능 환자의 파노라마 검사 상황극, CT 경력 중 위험했던 순간 등을 질문한다.",
@@ -7148,7 +9050,14 @@
         "NM": [
           "Siemens Biograph TruePoint (PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Azurion 7M12 (3대 · 심평원)",
+          "Azurion 7B20 (2대 · 심평원)",
+          "Artis Q Ceiling (심평원)",
+          "BV Pulsera (심평원)",
+          "INFX-8000V (심평원)",
+          "Ultimax-i DREX-UI80 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -7171,7 +9080,14 @@
         "test": "자체 온라인 인적성·직무능력검사 실시",
         "essay": null
       },
-      "group_policy": "원주연세의료원 소속 독립 채용으로 신촌·강남·용인 세브란스병원과 별개 지원 가능 (동일 원주연세의료원 내 중복지원 제한 여부 확인 필요)"
+      "group_policy": "원주연세의료원 소속 독립 채용으로 신촌·강남·용인 세브란스병원과 별개 지원 가능 (동일 원주연세의료원 내 중복지원 제한 여부 확인 필요)",
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 4,
+        "RT": 4,
+        "NM": 4,
+        "Angio": 9
+      }
     },
     "화순전남대학교병원": {
       "tier": "상급종합",
@@ -7210,7 +9126,10 @@
           "GE Discovery 600 Elite (PET-CT)",
           "GE Discovery STE (PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Allura Xper FD20 model AlluraClarity (심평원)",
+          "Artis Q Ceiling (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -7231,7 +9150,14 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "전남대학교병원 본원과 통합 공고·연계 운영으로 동시 복수지원 제한"
+      "group_policy": "전남대학교병원 본원과 통합 공고·연계 운영으로 동시 복수지원 제한",
+      "equipment_counts": {
+        "CT": 7,
+        "MRI": 5,
+        "RT": 8,
+        "NM": 4,
+        "Angio": 2
+      }
     },
     "조선대학교병원": {
       "tier": "상급종합",
@@ -7262,7 +9188,12 @@
         "NM": [
           "GE Discovery MI DR (디지털 PET-CT)"
         ],
-        "Angio": [],
+        "Angio": [
+          "Artis Q Ceiling (심평원)",
+          "Artis Zee Biplane (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Sonialvision G4 (심평원)"
+        ],
         "upcoming": []
       },
       "core_values": {
@@ -7277,6 +9208,13 @@
           "[2025] 광주·전남 최초 3차원 자동유방초음파(invenia ABUS 2.0) 및 흉부 CT·뇌졸중·MRI 가속화 AI 진단 솔루션 임상 전면 도입",
           "[2026] 116억 원 규모 웰에이징 AI스타펠로우십 협력기관 참여 및 조선대-조선간호대 통합 연계 새병원 스마트 의료 생태계 구축 추진"
         ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 3,
+        "NM": 4,
+        "Angio": 4
       }
     }
   },

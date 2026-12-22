@@ -1,4 +1,6 @@
-# Local secrets, private chat intel & logs (never commit to Public Git!)
+# Local secrets, large HIRA CSVs, private chat intel & logs (never commit to Public Git!)
+data/hira_equipment.csv
+data/*.csv
 data/secrets.json
 data/hospital_intel.json
 data/.tracker.lock
@@ -9,3 +11,8 @@ __pycache__/
 .DS_Store
 방사선사 채용 트래커.app/
 assets/
+
+# Large HIRA CSV & Private Chat Spec Data
+data/spec_aggregates.json
+data/bezzang_spec_master.md
+data/spec_candidates_blocks.txt
