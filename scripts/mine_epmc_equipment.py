@@ -296,10 +296,11 @@ def main() -> None:
         intel["stats"]["equipment_count"] = sum(
             1 for d in hmap.values() if d.get("key_equipment") and any(d["key_equipment"].values())
         )
+        from sanitize_public_intel import write_public_intel
         out_raw = json.dumps(intel, ensure_ascii=False, indent=2)
         INTEL_DATA_PATH.write_text(out_raw, encoding="utf-8")
-        INTEL_DOCS_PATH.write_text(out_raw, encoding="utf-8")
-        print(f"Merged +{added_total} new EPMC-verified models into hospital_intel.json!")
+        write_public_intel(intel, INTEL_DOCS_PATH)
+        print(f"Merged +{added_total} new EPMC-verified models into data/ and sanitized docs/hospital_intel.json!")
 
 
 if __name__ == "__main__":

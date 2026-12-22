@@ -610,8 +610,9 @@
   .switch:checked{background:var(--accent)}
   .switch:checked::after{transform:translateX(17px)}
 
-  .seg{display:inline-flex;padding:3px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line)}
-  .seg button{border:none;background:transparent;color:var(--muted);height:28px;padding:0 12px;border-radius:6px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .12s}
+  .seg{display:inline-flex;padding:3px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{border:none;background:transparent;color:var(--muted);height:28px;padding:0 12px;border-radius:6px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;transition:all .12s}
   .seg button svg{width:13px;height:13px}
   .seg button:hover{color:var(--ink)}
   .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:650;box-shadow:var(--shadow-sm)}
@@ -875,11 +876,47 @@
     font-size:12px;font-weight:500;color:var(--muted);margin-top:4px;
     font-variant-numeric:tabular-nums;
   }
-  .sim-canvas-wrap{
-    position:relative;width:100%;height:208px;border-radius:10px;
-    background:var(--surface-subtle);border:1px solid var(--line);
+  .sim-bar-box{
+    border-radius:10px;background:var(--surface-subtle);border:1px solid var(--line);
+    padding:14px 16px 12px;display:flex;flex-direction:column;gap:12px;
   }
-  #simCanvas{display:block;width:100%;height:100%}
+  .sim-cmp-row{display:flex;flex-direction:column;gap:5px}
+  .sim-cmp-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px}
+  .sim-cmp-lbl{font-weight:700;color:var(--ink-2)}
+  .sim-cmp-val{font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .sim-cmp-track{
+    position:relative;height:14px;border-radius:7px;background:var(--surface-2);
+    border:1px solid var(--line);overflow:visible;
+  }
+  .sim-cmp-fill{
+    position:absolute;top:0;bottom:0;left:0;border-radius:6px;
+    background:var(--accent);transition:width .36s cubic-bezier(.22,1,.36,1), background .2s;
+  }
+  .sim-cmp-fill.is-ok{background:var(--ok)}
+  .sim-cmp-fill.is-amb{background:var(--amber)}
+  .sim-cmp-fill.is-low{background:var(--warn)}
+  .sim-cmp-fill.is-cut{background:var(--muted);opacity:.55}
+  .sim-cmp-gain{
+    position:absolute;top:0;bottom:0;border-radius:0 6px 6px 0;
+    background:var(--ok);opacity:.42;transition:left .36s cubic-bezier(.22,1,.36,1), width .36s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+  }
+  .sim-cmp-cutpin{
+    position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);opacity:.65;
+    border-radius:2px;pointer-events:none;transition:left .36s cubic-bezier(.22,1,.36,1);
+  }
+  .sim-cmp-cutpin::after{
+    content:"컷";position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+    font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;
+  }
+  .sim-cmp-scale{
+    display:flex;justify-content:space-between;font-size:10px;color:var(--faint);
+    font-variant-numeric:tabular-nums;margin-top:-4px;
+  }
+  .sim-cmp-warn{
+    font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-soft);
+    border-radius:8px;padding:8px 10px;
+  }
   .sim-hud-foot{
     display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
     margin-top:10px;
@@ -907,21 +944,31 @@
     .sim-check-wrap{height:38px}
     .sim-kpi-grid{grid-template-columns:repeat(2,1fr)}
     .sim-stage-inner{padding:12px 12px 11px}
-    .sim-canvas-wrap{height:188px}
-    .sim-hud-prob{font-size:26px}
+    .sim-bar-box{padding:12px 12px 10px}
+    .sim-hud-prob{font-size:25px}
     .sim-focus-sel{font-size:14px;max-width:210px}
     .sim-roi-grid{grid-template-columns:1fr}
     .sim-row{padding:11px 12px;gap:8px}
     .sim-right{min-width:92px}
     .sim-prob{font-size:17px}
+    .intel-banner{padding:10px 12px;gap:8px}
+    .intel-banner .seg,#altModeSeg{display:flex;width:100%}
+    .intel-banner .seg button,#altModeSeg button{flex:1 0 auto;justify-content:center;padding:0 7px;height:30px;font-size:11.5px;gap:3px;white-space:nowrap}
     .alt-dir-row{flex-direction:column;gap:5px}
     .alt-dir-cat{flex:none;padding-top:0}
     .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
     .alt-grid{grid-template-columns:1fr}
     .brand-sub,.tg-desc{display:none}
-    .strip,.strip.static-mode{grid-template-columns:repeat(2,1fr)}
-    .strip-cell:nth-child(2){border-right:none}
-    .strip-cell:nth-child(1),.strip-cell:nth-child(2){border-bottom:1px solid var(--line)}
+    .strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+    .strip.static-mode{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .strip-cell{padding:9px 7px}
+    .strip-cell.clickable::after{display:none}
+    .strip-head{gap:4px;margin-bottom:4px}
+    .kpi-icon{width:18px;height:18px;border-radius:5px}
+    .kpi-icon svg{width:10px;height:10px}
+    .strip-label{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:4px}
+    .strip-val{font-size:16px}
+    .strip-sub{font-size:10px;margin-top:2px}
     .table-shell{border:none;background:transparent;box-shadow:none}
     table,thead,tbody,tr,th,td{display:block;width:100%}
     thead{display:none}
@@ -975,51 +1022,50 @@
 </nav>
 
 <main class="wrap">
-  <div class="strip" id="kpiStrip">
-    <div class="strip-cell primary">
-      <div class="strip-head">
-        <span class="kpi-icon accent">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-        </span>
-        <div class="strip-label">접수 중 공고</div>
-      </div>
-      <div class="strip-val" id="sOpen">-</div>
-      <div class="strip-sub" id="sOpenSub">내 설정 범위 기준</div>
-    </div>
-    <div class="strip-cell" id="cHealth">
-      <div class="strip-head">
-        <span class="kpi-icon ok" id="iHealth">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </span>
-        <div class="strip-label"><span class="dot ok" id="dHealth"></span>공고 수집 대상</div>
-      </div>
-      <div class="strip-val" id="sHealth">-</div>
-      <div class="strip-sub" id="sHealthSub">최근 확인 대기</div>
-    </div>
-    <div class="strip-cell clickable" id="cStar" title="관심 공고만 모아보기">
-      <div class="strip-head">
-        <span class="kpi-icon amber" id="iStar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </span>
-        <div class="strip-label">관심 · 지원 현황</div>
-      </div>
-      <div class="strip-val" id="sStar">0건</div>
-      <div class="strip-sub" id="sStarSub">공고에 별표해 마감 D-1 알림</div>
-    </div>
-    <div class="strip-cell clickable local-only" id="cTg" title="설정에서 텔레그램 알림 연동">
-      <div class="strip-head">
-        <span class="kpi-icon" id="iTg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        </span>
-        <div class="strip-label"><span class="dot muted" id="dTg"></span>텔레그램 알림</div>
-      </div>
-      <div class="strip-val" id="sTg">-</div>
-      <div class="strip-sub" id="sTgSub">설정에서 연동</div>
-    </div>
-  </div>
-
   <!-- TAB 1: JOBS -->
   <section id="pJobs">
+    <div class="strip" id="kpiStrip">
+      <div class="strip-cell primary">
+        <div class="strip-head">
+          <span class="kpi-icon accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </span>
+          <div class="strip-label">접수 중 공고</div>
+        </div>
+        <div class="strip-val" id="sOpen">-</div>
+        <div class="strip-sub" id="sOpenSub">내 설정 범위 기준</div>
+      </div>
+      <div class="strip-cell" id="cHealth">
+        <div class="strip-head">
+          <span class="kpi-icon ok" id="iHealth">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <div class="strip-label"><span class="dot ok" id="dHealth"></span>공고 수집 대상</div>
+        </div>
+        <div class="strip-val" id="sHealth">-</div>
+        <div class="strip-sub" id="sHealthSub">최근 확인 대기</div>
+      </div>
+      <div class="strip-cell clickable" id="cStar" title="관심 공고만 모아보기">
+        <div class="strip-head">
+          <span class="kpi-icon amber" id="iStar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <div class="strip-label">관심 · 지원 현황</div>
+        </div>
+        <div class="strip-val" id="sStar">0건</div>
+        <div class="strip-sub" id="sStarSub">공고에 별표해 마감 D-1 알림</div>
+      </div>
+      <div class="strip-cell clickable local-only" id="cTg" title="설정에서 텔레그램 알림 연동">
+        <div class="strip-head">
+          <span class="kpi-icon" id="iTg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+          <div class="strip-label"><span class="dot muted" id="dTg"></span>텔레그램 알림</div>
+        </div>
+        <div class="strip-val" id="sTg">-</div>
+        <div class="strip-sub" id="sTgSub">설정에서 연동</div>
+      </div>
+    </div>
     <div class="chips" id="deptChips"></div>
     <div class="controls">
       <div class="search-wrap">
@@ -1075,9 +1121,9 @@
   <section id="pAlt" hidden>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <div class="seg" role="group" aria-label="공공·타직종 보기 전환" id="altModeSeg">
-        <button type="button" data-amode="guide" aria-pressed="true">진출 분야 백과 <span id="altGuideCnt"></span></button>
-        <button type="button" data-amode="jobs" aria-pressed="false">실시간 타직종 공고 <span id="altJobsCnt"></span></button>
-        <button type="button" data-amode="portals" aria-pressed="false">공식 사이트 모음</button>
+        <button type="button" data-amode="guide" aria-pressed="true">진출 백과 <span id="altGuideCnt"></span></button>
+        <button type="button" data-amode="jobs" aria-pressed="false">타직종 공고 <span id="altJobsCnt"></span></button>
+        <button type="button" data-amode="portals" aria-pressed="false">공식 사이트</button>
       </div>
       <span style="font-size:12px;color:var(--faint)" id="altMetaNote">RI 미취득 상태에서도 바로 도전 가능한 비병원·공공·기업 16대 트랙</span>
     </div>
@@ -1154,11 +1200,11 @@
   <!-- TAB 2.5: HOSPITAL INTEL (BOTH MAC APP & MOBILE WEB) -->
   <section id="pIntel" hidden>
     <div class="intel-banner">
-      <div><strong>병원 인텔 DB (<span id="intelTotalCount">109</span>개 병원 · 장비·핵심가치·지원규정·현직후기 통합)</strong></div>
+      <div><strong id="intelBannerTitle">병원 인텔 DB (<span id="intelTotalCount">109</span>개 병원 · 심평원 장비·핵심가치·지원규정 공식 정보)</strong></div>
       <div class="seg" role="group" id="intelModeSeg">
-        <button type="button" data-imode="hosp" aria-pressed="true">병원별 인텔</button>
-        <button type="button" data-imode="future" aria-pressed="false">2027~29 신설·TO</button>
-        <button type="button" data-imode="general" aria-pressed="false">공통 취준 가이드</button>
+        <button type="button" data-imode="hosp" aria-pressed="true">병원별 정보</button>
+        <button type="button" data-imode="future" aria-pressed="false" id="btnIntelFuture">신설·TO</button>
+        <button type="button" data-imode="general" aria-pressed="false" id="btnIntelGen">취준 가이드</button>
       </div>
     </div>
 
@@ -1166,7 +1212,7 @@
       <div class="controls">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="iq" placeholder="병원명, 연봉, 면접 질문, 스펙 키워드 검색">
+          <input type="search" id="iq" placeholder="병원명, 장비(CT·MRI·양성자), 핵심가치, 지원규정 검색">
         </div>
         <select id="ifTier">
           <option value="">전체 등급</option>
@@ -1289,8 +1335,29 @@
             <div class="sim-hud-iter" id="simHudIter">내 위치 · 컷라인 비교</div>
           </div>
         </div>
-        <div class="sim-canvas-wrap">
-          <canvas id="simCanvas"></canvas>
+        <div class="sim-bar-box" id="simBarBox">
+          <div class="sim-cmp-row">
+            <div class="sim-cmp-head">
+              <span class="sim-cmp-lbl">내 점수</span>
+              <span class="sim-cmp-val" id="simMyScoreVal">-</span>
+            </div>
+            <div class="sim-cmp-track">
+              <div class="sim-cmp-fill" id="simMyBar" style="width:0%"></div>
+              <div class="sim-cmp-gain" id="simGainBar" style="left:0%;width:0%"></div>
+              <div class="sim-cmp-cutpin" id="simCutPin" style="left:50%"></div>
+            </div>
+          </div>
+          <div class="sim-cmp-row">
+            <div class="sim-cmp-head">
+              <span class="sim-cmp-lbl">서류 컷</span>
+              <span class="sim-cmp-val" id="simCutScoreVal">-</span>
+            </div>
+            <div class="sim-cmp-track">
+              <div class="sim-cmp-fill is-cut" id="simCutBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="sim-cmp-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          <div class="sim-cmp-warn" id="simCutWarn" hidden></div>
         </div>
         <div class="sim-hud-foot">
           <div class="sim-whatif-pills" id="simWifPills">
@@ -1658,7 +1725,7 @@
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot">
-      <span id="sheetFootNote" style="font-size:11.5px;color:var(--faint)">채팅방 익명 수집 · 참고용 정보</span>
+      <span id="sheetFootNote" style="font-size:11.5px;color:var(--faint)">공식 공개 정보 · 참고용</span>
       <div id="sheetFootActs"></div>
     </div>
   </div>
@@ -1826,16 +1893,27 @@ function openIntelSheet(orgName, initialCat=""){
   $("intelModal").hidden = false;
 }
 
+function officialIntelCount(h){
+  if (!h) return 0;
+  let c = 0;
+  if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) c++;
+  if (h.equipment_counts && Object.values(h.equipment_counts).some(v => v > 0)) c++;
+  if (h.core_values && (h.core_values.mission || (h.core_values.issues||[]).length)) c++;
+  if (h.apply_meta || h.group_policy) c++;
+  return c;
+}
+
 function renderIntelSheet(){
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
   const h = found.data;
   const tm = tierMeta(h.tier);
+  const chatCnt = h.total_items || 0;
   $("sheetTitle").textContent = found.name;
   $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
     (h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : "") +
     (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
-    `<span style="font-size:12px;color:var(--faint)">총 ${h.total_items||0}건 · 최신 ${esc(h.latest_date||"-")}</span>`;
+    (chatCnt > 0 ? `<span style="font-size:12px;color:var(--faint)">총 ${chatCnt}건 · 최신 ${esc(h.latest_date||"-")}</span>` : `<span style="font-size:12px;color:var(--faint)">공식 공개 정보</span>`);
 
   const hasEq = !!(h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length));
   const hasCv = !!(h.core_values && (h.core_values.mission || (h.core_values.issues||[]).length));
@@ -1917,7 +1995,9 @@ function renderIntelSheet(){
 
   const hospMeta = (APP.docs.hospitals || []).find(x => normOrgKey(x.name) === normOrgKey(found.name));
   const openCnt = (APP.docs.jobs || []).filter(j => dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)).length;
-  $("sheetFootNote").textContent = "공식 웹 팩트(장비·가치·규정) + 채팅방 익명 후기 통합";
+  $("sheetFootNote").textContent = (h.total_items || 0) > 0
+    ? "공식 공개 정보(장비·가치·규정) + 로컬 참고 데이터"
+    : "공식 공개 정보 (심평원 장비 · 논문 · 병원 공식 공고·핵심가치)";
   $("sheetFootActs").innerHTML =
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
     (hospMeta?.site ? `<a class="btn sm" style="text-decoration:none" href="${esc(hospMeta.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
@@ -1936,6 +2016,15 @@ function renderIntelSheet(){
 function renderIntelTab(){
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
+  const hasFuture = (APP.intel?.future_to || []).length > 0;
+  const hasGeneral = (APP.intel?.general || []).length > 0;
+  const hasChatCats = Object.values(hmap).some(h => (h.total_items || 0) > 0);
+  if ($("btnIntelFuture")) $("btnIntelFuture").hidden = !hasFuture;
+  if ($("btnIntelGen")) $("btnIntelGen").hidden = !hasGeneral;
+  if ($("intelModeSeg")) $("intelModeSeg").hidden = !hasFuture && !hasGeneral;
+  if ($("ifCat")) $("ifCat").hidden = !hasChatCats;
+  if ((INTEL_MODE === "future" && !hasFuture) || (INTEL_MODE === "general" && !hasGeneral)) INTEL_MODE = "hosp";
+
   $("bIntel").textContent = totalHosps;
   if ($("intelTotalCount")) $("intelTotalCount").textContent = totalHosps;
 
@@ -1960,26 +2049,29 @@ function renderIntelTab(){
       }
       return true;
     });
-    list.sort((a,b) => (tierOrder(a.tier) - tierOrder(b.tier)) || ((b.total_items||0) - (a.total_items||0)));
+    list.sort((a,b) => (tierOrder(a.tier) - tierOrder(b.tier)) || ((b.total_items||officialIntelCount(b)) - (a.total_items||officialIntelCount(a))) || ((b.beds||0) - (a.beds||0)));
     $("intelGrid").innerHTML = list.map(h => {
       const tm = tierMeta(h.tier);
       const extraBadges = [];
       if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) extraBadges.push('<span class="icat-tag" style="color:var(--accent);border-color:var(--accent-line)">장비</span>');
       if (h.core_values?.mission) extraBadges.push('<span class="icat-tag" style="color:var(--ok);border-color:var(--ok-line)">핵심가치</span>');
+      if (h.apply_meta) extraBadges.push('<span class="icat-tag">지원요건</span>');
       if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
       if (h.infra?.dorm || h.infra?.pension) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
       const tags = extraBadges.join("") + INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("");
+      const pillTxt = (h.total_items || 0) > 0 ? `인텔 ${h.total_items}` : "공식정보";
+      const subSummary = h.summary || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 심평원 장비·핵심가치·지원규정을 확인하세요.");
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
           <h3>${esc(h.name)}</h3>
-          <span class="intel-pill">인텔 ${h.total_items}</span>
+          <span class="intel-pill">${pillTxt}</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
           ${h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : ""}
-          <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")} · 최신 ${esc(h.latest_date||"-")}</span>
+          <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")}${h.latest_date ? ` · 최신 ${esc(h.latest_date)}` : ""}</span>
         </div>
-        <p class="icard-sum">${esc(h.summary || "클릭하여 연봉·면접·장비·핵심가치를 확인하세요.")}</p>
+        <p class="icard-sum">${esc(subSummary)}</p>
         <div class="icard-tags">${tags}</div>
       </div>`;
     }).join("");
@@ -2261,7 +2353,7 @@ function renderJobs(){
       ? `<span class="bed-pill">병상수 ${Number(bedsNum).toLocaleString()}개</span>`
       : "";
     const intelPill = intelMatch
-      ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="채팅방 연봉·면접·스펙 인텔 보기">인텔 ${intelMatch.data.total_items}</button>`
+      ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="장비·핵심가치·지원규정 보기">${(intelMatch.data.total_items||0)>0 ? `인텔 ${intelMatch.data.total_items}` : "공식정보"}</button>`
       : "";
     const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
 
@@ -2421,7 +2513,7 @@ function renderHospitals(){
     const hIntel = findHospitalIntel(h.name);
     const hBeds = h.beds || hIntel?.data?.beds || 0;
     const hIntelBtn = hIntel
-      ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">인텔 ${hIntel.data.total_items}</button>`
+      ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">${(hIntel.data.total_items||0)>0 ? `인텔 ${hIntel.data.total_items}` : "공식정보"}</button>`
       : "";
 
     return `<div class="hcard ${cls}">
@@ -3297,35 +3389,62 @@ function populateFocusSelect(){
   sel.value = SIM_FOCUS_HOSP;
 }
 
+function isTierEst(r){ return r && r.data_grade === "티어추정"; }
+function tierEstLabel(prob, cutFailed){
+  if (cutFailed || prob < 35) return "낮음";
+  if (prob < 68) return "보통";
+  return "높음";
+}
+function tierEstClass(prob, cutFailed){
+  if (cutFailed || prob < 35) return "low";
+  if (prob < 68) return "mid";
+  return "ok";
+}
+
 function renderWifPills(){
   const box = $("simWifPills");
   if (!box) return;
   const roi = SIM_ROI_CACHE[SIM_FOCUS_HOSP];
+  const detail = SIM_FOCUS_DETAIL;
+  const tierOnly = isTierEst(detail);
   const items = (roi?.top3 || []).filter(x => x.delta > 0);
   if (SIM_ACTIVE_WIF_ID && !items.some(x => x.id === SIM_ACTIVE_WIF_ID)) SIM_ACTIVE_WIF_ID = "";
   let html = `<button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="${SIM_ACTIVE_WIF_ID===""}">현재 스펙</button>`;
-  html += items.map(it =>
-    `<button type="button" class="sim-wif-btn" data-wif-id="${esc(it.id)}" aria-pressed="${SIM_ACTIVE_WIF_ID===it.id}">${esc(it.short)} <span class="d">+${it.delta.toFixed(1)}%p</span></button>`
-  ).join("");
+  html += items.map(it => {
+    const scoreGain = (it.myIdx != null && detail?.viz) ? Math.round((it.myIdx - detail.viz.myIdx) * 10) / 10 : 0;
+    const tag = tierOnly
+      ? (scoreGain > 0 ? `+${scoreGain.toFixed(1)}점` : `${tierEstLabel(it.from, false)}→${tierEstLabel(it.to, false)}`)
+      : `+${it.delta.toFixed(1)}%p`;
+    return `<button type="button" class="sim-wif-btn" data-wif-id="${esc(it.id)}" aria-pressed="${SIM_ACTIVE_WIF_ID===it.id}">${esc(it.short)} <span class="d">${tag}</span></button>`;
+  }).join("");
   box.innerHTML = html;
   box.querySelectorAll("[data-wif-id]").forEach(btn => btn.addEventListener("click", () => {
     SIM_ACTIVE_WIF_ID = btn.dataset.wifId;
     renderWifPills();
-    startSimStageAnimation(SIM_FOCUS_DETAIL, false, true);
+    drawSimStageNow();
   }));
 }
 
 function updateSimHudHeader(detail, probNow, myIdxNow, cutIdxNow){
   if (!detail) return;
-  const band = simBandOf(detail);
+  const tierOnly = isTierEst(detail);
+  const band = tierOnly ? tierEstClass(detail.prob, detail.cut_failed) : simBandOf(detail);
   const elP = $("simHudProb");
   elP.className = "sim-hud-prob p-" + band;
-  elP.textContent = detail.cut_failed ? "0.0%" : `${probNow.toFixed(1)}%`;
+  if (tierOnly){
+    elP.textContent = detail.cut_failed ? "낮음" : tierEstLabel(detail.prob, false);
+  } else {
+    elP.textContent = detail.cut_failed ? "0.0%" : `${probNow.toFixed(1)}%`;
+  }
   const gap = myIdxNow - cutIdxNow;
   const gapStr = `${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
-  $("simHudIter").textContent = detail.cut_failed
-    ? `공식 토익 ${detail.official_toeic_cut}점 미달 · 컷라인 ${cutIdxNow.toFixed(0)}점`
-    : `내 위치 ${myIdxNow.toFixed(1)} · 컷라인 ${cutIdxNow.toFixed(1)} (${gapStr}) · 범위 ${detail.range_low.toFixed(0)}~${detail.range_high.toFixed(0)}%`;
+  if (detail.cut_failed){
+    $("simHudIter").textContent = `공식 토익 ${detail.official_toeic_cut}점 미달 · 서류 컷 ${cutIdxNow.toFixed(1)}점`;
+  } else if (tierOnly){
+    $("simHudIter").textContent = `내 점수 ${myIdxNow.toFixed(1)} · 컷 ${cutIdxNow.toFixed(1)} (${gapStr}) · 티어 추정`;
+  } else {
+    $("simHudIter").textContent = `내 점수 ${myIdxNow.toFixed(1)} · 컷 ${cutIdxNow.toFixed(1)} (${gapStr}) · 범위 ${detail.range_low.toFixed(0)}~${detail.range_high.toFixed(0)}%`;
+  }
   const pills = [
     `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` · n=${detail.sample_n}` : ""}</span>`,
   ];
@@ -3335,298 +3454,50 @@ function updateSimHudHeader(detail, probNow, myIdxNow, cutIdxNow){
   $("simHudBadges").innerHTML = pills.join("");
 }
 
-function rrectPath(ctx, x, y, w, h, r){
-  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
-  const rr = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rr, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rr);
-  ctx.arcTo(x + w, y + h, x, y + h, rr);
-  ctx.arcTo(x, y + h, x, y, rr);
-  ctx.arcTo(x, y, x + w, y, rr);
-  ctx.closePath();
-}
-
-function smoothBins(arr){
-  const n = arr.length;
-  if (n < 3) return arr;
-  const out = new Array(n);
-  for (let i = 0; i < n; i++){
-    const a = arr[Math.max(0, i - 1)];
-    const b = arr[i];
-    const c = arr[Math.min(n - 1, i + 1)];
-    out[i] = a * 0.22 + b * 0.56 + c * 0.22;
-  }
-  return out;
-}
-
-function traceSmoothCurve(ctx, pts){
-  ctx.moveTo(pts[0][0], pts[0][1]);
-  for (let i = 1; i < pts.length - 1; i++){
-    const xc = (pts[i][0] + pts[i + 1][0]) * 0.5;
-    const yc = (pts[i][1] + pts[i + 1][1]) * 0.5;
-    ctx.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
-  }
-  ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
-}
-
-let SIM_CUR_VIZ = null;
-
-function drawSimCanvasFrame(renderObj, wifAlpha){
-  const canvas = $("simCanvas");
-  if (!canvas || !renderObj || !renderObj.detail) return;
-  const rect = canvas.getBoundingClientRect();
-  if (rect.width < 20 || rect.height < 20) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = Math.round(rect.width * dpr);
-  const h = Math.round(rect.height * dpr);
-  if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
-  const ctx = canvas.getContext("2d");
-  ctx.save();
-  ctx.scale(dpr, dpr);
-  const W = rect.width, H = rect.height;
-  ctx.clearRect(0, 0, W, H);
-
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  const ink = isDark ? "#f1f5f9" : "#0f172a";
-  const muted = isDark ? "#94a3b8" : "#64748b";
-  const faint = isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)";
-  const axisLine = isDark ? "rgba(148,163,184,0.28)" : "rgba(15,23,42,0.16)";
-  const cardBg = isDark ? "#131722" : "#ffffff";
-  const accent = isDark ? "#60a5fa" : "#2563eb";
-  const okCol = isDark ? "#34d399" : "#059669";
-  const warnCol = isDark ? "#f87171" : "#dc2626";
-
-  const padL = 18, padR = 18, padT = 36, padB = 30;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const baseY = padT + plotH;
-  const xOf = (idx) => padL + (Math.max(0, Math.min(100, idx)) / 100) * plotW;
-
-  const detail = renderObj.detail;
-  const bins = smoothBins(renderObj.bins || []);
-  const N = bins.length;
-  const myIdx = renderObj.myIdx;
-  const cutIdx = renderObj.cutIdx;
-  const myX = xOf(myIdx);
-  const cutX = xOf(cutIdx);
-
+function renderScoreVsCutBar(detail){
+  if (!detail || !detail.viz) return;
+  const v = detail.viz;
+  const myIdx = Math.max(0, Math.min(100, v.myIdx));
+  const cutIdx = Math.max(0, Math.min(100, v.cutIdx));
   const roi = SIM_ROI_CACHE[detail.name];
   const activeWif = SIM_ACTIVE_WIF_ID ? (roi?.top3 || []).find(x => x.id === SIM_ACTIVE_WIF_ID) : null;
-  const wifBins = activeWif?.bins ? smoothBins(activeWif.bins) : null;
+  const wifIdx = activeWif?.myIdx != null ? Math.max(myIdx, Math.min(100, activeWif.myIdx)) : myIdx;
+  const gain = Math.max(0, Math.round((wifIdx - myIdx) * 10) / 10);
 
-  let maxVal = 1;
-  for (let i = 0; i < N; i++){
-    if (bins[i] > maxVal) maxVal = bins[i];
-    if (wifBins && wifBins[i] > maxVal) maxVal = wifBins[i];
+  const tierOnly = isTierEst(detail);
+  const band = tierOnly ? tierEstClass(detail.prob, detail.cut_failed) : simBandOf(detail);
+  const myBar = $("simMyBar");
+  myBar.className = "sim-cmp-fill" + (band === "ok" ? " is-ok" : band === "amb" ? " is-amb" : band === "low" ? " is-low" : "");
+  myBar.style.width = myIdx + "%";
+
+  const gainBar = $("simGainBar");
+  gainBar.style.left = myIdx + "%";
+  gainBar.style.width = gain + "%";
+
+  $("simCutPin").style.left = cutIdx + "%";
+  $("simCutBar").style.width = cutIdx + "%";
+
+  const gap = Math.round((myIdx - cutIdx) * 10) / 10;
+  const gapTxt = `${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
+  $("simMyScoreVal").textContent = gain > 0
+    ? `${myIdx.toFixed(1)} → ${wifIdx.toFixed(1)}점 (+${gain.toFixed(1)})`
+    : `${myIdx.toFixed(1)}점 (컷 대비 ${gapTxt})`;
+  $("simCutScoreVal").textContent = `${cutIdx.toFixed(1)}점`;
+
+  const warnEl = $("simCutWarn");
+  if (detail.cut_failed){
+    warnEl.hidden = false;
+    warnEl.textContent = `공식 토익 기준(${detail.official_toeic_cut}점) 미달로 서류 자동 탈락입니다. 토익을 ${detail.official_toeic_cut}점 이상으로 올리면 정상 평가됩니다.`;
+  } else {
+    warnEl.hidden = true;
   }
-
-  // 1. Minimal axis & subtle guide ticks (20, 40, 60, 80)
-  ctx.strokeStyle = faint;
-  ctx.lineWidth = 1;
-  ctx.font = "500 10px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillStyle = muted;
-  ctx.textAlign = "center";
-  [20, 40, 60, 80].forEach(tick => {
-    const tx = xOf(tick);
-    ctx.beginPath(); ctx.moveTo(tx, padT + 4); ctx.lineTo(tx, baseY); ctx.stroke();
-    ctx.fillText(String(tick), tx, baseY + 15);
-  });
-  ctx.strokeStyle = axisLine;
-  ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(W - padR, baseY); ctx.stroke();
-
-  // 2. Clean Gaussian Area Curve split cleanly at 컷라인 (cutX)
-  if (!detail.cut_failed && N > 2){
-    const pts = [];
-    for (let i = 0; i < N; i++){
-      const cx = padL + ((i + 0.5) / N) * plotW;
-      const y = baseY - (bins[i] / maxVal) * (plotH - 12);
-      pts.push([cx, y]);
-    }
-    const passColor = detail.prob >= 70 ? okCol : accent;
-
-    // Left of cutoff (fail area): calm neutral slate
-    ctx.save();
-    ctx.beginPath(); ctx.rect(padL, padT, Math.max(0, cutX - padL), plotH); ctx.clip();
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], baseY);
-    traceSmoothCurve(ctx, pts);
-    ctx.lineTo(pts[N - 1][0], baseY);
-    ctx.closePath();
-    ctx.fillStyle = isDark ? "rgba(148,163,184,0.14)" : "rgba(100,116,139,0.12)";
-    ctx.fill();
-    ctx.beginPath(); traceSmoothCurve(ctx, pts);
-    ctx.strokeStyle = isDark ? "rgba(148,163,184,0.45)" : "rgba(100,116,139,0.42)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.restore();
-
-    // Right of cutoff (pass area): calm clean accent/emerald tint
-    ctx.save();
-    ctx.beginPath(); ctx.rect(cutX, padT, Math.max(0, W - padR - cutX), plotH); ctx.clip();
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], baseY);
-    traceSmoothCurve(ctx, pts);
-    ctx.lineTo(pts[N - 1][0], baseY);
-    ctx.closePath();
-    const gPass = ctx.createLinearGradient(0, padT, 0, baseY);
-    if (detail.prob >= 70){
-      gPass.addColorStop(0, isDark ? "rgba(52,211,153,0.34)" : "rgba(5,150,105,0.22)");
-      gPass.addColorStop(1, isDark ? "rgba(52,211,153,0.03)" : "rgba(5,150,105,0.02)");
-    } else {
-      gPass.addColorStop(0, isDark ? "rgba(96,165,250,0.34)" : "rgba(37,99,235,0.22)");
-      gPass.addColorStop(1, isDark ? "rgba(96,165,250,0.03)" : "rgba(37,99,235,0.02)");
-    }
-    ctx.fillStyle = gPass;
-    ctx.fill();
-    ctx.beginPath(); traceSmoothCurve(ctx, pts);
-    ctx.strokeStyle = passColor;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
-
-    // Subtle Tufte rug ticks along baseline
-    const rug = detail.viz?.rug || [];
-    if (rug.length){
-      ctx.save();
-      ctx.lineWidth = 1;
-      for (const rIdx of rug){
-        const rx = xOf(rIdx);
-        ctx.strokeStyle = rIdx >= cutIdx
-          ? (isDark ? "rgba(96,165,250,0.36)" : "rgba(37,99,235,0.30)")
-          : (isDark ? "rgba(148,163,184,0.22)" : "rgba(100,116,139,0.20)");
-        ctx.beginPath(); ctx.moveTo(rx, baseY); ctx.lineTo(rx, baseY - 4); ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // 3. What-If Ghost Curve & Shift Arrow (restrained, ultra-clear)
-    if (wifBins && wifAlpha > 0.02 && activeWif){
-      const wPts = [];
-      for (let i = 0; i < N; i++){
-        const cx = padL + ((i + 0.5) / N) * plotW;
-        const y = baseY - (wifBins[i] / maxVal) * (plotH - 12);
-        wPts.push([cx, y]);
-      }
-      ctx.save();
-      ctx.globalAlpha = wifAlpha;
-      ctx.beginPath();
-      traceSmoothCurve(ctx, wPts);
-      ctx.setLineDash([4, 3]);
-      ctx.strokeStyle = okCol;
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Horizontal shift indicator from myX -> wifX
-      const wifX = xOf(activeWif.myIdx ?? myIdx);
-      if (Math.abs(wifX - myX) > 6){
-        const ay = padT + 20;
-        ctx.strokeStyle = okCol;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(myX, ay); ctx.lineTo(wifX, ay); ctx.stroke();
-        const dir = wifX > myX ? 1 : -1;
-        ctx.beginPath();
-        ctx.moveTo(wifX, ay);
-        ctx.lineTo(wifX - dir * 5, ay - 3.5);
-        ctx.lineTo(wifX - dir * 5, ay + 3.5);
-        ctx.closePath();
-        ctx.fillStyle = okCol;
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Find curve y at myIdx for the pin dot
-    const myBin = Math.max(0, Math.min(N - 1, Math.floor((myIdx / 100) * N)));
-    const myDotY = pts[myBin] ? pts[myBin][1] : baseY - 24;
-
-    // 4. Cutoff Hairline Marker (서류 컷라인)
-    ctx.save();
-    ctx.strokeStyle = isDark ? "rgba(226,232,240,0.52)" : "rgba(15,23,42,0.42)";
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath(); ctx.moveTo(cutX, padT - 4); ctx.lineTo(cutX, baseY); ctx.stroke();
-    ctx.setLineDash([]);
-
-    // 5. My Position Solid Pin Marker (내 위치)
-    ctx.strokeStyle = passColor;
-    ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(myX, padT - 4); ctx.lineTo(myX, baseY); ctx.stroke();
-    ctx.fillStyle = passColor;
-    ctx.strokeStyle = cardBg;
-    ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.arc(myX, myDotY, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-    // 6. Non-overlapping Top Pill Labels ("컷라인 65" & "내 위치 72")
-    ctx.font = "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
-    const cutText = `컷라인 ${cutIdx.toFixed(0)}`;
-    const myText = `내 위치 ${myIdx.toFixed(0)}`;
-    const cw = ctx.measureText(cutText).width + 12;
-    const mw = ctx.measureText(myText).width + 12;
-    let cxLbl = Math.max(padL + cw / 2, Math.min(W - padR - cw / 2, cutX));
-    let mxLbl = Math.max(padL + mw / 2, Math.min(W - padR - mw / 2, myX));
-    const minSep = (cw + mw) / 2 + 6;
-    if (Math.abs(mxLbl - cxLbl) < minSep){
-      const mid = (mxLbl + cxLbl) / 2;
-      if (myX >= cutX){
-        cxLbl = Math.max(padL + cw / 2, mid - minSep / 2);
-        mxLbl = Math.min(W - padR - mw / 2, cxLbl + minSep);
-      } else {
-        mxLbl = Math.max(padL + mw / 2, mid - minSep / 2);
-        cxLbl = Math.min(W - padR - cw / 2, mxLbl + minSep);
-      }
-    }
-
-    // Cutoff pill (subtle neutral)
-    ctx.fillStyle = cardBg;
-    ctx.strokeStyle = axisLine;
-    ctx.lineWidth = 1;
-    rrectPath(ctx, cxLbl - cw / 2, 7, cw, 19, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = muted;
-    ctx.textAlign = "center";
-    ctx.fillText(cutText, cxLbl, 20);
-
-    // My position pill (solid accent)
-    ctx.fillStyle = passColor;
-    rrectPath(ctx, mxLbl - mw / 2, 7, mw, 19, 6); ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(myText, mxLbl, 20);
-    ctx.restore();
-  } else if (detail.cut_failed){
-    // Official TOEIC cutoff blocked state — crystal-clear message
-    ctx.save();
-    ctx.strokeStyle = warnCol;
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath(); ctx.moveTo(cutX, padT); ctx.lineTo(cutX, baseY); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.font = "600 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillStyle = warnCol;
-    ctx.textAlign = "center";
-    ctx.fillText(`공식 토익 기준(${detail.official_toeic_cut}점) 미달로 서류 자동 탈락`, W / 2, padT + plotH / 2 - 4);
-    ctx.font = "500 11px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillStyle = muted;
-    ctx.fillText("아래 토익+50 개선 버튼이나 토익 슬라이더로 컷라인 통과 여부를 확인해 보세요", W / 2, padT + plotH / 2 + 16);
-    ctx.restore();
-  }
-
-  // Subtle corner captions
-  ctx.font = "500 10px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillStyle = muted;
-  ctx.textAlign = "left";
-  ctx.fillText("불합격", padL, baseY + 15);
-  ctx.textAlign = "right";
-  ctx.fillText("합격", W - padR, baseY + 15);
-  ctx.restore();
 }
 
 function drawSimStageNow(){
   if (!SIM_FOCUS_DETAIL || !SIM_FOCUS_DETAIL.viz) return;
   const v = SIM_FOCUS_DETAIL.viz;
-  SIM_CUR_VIZ = { detail: SIM_FOCUS_DETAIL, bins: v.bins.slice(), myIdx: v.myIdx, cutIdx: v.cutIdx, prob: SIM_FOCUS_DETAIL.prob };
   updateSimHudHeader(SIM_FOCUS_DETAIL, SIM_FOCUS_DETAIL.prob, v.myIdx, v.cutIdx);
-  drawSimCanvasFrame(SIM_CUR_VIZ, SIM_ACTIVE_WIF_ID ? 1.0 : 0.0);
+  renderScoreVsCutBar(SIM_FOCUS_DETAIL);
 }
 
 function startSimStageAnimation(detail, cinematic=true, wifOnly=false){
@@ -3638,51 +3509,7 @@ function startSimStageAnimation(detail, cinematic=true, wifOnly=false){
     void stage.offsetWidth;
     stage.classList.add("is-running");
   }
-
-  const target = detail.viz;
-  const from = SIM_CUR_VIZ && SIM_CUR_VIZ.bins.length === target.bins.length
-    ? SIM_CUR_VIZ
-    : { bins: new Array(target.bins.length).fill(0), myIdx: target.myIdx, cutIdx: target.cutIdx, prob: 0 };
-
-  const finalCnts = { ok:0, mid:0, amb:0, low:0 };
-  SIM_RESULTS.forEach(r => finalCnts[simBandOf(r)]++);
-
-  const duration = wifOnly ? 280 : (cinematic ? 520 : 240);
-  const tStart = performance.now();
-
-  function tick(now){
-    const rawT = Math.min(1, (now - tStart) / duration);
-    const ease = 1 - Math.pow(1 - rawT, 4); // silky Apple easeOutQuart
-    const interpBins = target.bins.map((tv, i) => wifOnly ? tv : from.bins[i] + (tv - from.bins[i]) * ease);
-    const myIdx = wifOnly ? target.myIdx : from.myIdx + (target.myIdx - from.myIdx) * ease;
-    const cutIdx = wifOnly ? target.cutIdx : from.cutIdx + (target.cutIdx - from.cutIdx) * ease;
-    const prob = wifOnly ? detail.prob : from.prob + (detail.prob - from.prob) * ease;
-    const wifAlpha = SIM_ACTIVE_WIF_ID ? (wifOnly ? ease : Math.min(1, rawT * 1.4)) : 0;
-
-    SIM_CUR_VIZ = { detail, bins: interpBins, myIdx, cutIdx, prob };
-    updateSimHudHeader(detail, prob, myIdx, cutIdx);
-    drawSimCanvasFrame(SIM_CUR_VIZ, wifAlpha);
-
-    if (cinematic && !wifOnly){
-      $("simCntOk").textContent = Math.round(finalCnts.ok * ease) + "곳";
-      $("simCntMid").textContent = Math.round(finalCnts.mid * ease) + "곳";
-      $("simCntAmb").textContent = Math.round(finalCnts.amb * ease) + "곳";
-      $("simCntLow").textContent = Math.round(finalCnts.low * ease) + "곳";
-    }
-
-    if (rawT < 1){
-      SIM_RAF = requestAnimationFrame(tick);
-    } else {
-      drawSimStageNow();
-      if (cinematic && !wifOnly){
-        $("simCntOk").textContent = finalCnts.ok + "곳";
-        $("simCntMid").textContent = finalCnts.mid + "곳";
-        $("simCntAmb").textContent = finalCnts.amb + "곳";
-        $("simCntLow").textContent = finalCnts.low + "곳";
-      }
-    }
-  }
-  SIM_RAF = requestAnimationFrame(tick);
+  drawSimStageNow();
 }
 
 function finishSimResults(results, focusDetail, elapsedMs, modeTag="10,000회 MC", cinematic=false){
@@ -3829,7 +3656,8 @@ function renderSimResults(){
 
   $("emptySim").hidden = list.length > 0;
   $("simList").innerHTML = list.map(r => {
-    const band = simBandOf(r);
+    const tierOnly = isTierEst(r);
+    const band = tierOnly ? tierEstClass(r.prob, r.cut_failed) : simBandOf(r);
     const tm = tierMeta(r.tier);
     const gCls = r.data_grade === "실측앵커" ? "g-anchor" : (r.data_grade === "표본보정" ? "g-sample" : "g-tier");
     const barColor = band === "ok" ? "var(--ok)" : band === "mid" ? "var(--accent)" : band === "amb" ? "var(--amber)" : "var(--warn)";
@@ -3840,13 +3668,22 @@ function renderSimResults(){
       if (!roi){
         roiHtml = `<div class="sim-roi-box"><div class="sim-roi-title">What-If ROI TOP 3 계산 중…</div></div>`;
       } else {
-        const cards = (roi.top3 || []).map((item, idx) => `
+        const cards = (roi.top3 || []).map((item, idx) => {
+          const scoreGain = (item.myIdx != null && roi.base?.viz) ? Math.round((item.myIdx - roi.base.viz.myIdx) * 10) / 10 : 0;
+          const deltaTxt = tierOnly
+            ? (scoreGain > 0 ? `+${scoreGain.toFixed(1)}점` : "변동 없음")
+            : `${item.delta > 0 ? "+" : ""}${item.delta.toFixed(1)}%p`;
+          const subTxt = tierOnly
+            ? `${tierEstLabel(item.from, r.cut_failed)} → ${tierEstLabel(item.to, false)}${item.note ? " · " + esc(item.note) : ""}`
+            : `${item.from.toFixed(1)}% → ${item.to.toFixed(1)}%${item.note ? " · " + esc(item.note) : ""}`;
+          return `
           <div class="sim-roi-card">
             <div class="sim-roi-rank">TOP ${idx + 1} · ${esc(item.short)}</div>
             <div class="sim-roi-lbl">${esc(item.label)}</div>
-            <div class="sim-roi-delta ${item.delta <= 0 ? "zero" : ""}">${item.delta > 0 ? "+" : ""}${item.delta.toFixed(1)}%p</div>
-            <div class="sim-roi-sub">${item.from.toFixed(1)}% → ${item.to.toFixed(1)}%${item.note ? " · " + esc(item.note) : ""}</div>
-          </div>`).join("");
+            <div class="sim-roi-delta ${item.delta <= 0 ? "zero" : ""}">${deltaTxt}</div>
+            <div class="sim-roi-sub">${subTxt}</div>
+          </div>`;
+        }).join("");
         roiHtml = `
           <div class="sim-roi-box">
             <div class="sim-roi-head">
@@ -3857,6 +3694,12 @@ function renderSimResults(){
           </div>`;
       }
     }
+    const probText = tierOnly
+      ? tierEstLabel(r.prob, r.cut_failed)
+      : (r.cut_failed ? "0%" : `${r.prob.toFixed(1)}%`);
+    const rangeText = r.cut_failed
+      ? `토익 ${r.official_toeic_cut} 미달`
+      : (tierOnly ? "티어 추정" : `범위 ${r.range_low.toFixed(0)}~${r.range_high.toFixed(0)}%`);
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
         <div class="sim-left">
@@ -3874,8 +3717,8 @@ function renderSimResults(){
           </div>
         </div>
         <div class="sim-right">
-          <div class="sim-prob p-${band}">${r.cut_failed ? "0%" : `${r.prob.toFixed(1)}%`}</div>
-          <div class="sim-range">${r.cut_failed ? `토익 ${r.official_toeic_cut} 미달` : `범위 ${r.range_low.toFixed(0)}~${r.range_high.toFixed(0)}%`}</div>
+          <div class="sim-prob p-${band}">${probText}</div>
+          <div class="sim-range">${rangeText}</div>
           <div class="sim-bar"><i style="width:${Math.min(100, Math.max(0, r.prob))}%;background:${barColor}"></i></div>
         </div>
       </button>

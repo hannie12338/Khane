@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""Optional public-data equipment enricher (HIRA equipment CSV + G2B BidPublicInfoService02 API).
+"""Official HIRA medical equipment CSV + optional G2B BidPublicInfoService02 enricher.
 
-1. Place HIRA medical equipment CSV at `data/hira_equipment.csv` (from data.go.kr)
-   to map exact `equipment_counts` (CT, MRI, LINAC, PET, Angio) onto all 109 hospitals.
-2. Set `G2B_API_KEY` env var to query Nara Jangteo (조달청 나라장터) maintenance bids
-   for public hospitals (`BidPublicInfoService02`).
-
-Both sources fail-safe skip cleanly when the CSV or API key is not yet provided.
+Reads local `data/hira_equipment.csv` (gitignored, 137MB+ cp949) and maps exact
+licensed `equipment_counts` (CT, MRI, RT, NM, Angio) onto `hospital_intel.json`.
 """
 from __future__ import annotations
 
@@ -17,7 +13,7 @@ import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 ROOT = Path(__file__).resolve().parent.parent
 HIRA_CSV_PATH = ROOT / "data" / "hira_equipment.csv"
@@ -26,65 +22,168 @@ INTEL_DOCS_PATH = ROOT / "docs" / "hospital_intel.json"
 
 G2B_ENDPOINT = "http://apis.data.go.kr/1230000/BidPublicInfoService02/getBidPblancListInfoServc"
 
-EQUIP_KEY_MAP = {
-    "CT": ("전산화단층촬영장치", "CT"),
-    "MRI": ("자기공명영상촬영장치", "MRI"),
-    "RT": ("선형가속기", "토모테라피", "감마나이프", "사이버나이프", "양성자", "중입자"),
-    "NM": ("양전자방출단층촬영장치", "PET", "감마카메라", "SPECT"),
-    "Angio": ("혈관조영촬영장치", "혈관조영"),
+# Exact HIRA `장비대분류명` -> our 5 radiology modalities (excludes dental CBCT / eye CT)
+HIRA_BIGCAT_MAP = {
+    "전산화단층촬영장치": "CT",
+    "자기공명영상진단기": "MRI",
+    "선형가속기": "RT",
+    "토모테라피": "RT",
+    "감마나이프": "RT",
+    "사이버나이프": "RT",
+    "양성자치료기": "RT",
+    "중입자치료기": "RT",
+    "양전자단층촬영장치": "NM",
+    "감마카메라": "NM",
+    "혈관조영촬영장치": "Angio",
+}
+
+# Non-hospital / group summary cards in hospital_intel.json (not a single HIRA hospital)
+NON_SINGLE_HOSPITAL = {
+    "KMI 한국의학연구소",
+    "한국건강관리협회(메디체크)",
+    "근로복지공단 산재병원",
+    "지방의료원(공통)",
 }
 
 
 def _norm_hosp(s: str) -> str:
-    s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+|·|-", "", str(s or ""))
+    s = str(s or "").replace("（", "(").replace("）", ")")
+    s = re.sub(r"\([^)]*\)|\[[^\]]*\]|\s+|·|-|_", "", s)
     s = re.sub(
-        r"의료법인|학교법인|사회복지법인|가톨릭대학교|가톨릭대|연세대학교|연세대|성균관대학교|"
-        r"인제대학교|인제대|한림대학교|한림대|가톨릭관동대학교|서울특별시|부산광역시|대구광역시|인천광역시",
+        r"^(?:의료법인|학교법인|사회복지법인|재단법인|사단법인|특수법인)+",
         "",
         s,
     )
-    return s.replace("대학교병원", "대병원").lower()
+    s = re.sub(
+        r"^[가-힣]{1,10}(?:의료재단|유지재단|장학재단|사회복지재단|공익재단|성직수도회|재단|학원|공사|공단)",
+        "",
+        s,
+    )
+    s = re.sub(
+        r"한국보훈복지의료공단|한국원자력의학원|국민건강보험공단|근로복지공단|"
+        r"연세대학교의과대학|연세대학교|연세대|가톨릭대학교|가톨릭대|성균관대학교|"
+        r"인제대학교|인제대|한림대학교|한림대|가톨릭관동대학교|"
+        r"차의과학대학교부속|차의과학대학교|순천향대학교부속|순천향대학교|순천향대|"
+        r"이화여자대학교의과대학부속|이화여자대학교|이화여대|"
+        r"서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|대전광역시|울산광역시|"
+        r"경기도의료원|강원특별자치도|경상북도|충청북도|충청남도|전라북도|전라남도|경상남도|제주특별자치도",
+        "",
+        s,
+    )
+    s = s.replace("대학교의과대학부속", "대").replace("대학교부속", "대").replace("대학교병원", "대병원").replace("대학병원", "대병원")
+    return s.lower()
 
 
-def merge_hira_csv(intel: Dict[str, Any]) -> int:
+# Explicit alias overrides for tricky HIRA official institution names
+HIRA_EXPLICIT_ALIASES = {
+    "연세대학교의과대학세브란스병원": "세브란스병원",
+    "연세대학교의과대학강남세브란스병원": "강남세브란스병원",
+    "연세대학교의과대학용인세브란스병원": "용인세브란스병원",
+    "연세대학교원주세브란스기독병원": "연세대학교 원주세브란스기독병원",
+    "학교법인연세대학교원주세브란스기독병원": "연세대학교 원주세브란스기독병원",
+    "재단법인아산사회복지재단서울아산병원": "서울아산병원",
+    "강릉아산병원": "강릉아산병원",
+    "보령아산병원": "보령아산병원",
+    "정읍아산병원": "정읍아산병원",
+    "이화여자대학교의과대학부속목동병원": "이대목동병원",
+    "이화여자대학교의과대학부속서울병원": "이대서울병원",
+    "삼성생명공익재단삼성서울병원": "삼성서울병원",
+    "강북삼성병원": "강북삼성병원",
+    "성균관대학교삼성창원병원": "성균관대학교 삼성창원병원",
+    "의료법인길의료재단길병원": "가천대 길병원",
+    "가천대길병원": "가천대 길병원",
+    "인하대학교의과대학부속병원": "인하대학교병원",
+    "서울특별시보라매병원": "서울특별시 보라매병원",
+    "서울특별시서울의료원": "서울특별시 서울의료원",
+    "서울특별시서남병원": "서울특별시 서남병원",
+    "국민건강보험공단일산병원": "국민건강보험 일산병원",
+    "한국원자력의학원원자력병원": "한국원자력의학원 원자력병원",
+    "동남권원자력의학원": "동남권원자력의학원",
+    "경북대학교치과병원": "경북대학교치과병원",
+    "온종합병원": "부산 온종합병원",
+    "의료법인온그룹의료재단온종합병원": "부산 온종합병원",
+    "의료법인혜원의료재단세종병원": "부천세종병원",
+    "의료법인혜원의료재단인천세종병원": "인천세종병원",
+    "의료법인명지의료재단명지병원": "명지병원",
+    "의료법인한마음국제의료재단창원한마음병원": "창원한마음병원",
+    "의료법인영서의료재단천안충무병원": "천안충무병원",
+    "의료법인안양샘병원": "안양샘병원",
+    "효산의료재단안양샘병원": "안양샘병원",
+    "의료법인에스포항병원": "에스포항병원",
+    "의료법인대자인병원": "대자인병원",
+    "의료법인은성의료재단좋은삼선병원": "좋은삼선병원",
+    "의료법인포항성모병원": "포항성모병원",
+    "재단법인포항성모병원": "포항성모병원",
+    "의료법인한성재단포항세명기독병원": "포항세명기독병원",
+    "충청북도청주의료원": "청주의료원",
+    "대구광역시대구의료원": "대구의료원",
+    "성남시의료원": "성남시의료원",
+    "인천광역시의료원": "인천광역시의료원",
+    "국립중앙의료원": "국립중앙의료원",
+    "국립암센터": "국립암센터",
+    "경찰병원": "경찰병원",
+    "국립소방병원": "국립소방병원",
+    "중앙보훈병원": "중앙보훈병원",
+    "부산보훈병원": "부산보훈병원",
+    "대전보훈병원": "대전보훈병원",
+    "인천보훈병원": "인천보훈병원",
+}
+
+
+def merge_hira_csv(intel: Dict[str, Any]) -> Dict[str, Any]:
     if not HIRA_CSV_PATH.exists():
-        print(f"[HIRA] Skip: {HIRA_CSV_PATH} not found (download from data.go.kr when ready).")
-        return 0
+        print(f"[HIRA] Skip: {HIRA_CSV_PATH} not found.")
+        return {"matched": 0, "unmatched": []}
 
     hmap = intel["hospitals"]
-    nk_to_name = {_norm_hosp(k): k for k in hmap}
-    counts_by_hosp: Dict[str, Dict[str, int]] = {}
-
-    for enc in ("utf-8-sig", "cp949", "euc-kr"):
-        try:
-            with HIRA_CSV_PATH.open("r", encoding=enc, newline="") as f:
-                reader = csv.DictReader(f)
-                for row in reader:
-                    org = row.get("요양기관명") or row.get("병원명") or ""
-                    equip = row.get("장비명") or row.get("의료장비명") or ""
-                    cnt_raw = row.get("장비대수") or row.get("대수") or "0"
-                    try:
-                        cnt = int(re.sub(r"[^0-9]", "", str(cnt_raw)) or "0")
-                    except ValueError:
-                        cnt = 0
-                    if cnt <= 0:
-                        continue
-                    target = org if org in hmap else nk_to_name.get(_norm_hosp(org))
-                    if not target:
-                        continue
-                    for cat, kws in EQUIP_KEY_MAP.items():
-                        if any(kw in equip for kw in kws):
-                            d = counts_by_hosp.setdefault(target, {})
-                            d[cat] = d.get(cat, 0) + cnt
-                            break
-            break
-        except UnicodeDecodeError:
+    nk_to_name: Dict[str, str] = {}
+    for k in hmap:
+        if k in NON_SINGLE_HOSPITAL:
             continue
+        nk_to_name[_norm_hosp(k)] = k
+    # Also register explicit aliases
+    exp_norm = {re.sub(r"\s+", "", k): v for k, v in HIRA_EXPLICIT_ALIASES.items() if v in hmap}
+
+    counts_by_hosp: Dict[str, Dict[str, int]] = {}
+    with HIRA_CSV_PATH.open("r", encoding="cp949", newline="", errors="replace") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            big = (row.get("장비대분류명") or "").strip()
+            cat = HIRA_BIGCAT_MAP.get(big)
+            if not cat:
+                continue
+            org_raw = (row.get("요양기관명") or "").strip()
+            if not org_raw:
+                continue
+            org_compact = re.sub(r"\s+", "", org_raw)
+            target = (
+                org_raw if org_raw in hmap
+                else exp_norm.get(org_compact)
+                or nk_to_name.get(_norm_hosp(org_raw))
+            )
+            if not target:
+                continue
+            cnt_raw = (row.get("장비수") or "").strip()
+            try:
+                cnt = int(re.sub(r"[^0-9]", "", cnt_raw)) if cnt_raw else 1
+            except ValueError:
+                cnt = 1
+            if cnt <= 0:
+                cnt = 1
+            d = counts_by_hosp.setdefault(target, {})
+            d[cat] = d.get(cat, 0) + cnt
 
     for hname, cnts in counts_by_hosp.items():
-        hmap[hname]["equipment_counts"] = cnts
-    print(f"[HIRA] Mapped equipment_counts for {len(counts_by_hosp)} hospitals.")
-    return len(counts_by_hosp)
+        # Store in consistent modality order
+        ordered = {k: cnts[k] for k in ("CT", "MRI", "RT", "NM", "Angio") if cnts.get(k, 0) > 0}
+        hmap[hname]["equipment_counts"] = ordered
+
+    all_single = [k for k in hmap if k not in NON_SINGLE_HOSPITAL]
+    unmatched = sorted(k for k in all_single if k not in counts_by_hosp)
+    print(f"[HIRA] Matched {len(counts_by_hosp)}/{len(all_single)} single hospitals (unmatched: {len(unmatched)})")
+    if unmatched:
+        print("[HIRA] Unmatched:", unmatched)
+    return {"matched": len(counts_by_hosp), "total_single": len(all_single), "unmatched": unmatched}
 
 
 def query_g2b_public_bids(intel: Dict[str, Any]) -> int:
@@ -117,18 +216,22 @@ def query_g2b_public_bids(intel: Dict[str, Any]) -> int:
     return hits
 
 
+from sanitize_public_intel import write_public_intel
+
+
 def main() -> None:
     if not INTEL_DATA_PATH.exists():
         print("hospital_intel.json not found.")
         return
     intel = json.loads(INTEL_DATA_PATH.read_text(encoding="utf-8"))
-    c1 = merge_hira_csv(intel)
+    res = merge_hira_csv(intel)
     c2 = query_g2b_public_bids(intel)
-    if c1 > 0 or c2 > 0:
+    if res["matched"] > 0 or c2 > 0:
+        intel.setdefault("stats", {})["hira_counts_mapped"] = res["matched"]
         raw = json.dumps(intel, ensure_ascii=False, indent=2)
         INTEL_DATA_PATH.write_text(raw, encoding="utf-8")
-        INTEL_DOCS_PATH.write_text(raw, encoding="utf-8")
-        print("Saved updated hospital_intel.json.")
+        write_public_intel(intel, INTEL_DOCS_PATH)
+        print("Saved updated hospital_intel.json to data/ and sanitized docs/.")
 
 
 if __name__ == "__main__":
