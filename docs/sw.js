@@ -1,5 +1,5 @@
 // Network-First Service Worker for 방사선사 채용 트래커 PWA
-const CACHE_NAME = "rad-tracker-v17";
+const CACHE_NAME = "rad-tracker-v18";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -31,9 +31,10 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
-  // Network-First: fetch fresh data first, fall back to cache when offline
+  // Network-First: bypass browser HTTP cache for HTML navigations so GitHub Pages updates appear immediately
+  const isNav = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
   event.respondWith(
-    fetch(req)
+    fetch(isNav ? new Request(req, { cache: "no-cache" }) : req)
       .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
