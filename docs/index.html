@@ -1830,7 +1830,21 @@ let ALT_MODE = "guide";
 let ALT_CAT = "all";
 let ALT_JOB_CAT = "all";
 let DEPT = "";
-let JOB_TIERS = new Set();
+const JOB_TIERS_STORAGE_KEY = "radJobTiers";
+function loadSavedJobTiers(){
+  try {
+    const raw = localStorage.getItem(JOB_TIERS_STORAGE_KEY);
+    if (raw){
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return new Set(arr.filter(x => typeof x === "string" && x));
+    }
+  } catch (e) {}
+  return new Set();
+}
+function saveJobTiers(){
+  try { localStorage.setItem(JOB_TIERS_STORAGE_KEY, JSON.stringify([...JOB_TIERS])); } catch (e) {}
+}
+let JOB_TIERS = loadSavedJobTiers();
 let STAR_ONLY = false;
 let OPEN_DRAWER_ID = null;
 let INTEL_MODE = "hosp";
@@ -2101,7 +2115,6 @@ function renderIntelSheet(){
     $("intelModal").hidden = true;
     setTab("jobs");
     STAR_ONLY = false; DEPT = "";
-    JOB_TIERS.clear(); syncJobTierPills();
     $("fRegion").value = ""; $("fType").value = "";
     $("q").value = hospMeta?.name || found.name;
     drawDeptChips();
@@ -2351,10 +2364,12 @@ function renderJobs(){
     const bm = getBookmark(j.id);
     if (STAR_ONLY && !isBookmarked(bm)) return false;
     if (hide && j.left < 0) return false;
-    if (JOB_TIERS.size > 0){
-      if (!JOB_TIERS.has(j.tier)) return false;
-    } else if (!STAR_ONLY){
-      if (j.tier === "의원·로컬") return false;
+    if (!STAR_ONLY){
+      if (JOB_TIERS.size > 0){
+        if (!JOB_TIERS.has(j.tier)) return false;
+      } else {
+        if (j.tier === "의원·로컬") return false;
+      }
     }
     if (reg && j.region !== reg) return false;
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
@@ -2859,6 +2874,7 @@ async function refresh(updateForm=false){
     APP = { docs, settings:{}, bookmarks: localBms, intel, all_hospitals: docs.hospitals || [] };
   }
   fillRegionSelects();
+  syncJobTierPills();
   updateSummaryCards();
   drawDeptChips();
   renderJobs();
@@ -3187,7 +3203,7 @@ async function runScanNow(mode="fast"){
 function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 
 // Navigation & Filters
-$("tJobs").addEventListener("click", () => setTab("jobs"));
+$("tJobs").addEventListener("click", () => { setTab("jobs"); syncJobTierPills(); renderJobs(); });
 $("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); });
 $("tHosp").addEventListener("click", () => setTab("hosp"));
 $("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });
@@ -3214,7 +3230,7 @@ $("cStar").addEventListener("click", () => {
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
   if (STAR_ONLY){
-    DEPT = ""; $("fDept").value = ""; JOB_TIERS.clear(); syncJobTierPills(); $("fRegion").value = ""; $("fType").value = "";
+    DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = "";
     if ($("sort").value === "salary") $("sort").value = "deadline";
   }
   drawDeptChips(); renderJobs();
@@ -3242,6 +3258,7 @@ document.querySelectorAll("#fTierPills [data-jtier]").forEach(btn => btn.addEven
     if (JOB_TIERS.has(t)) JOB_TIERS.delete(t);
     else JOB_TIERS.add(t);
   }
+  saveJobTiers();
   syncJobTierPills();
   const clinicOnly = JOB_TIERS.size === 1 && JOB_TIERS.has("의원·로컬");
   if (clinicOnly) $("sort").value = "salary";
