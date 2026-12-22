@@ -4092,10 +4092,13 @@ function encodeSyncCode(token, gistId){
   return "RADSYNC1:" + btoa(JSON.stringify({ t: token, g: gistId }));
 }
 function decodeSyncCode(raw){
-  const s = String(raw || "").trim();
-  if (!s.startsWith("RADSYNC1:")) return null;
+  const cleaned = String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "");
+  const idx = cleaned.indexOf("RADSYNC1:");
+  if (idx < 0) return null;
+  let b64 = cleaned.slice(idx + 9).replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
   try {
-    const obj = JSON.parse(atob(s.slice(9).trim()));
+    const obj = JSON.parse(atob(b64));
     if (obj && typeof obj.t === "string" && obj.t.trim() && typeof obj.g === "string" && obj.g.trim()){
       return { token: obj.t.trim(), gist_id: obj.g.trim() };
     }
@@ -4340,13 +4343,30 @@ function openSyncModal(){
       </div>
     `;
     $("btnCopySyncCode").addEventListener("click", async () => {
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(code);
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch (e) {}
+      if (!copied){
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = code;
+          ta.style.cssText = "position:fixed;opacity:0;left:-9999px";
+          document.body.appendChild(ta);
+          ta.focus(); ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+      if (copied){
         toast("페어링 코드를 복사했습니다. 폰에 붙여넣으세요.", "ok");
-      } catch (e) {
+      } else {
         const inp = $("syncCodeOut");
-        inp.type = "text"; inp.select();
-        toast("입력칸을 길게 눌러 복사하세요.", "ok");
+        inp.type = "text"; inp.focus(); inp.select();
+        toast("전체 선택(⌘A) 후 복사(⌘C)해 주세요.", "ok");
       }
     });
     $("btnToggleSyncCode").addEventListener("click", () => {
@@ -4370,7 +4390,7 @@ function openSyncModal(){
       <div class="exam-box" style="margin-bottom:12px">
         <div class="exam-box-name">방법 A · 폰(두 번째 기기)에서 페어링 코드 입력</div>
         <div class="exam-box-det" style="margin-bottom:8px">Mac에서 발급받은 <code>RADSYNC1:...</code> 코드를 한 번만 붙여넣으세요.</div>
-        <input type="password" class="input" id="syncCodeIn" placeholder="RADSYNC1:..." style="width:100%;font-family:monospace;font-size:12px">
+        <input type="text" class="input" id="syncCodeIn" placeholder="RADSYNC1:..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;font-family:monospace;font-size:12px">
         <div style="margin-top:8px">
           <button type="button" class="btn sm primary" id="btnConnectCode">코드로 연결 &amp; 동기화</button>
         </div>
