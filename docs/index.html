@@ -4093,9 +4093,9 @@ function encodeSyncCode(token, gistId){
 }
 function decodeSyncCode(raw){
   const cleaned = String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "");
-  const idx = cleaned.indexOf("RADSYNC1:");
-  if (idx < 0) return null;
-  let b64 = cleaned.slice(idx + 9).replace(/-/g, "+").replace(/_/g, "/");
+  const m = cleaned.match(/radsync1:([A-Za-z0-9+/=_-]+)/i);
+  if (!m) return null;
+  let b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
   while (b64.length % 4) b64 += "=";
   try {
     const obj = JSON.parse(atob(b64));
