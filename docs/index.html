@@ -199,7 +199,7 @@
 
   /* Tabs */
   .tabbar{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,0.025)}
-  .tabs{display:flex;gap:4px;margin:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs{display:flex;gap:4px;margin:0;padding:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tabs button{
     position:relative;border:none;background:transparent;color:var(--muted);
@@ -209,7 +209,7 @@
   .tabs button:hover{color:var(--ink)}
   .tabs button[aria-selected="true"]{color:var(--accent);font-weight:650}
   .tabs button[aria-selected="true"]::after{
-    content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2.5px;
+    content:"";position:absolute;left:10px;right:10px;bottom:0;height:2.5px;
     background:var(--accent);border-radius:3px 3px 0 0;
   }
   .tabs .badge{
