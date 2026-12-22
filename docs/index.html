@@ -1060,6 +1060,7 @@
       <span class="brand-sub" id="topMeta">전국 병원 채용 모니터링</span>
     </div>
     <div class="head-actions">
+      <button type="button" class="btn subtle" id="btnSyncModal" title="Mac ↔ 폰 동기화"><span class="dot muted" id="dSync"></span>동기화</button>
       <button type="button" class="btn subtle" id="btnInstallGuide" title="Mac/모바일 앱으로 설치 안내">Mac 앱 설치</button>
       <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="다크/라이트 모드 전환">테마</button>
       <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
@@ -1841,8 +1842,12 @@ function loadSavedJobTiers(){
   } catch (e) {}
   return new Set();
 }
-function saveJobTiers(){
+function saveJobTiers(fromSync=false){
   try { localStorage.setItem(JOB_TIERS_STORAGE_KEY, JSON.stringify([...JOB_TIERS])); } catch (e) {}
+  if (!fromSync){
+    markSyncMeta("tiers_ts");
+    scheduleSyncPush();
+  }
 }
 let JOB_TIERS = loadSavedJobTiers();
 let STAR_ONLY = false;
@@ -2217,7 +2222,7 @@ function renderIntelTab(){
 
 function getBookmark(id){ return (APP.bookmarks && APP.bookmarks[id]) || {}; }
 function isBookmarked(bm){ return !!(bm && (bm.starred || bm.stage || bm.memo)); }
-async function saveBookmark(id, patch){
+async function saveBookmark(id, patch, fromSync=false){
   const cur = {...getBookmark(id), ...patch};
   try {
     if (LOCAL_MODE){
@@ -2229,6 +2234,10 @@ async function saveBookmark(id, patch){
       else next[id] = cur;
       APP.bookmarks = next;
       try { localStorage.setItem("radBookmarks", JSON.stringify(next)); } catch(e){}
+    }
+    if (!fromSync){
+      markSyncBmTs(id);
+      scheduleSyncPush();
     }
     updateSummaryCards();
     drawDeptChips();
@@ -3488,8 +3497,12 @@ function writeSimForm(p){
   $("simRi").checked = !!v.has_ri;
 }
 
-function saveSimProfile(p){
+function saveSimProfile(p, fromSync=false){
   try { localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(p)); } catch(e){}
+  if (!fromSync){
+    markSyncMeta("sim_ts");
+    scheduleSyncPush();
+  }
 }
 
 function loadSimProfile(){
@@ -4021,6 +4034,379 @@ function renderSimResults(){
   }));
 }
 
+// ===== Mac <-> Mobile Secret Gist Sync =====
+const SYNC_CFG_KEY = "radSyncConfig";
+const SYNC_META_KEY = "radSyncMeta";
+const SYNC_GIST_FILE = "rad_tracker_sync.json";
+let SYNC_PUSH_TIMER = null;
+let SYNC_BUSY = false;
+let SYNC_LAST_PULL_MS = 0;
+
+function loadSyncConfig(){
+  try {
+    const raw = localStorage.getItem(SYNC_CFG_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (obj && obj.token && obj.gist_id) return obj;
+  } catch (e) {}
+  return null;
+}
+function saveSyncConfig(cfg){
+  try {
+    if (cfg) localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg));
+    else localStorage.removeItem(SYNC_CFG_KEY);
+  } catch (e) {}
+  updateSyncIndicator();
+}
+function loadSyncMeta(){
+  try {
+    const raw = localStorage.getItem(SYNC_META_KEY);
+    if (raw){
+      const m = JSON.parse(raw);
+      return { bm_ts: (m && m.bm_ts) || {}, sim_ts: Number(m?.sim_ts || 0), tiers_ts: Number(m?.tiers_ts || 0) };
+    }
+  } catch (e) {}
+  return { bm_ts: {}, sim_ts: 0, tiers_ts: 0 };
+}
+function saveSyncMeta(m){
+  try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(m)); } catch (e) {}
+}
+function markSyncMeta(field){
+  const m = loadSyncMeta();
+  m[field] = Date.now();
+  saveSyncMeta(m);
+}
+function markSyncBmTs(id, ts){
+  const m = loadSyncMeta();
+  m.bm_ts[id] = ts || Date.now();
+  saveSyncMeta(m);
+}
+function parseTsAny(val){
+  if (typeof val === "number" && isFinite(val)) return val;
+  if (!val) return 0;
+  const s = String(val).trim().replace(" ", "T");
+  const d = Date.parse(s.includes("+") || s.endsWith("Z") ? s : s + "+09:00");
+  return isNaN(d) ? 0 : d;
+}
+function encodeSyncCode(token, gistId){
+  return "RADSYNC1:" + btoa(JSON.stringify({ t: token, g: gistId }));
+}
+function decodeSyncCode(raw){
+  const s = String(raw || "").trim();
+  if (!s.startsWith("RADSYNC1:")) return null;
+  try {
+    const obj = JSON.parse(atob(s.slice(9).trim()));
+    if (obj && typeof obj.t === "string" && obj.t.trim() && typeof obj.g === "string" && obj.g.trim()){
+      return { token: obj.t.trim(), gist_id: obj.g.trim() };
+    }
+  } catch (e) {}
+  return null;
+}
+function updateSyncIndicator(){
+  const dot = $("dSync");
+  if (!dot) return;
+  const cfg = loadSyncConfig();
+  dot.className = "dot " + (cfg ? "ok" : "muted");
+}
+function buildSyncPayload(){
+  const meta = loadSyncMeta();
+  const bms = {};
+  const curBms = APP.bookmarks || {};
+  const allIds = new Set([...Object.keys(curBms), ...Object.keys(meta.bm_ts || {})]);
+  allIds.forEach(id => {
+    const b = curBms[id];
+    const ts = Math.max(Number(meta.bm_ts[id] || 0), parseTsAny(b?.updated));
+    if (b && isBookmarked(b)){
+      bms[id] = { starred: !!b.starred, stage: b.stage || "", memo: b.memo || "", ts: ts || Date.now() };
+    } else if (ts > 0){
+      // Tombstone so unstar propagates across devices
+      bms[id] = { starred: false, stage: "", memo: "", ts };
+    }
+  });
+  return {
+    version: 1,
+    updated_at: Date.now(),
+    bookmarks: bms,
+    sim_profile: loadSimProfile(),
+    sim_ts: meta.sim_ts || 0,
+    job_tiers: [...JOB_TIERS],
+    tiers_ts: meta.tiers_ts || 0,
+  };
+}
+async function syncPushNow(silent=true){
+  const cfg = loadSyncConfig();
+  if (!cfg || SYNC_BUSY) return false;
+  SYNC_BUSY = true;
+  try {
+    const payload = buildSyncPayload();
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}`, {
+      method: "PATCH",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        files: { [SYNC_GIST_FILE]: { content: JSON.stringify(payload, null, 2) } },
+      }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    cfg.last_sync = Date.now();
+    saveSyncConfig(cfg);
+    if (!silent) toast("비공개 Gist에 저장했습니다.", "ok");
+    return true;
+  } catch (e) {
+    if (!silent) toast("동기화 업로드 실패: 토큰·네트워크를 확인하세요.", "err");
+    return false;
+  } finally {
+    SYNC_BUSY = false;
+  }
+}
+function scheduleSyncPush(){
+  if (!loadSyncConfig()) return;
+  clearTimeout(SYNC_PUSH_TIMER);
+  SYNC_PUSH_TIMER = setTimeout(() => { syncPushNow(true); }, 1200);
+}
+async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
+  const cfg = loadSyncConfig();
+  if (!cfg || SYNC_BUSY) return false;
+  SYNC_BUSY = true;
+  SYNC_LAST_PULL_MS = Date.now();
+  let needPush = false;
+  let uiChanged = false;
+  try {
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`, {
+      cache: "no-store",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const g = await res.json();
+    const rawContent = g?.files?.[SYNC_GIST_FILE]?.content;
+    if (!rawContent){
+      needPush = true;
+    } else {
+      const remote = JSON.parse(rawContent);
+      const meta = loadSyncMeta();
+      const curBms = { ...(APP.bookmarks || {}) };
+      const remBms = remote.bookmarks || {};
+      const allIds = new Set([...Object.keys(curBms), ...Object.keys(remBms), ...Object.keys(meta.bm_ts || {})]);
+      const toApplyLocalApi = [];
+
+      allIds.forEach(id => {
+        const loc = curBms[id];
+        const rem = remBms[id];
+        const locTs = Math.max(Number(meta.bm_ts[id] || 0), parseTsAny(loc?.updated));
+        const remTs = Math.max(Number(rem?.ts || 0), parseTsAny(rem?.updated));
+        const locActive = isBookmarked(loc);
+        const remActive = isBookmarked(rem);
+
+        if (rem && (remTs > locTs || (!locActive && remActive && locTs === 0))){
+          const changed = (!!loc?.starred !== !!rem.starred) || ((loc?.stage||"") !== (rem.stage||"")) || ((loc?.memo||"") !== (rem.memo||""));
+          if (remActive){
+            curBms[id] = { starred: !!rem.starred, stage: rem.stage || "", memo: rem.memo || "", updated: new Date(remTs || Date.now()).toISOString() };
+          } else {
+            delete curBms[id];
+          }
+          meta.bm_ts[id] = remTs || Date.now();
+          if (changed){
+            uiChanged = true;
+            toApplyLocalApi.push({ id, starred: !!rem.starred, stage: rem.stage || "", memo: rem.memo || "" });
+          }
+        } else if (locActive && (!rem || locTs > remTs || remTs === 0)){
+          if (!meta.bm_ts[id]) meta.bm_ts[id] = locTs || Date.now();
+          needPush = true;
+        }
+      });
+
+      if (uiChanged){
+        APP.bookmarks = curBms;
+        if (LOCAL_MODE){
+          for (const item of toApplyLocalApi){
+            try { await api("/api/bookmarks", item); } catch (e) {}
+          }
+        } else {
+          try { localStorage.setItem("radBookmarks", JSON.stringify(curBms)); } catch (e) {}
+        }
+      }
+
+      // Merge sim profile
+      const remSimTs = Number(remote.sim_ts || 0);
+      if (remote.sim_profile && remSimTs > (meta.sim_ts || 0)){
+        const mergedProf = { ...SIM_DEFAULTS, ...remote.sim_profile };
+        saveSimProfile(mergedProf, true);
+        writeSimForm(mergedProf);
+        meta.sim_ts = remSimTs;
+        if (SIM_PARAMS) runSimAll();
+      } else if ((meta.sim_ts || 0) > remSimTs){
+        needPush = true;
+      }
+
+      // Merge pinned job tiers
+      const remTiersTs = Number(remote.tiers_ts || 0);
+      if (Array.isArray(remote.job_tiers) && remTiersTs > (meta.tiers_ts || 0)){
+        JOB_TIERS = new Set(remote.job_tiers.filter(x => typeof x === "string" && x));
+        saveJobTiers(true);
+        syncJobTierPills();
+        meta.tiers_ts = remTiersTs;
+        uiChanged = true;
+      } else if ((meta.tiers_ts || 0) > remTiersTs){
+        needPush = true;
+      }
+
+      saveSyncMeta(meta);
+    }
+
+    cfg.last_sync = Date.now();
+    saveSyncConfig(cfg);
+    if (uiChanged){
+      updateSummaryCards();
+      drawDeptChips();
+      renderJobs();
+    }
+    SYNC_BUSY = false;
+    if (pushBackIfNewer && needPush){
+      await syncPushNow(true);
+    }
+    if (!silent) toast("동기화를 완료했습니다.", "ok");
+    return true;
+  } catch (e) {
+    SYNC_BUSY = false;
+    if (!silent) toast("동기화 불러오기 실패: 코드·토큰을 확인하세요.", "err");
+    return false;
+  }
+}
+async function createSecretGistAndConnect(token){
+  const tok = String(token || "").trim();
+  if (!tok){ toast("GitHub 토큰을 입력하세요.", "err"); return; }
+  const payload = buildSyncPayload();
+  try {
+    const res = await fetch("https://api.github.com/gists", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${tok}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        description: "RadTracker Private Sync (bookmarks, specs, filters)",
+        public: false,
+        files: { [SYNC_GIST_FILE]: { content: JSON.stringify(payload, null, 2) } },
+      }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data?.id) throw new Error("No gist id");
+    saveSyncConfig({ token: tok, gist_id: data.id, last_sync: Date.now() });
+    toast("비공개 Gist 생성 및 연결 완료! 페어링 코드를 폰에 입력하세요.", "ok");
+    openSyncModal();
+  } catch (e) {
+    toast("Gist 생성 실패: 토큰에 gist 권한이 있는지 확인하세요.", "err");
+  }
+}
+function openSyncModal(){
+  const cfg = loadSyncConfig();
+  $("sheetTitle").textContent = "Mac ↔ 폰 동기화 (비공개 Gist)";
+  $("sheetSub").innerHTML = cfg
+    ? `<span class="tier-micro t2">연결됨</span><span style="font-size:12px;color:var(--faint)">관심 공고(★)·지원 단계·메모·내 스펙·고정 필터 자동 동기화</span>`
+    : `<span class="tier-micro t3">미연결</span><span style="font-size:12px;color:var(--faint)">비공개 GitHub Gist에 개인 데이터만 안전하게 동기화</span>`;
+
+  if (cfg){
+    const code = encodeSyncCode(cfg.token, cfg.gist_id);
+    const lastTxt = cfg.last_sync ? new Date(cfg.last_sync).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit" }) : "기록 없음";
+    $("sheetBody").innerHTML = `
+      <div class="exam-box" style="margin-bottom:12px">
+        <div class="exam-box-name">연결 상태</div>
+        <div class="exam-box-det">
+          · 비공개 Gist ID: <code>${esc(cfg.gist_id.slice(0, 10))}…</code><br>
+          · 마지막 동기화: <b>${esc(lastTxt)}</b><br>
+          · 별표(★)·스펙·등급 필터 변경 시 자동 저장되며, 다른 기기에서 열면 자동 병합됩니다.
+        </div>
+      </div>
+      <div class="exam-box" style="margin-bottom:12px">
+        <div class="exam-box-name">폰에 연결할 페어링 코드 (1회만 입력)</div>
+        <div class="exam-box-det" style="margin-bottom:8px">아래 코드를 복사해 카카오톡 나에게 보내기 등으로 폰에 붙여넣으세요. (타인 공유 금지)</div>
+        <input type="password" class="input" id="syncCodeOut" value="${esc(code)}" readonly style="width:100%;font-family:monospace;font-size:12px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="btn sm primary" id="btnCopySyncCode">페어링 코드 복사</button>
+          <button type="button" class="btn sm" id="btnToggleSyncCode">코드 보기</button>
+          <button type="button" class="btn sm" id="btnSyncNow">지금 동기화</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" class="btn sm" id="btnDisconnectSync" style="color:var(--warn)">이 기기 연결 해제</button>
+      </div>
+    `;
+    $("btnCopySyncCode").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        toast("페어링 코드를 복사했습니다. 폰에 붙여넣으세요.", "ok");
+      } catch (e) {
+        const inp = $("syncCodeOut");
+        inp.type = "text"; inp.select();
+        toast("입력칸을 길게 눌러 복사하세요.", "ok");
+      }
+    });
+    $("btnToggleSyncCode").addEventListener("click", () => {
+      const inp = $("syncCodeOut");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      $("btnToggleSyncCode").textContent = show ? "숨기기" : "코드 보기";
+    });
+    $("btnSyncNow").addEventListener("click", async () => {
+      $("btnSyncNow").disabled = true;
+      await syncPullAndMerge(true, false);
+      openSyncModal();
+    });
+    $("btnDisconnectSync").addEventListener("click", () => {
+      saveSyncConfig(null);
+      toast("이 기기의 동기화 연결을 해제했습니다.", "ok");
+      openSyncModal();
+    });
+  } else {
+    $("sheetBody").innerHTML = `
+      <div class="exam-box" style="margin-bottom:12px">
+        <div class="exam-box-name">방법 A · 폰(두 번째 기기)에서 페어링 코드 입력</div>
+        <div class="exam-box-det" style="margin-bottom:8px">Mac에서 발급받은 <code>RADSYNC1:...</code> 코드를 한 번만 붙여넣으세요.</div>
+        <input type="password" class="input" id="syncCodeIn" placeholder="RADSYNC1:..." style="width:100%;font-family:monospace;font-size:12px">
+        <div style="margin-top:8px">
+          <button type="button" class="btn sm primary" id="btnConnectCode">코드로 연결 &amp; 동기화</button>
+        </div>
+      </div>
+      <div class="exam-box">
+        <div class="exam-box-name">방법 B · 최초 1회 설정 (Mac/PC에서 비공개 Gist 생성)</div>
+        <div class="exam-box-det" style="margin-bottom:8px">
+          1) <a href="https://github.com/settings/tokens/new?scopes=gist&description=RadTracker-Sync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:650">GitHub 토큰 발급 페이지 열기 &#8599;</a> (<code>gist</code> 권한만 체크된 상태 → 하단 Generate token)<br>
+          2) 발급된 토큰(<code>ghp_...</code>)을 아래에 넣고 생성 버튼을 누르면 페어링 코드가 만들어집니다.
+        </div>
+        <input type="password" class="input" id="syncTokenIn" placeholder="ghp_... (gist 권한 토큰)" style="width:100%;font-family:monospace;font-size:12px">
+        <div style="margin-top:8px">
+          <button type="button" class="btn sm" id="btnCreateGist">비공개 Gist 생성 &amp; 연결</button>
+        </div>
+      </div>
+    `;
+    $("btnConnectCode").addEventListener("click", async () => {
+      const parsed = decodeSyncCode($("syncCodeIn").value);
+      if (!parsed){ toast("올바른 RADSYNC1:... 페어링 코드가 아닙니다.", "err"); return; }
+      saveSyncConfig({ ...parsed, last_sync: 0 });
+      $("btnConnectCode").disabled = true;
+      const ok = await syncPullAndMerge(true, false);
+      if (!ok) saveSyncConfig(null);
+      openSyncModal();
+    });
+    $("btnCreateGist").addEventListener("click", async () => {
+      $("btnCreateGist").disabled = true;
+      await createSecretGistAndConnect($("syncTokenIn").value);
+    });
+  }
+  $("sheetFoot").textContent = "토큰과 데이터는 공개 저장소에 올라가지 않으며 각 기기 브라우저와 본인 비공개 Gist에만 저장됩니다.";
+  $("sheetFootActs").innerHTML = "";
+  $("intelModal").hidden = false;
+}
+
+$("btnSyncModal").addEventListener("click", openSyncModal);
 $("btnInstallGuide").addEventListener("click", openInstallGuide);
 $("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(); });
 $("simFocusSel").addEventListener("change", () => focusSimHospital($("simFocusSel").value));
@@ -4063,6 +4449,13 @@ document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEven
   }
   try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
+  updateSyncIndicator();
+  if (loadSyncConfig()) syncPullAndMerge(true, true);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000){
+      syncPullAndMerge(false, true);
+    }
+  });
   fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json?t=" + Date.now())
     .then(r => r.ok ? r.json() : null)
     .then(d => { if (d) { SIM_PARAMS = d; $("bSim").textContent = simEligibleEntries().length; } })
