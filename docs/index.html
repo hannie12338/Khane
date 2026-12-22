@@ -823,96 +823,79 @@
     font-size:12px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   }
 
-  /* Dynamic Nano Banana x 60fps Monte Carlo HUD Stage */
-  .sim-emblem{
-    width:36px;height:36px;border-radius:10px;object-fit:cover;flex:none;
-    border:1px solid rgba(56,189,248,0.42);
-    box-shadow:0 0 16px rgba(56,189,248,0.32), inset 0 1px 0 rgba(255,255,255,0.22);
-  }
-  .sim-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+  /* Refined Editorial Monte Carlo Distribution Card */
   .sim-range-slider{
-    -webkit-appearance:none;appearance:none;width:100%;height:5px;margin:4px 0 0;
+    -webkit-appearance:none;appearance:none;width:100%;height:4px;margin:6px 0 2px;
     border-radius:999px;background:var(--line-strong);outline:none;cursor:pointer;
   }
   .sim-range-slider::-webkit-slider-thumb{
-    -webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;
-    background:linear-gradient(135deg,#38bdf8,#2563eb);border:2px solid #fff;
-    box-shadow:0 1px 6px rgba(37,99,235,0.5);cursor:pointer;
+    -webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--card);
+    box-shadow:0 1px 4px rgba(15,23,42,0.28);cursor:pointer;transition:transform .12s;
   }
+  .sim-range-slider::-webkit-slider-thumb:hover{transform:scale(1.12)}
   .sim-stage{
     position:relative;border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px;
-    background:#070e1d url('./sim-hud-bg.jpg') center/cover no-repeat;
-    border:1px solid rgba(56,189,248,0.3);
-    box-shadow:0 14px 36px rgba(2,6,23,0.38), inset 0 1px 0 rgba(125,211,252,0.18);
-    color:#e2e8f0;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card);
   }
-  .sim-stage::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 72% 70% at 50% 52%, rgba(7,14,29,0.42) 0%, rgba(7,14,29,0.78) 100%);
+  .sim-progress-bar{
+    position:absolute;top:0;left:0;height:2px;width:0;background:var(--accent);
+    opacity:0;pointer-events:none;transition:opacity .25s;
   }
-  .sim-stage::after{
-    content:"";position:absolute;top:0;bottom:0;width:32%;left:-35%;pointer-events:none;
-    background:linear-gradient(90deg,transparent,rgba(56,189,248,0.09),transparent);
-    transform:skewX(-18deg);opacity:0;
-  }
-  .sim-stage.is-running::after{animation:simSweep 1.25s cubic-bezier(.22,.61,.36,1) 1}
-  @keyframes simSweep{0%{left:-35%;opacity:0}18%{opacity:1}100%{left:120%;opacity:0}}
-  .sim-stage-inner{position:relative;z-index:1;padding:14px 16px 13px}
+  .sim-stage.is-running .sim-progress-bar{opacity:1;animation:simLine 0.72s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes simLine{0%{width:0%}100%{width:100%}}
+  .sim-stage-inner{padding:16px 18px 14px}
   .sim-hud-top{
     display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
-    margin-bottom:8px;
+    margin-bottom:12px;
   }
-  .sim-hud-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 210px}
+  .sim-hud-left{min-width:0;flex:1 1 220px}
   .sim-focus-sel{
-    max-width:100%;height:32px;padding:0 10px;border-radius:8px;
-    border:1px solid rgba(56,189,248,0.38);background:rgba(15,23,42,0.76);color:#f8fafc;
-    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    max-width:100%;height:33px;padding:0 10px;border-radius:8px;
+    border:1px solid var(--line-strong);background:var(--surface-subtle);color:var(--ink);
+    font:inherit;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:-0.015em;
   }
-  .sim-hud-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:11px;color:#94a3b8}
+  .sim-hud-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--muted)}
   .sim-hud-pill{
-    padding:1px 7px;border-radius:999px;font-weight:650;letter-spacing:-0.01em;
-    background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.28);
+    padding:1px 7px;border-radius:6px;font-weight:600;
+    background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
   }
-  .sim-hud-pill.live{background:rgba(16,185,129,0.16);color:#34d399;border-color:rgba(52,211,153,0.35)}
-  .sim-hud-pill.warn{background:rgba(248,113,113,0.16);color:#fca5a5;border-color:rgba(248,113,113,0.35)}
+  .sim-hud-pill.live{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  .sim-hud-pill.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
   .sim-hud-right{text-align:right;flex:none}
   .sim-hud-prob{
-    font-size:32px;font-weight:850;line-height:1;letter-spacing:-0.03em;
-    font-variant-numeric:tabular-nums;color:#38bdf8;
-    text-shadow:0 0 22px rgba(56,189,248,0.45);
+    font-size:30px;font-weight:800;line-height:1;letter-spacing:-0.035em;
+    font-variant-numeric:tabular-nums;color:var(--ink);
   }
-  .sim-hud-prob.p-ok{color:#34d399;text-shadow:0 0 24px rgba(52,211,153,0.48)}
-  .sim-hud-prob.p-mid{color:#38bdf8;text-shadow:0 0 24px rgba(56,189,248,0.48)}
-  .sim-hud-prob.p-amb{color:#fbbf24;text-shadow:0 0 22px rgba(251,191,36,0.45)}
-  .sim-hud-prob.p-low{color:#f87171;text-shadow:0 0 22px rgba(248,113,113,0.45)}
+  .sim-hud-prob.p-ok{color:var(--ok)}
+  .sim-hud-prob.p-mid{color:var(--accent)}
+  .sim-hud-prob.p-amb{color:var(--amber)}
+  .sim-hud-prob.p-low{color:var(--warn)}
   .sim-hud-iter{
-    font-size:11.5px;font-weight:650;color:#94a3b8;margin-top:4px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;
+    font-size:12px;font-weight:500;color:var(--muted);margin-top:4px;
+    font-variant-numeric:tabular-nums;
   }
-  .sim-canvas-wrap{position:relative;width:100%;height:215px;border-radius:10px;overflow:hidden}
+  .sim-canvas-wrap{
+    position:relative;width:100%;height:208px;border-radius:10px;
+    background:var(--surface-subtle);border:1px solid var(--line);
+  }
   #simCanvas{display:block;width:100%;height:100%}
   .sim-hud-foot{
     display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-    margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.16);
+    margin-top:10px;
   }
   .sim-whatif-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .sim-wif-btn{
-    height:27px;padding:0 10px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:650;
-    border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.62);color:#cbd5e1;
-    cursor:pointer;transition:all .14s;display:inline-flex;align-items:center;gap:5px;
+    height:28px;padding:0 10px;border-radius:7px;font:inherit;font-size:12px;font-weight:600;
+    border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);
+    cursor:pointer;transition:all .12s;display:inline-flex;align-items:center;gap:5px;
   }
-  .sim-wif-btn:hover{border-color:rgba(56,189,248,0.6);color:#f8fafc}
+  .sim-wif-btn:hover{border-color:var(--accent-line);color:var(--ink)}
   .sim-wif-btn[aria-pressed="true"]{
-    background:rgba(16,185,129,0.22);border-color:#34d399;color:#6ee7b7;
-    box-shadow:0 0 12px rgba(16,185,129,0.28);
+    background:var(--accent-soft);border-color:var(--accent);color:var(--accent);
   }
-  .sim-wif-btn .d{color:#34d399;font-variant-numeric:tabular-nums}
-  .sim-replay-btn{
-    height:27px;padding:0 10px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:650;
-    border:1px solid rgba(56,189,248,0.42);background:rgba(37,99,235,0.28);color:#bae6fd;cursor:pointer;
-  }
-  .sim-replay-btn:hover{background:rgba(37,99,235,0.45);color:#fff}
+  .sim-wif-btn .d{color:var(--ok);font-variant-numeric:tabular-nums;font-weight:700}
+  .sim-foot-note{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
 
   [hidden]{display:none !important}
   @media (max-width:780px){
@@ -1221,10 +1204,7 @@
   <section id="pSim" hidden>
     <div class="sim-panel">
       <div class="sim-head">
-        <div class="sim-title-wrap">
-          <img src="./sim-emblem.jpg" alt="" class="sim-emblem" width="36" height="36">
-          <h2>서류 합격률 몬테카를로 시뮬레이터</h2>
-        </div>
+        <h2>서류 합격률 시뮬레이터</h2>
         <span class="sim-meta" id="simMeta">10,000회 몬테카를로 · 생존자편향 보정(IMR + Empirical Bayes)</span>
       </div>
       <div class="sim-form">
@@ -1293,22 +1273,20 @@
     </div>
 
     <div class="sim-stage" id="simStage">
+      <div class="sim-progress-bar"></div>
       <div class="sim-stage-inner">
         <div class="sim-hud-top">
           <div class="sim-hud-left">
-            <div style="min-width:0">
-              <select id="simFocusSel" class="sim-focus-sel" aria-label="시뮬레이션 시각화 대상 병원">
-                <option value="서울아산병원">서울아산병원</option>
-              </select>
-              <div class="sim-hud-badges" id="simHudBadges">
-                <span class="sim-hud-pill live">LIVE MC ENGINE</span>
-                <span class="sim-hud-pill">ρ=0.35 · IMR+EB</span>
-              </div>
+            <select id="simFocusSel" class="sim-focus-sel" aria-label="시뮬레이션 대상 병원">
+              <option value="서울아산병원">서울아산병원</option>
+            </select>
+            <div class="sim-hud-badges" id="simHudBadges">
+              <span class="sim-hud-pill">대기 중</span>
             </div>
           </div>
           <div class="sim-hud-right">
             <div class="sim-hud-prob" id="simHudProb">--.-%</div>
-            <div class="sim-hud-iter" id="simHudIter">0 / 10,000회 · 대기 중</div>
+            <div class="sim-hud-iter" id="simHudIter">내 위치 · 컷라인 비교</div>
           </div>
         </div>
         <div class="sim-canvas-wrap">
@@ -1316,9 +1294,9 @@
         </div>
         <div class="sim-hud-foot">
           <div class="sim-whatif-pills" id="simWifPills">
-            <button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="true">현재 분포</button>
+            <button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="true">현재 스펙</button>
           </div>
-          <button type="button" class="sim-replay-btn" id="btnReplaySim">↻ 분포 다시 재생</button>
+          <span class="sim-foot-note" id="simFootNote">10,000회 몬테카를로 · 0~100 종합 지수</span>
         </div>
       </div>
     </div>
@@ -2976,6 +2954,7 @@ $("btnScanNow").addEventListener("click", () => runScanNow("fast"));
 $("btnStaticTheme").addEventListener("click", () => {
   const eff = document.documentElement.getAttribute("data-theme");
   applyTheme(eff === "dark" ? "light" : "dark");
+  if (SIM_FOCUS_DETAIL) drawSimStageNow();
 });
 
 ["q","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
@@ -3213,42 +3192,37 @@ function simNormalCdf(z){
   return z >= 0 ? 1 - p : p;
 }
 
-function buildFallbackViz(margin, sig, prob, cutFailed){
-  const N = 48, minX = -3.6, maxX = 3.6, span = maxX - minX;
-  const bins = new Array(N).fill(0);
-  const drops = [];
+function simToIdx(zVal){ return Math.max(2, Math.min(98, 55 + zVal * 16)); }
+
+function buildFallbackViz(score, cutoff, sig, isPF, cutFailed){
+  const N = 60;
+  const myIdx = Math.round(simToIdx(score) * 10) / 10;
+  const cutIdx = Math.round(simToIdx(isPF ? (cutoff - 1.0) : cutoff) * 10) / 10;
+  const gapIdx = Math.round((myIdx - cutIdx) * 10) / 10;
   if (cutFailed){
-    bins[4] = 2800; bins[5] = 4400; bins[6] = 2800;
-    for (let i = 0; i < 90; i++) drops.push(-2.85);
-    return { bins, binMin:minX, binMax:maxX, checkpoints:[40,100,220,450,800,1300,2100,3200,4600,6200,8000,10000].map(n => ({n, prob:0})), drops, meanMargin:-2.85 };
+    return { bins: new Array(N).fill(0), myIdx, cutIdx, gapIdx, rug: [] };
   }
+  const bins = new Array(N).fill(0);
+  const sigIdx = (isPF ? sig / 0.55 : sig) * 16;
   let sum = 0;
   for (let i = 0; i < N; i++){
-    const x = minX + ((i + 0.5) / N) * span;
-    const z = (x - margin) / sig;
+    const x = ((i + 0.5) / N) * 100;
+    const z = (x - myIdx) / Math.max(4, sigIdx);
     const v = Math.exp(-0.5 * z * z);
     bins[i] = v;
     sum += v;
   }
   for (let i = 0; i < N; i++) bins[i] = Math.round((bins[i] / (sum || 1)) * 10000);
-  for (let i = 0; i < 120; i++){
-    const u = ((i + 0.5) / 120) * 2 - 1;
-    const x = margin + u * sig * 2.1;
-    drops.push(Math.max(minX + 0.08, Math.min(maxX - 0.08, x)));
+  const rug = [];
+  for (let i = 0; i < 60; i++){
+    const u = ((i + 0.5) / 60) * 2 - 1;
+    rug.push(Math.max(1, Math.min(99, Math.round((myIdx + u * sigIdx * 2.0) * 10) / 10)));
   }
-  const steps = [40,100,220,450,800,1300,2100,3200,4600,6200,8000,10000];
-  const checkpoints = steps.map((n, idx) => {
-    const jitter = idx === steps.length - 1 ? 0 : Math.sin(idx * 2.3 + margin) * (10 / Math.sqrt(n / 15));
-    return { n, prob: Math.max(0, Math.min(100, Math.round((prob + jitter) * 10) / 10)) };
-  });
-  return { bins, binMin:minX, binMax:maxX, checkpoints, drops, meanMargin:Math.round(margin*100)/100 };
+  return { bins, myIdx, cutIdx, gapIdx, rug };
 }
 
 function simFallbackSingle(name, model, hp, profile, withViz=false){
   const toeic = Number(profile.toeic || 0);
-  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut){
-    return { name, prob:0, range_low:0, range_high:0, cut_failed:true, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise, tier:hp.tier, region:hp.region, beds:hp.beds||0, viz: withViz ? buildFallbackViz(-2.85, 0.5, 0, true) : undefined };
-  }
   const gpa = Number(profile.gpa || 3.85);
   const expM = profile.exp_tier === "무경력" ? 0 : Math.min(Number(profile.exp_months || 0), 60);
   const expMult = (model.exp_tier_mult || {})[profile.exp_tier] ?? 0.5;
@@ -3263,6 +3237,9 @@ function simFallbackSingle(name, model, hp, profile, withViz=false){
   const cutoff = hp.cutoff + (profile.track === "계약직" ? hp.contract_offset : 0);
   const sig = Math.hypot(model.sigma_cohort || 0.25, hp.sigma_noise || 0.85);
   const isPF = hp.regime === "pass_fail_screen";
+  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut){
+    return { name, prob:0, range_low:0, range_high:0, cut_failed:true, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise, tier:hp.tier, region:hp.region, beds:hp.beds||0, viz: withViz ? buildFallbackViz(score, cutoff, sig, isPF, true) : undefined };
+  }
   const margin = isPF ? (0.55 * (score - cutoff) + 0.55) : (score - cutoff);
   const unc = hp.data_grade === "실측앵커" ? 0.18 : (hp.data_grade === "표본보정" ? 0.28 : 0.38);
   let prob = simNormalCdf(margin / sig) * 100;
@@ -3270,7 +3247,7 @@ function simFallbackSingle(name, model, hp, profile, withViz=false){
   let rHigh = simNormalCdf((margin + unc) / sig) * 100;
   if (isPF){ prob = Math.max(5, Math.min(95, prob)); rLow = Math.max(5, Math.min(prob, rLow)); rHigh = Math.min(95, Math.max(prob, rHigh)); }
   const pRound = Math.round(prob*10)/10;
-  return { name, prob:pRound, range_low:Math.round(rLow*10)/10, range_high:Math.round(rHigh*10)/10, cut_failed:false, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise, tier:hp.tier, region:hp.region, beds:hp.beds||0, viz: withViz ? buildFallbackViz(margin, sig, pRound, false) : undefined };
+  return { name, prob:pRound, range_low:Math.round(rLow*10)/10, range_high:Math.round(rHigh*10)/10, cut_failed:false, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise, tier:hp.tier, region:hp.region, beds:hp.beds||0, viz: withViz ? buildFallbackViz(score, cutoff, sig, isPF, false) : undefined };
 }
 
 function runSimFallbackAll(prof, cinematic=false){
@@ -3298,7 +3275,7 @@ function runSimFallbackRoi(hospName, prof){
   if (prof.degree === "3년제") cands.push(["bachelor","학사취득","학사 취득 (전공심화·편입)",{...prof,degree:"3년제+전공심화"}]);
   const actions = cands.map(([id,short,label,p2]) => {
     const res = simFallbackSingle(hospName, SIM_PARAMS.model, hp, p2, true);
-    return { id, short, label, from:base.prob, to:res.prob, delta:Math.round((res.prob-base.prob)*10)/10, note:"", bins:res.viz?.bins||null, meanMargin:res.viz?.meanMargin||0 };
+    return { id, short, label, from:base.prob, to:res.prob, delta:Math.round((res.prob-base.prob)*10)/10, note:"", bins:res.viz?.bins||null, myIdx:res.viz?.myIdx||base.viz.myIdx };
   }).sort((a,b) => (b.delta-a.delta) || (b.to-a.to));
   SIM_ROI_CACHE[hospName] = { name:hospName, base, top3:actions.slice(0,3), all:actions };
   if (hospName === SIM_FOCUS_HOSP){
@@ -3326,9 +3303,9 @@ function renderWifPills(){
   const roi = SIM_ROI_CACHE[SIM_FOCUS_HOSP];
   const items = (roi?.top3 || []).filter(x => x.delta > 0);
   if (SIM_ACTIVE_WIF_ID && !items.some(x => x.id === SIM_ACTIVE_WIF_ID)) SIM_ACTIVE_WIF_ID = "";
-  let html = `<button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="${SIM_ACTIVE_WIF_ID===""}">현재 분포</button>`;
+  let html = `<button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="${SIM_ACTIVE_WIF_ID===""}">현재 스펙</button>`;
   html += items.map(it =>
-    `<button type="button" class="sim-wif-btn" data-wif-id="${esc(it.id)}" aria-pressed="${SIM_ACTIVE_WIF_ID===it.id}">✨ ${esc(it.short)} <span class="d">+${it.delta.toFixed(1)}%p</span></button>`
+    `<button type="button" class="sim-wif-btn" data-wif-id="${esc(it.id)}" aria-pressed="${SIM_ACTIVE_WIF_ID===it.id}">${esc(it.short)} <span class="d">+${it.delta.toFixed(1)}%p</span></button>`
   ).join("");
   box.innerHTML = html;
   box.querySelectorAll("[data-wif-id]").forEach(btn => btn.addEventListener("click", () => {
@@ -3338,20 +3315,23 @@ function renderWifPills(){
   }));
 }
 
-function updateSimHudHeader(detail, iterNow, probNow){
+function updateSimHudHeader(detail, probNow, myIdxNow, cutIdxNow){
   if (!detail) return;
   const band = simBandOf(detail);
   const elP = $("simHudProb");
   elP.className = "sim-hud-prob p-" + band;
   elP.textContent = detail.cut_failed ? "0.0%" : `${probNow.toFixed(1)}%`;
-  const rangeTxt = detail.cut_failed ? `공식 토익 ${detail.official_toeic_cut}점 미달` : `범위 ${detail.range_low.toFixed(0)}~${detail.range_high.toFixed(0)}%`;
-  $("simHudIter").textContent = `${iterNow.toLocaleString()} / 10,000회 · ${rangeTxt}`;
+  const gap = myIdxNow - cutIdxNow;
+  const gapStr = `${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
+  $("simHudIter").textContent = detail.cut_failed
+    ? `공식 토익 ${detail.official_toeic_cut}점 미달 · 컷라인 ${cutIdxNow.toFixed(0)}점`
+    : `내 위치 ${myIdxNow.toFixed(1)} · 컷라인 ${cutIdxNow.toFixed(1)} (${gapStr}) · 범위 ${detail.range_low.toFixed(0)}~${detail.range_high.toFixed(0)}%`;
   const pills = [
-    `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` n=${detail.sample_n}` : ""}</span>`,
-    `<span class="sim-hud-pill">ρ=0.35 · σ=${Number(detail.sigma_noise || 0.85).toFixed(2)}</span>`,
+    `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` · n=${detail.sample_n}` : ""}</span>`,
   ];
   if (detail.regime === "pass_fail_screen") pills.push(`<span class="sim-hud-pill">필기중심 P/F</span>`);
-  if (detail.official_toeic_cut > 0) pills.push(`<span class="sim-hud-pill ${detail.cut_failed ? "warn" : ""}">토익컷 ${detail.official_toeic_cut}+</span>`);
+  if (detail.official_toeic_cut > 0) pills.push(`<span class="sim-hud-pill ${detail.cut_failed ? "warn" : ""}">공식 토익 ${detail.official_toeic_cut}+</span>`);
+  if (detail.kuksi_weight > 0) pills.push(`<span class="sim-hud-pill">국시 반영</span>`);
   $("simHudBadges").innerHTML = pills.join("");
 }
 
@@ -3367,9 +3347,34 @@ function rrectPath(ctx, x, y, w, h, r){
   ctx.closePath();
 }
 
-function drawSimCanvasFrame(state, tNorm, wifAlpha){
+function smoothBins(arr){
+  const n = arr.length;
+  if (n < 3) return arr;
+  const out = new Array(n);
+  for (let i = 0; i < n; i++){
+    const a = arr[Math.max(0, i - 1)];
+    const b = arr[i];
+    const c = arr[Math.min(n - 1, i + 1)];
+    out[i] = a * 0.22 + b * 0.56 + c * 0.22;
+  }
+  return out;
+}
+
+function traceSmoothCurve(ctx, pts){
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length - 1; i++){
+    const xc = (pts[i][0] + pts[i + 1][0]) * 0.5;
+    const yc = (pts[i][1] + pts[i + 1][1]) * 0.5;
+    ctx.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
+  }
+  ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+}
+
+let SIM_CUR_VIZ = null;
+
+function drawSimCanvasFrame(renderObj, wifAlpha){
   const canvas = $("simCanvas");
-  if (!canvas || !state || !state.detail || !state.detail.viz) return;
+  if (!canvas || !renderObj || !renderObj.detail) return;
   const rect = canvas.getBoundingClientRect();
   if (rect.width < 20 || rect.height < 20) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3382,251 +3387,246 @@ function drawSimCanvasFrame(state, tNorm, wifAlpha){
   const W = rect.width, H = rect.height;
   ctx.clearRect(0, 0, W, H);
 
-  const padL = 14, padR = 14, padT = 26, padB = 26;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const ink = isDark ? "#f1f5f9" : "#0f172a";
+  const muted = isDark ? "#94a3b8" : "#64748b";
+  const faint = isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)";
+  const axisLine = isDark ? "rgba(148,163,184,0.28)" : "rgba(15,23,42,0.16)";
+  const cardBg = isDark ? "#131722" : "#ffffff";
+  const accent = isDark ? "#60a5fa" : "#2563eb";
+  const okCol = isDark ? "#34d399" : "#059669";
+  const warnCol = isDark ? "#f87171" : "#dc2626";
+
+  const padL = 18, padR = 18, padT = 36, padB = 30;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const baseY = padT + plotH;
+  const xOf = (idx) => padL + (Math.max(0, Math.min(100, idx)) / 100) * plotW;
 
-  const viz = state.detail.viz;
-  const bins = viz.bins || [];
+  const detail = renderObj.detail;
+  const bins = smoothBins(renderObj.bins || []);
   const N = bins.length;
-  const binMin = viz.binMin, binMax = viz.binMax, span = binMax - binMin;
-  const xOf = (val) => padL + ((val - binMin) / span) * plotW;
-  const cutX = xOf(0);
+  const myIdx = renderObj.myIdx;
+  const cutIdx = renderObj.cutIdx;
+  const myX = xOf(myIdx);
+  const cutX = xOf(cutIdx);
 
-  // Active What-If overlay bins
-  const roi = SIM_ROI_CACHE[state.detail.name];
+  const roi = SIM_ROI_CACHE[detail.name];
   const activeWif = SIM_ACTIVE_WIF_ID ? (roi?.top3 || []).find(x => x.id === SIM_ACTIVE_WIF_ID) : null;
-  const wifBins = activeWif?.bins || null;
+  const wifBins = activeWif?.bins ? smoothBins(activeWif.bins) : null;
 
-  let maxBin = 1;
+  let maxVal = 1;
   for (let i = 0; i < N; i++){
-    if (bins[i] > maxBin) maxBin = bins[i];
-    if (wifBins && wifBins[i] > maxBin) maxBin = wifBins[i];
+    if (bins[i] > maxVal) maxVal = bins[i];
+    if (wifBins && wifBins[i] > maxVal) maxVal = wifBins[i];
   }
 
-  // 1. Subtle horizontal telemetry grid lines & baseline
-  ctx.strokeStyle = "rgba(148,163,184,0.12)";
+  // 1. Minimal axis & subtle guide ticks (20, 40, 60, 80)
+  ctx.strokeStyle = faint;
   ctx.lineWidth = 1;
-  for (let g = 1; g <= 3; g++){
-    const gy = padT + (plotH * g) / 4;
-    ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
-  }
-  ctx.strokeStyle = "rgba(148,163,184,0.28)";
+  ctx.font = "500 10px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.fillStyle = muted;
+  ctx.textAlign = "center";
+  [20, 40, 60, 80].forEach(tick => {
+    const tx = xOf(tick);
+    ctx.beginPath(); ctx.moveTo(tx, padT + 4); ctx.lineTo(tx, baseY); ctx.stroke();
+    ctx.fillText(String(tick), tx, baseY + 15);
+  });
+  ctx.strokeStyle = axisLine;
   ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(W - padR, baseY); ctx.stroke();
 
-  // Pass zone subtle radial highlight on right of cutoff
-  const passBg = ctx.createLinearGradient(cutX, padT, W - padR, baseY);
-  passBg.addColorStop(0, "rgba(16,185,129,0.10)");
-  passBg.addColorStop(1, "rgba(56,189,248,0.02)");
-  ctx.fillStyle = passBg;
-  ctx.fillRect(cutX, padT, Math.max(0, W - padR - cutX), plotH);
-
-  // 2. Animated 48-bin histogram bars + curve points
-  const ease = 1 - Math.pow(1 - tNorm, 3);
-  const barW = Math.max(2, plotW / N - 1.4);
-  const pts = [];
-  for (let i = 0; i < N; i++){
-    const cx = padL + ((i + 0.5) / N) * plotW;
-    // Slight radial wave stagger during animation
-    const localEase = Math.min(1, Math.max(0, (ease * 1.18) - Math.abs(i / N - 0.5) * 0.22));
-    const hVal = (bins[i] / maxBin) * (plotH - 12) * localEase;
-    const y = baseY - hVal;
-    pts.push([cx, y]);
-    if (hVal < 0.8) continue;
-    const isPass = (binMin + ((i + 0.5) / N) * span) >= 0;
-    const grad = ctx.createLinearGradient(0, y, 0, baseY);
-    if (isPass){
-      grad.addColorStop(0, "rgba(52,211,153,0.88)");
-      grad.addColorStop(0.55, "rgba(56,189,248,0.52)");
-      grad.addColorStop(1, "rgba(37,99,235,0.12)");
-    } else {
-      grad.addColorStop(0, "rgba(248,113,113,0.58)");
-      grad.addColorStop(0.65, "rgba(148,163,184,0.22)");
-      grad.addColorStop(1, "rgba(15,23,42,0.06)");
-    }
-    ctx.fillStyle = grad;
-    ctx.fillRect(cx - barW / 2, y, barW, hVal);
-    // Glowing neon cap
-    ctx.fillStyle = isPass ? "rgba(167,243,208,0.95)" : "rgba(252,165,165,0.75)";
-    ctx.fillRect(cx - barW / 2, y, barW, 1.8);
-  }
-
-  // 3. Smooth luminous spline envelope over histogram
-  if (pts.length > 2){
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let i = 1; i < pts.length - 1; i++){
-      const xc = (pts[i][0] + pts[i+1][0]) * 0.5;
-      const yc = (pts[i][1] + pts[i+1][1]) * 0.5;
-      ctx.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
-    }
-    ctx.lineTo(pts[pts.length-1][0], pts[pts.length-1][1]);
-    ctx.strokeStyle = state.detail.cut_failed ? "rgba(248,113,113,0.9)" : "rgba(125,211,252,0.95)";
-    ctx.lineWidth = 2;
-    ctx.shadowColor = state.detail.cut_failed ? "#f87171" : "#38bdf8";
-    ctx.shadowBlur = 10;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 4. What-If shifted distribution overlay (emerald-gold morphing curve!)
-  if (wifBins && wifAlpha > 0.01){
-    const wPts = [];
+  // 2. Clean Gaussian Area Curve split cleanly at 컷라인 (cutX)
+  if (!detail.cut_failed && N > 2){
+    const pts = [];
     for (let i = 0; i < N; i++){
       const cx = padL + ((i + 0.5) / N) * plotW;
-      const hVal = (wifBins[i] / maxBin) * (plotH - 12) * wifAlpha;
-      wPts.push([cx, baseY - hVal]);
+      const y = baseY - (bins[i] / maxVal) * (plotH - 12);
+      pts.push([cx, y]);
     }
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(wPts[0][0], baseY);
-    ctx.lineTo(wPts[0][0], wPts[0][1]);
-    for (let i = 1; i < wPts.length - 1; i++){
-      const xc = (wPts[i][0] + wPts[i+1][0]) * 0.5;
-      const yc = (wPts[i][1] + wPts[i+1][1]) * 0.5;
-      ctx.quadraticCurveTo(wPts[i][0], wPts[i][1], xc, yc);
-    }
-    ctx.lineTo(wPts[wPts.length-1][0], wPts[wPts.length-1][1]);
-    ctx.lineTo(wPts[wPts.length-1][0], baseY);
-    ctx.closePath();
-    const wg = ctx.createLinearGradient(0, padT, 0, baseY);
-    wg.addColorStop(0, `rgba(250,204,21,${0.26 * wifAlpha})`);
-    wg.addColorStop(1, `rgba(16,185,129,${0.04 * wifAlpha})`);
-    ctx.fillStyle = wg;
-    ctx.fill();
+    const passColor = detail.prob >= 70 ? okCol : accent;
 
+    // Left of cutoff (fail area): calm neutral slate
+    ctx.save();
+    ctx.beginPath(); ctx.rect(padL, padT, Math.max(0, cutX - padL), plotH); ctx.clip();
     ctx.beginPath();
-    ctx.moveTo(wPts[0][0], wPts[0][1]);
-    for (let i = 1; i < wPts.length - 1; i++){
-      const xc = (wPts[i][0] + wPts[i+1][0]) * 0.5;
-      const yc = (wPts[i][1] + wPts[i+1][1]) * 0.5;
-      ctx.quadraticCurveTo(wPts[i][0], wPts[i][1], xc, yc);
-    }
-    ctx.setLineDash([5, 4]);
-    ctx.strokeStyle = `rgba(250,204,21,${0.95 * wifAlpha})`;
-    ctx.lineWidth = 2.2;
-    ctx.shadowColor = "#facc15";
-    ctx.shadowBlur = 10;
+    ctx.moveTo(pts[0][0], baseY);
+    traceSmoothCurve(ctx, pts);
+    ctx.lineTo(pts[N - 1][0], baseY);
+    ctx.closePath();
+    ctx.fillStyle = isDark ? "rgba(148,163,184,0.14)" : "rgba(100,116,139,0.12)";
+    ctx.fill();
+    ctx.beginPath(); traceSmoothCurve(ctx, pts);
+    ctx.strokeStyle = isDark ? "rgba(148,163,184,0.45)" : "rgba(100,116,139,0.42)";
+    ctx.lineWidth = 1.5;
     ctx.stroke();
+    ctx.restore();
+
+    // Right of cutoff (pass area): calm clean accent/emerald tint
+    ctx.save();
+    ctx.beginPath(); ctx.rect(cutX, padT, Math.max(0, W - padR - cutX), plotH); ctx.clip();
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], baseY);
+    traceSmoothCurve(ctx, pts);
+    ctx.lineTo(pts[N - 1][0], baseY);
+    ctx.closePath();
+    const gPass = ctx.createLinearGradient(0, padT, 0, baseY);
+    if (detail.prob >= 70){
+      gPass.addColorStop(0, isDark ? "rgba(52,211,153,0.34)" : "rgba(5,150,105,0.22)");
+      gPass.addColorStop(1, isDark ? "rgba(52,211,153,0.03)" : "rgba(5,150,105,0.02)");
+    } else {
+      gPass.addColorStop(0, isDark ? "rgba(96,165,250,0.34)" : "rgba(37,99,235,0.22)");
+      gPass.addColorStop(1, isDark ? "rgba(96,165,250,0.03)" : "rgba(37,99,235,0.02)");
+    }
+    ctx.fillStyle = gPass;
+    ctx.fill();
+    ctx.beginPath(); traceSmoothCurve(ctx, pts);
+    ctx.strokeStyle = passColor;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Subtle Tufte rug ticks along baseline
+    const rug = detail.viz?.rug || [];
+    if (rug.length){
+      ctx.save();
+      ctx.lineWidth = 1;
+      for (const rIdx of rug){
+        const rx = xOf(rIdx);
+        ctx.strokeStyle = rIdx >= cutIdx
+          ? (isDark ? "rgba(96,165,250,0.36)" : "rgba(37,99,235,0.30)")
+          : (isDark ? "rgba(148,163,184,0.22)" : "rgba(100,116,139,0.20)");
+        ctx.beginPath(); ctx.moveTo(rx, baseY); ctx.lineTo(rx, baseY - 4); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 3. What-If Ghost Curve & Shift Arrow (restrained, ultra-clear)
+    if (wifBins && wifAlpha > 0.02 && activeWif){
+      const wPts = [];
+      for (let i = 0; i < N; i++){
+        const cx = padL + ((i + 0.5) / N) * plotW;
+        const y = baseY - (wifBins[i] / maxVal) * (plotH - 12);
+        wPts.push([cx, y]);
+      }
+      ctx.save();
+      ctx.globalAlpha = wifAlpha;
+      ctx.beginPath();
+      traceSmoothCurve(ctx, wPts);
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = okCol;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Horizontal shift indicator from myX -> wifX
+      const wifX = xOf(activeWif.myIdx ?? myIdx);
+      if (Math.abs(wifX - myX) > 6){
+        const ay = padT + 20;
+        ctx.strokeStyle = okCol;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(myX, ay); ctx.lineTo(wifX, ay); ctx.stroke();
+        const dir = wifX > myX ? 1 : -1;
+        ctx.beginPath();
+        ctx.moveTo(wifX, ay);
+        ctx.lineTo(wifX - dir * 5, ay - 3.5);
+        ctx.lineTo(wifX - dir * 5, ay + 3.5);
+        ctx.closePath();
+        ctx.fillStyle = okCol;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Find curve y at myIdx for the pin dot
+    const myBin = Math.max(0, Math.min(N - 1, Math.floor((myIdx / 100) * N)));
+    const myDotY = pts[myBin] ? pts[myBin][1] : baseY - 24;
+
+    // 4. Cutoff Hairline Marker (서류 컷라인)
+    ctx.save();
+    ctx.strokeStyle = isDark ? "rgba(226,232,240,0.52)" : "rgba(15,23,42,0.42)";
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(cutX, padT - 4); ctx.lineTo(cutX, baseY); ctx.stroke();
     ctx.setLineDash([]);
 
-    // Label badge for What-If gain
-    const tag = `${activeWif.short}: ${activeWif.from.toFixed(1)}% → ${activeWif.to.toFixed(1)}% (+${activeWif.delta.toFixed(1)}%p)`;
-    ctx.font = "700 11px -apple-system, BlinkMacSystemFont, sans-serif";
-    const tw = ctx.measureText(tag).width + 14;
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "rgba(15,23,42,0.84)";
-    ctx.strokeStyle = "rgba(250,204,21,0.65)";
-    ctx.lineWidth = 1;
-    rrectPath(ctx, padL + 4, padT + 2, tw, 20, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#fde047";
-    ctx.fillText(tag, padL + 11, padT + 15.5);
-    ctx.restore();
-  }
+    // 5. My Position Solid Pin Marker (내 위치)
+    ctx.strokeStyle = passColor;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(myX, padT - 4); ctx.lineTo(myX, baseY); ctx.stroke();
+    ctx.fillStyle = passColor;
+    ctx.strokeStyle = cardBg;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(myX, myDotY, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-  // 5. Real Sampled Particle Rain + Impact Sparks (during animation!)
-  if (state.particles && tNorm < 1.0){
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-    for (const p of state.particles){
-      const age = (tNorm - p.t0) / p.dur;
-      if (age < 0 || age > 1.25) continue;
-      const px = xOf(p.val);
-      const binIdx = Math.max(0, Math.min(N - 1, Math.floor(((p.val - binMin) / span) * N)));
-      const targetY = pts[binIdx] ? pts[binIdx][1] : baseY;
-      if (age <= 1.0){
-        const py = padT - 4 + (targetY - (padT - 4)) * (age * age);
-        const col = p.val >= 0 ? "52,211,153" : "248,113,113";
-        // Comet trail
-        ctx.strokeStyle = `rgba(${col},${0.55 * (1 - age * 0.3)})`;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(px, Math.max(padT - 6, py - 14)); ctx.lineTo(px, py); ctx.stroke();
-        // Glowing core
-        ctx.fillStyle = `rgba(${col},0.95)`;
-        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+    // 6. Non-overlapping Top Pill Labels ("컷라인 65" & "내 위치 72")
+    ctx.font = "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    const cutText = `컷라인 ${cutIdx.toFixed(0)}`;
+    const myText = `내 위치 ${myIdx.toFixed(0)}`;
+    const cw = ctx.measureText(cutText).width + 12;
+    const mw = ctx.measureText(myText).width + 12;
+    let cxLbl = Math.max(padL + cw / 2, Math.min(W - padR - cw / 2, cutX));
+    let mxLbl = Math.max(padL + mw / 2, Math.min(W - padR - mw / 2, myX));
+    const minSep = (cw + mw) / 2 + 6;
+    if (Math.abs(mxLbl - cxLbl) < minSep){
+      const mid = (mxLbl + cxLbl) / 2;
+      if (myX >= cutX){
+        cxLbl = Math.max(padL + cw / 2, mid - minSep / 2);
+        mxLbl = Math.min(W - padR - mw / 2, cxLbl + minSep);
       } else {
-        // Impact ripple spark
-        const rAge = (age - 1.0) / 0.25;
-        const col = p.val >= 0 ? "125,211,252" : "252,165,165";
-        ctx.strokeStyle = `rgba(${col},${0.75 * (1 - rAge)})`;
-        ctx.lineWidth = 1.3;
-        ctx.beginPath(); ctx.arc(px, targetY, 2 + rAge * 9, 0, Math.PI * 2); ctx.stroke();
+        mxLbl = Math.max(padL + mw / 2, mid - minSep / 2);
+        cxLbl = Math.min(W - padR - cw / 2, mxLbl + minSep);
       }
     }
-    ctx.restore();
-  }
 
-  // 6. Luminous Cutoff Laser Line (x = 0)
-  ctx.save();
-  ctx.strokeStyle = "#f8fafc";
-  ctx.lineWidth = 1.6;
-  ctx.setLineDash([4, 4]);
-  ctx.shadowColor = "#38bdf8";
-  ctx.shadowBlur = 10;
-  ctx.beginPath(); ctx.moveTo(cutX, padT - 2); ctx.lineTo(cutX, baseY + 2); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.shadowBlur = 0;
-
-  // Cutoff pill & zone labels
-  ctx.font = "700 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
-  const cutLbl = "서류 컷라인";
-  const cw = ctx.measureText(cutLbl).width + 12;
-  ctx.fillStyle = "rgba(15,23,42,0.88)";
-  ctx.strokeStyle = "rgba(125,211,252,0.55)";
-  ctx.lineWidth = 1;
-  rrectPath(ctx, cutX - cw / 2, 4, cw, 18, 9); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#e0f2fe";
-  ctx.textAlign = "center";
-  ctx.fillText(cutLbl, cutX, 16.5);
-
-  ctx.font = "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillStyle = "rgba(252,165,165,0.85)";
-  ctx.fillText("◀ 불합격 영역", padL + 4, H - 8);
-  ctx.textAlign = "right";
-  ctx.fillStyle = "rgba(110,231,183,0.92)";
-  ctx.fillText("합격 영역 ▶", W - padR - 4, H - 8);
-  ctx.restore();
-
-  // 7. Mini Live Convergence Sparkline (top-right inside canvas)
-  const cps = viz.checkpoints || [];
-  if (cps.length >= 2 && W >= 280){
-    const sw = Math.min(118, W * 0.28), sh = 42;
-    const sx = W - padR - sw - 2, sy = padT + 2;
-    ctx.save();
-    ctx.fillStyle = "rgba(15,23,42,0.72)";
-    ctx.strokeStyle = "rgba(56,189,248,0.28)";
+    // Cutoff pill (subtle neutral)
+    ctx.fillStyle = cardBg;
+    ctx.strokeStyle = axisLine;
     ctx.lineWidth = 1;
-    rrectPath(ctx, sx, sy, sw, sh, 7); ctx.fill(); ctx.stroke();
-    ctx.font = "600 9px ui-monospace, Menlo, monospace";
-    ctx.fillStyle = "#94a3b8";
-    ctx.fillText("MC 수렴 곡선", sx + 6, sy + 11);
+    rrectPath(ctx, cxLbl - cw / 2, 7, cw, 19, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.textAlign = "center";
+    ctx.fillText(cutText, cxLbl, 20);
 
-    const visibleCps = Math.max(1, Math.ceil(tNorm * cps.length));
-    ctx.beginPath();
-    let lastX = sx + 6, lastY = sy + sh - 7;
-    for (let i = 0; i < visibleCps; i++){
-      const px = sx + 6 + (i / (cps.length - 1)) * (sw - 12);
-      const py = sy + sh - 6 - (cps[i].prob / 100) * (sh - 20);
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      lastX = px; lastY = py;
-    }
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-    ctx.fillStyle = "#34d399";
-    ctx.beginPath(); ctx.arc(lastX, lastY, 2.6, 0, Math.PI * 2); ctx.fill();
+    // My position pill (solid accent)
+    ctx.fillStyle = passColor;
+    rrectPath(ctx, mxLbl - mw / 2, 7, mw, 19, 6); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(myText, mxLbl, 20);
+    ctx.restore();
+  } else if (detail.cut_failed){
+    // Official TOEIC cutoff blocked state — crystal-clear message
+    ctx.save();
+    ctx.strokeStyle = warnCol;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(cutX, padT); ctx.lineTo(cutX, baseY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = "600 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = warnCol;
+    ctx.textAlign = "center";
+    ctx.fillText(`공식 토익 기준(${detail.official_toeic_cut}점) 미달로 서류 자동 탈락`, W / 2, padT + plotH / 2 - 4);
+    ctx.font = "500 11px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = muted;
+    ctx.fillText("아래 토익+50 개선 버튼이나 토익 슬라이더로 컷라인 통과 여부를 확인해 보세요", W / 2, padT + plotH / 2 + 16);
     ctx.restore();
   }
+
+  // Subtle corner captions
+  ctx.font = "500 10px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.fillStyle = muted;
+  ctx.textAlign = "left";
+  ctx.fillText("불합격", padL, baseY + 15);
+  ctx.textAlign = "right";
+  ctx.fillText("합격", W - padR, baseY + 15);
   ctx.restore();
 }
 
 function drawSimStageNow(){
-  if (!SIM_FOCUS_DETAIL) return;
-  updateSimHudHeader(SIM_FOCUS_DETAIL, 10000, SIM_FOCUS_DETAIL.prob);
-  drawSimCanvasFrame({ detail: SIM_FOCUS_DETAIL, particles: null }, 1.0, SIM_ACTIVE_WIF_ID ? 1.0 : 0.0);
+  if (!SIM_FOCUS_DETAIL || !SIM_FOCUS_DETAIL.viz) return;
+  const v = SIM_FOCUS_DETAIL.viz;
+  SIM_CUR_VIZ = { detail: SIM_FOCUS_DETAIL, bins: v.bins.slice(), myIdx: v.myIdx, cutIdx: v.cutIdx, prob: SIM_FOCUS_DETAIL.prob };
+  updateSimHudHeader(SIM_FOCUS_DETAIL, SIM_FOCUS_DETAIL.prob, v.myIdx, v.cutIdx);
+  drawSimCanvasFrame(SIM_CUR_VIZ, SIM_ACTIVE_WIF_ID ? 1.0 : 0.0);
 }
 
 function startSimStageAnimation(detail, cinematic=true, wifOnly=false){
@@ -3638,58 +3638,48 @@ function startSimStageAnimation(detail, cinematic=true, wifOnly=false){
     void stage.offsetWidth;
     stage.classList.add("is-running");
   }
-  const drops = detail.viz.drops || [];
-  const particles = cinematic ? drops.map((val, idx) => ({
-    val,
-    t0: (idx / Math.max(1, drops.length)) * 0.72,
-    dur: 0.22 + (idx % 5) * 0.025,
-  })) : null;
-  const state = { detail, particles };
-  SIM_ANIM_STATE = state;
 
-  const cps = detail.viz.checkpoints || [];
+  const target = detail.viz;
+  const from = SIM_CUR_VIZ && SIM_CUR_VIZ.bins.length === target.bins.length
+    ? SIM_CUR_VIZ
+    : { bins: new Array(target.bins.length).fill(0), myIdx: target.myIdx, cutIdx: target.cutIdx, prob: 0 };
+
   const finalCnts = { ok:0, mid:0, amb:0, low:0 };
   SIM_RESULTS.forEach(r => finalCnts[simBandOf(r)]++);
 
-  const duration = wifOnly ? 380 : (cinematic ? 1220 : 280);
+  const duration = wifOnly ? 280 : (cinematic ? 520 : 240);
   const tStart = performance.now();
 
   function tick(now){
     const rawT = Math.min(1, (now - tStart) / duration);
-    const tNorm = wifOnly ? 1.0 : rawT;
-    const wifAlpha = SIM_ACTIVE_WIF_ID ? (wifOnly ? (1 - Math.pow(1 - rawT, 3)) : Math.max(0, (rawT - 0.55) / 0.45)) : 0;
+    const ease = 1 - Math.pow(1 - rawT, 4); // silky Apple easeOutQuart
+    const interpBins = target.bins.map((tv, i) => wifOnly ? tv : from.bins[i] + (tv - from.bins[i]) * ease);
+    const myIdx = wifOnly ? target.myIdx : from.myIdx + (target.myIdx - from.myIdx) * ease;
+    const cutIdx = wifOnly ? target.cutIdx : from.cutIdx + (target.cutIdx - from.cutIdx) * ease;
+    const prob = wifOnly ? detail.prob : from.prob + (detail.prob - from.prob) * ease;
+    const wifAlpha = SIM_ACTIVE_WIF_ID ? (wifOnly ? ease : Math.min(1, rawT * 1.4)) : 0;
 
-    // Live converging probability from real checkpoints during cinematic run
-    let probShow = detail.prob;
-    let iterShow = 10000;
-    if (!wifOnly && rawT < 1.0){
-      iterShow = Math.max(40, Math.round(Math.pow(rawT, 1.35) * 10000));
-      if (cps.length && !detail.cut_failed){
-        const idx = Math.min(cps.length - 1, Math.floor(rawT * cps.length));
-        probShow = cps[idx].prob;
-      }
-      if (cinematic){
-        const kEase = 1 - Math.pow(1 - rawT, 3);
-        $("simCntOk").textContent = Math.round(finalCnts.ok * kEase) + "곳";
-        $("simCntMid").textContent = Math.round(finalCnts.mid * kEase) + "곳";
-        $("simCntAmb").textContent = Math.round(finalCnts.amb * kEase) + "곳";
-        $("simCntLow").textContent = Math.round(finalCnts.low * kEase) + "곳";
-      }
-    } else if (cinematic && rawT >= 1.0){
-      $("simCntOk").textContent = finalCnts.ok + "곳";
-      $("simCntMid").textContent = finalCnts.mid + "곳";
-      $("simCntAmb").textContent = finalCnts.amb + "곳";
-      $("simCntLow").textContent = finalCnts.low + "곳";
+    SIM_CUR_VIZ = { detail, bins: interpBins, myIdx, cutIdx, prob };
+    updateSimHudHeader(detail, prob, myIdx, cutIdx);
+    drawSimCanvasFrame(SIM_CUR_VIZ, wifAlpha);
+
+    if (cinematic && !wifOnly){
+      $("simCntOk").textContent = Math.round(finalCnts.ok * ease) + "곳";
+      $("simCntMid").textContent = Math.round(finalCnts.mid * ease) + "곳";
+      $("simCntAmb").textContent = Math.round(finalCnts.amb * ease) + "곳";
+      $("simCntLow").textContent = Math.round(finalCnts.low * ease) + "곳";
     }
 
-    updateSimHudHeader(detail, iterShow, probShow);
-    drawSimCanvasFrame(state, tNorm, wifAlpha);
-
-    if (rawT < 1.0){
+    if (rawT < 1){
       SIM_RAF = requestAnimationFrame(tick);
     } else {
-      updateSimHudHeader(detail, 10000, detail.prob);
-      drawSimCanvasFrame({ detail, particles: null }, 1.0, SIM_ACTIVE_WIF_ID ? 1.0 : 0.0);
+      drawSimStageNow();
+      if (cinematic && !wifOnly){
+        $("simCntOk").textContent = finalCnts.ok + "곳";
+        $("simCntMid").textContent = finalCnts.mid + "곳";
+        $("simCntAmb").textContent = finalCnts.amb + "곳";
+        $("simCntLow").textContent = finalCnts.low + "곳";
+      }
     }
   }
   SIM_RAF = requestAnimationFrame(tick);
@@ -3722,7 +3712,7 @@ function finishSimResults(results, focusDetail, elapsedMs, modeTag="10,000회 MC
 function initSimWorker(){
   if (SIM_WORKER || !SIM_PARAMS) return;
   try {
-    const workerUrl = LOCAL_MODE ? "/sim_worker.js?v=4" : "./sim_worker.js?v=4";
+    const workerUrl = LOCAL_MODE ? "/sim_worker.js?v=5" : "./sim_worker.js?v=5";
     SIM_WORKER = new Worker(workerUrl);
     SIM_WORKER.onerror = () => {
       SIM_WORKER_FAILED = true;
@@ -3910,10 +3900,6 @@ function renderSimResults(){
 $("btnInstallGuide").addEventListener("click", openInstallGuide);
 $("btnRunSim").addEventListener("click", () => runSimAll(true, true));
 $("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(true, true); });
-$("btnReplaySim").addEventListener("click", () => {
-  if (SIM_FOCUS_DETAIL) startSimStageAnimation(SIM_FOCUS_DETAIL, true, false);
-  else runSimAll(false, true);
-});
 $("simFocusSel").addEventListener("change", () => focusSimHospital($("simFocusSel").value));
 $("simGpaRange").addEventListener("input", () => {
   $("simGpa").value = Number($("simGpaRange").value).toFixed(2);
