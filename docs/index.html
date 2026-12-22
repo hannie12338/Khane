@@ -233,7 +233,7 @@
     border-right:1px solid var(--line);transition:background .15s ease;
   }
   .strip-cell:last-child{border-right:none}
-  .strip-cell.primary{background:var(--accent-wash);box-shadow:inset 0 2px 0 var(--accent)}
+  .strip-cell.primary{background:transparent;box-shadow:none}
   .strip-cell.err{background:var(--warn-wash);box-shadow:inset 0 2px 0 var(--warn)}
   .strip-cell.clickable{cursor:pointer}
   .strip-cell.clickable:hover{background:var(--row-hover)}
@@ -242,7 +242,7 @@
     border-right:1.5px solid var(--faint);border-top:1.5px solid var(--faint);
     transform:rotate(45deg);opacity:.55;transition:transform .14s, opacity .14s, border-color .14s;
   }
-  .strip-cell.clickable:hover::after{opacity:1;transform:translateX(2px) rotate(45deg);border-color:var(--accent)}
+  .strip-cell.clickable:hover::after{opacity:1;transform:translateX(2px) rotate(45deg);border-color:var(--ink-2)}
 
   .strip-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
   .kpi-icon{
@@ -251,17 +251,28 @@
     background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
   }
   .kpi-icon svg{width:14px;height:14px}
-  .kpi-icon.accent{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
-  .kpi-icon.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+  .kpi-icon.accent,.kpi-icon.ok,.kpi-icon.amber{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
   .kpi-icon.err{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
-  .kpi-icon.amber{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
 
   .strip-label{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
   .strip-val{font-size:23px;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.18}
-  .strip-cell.primary .strip-val{color:var(--accent)}
+  .strip-cell.primary .strip-val{color:var(--ink)}
   .strip-cell.err .strip-val{color:var(--warn)}
   .strip-sub{font-size:12px;color:var(--faint);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .strip-sub.soon-alert{color:var(--warn);font-weight:600}
+  .strip-sub.soon-alert{color:var(--muted);font-weight:600}
+  .ongoing-fold{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-sm);overflow:hidden;
+  }
+  .ongoing-fold > summary{
+    list-style:none;cursor:pointer;padding:12px 16px;font-size:13px;font-weight:650;color:var(--ink-2);
+    display:flex;align-items:center;justify-content:space-between;background:var(--surface-subtle);
+  }
+  .ongoing-fold > summary::-webkit-details-marker{display:none}
+  .ongoing-fold > summary::after{content:"펼치기 ▾";font-size:11.5px;color:var(--faint);font-weight:500}
+  .ongoing-fold[open] > summary::after{content:"접기 ▴"}
+  .ongoing-fold[open] > summary{border-bottom:1px solid var(--line)}
+  .ongoing-fold .table-shell{border:none;border-radius:0;box-shadow:none}
 
   /* Filter Chips */
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
@@ -1063,14 +1074,16 @@
         <div class="strip-sub" id="sTgSub">설정에서 연동</div>
       </div>
     </div>
-    <div class="chips" id="deptChips"></div>
     <div class="controls">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="search" id="q" placeholder="병원명, 공고명, MR·CT·초음파 검색">
       </div>
+      <select id="fDept" aria-label="분야 필터">
+        <option value="">전체 분야</option>
+      </select>
       <select id="fTier">
-        <option value="">병원 4등급 전체</option>
+        <option value="">병원 등급 전체</option>
         <option value="상급종합">상급종합병원 (47)</option>
         <option value="2차대학">2차 대학병원</option>
         <option value="공공·의료원">공공·의료원·보훈</option>
@@ -1085,8 +1098,8 @@
         <option value="대체">휴직대체</option>
       </select>
       <select id="sort">
-        <option value="tier" selected>병원 등급순 (기본)</option>
-        <option value="deadline">마감 임박순</option>
+        <option value="deadline" selected>마감 임박순 (기본)</option>
+        <option value="tier">병원 등급순</option>
         <option value="salary">예상 연봉순</option>
         <option value="seen">최근 발견순</option>
         <option value="org">병원명순</option>
@@ -1112,6 +1125,22 @@
       </table>
       <div class="empty" id="emptyJobs">공고를 불러오는 중…</div>
     </div>
+
+    <details class="ongoing-fold" id="ongoingFold" hidden>
+      <summary id="ongoingSummary">상시 채용 공고</summary>
+      <div class="table-shell">
+        <table>
+          <colgroup>
+            <col style="width:22%">
+            <col>
+            <col style="width:104px">
+            <col style="width:158px">
+            <col style="width:176px">
+          </colgroup>
+          <tbody id="ongoingRows"></tbody>
+        </table>
+      </div>
+    </details>
   </section>
 
   <!-- TAB 1.5: ALT CAREERS & PUBLIC TRACKS (AVAILABLE IN BOTH MAC APP & MOBILE WEB) -->
@@ -1802,7 +1831,18 @@ function fmtDate(j){
   const d = new Date(dm);
   return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`;
 }
-function isNewJob(j){ if (!j.first_seen || j.left < 0) return false; const dm = dayMs(j.first_seen); return dm !== null && (kstTodayMs() - dm) <= DAY; }
+function isNewJob(j){
+  if (!j.first_seen || j.left < 0) return false;
+  const s = String(j.first_seen).trim();
+  const m = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(s);
+  if (!m) return false;
+  const iso = `${m[1]}T${m[2] || "00:00"}:00+09:00`;
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return false;
+  const diff = Date.now() - ts;
+  return diff >= -3600000 && diff <= DAY;
+}
+function deptLabel(d){ return (!d || d === "기타") ? "부서 미기재" : d; }
 function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : t === "검진·기관" ? 4 : 5; }
 function tierMeta(t){
   if (t === "상급종합") return { cls:"t1", desc:"보건복지부 지정 47개 상급종합" };
@@ -2066,8 +2106,7 @@ function renderIntelTab(){
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
-          ${h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : ""}
-          <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")}${h.latest_date ? ` · 최신 ${esc(h.latest_date)}` : ""}</span>
+          <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")}${(showChat && h.latest_date) ? ` · 최신 ${esc(h.latest_date)}` : ""}</span>
         </div>
         <p class="icard-sum">${esc(subSummary)}</p>
         <div class="icard-tags">${tags}</div>
@@ -2164,41 +2203,19 @@ async function addJobToCalendar(job){
 }
 
 function drawDeptChips(){
+  const sel = $("fDept");
+  if (!sel) return;
   const allOpen = (APP.docs.jobs || []).filter(j => dleft(j) >= 0);
-  const clinicOpen = allOpen.filter(j => j.tier === "의원·로컬");
-  const hospOpen = allOpen.filter(j => j.tier !== "의원·로컬");
   const isClinicView = $("fTier").value === "의원·로컬";
-  const baseJobs = isClinicView ? clinicOpen : hospOpen;
+  const baseJobs = isClinicView ? allOpen.filter(j => j.tier === "의원·로컬") : allOpen.filter(j => j.tier !== "의원·로컬");
   const cnt = {};
-  let starCnt = 0;
-  allOpen.forEach(j => { if (isBookmarked(getBookmark(j.id))) starCnt++; });
   baseJobs.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
-  const items = [["","전체",baseJobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
-  const starBtn = `<button type="button" class="chip star-chip" data-star="1" aria-pressed="${STAR_ONLY}">★ 관심·지원<span class="n">${starCnt}</span></button>`;
-  const clinicBtn = `<button type="button" class="chip clinic-chip" data-clinic="1" aria-pressed="${isClinicView}">의원·로컬 시세<span class="n">${clinicOpen.length}</span></button>`;
-  $("deptChips").innerHTML = starBtn + items.map(([v,l,n]) =>
-    `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && DEPT===v}">${l}<span class="n">${n}</span></button>`
-  ).join("") + clinicBtn;
-  $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-    if (b.dataset.star){
-      STAR_ONLY = !STAR_ONLY;
-      if (STAR_ONLY){
-        DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = "";
-        if ($("sort").value === "salary") $("sort").value = "tier";
-      }
-    }
-    else if (b.dataset.clinic){
-      STAR_ONLY = false; DEPT = "";
-      $("fTier").value = isClinicView ? "" : "의원·로컬";
-      $("sort").value = $("fTier").value === "의원·로컬" ? "salary" : "tier";
-    }
-    else {
-      STAR_ONLY = false;
-      DEPT = b.dataset.d;
-      if ($("fTier").value !== "의원·로컬" && $("sort").value === "salary") $("sort").value = "tier";
-    }
-    drawDeptChips(); renderJobs();
-  }));
+  const opts = [
+    `<option value="">전체 분야 (${baseJobs.length})</option>`,
+    ...ALL_DEPTS.map(d => `<option value="${esc(d)}">${esc(deptLabel(d))} (${cnt[d]||0})</option>`),
+  ];
+  sel.innerHTML = opts.join("");
+  sel.value = DEPT || "";
 }
 
 function renderClinicBanner(show){
@@ -2257,7 +2274,7 @@ function renderJobs(){
   const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬");
   const soonCount = openHospList.filter(j => j.left <= 3).length;
   $("sOpen").textContent = openHospList.length + "건";
-  $("sOpenSub").textContent = soonCount > 0 ? `3일 이내 마감 임박 ${soonCount}건` : "병원 4등급 기준";
+  $("sOpenSub").textContent = soonCount > 0 ? `3일내 마감 ${soonCount}건` : "접수 중";
   $("sOpenSub").classList.toggle("soon-alert", soonCount > 0);
   $("bJobs").textContent = openHospList.length;
 
@@ -2270,18 +2287,35 @@ function renderJobs(){
     if (tier){
       if (j.tier !== tier) return false;
     } else if (!STAR_ONLY){
-      // Keep default 4-tier hospital view clean; clinics appear when '의원·로컬' is selected
       if (j.tier === "의원·로컬") return false;
     }
     if (reg && j.region !== reg) return false;
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
     if (typ && typeGroup(j) !== typ) return false;
     if (q){
-      const hay = `${j.org} ${j.field} ${j.place} ${j.dept} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
+      const hay = `${j.org} ${j.field} ${j.place} ${deptLabel(j.dept)} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
+
+  // Deduplicate identical (hospital, title, deadline) postings
+  const dedupMap = new Map();
+  list.forEach(j => {
+    const key = `${normOrgKey(j.org)}|${String(j.field||"").trim().replace(/\s+/g," ")}|${j.deadline||""}`;
+    const prev = dedupMap.get(key);
+    if (!prev){
+      dedupMap.set(key, { ...j, dupCount: 1 });
+    } else {
+      const prevBm = isBookmarked(getBookmark(prev.id));
+      const curBm = isBookmarked(getBookmark(j.id));
+      const preferCur = (curBm && !prevBm) || (!prevBm && sourceRank(j) < sourceRank(prev));
+      const winner = preferCur ? { ...j } : { ...prev };
+      winner.dupCount = (prev.dupCount || 1) + 1;
+      dedupMap.set(key, winner);
+    }
+  });
+  list = [...dedupMap.values()];
 
   list.sort((a,b) => {
     const ac = a.left < 0 ? 1 : 0, bc = b.left < 0 ? 1 : 0;
@@ -2305,162 +2339,180 @@ function renderJobs(){
     return a.org.localeCompare(b.org, "ko");
   });
 
+  const datedList = list.filter(j => !isOngoing(j));
+  const ongoingList = list.filter(j => isOngoing(j));
   const grouped = sort === "tier";
-  const tierCounts = {};
-  if (grouped) list.forEach(j => { tierCounts[j.tier] = (tierCounts[j.tier]||0) + 1; });
-
-  let lastTier = null;
-  const htmlRows = [];
   const jobById = {};
 
-  list.forEach(j => {
-    jobById[j.id] = j;
-    const tm = tierMeta(j.tier);
-    const bm = getBookmark(j.id);
-    if (grouped && j.tier !== lastTier){
-      lastTier = j.tier;
-      htmlRows.push(
-        `<tr class="tier-group ${tm.cls}"><td colspan="5"><div class="tg-inner"><span class="tg-dot"></span><span class="tg-title">${esc(TIER_LABELS[j.tier] || j.tier)}</span><span class="tg-count">${tierCounts[j.tier]}건</span><span class="tg-desc">${tm.desc}</span></div></td></tr>`
-      );
-    }
-
-    let badge = "";
-    if (j.left < 0) badge = '<span class="dday closed">마감</span>';
-    else if (j.left === 998) badge = '<span class="dday muted">상시</span>';
-    else if (j.left === 999) badge = "";
-    else if (j.left === 0) badge = '<span class="dday today">오늘 마감</span>';
-    else badge = `<span class="dday ${j.left<=3?"soon":""}">D-${j.left}</span>`;
-
-    const metaParts = [j.dept || "기타"];
-    if (j.type && j.type !== "채용공고" && j.type !== "정규직") metaParts.push(j.type);
-    if (j.sub) metaParts.push(j.sub);
-    const regChip = j.type === "정규직" ? '<span class="emp-reg">정규직</span>' : "";
-    const salBadge = j.salary
-      ? `<span class="sal-badge">${esc(j.salary)}</span>`
-      : (j.tier === "의원·로컬" ? '<span class="sal-badge muted">급여 협의</span>' : "");
-    const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
-    const tierMicro = grouped ? "" : `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
-    const specsHtml = (j.specs && j.specs.length)
-      ? `<div class="spec-row">${j.specs.map(s => `<span class="spec-chip">${esc(s)}</span>`).join("")}</div>` : "";
-    const stagePill = bm.stage
-      ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
-      : "";
-    const intelMatch = findHospitalIntel(j.org);
-    const bedsNum = j.beds || findHospitalBeds(j.org, intelMatch);
-    const bedPill = (bedsNum > 0 && j.tier !== "의원·로컬")
-      ? `<span class="bed-pill">병상수 ${Number(bedsNum).toLocaleString()}개</span>`
-      : "";
-    const intelPill = intelMatch
-      ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="장비·핵심가치·지원규정 보기">${(intelMatch.data.total_items||0)>0 ? `인텔 ${intelMatch.data.total_items}` : "공식정보"}</button>`
-      : "";
-    const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
-
-    const canCal = /^20\d{2}-\d{2}-\d{2}$/.test(j.deadline || "") && !isOngoing(j);
-    const calTitle = LOCAL_MODE ? "Apple 캘린더에 마감일 추가" : "캘린더 일정(.ics) 다운로드";
-    const calBtn = canCal
-      ? `<button type="button" class="icon-act" data-cal-id="${esc(j.id)}" title="${calTitle}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>` : "";
-    const memoBtn = `<button type="button" class="icon-act" data-bm-open="${esc(j.id)}" title="지원 상태 · 메모 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>`;
-
-    const starSvg = bm.starred
-      ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-
-    htmlRows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
-      <td>
-        <div class="org-row">
-          <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표">${starSvg}</button>
-          <div>
-            <div class="org-name">${esc(j.org)}</div>
-            <div class="org-sub">${tierMicro}${bedPill}${intelPill}${stagePill}</div>
-          </div>
-        </div>
-      </td>
-      <td>
-        <div class="job-title">${esc(j.field)}${newBadge}</div>
-        <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
-        ${specsHtml}
-        ${j.note ? `<div class="job-note">${esc(j.note)}</div>` : ""}
-        ${memoPreview}
-      </td>
-      <td><span class="place-txt">${esc(j.place || j.region)}</span></td>
-      <td>
-        <div class="dl-main"><span>${fmtDate(j)}</span>${badge}</div>
-      </td>
-      <td class="links">
-        <div class="link-stack">
-          <div class="link-btn-row">
-            ${calBtn}${memoBtn}
-            <a class="link-primary" href="${esc(j.url||j.site)}" target="_blank" rel="noopener">공고 &#8599;</a>
-          </div>
-          ${j.site && j.site !== j.url ? `<a class="link-sub" href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>` : ""}
-        </div>
-      </td>
-    </tr>`);
-
-    if (OPEN_DRAWER_ID === j.id){
-      const opts = STAGES.map(s => `<option value="${esc(s)}" ${(bm.stage||"")===s?"selected":""}>${s || "상태 없음"}</option>`).join("");
-      const dismissBtn = LOCAL_MODE
-        ? `<button type="button" class="btn sm danger-ghost" data-bm-dismiss="${esc(j.id)}" title="채용사이트에서 이미 마감·삭제된 공고라면 바로 숨깁니다">이미 마감됨</button>`
-        : "";
-      htmlRows.push(`<tr class="bm-drawer"><td colspan="5">
-        <div class="bm-bar">
-          <select class="input" id="bmStage_${esc(j.id)}">${opts}</select>
-          <input type="text" class="input" id="bmMemo_${esc(j.id)}" value="${esc(bm.memo||"")}" placeholder="메모 (예: 자소서 12/22까지, 면접 일정 등)">
-          <button type="button" class="btn sm primary" data-bm-save="${esc(j.id)}">저장</button>
-          ${dismissBtn}
-          <button type="button" class="btn sm" data-bm-close="1">닫기</button>
-        </div>
-      </td></tr>`);
-    }
-  });
-
-  $("rows").innerHTML = htmlRows.join("");
-  $("emptyJobs").textContent = STAR_ONLY ? "별표(★)하거나 상태를 기록한 관심 공고가 없습니다." : "조건에 맞는 접수 중 공고가 없습니다.";
-  $("emptyJobs").hidden = list.length > 0;
-
-  $("rows").querySelectorAll("[data-star-id]").forEach(btn => btn.addEventListener("click", async () => {
-    const id = btn.dataset.starId;
-    const cur = getBookmark(id);
-    const nextStar = !cur.starred;
-    const nextStage = nextStar ? (cur.stage || "관심") : (cur.stage === "관심" ? "" : (cur.stage || ""));
-    await saveBookmark(id, { starred: nextStar, stage: nextStage });
-    toast(nextStar ? "관심 공고에 추가했습니다." : "관심 공고에서 해제했습니다.");
-  }));
-  $("rows").querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
-    const id = btn.dataset.bmOpen;
-    OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
-    renderJobs();
-  }));
-  $("rows").querySelectorAll("[data-bm-dismiss]").forEach(btn => btn.addEventListener("click", async () => {
-    const id = btn.dataset.bmDismiss;
-    try {
-      const res = await api("/api/jobs/dismiss", { id });
-      if (res.ok){
-        OPEN_DRAWER_ID = null;
-        toast("마감된 공고로 숨겼습니다 (재수집 차단).", "ok");
-        await refresh(false);
+  function buildJobRowsHtml(items, useTierGroup){
+    const tierCounts = {};
+    if (useTierGroup) items.forEach(j => { tierCounts[j.tier] = (tierCounts[j.tier]||0) + 1; });
+    let lastTier = null;
+    const rows = [];
+    items.forEach(j => {
+      jobById[j.id] = j;
+      const tm = tierMeta(j.tier);
+      const bm = getBookmark(j.id);
+      if (useTierGroup && j.tier !== lastTier){
+        lastTier = j.tier;
+        rows.push(
+          `<tr class="tier-group ${tm.cls}"><td colspan="5"><div class="tg-inner"><span class="tg-dot"></span><span class="tg-title">${esc(TIER_LABELS[j.tier] || j.tier)}</span><span class="tg-count">${tierCounts[j.tier]}건</span><span class="tg-desc">${tm.desc}</span></div></td></tr>`
+        );
       }
-    } catch (e) { toast("마감 처리에 실패했습니다.", "err"); }
-  }));
-  $("rows").querySelectorAll("[data-bm-close]").forEach(btn => btn.addEventListener("click", () => {
-    OPEN_DRAWER_ID = null; renderJobs();
-  }));
-  $("rows").querySelectorAll("[data-bm-save]").forEach(btn => btn.addEventListener("click", async () => {
-    const id = btn.dataset.bmSave;
-    const stage = $("bmStage_" + id)?.value || "";
-    const memo = $("bmMemo_" + id)?.value || "";
-    const cur = getBookmark(id);
-    OPEN_DRAWER_ID = null;
-    await saveBookmark(id, { starred: cur.starred || !!stage, stage, memo });
-    toast("지원 상태와 메모를 저장했습니다.", "ok");
-  }));
-  $("rows").querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
-    const job = jobById[btn.dataset.calId];
-    if (job) addJobToCalendar(job);
-  }));
-  $("rows").querySelectorAll("[data-intel-hosp]").forEach(btn => btn.addEventListener("click", () => {
-    openIntelSheet(btn.dataset.intelHosp);
-  }));
+
+      let badge = "";
+      if (j.left < 0) badge = '<span class="dday closed">마감</span>';
+      else if (j.left === 998) badge = '<span class="dday muted">상시</span>';
+      else if (j.left === 999) badge = "";
+      else if (j.left === 0) badge = '<span class="dday today">오늘 마감</span>';
+      else badge = `<span class="dday ${j.left<=3?"soon":""}">D-${j.left}</span>`;
+
+      const metaParts = [deptLabel(j.dept)];
+      if (j.type && j.type !== "채용공고" && j.type !== "정규직") metaParts.push(j.type);
+      if (j.sub) metaParts.push(j.sub);
+      if (j.dupCount > 1) metaParts.push(`동일 공고 ${j.dupCount}건 통합`);
+      const regChip = j.type === "정규직" ? '<span class="emp-reg">정규직</span>' : "";
+      const salBadge = j.salary
+        ? `<span class="sal-badge">${esc(j.salary)}</span>`
+        : (j.tier === "의원·로컬" ? '<span class="sal-badge muted">급여 협의</span>' : "");
+      const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
+      const tierMicro = useTierGroup ? "" : `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
+      const specsHtml = (j.specs && j.specs.length)
+        ? `<div class="spec-row">${j.specs.map(s => `<span class="spec-chip">${esc(s)}</span>`).join("")}</div>` : "";
+      const stagePill = bm.stage
+        ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
+        : "";
+      const intelMatch = findHospitalIntel(j.org);
+      const intelPill = intelMatch
+        ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="장비·핵심가치·지원규정 보기">${(LOCAL_MODE && (intelMatch.data.total_items||0)>0) ? `인텔 ${intelMatch.data.total_items}` : "상세"}</button>`
+        : "";
+      const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
+
+      const canCal = /^20\d{2}-\d{2}-\d{2}$/.test(j.deadline || "") && !isOngoing(j);
+      const calTitle = LOCAL_MODE ? "Apple 캘린더에 마감일 추가" : "캘린더 일정(.ics) 다운로드";
+      const calBtn = canCal
+        ? `<button type="button" class="icon-act" data-cal-id="${esc(j.id)}" title="${calTitle}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>` : "";
+      const memoBtn = `<button type="button" class="icon-act" data-bm-open="${esc(j.id)}" title="지원 상태 · 메모 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>`;
+
+      const starSvg = bm.starred
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+      rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
+        <td>
+          <div class="org-row">
+            <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표">${starSvg}</button>
+            <div>
+              <div class="org-name">${esc(j.org)}</div>
+              <div class="org-sub">${tierMicro}${intelPill}${stagePill}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="job-title">${esc(j.field)}${newBadge}</div>
+          <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
+          ${specsHtml}
+          ${j.note ? `<div class="job-note">${esc(j.note)}</div>` : ""}
+          ${memoPreview}
+        </td>
+        <td><span class="place-txt">${esc(j.place || j.region)}</span></td>
+        <td>
+          <div class="dl-main"><span>${fmtDate(j)}</span>${badge}</div>
+        </td>
+        <td class="links">
+          <div class="link-stack">
+            <div class="link-btn-row">
+              ${calBtn}${memoBtn}
+              <a class="link-primary" href="${esc(j.url||j.site)}" target="_blank" rel="noopener">공고 &#8599;</a>
+            </div>
+            ${j.site && j.site !== j.url ? `<a class="link-sub" href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>` : ""}
+          </div>
+        </td>
+      </tr>`);
+
+      if (OPEN_DRAWER_ID === j.id){
+        const opts = STAGES.map(s => `<option value="${esc(s)}" ${(bm.stage||"")===s?"selected":""}>${s || "상태 없음"}</option>`).join("");
+        const dismissBtn = LOCAL_MODE
+          ? `<button type="button" class="btn sm danger-ghost" data-bm-dismiss="${esc(j.id)}" title="채용사이트에서 이미 마감·삭제된 공고라면 바로 숨깁니다">이미 마감됨</button>`
+          : "";
+        rows.push(`<tr class="bm-drawer"><td colspan="5">
+          <div class="bm-bar">
+            <select class="input" id="bmStage_${esc(j.id)}">${opts}</select>
+            <input type="text" class="input" id="bmMemo_${esc(j.id)}" value="${esc(bm.memo||"")}" placeholder="메모 (예: 자소서 12/22까지, 면접 일정 등)">
+            <button type="button" class="btn sm primary" data-bm-save="${esc(j.id)}">저장</button>
+            ${dismissBtn}
+            <button type="button" class="btn sm" data-bm-close="1">닫기</button>
+          </div>
+        </td></tr>`);
+      }
+    });
+    return rows.join("");
+  }
+
+  $("rows").innerHTML = buildJobRowsHtml(datedList, grouped);
+  $("emptyJobs").textContent = STAR_ONLY
+    ? "별표(★)하거나 상태를 기록한 관심 공고가 없습니다."
+    : (ongoingList.length > 0 ? "마감일이 지정된 공고가 없습니다. 아래 상시 채용 공고를 확인하세요." : "조건에 맞는 접수 중 공고가 없습니다.");
+  $("emptyJobs").hidden = datedList.length > 0;
+
+  const fold = $("ongoingFold");
+  if (ongoingList.length > 0){
+    fold.hidden = false;
+    $("ongoingSummary").textContent = `상시 채용 공고 ${ongoingList.length}건`;
+    $("ongoingRows").innerHTML = buildJobRowsHtml(ongoingList, false);
+  } else {
+    fold.hidden = true;
+    $("ongoingRows").innerHTML = "";
+  }
+
+  function bindJobRowActions(container){
+    if (!container) return;
+    container.querySelectorAll("[data-star-id]").forEach(btn => btn.addEventListener("click", async () => {
+      const id = btn.dataset.starId;
+      const cur = getBookmark(id);
+      const nextStar = !cur.starred;
+      const nextStage = nextStar ? (cur.stage || "관심") : (cur.stage === "관심" ? "" : (cur.stage || ""));
+      await saveBookmark(id, { starred: nextStar, stage: nextStage });
+      toast(nextStar ? "관심 공고에 추가했습니다." : "관심 공고에서 해제했습니다.");
+    }));
+    container.querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
+      const id = btn.dataset.bmOpen;
+      OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
+      renderJobs();
+    }));
+    container.querySelectorAll("[data-bm-dismiss]").forEach(btn => btn.addEventListener("click", async () => {
+      const id = btn.dataset.bmDismiss;
+      try {
+        const res = await api("/api/jobs/dismiss", { id });
+        if (res.ok){
+          OPEN_DRAWER_ID = null;
+          toast("마감된 공고로 숨겼습니다 (재수집 차단).", "ok");
+          await refresh(false);
+        }
+      } catch (e) { toast("마감 처리에 실패했습니다.", "err"); }
+    }));
+    container.querySelectorAll("[data-bm-close]").forEach(btn => btn.addEventListener("click", () => {
+      OPEN_DRAWER_ID = null; renderJobs();
+    }));
+    container.querySelectorAll("[data-bm-save]").forEach(btn => btn.addEventListener("click", async () => {
+      const id = btn.dataset.bmSave;
+      const stage = $("bmStage_" + id)?.value || "";
+      const memo = $("bmMemo_" + id)?.value || "";
+      const cur = getBookmark(id);
+      OPEN_DRAWER_ID = null;
+      await saveBookmark(id, { starred: cur.starred || !!stage, stage, memo });
+      toast("지원 상태와 메모를 저장했습니다.", "ok");
+    }));
+    container.querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
+      const job = jobById[btn.dataset.calId];
+      if (job) addJobToCalendar(job);
+    }));
+    container.querySelectorAll("[data-intel-hosp]").forEach(btn => btn.addEventListener("click", () => {
+      openIntelSheet(btn.dataset.intelHosp);
+    }));
+  }
+  bindJobRowActions($("rows"));
+  bindJobRowActions($("ongoingRows"));
 }
 
 function renderHospitals(){
@@ -2522,10 +2574,9 @@ function renderHospitals(){
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
-          ${hBeds ? `<span class="bed-pill">병상수 ${Number(hBeds).toLocaleString()}개</span>` : ""}
           <span style="font-size:12px;color:var(--faint)">${esc(h.place || h.region)}</span>
         </div>
-        <div class="hcard-status"><span class="dot ${dotCls}"></span><span>${statusText}</span></div>
+        ${isErr ? `<div class="hcard-status"><span class="dot err"></span><span>${statusText}</span></div>` : ""}
         ${isErr && h.last_error ? `<div class="hcard-err">${esc(h.last_error)}</div>` : ""}
         ${histHtml}
       </div>
@@ -2656,16 +2707,15 @@ function updateSummaryCards(){
   const intelCnt = Object.keys(APP.intel?.hospitals || {}).length;
   $("topMeta").textContent = updShort ? `최근 확인 ${updShort}` : "전국 병원 채용 모니터링";
   $("sHealth").textContent = `${ok} / ${active}`;
-  $("sHealthSub").textContent = err > 0
-    ? `오류 ${err}곳 · 인텔 DB ${intelCnt}곳`
-    : `정상 수집 · 인텔 DB ${intelCnt}곳 · ${updShort}`;
+  $("sHealthSub").textContent = err > 0 ? `오류 ${err}곳` : `인텔 ${intelCnt}곳`;
   $("cHealth").classList.toggle("err", err > 0);
+  $("dHealth").hidden = err === 0;
   $("dHealth").className = "dot " + (err > 0 ? "err" : "ok");
-  $("iHealth").className = "kpi-icon " + (err > 0 ? "err" : "ok");
+  $("iHealth").className = "kpi-icon " + (err > 0 ? "err" : "");
   $("bHosp").classList.toggle("err", err > 0);
   $("bHosp").textContent = err > 0 ? `오류 ${err}` : `${active}`;
   if ($("hospScopeNote")){
-    $("hospScopeNote").innerHTML = `<span><strong>공고 수집 대상 ${active}개 병원</strong> (정상 ${ok}곳) · <strong>병원 인텔 DB ${intelCnt}개</strong>와 별도 집계</span>`;
+    $("hospScopeNote").innerHTML = `<span><strong>공고 수집 대상 ${active}개 병원</strong>${err > 0 ? ` (오류 ${err}곳)` : ""} · <strong>병원 인텔 DB ${intelCnt}개</strong></span>`;
   }
   if ($("guideHospCnt")) $("guideHospCnt").textContent = active;
   if ($("guideIntelCnt")) $("guideIntelCnt").textContent = intelCnt;
@@ -2675,7 +2725,7 @@ function updateSummaryCards(){
   const starTotal = openBms.length;
   const appliedCnt = openBms.filter(b => b.stage === "지원완료" || b.stage === "서류합격" || b.stage === "면접").length;
   $("sStar").textContent = starTotal + "건";
-  $("sStarSub").textContent = appliedCnt > 0 ? `지원 진행 ${appliedCnt}건 · 클릭해 모아보기` : "별표(★)로 관심·지원 단계 기록";
+  $("sStarSub").textContent = appliedCnt > 0 ? `지원 진행 ${appliedCnt}건` : "클릭해 모아보기";
 
   if (LOCAL_MODE){
     const tg = APP.telegram || {};
@@ -3034,8 +3084,8 @@ $("cStar").addEventListener("click", () => {
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
   if (STAR_ONLY){
-    DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = "";
-    if ($("sort").value === "salary") $("sort").value = "tier";
+    DEPT = ""; $("fDept").value = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = "";
+    if ($("sort").value === "salary") $("sort").value = "deadline";
   }
   drawDeptChips(); renderJobs();
 });
@@ -3048,9 +3098,14 @@ $("btnStaticTheme").addEventListener("click", () => {
 });
 
 ["q","fRegion","fType","sort","hideClosed"].forEach(id => $(id).addEventListener("input", renderJobs));
+$("fDept").addEventListener("input", () => {
+  STAR_ONLY = false;
+  DEPT = $("fDept").value;
+  renderJobs();
+});
 $("fTier").addEventListener("input", () => {
   STAR_ONLY = false; DEPT = "";
-  $("sort").value = $("fTier").value === "의원·로컬" ? "salary" : "tier";
+  $("sort").value = $("fTier").value === "의원·로컬" ? "salary" : "deadline";
   drawDeptChips(); renderJobs();
 });
 ["hq","hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", renderHospitals));
