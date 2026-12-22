@@ -277,6 +277,11 @@
   }
   .chip.star-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
   .chip.clinic-chip[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+  .bed-pill{
+    display:inline-flex;align-items:center;font-size:11px;font-weight:600;
+    padding:1px 6px;border-radius:5px;font-variant-numeric:tabular-nums;
+    background:var(--surface-2);color:var(--muted);border:1px solid var(--line);line-height:16px;
+  }
   .sal-badge{
     display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;
     padding:1px 7px;border-radius:5px;font-variant-numeric:tabular-nums;
@@ -1473,6 +1478,7 @@ function renderIntelSheet(){
   const tm = tierMeta(h.tier);
   $("sheetTitle").textContent = found.name;
   $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
+    (h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : "") +
     (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
     `<span style="font-size:12px;color:var(--faint)">총 ${h.total_items||0}건 · 최신 ${esc(h.latest_date||"-")}</span>`;
 
@@ -1546,8 +1552,9 @@ function renderIntelTab(){
           <h3>${esc(h.name)}</h3>
           <span class="intel-pill">인텔 ${h.total_items}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:6px">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
+          ${h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : ""}
           <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")} · 최신 ${esc(h.latest_date||"-")}</span>
         </div>
         <p class="icard-sum">${esc(h.summary || "클릭하여 연봉·면접·스펙 인텔을 확인하세요.")}</p>
@@ -1817,6 +1824,10 @@ function renderJobs(){
       ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
       : "";
     const intelMatch = findHospitalIntel(j.org);
+    const bedsNum = j.beds || intelMatch?.data?.beds || 0;
+    const bedPill = (bedsNum > 0 && j.tier !== "의원·로컬")
+      ? `<span class="bed-pill">병상수 ${Number(bedsNum).toLocaleString()}개</span>`
+      : "";
     const intelPill = intelMatch
       ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="채팅방 연봉·면접·스펙 인텔 보기">인텔 ${intelMatch.data.total_items}</button>`
       : "";
@@ -1838,7 +1849,7 @@ function renderJobs(){
           <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표 (마감 D-1 알림)">${starSvg}</button>
           <div>
             <div class="org-name">${esc(j.org)}</div>
-            <div class="org-sub">${tierMicro}${intelPill}${stagePill}</div>
+            <div class="org-sub">${tierMicro}${bedPill}${intelPill}${stagePill}</div>
           </div>
         </div>
       </td>
@@ -1988,6 +1999,7 @@ function renderHospitals(){
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
+          ${h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : ""}
           <span style="font-size:12px;color:var(--faint)">${esc(h.place || h.region)}</span>
         </div>
         <div class="hcard-status"><span class="dot ${dotCls}"></span><span>${statusText}</span></div>

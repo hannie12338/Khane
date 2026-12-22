@@ -40,7 +40,7 @@ from src.classifier import (
 )
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.notifier import TelegramNotifier
-from src.storage import HISTORY_PATH, load_bookmarks, load_json, save_json
+from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
 STATE_PATH = ROOT / "data" / "state.json"
@@ -1340,6 +1340,16 @@ def _run_scan_locked(
                 )
 
     all_rad_jobs = _merge_duplicate_jobs(all_rad_jobs)
+    for j in all_rad_jobs:
+        if j.get("tier") != "의원·로컬" and not j.get("beds"):
+            b = lookup_hospital_beds(j.get("org", ""))
+            if b > 0:
+                j["beds"] = b
+    for h in hospital_statuses:
+        if not h.get("beds"):
+            b = lookup_hospital_beds(h.get("name", ""))
+            if b > 0:
+                h["beds"] = b
     all_rad_jobs.sort(key=_job_sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
