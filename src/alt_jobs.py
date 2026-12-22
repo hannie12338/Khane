@@ -1,0 +1,450 @@
+"""Daily live scraper for non-hospital / alternative radiographer career postings.
+
+Sources (all verified HTTP 200, zero login/CAPTCHA):
+  1. 나라일터 (gojobs.go.kr)       - 공무원·관세청·식약처·질병청·국립병원·교정청·병무청
+  2. 잡알리오 (job.alio.go.kr)     - 비병원 공공기관 (의료기기안전정보원·심평원·원자력·연구원)
+  3. 잡코리아 (jobkorea.co.kr)     - 의료기기 어플리케이터(CAS)·FSE·의료AI·비파괴·검사원
+  4. 사람인   (saramin.co.kr)      - 의료기기 어플리케이터·의료AI·비파괴·검사원
+"""
+from __future__ import annotations
+
+import concurrent.futures
+import html
+import re
+import urllib.parse
+from typing import Any, Dict, List, Tuple
+
+from .adapters.aggregators import _extract_region
+from .adapters.common import _clean_text, _is_closed_text
+from .classifier import days_left, extract_date_range, kst_today, make_job_id, parse_date_str
+from .http_client import fetch
+
+# Exclude result/announcement notices on 나라일터
+_GOJOBS_EXCLUDE_RE = re.compile(
+    r"최종합격|합격자\s*발표|서류전형\s*합격|필기시험\s*(?:일시|장소|합격|공고)|"
+    r"면접시험\s*(?:일시|장소|일정|안내|계획)|임용후보자|시험장소|가산점\s*등록|이의제기|"
+    r"성적\s*열람|변경\s*공고.*합격|취소\s*공고"
+)
+
+# Exclude regular hospitals/clinics when scraping private/public alt-career boards
+_HOSPITAL_ORG_RE = re.compile(
+    r"병원|의료원|의원|클리닉|의료재단|의료법인|요양원|보건소|치과|한의원|산부인과|정형외과|내과|안과|피부과"
+)
+
+# Private alt-career positive relevance filter
+_PRIVATE_ALT_RE = re.compile(
+    r"어플리케이터|application|app\.?\s*specialist|\bcas\b|\bfse\b|field\s*service|"
+    r"의료기기|의료\s*ai|의료영상|영상\s*ai|방사선\s*치료\s*솔루션|방사선\s*안전|방사선\s*검사|"
+    r"비파괴|임상\s*지원|임상\s*전문가|임상\s*응용|ra\b|qa\b|인허가|초음파.*(?:임상|application|어플|교육)|"
+    r"ct.*(?:어플|application|엔지니어|fse)|mr[i]?.*(?:어플|application|엔지니어|fse)|x-?ray",
+    re.I,
+)
+
+# Exclude irrelevant industrial/construction/retail noise
+_PRIVATE_NOISE_RE = re.compile(
+    r"카스|전자저울|토목|건축안전|건설안전|산업안전기사|소방안전|전기안전|보일러|지게차|용접사|도장|배관|청소|미화|조리|경비원",
+    re.I,
+)
+
+
+def _classify_alt_cat(org: str, title: str, source: str) -> str:
+    txt = f"{org} {title}"
+    if source == "나라일터" or any(k in txt for k in ("관세청", "식약처", "식품의약품", "질병관리청", "보건복지부", "국립", "교정청", "병무청", "공무원", "전문경력관", "임기제")):
+        return "공무원·국가기관"
+    if source == "잡알리오" or any(k in txt for k in ("건강보험", "심사평가원", "원자력", "안전정보원", "기초과학연구원", "한전", "공단", "연구원")):
+        return "공기업·공공기관"
+    if any(k in txt.lower() for k in ("의료ai", "의료 ai", "인공지능", "영상ai", "영상 ai", "루닛", "뷰노", "제이엘케이", "코어라인", "팬토믹스", "딥노이드", "휴런", "메디컬아이피", "임상시험", "cro", "cra")):
+        return "의료AI·CRO"
+    if any(k in txt for k in ("비파괴", "검사원", "안전관리", "RI", "SRI", "계측")):
+        return "검사·비파괴·안전"
+    return "의료기기·CAS/FSE"
+
+
+def _scrape_gojobs() -> List[Dict[str, Any]]:
+    """Scrape 나라일터 (gojobs.go.kr) for radiographer/medical-tech/X-ray/med-device civil & public postings."""
+    out: List[Dict[str, Any]] = []
+    seen_sn = set()
+    keywords = ("방사선", "의료기술", "X-ray", "의료기기")
+    today_iso = kst_today().isoformat()
+
+    for kw in keywords:
+        url = (
+            "https://www.gojobs.go.kr/apmList.do"
+            f"?menuNo=401&mngrMenuYn=N&selMenuNo=400&pageIndex=1&searchKeyword={urllib.parse.quote(kw)}"
+        )
+        try:
+            resp = fetch(url, timeout=14)
+        except Exception:
+            continue
+
+        # Parse table rows
+        for m_tr in re.finditer(r"<tr[^>]*>(.*?)</tr>", resp.text, re.S | re.I):
+            row = m_tr.group(1)
+            m_fn = re.search(r"fn_apmView\(\s*['\"]([^'\"]+)['\"]\s*,\s*['\"]([^'\"]+)['\"]", row)
+            if not m_fn:
+                continue
+            wdcode, empmnsn = m_fn.group(1), m_fn.group(2)
+            if empmnsn in seen_sn:
+                continue
+
+            tds = [
+                _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(td)))
+                for td in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)
+            ]
+            if len(tds) < 4:
+                continue
+
+            # Extract title from anchor inside row
+            m_a = re.search(r"<a[^>]*fn_apmView[^>]*>(.*?)</a>", row, re.S | re.I)
+            title = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_a.group(1)))) if m_a else tds[1]
+            if not title or _GOJOBS_EXCLUDE_RE.search(title) or _is_closed_text(title):
+                continue
+
+            # Find org & date range from cells
+            org = ""
+            deadline = ""
+            row_text = " ".join(tds)
+            for td in tds:
+                if "~" in td and re.search(r"20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}", td):
+                    _, dl = extract_date_range(td)
+                    if dl:
+                        deadline = dl
+            if not deadline:
+                dates = re.findall(r"20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}", row_text)
+                if dates:
+                    deadline = parse_date_str(dates[-1]) or ""
+
+            # Skip expired postings
+            if deadline and deadline < today_iso:
+                continue
+
+            # Org is typically in td[2] or td[1] (whichever is not the title/number/date)
+            for td in tds:
+                if not td or td == title or td.isdigit() or re.search(r"20\d{2}[.\-/]", td) or td in ("마감", "진행중", "접수중", "채용중"):
+                    continue
+                if any(k in td for k in ("부", "청", "처", "원", "위원회", "공단", "병원", "시", "도", "센터", "공사")):
+                    org = td
+                    break
+            if not org:
+                org = tds[2] if len(tds) > 2 and tds[2] != title else "국가기관·공공"
+
+            # Relevance guard for broad keyword `의료기기` or `의료기술`
+            joined = f"{org} {title}"
+            if kw == "의료기기" and not any(k in joined for k in ("의료기기", "방사선", "영상", "심사", "식약", "안전정보원", "연구")):
+                continue
+            if kw == "의료기술" and any(k in title for k in ("치과위생사", "물리치료사", "임상병리사", "작업치료사", "치기공사")) and "방사선" not in title:
+                continue
+            if any(k in title for k in ("운전", "청소", "조리", "간호조무사", "영양사", "약사")) and "방사선" not in title and "의료기기" not in title:
+                continue
+
+            seen_sn.add(empmnsn)
+            detail_url = (
+                f"https://www.gojobs.go.kr/apmView.do"
+                f"?empmnsn={empmnsn}&wdcode={wdcode}&menuNo=401&mngrMenuYn=N&selMenuNo=400"
+            )
+            out.append({
+                "id": make_job_id("alt_gojobs", title, detail_url),
+                "org": org,
+                "title": title,
+                "url": detail_url,
+                "deadline": deadline,
+                "days_left": days_left(deadline) if deadline else None,
+                "region": _extract_region(f"{org} {title}"),
+                "category": _classify_alt_cat(org, title, "나라일터"),
+                "source": "나라일터",
+                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자|취급감독", title, re.I) else "",
+            })
+    return out
+
+
+def _scrape_alio_alt() -> List[Dict[str, Any]]:
+    """Scrape 잡알리오 (job.alio.go.kr) for non-hospital public-sector alt-career postings."""
+    out: List[Dict[str, Any]] = []
+    seen_idx = set()
+    keywords = ("의료기기", "방사선안전", "원자력", "비파괴", "방사선")
+    today_iso = kst_today().isoformat()
+
+    for kw in keywords:
+        url = f"https://job.alio.go.kr/recruit.do?keyword={urllib.parse.quote(kw)}&pageNo=1"
+        try:
+            resp = fetch(url, timeout=14)
+        except Exception:
+            continue
+
+        for m_tr in re.finditer(r"<tr[^>]*>(.*?)</tr>", resp.text, re.S | re.I):
+            row = m_tr.group(1)
+            m_idx = re.search(r"recruitview\.do\?idx=(\d+)", row)
+            if not m_idx:
+                continue
+            idx = m_idx.group(1)
+            if idx in seen_idx:
+                continue
+
+            tds = [
+                _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(td)))
+                for td in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)
+            ]
+            if len(tds) < 5:
+                continue
+
+            m_a = re.search(r"<a[^>]*recruitview\.do\?idx=\d+[^>]*>(.*?)</a>", row, re.S | re.I)
+            title = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_a.group(1)))) if m_a else tds[2]
+            org = tds[3] if len(tds) > 3 else ""
+            if not title or not org:
+                continue
+            # Exclude hospitals & hospital-branch postings (already tracked in main hospital tab)
+            if _HOSPITAL_ORG_RE.search(org) or re.search(r"\[[^\]]*(?:병원|의료원)[^\]]*\]", title):
+                continue
+            # Exclude irrelevant blue-collar/facility maintenance roles
+            if re.search(r"단기노무원|용접공|시설관리원|운전원|미화|경비|청소|조리|시설장비팀\(전기\)", title):
+                continue
+
+            # Extract deadline
+            deadline = ""
+            for td in tds:
+                if "~" in td and re.search(r"\d{2,4}[.\-/]\d{1,2}[.\-/]\d{1,2}", td):
+                    _, dl = extract_date_range(td)
+                    if dl:
+                        deadline = dl
+                        break
+            if not deadline:
+                dates = re.findall(r"20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}", " ".join(tds))
+                if dates:
+                    deadline = parse_date_str(dates[-1]) or ""
+            if deadline and deadline < today_iso:
+                continue
+            if _is_closed_text(title):
+                continue
+
+            # Relevance check for broad `원자력` keyword
+            if kw == "원자력" and not any(k in f"{org} {title}" for k in ("방사선", "원자력", "안전", "보건", "기술", "연구", "인턴", "기간제", "신입")):
+                continue
+
+            seen_idx.add(idx)
+            detail_url = f"https://job.alio.go.kr/recruitview.do?idx={idx}"
+            out.append({
+                "id": make_job_id("alt_alio", title, detail_url),
+                "org": org,
+                "title": title,
+                "url": detail_url,
+                "deadline": deadline,
+                "days_left": days_left(deadline) if deadline else None,
+                "region": _extract_region(f"{org} {title}"),
+                "category": _classify_alt_cat(org, title, "잡알리오"),
+                "source": "잡알리오",
+                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리|취급감독|원자력", f"{org} {title}", re.I) else "",
+            })
+    return out
+
+
+def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
+    """Scrape JobKorea for non-hospital MedTech CAS/FSE, Medical AI, and NDT postings."""
+    out: List[Dict[str, Any]] = []
+    seen_gi = set()
+    keywords = (
+        "방사선사 어플리케이터",
+        "의료기기 어플리케이터",
+        "의료기기 FSE",
+        "의료AI 방사선사",
+        "방사선 검사원",
+        "의료기기 CAS",
+    )
+    today_iso = kst_today().isoformat()
+
+    for kw in keywords:
+        url = (
+            "https://www.jobkorea.co.kr/Search/"
+            f"?stext={urllib.parse.quote(kw)}&tabType=recruit&Ord=RegDtDesc&Page_No=1"
+        )
+        try:
+            resp = fetch(url, timeout=14)
+        except Exception:
+            continue
+
+        # Parse modern JobKorea CardJob blocks
+        for m in re.finditer(
+            r'href="(https?://www\.jobkorea\.co\.kr/Recruit/GI_Read/(\d+)[^"]*)"[^>]*>(.*?)</a>',
+            resp.text,
+            re.S | re.I,
+        ):
+            href, gi_id, a_inner = m.group(1), m.group(2), m.group(3)
+            if gi_id in seen_gi:
+                continue
+            title = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(a_inner)))
+            if len(title) < 4 or title in ("스크랩", "즉시지원", "홈페이지 지원"):
+                continue
+
+            # Grab surrounding card context
+            ctx_start = max(0, m.start() - 500)
+            ctx_end = min(len(resp.text), m.end() + 1400)
+            ctx = resp.text[ctx_start:ctx_end]
+
+            m_corp = re.search(
+                r'(?:Co_Read|company)[^"]*"[^>]*>(.*?)</a>',
+                ctx,
+                re.S | re.I,
+            )
+            org = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_corp.group(1)))) if m_corp else ""
+            if not org or _HOSPITAL_ORG_RE.search(org):
+                continue
+
+            joined = f"{org} {title}"
+            if _PRIVATE_NOISE_RE.search(joined) or not _PRIVATE_ALT_RE.search(joined):
+                continue
+            if _is_closed_text(title):
+                continue
+
+            # Deadline from context
+            deadline = ""
+            ctx_clean = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(ctx)))
+            m_dl = re.search(r"~\s*(\d{2}/\d{2}|\d{4}\.\d{2}\.\d{2})", ctx_clean)
+            if m_dl:
+                deadline = parse_date_str(m_dl.group(1)) or ""
+            if deadline and deadline < today_iso:
+                continue
+
+            seen_gi.add(gi_id)
+            clean_url = f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gi_id}"
+            out.append({
+                "id": make_job_id("alt_jk", title, clean_url),
+                "org": org,
+                "title": title,
+                "url": clean_url,
+                "deadline": deadline,
+                "days_left": days_left(deadline) if deadline else None,
+                "region": _extract_region(ctx_clean[:400]),
+                "category": _classify_alt_cat(org, title, "잡코리아"),
+                "source": "잡코리아",
+                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자", title, re.I) else "",
+            })
+    return out
+
+
+def _scrape_saramin_alt() -> List[Dict[str, Any]]:
+    """Scrape Saramin for non-hospital MedTech CAS, Medical AI, and NDT postings."""
+    out: List[Dict[str, Any]] = []
+    seen_rec = set()
+    keywords = (
+        "방사선사 어플리케이터",
+        "의료기기 어플리케이터",
+        "의료AI 방사선사",
+        "방사선 검사원",
+    )
+    today_iso = kst_today().isoformat()
+
+    for kw in keywords:
+        url = (
+            "https://www.saramin.co.kr/zf_user/search/recruit"
+            f"?searchType=search&searchword={urllib.parse.quote(kw)}&recruitPage=1&recruitSort=reg_dt&recruitPageCount=30"
+        )
+        try:
+            resp = fetch(url, timeout=14)
+        except Exception:
+            continue
+
+        for block in re.split(r'<div[^>]+class="[^"]*item_recruit[^"]*"', resp.text)[1:]:
+            m_rec = re.search(r'rec_idx=(\d+)', block)
+            if not m_rec:
+                continue
+            rec_idx = m_rec.group(1)
+            if rec_idx in seen_rec:
+                continue
+
+            m_title = re.search(r'class="job_tit"[^>]*>.*?<a[^>]*title="([^"]+)"', block, re.S | re.I)
+            if not m_title:
+                m_title = re.search(r'class="job_tit"[^>]*>.*?<a[^>]*>(.*?)</a>', block, re.S | re.I)
+            m_corp = re.search(r'class="corp_name"[^>]*>.*?<a[^>]*>(.*?)</a>', block, re.S | re.I)
+            if not m_title or not m_corp:
+                continue
+
+            title = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_title.group(1))))
+            org = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_corp.group(1))))
+            if not org or not title or _HOSPITAL_ORG_RE.search(org):
+                continue
+
+            joined = f"{org} {title}"
+            if _PRIVATE_NOISE_RE.search(joined) or not _PRIVATE_ALT_RE.search(joined):
+                continue
+            if _is_closed_text(title):
+                continue
+
+            deadline = ""
+            m_dl = re.search(r'class="date"[^>]*>(.*?)</span>', block, re.S | re.I)
+            if m_dl:
+                dl_txt = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_dl.group(1))))
+                deadline = parse_date_str(dl_txt) or ""
+            if deadline and deadline < today_iso:
+                continue
+
+            m_loc = re.search(r'class="job_condition"[^>]*>(.*?)</div>', block, re.S | re.I)
+            loc_txt = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_loc.group(1)))) if m_loc else ""
+
+            seen_rec.add(rec_idx)
+            clean_url = f"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx={rec_idx}"
+            out.append({
+                "id": make_job_id("alt_sr", title, clean_url),
+                "org": org,
+                "title": title,
+                "url": clean_url,
+                "deadline": deadline,
+                "days_left": days_left(deadline) if deadline else None,
+                "region": _extract_region(loc_txt or joined),
+                "category": _classify_alt_cat(org, title, "사람인"),
+                "source": "사람인",
+                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자", title, re.I) else "",
+            })
+    return out
+
+
+def _dedup_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Merge duplicates across 나라일터/잡알리오/잡코리아/사람인 by normalized org + title."""
+    by_key: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    for j in jobs:
+        no = re.sub(r"\(주\)|㈜|\(유\)|\s+|[^가-힣a-zA-Z0-9]", "", j["org"]).lower()
+        nt = re.sub(r"\[[^\]]*\]|\([^)]*\)|[^가-힣a-zA-Z0-9]", "", j["title"]).lower()[:22]
+        key = (no, nt)
+        if key not in by_key:
+            by_key[key] = dict(j)
+        else:
+            prev = by_key[key]
+            # Merge source labels
+            if j["source"] not in prev["source"]:
+                prev["source"] = f"{prev['source']}, {j['source']}"
+            # Prefer real deadline over empty
+            if not prev.get("deadline") and j.get("deadline"):
+                prev["deadline"] = j["deadline"]
+                prev["days_left"] = j.get("days_left")
+    cat_order = {"공무원·국가기관": 0, "공기업·공공기관": 1, "의료기기·CAS/FSE": 2, "의료AI·CRO": 3, "검사·비파괴·안전": 4}
+    res = list(by_key.values())
+    res.sort(key=lambda x: (
+        cat_order.get(x.get("category", ""), 9),
+        0 if x.get("deadline") else 1,
+        x.get("deadline") or "9999-12-31",
+        x.get("org", ""),
+    ))
+    return res
+
+
+def scrape_all_alt_jobs() -> List[Dict[str, Any]]:
+    """Run all 4 alt-career scrapers in parallel (fail-safe: never raises)."""
+    fns = (_scrape_gojobs, _scrape_alio_alt, _scrape_jobkorea_alt, _scrape_saramin_alt)
+    all_jobs: List[Dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(fn) for fn in fns]
+        for f in concurrent.futures.as_completed(futs):
+            try:
+                all_jobs.extend(f.result())
+            except Exception:
+                continue
+    return _dedup_alt_jobs(all_jobs)
+
+
+if __name__ == "__main__":
+    items = scrape_all_alt_jobs()
+    print(f"TOTAL ALT JOBS: {len(items)}")
+    by_cat: Dict[str, int] = {}
+    for it in items:
+        by_cat[it["category"]] = by_cat.get(it["category"], 0) + 1
+    print("BY CAT:", by_cat)
+    for it in items[:20]:
+        print(f"  [{it['category']}] ({it['source']}) {it['org']} — {it['title']} | {it['deadline'] or '상시'}")

@@ -25,6 +25,7 @@ from src.adapters import (
     enrich_job_deadline,
     scrape_portal,
 )
+from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
     KST,
     classify_dept,
@@ -676,6 +677,14 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     fresh_clinics = _dedup_prefer_salary(fresh_clinics)
     fresh_deep_hosps = _dedup_prefer_salary(fresh_deep_hosps)
 
+    # Also refresh non-hospital / alternative career postings (fail-safe: carry over previous if empty)
+    try:
+        fresh_alt_jobs = scrape_all_alt_jobs()
+    except Exception:
+        fresh_alt_jobs = []
+    if not fresh_alt_jobs:
+        fresh_alt_jobs = prev_cache.get("alt_jobs") or []
+
     cache_payload = {
         "synced_at": now_str,
         "synced_ts": int(time.time()),
@@ -683,6 +692,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
         "portal_health": cache_health,
         "clinic_jobs": fresh_clinics,
         "deep_hospital_jobs": fresh_deep_hosps,
+        "alt_jobs": fresh_alt_jobs,
     }
     save_json(CLINIC_CACHE_PATH, cache_payload)
 
@@ -704,9 +714,11 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     open_hosps = [j for j in merged_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_stats = _compute_clinic_stats(clean_clinics, cache_payload)
     docs["jobs"] = merged_jobs
+    docs["alt_jobs"] = fresh_alt_jobs
     docs["clinic_stats"] = clinic_stats
     docs.setdefault("summary", {})["open_jobs"] = len(open_hosps)
     docs["summary"]["clinic_open_jobs"] = len(clean_clinics)
+    docs["summary"]["alt_open_jobs"] = len(fresh_alt_jobs)
     if write_docs:
         save_json(DOCS_JOBS_PATH, docs)
 
@@ -1340,6 +1352,7 @@ def _run_scan_locked(
         f"Clinic jobs: {len(clinic_open_jobs)} open ({clinic_stats['with_salary']} with salary, avg {clinic_stats['avg_annual']}만)"
     )
 
+    alt_open_jobs = active_cache.get("alt_jobs") or []
     docs_payload = {
         "updated": now_str,
         "summary": {
@@ -1352,6 +1365,7 @@ def _run_scan_locked(
             "error_hospitals": err_hospitals,
             "open_jobs": len(open_jobs),
             "clinic_open_jobs": len(clinic_open_jobs),
+            "alt_open_jobs": len(alt_open_jobs),
             "new_jobs": len(new_jobs),
         },
         "clinic_stats": clinic_stats,
@@ -1362,6 +1376,7 @@ def _run_scan_locked(
             "employment_groups": settings.get("employment_groups", []),
         },
         "jobs": all_rad_jobs,
+        "alt_jobs": alt_open_jobs,
         "hospitals": hospital_statuses,
     }
 

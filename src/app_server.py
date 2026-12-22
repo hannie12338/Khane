@@ -320,6 +320,10 @@ class AppHandler(BaseHTTPRequestHandler):
             self._send_json(200, load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []}))
             return
 
+        if path == "/alt_careers.json":
+            self._send_json(200, load_json(ROOT / "docs" / "alt_careers.json", {}))
+            return
+
         if path == "/api/state":
             docs = load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []})
             hospitals_cfg = load_json(HOSPITALS_PATH, {"portals": []})

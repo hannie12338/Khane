@@ -623,8 +623,73 @@
   }
   .toast.show{opacity:1;transform:translateY(0)}
 
+  /* Alt Careers Tab */
+  .alt-strat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+  .alt-strat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:13px 15px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:5px;
+  }
+  .alt-strat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .alt-strat h4{margin:0;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .alt-strat p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:12px}
+  .acard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:15px 17px;box-shadow:var(--shadow-card);cursor:pointer;
+    display:flex;flex-direction:column;gap:9px;transition:transform .12s,border-color .14s,box-shadow .14s;
+  }
+  .acard:hover{border-color:var(--accent-line);transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .acard-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .ri-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:17px}
+  .ri-pill.none{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
+  .ri-pill.opt{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+  .ri-pill.req{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line)}
+  .fresh-pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);line-height:17px}
+  .fresh-pill.exp{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+  .acard h3{margin:0;font-size:15.5px;font-weight:750;color:var(--ink);letter-spacing:-0.015em;line-height:1.32}
+  .acard-tag{margin:0;font-size:12.8px;color:var(--ink-2);line-height:1.5}
+  .acard-meta{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--line);font-size:12.2px;color:var(--muted)}
+  .acard-meta b{color:var(--ink-2);font-weight:650;margin-right:4px}
+  .acard-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;font-size:12px;color:var(--accent);font-weight:650}
+  .alt-detail-sec{margin-bottom:15px}
+  .alt-detail-sec h4{margin:0 0 7px;font-size:13px;font-weight:750;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .alt-detail-sec ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.6}
+  .alt-detail-sec li{margin-bottom:4px}
+  .exam-box{background:var(--surface-subtle);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin-bottom:7px}
+  .exam-box-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .exam-box-det{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .exam-callout{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:var(--r-md);padding:10px 12px;font-size:12.5px;color:var(--ink);line-height:1.55;margin-top:6px}
+  .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pc-box{background:var(--surface-subtle);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
+  .pc-box.pro{border-color:var(--ok-line)}
+  .pc-box.con{border-color:var(--warn-line)}
+  .pc-box h5{margin:0 0 5px;font-size:12px;font-weight:750}
+  .pc-box.pro h5{color:var(--ok)}
+  .pc-box.con h5{color:var(--warn)}
+  .pc-box ul{margin:0;padding-left:16px;font-size:12.3px;line-height:1.55;color:var(--ink-2)}
+  .portal-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .portal-link{
+    display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:var(--r-md);
+    background:var(--card);border:1px solid var(--line-strong);color:var(--ink-2);
+    font-size:12.3px;font-weight:600;text-decoration:none;transition:all .12s;
+  }
+  .portal-link:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .alt-job-list{display:flex;flex-direction:column;gap:8px}
+  .alt-job-row{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .alt-job-row:hover{border-color:var(--accent-line)}
+  .alt-job-main{flex:1 1 320px;min-width:0}
+  .alt-job-org{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+  .alt-job-title{font-size:14px;font-weight:650;color:var(--ink);line-height:1.38}
+  .alt-job-right{display:flex;align-items:center;gap:10px;flex:none}
+
   [hidden]{display:none !important}
   @media (max-width:780px){
+    .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
+    .alt-grid{grid-template-columns:1fr}
     .brand-sub,.tg-desc{display:none}
     .strip,.strip.static-mode{grid-template-columns:repeat(2,1fr)}
     .strip-cell:nth-child(2){border-right:none}
@@ -668,6 +733,7 @@
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
+      <button type="button" role="tab" id="tAlt" aria-selected="false">공공·타직종 <span class="badge" id="bAlt">0</span></button>
       <button type="button" role="tab" id="tHosp" aria-selected="false">병원 현황 <span class="badge" id="bHosp">0</span></button>
       <button type="button" role="tab" id="tIntel" aria-selected="false" class="local-only">병원 인텔 <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
@@ -770,6 +836,57 @@
         <tbody id="rows"></tbody>
       </table>
       <div class="empty" id="emptyJobs">공고를 불러오는 중…</div>
+    </div>
+  </section>
+
+  <!-- TAB 1.5: ALT CAREERS & PUBLIC TRACKS (AVAILABLE IN BOTH MAC APP & MOBILE WEB) -->
+  <section id="pAlt" hidden>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <div class="seg" role="group" aria-label="공공·타직종 보기 전환" id="altModeSeg">
+        <button type="button" data-amode="guide" aria-pressed="true">진출 분야 백과 <span id="altGuideCnt"></span></button>
+        <button type="button" data-amode="jobs" aria-pressed="false">실시간 타직종 공고 <span id="altJobsCnt"></span></button>
+        <button type="button" data-amode="portals" aria-pressed="false">공식 사이트 모음</button>
+      </div>
+      <span style="font-size:12px;color:var(--faint)" id="altMetaNote">RI 미취득 상태에서도 바로 도전 가능한 비병원·공공·기업 16대 트랙</span>
+    </div>
+
+    <!-- SUB-PANE A: CAREER ENCYCLOPEDIA -->
+    <div id="altGuidePane">
+      <div class="alt-strat-grid" id="altStratGrid"></div>
+      <div class="chips" id="altCatChips"></div>
+      <div class="controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="aq" placeholder="관세청, 군무원, 건보, 과목, 연봉, 의료기기, AI 검색">
+        </div>
+        <label class="chk-inline"><input type="checkbox" id="aRiOnly"> RI 불필요만 보기</label>
+        <label class="chk-inline"><input type="checkbox" id="aFreshOnly"> 신입·무경력 가능만</label>
+      </div>
+      <div class="alt-grid" id="altTrackGrid"></div>
+      <div class="empty" id="emptyAltTracks" hidden>조건에 맞는 진출 분야가 없습니다.</div>
+    </div>
+
+    <!-- SUB-PANE B: LIVE NON-HOSPITAL ALT JOBS -->
+    <div id="altJobsPane" hidden>
+      <div class="chips" id="altJobCatChips"></div>
+      <div class="controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="ajq" placeholder="기관명, 기업명, 어플리케이터, 의료기기, 관세청, 식약처 검색">
+        </div>
+        <label class="chk-inline"><input type="checkbox" id="ajNoRi"> RI 필요·우대 공고 제외</label>
+      </div>
+      <div class="alt-job-list" id="altJobList"></div>
+      <div class="empty" id="emptyAltJobs" hidden>현재 수집된 실시간 타직종 공고가 없습니다. (매일 09:00 자동 갱신)</div>
+    </div>
+
+    <!-- SUB-PANE C: OFFICIAL PORTALS -->
+    <div id="altPortalsPane" hidden>
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">&#8599;</span><h3>공무원 · 공기업 · 글로벌 의료기기 · AI 공식 채용 사이트</h3></div>
+        <p style="font-size:12.8px;color:var(--muted);margin:0 0 10px">나라일터·잡알리오·잡코리아·사람인에서 자동 수집되지 않는 원서접수 전용 포털 및 외국계 본사 커리어 페이지 바로가기입니다.</p>
+        <div class="portal-chips" id="altPortalChips"></div>
+      </div>
     </div>
   </section>
 
@@ -1150,7 +1267,7 @@
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot">
-      <span style="font-size:11.5px;color:var(--faint)">채팅방 익명 수집 · 참고용 정보</span>
+      <span id="sheetFootNote" style="font-size:11.5px;color:var(--faint)">채팅방 익명 수집 · 참고용 정보</span>
       <div style="display:flex;gap:8px" id="sheetFootActs"></div>
     </div>
   </div>
@@ -1167,7 +1284,11 @@ const STAGES = ["", "관심", "지원예정", "지원완료", "서류합격", "�
 const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원","의원·로컬":"의원·로컬 (알림없음·시세 참고)"};
 
 let LOCAL_MODE = false;
-let APP = { docs:{jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, intel:{hospitals:{},general:[],stats:{}}, all_hospitals:[] };
+let APP = { docs:{jobs:[],alt_jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, intel:{hospitals:{},general:[],stats:{}}, all_hospitals:[] };
+let ALT_DATA = { categories:[], strategy_cards:[], quick_portals:[], tracks:[] };
+let ALT_MODE = "guide";
+let ALT_CAT = "all";
+let ALT_JOB_CAT = "all";
 let DEPT = "";
 let STAR_ONLY = false;
 let OPEN_DRAWER_ID = null;
@@ -1264,7 +1385,7 @@ function setStatusBox(id, msg, kind=""){
 }
 
 function setTab(name){
-  const map = {jobs:["tJobs","pJobs"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  const map = {jobs:["tJobs","pJobs"], alt:["tAlt","pAlt"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
   Object.entries(map).forEach(([k,[t,p]]) => {
     if (!$(t) || !$(p)) return;
     $(t).setAttribute("aria-selected", String(k===name));
@@ -1332,6 +1453,7 @@ function renderIntelSheet(){
 
   const hospMeta = (APP.docs.hospitals || []).find(x => normOrgKey(x.name) === normOrgKey(found.name));
   const openCnt = (APP.docs.jobs || []).filter(j => dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)).length;
+  $("sheetFootNote").textContent = "채팅방 익명 수집 · 참고용 정보";
   $("sheetFootActs").innerHTML =
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
     (hospMeta?.site ? `<a class="btn sm" style="text-decoration:none" href="${esc(hospMeta.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
@@ -2010,9 +2132,212 @@ async function refresh(updateForm=false){
   updateSummaryCards();
   drawDeptChips();
   renderJobs();
+  renderAltTab();
   renderHospitals();
   if (LOCAL_MODE) renderIntelTab();
   if (updateForm && LOCAL_MODE) renderSettingsForm();
+}
+
+async function loadAltCareers(){
+  try {
+    const url = LOCAL_MODE ? "/alt_careers.json?t=" + Date.now() : "./alt_careers.json?t=" + Date.now();
+    const r = await fetch(url);
+    if (r.ok) ALT_DATA = await r.json();
+  } catch (e) {}
+  renderAltTab();
+}
+
+function openAltDetail(trackId){
+  const t = (ALT_DATA.tracks || []).find(x => x.id === trackId);
+  if (!t) return;
+  const riCls = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
+  $("sheetTitle").textContent = t.name;
+  $("sheetSub").innerHTML =
+    `<span class="ri-pill ${riCls}">${esc(t.ri_label)}</span>` +
+    `<span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>` +
+    `<span class="icat-tag">${esc(t.category_label)}</span>`;
+
+  const subjectsHtml = (t.exam_subjects || []).map(s =>
+    `<div class="exam-box"><div class="exam-box-name">${esc(s.name)}</div><div class="exam-box-det">${esc(s.detail)}</div></div>`
+  ).join("");
+
+  $("sheetBody").innerHTML = `
+    <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5">${esc(t.tagline)}</p>
+
+    <div class="exam-box" style="margin-bottom:14px">
+      <div class="exam-box-det"><b>예상 연봉:</b> ${esc(t.salary)}</div>
+      <div class="exam-box-det" style="margin-top:3px"><b>근무 형태:</b> ${esc(t.work_style)}</div>
+      <div class="exam-box-det" style="margin-top:3px"><b>채용 시기:</b> ${esc(t.hiring_season)}</div>
+    </div>
+
+    <div class="alt-detail-sec">
+      <h4>응시자격 및 RI 요건</h4>
+      <ul>${(t.eligibility || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+
+    <div class="alt-detail-sec">
+      <h4>전형 절차 및 단계별 평가</h4>
+      <ul>${(t.process || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+
+    <div class="alt-detail-sec">
+      <h4>필기 · 실기 과목 및 출제 범위</h4>
+      ${subjectsHtml}
+      ${t.exam_notes ? `<div class="exam-callout"><b>핵심 포인트 · 제외 범위:</b> ${esc(t.exam_notes)}</div>` : ""}
+    </div>
+
+    <div class="alt-detail-sec">
+      <h4>합격선 · 경쟁률 · 프리패스 스펙</h4>
+      <div class="exam-box"><div class="exam-box-det">${esc(t.cutoff_specs)}</div></div>
+    </div>
+
+    <div class="alt-detail-sec">
+      <h4>장단점 비교</h4>
+      <div class="pros-cons">
+        <div class="pc-box pro"><h5>장점</h5><ul>${(t.pros_cons?.pros || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="pc-box con"><h5>단점 · 주의</h5><ul>${(t.pros_cons?.cons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      </div>
+    </div>
+
+    <div class="alt-detail-sec">
+      <h4>실전 준비 팁</h4>
+      <ul>${(t.prep_tips || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+  `;
+
+  $("sheetFootNote").textContent = "2025~2026 공식 공고 기준 · 지원 전 최신 공고문 확인";
+  $("sheetFootActs").innerHTML = (t.official_urls || []).map(u =>
+    `<a class="btn sm primary" style="text-decoration:none" href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.label)} &#8599;</a>`
+  ).join("");
+  $("intelModal").hidden = false;
+}
+
+function renderAltTab(){
+  const tracks = ALT_DATA.tracks || [];
+  const altJobs = APP.docs?.alt_jobs || [];
+  $("bAlt").textContent = tracks.length;
+  $("altGuideCnt").textContent = tracks.length ? `(${tracks.length})` : "";
+  $("altJobsCnt").textContent = `(${altJobs.length})`;
+
+  $("altGuidePane").hidden = ALT_MODE !== "guide";
+  $("altJobsPane").hidden = ALT_MODE !== "jobs";
+  $("altPortalsPane").hidden = ALT_MODE !== "portals";
+
+  // 1. Strategy cards
+  const strats = ALT_DATA.strategy_cards || [];
+  $("altStratGrid").innerHTML = strats.map(s => `
+    <div class="alt-strat">
+      <div class="alt-strat-top">
+        <h4>${esc(s.title)}</h4>
+        <span class="ri-pill none">${esc(s.badge)}</span>
+      </div>
+      <p>${esc(s.desc)}</p>
+    </div>
+  `).join("");
+
+  // 2. Category chips & track cards
+  const cats = ALT_DATA.categories || [];
+  $("altCatChips").innerHTML = cats.map(c => {
+    const cnt = c.id === "all" ? tracks.length : tracks.filter(t => t.category === c.id).length;
+    return `<button type="button" class="chip" data-acat="${esc(c.id)}" aria-pressed="${ALT_CAT === c.id}">${esc(c.label)}<span class="n">${cnt}</span></button>`;
+  }).join("");
+  $("altCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    ALT_CAT = b.dataset.acat; renderAltTab();
+  }));
+
+  const q = ($("aq")?.value || "").trim().toLowerCase();
+  const riOnly = !!$("aRiOnly")?.checked;
+  const freshOnly = !!$("aFreshOnly")?.checked;
+
+  const shownTracks = tracks.filter(t => {
+    if (ALT_CAT !== "all" && t.category !== ALT_CAT) return false;
+    if (riOnly && t.ri_status !== "none") return false;
+    if (freshOnly && !t.fresh_ok) return false;
+    if (q){
+      const hay = [
+        t.name, t.category_label, t.tagline, t.salary, t.work_style, t.hiring_season,
+        t.cutoff_specs, t.exam_notes,
+        ...(t.eligibility || []), ...(t.process || []), ...(t.prep_tips || []),
+        ...(t.exam_subjects || []).map(s => `${s.name} ${s.detail}`),
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  $("altTrackGrid").innerHTML = shownTracks.map(t => {
+    const riCls = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
+    const subjSummary = (t.exam_subjects || []).map(s => s.name).slice(0, 3).join(" · ");
+    return `<div class="acard" data-alt-track="${esc(t.id)}">
+      <div class="acard-badges">
+        <span class="ri-pill ${riCls}">${esc(t.ri_label)}</span>
+        <span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>
+        <span class="icat-tag">${esc(t.category_label)}</span>
+      </div>
+      <h3>${esc(t.name)}</h3>
+      <p class="acard-tag">${esc(t.tagline)}</p>
+      <div class="acard-meta">
+        <div><b>연봉</b>${esc(t.salary)}</div>
+        <div><b>전형·과목</b>${esc(subjSummary || "서류 · 면접")}</div>
+        <div><b>채용시기</b>${esc(t.hiring_season)}</div>
+      </div>
+      <div class="acard-foot">
+        <span>과목·제외범위·커트라인·전략 상세보기</span>
+        <span>&#8594;</span>
+      </div>
+    </div>`;
+  }).join("");
+  $("altTrackGrid").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
+  $("emptyAltTracks").hidden = shownTracks.length > 0;
+
+  // 3. Live non-hospital jobs pane
+  const jCats = ["all", "공무원·국가기관", "공기업·공공기관", "의료기기·CAS/FSE", "의료AI·CRO", "검사·비파괴·안전"];
+  $("altJobCatChips").innerHTML = jCats.map(c => {
+    const cnt = c === "all" ? altJobs.length : altJobs.filter(j => j.category === c).length;
+    const lbl = c === "all" ? "전체" : c;
+    return `<button type="button" class="chip" data-ajcat="${esc(c)}" aria-pressed="${ALT_JOB_CAT === c}">${esc(lbl)}<span class="n">${cnt}</span></button>`;
+  }).join("");
+  $("altJobCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    ALT_JOB_CAT = b.dataset.ajcat; renderAltTab();
+  }));
+
+  const jq = ($("ajq")?.value || "").trim().toLowerCase();
+  const noRi = !!$("ajNoRi")?.checked;
+  const shownJobs = altJobs.filter(j => {
+    if (ALT_JOB_CAT !== "all" && j.category !== ALT_JOB_CAT) return false;
+    if (noRi && j.ri_hint) return false;
+    if (jq && !`${j.org} ${j.title} ${j.category} ${j.region} ${j.source}`.toLowerCase().includes(jq)) return false;
+    return true;
+  });
+
+  $("altJobList").innerHTML = shownJobs.map(j => {
+    const lf = j.deadline ? Math.round((dayMs(j.deadline) - kstTodayMs()) / DAY) : null;
+    const dlBadge = j.deadline
+      ? `<span class="dday ${lf !== null && lf <= 3 ? "soon" : ""}">${lf === 0 ? "오늘 마감" : lf > 0 ? "D-" + lf : j.deadline.slice(5)}</span>`
+      : `<span class="dday">상시</span>`;
+    return `<div class="alt-job-row">
+      <div class="alt-job-main">
+        <div class="alt-job-org">
+          <span class="icat-tag">${esc(j.category)}</span>
+          <span>${esc(j.org)}</span>
+          ${j.region && j.region !== "전국" ? `<span style="color:var(--faint)">· ${esc(j.region)}</span>` : ""}
+          <span style="color:var(--faint)">· ${esc(j.source)}</span>
+          ${j.ri_hint ? `<span class="ri-pill opt">${esc(j.ri_hint)}</span>` : ""}
+        </div>
+        <div class="alt-job-title">${esc(j.title)}</div>
+      </div>
+      <div class="alt-job-right">
+        ${dlBadge}
+        <a class="btn sm primary" style="text-decoration:none" href="${esc(j.url)}" target="_blank" rel="noopener">공고 &#8599;</a>
+      </div>
+    </div>`;
+  }).join("");
+  $("emptyAltJobs").hidden = shownJobs.length > 0;
+
+  // 4. Quick portals
+  $("altPortalChips").innerHTML = (ALT_DATA.quick_portals || []).map(p =>
+    `<a class="portal-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} &#8599;</a>`
+  ).join("");
 }
 
 async function runScanNow(mode="fast"){
@@ -2048,10 +2373,17 @@ function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 
 // Navigation & Filters
 $("tJobs").addEventListener("click", () => setTab("jobs"));
+$("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); });
 $("tHosp").addEventListener("click", () => setTab("hosp"));
 $("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });
 $("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tGuide").addEventListener("click", () => setTab("guide"));
+document.querySelectorAll("#altModeSeg button").forEach(b => b.addEventListener("click", () => {
+  ALT_MODE = b.dataset.amode;
+  document.querySelectorAll("#altModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.amode === ALT_MODE)));
+  renderAltTab();
+}));
+["aq","aRiOnly","aFreshOnly","ajq","ajNoRi"].forEach(id => $(id).addEventListener("input", renderAltTab));
 $("btnCloseSheet").addEventListener("click", () => { $("intelModal").hidden = true; });
 $("intelModal").addEventListener("click", e => { if (e.target === $("intelModal")) $("intelModal").hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("intelModal").hidden = true; });
@@ -2178,7 +2510,7 @@ document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("cl
     $("kpiStrip").classList.add("static-mode");
     $("btnStaticTheme").hidden = false;
   }
-  try { await refresh(true); }
+  try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
 })();
 </script>
