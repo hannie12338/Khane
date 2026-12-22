@@ -25,8 +25,8 @@ if str(ROOT) not in sys.path:
 from src.config import load_secrets, load_settings, save_secrets, save_settings
 from src.http_client import fetch
 from src.notifier import TelegramNotifier
-from src.storage import load_bookmarks, load_intel, load_json, save_bookmarks
-from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, run_clinic_sweep, run_scan
+from src.storage import load_bookmarks, load_intel, load_json, save_bookmarks, save_json
+from src.tracker import CLINIC_CACHE_PATH, DOCS_JOBS_PATH, HOSPITALS_PATH, STATE_PATH, run_clinic_sweep, run_scan
 
 APP_UI_PATH = ROOT / "docs" / "index.html"
 PLIST_LABEL = "com.radtracker.agent"
@@ -469,6 +469,36 @@ class AppHandler(BaseHTTPRequestHandler):
                     bms[jid] = cur
                 save_bookmarks(bms)
             self._send_json(200, {"ok": True, "bookmarks": bms})
+            return
+
+        if path == "/api/jobs/dismiss":
+            jid = str(body.get("id") or "").strip()
+            if not jid:
+                self._send_json(400, {"ok": False, "error": "Missing job id"})
+                return
+            now_kst = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+            with DATA_LOCK:
+                st = load_json(STATE_PATH, {})
+                st.setdefault("dismissed_jobs", {})[jid] = now_kst
+                save_json(STATE_PATH, st)
+
+                docs = load_json(DOCS_JOBS_PATH, {})
+                if isinstance(docs.get("jobs"), list):
+                    for j in docs["jobs"]:
+                        if j.get("id") == jid:
+                            j["closed"] = True
+                    open_h = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") != "의원·로컬"]
+                    open_c = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") == "의원·로컬"]
+                    docs.setdefault("summary", {})["open_jobs"] = len(open_h)
+                    docs["summary"]["clinic_open_jobs"] = len(open_c)
+                    save_json(DOCS_JOBS_PATH, docs)
+
+                cache = load_json(CLINIC_CACHE_PATH, {})
+                if isinstance(cache.get("clinic_jobs"), list):
+                    cache["clinic_jobs"] = [j for j in cache["clinic_jobs"] if j.get("id") != jid]
+                    cache["deep_hospital_jobs"] = [j for j in (cache.get("deep_hospital_jobs") or []) if j.get("id") != jid]
+                    save_json(CLINIC_CACHE_PATH, cache)
+            self._send_json(200, {"ok": True})
             return
 
         if path == "/api/calendar/open":

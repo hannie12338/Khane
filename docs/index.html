@@ -1486,14 +1486,21 @@ function drawDeptChips(){
   $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     if (b.dataset.star){
       STAR_ONLY = !STAR_ONLY;
-      if (STAR_ONLY){ DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = ""; }
+      if (STAR_ONLY){
+        DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = "";
+        if ($("sort").value === "salary") $("sort").value = "tier";
+      }
     }
     else if (b.dataset.clinic){
       STAR_ONLY = false; DEPT = "";
       $("fTier").value = isClinicView ? "" : "의원·로컬";
       $("sort").value = $("fTier").value === "의원·로컬" ? "salary" : "tier";
     }
-    else { STAR_ONLY = false; DEPT = b.dataset.d; }
+    else {
+      STAR_ONLY = false;
+      DEPT = b.dataset.d;
+      if ($("fTier").value !== "의원·로컬" && $("sort").value === "salary") $("sort").value = "tier";
+    }
     drawDeptChips(); renderJobs();
   }));
 }
@@ -1692,11 +1699,15 @@ function renderJobs(){
 
     if (OPEN_DRAWER_ID === j.id){
       const opts = STAGES.map(s => `<option value="${esc(s)}" ${(bm.stage||"")===s?"selected":""}>${s || "상태 없음"}</option>`).join("");
+      const dismissBtn = LOCAL_MODE
+        ? `<button type="button" class="btn sm danger-ghost" data-bm-dismiss="${esc(j.id)}" title="채용사이트에서 이미 마감·삭제된 공고라면 바로 숨깁니다">이미 마감됨</button>`
+        : "";
       htmlRows.push(`<tr class="bm-drawer"><td colspan="5">
         <div class="bm-bar">
           <select class="input" id="bmStage_${esc(j.id)}">${opts}</select>
           <input type="text" class="input" id="bmMemo_${esc(j.id)}" value="${esc(bm.memo||"")}" placeholder="메모 (예: 자소서 12/22까지, 면접 일정 등)">
           <button type="button" class="btn sm primary" data-bm-save="${esc(j.id)}">저장</button>
+          ${dismissBtn}
           <button type="button" class="btn sm" data-bm-close="1">닫기</button>
         </div>
       </td></tr>`);
@@ -1719,6 +1730,17 @@ function renderJobs(){
     const id = btn.dataset.bmOpen;
     OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
     renderJobs();
+  }));
+  $("rows").querySelectorAll("[data-bm-dismiss]").forEach(btn => btn.addEventListener("click", async () => {
+    const id = btn.dataset.bmDismiss;
+    try {
+      const res = await api("/api/jobs/dismiss", { id });
+      if (res.ok){
+        OPEN_DRAWER_ID = null;
+        toast("마감된 공고로 숨겼습니다 (재수집 차단).", "ok");
+        await refresh(false);
+      }
+    } catch (e) { toast("마감 처리에 실패했습니다.", "err"); }
   }));
   $("rows").querySelectorAll("[data-bm-close]").forEach(btn => btn.addEventListener("click", () => {
     OPEN_DRAWER_ID = null; renderJobs();
@@ -2043,7 +2065,10 @@ $("btnQuickGuide").addEventListener("click", () => setTab("guide"));
 $("cStar").addEventListener("click", () => {
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
-  if (STAR_ONLY){ DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = ""; }
+  if (STAR_ONLY){
+    DEPT = ""; $("fTier").value = ""; $("fRegion").value = ""; $("fType").value = "";
+    if ($("sort").value === "salary") $("sort").value = "tier";
+  }
   drawDeptChips(); renderJobs();
 });
 $("cTg").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });

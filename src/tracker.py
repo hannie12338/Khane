@@ -512,8 +512,10 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     settings = load_settings()
     known_tier_map = _build_known_tier_map(portals)
     now_str = kst_now_str()
-    carry_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
+    carry_cutoff = (kst_today() - dt.timedelta(days=5)).isoformat()
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
+    state_for_dismiss = load_json(STATE_PATH, {})
+    dismissed_ids = set((state_for_dismiss.get("dismissed_jobs") or {}).keys())
 
     prev_cache = load_json(CLINIC_CACHE_PATH, {})
     prev_clinic_by_id: Dict[str, Dict[str, Any]] = {
@@ -565,7 +567,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
             if norm_org in known_tier_map and not any(bad in org_name for bad in ("의원", "클리닉")):
                 tier_val = known_tier_map[norm_org]
             jid = make_job_id(pid, raw.url, raw.title)
-            if jid in seen_in_run:
+            if jid in seen_in_run or jid in dismissed_ids:
                 continue
             seen_in_run.add(jid)
 
@@ -619,7 +621,14 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
         if not j["closed"] and j["tier"] == "일반종합" and (not j.get("deadline") or (not j.get("salary") and not j.get("_salary_checked")))
         and j.get("url")
     ][:20]
-    to_enrich = need_clinic_enrich + need_gen_enrich
+    # Also run liveness verification on previously-cached ongoing postings (catches deleted/closed clinic links!)
+    need_liveness = [
+        j for j in candidates
+        if not j["closed"] and j.get("url") and j not in need_clinic_enrich and j not in need_gen_enrich
+        and (not j.get("deadline") or str(j.get("deadline")) >= "2090-01-01")
+        and str(j.get("first_seen") or "")[:10] < now_str[:10]
+    ][:40]
+    to_enrich = need_clinic_enrich + need_gen_enrich + need_liveness
     if to_enrich:
         with concurrent.futures.ThreadPoolExecutor(max_workers=10) as epool:
             efuts = {epool.submit(enrich_job_deadline, j["url"]): j for j in to_enrich}
@@ -794,7 +803,11 @@ def _run_scan_locked(
                 seen_fps.setdefault(make_job_fingerprint(str(pj["org"]), str(pj["field"])), str(pj.get("first_seen") or now_str))
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     geo_carried_jobs: List[Dict[str, Any]] = []
-    carry_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
+    carry_cutoff = (kst_today() - dt.timedelta(days=5)).isoformat()
+    dismissed_map: Dict[str, str] = dict(state.get("dismissed_jobs") or {})
+    dismiss_cutoff = (kst_today() - dt.timedelta(days=30)).isoformat()
+    dismissed_map = {k: v for k, v in dismissed_map.items() if str(v)[:10] >= dismiss_cutoff}
+    dismissed_ids = set(dismissed_map.keys())
 
     # Phase 1: Collect portal health & candidate radiographer jobs
     for portal in ordered_portals:
@@ -914,7 +927,7 @@ def _run_scan_locked(
                 continue
 
             jid = make_job_id(pid, raw.url, raw.title)
-            if jid in seen_in_run:
+            if jid in seen_in_run or jid in dismissed_ids:
                 continue
             seen_in_run.add(jid)
 
@@ -982,6 +995,14 @@ def _run_scan_locked(
             and not j.get("_salary_checked") and j.get("url") and j not in need_dl
         ][:20]
         need_sal.extend(need_gen_sal)
+
+        need_liveness = [
+            j for j in candidates
+            if not j["closed"] and j.get("url") and j not in need_dl and j not in need_sal
+            and (not j.get("deadline") or str(j.get("deadline")) >= "2090-01-01")
+            and str(j.get("first_seen") or "")[:10] < now_str[:10]
+        ][:40]
+        need_sal.extend(need_liveness)
 
     need_enrich = need_dl + need_sal
     if need_enrich:
@@ -1178,6 +1199,8 @@ def _run_scan_locked(
     else:
         # Fast 15-min run: merge surviving cached clinics + deep general hospitals cleanly without re-scraping
         for cached_c in prev_cache.get("clinic_jobs") or []:
+            if cached_c.get("id") in dismissed_ids:
+                continue
             san = _sanitize_cached_job(cached_c, known_tier_map, carry_cutoff)
             if not san:
                 continue
@@ -1193,6 +1216,8 @@ def _run_scan_locked(
                     all_rad_jobs.append(clean_c)
 
         for cached_dh in prev_cache.get("deep_hospital_jobs") or []:
+            if cached_dh.get("id") in dismissed_ids:
+                continue
             san = _sanitize_cached_job(cached_dh, known_tier_map, carry_cutoff)
             if not san or san.get("tier") == "의원·로컬":
                 continue
@@ -1476,6 +1501,7 @@ def _run_scan_locked(
             state["seen_jobs"] = _prune_seen_jobs(seen_jobs, open_ids)
             state["seen_fingerprints"] = _prune_seen_fingerprints(seen_fps, open_fps)
             state["portal_health"] = portal_health
+            state["dismissed_jobs"] = dismissed_map
             save_json(STATE_PATH, state)
 
     docs_payload["alerts_sent"] = alerts_sent

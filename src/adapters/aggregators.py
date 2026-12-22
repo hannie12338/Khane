@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
@@ -1149,23 +1150,43 @@ def scrape_nursejob(portal: Dict[str, Any]) -> List[RawJob]:
     return jobs
 
 
+_DETAIL_PATH_MARKERS = ("gi_read", "rec_idx=", "jobpost.asp", "recruitseqno=", "recruit_view", "empdetailauthview")
+_CLOSED_DETAIL_RE = re.compile(
+    r"접수가\s*마감되었|마감된\s*(?:채용)?(?:공고|정보)|채용이\s*(?:마감|종료)|지원이\s*마감되었|공고가\s*(?:마감|종료|삭제)|"
+    r"삭제된\s*(?:채용)?(?:공고|정보)|존재하지\s*않는\s*(?:채용)?(?:공고|정보|게시물)|진행\s*중인\s*채용정보가\s*아닙니다|"
+    r"종료된\s*(?:채용)?(?:공고|정보)|마감\s*처리된\s*공고"
+)
+_JS_CLOSED_RE = re.compile(r"alert\s*\(\s*['\"][^'\"]{0,60}(?:마감|삭제|종료|존재하지|유효하지)[^'\"]*['\"]")
+
+
 def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool, str, int]:
     """Fetch a single job detail page and return (deadline_ymd, note_hint, is_closed, salary_label, salary_est)."""
     if not url or not url.startswith("http"):
         return None, None, False, "", 0
     try:
         resp = fetch(url, timeout=10, retries=0)
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return None, None, True, "", 0
+        return None, None, False, "", 0
     except Exception:
         return None, None, False, "", 0
 
     raw = resp.text
     clean = _clean_text(raw)
 
+    # Detect redirect from a job detail URL back to homepage / list / error page (deleted posting)
+    req_low = url.lower()
+    final_low = (resp.url or "").lower()
+    if any(m in req_low for m in _DETAIL_PATH_MARKERS) and not any(m in final_low for m in _DETAIL_PATH_MARKERS):
+        if len(clean) < 1500 or "error" in final_low or final_low.rstrip("/").count("/") <= 3:
+            return None, None, True, "", 0
+
     sal_lbl, sal_est = _extract_salary_from_jsonld(raw)
     if not sal_lbl:
         sal_lbl, sal_est = _extract_salary_from_text(clean)
 
-    if re.search(r"접수가\s*마감되었|마감된\s*(?:채용)?공고|채용이\s*마감|지원이\s*마감되었|공고가\s*마감", clean):
+    if _CLOSED_DETAIL_RE.search(clean) or _JS_CLOSED_RE.search(raw):
         return None, None, True, sal_lbl, sal_est
 
     m_vt = re.search(r'"validThrough"\s*:\s*"(20\d{2}-\d{2}-\d{2})', raw)

@@ -8,40 +8,40 @@
     "ok_hospitals": 106,
     "warning_hospitals": 0,
     "error_hospitals": 0,
-    "open_jobs": 125,
-    "clinic_open_jobs": 371,
+    "open_jobs": 139,
+    "clinic_open_jobs": 369,
     "new_jobs": 14
   },
   "clinic_stats": {
-    "total_open": 371,
-    "with_salary": 125,
-    "avg_annual": 3830,
+    "total_open": 369,
+    "with_salary": 123,
+    "avg_annual": 3840,
     "median_annual": 3720,
     "min_annual": 2059,
     "max_annual": 8060,
     "by_region": {
       "서울": {
-        "total": 98,
+        "total": 100,
         "count": 41,
         "avg": 4240
       },
       "경기": {
-        "total": 90,
+        "total": 89,
         "count": 22,
         "avg": 4120
       },
       "부산": {
-        "total": 35,
+        "total": 36,
         "count": 4,
         "avg": 3030
       },
       "대구": {
-        "total": 30,
+        "total": 29,
         "count": 1,
         "avg": 2800
       },
       "인천": {
-        "total": 24,
+        "total": 23,
         "count": 10,
         "avg": 3920
       },
@@ -60,25 +60,20 @@
         "count": 7,
         "avg": 3410
       },
-      "전남": {
-        "total": 8,
-        "count": 8,
-        "avg": 3410
-      },
       "울산": {
         "total": 8,
         "count": 0,
         "avg": 0
       },
+      "전남": {
+        "total": 7,
+        "count": 7,
+        "avg": 3330
+      },
       "충북": {
         "total": 6,
         "count": 2,
         "avg": 3250
-      },
-      "제주": {
-        "total": 5,
-        "count": 5,
-        "avg": 3140
       },
       "강원": {
         "total": 5,
@@ -95,20 +90,25 @@
         "count": 0,
         "avg": 0
       },
+      "제주": {
+        "total": 4,
+        "count": 4,
+        "avg": 3170
+      },
       "광주": {
         "total": 4,
         "count": 3,
         "avg": 3070
       }
     },
-    "synced_at": "2026-12-22 10:18",
+    "synced_at": "2026-12-22 10:32",
     "sources": {
-      "메디잡": 132,
+      "메디잡": 133,
       "사람인": 113,
-      "널스잡": 80,
-      "고용24": 70,
-      "잡코리아": 28,
-      "인크루트": 7
+      "널스잡": 79,
+      "고용24": 71,
+      "잡코리아": 27,
+      "인크루트": 1
     }
   },
   "settings": {
@@ -461,6 +461,103 @@
       "first_seen": "2026-12-21 19:42"
     },
     {
+      "id": "c5b613fcecb01bac",
+      "org": "부산백병원",
+      "tier": "상급종합",
+      "region": "부산",
+      "place": "부산 부산진구",
+      "field": "[부산백병원] 영상의학과 정규직 방사선사(신입) 채용공고(26.12...",
+      "dept": "영상의학과",
+      "type": "정규직",
+      "sub": "신입",
+      "specs": [
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-23",
+      "closed": false,
+      "note": "고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=77489&infoTypeCd=VALIDATION",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "43ecfb7a9dad4e73",
+      "org": "삼성서울병원",
+      "tier": "상급종합",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "심장혈관조영실 방사선사 경력직 채용",
+      "dept": "혈관조영",
+      "type": "채용공고",
+      "sub": "경력",
+      "specs": [
+        "혈관조영",
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-23",
+      "closed": false,
+      "note": "인크루트 수집",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170000009",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "63953af46d050e95",
+      "org": "서울아산병원",
+      "tier": "상급종합",
+      "region": "서울",
+      "place": "서울 송파구",
+      "field": "산부인과 외래 초음파 방사선사 채용",
+      "dept": "초음파",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "초음파",
+        "경력",
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-27",
+      "closed": false,
+      "note": "인크루트, 고용24 수집",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612080004202",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "e34e268d882ae653",
+      "org": "영남대학교의료원",
+      "tier": "상급종합",
+      "region": "대구",
+      "place": "대구",
+      "field": "정규직 방사선사 신규채용 [영상의학팀, 심장혈관센터]",
+      "dept": "혈관조영",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "혈관조영",
+        "신입",
+        "경력"
+      ],
+      "salary": "연봉 4,300만",
+      "salary_est": 4300,
+      "start": "2026-12-22",
+      "deadline": "2026-12-28",
+      "closed": false,
+      "note": "잡코리아, 사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55874637",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "1c4938e29acbc2d2",
       "org": "강북삼성병원",
       "tier": "상급종합",
@@ -503,6 +600,27 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50519475",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-21 11:21"
+    },
+    {
+      "id": "108d455460572b9c",
+      "org": "강북삼성병원",
+      "tier": "상급종합",
+      "region": "서울",
+      "place": "서울 종로구",
+      "field": "예방건진센터 기업건진파트 방사선사 모집",
+      "dept": "건강검진",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "",
+      "closed": false,
+      "note": "잡코리아 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50558675",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "0db440baa3cbee71",
@@ -752,6 +870,125 @@
       "first_seen": "2026-12-21 13:21"
     },
     {
+      "id": "f74529ed14a90f26",
+      "org": "강남성심병원",
+      "tier": "2차대학",
+      "region": "서울",
+      "place": "서울 영등포구",
+      "field": "정규직 방사선사 채용 공고(심뇌혈관조영실, 경력직 채용)",
+      "dept": "혈관조영",
+      "type": "정규직",
+      "sub": "경력",
+      "specs": [
+        "혈관조영",
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-27",
+      "closed": false,
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55879107",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "dbe7c8ef3478f84e",
+      "org": "강동경희대학교병원",
+      "tier": "2차대학",
+      "region": "서울",
+      "place": "서울 강동구",
+      "field": "[147회차] 영상의학과 의료기술직 방사선사 채용 안내",
+      "dept": "영상의학과",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력",
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-27",
+      "closed": false,
+      "note": "인크루트, 고용24 수집",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612210000532",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "a1c8f62a0fc76fd2",
+      "org": "의정부성모병원",
+      "tier": "2차대학",
+      "region": "경기",
+      "place": "경기 의정부시",
+      "field": "영상의학팀 방사선직(계약직-초음파 업무) 모집",
+      "dept": "초음파",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "초음파",
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-27",
+      "closed": false,
+      "note": "잡코리아, 사람인 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50545809",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "4c14c369e0899aaa",
+      "org": "차의과학대학교부속구미차병원",
+      "tier": "2차대학",
+      "region": "경북",
+      "place": "경북 구미시",
+      "field": "영상의학과 방사선사 모집(임시직)",
+      "dept": "영상의학과",
+      "type": "임시직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-27",
+      "closed": false,
+      "note": "잡코리아, 사람인 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50575376",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "313e03b947dd2886",
+      "org": "가톨릭관동대학교 국제성모병원",
+      "tier": "2차대학",
+      "region": "인천",
+      "place": "인천 서해구",
+      "field": "[계약직] 기능검사팀 유방갑상선초음파실 방사선사 모집",
+      "dept": "초음파",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "초음파",
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2027-01-04",
+      "closed": false,
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55892035",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "521e10cd3f191a9a",
       "org": "순천향대학교부속구미병원",
       "tier": "2차대학",
@@ -880,6 +1117,29 @@
       "first_seen": "2026-12-21 13:21"
     },
     {
+      "id": "3cf248c51ab5e600",
+      "org": "경상북도김천의료원",
+      "tier": "공공·의료원",
+      "region": "경북",
+      "place": "경북 김천시",
+      "field": "방사선사 임금피크제 대체인력 채용",
+      "dept": "기타",
+      "type": "계약직",
+      "sub": "휴직대체",
+      "specs": [
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-27",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55888073",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "49d497f8bcf6d705",
       "org": "근로복지공단 대전병원",
       "tier": "공공·의료원",
@@ -903,6 +1163,53 @@
       "url": "https://job.alio.go.kr/recruitview.do?idx=308193",
       "site": "https://job.alio.go.kr/recruit.do?keyword=%EB%B0%A9%EC%82%AC%EC%84%A0",
       "first_seen": "2026-12-21 11:21"
+    },
+    {
+      "id": "a9bb246c63fe92f3",
+      "org": "경상북도안동의료원",
+      "tier": "공공·의료원",
+      "region": "경북",
+      "place": "경북 안동시",
+      "field": "계약직 방사선사(육아휴직 대체) 채용 재공고",
+      "dept": "기타",
+      "type": "계약직",
+      "sub": "휴직대체",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2027-01-02",
+      "closed": false,
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55901087",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
+      "id": "b22b76041c2e3f7a",
+      "org": "국민건강보험공단 일산병원",
+      "tier": "공공·의료원",
+      "region": "전국",
+      "place": "전국",
+      "field": "2027년 상반기 정규직(보건직-방사선사) 모집공고",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2027-01-04",
+      "closed": false,
+      "note": "인크루트 수집",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612220000108",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "b3599ea5983b5a96",
@@ -2960,6 +3267,29 @@
       "first_seen": "2026-12-21 19:42"
     },
     {
+      "id": "60352a68b6971232",
+      "org": "대구파티마병원",
+      "tier": "일반종합",
+      "region": "대구",
+      "place": "대구",
+      "field": "대구파티마병원 영상의학팀 방사선사(계약직) 채용공고",
+      "dept": "영상의학과",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55902388",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "16ba7ec06a45b103",
       "org": "삼일정풍병원",
       "tier": "의원·로컬",
@@ -3069,6 +3399,30 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3801604",
       "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
+    },
+    {
+      "id": "ba6c106e78e58e03",
+      "org": "새움병원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 금천구",
+      "field": "[새움병원] 심장초음파사 경력직 채용",
+      "dept": "초음파",
+      "type": "채용공고",
+      "sub": "경력",
+      "specs": [
+        "초음파",
+        "경력"
+      ],
+      "salary": "연봉 4,500~6,000만",
+      "salary_est": 5250,
+      "start": "2026-12-22",
+      "deadline": "2026-12-26",
+      "closed": false,
+      "note": "잡코리아 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50436577",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-21 20:20"
     },
     {
       "id": "1170dd546aa3d97c",
@@ -3182,6 +3536,27 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800760",
       "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
+    },
+    {
+      "id": "d31616930aa3e395",
+      "org": "삼성 서울 정형외과",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 금천구",
+      "field": "토요일 계속 근무가능한 방사선사 아르바이트 선생님 구인 합니다.",
+      "dept": "기타",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2026-12-28",
+      "closed": false,
+      "note": "메디잡 수집",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802884",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "8c6991f9feb1aec5",
@@ -3523,7 +3898,7 @@
       "start": "2026-12-22",
       "deadline": "2026-12-31",
       "closed": false,
-      "note": "잡코리아, 인크루트, 고용24 수집",
+      "note": "잡코리아, 고용24 수집",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50490166",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-21 20:20"
@@ -3758,6 +4133,29 @@
       "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55742154&infoTypeCd=VALIDATION",
       "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
       "first_seen": "2026-12-22 09:32"
+    },
+    {
+      "id": "177315f62108b64b",
+      "org": "마리아산부인과의원",
+      "tier": "의원·로컬",
+      "region": "인천",
+      "place": "인천",
+      "field": "인천 서해구 마리아 산부인과에서 방사선사 선생님 구합니다.",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 4,000~4,800만",
+      "salary_est": 4400,
+      "start": "2026-12-22",
+      "deadline": "2027-01-02",
+      "closed": false,
+      "note": "잡코리아 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50473116",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-21 20:20"
     },
     {
       "id": "3b4208cd86c27eb9",
@@ -5124,12 +5522,12 @@
       "first_seen": "2026-12-21 20:20"
     },
     {
-      "id": "c7ef91302cbe70ee",
+      "id": "48386f783c0fb93a",
       "org": "장림한서병원",
       "tier": "의원·로컬",
       "region": "부산",
       "place": "부산 사하구",
-      "field": "장림한서병원에서 방사선사를 모집합니다.",
+      "field": "장림한서병원에서 함께할 방사선사를 찾고 있어요",
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
@@ -5141,10 +5539,10 @@
       "start": "2026-12-22",
       "deadline": "2027-01-16",
       "closed": false,
-      "note": "사람인, 인크루트, 고용24 수집",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170001846",
-      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:39"
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K130052612170011&infoTypeCd=VALIDATION",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "d57e1fa09eefb4c0",
@@ -5232,8 +5630,8 @@
       "deadline": "2027-01-17",
       "closed": false,
       "note": "메디잡, 널스잡 수집",
-      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1240038",
-      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800772",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
     },
     {
@@ -5646,12 +6044,12 @@
       "first_seen": "2026-12-21 20:20"
     },
     {
-      "id": "38095b781b907e60",
+      "id": "db1732106821ff70",
       "org": "삼성합천병원",
       "tier": "의원·로컬",
       "region": "경남",
       "place": "경남 합천군",
-      "field": "삼성합천병원 방사선사 구인",
+      "field": "삼성합천병원 방사선사 모집",
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
@@ -5664,10 +6062,10 @@
       "start": "2026-12-22",
       "deadline": "2027-01-19",
       "closed": false,
-      "note": "사람인, 인크루트, 고용24, 널스잡 수집",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612080001484",
-      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:39"
+      "note": "사람인, 고용24, 널스잡 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55886981",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "f98f85f2acc75e6a",
@@ -6267,6 +6665,29 @@
       "first_seen": "2026-12-21 20:20"
     },
     {
+      "id": "afaec3453cab5b5e",
+      "org": "부산미남병원",
+      "tier": "의원·로컬",
+      "region": "부산",
+      "place": "부산 동래구",
+      "field": "영상의학과 방사선사 채용 공고",
+      "dept": "영상의학과",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2027-01-21",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55902452",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "3f3e71390fb780bf",
       "org": "유성웰니스재활병원",
       "tier": "의원·로컬",
@@ -6468,8 +6889,8 @@
       "deadline": "2027-01-31",
       "closed": false,
       "note": "메디잡, 널스잡 수집",
-      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1239418",
-      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800791",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
     },
     {
@@ -6653,7 +7074,7 @@
       "first_seen": "2026-12-21 20:39"
     },
     {
-      "id": "03c214f20c04833c",
+      "id": "3b3bb29a2e257ef7",
       "org": "다솜의원",
       "tier": "의원·로컬",
       "region": "경북",
@@ -6670,10 +7091,10 @@
       "start": "2026-12-22",
       "deadline": "2027-02-06",
       "closed": false,
-      "note": "인크루트, 고용24 수집",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612070004937",
-      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:39"
+      "note": "고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112612070055&infoTypeCd=VALIDATION",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "0890928dca2c750b",
@@ -6965,7 +7386,7 @@
       "first_seen": "2026-12-22 10:18"
     },
     {
-      "id": "0236ed62c3ab5da6",
+      "id": "eeb1e6ce8a8498b3",
       "org": "목포예향병원",
       "tier": "의원·로컬",
       "region": "전남",
@@ -6982,10 +7403,10 @@
       "start": "2026-12-22",
       "deadline": "2027-02-20",
       "closed": false,
-      "note": "인크루트, 고용24 수집",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612210001154",
-      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:39"
+      "note": "고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K162122612210018&infoTypeCd=VALIDATION",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "45e7bfd6e32731eb",
@@ -7005,7 +7426,7 @@
       "start": "2026-12-22",
       "deadline": "2027-02-20",
       "closed": false,
-      "note": "사람인 수집",
+      "note": "사람인, 고용24 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55901912",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
@@ -7050,8 +7471,8 @@
       "deadline": "2027-02-26",
       "closed": false,
       "note": "메디잡, 널스잡 수집",
-      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1244537",
-      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799781",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
     },
     {
@@ -7356,6 +7777,27 @@
       "first_seen": "2026-12-21 20:39"
     },
     {
+      "id": "9d6ed936749d8b71",
+      "org": "강남더드림병원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "[강남더드림병원] 영상의학실 방사선사 선생님 모집합니다.",
+      "dept": "영상의학과",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802873",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "2251db97751998a9",
       "org": "강동서울의원",
       "tier": "의원·로컬",
@@ -7596,27 +8038,6 @@
       "first_seen": "2026-12-22 10:18"
     },
     {
-      "id": "ef65ffe7a0cfe33f",
-      "org": "곧바로병원",
-      "tier": "의원·로컬",
-      "region": "인천",
-      "place": "인천 미추홀구",
-      "field": "[곧바로병원] 인천 미추홀구 영상의학과 방사선사 모집 합니다.",
-      "dept": "영상의학과",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799613",
-      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-22 10:18"
-    },
-    {
       "id": "70b5cd5b6789e048",
       "org": "교하제일의원",
       "tier": "의원·로컬",
@@ -7680,6 +8101,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802721",
       "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
+    },
+    {
+      "id": "a91b0d866da1d87a",
+      "org": "구리원탑정형외과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 구리시",
+      "field": "방사선사/구리원탑정형외과에서 1월부터 장기 근무하실 X-ray 아르바이트 선생님 모십니다!",
+      "dept": "기타",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "일반촬영"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802867",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "806e52c5bf1a1a61",
@@ -7794,6 +8238,30 @@
       "first_seen": "2026-12-22 10:18"
     },
     {
+      "id": "062c17f219bdab7e",
+      "org": "노원마디본의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 노원구",
+      "field": "1월 방사선사 일반촬영+C-arm 일일 알바 구인합니다. (8,11,22,25)",
+      "dept": "영상의학과",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "일반촬영",
+        "C-arm"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802897",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "969ab9b68b041706",
       "org": "늘품연합내과의원",
       "tier": "의원·로컬",
@@ -7813,29 +8281,6 @@
       "closed": false,
       "note": "사람인 수집 · 채용시 마감",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55825354",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:39"
-    },
-    {
-      "id": "81943274d914ae99",
-      "org": "닥터스영상의학과의원",
-      "tier": "의원·로컬",
-      "region": "대구",
-      "place": "대구",
-      "field": "영상의학과 방사선사 선생님을 모십니다",
-      "dept": "영상의학과",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "사람인 수집 · 채용시 마감",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55544094",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-21 20:39"
     },
@@ -8478,30 +8923,6 @@
       "first_seen": "2026-12-22 10:18"
     },
     {
-      "id": "587b9d174d5259ac",
-      "org": "배 정형외과",
-      "tier": "의원·로컬",
-      "region": "제주",
-      "place": "제주 제주시",
-      "field": "방사선사 직원 구합니다 (파트타임 or 풀타임)",
-      "dept": "기타",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [
-        "경력",
-        "단시간"
-      ],
-      "salary": "연봉 3,000만",
-      "salary_est": 3000,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "인크루트 수집 · 채용시 마감",
-      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002173",
-      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:20"
-    },
-    {
       "id": "5ae38266eef6ae92",
       "org": "베드로내과의원",
       "tier": "의원·로컬",
@@ -8679,48 +9100,6 @@
       "closed": false,
       "note": "널스잡 수집 · 채용시 마감",
       "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1215386",
-      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
-      "first_seen": "2026-12-22 10:18"
-    },
-    {
-      "id": "ac952c6692c0fd97",
-      "org": "삼성베스트내과",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 광명시",
-      "field": "★★★급구★★★[12/26] 방사선사를 모십니다. (오전 8시30분-오후 1시)",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800706",
-      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-22 10:18"
-    },
-    {
-      "id": "975a03a00f29ac6f",
-      "org": "삼성베스트내과의원",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 광명시",
-      "field": "★★★급구★★★[12/26 ] 방사선사를 모십니다. (오전 8시30…",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "널스잡 수집 · 채용시 마감",
-      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1245113",
       "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
       "first_seen": "2026-12-22 10:18"
     },
@@ -9303,8 +9682,8 @@
       "deadline": "2099-12-31",
       "closed": false,
       "note": "메디잡, 널스잡 수집 · 채용시 마감",
-      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1225929",
-      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800026",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
     },
     {
@@ -9947,27 +10326,6 @@
       "first_seen": "2026-12-22 10:18"
     },
     {
-      "id": "f3992f4d7777ee97",
-      "org": "연세강인병원",
-      "tier": "의원·로컬",
-      "region": "서울",
-      "place": "서울",
-      "field": "[화정] 연세강인병원 영상의학과 토요일 아르바이트 방사선사 구인합니다.",
-      "dept": "영상의학과",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799575",
-      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-22 10:18"
-    },
-    {
       "id": "7b63ea8148c8a878",
       "org": "연세다나아마취통증의학과의원",
       "tier": "의원·로컬",
@@ -10165,6 +10523,27 @@
       "first_seen": "2026-12-22 10:18"
     },
     {
+      "id": "aa2112efd86e5868",
+      "org": "영통원탑365정형외과의원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 화성시",
+      "field": "[영통역]12/28 ~1/2(월 ~토) (평일:09시 ~ 20시_18만원 (1/1은 9시~18시 18만원, 1/2는 9시~14시 10만원) 영통원탑365정형외과 방사선사 알바 선생님 모십니다.",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802825",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
+    },
+    {
       "id": "934fcbe3aa1be961",
       "org": "오산탑신경외과의원",
       "tier": "의원·로컬",
@@ -10230,29 +10609,6 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55891487",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-21 20:20"
-    },
-    {
-      "id": "e74a48d01d090127",
-      "org": "위시티정형외과",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 고양시",
-      "field": "1월부터 매주 토요일 09:00~14:00 일반촬영하실 방사선사 선생님 구인합니다.(일급13만원)",
-      "dept": "영상의학과",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "일반촬영"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799641",
-      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-22 10:18"
     },
     {
       "id": "081021f75df462e8",
@@ -10525,6 +10881,27 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802681",
       "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
+    },
+    {
+      "id": "8261043b5ef99fa7",
+      "org": "지축바로척365의원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 고양시",
+      "field": "1월 평일 주말 방사선사 알바 구인",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-22",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802900",
+      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-22 10:32"
     },
     {
       "id": "bffa83db69795ea3",
@@ -10815,7 +11192,7 @@
       "deadline": "2099-12-31",
       "closed": false,
       "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802521",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802536",
       "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
     },
@@ -10906,27 +11283,6 @@
       "closed": false,
       "note": "메디잡 수집 · 채용시 마감",
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3801694",
-      "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-22 10:18"
-    },
-    {
-      "id": "baac22dd02b57485",
-      "org": "패스트본정형외과의원",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 화성시",
-      "field": "동탄 패스트본 정형외과 방사선사 모집합니다.",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799680",
       "site": "https://www.medijob.cc/com/sch/com_sch_100?searchText=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-22 10:18"
     },
@@ -11240,76 +11596,6 @@
       "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1198631",
       "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
       "first_seen": "2026-12-22 10:18"
-    },
-    {
-      "id": "be5b9d6886717a8b",
-      "org": "더블탑 정형외과 의원",
-      "tier": "의원·로컬",
-      "region": "전남",
-      "place": "전남 여수시",
-      "field": "여수 더블탑정형외과의원 방사선사를 모시고 있어요 ...",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "연봉 4,000만",
-      "salary_est": 4000,
-      "start": "2026-12-22",
-      "deadline": "",
-      "closed": false,
-      "note": "잡코리아 수집",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/5722627",
-      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:20"
-    },
-    {
-      "id": "177315f62108b64b",
-      "org": "마리아산부인과의원",
-      "tier": "의원·로컬",
-      "region": "인천",
-      "place": "인천",
-      "field": "인천 서해구 마리아 산부인과에서 방사선사 선생님 구합니다.",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "연봉 4,000~4,800만",
-      "salary_est": 4400,
-      "start": "2026-12-22",
-      "deadline": "",
-      "closed": false,
-      "note": "잡코리아 수집",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50473116",
-      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:20"
-    },
-    {
-      "id": "ba6c106e78e58e03",
-      "org": "새움병원",
-      "tier": "의원·로컬",
-      "region": "서울",
-      "place": "서울 금천구",
-      "field": "[새움병원] 심장초음파사 경력직 채용",
-      "dept": "초음파",
-      "type": "채용공고",
-      "sub": "경력",
-      "specs": [
-        "초음파",
-        "경력"
-      ],
-      "salary": "연봉 4,500~6,000만",
-      "salary_est": 5250,
-      "start": "2026-12-22",
-      "deadline": "",
-      "closed": false,
-      "note": "잡코리아 수집",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50436577",
-      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 20:20"
     },
     {
       "id": "153da715091c1de2",
