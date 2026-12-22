@@ -2,8 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e2452'/%3E%3Cstop offset='1' stop-color='%231a5fd0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M28 16h8v12h12v8H36v12h-8V36H16v-8h12z' fill='%23e8f6ff'/%3E%3Ccircle cx='49' cy='15' r='6' fill='%23f5c542'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2452">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="방사선사 트래커">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="manifest" href="./manifest.json">
 <title>방사선사 채용 트래커</title>
 <style>
   :root{
@@ -735,7 +741,7 @@
       <button type="button" role="tab" id="tJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
       <button type="button" role="tab" id="tAlt" aria-selected="false">공공·타직종 <span class="badge" id="bAlt">0</span></button>
       <button type="button" role="tab" id="tHosp" aria-selected="false">병원 현황 <span class="badge" id="bHosp">0</span></button>
-      <button type="button" role="tab" id="tIntel" aria-selected="false" class="local-only">병원 인텔 <span class="badge" id="bIntel">0</span></button>
+      <button type="button" role="tab" id="tIntel" aria-selected="false">병원 인텔 <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
     </div>
@@ -917,10 +923,10 @@
     <div class="empty" id="emptyHosp" hidden>조건에 맞는 병원이 없습니다.</div>
   </section>
 
-  <!-- TAB 2.5: HOSPITAL INTEL (LOCAL APP ONLY) -->
-  <section id="pIntel" hidden class="local-only">
+  <!-- TAB 2.5: HOSPITAL INTEL (BOTH MAC APP & MOBILE WEB) -->
+  <section id="pIntel" hidden>
     <div class="intel-banner">
-      <div><strong>방사선사 채팅방 취업 인텔 (로컬 전용)</strong> · 닉네임·개인정보 익명화 완료 · GitHub 공개 저장소 업로드 차단</div>
+      <div><strong>방사선사 취업 인텔 (107개 병원 · 540건)</strong> · 연봉·면접·스펙·정규직 전환 정리 (익명화 완료)</div>
       <div class="seg" role="group" id="intelModeSeg">
         <button type="button" data-imode="hosp" aria-pressed="true">병원별 인텔</button>
         <button type="button" data-imode="general" aria-pressed="false">공통 취준 가이드</button>
@@ -939,6 +945,7 @@
           <option value="2차대학">2차 대학병원</option>
           <option value="공공·의료원">공공·의료원·보훈</option>
           <option value="일반종합">일반 종합병원</option>
+          <option value="검진·기관">검진·기관 (KMI·건협)</option>
         </select>
         <select id="ifCat">
           <option value="">전체 항목</option>
@@ -1349,11 +1356,12 @@ function fmtDate(j){
   return `${d.getUTCMonth()+1}.${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`;
 }
 function isNewJob(j){ if (!j.first_seen || j.left < 0) return false; const dm = dayMs(j.first_seen); return dm !== null && (kstTodayMs() - dm) <= DAY; }
-function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : 4; }
+function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : t === "검진·기관" ? 4 : 5; }
 function tierMeta(t){
   if (t === "상급종합") return { cls:"t1", desc:"보건복지부 지정 47개 상급종합" };
   if (t === "2차대학") return { cls:"t2", desc:"전국 2차 대학·부속병원" };
   if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
+  if (t === "검진·기관") return { cls:"t5", desc:"대형·공익 건강검진 전문기관" };
   if (t === "의원·로컬") return { cls:"t5", desc:"종합병원 제외 · 매일 09:00 자동 갱신 · 텔레그램 알림 OFF" };
   return { cls:"t4", desc:"심평원 종별11 일반 종합병원 · 무음 알림" };
 }
@@ -1470,7 +1478,6 @@ function renderIntelSheet(){
 }
 
 function renderIntelTab(){
-  if (!LOCAL_MODE) return;
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
   $("bIntel").textContent = totalHosps;
@@ -1602,9 +1609,9 @@ function drawDeptChips(){
   const items = [["","전체",baseJobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
   const starBtn = `<button type="button" class="chip star-chip" data-star="1" aria-pressed="${STAR_ONLY}">★ 관심·지원<span class="n">${starCnt}</span></button>`;
   const clinicBtn = `<button type="button" class="chip clinic-chip" data-clinic="1" aria-pressed="${isClinicView}">의원·로컬 시세<span class="n">${clinicOpen.length}</span></button>`;
-  $("deptChips").innerHTML = starBtn + items.map(([v,l,n]) =>
+  $("deptChips").innerHTML = starBtn + clinicBtn + items.map(([v,l,n]) =>
     `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && DEPT===v}">${l}<span class="n">${n}</span></button>`
-  ).join("") + clinicBtn;
+  ).join("");
   $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     if (b.dataset.star){
       STAR_ONLY = !STAR_ONLY;
@@ -1771,7 +1778,7 @@ function renderJobs(){
     const stagePill = bm.stage
       ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
       : "";
-    const intelMatch = LOCAL_MODE ? findHospitalIntel(j.org) : null;
+    const intelMatch = findHospitalIntel(j.org);
     const intelPill = intelMatch
       ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="채팅방 연봉·면접·스펙 인텔 보기">인텔 ${intelMatch.data.total_items}</button>`
       : "";
@@ -1930,7 +1937,7 @@ function renderHospitals(){
     const toggleBtn = LOCAL_MODE
       ? `<button type="button" class="btn sm" data-toggle-hosp="${esc(h.name)}">${isManuallyOff ? "감시 재개" : "제외"}</button>`
       : "";
-    const hIntel = LOCAL_MODE ? findHospitalIntel(h.name) : null;
+    const hIntel = findHospitalIntel(h.name);
     const hIntelBtn = hIntel
       ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">인텔 ${hIntel.data.total_items}</button>`
       : "";
@@ -2122,11 +2129,17 @@ async function refresh(updateForm=false){
   if (LOCAL_MODE){
     APP = await api("/api/state");
   } else {
-    const r = await fetch("./jobs.json?t=" + Date.now());
-    const docs = await r.json();
+    const ts = Date.now();
+    const [rJobs, rIntel] = await Promise.all([
+      fetch("./jobs.json?t=" + ts),
+      fetch("./hospital_intel.json?t=" + ts).catch(() => null),
+    ]);
+    const docs = await rJobs.json();
+    let intel = { hospitals:{}, general:[], stats:{} };
+    if (rIntel && rIntel.ok) { try { intel = await rIntel.json(); } catch(e){} }
     let localBms = {};
     try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
-    APP = { docs, settings:{}, bookmarks: localBms, all_hospitals: docs.hospitals || [] };
+    APP = { docs, settings:{}, bookmarks: localBms, intel, all_hospitals: docs.hospitals || [] };
   }
   fillRegionSelects();
   updateSummaryCards();
@@ -2134,7 +2147,7 @@ async function refresh(updateForm=false){
   renderJobs();
   renderAltTab();
   renderHospitals();
-  if (LOCAL_MODE) renderIntelTab();
+  renderIntelTab();
   if (updateForm && LOCAL_MODE) renderSettingsForm();
 }
 
