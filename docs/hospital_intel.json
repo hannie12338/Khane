@@ -2,11 +2,11 @@
   "updated": "2026-12-22 10:28",
   "source": "공식 공개 정보 통합 (심평원 의료장비 현황 · Europe PMC 논문 · 병원 공식 공고·미션·핵심가치)",
   "stats": {
-    "hospitals_count": 109,
+    "hospitals_count": 130,
     "equipment_count": 104,
     "core_values_count": 63,
     "apply_meta_count": 61,
-    "hira_counts_mapped": 104
+    "hira_counts_mapped": 124
   },
   "hospitals": {
     "세브란스병원": {
@@ -430,8 +430,8 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 8,
-        "MRI": 6,
+        "CT": 7,
+        "MRI": 5,
         "RT": 1,
         "NM": 3,
         "Angio": 7
@@ -1465,8 +1465,8 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 6,
-        "MRI": 4,
+        "CT": 5,
+        "MRI": 3,
         "NM": 4,
         "Angio": 10
       },
@@ -1517,8 +1517,8 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 5,
-        "MRI": 3,
+        "CT": 6,
+        "MRI": 4,
         "RT": 2,
         "NM": 3,
         "Angio": 6
@@ -2476,8 +2476,8 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 4,
-        "MRI": 3,
+        "CT": 6,
+        "MRI": 7,
         "RT": 3,
         "NM": 3,
         "Angio": 6
@@ -2740,11 +2740,11 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 8,
-        "MRI": 7,
-        "RT": 7,
-        "NM": 8,
-        "Angio": 8
+        "CT": 5,
+        "MRI": 5,
+        "RT": 5,
+        "NM": 5,
+        "Angio": 5
       },
       "core_values": {
         "mission": "사람중심의료와 생명존중으로 최고의 진료·교육·연구·공공보건의료 실현 (슬로건: 지역의료를 넘어, 세계 의료의 역사를 쓰는 병원)",
@@ -2835,11 +2835,11 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 5,
-        "MRI": 2,
-        "RT": 6,
-        "NM": 9,
-        "Angio": 2
+        "CT": 8,
+        "MRI": 5,
+        "RT": 9,
+        "NM": 12,
+        "Angio": 4
       }
     },
     "인제대학교 해운대백병원": {
@@ -3880,11 +3880,9 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 3,
-        "MRI": 3,
-        "RT": 3,
-        "NM": 3,
-        "Angio": 2
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 1
       }
     },
     "단국대학교병원": {
@@ -3965,8 +3963,8 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 5,
-        "MRI": 3,
+        "CT": 2,
+        "MRI": 1,
         "NM": 2,
         "Angio": 8
       },
@@ -4072,9 +4070,9 @@
         "upcoming": []
       },
       "equipment_counts": {
-        "CT": 1,
-        "MRI": 2,
-        "Angio": 1
+        "CT": 3,
+        "MRI": 3,
+        "Angio": 4
       }
     },
     "강원특별자치도 원주의료원": {
@@ -5112,6 +5110,258 @@
           "[2026] 116억 원 규모 웰에이징 AI스타펠로우십 협력기관 참여 및 조선대-조선간호대 통합 연계 새병원 스마트 의료 생태계 구축 추진"
         ]
       }
+    },
+    "세종충남대학교병원": {
+      "tier": "2차대학",
+      "region": "세종",
+      "place": "세종시",
+      "beds": 500,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 3
+      },
+      "group_policy": "충남대학교병원(대전 본원)-세종충남대학교병원 동시 진행 타 채용 중복지원 불가 / 타 국립대병원과는 일정 미중복 시 중복지원 가능"
+    },
+    "가톨릭대학교 대전성모병원": {
+      "tier": "2차대학",
+      "region": "대전",
+      "place": "대전 중구",
+      "beds": 657,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 5
+      },
+      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)"
+    },
+    "한림대학교강남성심병원": {
+      "tier": "2차대학",
+      "region": "서울",
+      "place": "서울 영등포구",
+      "beds": 698,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 4
+      },
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+    },
+    "한림대학교동탄성심병원": {
+      "tier": "2차대학",
+      "region": "경기",
+      "place": "경기 화성시",
+      "beds": 800,
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 4,
+        "Angio": 7
+      },
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+    },
+    "한림대학교한강성심병원": {
+      "tier": "2차대학",
+      "region": "서울",
+      "place": "서울 영등포구",
+      "beds": 147,
+      "equipment_counts": {
+        "CT": 1,
+        "NM": 1
+      },
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+    },
+    "한림대학교춘천성심병원": {
+      "tier": "2차대학",
+      "region": "강원",
+      "place": "강원 춘천시",
+      "beds": 475,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 1,
+        "NM": 2,
+        "Angio": 4
+      },
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+    },
+    "영남대학교 영천병원": {
+      "tier": "2차대학",
+      "region": "경북",
+      "place": "경북 영천시",
+      "beds": 200,
+      "group_policy": "단독/영남대의료원 공채 (동일 시즌 내 중복지원 여부 공고 유의사항 확인 필요)"
+    },
+    "구미차병원": {
+      "tier": "2차대학",
+      "region": "경북",
+      "place": "경북 구미시",
+      "beds": 407,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "Angio": 3
+      },
+      "group_policy": "성광의료재단 차병원그룹(분당·강남·일산·구미) 동일 시즌 내 복수 병원 중복지원 원칙적 불가"
+    },
+    "의정부을지대학교병원": {
+      "tier": "2차대학",
+      "region": "경기",
+      "place": "경기 의정부시",
+      "beds": 902,
+      "equipment_counts": {
+        "CT": 6,
+        "MRI": 3,
+        "RT": 1,
+        "NM": 3,
+        "Angio": 5
+      },
+      "group_policy": "을지대학교의료원 산하 병원 간 중복지원 여부 공고별 유의사항 확인 필요"
+    },
+    "건국대학교 충주병원": {
+      "tier": "2차대학",
+      "region": "충북",
+      "place": "충북 충주시",
+      "beds": 306,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 1,
+        "NM": 1,
+        "Angio": 2
+      },
+      "group_policy": "건국대학교병원(서울)과 별도 독립 채용 진행 (전형 일정 중복 여부 확인 필요)"
+    },
+    "제주대학교병원": {
+      "tier": "2차대학",
+      "region": "제주",
+      "place": "제주 제주시",
+      "beds": 655,
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "RT": 2,
+        "NM": 2,
+        "Angio": 5
+      },
+      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 내 중복지원 불가)"
+    },
+    "경상북도 안동의료원": {
+      "tier": "공공·의료원",
+      "region": "경북",
+      "place": "경북 안동시",
+      "beds": 246,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "경상북도 김천의료원": {
+      "tier": "공공·의료원",
+      "region": "경북",
+      "place": "경북 김천시",
+      "beds": 296,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "경기도의료원 수원병원": {
+      "tier": "공공·의료원",
+      "region": "경기",
+      "place": "경기 수원시",
+      "beds": 156,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "경기도의료원 의정부병원": {
+      "tier": "공공·의료원",
+      "region": "경기",
+      "place": "경기 의정부시",
+      "beds": 203,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "경기도의료원 파주병원": {
+      "tier": "공공·의료원",
+      "region": "경기",
+      "place": "경기 파주시",
+      "beds": 200,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 2
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "경기도의료원 이천병원": {
+      "tier": "공공·의료원",
+      "region": "경기",
+      "place": "경기 이천시",
+      "beds": 206,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "경기도의료원 안성병원": {
+      "tier": "공공·의료원",
+      "region": "경기",
+      "place": "경기 안성시",
+      "beds": 201,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "경기도의료원 포천병원": {
+      "tier": "공공·의료원",
+      "region": "경기",
+      "place": "경기 포천시",
+      "beds": 150,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "서울특별시 동부병원": {
+      "tier": "공공·의료원",
+      "region": "서울",
+      "place": "서울 동대문구",
+      "beds": 201,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+    },
+    "서울특별시 북부병원": {
+      "tier": "공공·의료원",
+      "region": "서울",
+      "place": "서울 중랑구",
+      "beds": 200,
+      "equipment_counts": {
+        "CT": 1
+      },
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
     }
   }
 }

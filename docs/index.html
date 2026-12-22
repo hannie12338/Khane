@@ -3106,7 +3106,7 @@ function renderAltTab(){
   $("emptyAltTracks").hidden = shownTracks.length > 0;
 
   // 3. Live non-hospital jobs pane
-  const jCats = ["all", "공무원·국가기관", "공기업·공공기관", "의료기기·CAS/FSE", "의료AI·CRO", "검사·비파괴·안전"];
+  const jCats = ["all", "공무원·국가기관", "공기업·공공기관", "기업 사내·부속의원", "의료기기·CAS/FSE", "의료AI·CRO", "검사·비파괴·안전"];
   $("altJobCatChips").innerHTML = jCats.map(c => {
     const cnt = c === "all" ? altJobs.length : altJobs.filter(j => j.category === c).length;
     const lbl = c === "all" ? "전체" : c;

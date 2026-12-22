@@ -31,6 +31,15 @@ _HOSPITAL_ORG_RE = re.compile(
     r"병원|의료원|의원|클리닉|의료재단|의료법인|요양원|보건소|치과|한의원|산부인과|정형외과|내과|안과|피부과"
 )
 
+# Corporate in-house clinic / occupational health radiographer matcher (overrides 의원 exclusion)
+_CORP_INHOUSE_RE = re.compile(
+    r"부속의원|사내\s*의원|사내\s*부속|건강관리실|사내\s*건강|산업보건|사업장.*(?:의원|검진|건강)|"
+    r"삼성전자|삼성디스플레이|삼성SDI|삼성바이오|현대자동차|기아\(주\)|현대모비스|현대중공업|HD현대|"
+    r"SK하이닉스|SK이노베이션|LG전자|LG디스플레이|LG에너지솔루션|LG화학|포스코|POSCO|대한항공|한화에어로",
+    re.I,
+)
+_CORP_RAD_ROLE_RE = re.compile(r"방사선사|방사선|영상의학|X-?ray|초음파|검진", re.I)
+
 # Private alt-career positive relevance filter
 _PRIVATE_ALT_RE = re.compile(
     r"어플리케이터|application|app\.?\s*specialist|\bcas\b|\bfse\b|field\s*service|"
@@ -47,8 +56,22 @@ _PRIVATE_NOISE_RE = re.compile(
 )
 
 
+def _is_corp_inhouse_rad(org: str, title: str) -> bool:
+    joined = f"{org} {title}"
+    if not (_CORP_INHOUSE_RE.search(joined) and _CORP_RAD_ROLE_RE.search(joined)):
+        return False
+    # Exclude normal standalone hospitals/clinics that merely mention 산업보건/검진
+    if re.search(r"병원|의료원|요양원|치과|한의원|정형외과|내과|안과|피부과|산부인과", org):
+        return False
+    if "의원" in org and not re.search(r"부속의원|사내", org):
+        return False
+    return True
+
+
 def _classify_alt_cat(org: str, title: str, source: str) -> str:
     txt = f"{org} {title}"
+    if _is_corp_inhouse_rad(org, title):
+        return "기업 사내·부속의원"
     if source == "나라일터" or any(k in txt for k in ("관세청", "식약처", "식품의약품", "질병관리청", "보건복지부", "국립", "교정청", "병무청", "공무원", "전문경력관", "임기제")):
         return "공무원·국가기관"
     if source == "잡알리오" or any(k in txt for k in ("건강보험", "심사평가원", "원자력", "안전정보원", "기초과학연구원", "한전", "공단", "연구원")):
@@ -254,6 +277,9 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
         "의료AI 방사선사",
         "방사선 검사원",
         "의료기기 CAS",
+        "부속의원 방사선사",
+        "건강관리실 방사선사",
+        "사내 방사선사",
     )
     today_iso = kst_today().isoformat()
 
@@ -291,11 +317,12 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
                 re.S | re.I,
             )
             org = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_corp.group(1)))) if m_corp else ""
-            if not org or _HOSPITAL_ORG_RE.search(org):
+            is_inhouse = bool(org) and _is_corp_inhouse_rad(org, title)
+            if not org or (not is_inhouse and _HOSPITAL_ORG_RE.search(org)):
                 continue
 
             joined = f"{org} {title}"
-            if _PRIVATE_NOISE_RE.search(joined) or not _PRIVATE_ALT_RE.search(joined):
+            if _PRIVATE_NOISE_RE.search(joined) or (not is_inhouse and not _PRIVATE_ALT_RE.search(joined)):
                 continue
             if _is_closed_text(title):
                 continue
@@ -338,6 +365,9 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
         "의료기기 어플리케이터",
         "의료AI 방사선사",
         "방사선 검사원",
+        "부속의원 방사선사",
+        "건강관리실 방사선사",
+        "사내 방사선사",
     )
     today_iso = kst_today().isoformat()
 
@@ -368,11 +398,12 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
 
             title = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_title.group(1))))
             org = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_corp.group(1))))
-            if not org or not title or _HOSPITAL_ORG_RE.search(org):
+            is_inhouse = bool(org and title) and _is_corp_inhouse_rad(org, title)
+            if not org or not title or (not is_inhouse and _HOSPITAL_ORG_RE.search(org)):
                 continue
 
             joined = f"{org} {title}"
-            if _PRIVATE_NOISE_RE.search(joined) or not _PRIVATE_ALT_RE.search(joined):
+            if _PRIVATE_NOISE_RE.search(joined) or (not is_inhouse and not _PRIVATE_ALT_RE.search(joined)):
                 continue
             if _is_closed_text(title):
                 continue
@@ -429,7 +460,7 @@ def _dedup_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             if not prev.get("salary") and j.get("salary"):
                 prev["salary"] = j["salary"]
                 prev["salary_est"] = j.get("salary_est", 0)
-    cat_order = {"공무원·국가기관": 0, "공기업·공공기관": 1, "의료기기·CAS/FSE": 2, "의료AI·CRO": 3, "검사·비파괴·안전": 4}
+    cat_order = {"공무원·국가기관": 0, "공기업·공공기관": 1, "기업 사내·부속의원": 2, "의료기기·CAS/FSE": 3, "의료AI·CRO": 4, "검사·비파괴·안전": 5}
     res = list(by_key.values())
     res.sort(key=lambda x: (
         cat_order.get(x.get("category", ""), 9),
