@@ -843,6 +843,24 @@
   .sim-change-group{margin-top:8px}
   .sim-change-group:first-of-type{margin-top:0}
   .sim-change-gtitle{font-size:11.5px;font-weight:700;color:var(--muted);margin:0 0 6px}
+  .sim-flow-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    margin-bottom:10px;padding:8px 11px;border-radius:8px;
+    background:var(--surface-subtle);border:1px solid var(--line);font-size:11.5px;
+  }
+  .sim-flow-steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .sim-step-pill{
+    padding:2px 7px;border-radius:5px;font-weight:650;font-size:11px;
+    background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
+  }
+  .sim-step-pill.is-doc{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  .sim-step-arr{color:var(--faint);font-size:10.5px}
+  .sim-stage-notice{
+    font-size:11px;font-weight:650;color:var(--amber);
+    background:var(--amber-soft,rgba(245,158,11,0.12));padding:2px 8px;border-radius:999px;
+  }
+  .sim-flow-note{flex:1 0 100%;font-size:11px;color:var(--muted);line-height:1.4}
+  .sim-row-flow{font-size:11px;color:var(--muted);font-weight:600}
   .sim-stage{
     position:relative;border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px;
     background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-card);
@@ -1359,6 +1377,7 @@
             <div class="sim-hud-iter" id="simHudIter">내 위치 · 컷라인 비교</div>
           </div>
         </div>
+        <div class="sim-flow-bar" id="simFlowBar" hidden></div>
         <div class="sim-bar-box" id="simBarBox">
           <div class="sim-cmp-row">
             <div class="sim-cmp-head">
@@ -3400,12 +3419,17 @@ function predictHospital(name, model, hp, profile){
   const cutIdx = Math.round(simToIdx(isPF ? (cutoff - 1.0) : cutoff) * 10) / 10;
   const viz = { myIdx, cutIdx, gapIdx: Math.round((myIdx - cutIdx) * 10) / 10 };
 
+  const stages = Array.isArray(hp.stages) && hp.stages.length ? hp.stages : ["서류", "면접"];
+  const hasNextExam = Boolean(hp.has_next_exam);
+  const stageNote = hp.stage_note || "";
+
   if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut){
     return {
       name, prob:0, range_low:0, range_high:0, cut_failed:true,
       official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime,
       sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
-      tier:hp.tier, region:hp.region, beds:hp.beds||0, viz,
+      tier:hp.tier, region:hp.region, beds:hp.beds||0,
+      stages, has_next_exam:hasNextExam, stage_note:stageNote, viz,
     };
   }
 
@@ -3434,6 +3458,9 @@ function predictHospital(name, model, hp, profile){
     tier: hp.tier,
     region: hp.region,
     beds: hp.beds || 0,
+    stages,
+    has_next_exam: hasNextExam,
+    stage_note: stageNote,
     viz,
   };
 }
@@ -3599,10 +3626,28 @@ function renderScoreVsCutBar(detail){
   }
 }
 
+function renderStageFlowBar(detail){
+  const el = $("simFlowBar");
+  if (!el || !detail) return;
+  const stages = detail.stages || ["서류", "면접"];
+  const stepsHtml = stages.map((st, idx) =>
+    `<span class="sim-step-pill ${idx===0?"is-doc":""}">${esc(st)}</span>`
+  ).join(`<span class="sim-step-arr">→</span>`);
+  const noticeHtml = detail.has_next_exam
+    ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>`
+    : "";
+  const noteHtml = detail.stage_note
+    ? `<div class="sim-flow-note">${esc(detail.stage_note)}</div>`
+    : "";
+  el.innerHTML = `<div class="sim-flow-steps">${stepsHtml}</div>${noticeHtml}${noteHtml}`;
+  el.hidden = false;
+}
+
 function drawSimStageNow(){
   if (!SIM_FOCUS_DETAIL || !SIM_FOCUS_DETAIL.viz) return;
   const v = SIM_FOCUS_DETAIL.viz;
   updateSimHudHeader(SIM_FOCUS_DETAIL, SIM_FOCUS_DETAIL.prob, v.myIdx, v.cutIdx);
+  renderStageFlowBar(SIM_FOCUS_DETAIL);
   renderScoreVsCutBar(SIM_FOCUS_DETAIL);
 }
 
@@ -3741,8 +3786,14 @@ function renderSimResults(){
         ? `<div style="font-size:12px;color:var(--muted)">현재 조건에서 추가 상승하는 항목이 없습니다.</div>`
         : `${hasScore ? `<div class="sim-change-group"><div class="sim-change-gtitle">점수·자격 항목 (학점·토익·국시·RI)</div><div class="sim-roi-grid">${renderChangeCards(ch.scoreItems, tierOnly, r.cut_failed)}</div></div>` : ""}
            ${hasTime ? `<div class="sim-change-group"><div class="sim-change-gtitle">기간 소요 항목 (경력·학사)</div><div class="sim-roi-grid">${renderChangeCards(ch.timeItems, tierOnly, r.cut_failed)}</div></div>` : ""}`;
+      const stageInfoHtml = `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span><strong>전형 단계:</strong> ${esc((r.stages||["서류","면접"]).join(" → "))}</span>
+        ${r.has_next_exam ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>` : ""}
+        ${r.stage_note ? `<span>· ${esc(r.stage_note)}</span>` : ""}
+      </div>`;
       roiHtml = `
         <div class="sim-roi-box">
+          ${stageInfoHtml}
           <div class="sim-roi-head">
             <div class="sim-roi-title">스펙을 바꾸면</div>
             <button type="button" class="btn sm" data-sim-intel="${esc(r.name)}">병원 상세 보기</button>
@@ -3755,7 +3806,8 @@ function renderSimResults(){
       : (r.cut_failed ? "0%" : `${r.prob.toFixed(1)}%`);
     const rangeText = r.cut_failed
       ? `토익 ${r.official_toeic_cut} 미달`
-      : (tierOnly ? "티어 추정" : `범위 ${r.range_low.toFixed(0)}~${r.range_high.toFixed(0)}%`);
+      : (tierOnly ? (r.has_next_exam ? "서류 단계 · 티어 추정" : "티어 추정") : `범위 ${r.range_low.toFixed(0)}~${r.range_high.toFixed(0)}%${r.has_next_exam ? " · 서류 기준" : ""}`);
+    const stageStr = (r.stages || ["서류", "면접"]).join("→");
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
         <div class="sim-left">
@@ -3766,6 +3818,7 @@ function renderSimResults(){
           <div class="sim-sub">
             <span>${esc(r.region || "")}</span>
             <span class="sim-grade ${gCls}">${esc(r.data_grade)}${r.sample_n ? ` (n=${r.sample_n})` : ""}</span>
+            <span class="sim-row-flow">${esc(stageStr)}</span>
             ${r.regime === "pass_fail_screen" ? `<span class="sim-pf">필기 별도</span>` : ""}
             ${r.official_toeic_cut > 0 ? `<span class="sim-cut">공식 토익 ${r.official_toeic_cut}+</span>` : ""}
             ${r.kuksi_weight > 0 ? `<span class="icat-tag">국시반영</span>` : ""}

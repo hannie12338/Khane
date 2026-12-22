@@ -212,6 +212,82 @@ def load_data():
     return intel, aggregates, samples
 
 
+def extract_person_id(quote: str) -> str:
+    m = re.search(r"\[(P\d+)\]", str(quote or ""))
+    return m.group(1) if m else ""
+
+
+def build_stages(name: str, info: dict, regime: str) -> tuple[list[str], bool, str]:
+    """Return (stages_list, has_next_exam, concise_public_note) using official & [공지]/[직접] facts only."""
+    am = info.get("apply_meta") or {}
+    test_txt = str(am.get("test") or "")
+
+    # Hospital-specific [공지]/[직접] verified recruitment flows (concise own-word summaries)
+    if name == "삼성서울병원":
+        return ["서류", "GSAT", "면접"], True, "서류 후 GSAT(직무적성검사) 및 면접 진행"
+    if name == "서울아산병원":
+        return ["서류", "AI·인성", "면접"], True, "서류 후 AI역량검사(JOBDA) 및 면접 진행"
+    if name in ("세브란스병원", "강남세브란스병원", "용인세브란스병원"):
+        return ["서류", "AI·인성", "면접"], True, "서류 연계 AI역량검사 후 면접 진행"
+    if name == "서울대학교병원":
+        return ["서류", "필기", "면접"], True, "전공 5과목 기입 서류 후 전공 필기·면접 진행"
+    if name == "서울특별시 보라매병원":
+        return ["서류", "필기", "면접"], True, "서류 후 전공 필기 및 1·2차 면접 진행"
+    if name == "분당서울대학교병원":
+        return ["서류", "AI·인성", "면접"], True, "서류 적부 후 AI역량검사·면접 진행 (직종별 필기 상이)"
+    if name == "충북대학교병원":
+        return ["서류", "필기", "AI·인성", "면접"], True, "어학 기준 충족 후 전공 필기·AI역량검사·면접 진행"
+    if name in ("경북대학교병원", "칠곡경북대학교병원"):
+        return ["서류", "필기", "면접"], True, "필기·국시·어학 합산 후 면접 진행"
+    if name == "전남대학교병원" or name == "화순전남대학교병원":
+        return ["서류", "필기", "면접"], True, "어학 기준 충족 후 전공 필기·면접 진행"
+    if name in ("부산대학교병원", "양산부산대학교병원", "경상국립대학교병원", "충남대학교병원", "전북대학교병원"):
+        return ["서류", "필기", "면접"], True, "자격·어학 기준 확인 후 전공 필기·면접 진행"
+    if name in ("중앙보훈병원", "동남권원자력의학원", "서울특별시 서울의료원"):
+        return ["서류", "필기", "면접"], True, "서류 후 전공 필기시험 및 면접 진행"
+    if name == "인천광역시의료원":
+        return ["서류", "면접"], False, "1차 정량평가 후 면접 진행"
+    if name in ("고려대학교 안암병원", "고려대학교 구로병원", "고려대학교 안산병원"):
+        return ["서류", "면접"], False, "필기·AI검사 없이 서류 후 면접 진행"
+    if name in ("이대목동병원", "이대서울병원"):
+        return ["서류", "AI·인성", "면접"], True, "서류 후 온라인 종합인적성·AI면접 및 면접 진행"
+    if name in ("분당차병원", "강남차병원", "일산차병원"):
+        return ["서류", "면접", "AI·인성"], True, "서류·면접 후 온라인 인성검사 진행"
+    if name.startswith("가톨릭대학교"):
+        return ["서류", "AI·인성", "면접"], True, "서류 후 인적성 또는 AI역량검사·면접 진행"
+    if name in ("성균관대학교 삼성창원병원", "동아대학교병원"):
+        return ["서류", "면접"], False, "별도 필기·인적성 없이 서류 후 면접 진행"
+
+    # Generic rule from official apply_meta.test & regime
+    has_written = (
+        ("필기" in test_txt and "필기시험 없음" not in test_txt and "필기 없음" not in test_txt and "전공필기 없음" not in test_txt)
+        or regime == "pass_fail_screen"
+    )
+    has_ai_or_pers = any(
+        kw in test_txt for kw in ("AI", "인성", "인적성", "역량검사")
+    ) and ("AI역량검사 없음" not in test_txt or "인성검사" in test_txt or "인적성" in test_txt)
+
+    stages = ["서류"]
+    if has_ai_or_pers and not has_written:
+        stages.append("AI·인성")
+    if has_written:
+        stages.append("필기")
+        if has_ai_or_pers:
+            stages.append("AI·인성")
+    stages.append("면접")
+
+    has_next = has_written or has_ai_or_pers
+    if has_written and has_ai_or_pers:
+        note = "서류 후 필기·AI·인성검사 및 면접 진행"
+    elif has_written:
+        note = "서류 후 필기시험 및 면접 진행 (공고별 확인)"
+    elif has_ai_or_pers:
+        note = "서류 후 AI·인성검사 및 면접 진행"
+    else:
+        note = "서류 후 면접 진행 (공고별 확인)"
+    return stages, has_next, note
+
+
 def calibrate() -> dict:
     intel, aggregates, samples = load_data()
     hospitals_intel = intel["hospitals"]
@@ -227,8 +303,9 @@ def calibrate() -> dict:
         if cname:
             agg_by_hosp.setdefault(cname, []).append(a)
 
-    # Index individual samples by canonical hospital name (excluding 미상)
+    # Index individual samples by canonical hospital name (excluding 미상) & count [P###] occurrences
     samples_by_hosp: dict[str, list[dict]] = {}
+    pid_counts: dict[str, int] = {}
     for s in samples:
         hname = (s.get("hospital_name") or "").strip()
         if not hname or hname.startswith("미상"):
@@ -236,6 +313,9 @@ def calibrate() -> dict:
         cname = hname if hname in hospitals_intel else norm_to_name.get(norm_org_key(hname))
         if cname:
             samples_by_hosp.setdefault(cname, []).append(s)
+            pid = extract_person_id(s.get("evidence_quote", ""))
+            if pid:
+                pid_counts[pid] = pid_counts.get(pid, 0) + 1
 
     params_hospitals: dict[str, dict] = {}
     kuksi_count = 0
@@ -357,18 +437,20 @@ def calibrate() -> dict:
         for s in hosp_samples:
             g_str = (s.get("gpa") or "").strip()
             e_str = (s.get("toeic") or "").strip()
-            if not g_str and not e_str:
+            # Treat "0" / "0.0" as '미언급' (unmentioned)
+            has_g = bool(g_str) and float(g_str) > 0
+            has_e = bool(e_str) and float(e_str) > 0
+            if not has_g and not has_e:
                 continue
-            gpa_val = float(g_str) if g_str else mu_g0
-            toeic_val = float(e_str) if e_str else mu_e0
-            # Treat missing/expired 0 toeic when no official cut as neutral floor for score estimation
-            if toeic_val == 0 and toeic_cut == 0:
-                toeic_val = 620.0
+            gpa_val = float(g_str) if has_g else mu_g0
+            toeic_val = float(e_str) if has_e else mu_e0
             exp_m = float(s.get("exp_months") or 0)
             exp_t = (s.get("exp_tier") or "무경력").strip()
             deg = (s.get("degree") or "미상").strip()
             track = (s.get("track") or "미상").strip()
             outcome = int(s.get("outcome") or 0)
+            conf = (s.get("confidence") or "").strip().lower()
+            pid = extract_person_id(s.get("evidence_quote", ""))
 
             s_obs = quant_score(gpa_val, toeic_val, wg, we) + exp_w * exp_value(exp_m, exp_t)
             if deg == "3년제" and track == "정규직":
@@ -377,16 +459,23 @@ def calibrate() -> dict:
             if track == "계약직":
                 s_obs -= contract_offset  # subtracting negative offset raises comparable regular-equivalent score
 
+            # Weighting: same [P###] combined total = 1.0, approx = 0.5x, single-metric = 0.5x
+            w_base = (1.0 / pid_counts[pid]) if (pid and pid in pid_counts) else 1.0
+            if conf == "approx":
+                w_base *= 0.5
+            if not (has_g and has_e):
+                w_base *= 0.5
+
             # Truncated-normal variance weighting (pass samples vs fail samples, NOT 96:18 intercept!)
             if outcome == 1:
                 c_imp = s_obs - delta_pos
-                w_imp = 1.0 if (g_str and e_str) else 0.5
+                w_imp = w_base
             else:
                 # Only use fail samples that were not auto-rejected by TOEIC cut
-                if toeic_cut > 0 and e_str and float(e_str) < toeic_cut:
+                if toeic_cut > 0 and has_e and toeic_val < toeic_cut:
                     continue
                 c_imp = s_obs + delta_neg
-                w_imp = 1.0 if (g_str and e_str) else 0.5
+                w_imp = w_base
             implied_cs.append((c_imp, w_imp))
 
         n_samples = len(implied_cs)
@@ -426,6 +515,8 @@ def calibrate() -> dict:
         else:
             tier_est_count += 1
 
+        stages, has_next_exam, stage_note = build_stages(name, info, regime)
+
         params_hospitals[name] = {
             "tier": info.get("tier", ""),
             "region": info.get("region", ""),
@@ -447,6 +538,9 @@ def calibrate() -> dict:
             "degree3_penalty": round(degree3_penalty, 3),
             "kuksi_weight": round(kuksi_w, 3),
             "ri_weights": {"영상": ri_w_img, "방종": ri_w_rt, "핵의학": ri_w_nm},
+            "stages": stages,
+            "has_next_exam": has_next_exam,
+            "stage_note": stage_note,
         }
 
     output = {
