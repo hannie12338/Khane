@@ -1053,7 +1053,7 @@
           <div class="strip-label">관심 · 지원 현황</div>
         </div>
         <div class="strip-val" id="sStar">0건</div>
-        <div class="strip-sub" id="sStarSub">공고에 별표해 마감 D-1 알림</div>
+        <div class="strip-sub" id="sStarSub">별표(★)로 관심·지원 단계 기록</div>
       </div>
       <div class="strip-cell clickable local-only" id="cTg" title="설정에서 텔레그램 알림 연동">
         <div class="strip-head">
@@ -1908,7 +1908,8 @@ function renderIntelSheet(){
   if (!found) return;
   const h = found.data;
   const tm = tierMeta(h.tier);
-  const chatCnt = h.total_items || 0;
+  const showChat = LOCAL_MODE;
+  const chatCnt = showChat ? (h.total_items || 0) : 0;
   $("sheetTitle").textContent = found.name;
   $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
     (h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : "") +
@@ -1918,15 +1919,15 @@ function renderIntelSheet(){
   const hasEq = !!(h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length));
   const hasCv = !!(h.core_values && (h.core_values.mission || (h.core_values.issues||[]).length));
   const hasAm = !!(h.apply_meta || h.group_policy);
-  const hasInf = !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
+  const hasInf = showChat && !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
   const webChips = [];
   if (hasEq) webChips.push(["_eq", "보유장비", Object.values(h.key_equipment).reduce((s,a)=>s+(a?.length||0),0)]);
   if (hasCv) webChips.push(["_cv", "핵심가치·이슈", (h.core_values.issues||[]).length || 1]);
   if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
 
-  const catChips = [["","전체", (h.total_items||0) + webChips.length], ...webChips, ...INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0)];
-  let html = h.summary ? `<div class="sheet-sum">${esc(h.summary)}</div>` : "";
+  const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
+  let html = (showChat && h.summary) ? `<div class="sheet-sum">${esc(h.summary)}</div>` : "";
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
@@ -1978,7 +1979,7 @@ function renderIntelSheet(){
       </div></div>`;
   }
 
-  INTEL_CATS.forEach(([k, label]) => {
+  if (showChat) INTEL_CATS.forEach(([k, label]) => {
     if (SHEET_CAT && SHEET_CAT !== k) return;
     const items = h[k] || [];
     if (!items.length) return;
@@ -1995,8 +1996,8 @@ function renderIntelSheet(){
 
   const hospMeta = (APP.docs.hospitals || []).find(x => normOrgKey(x.name) === normOrgKey(found.name));
   const openCnt = (APP.docs.jobs || []).filter(j => dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)).length;
-  $("sheetFootNote").textContent = (h.total_items || 0) > 0
-    ? "공식 공개 정보(장비·가치·규정) + 로컬 참고 데이터"
+  $("sheetFootNote").textContent = chatCnt > 0
+    ? "공식 공개 정보(장비·가치·규정) + 로컬 참고 후기"
     : "공식 공개 정보 (심평원 장비 · 논문 · 병원 공식 공고·핵심가치)";
   $("sheetFootActs").innerHTML =
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
@@ -2016,9 +2017,10 @@ function renderIntelSheet(){
 function renderIntelTab(){
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
-  const hasFuture = (APP.intel?.future_to || []).length > 0;
-  const hasGeneral = (APP.intel?.general || []).length > 0;
-  const hasChatCats = Object.values(hmap).some(h => (h.total_items || 0) > 0);
+  const showChat = LOCAL_MODE;
+  const hasFuture = showChat && (APP.intel?.future_to || []).length > 0;
+  const hasGeneral = showChat && (APP.intel?.general || []).length > 0;
+  const hasChatCats = showChat && Object.values(hmap).some(h => (h.total_items || 0) > 0);
   if ($("btnIntelFuture")) $("btnIntelFuture").hidden = !hasFuture;
   if ($("btnIntelGen")) $("btnIntelGen").hidden = !hasGeneral;
   if ($("intelModeSeg")) $("intelModeSeg").hidden = !hasFuture && !hasGeneral;
@@ -2057,10 +2059,10 @@ function renderIntelTab(){
       if (h.core_values?.mission) extraBadges.push('<span class="icat-tag" style="color:var(--ok);border-color:var(--ok-line)">핵심가치</span>');
       if (h.apply_meta) extraBadges.push('<span class="icat-tag">지원요건</span>');
       if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
-      if (h.infra?.dorm || h.infra?.pension) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
-      const tags = extraBadges.join("") + INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("");
-      const pillTxt = (h.total_items || 0) > 0 ? `인텔 ${h.total_items}` : "공식정보";
-      const subSummary = h.summary || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 심평원 장비·핵심가치·지원규정을 확인하세요.");
+      if (showChat && (h.infra?.dorm || h.infra?.pension)) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
+      const tags = extraBadges.join("") + (showChat ? INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("") : "");
+      const pillTxt = (showChat && (h.total_items || 0) > 0) ? `인텔 ${h.total_items}` : "공식정보";
+      const subSummary = (showChat && h.summary) || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 심평원 장비·핵심가치·지원규정을 확인하세요.");
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
           <h3>${esc(h.name)}</h3>
@@ -2370,7 +2372,7 @@ function renderJobs(){
     htmlRows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
       <td>
         <div class="org-row">
-          <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표 (마감 D-1 알림)">${starSvg}</button>
+          <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표">${starSvg}</button>
           <div>
             <div class="org-name">${esc(j.org)}</div>
             <div class="org-sub">${tierMicro}${bedPill}${intelPill}${stagePill}</div>
@@ -2426,7 +2428,7 @@ function renderJobs(){
     const nextStar = !cur.starred;
     const nextStage = nextStar ? (cur.stage || "관심") : (cur.stage === "관심" ? "" : (cur.stage || ""));
     await saveBookmark(id, { starred: nextStar, stage: nextStage });
-    toast(nextStar ? "관심 공고에 추가했습니다 (마감 D-1 알림 대상)" : "관심 공고에서 해제했습니다.");
+    toast(nextStar ? "관심 공고에 추가했습니다." : "관심 공고에서 해제했습니다.");
   }));
   $("rows").querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
     const id = btn.dataset.bmOpen;
@@ -2677,7 +2679,7 @@ function updateSummaryCards(){
   const starTotal = openBms.length;
   const appliedCnt = openBms.filter(b => b.stage === "지원완료" || b.stage === "서류합격" || b.stage === "면접").length;
   $("sStar").textContent = starTotal + "건";
-  $("sStarSub").textContent = appliedCnt > 0 ? `지원 진행 ${appliedCnt}건 · 클릭해 모아보기` : "별표(★) 시 마감 D-1 알림";
+  $("sStarSub").textContent = appliedCnt > 0 ? `지원 진행 ${appliedCnt}건 · 클릭해 모아보기` : "별표(★)로 관심·지원 단계 기록";
 
   if (LOCAL_MODE){
     const tg = APP.telegram || {};
@@ -2800,9 +2802,9 @@ function openAltDetail(trackId){
       <ul>${(t.prep_tips || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     </div>
 
-    ${(t.insider_notes && t.insider_notes.length) ? `
+    ${(LOCAL_MODE && t.insider_notes && t.insider_notes.length) ? `
     <div class="alt-detail-sec">
-      <h4>채팅방 현직자 리얼 후기 (${t.insider_notes.length})</h4>
+      <h4>로컬 참고 후기 (${t.insider_notes.length})</h4>
       <div class="insider-callout">
         <ul>${t.insider_notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
@@ -2892,12 +2894,12 @@ function renderAltTab(){
   const renderCard = t => {
     const riCls = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
     const subjSummary = (t.exam_subjects || []).map(s => s.name).slice(0, 3).join(" · ");
-    const insCnt = (t.insider_notes || []).length;
+    const insCnt = LOCAL_MODE ? (t.insider_notes || []).length : 0;
     return `<div class="acard" data-alt-track="${esc(t.id)}">
       <div class="acard-badges">
         <span class="ri-pill ${riCls}">${esc(t.ri_label)}</span>
         <span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>
-        ${insCnt ? `<span class="intel-pill" style="cursor:pointer">현직후기 ${insCnt}</span>` : ""}
+        ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}
       </div>
       <h3>${esc(t.name)}</h3>
       <p class="acard-tag">${esc(t.tagline)}</p>
@@ -2907,7 +2909,7 @@ function renderAltTab(){
         <div><b>채용시기</b>${esc(t.hiring_season)}</div>
       </div>
       <div class="acard-foot">
-        <span>과목·제외범위·커트라인·현직후기 상세보기</span>
+        <span>과목·제외범위·커트라인 상세보기</span>
         <span>&#8594;</span>
       </div>
     </div>`;

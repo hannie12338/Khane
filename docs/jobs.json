@@ -8,8 +8,8 @@
     "ok_hospitals": 106,
     "warning_hospitals": 0,
     "error_hospitals": 0,
-    "open_jobs": 157,
-    "clinic_open_jobs": 746,
+    "open_jobs": 155,
+    "clinic_open_jobs": 745,
     "alt_open_jobs": 33,
     "new_jobs": 0
   },
@@ -480,30 +480,6 @@
       "beds": 2453
     },
     {
-      "id": "d4f2b2fe6063b535",
-      "org": "가톨릭대학교 인천성모병원",
-      "tier": "상급종합",
-      "region": "인천",
-      "place": "인천 부평구",
-      "field": "기능검사팀(심혈관촬영실) 간호직(계약직) 모집",
-      "dept": "혈관조영",
-      "type": "계약직",
-      "sub": "",
-      "specs": [
-        "혈관조영"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2026-12-31",
-      "closed": false,
-      "note": "14:00 마감",
-      "url": "https://cmcism.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276050",
-      "site": "https://cmcism.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-22 11:41",
-      "beds": 726
-    },
-    {
       "id": "11a09c3c3caa7dcc",
       "org": "세브란스병원",
       "tier": "상급종합",
@@ -526,30 +502,6 @@
       "site": "https://yuhs.recruiter.co.kr/",
       "first_seen": "2026-12-22 18:13",
       "beds": 2189
-    },
-    {
-      "id": "71efc83ef25bc835",
-      "org": "가톨릭대학교 인천성모병원",
-      "tier": "상급종합",
-      "region": "인천",
-      "place": "인천 부평구",
-      "field": "핵의학팀 간호직 육아휴직대체(계약직) 모집",
-      "dept": "핵의학과",
-      "type": "계약직",
-      "sub": "휴직대체",
-      "specs": [
-        "핵의학"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2027-01-03",
-      "closed": false,
-      "note": "",
-      "url": "https://cmcism.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276046",
-      "site": "https://cmcism.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-22 11:41",
-      "beds": 726
     },
     {
       "id": "7c76a0b7bc7f2e26",
@@ -13207,29 +13159,6 @@
       "closed": false,
       "note": "메디잡 수집 · 채용시 마감",
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3776326",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-22 10:37"
-    },
-    {
-      "id": "be3d6683978e2efd",
-      "org": "메인비뇨의학과의원",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 안산시",
-      "field": "◆■ 안양 범계 / 남성 · 여성 간호직 선생님 모집 / 메인비뇨의학과의원 ■◆",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "연봉 3,400~5,000만",
-      "salary_est": 4200,
-      "start": "2026-12-22",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3726956",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-22 10:37"
     },
