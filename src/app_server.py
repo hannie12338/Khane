@@ -324,6 +324,31 @@ class AppHandler(BaseHTTPRequestHandler):
             self._send_json(200, load_json(ROOT / "docs" / "alt_careers.json", {}))
             return
 
+        static_docs = {
+            "/sim_params.json": "application/json; charset=utf-8",
+            "/hospital_intel.json": "application/json; charset=utf-8",
+            "/manifest.json": "application/manifest+json; charset=utf-8",
+            "/sim_worker.js": "application/javascript; charset=utf-8",
+            "/sw.js": "application/javascript; charset=utf-8",
+            "/sim-hud-bg.jpg": "image/jpeg",
+            "/sim-emblem.jpg": "image/jpeg",
+            "/icon-192.png": "image/png",
+            "/icon-512.png": "image/png",
+            "/favicon.png": "image/png",
+            "/apple-touch-icon.png": "image/png",
+        }
+        if path in static_docs:
+            fpath = ROOT / "docs" / path.lstrip("/")
+            if fpath.is_file():
+                raw = fpath.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", static_docs[path])
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
         if path == "/api/state":
             docs = load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []})
             hospitals_cfg = load_json(HOSPITALS_PATH, {"portals": []})
