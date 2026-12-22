@@ -4401,7 +4401,7 @@ function openSyncModal(){
       await createSecretGistAndConnect($("syncTokenIn").value);
     });
   }
-  $("sheetFoot").textContent = "토큰과 데이터는 공개 저장소에 올라가지 않으며 각 기기 브라우저와 본인 비공개 Gist에만 저장됩니다.";
+  $("sheetFootNote").textContent = "토큰과 데이터는 공개 저장소에 올라가지 않으며 각 기기 브라우저와 본인 비공개 Gist에만 저장됩니다.";
   $("sheetFootActs").innerHTML = "";
   $("intelModal").hidden = false;
 }
