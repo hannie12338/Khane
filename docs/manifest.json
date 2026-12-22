@@ -1,7 +1,9 @@
 {
+  "id": "./",
   "name": "방사선사 채용 트래커",
   "short_name": "방사선사 트래커",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0e2452",
   "theme_color": "#0e2452",

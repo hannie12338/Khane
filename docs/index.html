@@ -574,8 +574,10 @@
   .sheet-tag{padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);font-weight:600}
   .sheet-foot{
     padding:12px 20px;border-top:1px solid var(--line);background:var(--surface-subtle);
-    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;
   }
+  #sheetFootNote{flex:1 0 100%;width:100%;line-height:1.4;word-break:keep-all}
+  #sheetFootActs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-left:auto;max-width:100%}
 
   /* Settings */
   .pref-section{margin-bottom:26px}
@@ -740,8 +742,92 @@
   .insider-callout li:last-child{margin-bottom:0}
   .alt-job-right{display:flex;align-items:center;gap:10px;flex:none}
 
+  /* Pass Probability Simulator */
+  .sim-panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:16px 18px;box-shadow:var(--shadow-card);margin-bottom:14px;
+  }
+  .sim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .sim-head h2{margin:0;font-size:15px;font-weight:750;letter-spacing:-0.02em}
+  .sim-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .sim-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;align-items:end}
+  .sim-field{display:flex;flex-direction:column;gap:4px}
+  .sim-field label{font-size:11.5px;font-weight:650;color:var(--ink-2)}
+  .sim-field input,.sim-field select{
+    height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);
+    background:var(--surface-subtle);color:var(--ink);font:inherit;font-size:13px;
+  }
+  .sim-check-wrap{
+    height:34px;display:flex;align-items:center;gap:7px;padding:0 10px;border-radius:8px;
+    border:1px solid var(--line-strong);background:var(--surface-subtle);font-size:12.5px;font-weight:600;cursor:pointer;
+  }
+  .sim-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .sim-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .sim-kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;
+    cursor:pointer;text-align:left;font:inherit;transition:all .14s;box-shadow:var(--shadow-sm);
+  }
+  .sim-kpi:hover,.sim-kpi[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .sim-kpi-lbl{font-size:11.5px;font-weight:650;color:var(--muted)}
+  .sim-kpi-val{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--ink)}
+  .sim-kpi.k-ok .sim-kpi-val{color:var(--ok)}
+  .sim-kpi.k-mid .sim-kpi-val{color:var(--accent)}
+  .sim-kpi.k-amb .sim-kpi-val{color:var(--amber)}
+  .sim-kpi.k-low .sim-kpi-val{color:var(--warn)}
+  .sim-list{display:flex;flex-direction:column;gap:8px}
+  .sim-item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .12s;
+  }
+  .sim-item:hover,.sim-item.is-open{border-color:var(--accent-line)}
+  .sim-row{
+    width:100%;border:none;background:transparent;color:inherit;font:inherit;text-align:left;
+    padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
+  }
+  .sim-left{min-width:0;flex:1}
+  .sim-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sim-name{font-size:14px;font-weight:700;color:var(--ink)}
+  .sim-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted)}
+  .sim-grade{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid transparent}
+  .sim-grade.g-anchor{background:var(--ok-soft,rgba(16,185,129,0.12));color:var(--ok);border-color:rgba(16,185,129,0.3)}
+  .sim-grade.g-sample{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  .sim-grade.g-tier{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+  .sim-pf{font-size:11px;font-weight:650;padding:1px 6px;border-radius:5px;background:rgba(99,102,241,0.1);color:#6366f1}
+  .sim-cut{font-size:11px;font-weight:650;padding:1px 6px;border-radius:5px;background:var(--warn-soft);color:var(--warn)}
+  .sim-right{flex:none;text-align:right;min-width:118px}
+  .sim-prob{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+  .sim-prob.p-ok{color:var(--ok)}
+  .sim-prob.p-mid{color:var(--accent)}
+  .sim-prob.p-amb{color:var(--amber)}
+  .sim-prob.p-low{color:var(--warn)}
+  .sim-range{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;margin-top:2px}
+  .sim-bar{height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:5px}
+  .sim-bar > i{display:block;height:100%;border-radius:999px}
+  .sim-roi-box{
+    border-top:1px solid var(--line);background:var(--surface-subtle);padding:12px 15px;
+  }
+  .sim-roi-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .sim-roi-title{font-size:12.5px;font-weight:700;color:var(--ink)}
+  .sim-roi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sim-roi-card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+  }
+  .sim-roi-rank{font-size:11px;font-weight:700;color:var(--accent)}
+  .sim-roi-lbl{font-size:12.5px;font-weight:700;color:var(--ink);margin-top:2px}
+  .sim-roi-delta{font-size:14px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums;margin-top:4px}
+  .sim-roi-delta.zero{color:var(--faint)}
+  .sim-roi-sub{font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .hosp-scope-note{
+    font-size:12px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  }
+
   [hidden]{display:none !important}
   @media (max-width:780px){
+    .sim-kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .sim-roi-grid{grid-template-columns:1fr}
+    .sim-row{padding:11px 12px;gap:8px}
+    .sim-right{min-width:92px}
+    .sim-prob{font-size:17px}
     .alt-dir-row{flex-direction:column;gap:5px}
     .alt-dir-cat{flex:none;padding-top:0}
     .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
@@ -756,6 +842,8 @@
     tr.tier-group td{border-radius:var(--r-md);margin:10px 0 6px;border:1px solid var(--line)}
     tr.job-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:9px;padding:7px 0;box-shadow:var(--shadow-card)}
     tr.job-row td{border:none;padding:4px 14px}
+    .sheet-foot{padding:10px 14px}
+    #sheetFootActs{width:100%;justify-content:flex-start;margin-left:0}
     .links{text-align:left;padding-top:6px}
     .link-stack{align-items:flex-start}
   }
@@ -775,6 +863,7 @@
       <span class="brand-sub" id="topMeta">전국 병원 채용 모니터링</span>
     </div>
     <div class="head-actions">
+      <button type="button" class="btn subtle" id="btnInstallGuide" title="Mac/모바일 앱으로 설치 안내">Mac 앱 설치</button>
       <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="다크/라이트 모드 전환">테마</button>
       <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
       <button type="button" class="btn primary local-only" id="btnScanNow">
@@ -789,8 +878,9 @@
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
-      <button type="button" role="tab" id="tHosp" aria-selected="false">병원 현황 <span class="badge" id="bHosp">0</span></button>
-      <button type="button" role="tab" id="tIntel" aria-selected="false">병원 인텔 <span class="badge" id="bIntel">0</span></button>
+      <button type="button" role="tab" id="tHosp" aria-selected="false">공고 수집 병원 <span class="badge" id="bHosp">0</span></button>
+      <button type="button" role="tab" id="tIntel" aria-selected="false">병원 인텔 DB <span class="badge" id="bIntel">0</span></button>
+      <button type="button" role="tab" id="tSim" aria-selected="false">🎯 합격 시뮬레이터 <span class="badge" id="bSim">0</span></button>
       <button type="button" role="tab" id="tAlt" aria-selected="false">공공·타직종 <span class="badge" id="bAlt">0</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
@@ -815,7 +905,7 @@
         <span class="kpi-icon ok" id="iHealth">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </span>
-        <div class="strip-label"><span class="dot ok" id="dHealth"></span>병원 수집 상태</div>
+        <div class="strip-label"><span class="dot ok" id="dHealth"></span>공고 수집 대상</div>
       </div>
       <div class="strip-val" id="sHealth">-</div>
       <div class="strip-sub" id="sHealthSub">최근 확인 대기</div>
@@ -949,6 +1039,7 @@
 
   <!-- TAB 2: HOSPITAL STATUS -->
   <section id="pHosp" hidden>
+    <div class="hosp-scope-note" id="hospScopeNote">공고 수집 대상 병원의 실시간 감시 상태입니다.</div>
     <div class="controls">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -977,7 +1068,7 @@
   <!-- TAB 2.5: HOSPITAL INTEL (BOTH MAC APP & MOBILE WEB) -->
   <section id="pIntel" hidden>
     <div class="intel-banner">
-      <div><strong>방사선사 취업 인텔 (109개 병원 · 장비·핵심가치·지원규정·현직후기 통합)</strong></div>
+      <div><strong>병원 인텔 DB (<span id="intelTotalCount">109</span>개 병원 · 장비·핵심가치·지원규정·현직후기 통합)</strong></div>
       <div class="seg" role="group" id="intelModeSeg">
         <button type="button" data-imode="hosp" aria-pressed="true">병원별 인텔</button>
         <button type="button" data-imode="future" aria-pressed="false">2027~29 신설·TO</button>
@@ -1021,6 +1112,126 @@
       <div class="chips" id="genCatChips"></div>
       <div class="intel-grid" id="genGrid"></div>
     </div>
+  </section>
+
+  <!-- TAB 2.8: PASS PROBABILITY SIMULATOR -->
+  <section id="pSim" hidden>
+    <div class="sim-panel">
+      <div class="sim-head">
+        <h2>🎯 서류 합격률 몬테카를로 시뮬레이터</h2>
+        <span class="sim-meta" id="simMeta">10,000회 몬테카를로 · 생존자편향 보정(IMR + Empirical Bayes)</span>
+      </div>
+      <div class="sim-form">
+        <div class="sim-field">
+          <label for="simDegree">학제</label>
+          <select id="simDegree">
+            <option value="4년제">4년제 (학사)</option>
+            <option value="3년제+전공심화">3년제 + 전공심화 (학사)</option>
+            <option value="편입4년제">편입 4년제 (학사)</option>
+            <option value="학은제">학점은행제 (학사)</option>
+            <option value="3년제">3년제 단일학제</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label for="simGpa">학점 (4.5 만점)</label>
+          <input type="number" id="simGpa" min="2.0" max="4.5" step="0.01" value="3.85">
+        </div>
+        <div class="sim-field">
+          <label for="simToeic">토익 점수</label>
+          <input type="number" id="simToeic" min="0" max="990" step="5" value="800">
+        </div>
+        <div class="sim-field">
+          <label for="simExpTier">경력 구분</label>
+          <select id="simExpTier">
+            <option value="무경력">무경력 (신졸)</option>
+            <option value="대병계약">대학병원 계약직</option>
+            <option value="종병">종합병원</option>
+            <option value="로컬·검진">의원·로컬·검진</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label for="simExpMonths">경력 개월 수</label>
+          <input type="number" id="simExpMonths" min="0" max="120" step="1" value="0">
+        </div>
+        <div class="sim-field">
+          <label for="simDept">지원 분야</label>
+          <select id="simDept">
+            <option value="영상">영상의학과</option>
+            <option value="방종">방사선종양학과</option>
+            <option value="핵의학">핵의학과</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label for="simTrack">고용 형태</label>
+          <select id="simTrack">
+            <option value="정규직">정규직</option>
+            <option value="계약직">계약직</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label for="simKuksi">국시 점수 (선택)</label>
+          <input type="number" id="simKuksi" min="0" max="250" step="1" placeholder="미입력 (예: 225)">
+        </div>
+        <div class="sim-field">
+          <label>추가 면허</label>
+          <label class="sim-check-wrap"><input type="checkbox" id="simRi"> RI 일반면허 보유</label>
+        </div>
+      </div>
+      <div class="sim-actions">
+        <button type="button" class="btn primary sm" id="btnRunSim">10,000회 시뮬레이션 실행</button>
+        <button type="button" class="btn sm" id="btnResetSim">기본값 초기화</button>
+        <span style="font-size:11.5px;color:var(--faint)">입력값은 브라우저(localStorage)에 자동 저장 · 병원 클릭 시 What-If ROI TOP 3 계산</span>
+      </div>
+    </div>
+
+    <div class="sim-kpi-grid" id="simKpiGrid">
+      <button type="button" class="sim-kpi k-ok" data-sband="ok" aria-pressed="false">
+        <div class="sim-kpi-lbl">안정권 (≥70%)</div>
+        <div class="sim-kpi-val" id="simCntOk">-</div>
+      </button>
+      <button type="button" class="sim-kpi k-mid" data-sband="mid" aria-pressed="false">
+        <div class="sim-kpi-lbl">적정·도전 (40~69%)</div>
+        <div class="sim-kpi-val" id="simCntMid">-</div>
+      </button>
+      <button type="button" class="sim-kpi k-amb" data-sband="amb" aria-pressed="false">
+        <div class="sim-kpi-lbl">상향 (15~39%)</div>
+        <div class="sim-kpi-val" id="simCntAmb">-</div>
+      </button>
+      <button type="button" class="sim-kpi k-low" data-sband="low" aria-pressed="false">
+        <div class="sim-kpi-lbl">비추천·컷미달 (&lt;15%)</div>
+        <div class="sim-kpi-val" id="simCntLow">-</div>
+      </button>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="simQ" placeholder="병원명 또는 지역 검색">
+      </div>
+      <select id="simTier">
+        <option value="">전체 등급</option>
+        <option value="상급종합">상급종합병원</option>
+        <option value="2차대학">2차 대학병원</option>
+        <option value="공공·의료원">공공·의료원·보훈</option>
+        <option value="일반종합">일반 종합병원</option>
+        <option value="검진·기관">검진·기관</option>
+      </select>
+      <select id="simRegion"><option value="">전체 지역</option></select>
+      <select id="simGrade">
+        <option value="">전체 데이터등급</option>
+        <option value="실측앵커">실측앵커</option>
+        <option value="표본보정">표본보정</option>
+        <option value="티어추정">티어추정</option>
+      </select>
+      <select id="simSort">
+        <option value="prob_desc">합격률 높은순</option>
+        <option value="prob_asc">합격률 낮은순</option>
+        <option value="beds_desc">병상수 많은순</option>
+        <option value="name">병원명순</option>
+      </select>
+    </div>
+    <div class="sim-list" id="simList"></div>
+    <div class="empty" id="emptySim" hidden>조건에 맞는 병원이 없습니다.</div>
   </section>
 
   <!-- TAB 3: SETTINGS (LOCAL APP ONLY) -->
@@ -1305,10 +1516,10 @@
       </div>
 
       <div class="guide-card">
-        <div class="guide-head"><span class="step-num">3</span><h3>전국 87개 병원 직접 수집 & 채용 이력</h3></div>
+        <div class="guide-head"><span class="step-num">3</span><h3>전국 <span id="guideHospCnt">106</span>개 공고 수집 대상 · <span id="guideIntelCnt">109</span>개 병원 인텔 DB</h3></div>
         <ul>
-          <li>전국 <strong>제5기 상급종합병원 47개소 전체</strong>와 주요 2차 대학병원(순천향대 4곳·울산대·분당/강남차병원 포함), 공공의료원, 일반 종합병원까지 <strong>87/87곳 직접 수집</strong>합니다.</li>
-          <li><strong>병원 현황</strong> 탭의 각 병원 카드에서 최근 누적 채용 이력(정규직/계약직 패턴)을 펼쳐볼 수 있습니다.</li>
+          <li>전국 <strong>제5기 상급종합병원 47개소 전체</strong>와 주요 2차 대학병원, 공공의료원, 일반 종합병원까지 <strong>공고 수집 대상</strong>을 실시간 감시하고, 검진기관 등을 포함한 <strong>병원 인텔 DB</strong>를 통합 제공합니다.</li>
+          <li><strong>공고 수집 병원</strong> 탭의 각 병원 카드에서 최근 누적 채용 이력(정규직/계약직 패턴)을 펼쳐볼 수 있습니다.</li>
         </ul>
       </div>
 
@@ -1331,7 +1542,7 @@
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot">
       <span id="sheetFootNote" style="font-size:11.5px;color:var(--faint)">채팅방 익명 수집 · 참고용 정보</span>
-      <div style="display:flex;gap:8px" id="sheetFootActs"></div>
+      <div id="sheetFootActs"></div>
     </div>
   </div>
 </div>
@@ -1449,7 +1660,7 @@ function setStatusBox(id, msg, kind=""){
 }
 
 function setTab(name){
-  const map = {jobs:["tJobs","pJobs"], alt:["tAlt","pAlt"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  const map = {jobs:["tJobs","pJobs"], alt:["tAlt","pAlt"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], sim:["tSim","pSim"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
   Object.entries(map).forEach(([k,[t,p]]) => {
     if (!$(t) || !$(p)) return;
     $(t).setAttribute("aria-selected", String(k===name));
@@ -1458,10 +1669,24 @@ function setTab(name){
 }
 
 function normOrgKey(s){
-  return String(s||"").replace(/\([^)]*\)|\[[^\]]*\]|\s+/g,"")
-    .replace(/의료법인|학교법인|사회복지법인|재단법인|사단법인|[가-힣]{1,6}(?:의료재단|유지재단|공익재단|사회복지재단|재단|학원)|한국원자력의학원|한국보훈복지의료공단|가톨릭대학교|가톨릭대|한림대학교|한림대|인제대학교|인제대|가톨릭관동대학교|차의과학대학교부속|차의과학대학교|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도/g,"")
+  return String(s||"")
+    .replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]|【[^】]*】|〔[^〕]*〕|\s+/g,"")
+    .replace(/^(?:의료법인|학교법인|사회복지법인|재단법인|사단법인|주식회사|유한회사)/,"")
+    .replace(/의료법인|학교법인|사회복지법인|재단법인|사단법인|주식회사|[가-힣]{1,8}(?:의료재단|유지재단|공익재단|사회복지재단|사회복지회|장학재단|재단|학원)|한국원자력의학원|한국보훈복지의료공단|가톨릭대학교|가톨릭대|한림대학교|한림대|인제대학교|인제대|가톨릭관동대학교|차의과학대학교부속|차의과학대학교|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도/g,"")
     .replace("국민건강보험공단","국민건강보험").replace("이화여자대학교의과대학부속","이대").replace("이화여자대","이대")
-    .replace("대학교의과대학부속","대").replace("대학교부속","대").replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
+    .replace("대학교의과대학부속","대").replace("대학교부속","대").replace(/대학교(?!병원)/g,"대")
+    .replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
+}
+
+function findHospitalBeds(orgName, intelMatch){
+  if (intelMatch?.data?.beds) return Number(intelMatch.data.beds) || 0;
+  const target = normOrgKey(orgName);
+  if (!target) return 0;
+  const hosps = APP.docs?.hospitals || [];
+  for (const h of hosps){
+    if (h.beds && normOrgKey(h.name) === target) return Number(h.beds) || 0;
+  }
+  return 0;
 }
 
 function findHospitalIntel(orgName){
@@ -1595,6 +1820,7 @@ function renderIntelTab(){
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
   $("bIntel").textContent = totalHosps;
+  if ($("intelTotalCount")) $("intelTotalCount").textContent = totalHosps;
 
   $("intelHospPane").hidden = INTEL_MODE !== "hosp";
   $("intelFuturePane").hidden = INTEL_MODE !== "future";
@@ -1913,7 +2139,7 @@ function renderJobs(){
       ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
       : "";
     const intelMatch = findHospitalIntel(j.org);
-    const bedsNum = j.beds || intelMatch?.data?.beds || 0;
+    const bedsNum = j.beds || findHospitalBeds(j.org, intelMatch);
     const bedPill = (bedsNum > 0 && j.tier !== "의원·로컬")
       ? `<span class="bed-pill">병상수 ${Number(bedsNum).toLocaleString()}개</span>`
       : "";
@@ -2076,6 +2302,7 @@ function renderHospitals(){
       ? `<button type="button" class="btn sm" data-toggle-hosp="${esc(h.name)}">${isManuallyOff ? "감시 재개" : "제외"}</button>`
       : "";
     const hIntel = findHospitalIntel(h.name);
+    const hBeds = h.beds || hIntel?.data?.beds || 0;
     const hIntelBtn = hIntel
       ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">인텔 ${hIntel.data.total_items}</button>`
       : "";
@@ -2088,7 +2315,7 @@ function renderHospitals(){
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
-          ${h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : ""}
+          ${hBeds ? `<span class="bed-pill">병상수 ${Number(hBeds).toLocaleString()}개</span>` : ""}
           <span style="font-size:12px;color:var(--faint)">${esc(h.place || h.region)}</span>
         </div>
         <div class="hcard-status"><span class="dot ${dotCls}"></span><span>${statusText}</span></div>
@@ -2219,14 +2446,22 @@ function updateSummaryCards(){
   const err = s.error_hospitals ?? 0;
   const updShort = (APP.docs.updated || "").slice(5, 16);
 
+  const intelCnt = Object.keys(APP.intel?.hospitals || {}).length;
   $("topMeta").textContent = updShort ? `최근 확인 ${updShort}` : "전국 병원 채용 모니터링";
   $("sHealth").textContent = `${ok} / ${active}`;
-  $("sHealthSub").textContent = err > 0 ? `오류 ${err}곳 · ${updShort}` : `전체 정상 · ${updShort}`;
+  $("sHealthSub").textContent = err > 0
+    ? `오류 ${err}곳 · 인텔 DB ${intelCnt}곳`
+    : `정상 수집 · 인텔 DB ${intelCnt}곳 · ${updShort}`;
   $("cHealth").classList.toggle("err", err > 0);
   $("dHealth").className = "dot " + (err > 0 ? "err" : "ok");
   $("iHealth").className = "kpi-icon " + (err > 0 ? "err" : "ok");
   $("bHosp").classList.toggle("err", err > 0);
   $("bHosp").textContent = err > 0 ? `오류 ${err}` : `${active}`;
+  if ($("hospScopeNote")){
+    $("hospScopeNote").innerHTML = `<span><strong>공고 수집 대상 ${active}개 병원</strong> (정상 ${ok}곳) · <strong>병원 인텔 DB ${intelCnt}개</strong>와 별도 집계</span>`;
+  }
+  if ($("guideHospCnt")) $("guideHospCnt").textContent = active;
+  if ($("guideIntelCnt")) $("guideIntelCnt").textContent = intelCnt;
 
   const openIds = new Set((APP.docs.jobs || []).filter(j => dleft(j) >= 0).map(j => j.id));
   const openBms = Object.entries(APP.bookmarks || {}).filter(([id, b]) => openIds.has(id) && isBookmarked(b)).map(([, b]) => b);
@@ -2257,9 +2492,9 @@ function updateSummaryCards(){
 function fillRegionSelects(){
   const hosps = APP.all_hospitals?.length ? APP.all_hospitals : (APP.docs.hospitals || []);
   const regs = [...new Set(hosps.map(h => h.region))].filter(r => r && r !== "전국").sort();
-  ["fRegion","hfRegion"].forEach(id => {
+  ["fRegion","hfRegion","simRegion"].forEach(id => {
     const el = $(id);
-    if (el.options.length > 1) return;
+    if (!el || el.options.length > 1) return;
     regs.forEach(r => { const o = document.createElement("option"); o.value = r; o.textContent = r; el.appendChild(o); });
   });
 }
@@ -2569,6 +2804,7 @@ $("tJobs").addEventListener("click", () => setTab("jobs"));
 $("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); });
 $("tHosp").addEventListener("click", () => setTab("hosp"));
 $("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });
+$("tSim").addEventListener("click", () => { setTab("sim"); ensureSimLoaded(); });
 $("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tGuide").addEventListener("click", () => setTab("guide"));
 document.querySelectorAll("#altModeSeg button").forEach(b => b.addEventListener("click", () => {
@@ -2691,8 +2927,304 @@ document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("cl
   toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
 }));
 
+// === Pass Probability Simulator (Web Worker 10,000-iter Monte Carlo) ===
+const SIM_STORAGE_KEY = "radSimProfile";
+const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", has_ri:false };
+let SIM_PARAMS = null;
+let SIM_WORKER = null;
+let SIM_RESULTS = [];
+let SIM_REQ_ID = 0;
+let SIM_BAND = "";
+let SIM_OPEN_HOSP = "";
+let SIM_ROI_CACHE = {};
+let SIM_DEBOUNCE = null;
+let DEFERRED_INSTALL_PROMPT = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  DEFERRED_INSTALL_PROMPT = e;
+});
+
+function openInstallGuide(){
+  $("sheetTitle").textContent = "Mac · 모바일 앱으로 설치하기";
+  $("sheetSub").innerHTML = `<span class="tier-micro t3">PWA Standalone</span><span style="font-size:12px;color:var(--faint)">브라우저 없이 독립 앱 창으로 실행</span>`;
+  const hasNativePrompt = !!DEFERRED_INSTALL_PROMPT;
+  $("sheetBody").innerHTML = `
+    <div class="sheet-sum">홈 화면이나 Mac Dock에 추가하면 주소창 없는 <strong>독립 앱(Standalone)</strong> 형태로 빠르게 실행하고 오프라인에서도 최근 데이터를 볼 수 있습니다.</div>
+    <div class="sheet-sec">
+      <h3 class="sheet-sec-title">1. Mac Safari (macOS Sonoma 이상 권장)</h3>
+      <div class="sheet-item">
+        1) Safari에서 이 페이지를 연 상태로 상단 메뉴바의 <strong>파일(File)</strong> 클릭<br>
+        2) <strong>Dock에 추가… (Add to Dock…)</strong> 선택<br>
+        3) 앱 이름(방사선사 채용 트래커) 확인 후 <strong>추가</strong> 클릭 → Dock에서 바로 실행
+      </div>
+    </div>
+    <div class="sheet-sec">
+      <h3 class="sheet-sec-title">2. Mac Chrome · Edge</h3>
+      <div class="sheet-item">
+        1) 주소창 오른쪽 끝의 <strong>앱 설치 아이콘</strong> 클릭 (또는 우측 상단 <strong>⋮</strong> 메뉴 → <strong>저장 및 공유</strong> → <strong>페이지를 앱으로 설치…</strong>)<br>
+        2) <strong>설치</strong> 클릭 → Applications / Launchpad 및 Dock에 앱 등록
+      </div>
+    </div>
+    <div class="sheet-sec">
+      <h3 class="sheet-sec-title">3. iPhone · iPad (Safari)</h3>
+      <div class="sheet-item">
+        하단 <strong>공유 버튼(□↑)</strong> → <strong>홈 화면에 추가</strong> → 우측 상단 <strong>추가</strong>
+      </div>
+    </div>`;
+  $("sheetFootNote").textContent = "Network-First 서비스워커 적용 · 온라인 시 항상 최신 공고·인텔 자동 로드";
+  $("sheetFootActs").innerHTML = hasNativePrompt
+    ? `<button type="button" class="btn sm primary" id="btnPwaInstallNow">바로 앱 설치</button>`
+    : `<button type="button" class="btn sm" id="btnCloseInstallGuide">닫기</button>`;
+  const btnInst = $("btnPwaInstallNow");
+  if (btnInst) btnInst.addEventListener("click", async () => {
+    if (!DEFERRED_INSTALL_PROMPT) return;
+    DEFERRED_INSTALL_PROMPT.prompt();
+    await DEFERRED_INSTALL_PROMPT.userChoice;
+    DEFERRED_INSTALL_PROMPT = null;
+    $("intelModal").hidden = true;
+  });
+  const btnCls = $("btnCloseInstallGuide");
+  if (btnCls) btnCls.addEventListener("click", () => { $("intelModal").hidden = true; });
+  $("intelModal").hidden = false;
+}
+
+function readSimForm(){
+  const gpa = Math.max(2.0, Math.min(4.5, Number($("simGpa").value || 3.85)));
+  const toeic = Math.max(0, Math.min(990, Math.round(Number($("simToeic").value || 0))));
+  const exp_tier = $("simExpTier").value || "무경력";
+  const exp_months = exp_tier === "무경력" ? 0 : Math.max(0, Math.min(120, Math.round(Number($("simExpMonths").value || 0))));
+  const kuksiRaw = ($("simKuksi").value || "").trim();
+  const kuksi = kuksiRaw === "" ? "" : Math.max(0, Math.min(250, Math.round(Number(kuksiRaw))));
+  return {
+    degree: $("simDegree").value || "4년제",
+    gpa, toeic, exp_tier, exp_months,
+    dept: $("simDept").value || "영상",
+    track: $("simTrack").value || "정규직",
+    kuksi,
+    has_ri: $("simRi").checked,
+  };
+}
+
+function writeSimForm(p){
+  const v = { ...SIM_DEFAULTS, ...(p || {}) };
+  $("simDegree").value = v.degree;
+  $("simGpa").value = v.gpa;
+  $("simToeic").value = v.toeic;
+  $("simExpTier").value = v.exp_tier;
+  $("simExpMonths").value = v.exp_months;
+  $("simExpMonths").disabled = v.exp_tier === "무경력";
+  $("simDept").value = v.dept;
+  $("simTrack").value = v.track;
+  $("simKuksi").value = v.kuksi === "" || v.kuksi == null ? "" : v.kuksi;
+  $("simRi").checked = !!v.has_ri;
+}
+
+function saveSimProfile(p){
+  try { localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(p)); } catch(e){}
+}
+
+function loadSimProfile(){
+  try {
+    const raw = localStorage.getItem(SIM_STORAGE_KEY);
+    if (raw) return { ...SIM_DEFAULTS, ...JSON.parse(raw) };
+  } catch(e){}
+  return { ...SIM_DEFAULTS };
+}
+
+async function ensureSimLoaded(){
+  if (!SIM_PARAMS){
+    try {
+      const url = LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json?t=" + Date.now();
+      const r = await fetch(url);
+      if (!r.ok) throw new Error("sim_params.json load failed");
+      SIM_PARAMS = await r.json();
+      $("bSim").textContent = Object.keys(SIM_PARAMS.hospitals || {}).length;
+      initSimWorker();
+    } catch (e) {
+      $("simMeta").textContent = "시뮬레이터 파라미터(sim_params.json) 로드 실패";
+      return;
+    }
+  }
+  if (!SIM_RESULTS.length && SIM_WORKER) runSimAll();
+}
+
+function initSimWorker(){
+  if (SIM_WORKER) return;
+  const workerUrl = LOCAL_MODE ? "/sim_worker.js" : "./sim_worker.js";
+  SIM_WORKER = new Worker(workerUrl);
+  SIM_WORKER.onmessage = (e) => {
+    const msg = e.data || {};
+    if (msg.type === "ready"){
+      runSimAll();
+    } else if (msg.type === "all_results" && msg.reqId === SIM_REQ_ID){
+      SIM_RESULTS = msg.results || [];
+      SIM_ROI_CACHE = {};
+      $("simMeta").textContent = `${SIM_RESULTS.length}개 병원 × 10,000회 MC 완료 (${msg.elapsedMs}ms · ρ=0.35)`;
+      renderSimResults();
+      if (SIM_OPEN_HOSP) requestSimRoi(SIM_OPEN_HOSP);
+    } else if (msg.type === "roi_result" && msg.roi){
+      SIM_ROI_CACHE[msg.roi.name] = msg.roi;
+      renderSimResults();
+    }
+  };
+  SIM_WORKER.postMessage({ type: "init", params: SIM_PARAMS });
+}
+
+function runSimAll(){
+  const prof = readSimForm();
+  saveSimProfile(prof);
+  if (!SIM_WORKER){ ensureSimLoaded(); return; }
+  SIM_REQ_ID++;
+  $("simMeta").textContent = "10,000회 몬테카를로 시뮬레이션 계산 중…";
+  SIM_WORKER.postMessage({ type: "run_all", reqId: SIM_REQ_ID, profile: prof, iterations: 10000 });
+}
+
+function requestSimRoi(hospName){
+  if (!SIM_WORKER || !hospName) return;
+  const prof = readSimForm();
+  SIM_WORKER.postMessage({ type: "roi", reqId: SIM_REQ_ID, hospital: hospName, profile: prof, iterations: 10000 });
+}
+
+function simBandOf(r){
+  if (r.cut_failed || r.prob < 15) return "low";
+  if (r.prob < 40) return "amb";
+  if (r.prob < 70) return "mid";
+  return "ok";
+}
+
+function renderSimResults(){
+  const cnts = { ok:0, mid:0, amb:0, low:0 };
+  SIM_RESULTS.forEach(r => cnts[simBandOf(r)]++);
+  $("simCntOk").textContent = cnts.ok + "곳";
+  $("simCntMid").textContent = cnts.mid + "곳";
+  $("simCntAmb").textContent = cnts.amb + "곳";
+  $("simCntLow").textContent = cnts.low + "곳";
+  $("bSim").textContent = SIM_RESULTS.length || Object.keys(SIM_PARAMS?.hospitals || {}).length;
+
+  const q = ($("simQ").value || "").trim().toLowerCase();
+  const tier = $("simTier").value || "";
+  const reg = $("simRegion").value || "";
+  const grade = $("simGrade").value || "";
+  const sortBy = $("simSort").value || "prob_desc";
+
+  let list = SIM_RESULTS.filter(r => {
+    if (SIM_BAND && simBandOf(r) !== SIM_BAND) return false;
+    if (tier && r.tier !== tier) return false;
+    if (reg && r.region !== reg) return false;
+    if (grade && r.data_grade !== grade) return false;
+    if (q && !(r.name.toLowerCase().includes(q) || (r.region||"").toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === "prob_asc") return (a.prob - b.prob) || a.name.localeCompare(b.name, "ko");
+    if (sortBy === "beds_desc") return ((b.beds||0) - (a.beds||0)) || (b.prob - a.prob);
+    if (sortBy === "name") return a.name.localeCompare(b.name, "ko");
+    return (b.prob - a.prob) || ((b.beds||0) - (a.beds||0));
+  });
+
+  $("emptySim").hidden = list.length > 0;
+  $("simList").innerHTML = list.map(r => {
+    const band = simBandOf(r);
+    const tm = tierMeta(r.tier);
+    const gCls = r.data_grade === "실측앵커" ? "g-anchor" : (r.data_grade === "표본보정" ? "g-sample" : "g-tier");
+    const barColor = band === "ok" ? "var(--ok)" : band === "mid" ? "var(--accent)" : band === "amb" ? "var(--amber)" : "var(--warn)";
+    const isOpen = SIM_OPEN_HOSP === r.name;
+    const roi = SIM_ROI_CACHE[r.name];
+    let roiHtml = "";
+    if (isOpen){
+      if (!roi){
+        roiHtml = `<div class="sim-roi-box"><div class="sim-roi-title">What-If ROI TOP 3 계산 중…</div></div>`;
+      } else {
+        const cards = (roi.top3 || []).map((item, idx) => `
+          <div class="sim-roi-card">
+            <div class="sim-roi-rank">TOP ${idx + 1} · ${esc(item.short)}</div>
+            <div class="sim-roi-lbl">${esc(item.label)}</div>
+            <div class="sim-roi-delta ${item.delta <= 0 ? "zero" : ""}">${item.delta > 0 ? "+" : ""}${item.delta.toFixed(1)}%p</div>
+            <div class="sim-roi-sub">${item.from.toFixed(1)}% → ${item.to.toFixed(1)}%${item.note ? " · " + esc(item.note) : ""}</div>
+          </div>`).join("");
+        roiHtml = `
+          <div class="sim-roi-box">
+            <div class="sim-roi-head">
+              <div class="sim-roi-title">What-If 스펙 개선 ROI TOP 3 (10,000회 MC)</div>
+              <button type="button" class="btn sm" data-sim-intel="${esc(r.name)}">병원 인텔 상세 보기</button>
+            </div>
+            <div class="sim-roi-grid">${cards}</div>
+          </div>`;
+      }
+    }
+    return `<div class="sim-item ${isOpen ? "is-open" : ""}">
+      <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
+        <div class="sim-left">
+          <div class="sim-name-row">
+            <span class="sim-name">${esc(r.name)}</span>
+            <span class="tier-micro ${tm.cls}">${esc(r.tier)}</span>
+            ${r.beds ? `<span class="bed-pill">병상수 ${Number(r.beds).toLocaleString()}개</span>` : ""}
+          </div>
+          <div class="sim-sub">
+            <span>${esc(r.region || "")}</span>
+            <span class="sim-grade ${gCls}">${esc(r.data_grade)}${r.sample_n ? ` (n=${r.sample_n})` : ""}</span>
+            ${r.regime === "pass_fail_screen" ? `<span class="sim-pf">필기중심 P/F</span>` : ""}
+            ${r.official_toeic_cut > 0 ? `<span class="sim-cut">공식 토익 ${r.official_toeic_cut}+</span>` : ""}
+            ${r.kuksi_weight > 0 ? `<span class="icat-tag">국시반영</span>` : ""}
+          </div>
+        </div>
+        <div class="sim-right">
+          <div class="sim-prob p-${band}">${r.cut_failed ? "0%" : `${r.prob.toFixed(1)}%`}</div>
+          <div class="sim-range">${r.cut_failed ? `토익 ${r.official_toeic_cut} 미달` : `범위 ${r.range_low.toFixed(0)}~${r.range_high.toFixed(0)}%`}</div>
+          <div class="sim-bar"><i style="width:${Math.min(100, Math.max(0, r.prob))}%;background:${barColor}"></i></div>
+        </div>
+      </button>
+      ${roiHtml}
+    </div>`;
+  }).join("");
+
+  $("simList").querySelectorAll("[data-sim-hosp]").forEach(btn => btn.addEventListener("click", () => {
+    const hname = btn.dataset.simHosp;
+    SIM_OPEN_HOSP = (SIM_OPEN_HOSP === hname) ? "" : hname;
+    renderSimResults();
+    if (SIM_OPEN_HOSP && !SIM_ROI_CACHE[SIM_OPEN_HOSP]) requestSimRoi(SIM_OPEN_HOSP);
+  }));
+  $("simList").querySelectorAll("[data-sim-intel]").forEach(btn => btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openIntelSheet(btn.dataset.simIntel);
+  }));
+}
+
+$("btnInstallGuide").addEventListener("click", openInstallGuide);
+$("btnRunSim").addEventListener("click", runSimAll);
+$("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(); });
+$("simExpTier").addEventListener("change", () => {
+  const isNone = $("simExpTier").value === "무경력";
+  $("simExpMonths").disabled = isNone;
+  if (isNone) $("simExpMonths").value = 0;
+  else if (Number($("simExpMonths").value || 0) === 0) $("simExpMonths").value = 12;
+});
+["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simRi"].forEach(id => {
+  $(id).addEventListener("input", () => {
+    clearTimeout(SIM_DEBOUNCE);
+    SIM_DEBOUNCE = setTimeout(runSimAll, 220);
+  });
+  $(id).addEventListener("change", () => {
+    clearTimeout(SIM_DEBOUNCE);
+    SIM_DEBOUNCE = setTimeout(runSimAll, 120);
+  });
+});
+["simQ","simTier","simRegion","simGrade","simSort"].forEach(id => $(id).addEventListener("input", renderSimResults));
+document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEventListener("click", () => {
+  const b = btn.dataset.sband;
+  SIM_BAND = SIM_BAND === b ? "" : b;
+  document.querySelectorAll("#simKpiGrid [data-sband]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.sband === SIM_BAND)));
+  renderSimResults();
+}));
+
 // Boot: detect Local Control-Center mode vs Static GitHub Pages mode
 (async function boot(){
+  writeSimForm(loadSimProfile());
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")){
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
   try {
     const h = await fetch("/api/health", { cache:"no-store" });
     LOCAL_MODE = h.ok;
@@ -2705,6 +3237,10 @@ document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("cl
   }
   try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
+  fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json?t=" + Date.now())
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d) { SIM_PARAMS = d; $("bSim").textContent = Object.keys(d.hospitals || {}).length; } })
+    .catch(() => {});
 })();
 </script>
 </body>
