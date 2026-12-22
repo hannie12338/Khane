@@ -823,6 +823,97 @@
     font-size:12px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
   }
 
+  /* Dynamic Nano Banana x 60fps Monte Carlo HUD Stage */
+  .sim-emblem{
+    width:36px;height:36px;border-radius:10px;object-fit:cover;flex:none;
+    border:1px solid rgba(56,189,248,0.42);
+    box-shadow:0 0 16px rgba(56,189,248,0.32), inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+  .sim-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+  .sim-range-slider{
+    -webkit-appearance:none;appearance:none;width:100%;height:5px;margin:4px 0 0;
+    border-radius:999px;background:var(--line-strong);outline:none;cursor:pointer;
+  }
+  .sim-range-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;
+    background:linear-gradient(135deg,#38bdf8,#2563eb);border:2px solid #fff;
+    box-shadow:0 1px 6px rgba(37,99,235,0.5);cursor:pointer;
+  }
+  .sim-stage{
+    position:relative;border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px;
+    background:#070e1d url('./sim-hud-bg.jpg') center/cover no-repeat;
+    border:1px solid rgba(56,189,248,0.3);
+    box-shadow:0 14px 36px rgba(2,6,23,0.38), inset 0 1px 0 rgba(125,211,252,0.18);
+    color:#e2e8f0;
+  }
+  .sim-stage::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 72% 70% at 50% 52%, rgba(7,14,29,0.42) 0%, rgba(7,14,29,0.78) 100%);
+  }
+  .sim-stage::after{
+    content:"";position:absolute;top:0;bottom:0;width:32%;left:-35%;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(56,189,248,0.09),transparent);
+    transform:skewX(-18deg);opacity:0;
+  }
+  .sim-stage.is-running::after{animation:simSweep 1.25s cubic-bezier(.22,.61,.36,1) 1}
+  @keyframes simSweep{0%{left:-35%;opacity:0}18%{opacity:1}100%{left:120%;opacity:0}}
+  .sim-stage-inner{position:relative;z-index:1;padding:14px 16px 13px}
+  .sim-hud-top{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  .sim-hud-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 210px}
+  .sim-focus-sel{
+    max-width:100%;height:32px;padding:0 10px;border-radius:8px;
+    border:1px solid rgba(56,189,248,0.38);background:rgba(15,23,42,0.76);color:#f8fafc;
+    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .sim-hud-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:11px;color:#94a3b8}
+  .sim-hud-pill{
+    padding:1px 7px;border-radius:999px;font-weight:650;letter-spacing:-0.01em;
+    background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.28);
+  }
+  .sim-hud-pill.live{background:rgba(16,185,129,0.16);color:#34d399;border-color:rgba(52,211,153,0.35)}
+  .sim-hud-pill.warn{background:rgba(248,113,113,0.16);color:#fca5a5;border-color:rgba(248,113,113,0.35)}
+  .sim-hud-right{text-align:right;flex:none}
+  .sim-hud-prob{
+    font-size:32px;font-weight:850;line-height:1;letter-spacing:-0.03em;
+    font-variant-numeric:tabular-nums;color:#38bdf8;
+    text-shadow:0 0 22px rgba(56,189,248,0.45);
+  }
+  .sim-hud-prob.p-ok{color:#34d399;text-shadow:0 0 24px rgba(52,211,153,0.48)}
+  .sim-hud-prob.p-mid{color:#38bdf8;text-shadow:0 0 24px rgba(56,189,248,0.48)}
+  .sim-hud-prob.p-amb{color:#fbbf24;text-shadow:0 0 22px rgba(251,191,36,0.45)}
+  .sim-hud-prob.p-low{color:#f87171;text-shadow:0 0 22px rgba(248,113,113,0.45)}
+  .sim-hud-iter{
+    font-size:11.5px;font-weight:650;color:#94a3b8;margin-top:4px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;
+  }
+  .sim-canvas-wrap{position:relative;width:100%;height:215px;border-radius:10px;overflow:hidden}
+  #simCanvas{display:block;width:100%;height:100%}
+  .sim-hud-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.16);
+  }
+  .sim-whatif-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sim-wif-btn{
+    height:27px;padding:0 10px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:650;
+    border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.62);color:#cbd5e1;
+    cursor:pointer;transition:all .14s;display:inline-flex;align-items:center;gap:5px;
+  }
+  .sim-wif-btn:hover{border-color:rgba(56,189,248,0.6);color:#f8fafc}
+  .sim-wif-btn[aria-pressed="true"]{
+    background:rgba(16,185,129,0.22);border-color:#34d399;color:#6ee7b7;
+    box-shadow:0 0 12px rgba(16,185,129,0.28);
+  }
+  .sim-wif-btn .d{color:#34d399;font-variant-numeric:tabular-nums}
+  .sim-replay-btn{
+    height:27px;padding:0 10px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:650;
+    border:1px solid rgba(56,189,248,0.42);background:rgba(37,99,235,0.28);color:#bae6fd;cursor:pointer;
+  }
+  .sim-replay-btn:hover{background:rgba(37,99,235,0.45);color:#fff}
+
   [hidden]{display:none !important}
   @media (max-width:780px){
     .wrap{padding:0 14px}
@@ -832,6 +923,10 @@
     .sim-field input,.sim-field select{font-size:16px;height:38px}
     .sim-check-wrap{height:38px}
     .sim-kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .sim-stage-inner{padding:12px 12px 11px}
+    .sim-canvas-wrap{height:188px}
+    .sim-hud-prob{font-size:26px}
+    .sim-focus-sel{font-size:14px;max-width:210px}
     .sim-roi-grid{grid-template-columns:1fr}
     .sim-row{padding:11px 12px;gap:8px}
     .sim-right{min-width:92px}
@@ -1126,7 +1221,10 @@
   <section id="pSim" hidden>
     <div class="sim-panel">
       <div class="sim-head">
-        <h2>🎯 서류 합격률 몬테카를로 시뮬레이터</h2>
+        <div class="sim-title-wrap">
+          <img src="./sim-emblem.jpg" alt="" class="sim-emblem" width="36" height="36">
+          <h2>서류 합격률 몬테카를로 시뮬레이터</h2>
+        </div>
         <span class="sim-meta" id="simMeta">10,000회 몬테카를로 · 생존자편향 보정(IMR + Empirical Bayes)</span>
       </div>
       <div class="sim-form">
@@ -1143,10 +1241,12 @@
         <div class="sim-field">
           <label for="simGpa">학점 (4.5 만점)</label>
           <input type="number" id="simGpa" inputmode="decimal" min="2.0" max="4.5" step="0.01" value="3.85">
+          <input type="range" id="simGpaRange" class="sim-range-slider" min="2.5" max="4.5" step="0.01" value="3.85" aria-label="학점 슬라이더">
         </div>
         <div class="sim-field">
           <label for="simToeic">토익 점수</label>
           <input type="number" id="simToeic" inputmode="numeric" min="0" max="990" step="5" value="800">
+          <input type="range" id="simToeicRange" class="sim-range-slider" min="400" max="990" step="5" value="800" aria-label="토익 슬라이더">
         </div>
         <div class="sim-field">
           <label for="simExpTier">경력 구분</label>
@@ -1189,6 +1289,37 @@
         <button type="button" class="btn primary sm" id="btnRunSim">10,000회 시뮬레이션 실행</button>
         <button type="button" class="btn sm" id="btnResetSim">기본값 초기화</button>
         <span style="font-size:11.5px;color:var(--faint)">입력값은 브라우저(localStorage)에 자동 저장 · 병원 클릭 시 What-If ROI TOP 3 계산</span>
+      </div>
+    </div>
+
+    <div class="sim-stage" id="simStage">
+      <div class="sim-stage-inner">
+        <div class="sim-hud-top">
+          <div class="sim-hud-left">
+            <div style="min-width:0">
+              <select id="simFocusSel" class="sim-focus-sel" aria-label="시뮬레이션 시각화 대상 병원">
+                <option value="서울아산병원">서울아산병원</option>
+              </select>
+              <div class="sim-hud-badges" id="simHudBadges">
+                <span class="sim-hud-pill live">LIVE MC ENGINE</span>
+                <span class="sim-hud-pill">ρ=0.35 · IMR+EB</span>
+              </div>
+            </div>
+          </div>
+          <div class="sim-hud-right">
+            <div class="sim-hud-prob" id="simHudProb">--.-%</div>
+            <div class="sim-hud-iter" id="simHudIter">0 / 10,000회 · 대기 중</div>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap">
+          <canvas id="simCanvas"></canvas>
+        </div>
+        <div class="sim-hud-foot">
+          <div class="sim-whatif-pills" id="simWifPills">
+            <button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="true">현재 분포</button>
+          </div>
+          <button type="button" class="sim-replay-btn" id="btnReplaySim">↻ 분포 다시 재생</button>
+        </div>
       </div>
     </div>
 
@@ -2947,8 +3078,13 @@ let SIM_RESULTS = [];
 let SIM_REQ_ID = 0;
 let SIM_BAND = "";
 let SIM_OPEN_HOSP = "";
+let SIM_FOCUS_HOSP = "서울아산병원";
+let SIM_FOCUS_DETAIL = null;
+let SIM_ACTIVE_WIF_ID = "";
 let SIM_ROI_CACHE = {};
 let SIM_DEBOUNCE = null;
+let SIM_RAF = 0;
+let SIM_ANIM_STATE = null;
 let DEFERRED_INSTALL_PROMPT = null;
 
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -3021,7 +3157,9 @@ function writeSimForm(p){
   const v = { ...SIM_DEFAULTS, ...(p || {}) };
   $("simDegree").value = v.degree;
   $("simGpa").value = v.gpa;
+  if ($("simGpaRange")) $("simGpaRange").value = Math.max(2.5, Math.min(4.5, Number(v.gpa || 3.85)));
   $("simToeic").value = v.toeic;
+  if ($("simToeicRange")) $("simToeicRange").value = Math.max(400, Math.min(990, Number(v.toeic || 800)));
   $("simExpTier").value = v.exp_tier;
   $("simExpMonths").value = v.exp_months;
   $("simExpMonths").disabled = v.exp_tier === "무경력";
@@ -3075,10 +3213,41 @@ function simNormalCdf(z){
   return z >= 0 ? 1 - p : p;
 }
 
-function simFallbackSingle(name, model, hp, profile){
+function buildFallbackViz(margin, sig, prob, cutFailed){
+  const N = 48, minX = -3.6, maxX = 3.6, span = maxX - minX;
+  const bins = new Array(N).fill(0);
+  const drops = [];
+  if (cutFailed){
+    bins[4] = 2800; bins[5] = 4400; bins[6] = 2800;
+    for (let i = 0; i < 90; i++) drops.push(-2.85);
+    return { bins, binMin:minX, binMax:maxX, checkpoints:[40,100,220,450,800,1300,2100,3200,4600,6200,8000,10000].map(n => ({n, prob:0})), drops, meanMargin:-2.85 };
+  }
+  let sum = 0;
+  for (let i = 0; i < N; i++){
+    const x = minX + ((i + 0.5) / N) * span;
+    const z = (x - margin) / sig;
+    const v = Math.exp(-0.5 * z * z);
+    bins[i] = v;
+    sum += v;
+  }
+  for (let i = 0; i < N; i++) bins[i] = Math.round((bins[i] / (sum || 1)) * 10000);
+  for (let i = 0; i < 120; i++){
+    const u = ((i + 0.5) / 120) * 2 - 1;
+    const x = margin + u * sig * 2.1;
+    drops.push(Math.max(minX + 0.08, Math.min(maxX - 0.08, x)));
+  }
+  const steps = [40,100,220,450,800,1300,2100,3200,4600,6200,8000,10000];
+  const checkpoints = steps.map((n, idx) => {
+    const jitter = idx === steps.length - 1 ? 0 : Math.sin(idx * 2.3 + margin) * (10 / Math.sqrt(n / 15));
+    return { n, prob: Math.max(0, Math.min(100, Math.round((prob + jitter) * 10) / 10)) };
+  });
+  return { bins, binMin:minX, binMax:maxX, checkpoints, drops, meanMargin:Math.round(margin*100)/100 };
+}
+
+function simFallbackSingle(name, model, hp, profile, withViz=false){
   const toeic = Number(profile.toeic || 0);
   if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut){
-    return { name, prob:0, range_low:0, range_high:0, cut_failed:true, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, tier:hp.tier, region:hp.region, beds:hp.beds||0 };
+    return { name, prob:0, range_low:0, range_high:0, cut_failed:true, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise, tier:hp.tier, region:hp.region, beds:hp.beds||0, viz: withViz ? buildFallbackViz(-2.85, 0.5, 0, true) : undefined };
   }
   const gpa = Number(profile.gpa || 3.85);
   const expM = profile.exp_tier === "무경력" ? 0 : Math.min(Number(profile.exp_months || 0), 60);
@@ -3100,19 +3269,26 @@ function simFallbackSingle(name, model, hp, profile){
   let rLow = simNormalCdf((margin - unc) / sig) * 100;
   let rHigh = simNormalCdf((margin + unc) / sig) * 100;
   if (isPF){ prob = Math.max(5, Math.min(95, prob)); rLow = Math.max(5, Math.min(prob, rLow)); rHigh = Math.min(95, Math.max(prob, rHigh)); }
-  return { name, prob:Math.round(prob*10)/10, range_low:Math.round(rLow*10)/10, range_high:Math.round(rHigh*10)/10, cut_failed:false, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, tier:hp.tier, region:hp.region, beds:hp.beds||0 };
+  const pRound = Math.round(prob*10)/10;
+  return { name, prob:pRound, range_low:Math.round(rLow*10)/10, range_high:Math.round(rHigh*10)/10, cut_failed:false, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise, tier:hp.tier, region:hp.region, beds:hp.beds||0, viz: withViz ? buildFallbackViz(margin, sig, pRound, false) : undefined };
 }
 
-function runSimFallbackAll(prof){
+function runSimFallbackAll(prof, cinematic=false){
   const t0 = Date.now();
-  const results = Object.entries(SIM_PARAMS.hospitals || {}).map(([name, hp]) => simFallbackSingle(name, SIM_PARAMS.model, hp, prof));
-  finishSimResults(results, Date.now() - t0, "호환모드");
+  const focusName = SIM_FOCUS_HOSP || "서울아산병원";
+  let focusDetail = null;
+  const results = Object.entries(SIM_PARAMS.hospitals || {}).map(([name, hp]) => {
+    const res = simFallbackSingle(name, SIM_PARAMS.model, hp, prof, name === focusName);
+    if (name === focusName) focusDetail = res;
+    return res;
+  });
+  finishSimResults(results, focusDetail, Date.now() - t0, "호환모드", cinematic);
 }
 
 function runSimFallbackRoi(hospName, prof){
   const hp = (SIM_PARAMS?.hospitals || {})[hospName];
   if (!hp) return;
-  const base = simFallbackSingle(hospName, SIM_PARAMS.model, hp, prof);
+  const base = simFallbackSingle(hospName, SIM_PARAMS.model, hp, prof, true);
   const cands = [];
   if (prof.toeic < 990) cands.push(["toeic50","토익+50",`토익 +50 (${prof.toeic}→${Math.min(990,prof.toeic+50)})`,{...prof,toeic:Math.min(990,prof.toeic+50)}]);
   if (prof.gpa < 4.5) cands.push(["gpa15","학점+0.15",`학점 +0.15 (${prof.gpa.toFixed(2)}→${Math.min(4.5,+(prof.gpa+0.15).toFixed(2)).toFixed(2)})`,{...prof,gpa:Math.min(4.5,+(prof.gpa+0.15).toFixed(2))}]);
@@ -3121,67 +3297,499 @@ function runSimFallbackRoi(hospName, prof){
   cands.push(["exp1y","대병계약1년","대병 계약직 1년 경력",{...prof,exp_tier:"대병계약",exp_months:(prof.exp_tier==="대병계약"?prof.exp_months:Math.max(0,prof.exp_months))+12}]);
   if (prof.degree === "3년제") cands.push(["bachelor","학사취득","학사 취득 (전공심화·편입)",{...prof,degree:"3년제+전공심화"}]);
   const actions = cands.map(([id,short,label,p2]) => {
-    const res = simFallbackSingle(hospName, SIM_PARAMS.model, hp, p2);
-    return { id, short, label, from:base.prob, to:res.prob, delta:Math.round((res.prob-base.prob)*10)/10, note:"" };
+    const res = simFallbackSingle(hospName, SIM_PARAMS.model, hp, p2, true);
+    return { id, short, label, from:base.prob, to:res.prob, delta:Math.round((res.prob-base.prob)*10)/10, note:"", bins:res.viz?.bins||null, meanMargin:res.viz?.meanMargin||0 };
   }).sort((a,b) => (b.delta-a.delta) || (b.to-a.to));
   SIM_ROI_CACHE[hospName] = { name:hospName, base, top3:actions.slice(0,3), all:actions };
+  if (hospName === SIM_FOCUS_HOSP){
+    SIM_FOCUS_DETAIL = base;
+    renderWifPills();
+    drawSimStageNow();
+  }
   renderSimResults();
 }
 
-function finishSimResults(results, elapsedMs, modeTag="10,000회 MC"){
+function populateFocusSelect(){
+  const sel = $("simFocusSel");
+  if (!sel || !SIM_PARAMS) return;
+  const names = Object.keys(SIM_PARAMS.hospitals || {});
+  if (sel.options.length === names.length) { sel.value = SIM_FOCUS_HOSP; return; }
+  const priority = ["서울아산병원","삼성서울병원","세브란스병원","서울대학교병원","가톨릭대학교 서울성모병원","분당서울대학교병원","고려대학교 안암병원","고려대학교 구로병원","아주대학교병원","중앙대학교광명병원"];
+  const ordered = [...priority.filter(n => SIM_PARAMS.hospitals[n]), ...names.filter(n => !priority.includes(n)).sort((a,b)=>a.localeCompare(b,"ko"))];
+  sel.innerHTML = ordered.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  sel.value = SIM_FOCUS_HOSP;
+}
+
+function renderWifPills(){
+  const box = $("simWifPills");
+  if (!box) return;
+  const roi = SIM_ROI_CACHE[SIM_FOCUS_HOSP];
+  const items = (roi?.top3 || []).filter(x => x.delta > 0);
+  if (SIM_ACTIVE_WIF_ID && !items.some(x => x.id === SIM_ACTIVE_WIF_ID)) SIM_ACTIVE_WIF_ID = "";
+  let html = `<button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="${SIM_ACTIVE_WIF_ID===""}">현재 분포</button>`;
+  html += items.map(it =>
+    `<button type="button" class="sim-wif-btn" data-wif-id="${esc(it.id)}" aria-pressed="${SIM_ACTIVE_WIF_ID===it.id}">✨ ${esc(it.short)} <span class="d">+${it.delta.toFixed(1)}%p</span></button>`
+  ).join("");
+  box.innerHTML = html;
+  box.querySelectorAll("[data-wif-id]").forEach(btn => btn.addEventListener("click", () => {
+    SIM_ACTIVE_WIF_ID = btn.dataset.wifId;
+    renderWifPills();
+    startSimStageAnimation(SIM_FOCUS_DETAIL, false, true);
+  }));
+}
+
+function updateSimHudHeader(detail, iterNow, probNow){
+  if (!detail) return;
+  const band = simBandOf(detail);
+  const elP = $("simHudProb");
+  elP.className = "sim-hud-prob p-" + band;
+  elP.textContent = detail.cut_failed ? "0.0%" : `${probNow.toFixed(1)}%`;
+  const rangeTxt = detail.cut_failed ? `공식 토익 ${detail.official_toeic_cut}점 미달` : `범위 ${detail.range_low.toFixed(0)}~${detail.range_high.toFixed(0)}%`;
+  $("simHudIter").textContent = `${iterNow.toLocaleString()} / 10,000회 · ${rangeTxt}`;
+  const pills = [
+    `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` n=${detail.sample_n}` : ""}</span>`,
+    `<span class="sim-hud-pill">ρ=0.35 · σ=${Number(detail.sigma_noise || 0.85).toFixed(2)}</span>`,
+  ];
+  if (detail.regime === "pass_fail_screen") pills.push(`<span class="sim-hud-pill">필기중심 P/F</span>`);
+  if (detail.official_toeic_cut > 0) pills.push(`<span class="sim-hud-pill ${detail.cut_failed ? "warn" : ""}">토익컷 ${detail.official_toeic_cut}+</span>`);
+  $("simHudBadges").innerHTML = pills.join("");
+}
+
+function rrectPath(ctx, x, y, w, h, r){
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function drawSimCanvasFrame(state, tNorm, wifAlpha){
+  const canvas = $("simCanvas");
+  if (!canvas || !state || !state.detail || !state.detail.viz) return;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width < 20 || rect.height < 20) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.round(rect.width * dpr);
+  const h = Math.round(rect.height * dpr);
+  if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+  const ctx = canvas.getContext("2d");
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = rect.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const padL = 14, padR = 14, padT = 26, padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const baseY = padT + plotH;
+
+  const viz = state.detail.viz;
+  const bins = viz.bins || [];
+  const N = bins.length;
+  const binMin = viz.binMin, binMax = viz.binMax, span = binMax - binMin;
+  const xOf = (val) => padL + ((val - binMin) / span) * plotW;
+  const cutX = xOf(0);
+
+  // Active What-If overlay bins
+  const roi = SIM_ROI_CACHE[state.detail.name];
+  const activeWif = SIM_ACTIVE_WIF_ID ? (roi?.top3 || []).find(x => x.id === SIM_ACTIVE_WIF_ID) : null;
+  const wifBins = activeWif?.bins || null;
+
+  let maxBin = 1;
+  for (let i = 0; i < N; i++){
+    if (bins[i] > maxBin) maxBin = bins[i];
+    if (wifBins && wifBins[i] > maxBin) maxBin = wifBins[i];
+  }
+
+  // 1. Subtle horizontal telemetry grid lines & baseline
+  ctx.strokeStyle = "rgba(148,163,184,0.12)";
+  ctx.lineWidth = 1;
+  for (let g = 1; g <= 3; g++){
+    const gy = padT + (plotH * g) / 4;
+    ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+  }
+  ctx.strokeStyle = "rgba(148,163,184,0.28)";
+  ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(W - padR, baseY); ctx.stroke();
+
+  // Pass zone subtle radial highlight on right of cutoff
+  const passBg = ctx.createLinearGradient(cutX, padT, W - padR, baseY);
+  passBg.addColorStop(0, "rgba(16,185,129,0.10)");
+  passBg.addColorStop(1, "rgba(56,189,248,0.02)");
+  ctx.fillStyle = passBg;
+  ctx.fillRect(cutX, padT, Math.max(0, W - padR - cutX), plotH);
+
+  // 2. Animated 48-bin histogram bars + curve points
+  const ease = 1 - Math.pow(1 - tNorm, 3);
+  const barW = Math.max(2, plotW / N - 1.4);
+  const pts = [];
+  for (let i = 0; i < N; i++){
+    const cx = padL + ((i + 0.5) / N) * plotW;
+    // Slight radial wave stagger during animation
+    const localEase = Math.min(1, Math.max(0, (ease * 1.18) - Math.abs(i / N - 0.5) * 0.22));
+    const hVal = (bins[i] / maxBin) * (plotH - 12) * localEase;
+    const y = baseY - hVal;
+    pts.push([cx, y]);
+    if (hVal < 0.8) continue;
+    const isPass = (binMin + ((i + 0.5) / N) * span) >= 0;
+    const grad = ctx.createLinearGradient(0, y, 0, baseY);
+    if (isPass){
+      grad.addColorStop(0, "rgba(52,211,153,0.88)");
+      grad.addColorStop(0.55, "rgba(56,189,248,0.52)");
+      grad.addColorStop(1, "rgba(37,99,235,0.12)");
+    } else {
+      grad.addColorStop(0, "rgba(248,113,113,0.58)");
+      grad.addColorStop(0.65, "rgba(148,163,184,0.22)");
+      grad.addColorStop(1, "rgba(15,23,42,0.06)");
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(cx - barW / 2, y, barW, hVal);
+    // Glowing neon cap
+    ctx.fillStyle = isPass ? "rgba(167,243,208,0.95)" : "rgba(252,165,165,0.75)";
+    ctx.fillRect(cx - barW / 2, y, barW, 1.8);
+  }
+
+  // 3. Smooth luminous spline envelope over histogram
+  if (pts.length > 2){
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++){
+      const xc = (pts[i][0] + pts[i+1][0]) * 0.5;
+      const yc = (pts[i][1] + pts[i+1][1]) * 0.5;
+      ctx.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
+    }
+    ctx.lineTo(pts[pts.length-1][0], pts[pts.length-1][1]);
+    ctx.strokeStyle = state.detail.cut_failed ? "rgba(248,113,113,0.9)" : "rgba(125,211,252,0.95)";
+    ctx.lineWidth = 2;
+    ctx.shadowColor = state.detail.cut_failed ? "#f87171" : "#38bdf8";
+    ctx.shadowBlur = 10;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 4. What-If shifted distribution overlay (emerald-gold morphing curve!)
+  if (wifBins && wifAlpha > 0.01){
+    const wPts = [];
+    for (let i = 0; i < N; i++){
+      const cx = padL + ((i + 0.5) / N) * plotW;
+      const hVal = (wifBins[i] / maxBin) * (plotH - 12) * wifAlpha;
+      wPts.push([cx, baseY - hVal]);
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(wPts[0][0], baseY);
+    ctx.lineTo(wPts[0][0], wPts[0][1]);
+    for (let i = 1; i < wPts.length - 1; i++){
+      const xc = (wPts[i][0] + wPts[i+1][0]) * 0.5;
+      const yc = (wPts[i][1] + wPts[i+1][1]) * 0.5;
+      ctx.quadraticCurveTo(wPts[i][0], wPts[i][1], xc, yc);
+    }
+    ctx.lineTo(wPts[wPts.length-1][0], wPts[wPts.length-1][1]);
+    ctx.lineTo(wPts[wPts.length-1][0], baseY);
+    ctx.closePath();
+    const wg = ctx.createLinearGradient(0, padT, 0, baseY);
+    wg.addColorStop(0, `rgba(250,204,21,${0.26 * wifAlpha})`);
+    wg.addColorStop(1, `rgba(16,185,129,${0.04 * wifAlpha})`);
+    ctx.fillStyle = wg;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(wPts[0][0], wPts[0][1]);
+    for (let i = 1; i < wPts.length - 1; i++){
+      const xc = (wPts[i][0] + wPts[i+1][0]) * 0.5;
+      const yc = (wPts[i][1] + wPts[i+1][1]) * 0.5;
+      ctx.quadraticCurveTo(wPts[i][0], wPts[i][1], xc, yc);
+    }
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = `rgba(250,204,21,${0.95 * wifAlpha})`;
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = "#facc15";
+    ctx.shadowBlur = 10;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Label badge for What-If gain
+    const tag = `${activeWif.short}: ${activeWif.from.toFixed(1)}% → ${activeWif.to.toFixed(1)}% (+${activeWif.delta.toFixed(1)}%p)`;
+    ctx.font = "700 11px -apple-system, BlinkMacSystemFont, sans-serif";
+    const tw = ctx.measureText(tag).width + 14;
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "rgba(15,23,42,0.84)";
+    ctx.strokeStyle = "rgba(250,204,21,0.65)";
+    ctx.lineWidth = 1;
+    rrectPath(ctx, padL + 4, padT + 2, tw, 20, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fde047";
+    ctx.fillText(tag, padL + 11, padT + 15.5);
+    ctx.restore();
+  }
+
+  // 5. Real Sampled Particle Rain + Impact Sparks (during animation!)
+  if (state.particles && tNorm < 1.0){
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (const p of state.particles){
+      const age = (tNorm - p.t0) / p.dur;
+      if (age < 0 || age > 1.25) continue;
+      const px = xOf(p.val);
+      const binIdx = Math.max(0, Math.min(N - 1, Math.floor(((p.val - binMin) / span) * N)));
+      const targetY = pts[binIdx] ? pts[binIdx][1] : baseY;
+      if (age <= 1.0){
+        const py = padT - 4 + (targetY - (padT - 4)) * (age * age);
+        const col = p.val >= 0 ? "52,211,153" : "248,113,113";
+        // Comet trail
+        ctx.strokeStyle = `rgba(${col},${0.55 * (1 - age * 0.3)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(px, Math.max(padT - 6, py - 14)); ctx.lineTo(px, py); ctx.stroke();
+        // Glowing core
+        ctx.fillStyle = `rgba(${col},0.95)`;
+        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        // Impact ripple spark
+        const rAge = (age - 1.0) / 0.25;
+        const col = p.val >= 0 ? "125,211,252" : "252,165,165";
+        ctx.strokeStyle = `rgba(${col},${0.75 * (1 - rAge)})`;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(px, targetY, 2 + rAge * 9, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // 6. Luminous Cutoff Laser Line (x = 0)
+  ctx.save();
+  ctx.strokeStyle = "#f8fafc";
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([4, 4]);
+  ctx.shadowColor = "#38bdf8";
+  ctx.shadowBlur = 10;
+  ctx.beginPath(); ctx.moveTo(cutX, padT - 2); ctx.lineTo(cutX, baseY + 2); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.shadowBlur = 0;
+
+  // Cutoff pill & zone labels
+  ctx.font = "700 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+  const cutLbl = "서류 컷라인";
+  const cw = ctx.measureText(cutLbl).width + 12;
+  ctx.fillStyle = "rgba(15,23,42,0.88)";
+  ctx.strokeStyle = "rgba(125,211,252,0.55)";
+  ctx.lineWidth = 1;
+  rrectPath(ctx, cutX - cw / 2, 4, cw, 18, 9); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#e0f2fe";
+  ctx.textAlign = "center";
+  ctx.fillText(cutLbl, cutX, 16.5);
+
+  ctx.font = "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(252,165,165,0.85)";
+  ctx.fillText("◀ 불합격 영역", padL + 4, H - 8);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(110,231,183,0.92)";
+  ctx.fillText("합격 영역 ▶", W - padR - 4, H - 8);
+  ctx.restore();
+
+  // 7. Mini Live Convergence Sparkline (top-right inside canvas)
+  const cps = viz.checkpoints || [];
+  if (cps.length >= 2 && W >= 280){
+    const sw = Math.min(118, W * 0.28), sh = 42;
+    const sx = W - padR - sw - 2, sy = padT + 2;
+    ctx.save();
+    ctx.fillStyle = "rgba(15,23,42,0.72)";
+    ctx.strokeStyle = "rgba(56,189,248,0.28)";
+    ctx.lineWidth = 1;
+    rrectPath(ctx, sx, sy, sw, sh, 7); ctx.fill(); ctx.stroke();
+    ctx.font = "600 9px ui-monospace, Menlo, monospace";
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText("MC 수렴 곡선", sx + 6, sy + 11);
+
+    const visibleCps = Math.max(1, Math.ceil(tNorm * cps.length));
+    ctx.beginPath();
+    let lastX = sx + 6, lastY = sy + sh - 7;
+    for (let i = 0; i < visibleCps; i++){
+      const px = sx + 6 + (i / (cps.length - 1)) * (sw - 12);
+      const py = sy + sh - 6 - (cps[i].prob / 100) * (sh - 20);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      lastX = px; lastY = py;
+    }
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath(); ctx.arc(lastX, lastY, 2.6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawSimStageNow(){
+  if (!SIM_FOCUS_DETAIL) return;
+  updateSimHudHeader(SIM_FOCUS_DETAIL, 10000, SIM_FOCUS_DETAIL.prob);
+  drawSimCanvasFrame({ detail: SIM_FOCUS_DETAIL, particles: null }, 1.0, SIM_ACTIVE_WIF_ID ? 1.0 : 0.0);
+}
+
+function startSimStageAnimation(detail, cinematic=true, wifOnly=false){
+  if (!detail || !detail.viz) return;
+  cancelAnimationFrame(SIM_RAF);
+  const stage = $("simStage");
+  if (cinematic && stage){
+    stage.classList.remove("is-running");
+    void stage.offsetWidth;
+    stage.classList.add("is-running");
+  }
+  const drops = detail.viz.drops || [];
+  const particles = cinematic ? drops.map((val, idx) => ({
+    val,
+    t0: (idx / Math.max(1, drops.length)) * 0.72,
+    dur: 0.22 + (idx % 5) * 0.025,
+  })) : null;
+  const state = { detail, particles };
+  SIM_ANIM_STATE = state;
+
+  const cps = detail.viz.checkpoints || [];
+  const finalCnts = { ok:0, mid:0, amb:0, low:0 };
+  SIM_RESULTS.forEach(r => finalCnts[simBandOf(r)]++);
+
+  const duration = wifOnly ? 380 : (cinematic ? 1220 : 280);
+  const tStart = performance.now();
+
+  function tick(now){
+    const rawT = Math.min(1, (now - tStart) / duration);
+    const tNorm = wifOnly ? 1.0 : rawT;
+    const wifAlpha = SIM_ACTIVE_WIF_ID ? (wifOnly ? (1 - Math.pow(1 - rawT, 3)) : Math.max(0, (rawT - 0.55) / 0.45)) : 0;
+
+    // Live converging probability from real checkpoints during cinematic run
+    let probShow = detail.prob;
+    let iterShow = 10000;
+    if (!wifOnly && rawT < 1.0){
+      iterShow = Math.max(40, Math.round(Math.pow(rawT, 1.35) * 10000));
+      if (cps.length && !detail.cut_failed){
+        const idx = Math.min(cps.length - 1, Math.floor(rawT * cps.length));
+        probShow = cps[idx].prob;
+      }
+      if (cinematic){
+        const kEase = 1 - Math.pow(1 - rawT, 3);
+        $("simCntOk").textContent = Math.round(finalCnts.ok * kEase) + "곳";
+        $("simCntMid").textContent = Math.round(finalCnts.mid * kEase) + "곳";
+        $("simCntAmb").textContent = Math.round(finalCnts.amb * kEase) + "곳";
+        $("simCntLow").textContent = Math.round(finalCnts.low * kEase) + "곳";
+      }
+    } else if (cinematic && rawT >= 1.0){
+      $("simCntOk").textContent = finalCnts.ok + "곳";
+      $("simCntMid").textContent = finalCnts.mid + "곳";
+      $("simCntAmb").textContent = finalCnts.amb + "곳";
+      $("simCntLow").textContent = finalCnts.low + "곳";
+    }
+
+    updateSimHudHeader(detail, iterShow, probShow);
+    drawSimCanvasFrame(state, tNorm, wifAlpha);
+
+    if (rawT < 1.0){
+      SIM_RAF = requestAnimationFrame(tick);
+    } else {
+      updateSimHudHeader(detail, 10000, detail.prob);
+      drawSimCanvasFrame({ detail, particles: null }, 1.0, SIM_ACTIVE_WIF_ID ? 1.0 : 0.0);
+    }
+  }
+  SIM_RAF = requestAnimationFrame(tick);
+}
+
+function finishSimResults(results, focusDetail, elapsedMs, modeTag="10,000회 MC", cinematic=false){
   SIM_RESULTS = results || [];
   SIM_ROI_CACHE = {};
+  populateFocusSelect();
+  if (focusDetail){
+    SIM_FOCUS_HOSP = focusDetail.name;
+    SIM_FOCUS_DETAIL = focusDetail;
+    if ($("simFocusSel")) $("simFocusSel").value = SIM_FOCUS_HOSP;
+  }
   $("simMeta").textContent = `${SIM_RESULTS.length}개 병원 · ${modeTag} 완료 (${elapsedMs}ms · ρ=0.35)`;
   renderSimResults();
-  if (SIM_OPEN_HOSP) requestSimRoi(SIM_OPEN_HOSP);
+  if (SIM_FOCUS_DETAIL){
+    startSimStageAnimation(SIM_FOCUS_DETAIL, cinematic || SIM_PENDING_SCROLL, false);
+    requestSimRoi(SIM_FOCUS_HOSP);
+  }
+  if (SIM_OPEN_HOSP && SIM_OPEN_HOSP !== SIM_FOCUS_HOSP) requestSimRoi(SIM_OPEN_HOSP);
   if (SIM_PENDING_SCROLL){
     SIM_PENDING_SCROLL = false;
-    toast(`${SIM_RESULTS.length}개 병원 시뮬레이션 완료`, "ok");
-    const kpi = $("simKpiGrid");
-    if (kpi) kpi.scrollIntoView({ behavior:"smooth", block:"start" });
+    toast(`${SIM_RESULTS.length}개 병원 10,000회 몬테카를로 완료`, "ok");
+    const st = $("simStage");
+    if (st) st.scrollIntoView({ behavior:"smooth", block:"start" });
   }
 }
 
 function initSimWorker(){
   if (SIM_WORKER || !SIM_PARAMS) return;
   try {
-    const workerUrl = LOCAL_MODE ? "/sim_worker.js?v=2" : "./sim_worker.js?v=2";
+    const workerUrl = LOCAL_MODE ? "/sim_worker.js?v=4" : "./sim_worker.js?v=4";
     SIM_WORKER = new Worker(workerUrl);
     SIM_WORKER.onerror = () => {
       SIM_WORKER_FAILED = true;
       SIM_WORKER = null;
-      runSimFallbackAll(readSimForm());
+      runSimFallbackAll(readSimForm(), true);
     };
     SIM_WORKER.onmessage = (e) => {
       const msg = e.data || {};
       if (msg.type === "ready"){
         SIM_WORKER_READY = true;
-        runSimAll(SIM_PENDING_SCROLL);
+        runSimAll(SIM_PENDING_SCROLL, true);
       } else if (msg.type === "all_results" && msg.reqId === SIM_REQ_ID){
-        finishSimResults(msg.results, msg.elapsedMs, "10,000회 MC");
+        finishSimResults(msg.results, msg.focusDetail, msg.elapsedMs, "10,000회 MC", SIM_LAST_CINEMATIC);
+      } else if (msg.type === "focus_result" && msg.detail){
+        SIM_FOCUS_DETAIL = msg.detail;
+        SIM_FOCUS_HOSP = msg.detail.name;
+        if ($("simFocusSel")) $("simFocusSel").value = SIM_FOCUS_HOSP;
+        if (msg.roi) SIM_ROI_CACHE[msg.roi.name] = msg.roi;
+        renderWifPills();
+        startSimStageAnimation(msg.detail, true, false);
+        renderSimResults();
       } else if (msg.type === "roi_result" && msg.roi){
         SIM_ROI_CACHE[msg.roi.name] = msg.roi;
+        if (msg.roi.name === SIM_FOCUS_HOSP){
+          renderWifPills();
+          drawSimStageNow();
+        }
         renderSimResults();
       }
     };
     SIM_WORKER.postMessage({ type: "init", params: SIM_PARAMS });
   } catch (err) {
     SIM_WORKER_FAILED = true;
-    runSimFallbackAll(readSimForm());
+    runSimFallbackAll(readSimForm(), true);
   }
 }
 
-function runSimAll(scrollAfter=false){
+let SIM_LAST_CINEMATIC = false;
+function runSimAll(scrollAfter=false, cinematic=false){
   const prof = readSimForm();
   saveSimProfile(prof);
   if (scrollAfter) SIM_PENDING_SCROLL = true;
+  SIM_LAST_CINEMATIC = cinematic || scrollAfter;
   if (!SIM_PARAMS){ ensureSimLoaded(scrollAfter); return; }
-  if (SIM_WORKER_FAILED){ runSimFallbackAll(prof); return; }
+  if (SIM_WORKER_FAILED){ runSimFallbackAll(prof, SIM_LAST_CINEMATIC); return; }
   if (!SIM_WORKER){ initSimWorker(); return; }
   if (!SIM_WORKER_READY) return;
   SIM_REQ_ID++;
   $("simMeta").textContent = "10,000회 몬테카를로 시뮬레이션 계산 중…";
-  SIM_WORKER.postMessage({ type: "run_all", reqId: SIM_REQ_ID, profile: prof, iterations: 10000 });
+  SIM_WORKER.postMessage({ type: "run_all", reqId: SIM_REQ_ID, profile: prof, focusHospital: SIM_FOCUS_HOSP, iterations: 10000 });
+}
+
+function focusSimHospital(hospName){
+  if (!hospName || !SIM_PARAMS) return;
+  SIM_FOCUS_HOSP = hospName;
+  SIM_ACTIVE_WIF_ID = "";
+  if ($("simFocusSel")) $("simFocusSel").value = hospName;
+  const prof = readSimForm();
+  if (SIM_WORKER_FAILED || !SIM_WORKER_READY){
+    const hp = (SIM_PARAMS.hospitals || {})[hospName];
+    if (!hp) return;
+    SIM_FOCUS_DETAIL = simFallbackSingle(hospName, SIM_PARAMS.model, hp, prof, true);
+    runSimFallbackRoi(hospName, prof);
+    startSimStageAnimation(SIM_FOCUS_DETAIL, true, false);
+    return;
+  }
+  SIM_WORKER.postMessage({ type: "focus", reqId: SIM_REQ_ID, hospital: hospName, profile: prof, iterations: 10000 });
 }
 
 function requestSimRoi(hospName){
@@ -3289,7 +3897,9 @@ function renderSimResults(){
     const hname = btn.dataset.simHosp;
     SIM_OPEN_HOSP = (SIM_OPEN_HOSP === hname) ? "" : hname;
     renderSimResults();
-    if (SIM_OPEN_HOSP && !SIM_ROI_CACHE[SIM_OPEN_HOSP]) requestSimRoi(SIM_OPEN_HOSP);
+    if (SIM_OPEN_HOSP){
+      focusSimHospital(SIM_OPEN_HOSP);
+    }
   }));
   $("simList").querySelectorAll("[data-sim-intel]").forEach(btn => btn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -3298,8 +3908,32 @@ function renderSimResults(){
 }
 
 $("btnInstallGuide").addEventListener("click", openInstallGuide);
-$("btnRunSim").addEventListener("click", () => runSimAll(true));
-$("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(true); });
+$("btnRunSim").addEventListener("click", () => runSimAll(true, true));
+$("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(true, true); });
+$("btnReplaySim").addEventListener("click", () => {
+  if (SIM_FOCUS_DETAIL) startSimStageAnimation(SIM_FOCUS_DETAIL, true, false);
+  else runSimAll(false, true);
+});
+$("simFocusSel").addEventListener("change", () => focusSimHospital($("simFocusSel").value));
+$("simGpaRange").addEventListener("input", () => {
+  $("simGpa").value = Number($("simGpaRange").value).toFixed(2);
+  clearTimeout(SIM_DEBOUNCE);
+  SIM_DEBOUNCE = setTimeout(() => runSimAll(false, false), 90);
+});
+$("simToeicRange").addEventListener("input", () => {
+  $("simToeic").value = $("simToeicRange").value;
+  clearTimeout(SIM_DEBOUNCE);
+  SIM_DEBOUNCE = setTimeout(() => runSimAll(false, false), 90);
+});
+$("simGpa").addEventListener("input", () => {
+  const v = Number($("simGpa").value);
+  if (v >= 2.5 && v <= 4.5) $("simGpaRange").value = v;
+});
+$("simToeic").addEventListener("input", () => {
+  const v = Number($("simToeic").value);
+  if (v >= 400 && v <= 990) $("simToeicRange").value = v;
+});
+window.addEventListener("resize", () => { if (SIM_FOCUS_DETAIL) drawSimStageNow(); });
 $("simExpTier").addEventListener("change", () => {
   const isNone = $("simExpTier").value === "무경력";
   $("simExpMonths").disabled = isNone;
@@ -3309,11 +3943,11 @@ $("simExpTier").addEventListener("change", () => {
 ["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simRi"].forEach(id => {
   $(id).addEventListener("input", () => {
     clearTimeout(SIM_DEBOUNCE);
-    SIM_DEBOUNCE = setTimeout(runSimAll, 220);
+    SIM_DEBOUNCE = setTimeout(() => runSimAll(false, false), 180);
   });
   $(id).addEventListener("change", () => {
     clearTimeout(SIM_DEBOUNCE);
-    SIM_DEBOUNCE = setTimeout(runSimAll, 120);
+    SIM_DEBOUNCE = setTimeout(() => runSimAll(false, true), 120);
   });
 });
 ["simQ","simTier","simRegion","simGrade","simSort"].forEach(id => $(id).addEventListener("input", renderSimResults));

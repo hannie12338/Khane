@@ -1,8 +1,13 @@
 // Monte Carlo document-screening pass simulator Web Worker
-// Runs 10,000 correlated (GPA, TOEIC rho=0.35) + non-quant noise draws per hospital
-// and computes What-If ROI TOP 3 on hospital click.
+// Runs 10,000 correlated (GPA, TOEIC rho=0.35) + non-quant noise draws per hospital,
+// outputs real 48-bin margin histograms, convergence checkpoints, and What-If ROI TOP 3.
 
 let SIM_DATA = null;
+
+const HIST_BINS = 48;
+const HIST_MIN = -3.6;
+const HIST_MAX = 3.6;
+const CHECKPOINT_STEPS = [40, 100, 220, 450, 800, 1300, 2100, 3200, 4600, 6200, 8000, 10000];
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -68,11 +73,18 @@ function deterministicScore(model, hp, profile) {
   return score;
 }
 
-function simulateHospital(name, model, hp, profile, nIter = 10000) {
+function simulateHospital(name, model, hp, profile, nIter = 10000, withViz = false) {
   const toeic = Number(profile.toeic || 0);
   const track = profile.track || "정규직";
 
   if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut) {
+    const emptyHist = withViz ? new Array(HIST_BINS).fill(0) : null;
+    if (withViz) {
+      // Show a sharp spike deep in the disqualified zone so visual cutoff block is unmistakable
+      emptyHist[4] = nIter * 0.28;
+      emptyHist[5] = nIter * 0.44;
+      emptyHist[6] = nIter * 0.28;
+    }
     return {
       name,
       prob: 0.0,
@@ -84,9 +96,18 @@ function simulateHospital(name, model, hp, profile, nIter = 10000) {
       regime: hp.regime,
       sample_n: hp.sample_n,
       kuksi_weight: hp.kuksi_weight,
+      sigma_noise: hp.sigma_noise,
       tier: hp.tier,
       region: hp.region,
       beds: hp.beds || 0,
+      viz: withViz ? {
+        bins: emptyHist,
+        binMin: HIST_MIN,
+        binMax: HIST_MAX,
+        checkpoints: CHECKPOINT_STEPS.map((n) => ({ n, prob: 0 })),
+        drops: new Array(90).fill(-2.85),
+        meanMargin: -2.85,
+      } : undefined,
     };
   }
 
@@ -101,7 +122,6 @@ function simulateHospital(name, model, hp, profile, nIter = 10000) {
   const isPF = hp.regime === "pass_fail_screen";
   const baseMargin = isPF ? (0.55 * (score - cutoff) + 0.55) : (score - cutoff);
 
-  // Uncertainty band width reflects data grade reliability
   const gradeUnc = hp.data_grade === "실측앵커" ? 0.18 : (hp.data_grade === "표본보정" ? 0.28 : 0.38);
 
   const seed = hashSeed(
@@ -109,7 +129,6 @@ function simulateHospital(name, model, hp, profile, nIter = 10000) {
   );
   const rng = mulberry32(seed);
 
-  // Fast Marsaglia polar normal generator
   let spare = null;
   function randn() {
     if (spare !== null) {
@@ -132,11 +151,18 @@ function simulateHospital(name, model, hp, profile, nIter = 10000) {
   let passLowCount = 0;
   let passHighCount = 0;
 
+  const bins = withViz ? new Array(HIST_BINS).fill(0) : null;
+  const binSpan = HIST_MAX - HIST_MIN;
+  const checkpoints = withViz ? [] : null;
+  const drops = withViz ? [] : null;
+  let cpIdx = 0;
+  let nextCp = withViz ? CHECKPOINT_STEPS[0] : -1;
+  const dropStride = Math.max(1, Math.floor(nIter / 140));
+
   for (let i = 0; i < nIter; i++) {
     const z1 = randn();
     const z2 = randn();
     const z3 = randn();
-    // Correlated (GPA, TOEIC) cohort draw with rho = 0.35
     const ug = z1;
     const ue = rho * z1 + sqrtOneMinusRho2 * z2;
     const epsGE = sigCoh * (wg * ug + we * ue);
@@ -146,6 +172,25 @@ function simulateHospital(name, model, hp, profile, nIter = 10000) {
     if (total >= 0) passCount++;
     if (total - gradeUnc >= 0) passLowCount++;
     if (total + gradeUnc >= 0) passHighCount++;
+
+    if (withViz) {
+      let b = Math.floor(((total - HIST_MIN) / binSpan) * HIST_BINS);
+      if (b < 0) b = 0;
+      else if (b >= HIST_BINS) b = HIST_BINS - 1;
+      bins[b]++;
+
+      if (i % dropStride === 0 && drops.length < 140) {
+        drops.push(Math.max(HIST_MIN + 0.05, Math.min(HIST_MAX - 0.05, Math.round(total * 100) / 100)));
+      }
+
+      if (i + 1 === nextCp) {
+        let cpProb = (passCount / (i + 1)) * 100.0;
+        if (isPF) cpProb = Math.max(5.0, Math.min(95.0, cpProb));
+        checkpoints.push({ n: i + 1, prob: Math.round(cpProb * 10) / 10 });
+        cpIdx++;
+        nextCp = cpIdx < CHECKPOINT_STEPS.length ? CHECKPOINT_STEPS[cpIdx] : -1;
+      }
+    }
   }
 
   let prob = (passCount / nIter) * 100.0;
@@ -169,21 +214,28 @@ function simulateHospital(name, model, hp, profile, nIter = 10000) {
     regime: hp.regime,
     sample_n: hp.sample_n,
     kuksi_weight: hp.kuksi_weight,
+    sigma_noise: hp.sigma_noise,
     tier: hp.tier,
     region: hp.region,
     beds: hp.beds || 0,
+    viz: withViz ? {
+      bins,
+      binMin: HIST_MIN,
+      binMax: HIST_MAX,
+      checkpoints,
+      drops,
+      meanMargin: Math.round(baseMargin * 100) / 100,
+    } : undefined,
   };
 }
 
 function computeWhatIfROI(name, model, hp, profile, nIter = 10000) {
-  const base = simulateHospital(name, model, hp, profile, nIter);
+  const base = simulateHospital(name, model, hp, profile, nIter, true);
   const actions = [];
 
-  // 1. 토익+50
   if (Number(profile.toeic || 0) < 990) {
     const nextToeic = Math.min(990, Number(profile.toeic || 0) + 50);
-    const p2 = { ...profile, toeic: nextToeic };
-    const res = simulateHospital(name, model, hp, p2, nIter);
+    const res = simulateHospital(name, model, hp, { ...profile, toeic: nextToeic }, nIter, true);
     actions.push({
       id: "toeic50",
       label: `토익 +50 (${profile.toeic}→${nextToeic})`,
@@ -192,14 +244,14 @@ function computeWhatIfROI(name, model, hp, profile, nIter = 10000) {
       to: res.prob,
       delta: Math.round((res.prob - base.prob) * 10) / 10,
       note: base.cut_failed && !res.cut_failed ? "공식 토익 컷 충족!" : "",
+      bins: res.viz ? res.viz.bins : null,
+      meanMargin: res.viz ? res.viz.meanMargin : 0,
     });
   }
 
-  // 2. 학점+0.15
   if (Number(profile.gpa || 0) < 4.5) {
     const nextGpa = Math.min(4.5, Math.round((Number(profile.gpa || 0) + 0.15) * 100) / 100);
-    const p2 = { ...profile, gpa: nextGpa };
-    const res = simulateHospital(name, model, hp, p2, nIter);
+    const res = simulateHospital(name, model, hp, { ...profile, gpa: nextGpa }, nIter, true);
     actions.push({
       id: "gpa15",
       label: `학점 +0.15 (${Number(profile.gpa).toFixed(2)}→${nextGpa.toFixed(2)})`,
@@ -208,14 +260,14 @@ function computeWhatIfROI(name, model, hp, profile, nIter = 10000) {
       to: res.prob,
       delta: Math.round((res.prob - base.prob) * 10) / 10,
       note: "",
+      bins: res.viz ? res.viz.bins : null,
+      meanMargin: res.viz ? res.viz.meanMargin : 0,
     });
   }
 
-  // 3. 국시225+
   const curKuksi = profile.kuksi != null && profile.kuksi !== "" ? Number(profile.kuksi) : 0;
   if (curKuksi < 225) {
-    const p2 = { ...profile, kuksi: 228 };
-    const res = simulateHospital(name, model, hp, p2, nIter);
+    const res = simulateHospital(name, model, hp, { ...profile, kuksi: 228 }, nIter, true);
     actions.push({
       id: "kuksi225",
       label: "국시 225점 이상",
@@ -224,13 +276,13 @@ function computeWhatIfROI(name, model, hp, profile, nIter = 10000) {
       to: res.prob,
       delta: Math.round((res.prob - base.prob) * 10) / 10,
       note: hp.kuksi_weight > 0 ? "국시 성적 반영 병원" : "국시 P/F 병원(미반영)",
+      bins: res.viz ? res.viz.bins : null,
+      meanMargin: res.viz ? res.viz.meanMargin : 0,
     });
   }
 
-  // 4. RI
   if (!profile.has_ri) {
-    const p2 = { ...profile, has_ri: true };
-    const res = simulateHospital(name, model, hp, p2, nIter);
+    const res = simulateHospital(name, model, hp, { ...profile, has_ri: true }, nIter, true);
     actions.push({
       id: "ri",
       label: "RI 일반면허 취득",
@@ -239,15 +291,15 @@ function computeWhatIfROI(name, model, hp, profile, nIter = 10000) {
       to: res.prob,
       delta: Math.round((res.prob - base.prob) * 10) / 10,
       note: profile.dept === "핵의학" ? "핵의학 핵심 우대" : "",
+      bins: res.viz ? res.viz.bins : null,
+      meanMargin: res.viz ? res.viz.meanMargin : 0,
     });
   }
 
-  // 5. 대병계약1년
   {
     const curMonths = Number(profile.exp_months || 0);
     const nextMonths = profile.exp_tier === "대병계약" ? curMonths + 12 : Math.max(12, curMonths + 12);
-    const p2 = { ...profile, exp_tier: "대병계약", exp_months: nextMonths };
-    const res = simulateHospital(name, model, hp, p2, nIter);
+    const res = simulateHospital(name, model, hp, { ...profile, exp_tier: "대병계약", exp_months: nextMonths }, nIter, true);
     actions.push({
       id: "exp1y",
       label: "대병 계약직 1년 경력",
@@ -256,13 +308,13 @@ function computeWhatIfROI(name, model, hp, profile, nIter = 10000) {
       to: res.prob,
       delta: Math.round((res.prob - base.prob) * 10) / 10,
       note: hp.exp_weight >= 1.5 ? "경력 가중치 높은 병원" : "",
+      bins: res.viz ? res.viz.bins : null,
+      meanMargin: res.viz ? res.viz.meanMargin : 0,
     });
   }
 
-  // 6. 학사취득 (for 3년제)
   if (profile.degree === "3년제") {
-    const p2 = { ...profile, degree: "3년제+전공심화" };
-    const res = simulateHospital(name, model, hp, p2, nIter);
+    const res = simulateHospital(name, model, hp, { ...profile, degree: "3년제+전공심화" }, nIter, true);
     actions.push({
       id: "bachelor",
       label: "학사 취득 (전공심화·편입)",
@@ -271,6 +323,8 @@ function computeWhatIfROI(name, model, hp, profile, nIter = 10000) {
       to: res.prob,
       delta: Math.round((res.prob - base.prob) * 10) / 10,
       note: hp.degree3_penalty <= -1.0 ? "3년제 단일학제 감점 해소" : "",
+      bins: res.viz ? res.viz.bins : null,
+      meanMargin: res.viz ? res.viz.meanMargin : 0,
     });
   }
 
@@ -298,16 +352,34 @@ self.onmessage = function (e) {
     const t0 = Date.now();
     const nIter = msg.iterations || 10000;
     const model = SIM_DATA.model;
+    const focusName = msg.focusHospital || "서울아산병원";
     const results = [];
+    let focusDetail = null;
     for (const [name, hp] of Object.entries(SIM_DATA.hospitals || {})) {
-      results.push(simulateHospital(name, model, hp, msg.profile, nIter));
+      const wantViz = name === focusName;
+      const res = simulateHospital(name, model, hp, msg.profile, nIter, wantViz);
+      if (wantViz) focusDetail = res;
+      results.push(res);
+    }
+    if (!focusDetail && results.length) {
+      const first = results[0].name;
+      focusDetail = simulateHospital(first, model, SIM_DATA.hospitals[first], msg.profile, nIter, true);
     }
     self.postMessage({
       type: "all_results",
       reqId: msg.reqId,
       results,
+      focusDetail,
       elapsedMs: Date.now() - t0,
     });
+    return;
+  }
+  if (msg.type === "focus") {
+    const hp = (SIM_DATA.hospitals || {})[msg.hospital];
+    if (!hp) return;
+    const detail = simulateHospital(msg.hospital, SIM_DATA.model, hp, msg.profile, msg.iterations || 10000, true);
+    const roi = computeWhatIfROI(msg.hospital, SIM_DATA.model, hp, msg.profile, msg.iterations || 10000);
+    self.postMessage({ type: "focus_result", reqId: msg.reqId, detail, roi });
     return;
   }
   if (msg.type === "roi") {
