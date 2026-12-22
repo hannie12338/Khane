@@ -1373,7 +1373,7 @@
             </div>
           </div>
           <div class="sim-hud-right">
-            <div class="sim-hud-prob" id="simHudProb">--.-%</div>
+            <div class="sim-hud-prob" id="simHudProb">-</div>
             <div class="sim-hud-iter" id="simHudIter">내 위치 · 컷라인 비교</div>
           </div>
         </div>
@@ -1413,19 +1413,19 @@
 
     <div class="sim-kpi-grid" id="simKpiGrid">
       <button type="button" class="sim-kpi k-ok" data-sband="ok" aria-pressed="false">
-        <div class="sim-kpi-lbl">안정권 (≥70%)</div>
+        <div class="sim-kpi-lbl">확실</div>
         <div class="sim-kpi-val" id="simCntOk">-</div>
       </button>
       <button type="button" class="sim-kpi k-mid" data-sband="mid" aria-pressed="false">
-        <div class="sim-kpi-lbl">적정·도전 (40~69%)</div>
+        <div class="sim-kpi-lbl">높음</div>
         <div class="sim-kpi-val" id="simCntMid">-</div>
       </button>
       <button type="button" class="sim-kpi k-amb" data-sband="amb" aria-pressed="false">
-        <div class="sim-kpi-lbl">상향 (15~39%)</div>
+        <div class="sim-kpi-lbl">보통</div>
         <div class="sim-kpi-val" id="simCntAmb">-</div>
       </button>
       <button type="button" class="sim-kpi k-low" data-sband="low" aria-pressed="false">
-        <div class="sim-kpi-lbl">비추천·컷미달 (&lt;15%)</div>
+        <div class="sim-kpi-lbl">낮음</div>
         <div class="sim-kpi-val" id="simCntLow">-</div>
       </button>
     </div>
@@ -3524,16 +3524,17 @@ function populateFocusSelect(){
   sel.value = SIM_FOCUS_HOSP;
 }
 
-function isTierEst(r){ return r && r.data_grade === "티어추정"; }
-function tierEstLabel(prob, cutFailed){
-  if (cutFailed || prob < 35) return "낮음";
-  if (prob < 68) return "보통";
-  return "높음";
-}
-function tierEstClass(prob, cutFailed){
-  if (cutFailed || prob < 35) return "low";
-  if (prob < 68) return "mid";
+function simBandOf(rOrProb, cutFailed){
+  const prob = (typeof rOrProb === "object" && rOrProb !== null) ? rOrProb.prob : rOrProb;
+  const cf = (typeof rOrProb === "object" && rOrProb !== null) ? rOrProb.cut_failed : cutFailed;
+  if (cf || prob < 35) return "low";
+  if (prob < 65) return "amb";
+  if (prob < 85) return "mid";
   return "ok";
+}
+function simLevelLabel(prob, cutFailed){
+  const b = simBandOf(prob, cutFailed);
+  return b === "ok" ? "확실" : b === "mid" ? "높음" : b === "amb" ? "보통" : "낮음";
 }
 
 function renderWifPills(){
@@ -3541,14 +3542,15 @@ function renderWifPills(){
   if (!box) return;
   const ch = SIM_ROI_CACHE[SIM_FOCUS_HOSP];
   const detail = SIM_FOCUS_DETAIL;
-  const tierOnly = isTierEst(detail);
   const items = ch?.top || [];
   if (SIM_ACTIVE_WIF_ID && !items.some(x => x.id === SIM_ACTIVE_WIF_ID)) SIM_ACTIVE_WIF_ID = "";
   let html = `<button type="button" class="sim-wif-btn" data-wif-id="" aria-pressed="${SIM_ACTIVE_WIF_ID===""}">현재 스펙</button>`;
   html += items.map(it => {
-    const tag = tierOnly
-      ? (it.scoreGain > 0 ? `+${it.scoreGain.toFixed(1)}점` : `${tierEstLabel(it.from, detail.cut_failed)}→${tierEstLabel(it.to, false)}`)
-      : `+${it.delta.toFixed(1)}%p`;
+    const fromL = simLevelLabel(it.from, detail?.cut_failed);
+    const toL = simLevelLabel(it.to, false);
+    const tag = (fromL !== toL)
+      ? `${fromL}→${toL}`
+      : (it.scoreGain > 0 ? `+${it.scoreGain.toFixed(1)}점` : `${fromL}→${toL}`);
     return `<button type="button" class="sim-wif-btn" data-wif-id="${esc(it.id)}" aria-pressed="${SIM_ACTIVE_WIF_ID===it.id}">${esc(it.short)} <span class="d">${tag}</span></button>`;
   }).join("");
   box.innerHTML = html;
@@ -3561,22 +3563,17 @@ function renderWifPills(){
 
 function updateSimHudHeader(detail, probNow, myIdxNow, cutIdxNow){
   if (!detail) return;
-  const tierOnly = isTierEst(detail);
-  const band = tierOnly ? tierEstClass(detail.prob, detail.cut_failed) : simBandOf(detail);
+  const band = simBandOf(detail);
   const elP = $("simHudProb");
   elP.className = "sim-hud-prob p-" + band;
-  elP.textContent = tierOnly
-    ? (detail.cut_failed ? "낮음" : tierEstLabel(detail.prob, false))
-    : (detail.cut_failed ? "0.0%" : `${probNow.toFixed(1)}%`);
+  elP.textContent = simLevelLabel(detail.prob, detail.cut_failed);
 
   const gap = myIdxNow - cutIdxNow;
   const gapStr = `${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
   if (detail.cut_failed){
     $("simHudIter").textContent = `공식 토익 ${detail.official_toeic_cut}점 미달 · 서류 컷 ${cutIdxNow.toFixed(1)}점`;
-  } else if (tierOnly){
-    $("simHudIter").textContent = `내 점수 ${myIdxNow.toFixed(1)} · 컷 ${cutIdxNow.toFixed(1)} (${gapStr}) · 티어 추정`;
   } else {
-    $("simHudIter").textContent = `내 점수 ${myIdxNow.toFixed(1)} · 컷 ${cutIdxNow.toFixed(1)} (${gapStr}) · 범위 ${detail.range_low.toFixed(0)}~${detail.range_high.toFixed(0)}%`;
+    $("simHudIter").textContent = `내 점수 ${myIdxNow.toFixed(1)} · 컷 ${cutIdxNow.toFixed(1)} (${gapStr})`;
   }
   const pills = [
     `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` · n=${detail.sample_n}` : ""}</span>`,
@@ -3597,8 +3594,7 @@ function renderScoreVsCutBar(detail){
   const wifIdx = activeWif?.myIdx != null ? Math.max(myIdx, Math.min(100, activeWif.myIdx)) : myIdx;
   const gain = Math.max(0, Math.round((wifIdx - myIdx) * 10) / 10);
 
-  const tierOnly = isTierEst(detail);
-  const band = tierOnly ? tierEstClass(detail.prob, detail.cut_failed) : simBandOf(detail);
+  const band = simBandOf(detail);
   const myBar = $("simMyBar");
   myBar.className = "sim-cmp-fill" + (band === "ok" ? " is-ok" : band === "amb" ? " is-amb" : band === "low" ? " is-low" : "");
   myBar.style.width = myIdx + "%";
@@ -3712,13 +3708,6 @@ function focusSimHospital(hospName){
   renderSimResults();
 }
 
-function simBandOf(r){
-  if (r.cut_failed || r.prob < 15) return "low";
-  if (r.prob < 40) return "amb";
-  if (r.prob < 70) return "mid";
-  return "ok";
-}
-
 function dataGradeOrder(g){
   return g === "실측앵커" ? 0 : g === "표본보정" ? 1 : 2;
 }
@@ -3756,13 +3745,13 @@ function renderSimResults(){
   });
 
   $("emptySim").hidden = list.length > 0;
-  const renderChangeCards = (items, tierOnly, cutFailed) => items.map(item => {
-    const deltaTxt = tierOnly
-      ? (item.scoreGain > 0 ? `+${item.scoreGain.toFixed(1)}점` : `${tierEstLabel(item.from, cutFailed)}→${tierEstLabel(item.to, false)}`)
-      : `+${item.delta.toFixed(1)}%p`;
-    const subTxt = tierOnly
-      ? `${tierEstLabel(item.from, cutFailed)} → ${tierEstLabel(item.to, false)}${item.note ? " · " + esc(item.note) : ""}`
-      : `${item.from.toFixed(1)}% → ${item.to.toFixed(1)}%${item.note ? " · " + esc(item.note) : ""}`;
+  const renderChangeCards = (items, cutFailed) => items.map(item => {
+    const fromL = simLevelLabel(item.from, cutFailed);
+    const toL = simLevelLabel(item.to, false);
+    const deltaTxt = (cutFailed && item.delta > 0)
+      ? `컷 충족`
+      : (item.scoreGain > 0 ? `+${item.scoreGain.toFixed(1)}점` : `${fromL}→${toL}`);
+    const subTxt = `${fromL} → ${toL}${item.note ? " · " + esc(item.note) : ""}`;
     return `<div class="sim-roi-card">
       <div class="sim-roi-lbl">${esc(item.label)}</div>
       <div class="sim-roi-delta">${deltaTxt}</div>
@@ -3771,8 +3760,7 @@ function renderSimResults(){
   }).join("");
 
   $("simList").innerHTML = list.map(r => {
-    const tierOnly = isTierEst(r);
-    const band = tierOnly ? tierEstClass(r.prob, r.cut_failed) : simBandOf(r);
+    const band = simBandOf(r);
     const tm = tierMeta(r.tier);
     const gCls = r.data_grade === "실측앵커" ? "g-anchor" : (r.data_grade === "표본보정" ? "g-sample" : "g-tier");
     const barColor = band === "ok" ? "var(--ok)" : band === "mid" ? "var(--accent)" : band === "amb" ? "var(--amber)" : "var(--warn)";
@@ -3784,8 +3772,8 @@ function renderSimResults(){
       const hasTime = ch.timeItems.length > 0;
       const groupsHtml = (!hasScore && !hasTime)
         ? `<div style="font-size:12px;color:var(--muted)">현재 조건에서 추가 상승하는 항목이 없습니다.</div>`
-        : `${hasScore ? `<div class="sim-change-group"><div class="sim-change-gtitle">점수·자격 항목 (학점·토익·국시·RI)</div><div class="sim-roi-grid">${renderChangeCards(ch.scoreItems, tierOnly, r.cut_failed)}</div></div>` : ""}
-           ${hasTime ? `<div class="sim-change-group"><div class="sim-change-gtitle">기간 소요 항목 (경력·학사)</div><div class="sim-roi-grid">${renderChangeCards(ch.timeItems, tierOnly, r.cut_failed)}</div></div>` : ""}`;
+        : `${hasScore ? `<div class="sim-change-group"><div class="sim-change-gtitle">점수·자격 항목 (학점·토익·국시·RI)</div><div class="sim-roi-grid">${renderChangeCards(ch.scoreItems, r.cut_failed)}</div></div>` : ""}
+           ${hasTime ? `<div class="sim-change-group"><div class="sim-change-gtitle">기간 소요 항목 (경력·학사)</div><div class="sim-roi-grid">${renderChangeCards(ch.timeItems, r.cut_failed)}</div></div>` : ""}`;
       const stageInfoHtml = `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         <span><strong>전형 단계:</strong> ${esc((r.stages||["서류","면접"]).join(" → "))}</span>
         ${r.has_next_exam ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>` : ""}
@@ -3801,12 +3789,12 @@ function renderSimResults(){
           ${groupsHtml}
         </div>`;
     }
-    const probText = tierOnly
-      ? tierEstLabel(r.prob, r.cut_failed)
-      : (r.cut_failed ? "0%" : `${r.prob.toFixed(1)}%`);
+    const probText = simLevelLabel(r.prob, r.cut_failed);
+    const gap = r.viz ? (r.viz.myIdx - r.viz.cutIdx) : 0;
+    const gapTxt = `컷 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
     const rangeText = r.cut_failed
       ? `토익 ${r.official_toeic_cut} 미달`
-      : (tierOnly ? (r.has_next_exam ? "서류 단계 · 티어 추정" : "티어 추정") : `범위 ${r.range_low.toFixed(0)}~${r.range_high.toFixed(0)}%${r.has_next_exam ? " · 서류 기준" : ""}`);
+      : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
     const stageStr = (r.stages || ["서류", "면접"]).join("→");
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
