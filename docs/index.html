@@ -277,6 +277,14 @@
   }
   .chip.star-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
   .chip.clinic-chip[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+  .eq-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
+  .eq-row:first-child{border-top:none;padding-top:0}
+  .eq-lbl{flex:0 0 64px;font-weight:750;color:var(--accent);font-size:11.8px;padding-top:2px}
+  .eq-vals{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+  .eq-chip{font-size:11.8px;padding:2px 8px;border-radius:6px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+  .eq-chip.up{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line);font-weight:650}
+  .cv-val-chip{font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+  .policy-warn{background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:9px 12px;font-size:12.5px;color:var(--ink);line-height:1.55;margin-top:8px}
   .bed-pill{
     display:inline-flex;align-items:center;font-size:11px;font-weight:600;
     padding:1px 6px;border-radius:5px;font-variant-numeric:tabular-nums;
@@ -969,9 +977,10 @@
   <!-- TAB 2.5: HOSPITAL INTEL (BOTH MAC APP & MOBILE WEB) -->
   <section id="pIntel" hidden>
     <div class="intel-banner">
-      <div><strong>방사선사 취업 인텔 (107개 병원 · 540건)</strong> · 연봉·면접·스펙·정규직 전환 정리 (익명화 완료)</div>
+      <div><strong>방사선사 취업 인텔 (109개 병원 · 장비·핵심가치·지원규정·현직후기 통합)</strong></div>
       <div class="seg" role="group" id="intelModeSeg">
         <button type="button" data-imode="hosp" aria-pressed="true">병원별 인텔</button>
+        <button type="button" data-imode="future" aria-pressed="false">2027~29 신설·TO</button>
         <button type="button" data-imode="general" aria-pressed="false">공통 취준 가이드</button>
       </div>
     </div>
@@ -1002,6 +1011,10 @@
       </div>
       <div class="intel-grid" id="intelGrid"></div>
       <div class="empty" id="emptyIntel" hidden>조건에 맞는 병원 인텔이 없습니다.</div>
+    </div>
+
+    <div id="intelFuturePane" hidden>
+      <div class="intel-grid" id="futureGrid"></div>
     </div>
 
     <div id="intelGenPane" hidden>
@@ -1482,11 +1495,62 @@ function renderIntelSheet(){
     (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
     `<span style="font-size:12px;color:var(--faint)">총 ${h.total_items||0}건 · 최신 ${esc(h.latest_date||"-")}</span>`;
 
-  const catChips = [["","전체",h.total_items||0], ...INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0)];
+  const hasEq = !!(h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length));
+  const hasCv = !!(h.core_values && (h.core_values.mission || (h.core_values.issues||[]).length));
+  const hasAm = !!(h.apply_meta || h.group_policy);
+  const hasInf = !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
+  const webChips = [];
+  if (hasEq) webChips.push(["_eq", "보유장비", Object.values(h.key_equipment).reduce((s,a)=>s+(a?.length||0),0)]);
+  if (hasCv) webChips.push(["_cv", "핵심가치·이슈", (h.core_values.issues||[]).length || 1]);
+  if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
+  if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
+
+  const catChips = [["","전체", (h.total_items||0) + webChips.length], ...webChips, ...INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0)];
   let html = h.summary ? `<div class="sheet-sum">${esc(h.summary)}</div>` : "";
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
+
+  // Official Web & Infra Structured Blocks
+  if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){
+    const eqLabels = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","핵의학"],["Angio","혈관조영"],["upcoming","도입예정"]];
+    const eqRows = eqLabels.map(([k,lbl]) => {
+      const arr = h.key_equipment[k] || [];
+      if (!arr.length) return "";
+      return `<div class="eq-row"><div class="eq-lbl">${lbl}</div><div class="eq-vals">${arr.map(x => `<span class="eq-chip ${k==="upcoming"?"up":""}">${esc(x)}</span>`).join("")}</div></div>`;
+    }).join("");
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 핵심 장비 · 특수 모달리티 <span style="color:var(--faint);font-weight:500">(공식 웹 조사)</span></h3><div class="exam-box">${eqRows}</div></div>`;
+  }
+  if (hasCv && (!SHEET_CAT || SHEET_CAT === "_cv")){
+    const cv = h.core_values;
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">핵심가치 · 2025~2026 주요 이슈 <span style="color:var(--faint);font-weight:500">(자소서·면접용)</span></h3>
+      <div class="exam-box">
+        ${cv.mission ? `<div class="exam-box-det"><b>미션·비전:</b> ${esc(cv.mission)}</div>` : ""}
+        ${(cv.values||[]).length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${cv.values.map(v => `<span class="cv-val-chip">${esc(v)}</span>`).join("")}</div>` : ""}
+        ${(cv.issues||[]).length ? `<ul style="margin:8px 0 0;padding-left:17px;font-size:12.5px;color:var(--ink-2);line-height:1.55">${cv.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      </div></div>`;
+  }
+  if (hasAm && (!SHEET_CAT || SHEET_CAT === "_am")){
+    const am = h.apply_meta || {};
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">지원 요건 · 자소서 · 중복지원 규정</h3>
+      <div class="exam-box">
+        ${am.kuksi ? `<div class="exam-box-det"><b>국시 반영:</b> ${esc(am.kuksi)}</div>` : ""}
+        ${am.toeic ? `<div class="exam-box-det" style="margin-top:3px"><b>공인영어:</b> ${esc(am.toeic)}</div>` : ""}
+        ${am.test ? `<div class="exam-box-det" style="margin-top:3px"><b>필기·역검:</b> ${esc(am.test)}</div>` : ""}
+        ${am.essay ? `<div class="exam-box-det" style="margin-top:3px"><b>자소서:</b> ${esc(am.essay)}</div>` : ""}
+      </div>
+      ${h.group_policy ? `<div class="policy-warn"><b>중복지원 규정:</b> ${esc(h.group_policy)}</div>` : ""}
+    </div>`;
+  }
+  if (hasInf && (!SHEET_CAT || SHEET_CAT === "_inf")){
+    const inf = h.infra;
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">기숙사 · 연금 · 복지 인프라 <span style="color:var(--faint);font-weight:500">(현직자 피셜)</span></h3>
+      <div class="exam-box">
+        ${inf.pension ? `<div class="exam-box-det"><b>연금:</b> ${esc(inf.pension)}</div>` : ""}
+        ${inf.dorm ? `<div class="exam-box-det" style="margin-top:3px"><b>기숙사:</b> ${esc(inf.dorm)}</div>` : ""}
+        ${inf.perk ? `<div class="exam-box-det" style="margin-top:3px"><b>복지·당직·주차:</b> ${esc(inf.perk)}</div>` : ""}
+      </div></div>`;
+  }
 
   INTEL_CATS.forEach(([k, label]) => {
     if (SHEET_CAT && SHEET_CAT !== k) return;
@@ -1505,7 +1569,7 @@ function renderIntelSheet(){
 
   const hospMeta = (APP.docs.hospitals || []).find(x => normOrgKey(x.name) === normOrgKey(found.name));
   const openCnt = (APP.docs.jobs || []).filter(j => dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)).length;
-  $("sheetFootNote").textContent = "채팅방 익명 수집 · 참고용 정보";
+  $("sheetFootNote").textContent = "공식 웹 팩트(장비·가치·규정) + 채팅방 익명 후기 통합";
   $("sheetFootActs").innerHTML =
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
     (hospMeta?.site ? `<a class="btn sm" style="text-decoration:none" href="${esc(hospMeta.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
@@ -1527,6 +1591,7 @@ function renderIntelTab(){
   $("bIntel").textContent = totalHosps;
 
   $("intelHospPane").hidden = INTEL_MODE !== "hosp";
+  $("intelFuturePane").hidden = INTEL_MODE !== "future";
   $("intelGenPane").hidden = INTEL_MODE !== "general";
 
   if (INTEL_MODE === "hosp"){
@@ -1538,7 +1603,10 @@ function renderIntelTab(){
       if (tier && h.tier !== tier) return false;
       if (cat && !(h[cat] && h[cat].length)) return false;
       if (q){
-        const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
+        const eqTxt = h.key_equipment ? Object.values(h.key_equipment).flat().join(" ") : "";
+        const cvTxt = h.core_values ? `${h.core_values.mission||""} ${(h.core_values.values||[]).join(" ")} ${(h.core_values.issues||[]).join(" ")}` : "";
+        const amTxt = `${h.group_policy||""} ${Object.values(h.apply_meta||{}).join(" ")} ${Object.values(h.infra||{}).join(" ")}`;
+        const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + eqTxt + " " + cvTxt + " " + amTxt + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1546,7 +1614,12 @@ function renderIntelTab(){
     list.sort((a,b) => (tierOrder(a.tier) - tierOrder(b.tier)) || ((b.total_items||0) - (a.total_items||0)));
     $("intelGrid").innerHTML = list.map(h => {
       const tm = tierMeta(h.tier);
-      const tags = INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("");
+      const extraBadges = [];
+      if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) extraBadges.push('<span class="icat-tag" style="color:var(--accent);border-color:var(--accent-line)">장비</span>');
+      if (h.core_values?.mission) extraBadges.push('<span class="icat-tag" style="color:var(--ok);border-color:var(--ok-line)">핵심가치</span>');
+      if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
+      if (h.infra?.dorm || h.infra?.pension) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
+      const tags = extraBadges.join("") + INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("");
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
           <h3>${esc(h.name)}</h3>
@@ -1557,12 +1630,22 @@ function renderIntelTab(){
           ${h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : ""}
           <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")} · 최신 ${esc(h.latest_date||"-")}</span>
         </div>
-        <p class="icard-sum">${esc(h.summary || "클릭하여 연봉·면접·스펙 인텔을 확인하세요.")}</p>
+        <p class="icard-sum">${esc(h.summary || "클릭하여 연봉·면접·장비·핵심가치를 확인하세요.")}</p>
         <div class="icard-tags">${tags}</div>
       </div>`;
     }).join("");
     $("intelGrid").querySelectorAll("[data-intel-hosp]").forEach(el => el.addEventListener("click", () => openIntelSheet(el.dataset.intelHosp)));
     $("emptyIntel").hidden = list.length > 0;
+  } else if (INTEL_MODE === "future"){
+    const futs = APP.intel?.future_to || [];
+    $("futureGrid").innerHTML = futs.map(f => `<div class="gcard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="ri-pill opt">${esc(f.year)}</span>
+        <span style="font-size:11.5px;color:var(--faint)">${esc(f.region)}</span>
+      </div>
+      <h3 style="margin-top:6px">${esc(f.name)}</h3>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--ink-2);line-height:1.6">${esc(f.summary)}</p>
+    </div>`).join("");
   } else {
     const gens = APP.intel?.general || [];
     const cats = [...new Set(gens.map(g => g.category))];
