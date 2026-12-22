@@ -2,8 +2,8 @@ import Cocoa
 import WebKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate, NSWindowDelegate {
-    private var window: NSWindow!
-    private var webView: WKWebView!
+    private var window: NSWindow?
+    private var webView: WKWebView?
     private var serverProcess: Process?
     private let projectDir = "/Users/kimhani/.gemini/antigravity/scratch/rad-job-tracker"
     private let port: UInt16 = 8765
@@ -19,7 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if !flag {
-            window.makeKeyAndOrderFront(nil)
+            window?.makeKeyAndOrderFront(nil)
         }
         NSApp.activate(ignoringOtherApps: true)
         return true
@@ -82,26 +82,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
 
     private func buildWindow() {
         let frame = NSRect(x: 0, y: 0, width: 1200, height: 840)
-        window = NSWindow(
+        let win = NSWindow(
             contentRect: frame,
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
-        window.title = "방사선사 채용 트래커"
-        window.minSize = NSSize(width: 820, height: 580)
-        window.center()
-        window.setFrameAutosaveName("RadTrackerMainWindow")
-        window.isReleasedWhenClosed = false
-        window.delegate = self
+        win.title = "방사선사 채용 트래커"
+        win.minSize = NSSize(width: 820, height: 580)
+        win.center()
+        win.setFrameAutosaveName("RadTrackerMainWindow")
+        win.isReleasedWhenClosed = false
+        win.delegate = self
 
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
-        webView = WKWebView(frame: window.contentView!.bounds, configuration: config)
-        webView.autoresizingMask = [.width, .height]
-        webView.uiDelegate = self
-        webView.navigationDelegate = self
-        webView.loadHTMLString(
+        let wv = WKWebView(frame: win.contentView?.bounds ?? frame, configuration: config)
+        wv.autoresizingMask = [.width, .height]
+        wv.uiDelegate = self
+        wv.navigationDelegate = self
+        wv.loadHTMLString(
             """
             <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
             body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
@@ -112,12 +112,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             baseURL: nil
         )
 
-        window.contentView = webView
-        window.makeKeyAndOrderFront(nil)
+        win.contentView = wv
+        win.makeKeyAndOrderFront(nil)
+        self.window = win
+        self.webView = wv
     }
 
     @objc private func reloadPage() {
-        webView.load(URLRequest(url: appURL, cachePolicy: .reloadIgnoringLocalCacheData))
+        webView?.load(URLRequest(url: appURL, cachePolicy: .reloadIgnoringLocalCacheData))
     }
 
     private func isServerUp() -> Bool {
@@ -174,7 +176,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                 } catch {
                     try? logHandle?.close()
                     DispatchQueue.main.async {
-                        self.webView.loadHTMLString(
+                        self.webView?.loadHTMLString(
                             "<html><body style='font-family:-apple-system;padding:32px'>서버 시작 실패: \(error.localizedDescription)</body></html>",
                             baseURL: nil
                         )
@@ -189,7 +191,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             }
 
             DispatchQueue.main.async {
-                self.webView.load(URLRequest(url: self.appURL, cachePolicy: .reloadIgnoringLocalCacheData))
+                self.webView?.load(URLRequest(url: self.appURL, cachePolicy: .reloadIgnoringLocalCacheData))
             }
         }
     }

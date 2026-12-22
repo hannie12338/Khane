@@ -44,5 +44,6 @@ cat > "$DEST/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
+xattr -cr "$DEST" 2>/dev/null || true
 codesign --force --deep --sign - "$DEST"
 echo "Installed: $DEST"
