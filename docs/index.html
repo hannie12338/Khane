@@ -1514,12 +1514,18 @@ function renderIntelSheet(){
   // Official Web & Infra Structured Blocks
   if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){
     const eqLabels = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","핵의학"],["Angio","혈관조영"],["upcoming","도입예정"]];
+    const ec = h.equipment_counts || {};
+    const ecParts = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","PET·핵의학"],["Angio","혈관조영"]]
+      .filter(([k]) => ec[k] > 0).map(([k,l]) => `${l} ${ec[k]}대`);
+    const ecBanner = ecParts.length
+      ? `<div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--ok)">보유 규모(심평원): ${esc(ecParts.join(" · "))}</div>`
+      : "";
     const eqRows = eqLabels.map(([k,lbl]) => {
       const arr = h.key_equipment[k] || [];
       if (!arr.length) return "";
       return `<div class="eq-row"><div class="eq-lbl">${lbl}</div><div class="eq-vals">${arr.map(x => `<span class="eq-chip ${k==="upcoming"?"up":""}">${esc(x)}</span>`).join("")}</div></div>`;
     }).join("");
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 핵심 장비 · 특수 모달리티 <span style="color:var(--faint);font-weight:500">(공식 웹 조사)</span></h3><div class="exam-box">${eqRows}</div></div>`;
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 핵심 장비 · 특수 모달리티 <span style="color:var(--faint);font-weight:500">(공식·논문 확인)</span></h3><div class="exam-box">${ecBanner}${eqRows}</div></div>`;
   }
   if (hasCv && (!SHEET_CAT || SHEET_CAT === "_cv")){
     const cv = h.core_values;
