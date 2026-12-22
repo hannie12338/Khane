@@ -143,13 +143,14 @@
 
   /* Sticky macOS Topbar */
   .topbar{
-    position:sticky;top:0;z-index:40;height:58px;
+    position:sticky;top:0;z-index:40;min-height:58px;
+    padding-top:env(safe-area-inset-top, 0px);
     background:var(--chrome-bg);
     backdrop-filter:saturate(180%) blur(14px);
     -webkit-backdrop-filter:saturate(180%) blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .topbar-inner{height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
   .brand-mark{
     width:27px;height:27px;flex:none;border-radius:7px;display:block;
@@ -198,7 +199,8 @@
 
   /* Tabs */
   .tabbar{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,0.025)}
-  .tabs{display:flex;gap:4px;margin:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tabs{display:flex;gap:4px;margin:0;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
   .tabs button{
     position:relative;border:none;background:transparent;color:var(--muted);
     padding:12px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
@@ -545,7 +547,7 @@
     display:flex;flex-direction:column;overflow:hidden;
   }
   .sheet-head{
-    padding:18px 20px 14px;border-bottom:1px solid var(--line);
+    padding:calc(18px + env(safe-area-inset-top, 0px)) 20px 14px;border-bottom:1px solid var(--line);
     display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
     background:var(--surface-subtle);
   }
@@ -573,7 +575,7 @@
   .sheet-item-meta{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:11.5px;color:var(--faint)}
   .sheet-tag{padding:1px 6px;border-radius:4px;background:var(--surface-2);color:var(--ink-2);font-weight:600}
   .sheet-foot{
-    padding:12px 20px;border-top:1px solid var(--line);background:var(--surface-subtle);
+    padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--line);background:var(--surface-subtle);
     display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;
   }
   #sheetFootNote{flex:1 0 100%;width:100%;line-height:1.4;word-break:keep-all}
@@ -823,6 +825,12 @@
 
   [hidden]{display:none !important}
   @media (max-width:780px){
+    .wrap{padding:0 14px}
+    .brand h1{font-size:14.5px}
+    .head-actions{gap:5px}
+    .head-actions .btn{height:30px;padding:0 9px;font-size:12px}
+    .sim-field input,.sim-field select{font-size:16px;height:38px}
+    .sim-check-wrap{height:38px}
     .sim-kpi-grid{grid-template-columns:repeat(2,1fr)}
     .sim-roi-grid{grid-template-columns:1fr}
     .sim-row{padding:11px 12px;gap:8px}
@@ -1134,11 +1142,11 @@
         </div>
         <div class="sim-field">
           <label for="simGpa">학점 (4.5 만점)</label>
-          <input type="number" id="simGpa" min="2.0" max="4.5" step="0.01" value="3.85">
+          <input type="number" id="simGpa" inputmode="decimal" min="2.0" max="4.5" step="0.01" value="3.85">
         </div>
         <div class="sim-field">
           <label for="simToeic">토익 점수</label>
-          <input type="number" id="simToeic" min="0" max="990" step="5" value="800">
+          <input type="number" id="simToeic" inputmode="numeric" min="0" max="990" step="5" value="800">
         </div>
         <div class="sim-field">
           <label for="simExpTier">경력 구분</label>
@@ -1151,7 +1159,7 @@
         </div>
         <div class="sim-field">
           <label for="simExpMonths">경력 개월 수</label>
-          <input type="number" id="simExpMonths" min="0" max="120" step="1" value="0">
+          <input type="number" id="simExpMonths" inputmode="numeric" min="0" max="120" step="1" value="0">
         </div>
         <div class="sim-field">
           <label for="simDept">지원 분야</label>
@@ -1170,7 +1178,7 @@
         </div>
         <div class="sim-field">
           <label for="simKuksi">국시 점수 (선택)</label>
-          <input type="number" id="simKuksi" min="0" max="250" step="1" placeholder="미입력 (예: 225)">
+          <input type="number" id="simKuksi" inputmode="numeric" min="0" max="250" step="1" placeholder="미입력 (예: 225)">
         </div>
         <div class="sim-field">
           <label>추가 면허</label>
@@ -2932,6 +2940,9 @@ const SIM_STORAGE_KEY = "radSimProfile";
 const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", has_ri:false };
 let SIM_PARAMS = null;
 let SIM_WORKER = null;
+let SIM_WORKER_READY = false;
+let SIM_WORKER_FAILED = false;
+let SIM_PENDING_SCROLL = false;
 let SIM_RESULTS = [];
 let SIM_REQ_ID = 0;
 let SIM_BAND = "";
@@ -3032,57 +3043,151 @@ function loadSimProfile(){
   return { ...SIM_DEFAULTS };
 }
 
-async function ensureSimLoaded(){
+async function ensureSimLoaded(scrollAfter=false){
+  if (scrollAfter) SIM_PENDING_SCROLL = true;
   if (!SIM_PARAMS){
+    $("simMeta").textContent = "시뮬레이터 파라미터 불러오는 중…";
     try {
       const url = LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json?t=" + Date.now();
       const r = await fetch(url);
       if (!r.ok) throw new Error("sim_params.json load failed");
       SIM_PARAMS = await r.json();
       $("bSim").textContent = Object.keys(SIM_PARAMS.hospitals || {}).length;
-      initSimWorker();
     } catch (e) {
       $("simMeta").textContent = "시뮬레이터 파라미터(sim_params.json) 로드 실패";
+      toast("시뮬레이터 데이터를 불러오지 못했습니다.", "err");
       return;
     }
   }
-  if (!SIM_RESULTS.length && SIM_WORKER) runSimAll();
+  if (!SIM_WORKER && !SIM_WORKER_FAILED){
+    initSimWorker();
+    return;
+  }
+  if (SIM_WORKER_READY || SIM_WORKER_FAILED){
+    if (!SIM_RESULTS.length || scrollAfter) runSimAll(scrollAfter);
+  }
+}
+
+function simNormalCdf(z){
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804 * Math.exp(-0.5 * z * z);
+  const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z >= 0 ? 1 - p : p;
+}
+
+function simFallbackSingle(name, model, hp, profile){
+  const toeic = Number(profile.toeic || 0);
+  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut){
+    return { name, prob:0, range_low:0, range_high:0, cut_failed:true, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, tier:hp.tier, region:hp.region, beds:hp.beds||0 };
+  }
+  const gpa = Number(profile.gpa || 3.85);
+  const expM = profile.exp_tier === "무경력" ? 0 : Math.min(Number(profile.exp_months || 0), 60);
+  const expMult = (model.exp_tier_mult || {})[profile.exp_tier] ?? 0.5;
+  const expVal = expM > 0 ? expMult * Math.min(Math.log1p(expM / 12) / Math.log1p(2), 1.45) : 0;
+  let score = hp.w_gpa * ((gpa - model.ref_gpa) / model.sigma_gpa) + hp.w_toeic * ((toeic - model.ref_toeic) / model.sigma_toeic) + hp.exp_weight * expVal;
+  if (profile.degree === "3년제") score += (profile.track === "정규직" ? hp.degree3_penalty : 0.25 * hp.degree3_penalty);
+  if (profile.kuksi !== "" && profile.kuksi != null && Number(profile.kuksi) > 0 && hp.kuksi_weight > 0){
+    score += hp.kuksi_weight * Math.max(-1.2, Math.min(2.2, (Number(profile.kuksi) - model.kuksi_ref) / model.kuksi_sd));
+  }
+  if (profile.has_ri && hp.ri_weights) score += hp.ri_weights[profile.dept] ?? 0.10;
+  score += (model.dept_offset || {})[profile.dept] ?? 0;
+  const cutoff = hp.cutoff + (profile.track === "계약직" ? hp.contract_offset : 0);
+  const sig = Math.hypot(model.sigma_cohort || 0.25, hp.sigma_noise || 0.85);
+  const isPF = hp.regime === "pass_fail_screen";
+  const margin = isPF ? (0.55 * (score - cutoff) + 0.55) : (score - cutoff);
+  const unc = hp.data_grade === "실측앵커" ? 0.18 : (hp.data_grade === "표본보정" ? 0.28 : 0.38);
+  let prob = simNormalCdf(margin / sig) * 100;
+  let rLow = simNormalCdf((margin - unc) / sig) * 100;
+  let rHigh = simNormalCdf((margin + unc) / sig) * 100;
+  if (isPF){ prob = Math.max(5, Math.min(95, prob)); rLow = Math.max(5, Math.min(prob, rLow)); rHigh = Math.min(95, Math.max(prob, rHigh)); }
+  return { name, prob:Math.round(prob*10)/10, range_low:Math.round(rLow*10)/10, range_high:Math.round(rHigh*10)/10, cut_failed:false, official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime, sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, tier:hp.tier, region:hp.region, beds:hp.beds||0 };
+}
+
+function runSimFallbackAll(prof){
+  const t0 = Date.now();
+  const results = Object.entries(SIM_PARAMS.hospitals || {}).map(([name, hp]) => simFallbackSingle(name, SIM_PARAMS.model, hp, prof));
+  finishSimResults(results, Date.now() - t0, "호환모드");
+}
+
+function runSimFallbackRoi(hospName, prof){
+  const hp = (SIM_PARAMS?.hospitals || {})[hospName];
+  if (!hp) return;
+  const base = simFallbackSingle(hospName, SIM_PARAMS.model, hp, prof);
+  const cands = [];
+  if (prof.toeic < 990) cands.push(["toeic50","토익+50",`토익 +50 (${prof.toeic}→${Math.min(990,prof.toeic+50)})`,{...prof,toeic:Math.min(990,prof.toeic+50)}]);
+  if (prof.gpa < 4.5) cands.push(["gpa15","학점+0.15",`학점 +0.15 (${prof.gpa.toFixed(2)}→${Math.min(4.5,+(prof.gpa+0.15).toFixed(2)).toFixed(2)})`,{...prof,gpa:Math.min(4.5,+(prof.gpa+0.15).toFixed(2))}]);
+  if (!prof.kuksi || Number(prof.kuksi) < 225) cands.push(["kuksi225","국시225+","국시 225점 이상",{...prof,kuksi:228}]);
+  if (!prof.has_ri) cands.push(["ri","RI","RI 일반면허 취득",{...prof,has_ri:true}]);
+  cands.push(["exp1y","대병계약1년","대병 계약직 1년 경력",{...prof,exp_tier:"대병계약",exp_months:(prof.exp_tier==="대병계약"?prof.exp_months:Math.max(0,prof.exp_months))+12}]);
+  if (prof.degree === "3년제") cands.push(["bachelor","학사취득","학사 취득 (전공심화·편입)",{...prof,degree:"3년제+전공심화"}]);
+  const actions = cands.map(([id,short,label,p2]) => {
+    const res = simFallbackSingle(hospName, SIM_PARAMS.model, hp, p2);
+    return { id, short, label, from:base.prob, to:res.prob, delta:Math.round((res.prob-base.prob)*10)/10, note:"" };
+  }).sort((a,b) => (b.delta-a.delta) || (b.to-a.to));
+  SIM_ROI_CACHE[hospName] = { name:hospName, base, top3:actions.slice(0,3), all:actions };
+  renderSimResults();
+}
+
+function finishSimResults(results, elapsedMs, modeTag="10,000회 MC"){
+  SIM_RESULTS = results || [];
+  SIM_ROI_CACHE = {};
+  $("simMeta").textContent = `${SIM_RESULTS.length}개 병원 · ${modeTag} 완료 (${elapsedMs}ms · ρ=0.35)`;
+  renderSimResults();
+  if (SIM_OPEN_HOSP) requestSimRoi(SIM_OPEN_HOSP);
+  if (SIM_PENDING_SCROLL){
+    SIM_PENDING_SCROLL = false;
+    toast(`${SIM_RESULTS.length}개 병원 시뮬레이션 완료`, "ok");
+    const kpi = $("simKpiGrid");
+    if (kpi) kpi.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
 }
 
 function initSimWorker(){
-  if (SIM_WORKER) return;
-  const workerUrl = LOCAL_MODE ? "/sim_worker.js" : "./sim_worker.js";
-  SIM_WORKER = new Worker(workerUrl);
-  SIM_WORKER.onmessage = (e) => {
-    const msg = e.data || {};
-    if (msg.type === "ready"){
-      runSimAll();
-    } else if (msg.type === "all_results" && msg.reqId === SIM_REQ_ID){
-      SIM_RESULTS = msg.results || [];
-      SIM_ROI_CACHE = {};
-      $("simMeta").textContent = `${SIM_RESULTS.length}개 병원 × 10,000회 MC 완료 (${msg.elapsedMs}ms · ρ=0.35)`;
-      renderSimResults();
-      if (SIM_OPEN_HOSP) requestSimRoi(SIM_OPEN_HOSP);
-    } else if (msg.type === "roi_result" && msg.roi){
-      SIM_ROI_CACHE[msg.roi.name] = msg.roi;
-      renderSimResults();
-    }
-  };
-  SIM_WORKER.postMessage({ type: "init", params: SIM_PARAMS });
+  if (SIM_WORKER || !SIM_PARAMS) return;
+  try {
+    const workerUrl = LOCAL_MODE ? "/sim_worker.js?v=2" : "./sim_worker.js?v=2";
+    SIM_WORKER = new Worker(workerUrl);
+    SIM_WORKER.onerror = () => {
+      SIM_WORKER_FAILED = true;
+      SIM_WORKER = null;
+      runSimFallbackAll(readSimForm());
+    };
+    SIM_WORKER.onmessage = (e) => {
+      const msg = e.data || {};
+      if (msg.type === "ready"){
+        SIM_WORKER_READY = true;
+        runSimAll(SIM_PENDING_SCROLL);
+      } else if (msg.type === "all_results" && msg.reqId === SIM_REQ_ID){
+        finishSimResults(msg.results, msg.elapsedMs, "10,000회 MC");
+      } else if (msg.type === "roi_result" && msg.roi){
+        SIM_ROI_CACHE[msg.roi.name] = msg.roi;
+        renderSimResults();
+      }
+    };
+    SIM_WORKER.postMessage({ type: "init", params: SIM_PARAMS });
+  } catch (err) {
+    SIM_WORKER_FAILED = true;
+    runSimFallbackAll(readSimForm());
+  }
 }
 
-function runSimAll(){
+function runSimAll(scrollAfter=false){
   const prof = readSimForm();
   saveSimProfile(prof);
-  if (!SIM_WORKER){ ensureSimLoaded(); return; }
+  if (scrollAfter) SIM_PENDING_SCROLL = true;
+  if (!SIM_PARAMS){ ensureSimLoaded(scrollAfter); return; }
+  if (SIM_WORKER_FAILED){ runSimFallbackAll(prof); return; }
+  if (!SIM_WORKER){ initSimWorker(); return; }
+  if (!SIM_WORKER_READY) return;
   SIM_REQ_ID++;
   $("simMeta").textContent = "10,000회 몬테카를로 시뮬레이션 계산 중…";
   SIM_WORKER.postMessage({ type: "run_all", reqId: SIM_REQ_ID, profile: prof, iterations: 10000 });
 }
 
 function requestSimRoi(hospName){
-  if (!SIM_WORKER || !hospName) return;
+  if (!hospName || !SIM_PARAMS) return;
   const prof = readSimForm();
+  if (SIM_WORKER_FAILED || !SIM_WORKER_READY){ runSimFallbackRoi(hospName, prof); return; }
   SIM_WORKER.postMessage({ type: "roi", reqId: SIM_REQ_ID, hospital: hospName, profile: prof, iterations: 10000 });
 }
 
@@ -3193,8 +3298,8 @@ function renderSimResults(){
 }
 
 $("btnInstallGuide").addEventListener("click", openInstallGuide);
-$("btnRunSim").addEventListener("click", runSimAll);
-$("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(); });
+$("btnRunSim").addEventListener("click", () => runSimAll(true));
+$("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(true); });
 $("simExpTier").addEventListener("change", () => {
   const isNone = $("simExpTier").value === "무경력";
   $("simExpMonths").disabled = isNone;
