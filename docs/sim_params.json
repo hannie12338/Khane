@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "model": {
-    "method": "IMR_debiased_EmpiricalBayes_MonteCarlo",
+    "method": "IMR_debiased_EmpiricalBayes_Analytical",
     "ref_gpa": 4.0,
     "sigma_gpa": 0.28,
     "ref_toeic": 800.0,
@@ -22,8 +22,8 @@
     },
     "dept_offset": {
       "영상": 0.0,
-      "방종": 0.08,
-      "핵의학": -0.08
+      "방종": 0.0,
+      "핵의학": 0.0
     }
   },
   "summary": {

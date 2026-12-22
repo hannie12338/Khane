@@ -452,7 +452,7 @@ def calibrate() -> dict:
     output = {
         "version": "1.0",
         "model": {
-            "method": "IMR_debiased_EmpiricalBayes_MonteCarlo",
+            "method": "IMR_debiased_EmpiricalBayes_Analytical",
             "ref_gpa": REF_GPA,
             "sigma_gpa": SIGMA_GPA,
             "ref_toeic": REF_TOEIC,
@@ -462,7 +462,7 @@ def calibrate() -> dict:
             "kuksi_ref": 205.0,
             "kuksi_sd": 20.0,
             "exp_tier_mult": EXP_TIER_MULT,
-            "dept_offset": {"영상": 0.0, "방종": 0.08, "핵의학": -0.08},
+            "dept_offset": {"영상": 0.0, "방종": 0.0, "핵의학": 0.0},
         },
         "summary": {
             "total_hospitals": len(params_hospitals),
