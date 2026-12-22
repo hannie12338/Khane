@@ -4,10 +4,10 @@
   "stats": {
     "hospitals": 107,
     "total_items": 533,
-    "general_cards": 34,
+    "general_cards": 35,
     "hospitals_count": 109,
-    "equipment_count": 47,
-    "core_values_count": 47,
+    "equipment_count": 62,
+    "core_values_count": 63,
     "apply_meta_count": 61
   },
   "hospitals": {
@@ -255,7 +255,10 @@
       "latest_date": "2026-11",
       "beds": 731,
       "key_equipment": {
-        "CT": [],
+        "CT": [
+          "Siemens SOMATOM Force",
+          "Siemens SOMATOM Definition Flash"
+        ],
         "MRI": [
           "Philips Ingenia (3.0T)"
         ],
@@ -428,7 +431,7 @@
       "group_policy": "이화의료원(이대목동·이대서울) 통합 공개채용 진행, 동일 기간 내 두 병원 간 및 타 공고 중복지원 불가",
       "infra": {
         "dorm": null,
-        "pension": "사학연금 (본인부담금 100% 병원 대납)",
+        "pension": "사학연금 (본인부담금 병원 지원·대납 복지 언급 — 상세 비율·대상은 입사 시 확인)",
         "perk": "이대서울병원과 급여·복지 동일, 3교대·시간외 수당 우수"
       }
     },
@@ -640,6 +643,38 @@
         "dorm": null,
         "pension": null,
         "perk": "주간 원내 주차 지원 부족(나이트 근무 시 원내 주차 가능)"
+      },
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Force",
+          "GE Discovery CT750 HD"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Vida"
+        ],
+        "RT": [
+          "Varian RapidArc"
+        ],
+        "NM": [],
+        "Angio": [
+          "Siemens AXIOM Artis dBA",
+          "Siemens AXIOM Artis dFC"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "치유자로서의 예수 그리스도를 우리 안에 체현하여 질병으로 고통받는 사람들을 보살핀다 (비전: 경기북부 대표 미래형 중증질환 거점병원)",
+        "values": [
+          "생명존중과 의료선교",
+          "환자우선의 전인치료",
+          "윤리에 기초한 창의적인 연구",
+          "성숙하고 역량 있는 전문인력 양성",
+          "상호신뢰와 윤리경영"
+        ],
+        "issues": [
+          "[2026] 'Beyond Normal' 슬로건 아래 경기북부 중증·심뇌혈관 취약계층 대상 생명존중 의료비지원사업 및 두드림 프로젝트 전개",
+          "[2026] 의료진 업무 부담 경감 및 환자 중심 케어 강화를 위한 AI 업무 혁신 시스템 본격 도입"
+        ]
       }
     },
     "명지병원": {
@@ -715,7 +750,11 @@
         "CT": [
           "GE Revolution Apex"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T",
+          "Siemens MAGNETOM Skyra 3.0T",
+          "Siemens MAGNETOM Verio 3.0T"
+        ],
         "RT": [
           "Accuray TomoTherapy",
           "Elekta Gamma Knife"
@@ -782,7 +821,21 @@
       "tips": [],
       "total_items": 3,
       "latest_date": "2026-11",
-      "beds": 499
+      "beds": 499,
+      "core_values": {
+        "mission": "국민의 건강한 내일을 지키는 국가중심병원 (비전: 공공의료의 미래를 선도하고, 국민이 신뢰하는 국립중앙의료원)",
+        "values": [
+          "공공성",
+          "혁신",
+          "전문성",
+          "신뢰",
+          "리더십"
+        ],
+        "issues": [
+          "[2026] 방산동 신축이전·중앙감염병병원·중앙외상센터 건립 총사업비 1조 8,345억 원 최종 확정 및 서울시 건축·경관 통합심의 통과",
+          "[2026] 제3차 공공보건의료 기본계획에 따라 국가 필수의료 컨트롤타워로 격상 및 '(가칭)공공보건의료개발원' 확대 개편 추진"
+        ]
+      }
     },
     "영남대학교병원": {
       "summary": "방사선종양학과 계약직 초봉은 약 3,800만 원 수준이며, 영상의학과 계약직은 특이하게 실무진 면접 대신 경영진 면접으로 진행되고 전공 질문 없이 자소서 위주로 평가합니다.",
@@ -912,7 +965,10 @@
           "Siemens MAGNETOM Vida (3.0T)",
           "Philips Ingenia CX (3.0T)"
         ],
-        "RT": [],
+        "RT": [
+          "Varian Halcyon 4.0",
+          "Varian VitalBeam"
+        ],
         "NM": [
           "Siemens Biograph mCT 64 (PET-CT)"
         ],
@@ -1040,6 +1096,7 @@
       "beds": 710,
       "key_equipment": {
         "CT": [
+          "Siemens SOMATOM Force",
           "GE Discovery RT (RT 시뮬레이터)"
         ],
         "MRI": [
@@ -1237,6 +1294,37 @@
         "dorm": null,
         "pension": "사학연금",
         "perk": "전철 직결로 대중교통 접근성 우수"
+      },
+      "key_equipment": {
+        "CT": [
+          "GE Revolution CT",
+          "Siemens SOMATOM Definition AS"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Vida",
+          "Siemens MAGNETOM Verio",
+          "Siemens MAGNETOM Avanto"
+        ],
+        "RT": [
+          "Varian TrueBeam"
+        ],
+        "NM": [],
+        "Angio": [],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "Best for Most: 최상의 의료를 모든 시민에게 (비전: 대한민국 공공의료를 선도하는 병원)",
+        "values": [
+          "생명우선",
+          "최상의료",
+          "최적진료",
+          "혁신추구",
+          "자긍심"
+        ],
+        "issues": [
+          "[2025] 보건복지부 공공보건의료계획 평가 8년 연속 최우수 기관 선정 및 안심호흡기전문센터 착공",
+          "[2026] '서울대학교 보라매병원캠퍼스' 교육·연구 기능 확장 및 AI 연계 퇴원환자 지역사회 통합돌봄 모델 고도화"
+        ]
       }
     },
     "고려대학교 안산병원": {
@@ -1277,8 +1365,14 @@
       "latest_date": "2026-09",
       "beds": 779,
       "key_equipment": {
-        "CT": [],
-        "MRI": [],
+        "CT": [
+          "Philips IQon Spectral CT",
+          "Siemens SOMATOM go.Sim"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T",
+          "Philips Achieva 3.0T X-series"
+        ],
         "RT": [
           "배리안 Halcyon 5.0 (HyperSight·IDENTIFY 5.0 연동, 국내 최초 도입)",
           "배리안 TrueBeam STx (RapidArc Dynamic)"
@@ -1354,7 +1448,39 @@
         "test": "인적성검사 또는 AI역량검사 (시즌별 공고 상이)",
         "essay": null
       },
-      "group_policy": "공식 공고 유의사항에 '가톨릭중앙의료원 산하 타 기관 신규 공채와 중복지원 가능' 명시 (동일 병원 내 중복지원 불가)"
+      "group_policy": "공식 공고 유의사항에 '가톨릭중앙의료원 산하 타 기관 신규 공채와 중복지원 가능' 명시 (동일 병원 내 중복지원 불가)",
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM X.ceed"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Vida"
+        ],
+        "RT": [
+          "Varian TrueBeam 4.1"
+        ],
+        "NM": [
+          "Siemens Biograph Vision"
+        ],
+        "Angio": [
+          "Siemens ARTIS Q biplane"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "치유자로서의 예수 그리스도를 우리 안에 체현하여 질병으로 고통받는 사람들을 보살핀다 (비전: 몸과 마음이 치유되는 '좋은 병원')",
+        "values": [
+          "생명존중과 의료선교",
+          "환자우선의 전인치료",
+          "윤리에 기초한 창의적인 연구",
+          "성숙하고 역량 있는 전문인력 양성",
+          "상호신뢰와 윤리경영"
+        ],
+        "issues": [
+          "[2026] '은평 AX Summit 2026' 개최 및 현장 교직원 주도로 발굴한 41개 실무 맞춤형 AI 에이전트 도입",
+          "[2026] 전신마취 수술 전 환자평가 AI·다제약물 검토(PolyCheck) 등 EMR 실시간 연동 진료 지원 체계 구축"
+        ]
+      }
     },
     "충북대학교병원": {
       "summary": "정규직은 토익 커트라인(최근 700점)만 충족하면 서류를 대부분 통과시킨 뒤 필기시험으로 변별합니다. 필기시험은 회차에 따라 1교시 이론 전 과목 또는 지원 부서 전공(1·2교시 통합)이 출제되며, 계약직 급여는 다소 낮은 편으로 평가됩니다.",
@@ -1486,7 +1612,12 @@
         "CT": [
           "지멘스 SOMATOM Definition Flash"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Skyra",
+          "Siemens MAGNETOM Avanto",
+          "Philips Ingenia",
+          "Philips Achieva"
+        ],
         "RT": [],
         "NM": [],
         "Angio": [],
@@ -1566,7 +1697,38 @@
         "test": "AI역량검사·전공필기 없음, 면접 후 온라인 인성검사 실시",
         "essay": "총 5문항 (각 최대 600자): 1) 성장과정, 2) 가치관·성격 장단점, 3) 지원동기·각오, 4) 업무상 강점, 5) 채용 인지 경로"
       },
-      "group_policy": "성광의료재단 차병원그룹(분당·강남·일산·구미) 동일 시즌 내 복수 병원 중복지원 원칙적 불가 (적발 시 불합격 등 불이익)"
+      "group_policy": "성광의료재단 차병원그룹(분당·강남·일산·구미) 동일 시즌 내 복수 병원 중복지원 원칙적 불가 (적발 시 불합격 등 불이익)",
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Force"
+        ],
+        "MRI": [
+          "GE SIGNA Architect 3.0T"
+        ],
+        "RT": [
+          "Varian Novalis Tx",
+          "Varian Halcyon"
+        ],
+        "NM": [
+          "Siemens Biograph mCT 128"
+        ],
+        "Angio": [],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "창조적 도전정신으로 미래 바이오 생태계를 선도하고, 참된 의술로 인류의 건강과 행복을 추구한다 (비전: 바이오 입국을 통한 초일류 글로벌 생명공학 그룹 실현)",
+        "values": [
+          "고객중심",
+          "도전추구",
+          "성취지향",
+          "윤리중시",
+          "인간존중"
+        ],
+        "issues": [
+          "[2025] 네이처 인덱스(Nature Index) 한국 7대 연구 선도 의료기관 선정 및 국내 최초 습관성 유산 센터 개소",
+          "[2026] 보건복지부 의료 AI 보건의료인 직무교육사업 최우수 교육운영기관(장관상) 선정 및 'AI Hospital TF' 중심 원내 AX 가속화"
+        ]
+      }
     },
     "가톨릭대학교 인천성모병원": {
       "summary": "재단 규모가 탄탄한 인천·경기권 대학병원이나 계약직 급여는 과거 기준 다소 낮았다는 평이 있습니다. 면접에서는 자기소개와 지원동기를 생략하고 직무·협업·병원 이해도 및 이력 중심 질문을 바로 묻는 특징이 있습니다.",
@@ -1614,7 +1776,10 @@
         "CT": [
           "캐논 Aquilion ONE PRISM"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T",
+          "Siemens MAGNETOM Skyra 3.0T"
+        ],
         "RT": [
           "뷰레이 MRIdian LINAC (MR-Linac, 국내 최초 도입)",
           "아큐레이 TomoTherapy (국내 최초 도입)",
@@ -1703,6 +1868,42 @@
         "dorm": "기숙사 없음(인턴 포함)",
         "pension": null,
         "perk": null
+      },
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Force",
+          "Siemens SOMATOM Definition Flash"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Skyra",
+          "Philips Ingenia Elition 3.0T"
+        ],
+        "RT": [
+          "Varian TrueBeam"
+        ],
+        "NM": [
+          "Siemens Biograph Vision 600",
+          "Siemens Symbia E"
+        ],
+        "Angio": [
+          "Philips Azurion 7M20 FlexArm",
+          "Philips Azurion 7B20/15 Biplane",
+          "Siemens ARTIS Q",
+          "Siemens Artis zee"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "국민의 건강한 삶과 올바른 의료 표준을 선도하는 건강보험 모델병원 (비전: 보다 앞선 의료서비스, 신뢰받는 평생건강 파트너)",
+        "values": [
+          "환자 중심",
+          "탁월한 전문성",
+          "행복한 일터"
+        ],
+        "issues": [
+          "[2026] 개원 26주년 맞아 적정진료·지역네트워크·AI실증·데이터경영 기반 '플랫폼 병원' 대전환 선언",
+          "[2026] 공공보건의료계획 시행결과 4년 연속 최우수 기관 및 간호·간병통합서비스 성과평가 S등급(전국 3위) 선정"
+        ]
       }
     },
     "울산대학교병원": {
@@ -1741,7 +1942,9 @@
         "CT": [
           "Siemens SOMATOM Definition Flash"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T"
+        ],
         "RT": [
           "Varian TrueBeam STx",
           "Varian Clinac iX"
@@ -1811,7 +2014,10 @@
       "latest_date": "2026-09",
       "beds": 667,
       "key_equipment": {
-        "CT": [],
+        "CT": [
+          "Siemens SOMATOM Drive",
+          "GE Revolution Maxima"
+        ],
         "MRI": [
           "필립스 Ingenia 3.0T CX"
         ],
@@ -1923,7 +2129,9 @@
           "GE Revolution CT",
           "Siemens SOMATOM Definition Flash"
         ],
-        "MRI": [],
+        "MRI": [
+          "GE SIGNA Premier 3.0T"
+        ],
         "RT": [],
         "NM": [
           "GE OMNI Legend 32 (디지털 PET-CT)"
@@ -2177,6 +2385,38 @@
         "dorm": "기숙사 없음",
         "pension": null,
         "perk": null
+      },
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Drive",
+          "Siemens SOMATOM Definition Flash",
+          "Siemens SOMATOM go.Sim"
+        ],
+        "MRI": [
+          "Philips Ingenia 3.0T CX"
+        ],
+        "RT": [
+          "Varian TrueBeam",
+          "Varian Halcyon",
+          "Elekta Versa HD"
+        ],
+        "NM": [
+          "GE Discovery NM 630"
+        ],
+        "Angio": [],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "순천향은 인간사랑 정신과 의료의 혁신으로 사회적 책임과 가치를 실현한다 (비전: 하늘의 뜻을 받들어 인술을 펼쳐나가는 고향 / 환자 중심의 미래형 의료서비스 선도)",
+        "values": [
+          "Self-Authority(자기주도)",
+          "Challenge(도전)",
+          "Harmony(조화와 협력)"
+        ],
+        "issues": [
+          "[2025] 지상 15층·지하 5층 총 1,000병상 규모 새병원 개원(5월) 및 옥상 헬리패드-응급실-수술실 수직 동선·하이브리드 수술실 구축",
+          "[2026] 새병원 개원 1주년 맞아 전국 대학병원 최초 여성암 전용 방사선치료기 가동·다빈치Xi 로봇수술 400례 달성 및 상급종합병원 재진입 추진"
+        ]
       }
     },
     "양산부산대학교병원": {
@@ -2445,7 +2685,16 @@
           "지멘스 SOMATOM Definition AS",
           "GE Discovery CT750 HD"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T",
+          "Siemens MAGNETOM Skyra 3.0T",
+          "Siemens MAGNETOM Sola 1.5T",
+          "Philips Ingenia 3.0T",
+          "Philips Ingenia CX 3.0T",
+          "Philips MR 7700",
+          "GE SIGNA Premier",
+          "GE SIGNA Architect 3.0T"
+        ],
         "RT": [
           "배리안 TrueBeam",
           "배리안 Halcyon",
@@ -2568,7 +2817,34 @@
         "test": "인적성검사 또는 AI역량검사 (시즌별 공고 상이)",
         "essay": null
       },
-      "group_policy": "CMC 산하 타 기관 간 최근 중복지원 허용 추세 (전형 일정 중복 및 공고별 유의사항 확인 필요)"
+      "group_policy": "CMC 산하 타 기관 간 최근 중복지원 허용 추세 (전형 일정 중복 및 공고별 유의사항 확인 필요)",
+      "key_equipment": {
+        "CT": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida"
+        ],
+        "RT": [
+          "Varian Halcyon 3.1",
+          "Elekta Infinity"
+        ],
+        "NM": [],
+        "Angio": [],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "치유자로서의 예수 그리스도를 우리 안에 체현하여 질병으로 고통받는 사람들을 보살핀다 (비전: 환자가 신뢰하고 부천이 의지하는 지역책임병원)",
+        "values": [
+          "생명존중과 의료선교",
+          "환자우선의 전인치료",
+          "윤리에 기초한 창의적인 연구",
+          "성숙하고 역량 있는 전문인력 양성",
+          "상호신뢰와 윤리경영"
+        ],
+        "issues": [
+          "[2025] 광복 80주년 기념 카자흐스탄 고려인 독립운동가 후손 초청 무상 수술 등 나눔의료 실천",
+          "[2026] '메디컬 코리아 2026' 글로벌 헬스케어 유공 보건복지부 장관상 수상 및 실시간 모니터링(thynC) 등 스마트 간호 인프라 확대"
+        ]
+      }
     },
     "아주대학교병원": {
       "summary": "수당 포함 15~20년차 연봉 1억 원 달성이 가능한 상위권 급여 처우를 갖추었으며, 영상의학과는 3교대·파트 순환 체제로 운영됩니다. 정규직과 계약직 모두 1차 실무면접에서 전공 지식과 검사 절차 질문이 출제되고 2차 경영진 면접은 인성·자소서 위주로 진행됩니다.",
@@ -2750,6 +3026,39 @@
         "dorm": null,
         "pension": null,
         "perk": "직원 셔틀버스 운행, 통상근무 08:30~17:30"
+      },
+      "key_equipment": {
+        "CT": [
+          "Philips Spectral CT 7500",
+          "Philips IQon Spectral CT"
+        ],
+        "MRI": [
+          "Philips Ingenia Elition X 3.0T",
+          "Philips Ingenia 3.0T CX"
+        ],
+        "RT": [
+          "Elekta Versa HD"
+        ],
+        "NM": [],
+        "Angio": [
+          "Philips Azurion 7B20/15",
+          "Philips Azurion 7M20"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "최상의 진료, 연구, 교육을 실현하여 인류의 건강증진과 행복한 삶에 기여한다 (비전: 중앙대학교병원과 광명병원의 조화로운 성장을 통하여 대한민국 미래 의료를 선도한다)",
+        "values": [
+          "전문성",
+          "공정성",
+          "변화와 혁신",
+          "소통과 화합",
+          "공감과 배려"
+        ],
+        "issues": [
+          "[2026] 개원 5년 차 맞아 제6기 상급종합병원 신규 지정 도전 및 전공의 수련병원 체계 안착",
+          "[2026] 부정맥센터 연간 시술 1,000건·누적 2,000례 조기 달성 및 의료 AI 보건의료인 직무교육 보건복지부 장관상 수상"
+        ]
       }
     },
     "서울대학교병원": {
@@ -2824,7 +3133,12 @@
         "CT": [
           "지멘스 NAEOTOM Alpha (광자계수 CT)"
         ],
-        "MRI": [],
+        "MRI": [
+          "GE SIGNA Premier",
+          "Siemens MAGNETOM Vida",
+          "Siemens MAGNETOM Skyra",
+          "Philips Ingenia 3.0T"
+        ],
         "RT": [
           "뷰레이 MRIdian (MR-Linac, 국내 최초 도입)",
           "배리안 TrueBeam STx",
@@ -2922,7 +3236,9 @@
         "CT": [
           "GE Revolution CT"
         ],
-        "MRI": [],
+        "MRI": [
+          "GE SIGNA Architect 3.0T"
+        ],
         "RT": [
           "배리안 RapidArc",
           "아큐레이 CyberKnife"
@@ -3010,7 +3326,11 @@
         "CT": [
           "Philips Spectral CT 7500"
         ],
-        "MRI": [],
+        "MRI": [
+          "Philips Ingenia Elition 3.0T",
+          "Philips Ingenia CX 3.0T",
+          "Philips Achieva 3.0T TX"
+        ],
         "RT": [
           "Varian HyperArc-TrueBeam STx"
         ],
@@ -3222,8 +3542,41 @@
       "group_policy": "이화의료원(이대목동·이대서울) 통합 공개채용 진행, 동일 기간 내 두 병원 간 및 타 공고 중복지원 불가",
       "infra": {
         "dorm": null,
-        "pension": "사학연금 (본인부담금 100% 병원 대납)",
+        "pension": "사학연금 (본인부담금 병원 지원·대납 복지 언급 — 상세 비율·대상은 입사 시 확인)",
         "perk": "직원 주차 월 3만 원, 3교대·시간외 수당 우수(콜당직 수당은 사학 대납 복지로 보완)"
+      },
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Force"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Vida",
+          "Siemens MAGNETOM Cima.X",
+          "GE SIGNA Premier"
+        ],
+        "RT": [
+          "Varian TrueBeam STx"
+        ],
+        "NM": [
+          "Siemens Biograph Vision Quadra"
+        ],
+        "Angio": [
+          "Philips Azurion 7B20/15 Biplane",
+          "Philips Azurion 7M20 FlexArm"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "사랑의 기독교 정신으로 인류를 질병으로부터 보호하고 구한다 (비전: 무한 가치를 창출하는 상생의 헬스케어 시스템 / 공감과 화합을 바탕으로 이화 가족이 행복한 병원)",
+        "values": [
+          "섬김과 나눔",
+          "공감",
+          "화합"
+        ],
+        "issues": [
+          "[2026] 개원 7주년 맞아 중증도 지표 만점 수준 달성하며 제6기 상급종합병원 신규 진입 총력전",
+          "[2026] 정형외과 마코 숄더(Mako Shoulder) 활용 국내 최초 역행성 어깨 인공관절 로봇수술 성공"
+        ]
       }
     },
     "고려대학교 안암병원": {
@@ -3365,6 +3718,39 @@
         "dorm": null,
         "pension": null,
         "perk": "직원 주차 4시간만 지원(초과 자부담), 온콜 출근 시 3시간 추가시간·교통비 및 00시 초과 시 수면대휴(반휴) 지급"
+      },
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Definition Flash"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Skyra",
+          "Siemens MAGNETOM Vida"
+        ],
+        "RT": [
+          "Varian TrueBeam"
+        ],
+        "NM": [
+          "Siemens Symbia Evo Excel"
+        ],
+        "Angio": [
+          "Siemens Artis zee biplane"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "치유자로서의 예수 그리스도를 우리 안에 체현하여 질병으로 고통받는 사람들을 보살핀다 (비전: 가톨릭 영성 구현의 대표병원)",
+        "values": [
+          "생명존중과 의료선교",
+          "환자우선의 전인치료",
+          "윤리에 기초한 창의적인 연구",
+          "성숙하고 역량 있는 전문인력 양성",
+          "상호신뢰와 윤리경영"
+        ],
+        "issues": [
+          "[2026] 개원 90주년 맞아 '영성과 혁신으로 여는 미래' 경영방침 선포 및 림프종센터·안과병원·뇌건강센터 중점 육성",
+          "[2026] 림프종센터 중심 국내 최초 첨단재생의료 치료 본격 시행"
+        ]
       }
     },
     "순천향대학교 서울병원": {
@@ -3430,7 +3816,44 @@
         "test": "온라인 인성검사",
         "essay": "순천향대 공통 5문항 (각 100~600자: 창의성·진취성·고객지향성·협조성·신뢰성)"
       },
-      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지"
+      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지",
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Force"
+        ],
+        "MRI": [
+          "Siemens MAGNETOM Skyra",
+          "Siemens MAGNETOM Vida"
+        ],
+        "RT": [
+          "Accuray CyberKnife M6",
+          "Elekta Infinity"
+        ],
+        "NM": [
+          "Siemens Biograph mCT 128"
+        ],
+        "Angio": [
+          "Siemens ARTIS icono biplane",
+          "Siemens ARTIS Q",
+          "Siemens Artis zee"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "순천향은 인간사랑 정신과 의료의 혁신으로 사회적 책임과 가치를 실현한다 (비전: 환자·직원의 행복한 미래를 꿈꾸고 최상의 진료와 혁신적 연구로 미래의 리더가 되는 병원)",
+        "values": [
+          "Safety(안전)",
+          "Communication(소통)",
+          "Happiness(행복)",
+          "Specialty(전문성)",
+          "Confidence(신뢰)",
+          "Honesty(정직)"
+        ],
+        "issues": [
+          "[2025] 심뇌혈관센터 통합·확장 개소, CAR-T 세포치료 시스템 도입 및 국제병원연맹(IHF) 김광태 박사상 명예상 수상",
+          "[2026] 간호·간병통합서비스 성과평가 전국 1위(S등급), 의료질 평가 11년 연속 1등급 달성 및 AI 상태악화 예측 솔루션 '바이탈케어' 도입"
+        ]
+      }
     },
     "건양대학교병원": {
       "summary": "젊은 직원 비중이 높고 혈관조영실 등 부서 분위기가 밝으며 병원 뒤편 기숙사를 갖추고 있습니다. 다만 신입 세후 월 210만 원 수준으로 대학병원 중 급여 처우가 매우 낮아 대전 거주자나 초기 경력 확보 목적으로 고려되는 편입니다.",
@@ -3576,7 +3999,10 @@
           "Canon Aquilion ONE INSIGHT (TSX-308A)",
           "GE Revolution Apex"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T",
+          "Siemens MAGNETOM Skyra 3.0T"
+        ],
         "RT": [
           "Elekta Gamma Knife Esprit (국내 최초)",
           "Varian TrueBeam STx",
@@ -3692,7 +4118,9 @@
       "beds": 1186,
       "key_equipment": {
         "CT": [
-          "GE OEC 3D (Cone Beam CT)"
+          "Siemens SOMATOM Definition Flash",
+          "Siemens SOMATOM Definition Edge",
+          "GE Revolution CT"
         ],
         "MRI": [
           "GE SIGNA Premier (3.0T)"
@@ -4024,7 +4452,12 @@
         "CT": [
           "필립스 256채널 iCT"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T",
+          "GE SIGNA Premier 3.0T",
+          "Philips Ingenia CX 3.0T",
+          "Philips Achieva 1.5T"
+        ],
         "RT": [
           "배리안 TrueBeam",
           "엘렉타 Gamma Knife Perfexion"
@@ -4130,7 +4563,9 @@
         "CT": [
           "지멘스 SOMATOM Force (듀얼소스 CT)"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Verio 3.0T"
+        ],
         "RT": [
           "아큐레이 TomoTherapy (경기 남부 최초 도입)"
         ],
@@ -4231,7 +4666,38 @@
         "test": "AI역량검사 (서류전형 단계 실시, 필기시험 없음)",
         "essay": "연세의료원 공통 6문항 (200~400자 단문형)"
       },
-      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한"
+      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한",
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Force"
+        ],
+        "MRI": [
+          "GE SIGNA Premier"
+        ],
+        "RT": [
+          "Varian TrueBeam",
+          "Elekta Versa HD"
+        ],
+        "NM": [],
+        "Angio": [
+          "Philips Azurion"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "하나님의 사랑으로 인류를 질병으로부터 자유롭게 한다 (비전: 아시아 중심 병원 / 디지털 혁신·안전과 공감·하나의 세브란스)",
+        "values": [
+          "환자중심과 배려",
+          "상호존중과 협력",
+          "도전과 선도",
+          "정직과 신뢰",
+          "소명의식과 책임감"
+        ],
+        "issues": [
+          "[2026] 용인특례시 중증의료 공백 해소 위해 경기남부권 제6기 상급종합병원 신규 지정 도전",
+          "[2026] 총사업비 약 374억 원 규모 지상 9층 암센터 착공(2028년 2월 준공 목표) 및 약 150병상 입원 병동 확충 추진"
+        ]
+      }
     },
     "중앙보훈병원": {
       "summary": "500병상 이상 대형 공공의료기관으로 필기시험 비중이 매우 높으며 한국사능력검정시험 가점은 1% 수준으로 영향이 작습니다. 영상의학과는 자소서·실무 기반 인성 질문 위주, 방사선종양학과는 비경력자에게도 깊이 있는 전공 이론 질문을 출제합니다.",
@@ -4284,6 +4750,32 @@
         "dorm": null,
         "pension": "국민연금",
         "perk": "대학병원 대비 업무강도 낮은 편, 영상의학과 주말 당직 운영"
+      },
+      "key_equipment": {
+        "CT": [],
+        "MRI": [],
+        "RT": [
+          "Varian TrueBeam STx"
+        ],
+        "NM": [],
+        "Angio": [
+          "Philips Azurion 7B20/15",
+          "Philips Azurion 7M20"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "보훈가족의 건강과 행복한 삶 (비전: 보훈가족·국민과 함께하는 의료·복지서비스 전문기관 / 고객이 행복하고, 국민에게 신뢰받는 최고의 공공의료기관)",
+        "values": [
+          "존경과 예우",
+          "책임과 신뢰",
+          "전문성과 혁신",
+          "소통과 협력"
+        ],
+        "issues": [
+          "[2025] 보건복지부 공공보건의료계획 시행결과 평가 9년 연속 최우수기관 선정",
+          "[2026] AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진"
+        ]
       }
     },
     "고려대학교 구로병원": {
@@ -4730,7 +5222,41 @@
       "tips": [],
       "total_items": 7,
       "latest_date": "2026-11",
-      "beds": 599
+      "beds": 599,
+      "key_equipment": {
+        "CT": [
+          "Siemens SOMATOM Definition Edge"
+        ],
+        "MRI": [
+          "GE SIGNA 1.5T"
+        ],
+        "RT": [
+          "IBA Proteus 235 (양성자치료기)",
+          "Accuray TomoTherapy",
+          "Varian VitalBeam",
+          "Varian Trilogy",
+          "Varian Clinac 21iX"
+        ],
+        "NM": [],
+        "Angio": [],
+        "upcoming": [
+          "IBA Proteus ONE (양성자치료기, 2028년 가동 예정)"
+        ]
+      },
+      "core_values": {
+        "mission": "국민을 암으로부터 보호하고 암 환자의 삶의 질을 향상한다 (비전: 세계 최고의 국립암센터)",
+        "values": [
+          "소명의식",
+          "자긍심",
+          "변화와 혁신",
+          "소통",
+          "솔선수범"
+        ],
+        "issues": [
+          "[2025] 개원 25주년 맞아 면역세포유전자치료제 개발 연구단 출범 및 119병상 통원치료센터 신설",
+          "[2026] 자체 개발 지방산 산화 표적 항암제 췌장암 다기관 임상 2상 진입 및 국내 의료기관 최초 AI 국제표준 인증 획득"
+        ]
+      }
     },
     "한양대학교구리병원": {
       "summary": "면접은 다대다 형식으로 진행되며 환자 개인정보 보호, 환자 확인 절차, 환자안전사고 경험, 사용 장비 등 임상 안전과 실무 중심의 질문을 확인합니다. 기간직 공고는 이메일 접수로 진행되는 경우가 있어 접수 방식과 마감 시간을 꼼꼼히 확인해야 합니다.",
@@ -4824,7 +5350,10 @@
       "latest_date": "2026-12",
       "beds": 867,
       "key_equipment": {
-        "CT": [],
+        "CT": [
+          "Siemens SOMATOM Force",
+          "Siemens SOMATOM Definition Flash"
+        ],
         "MRI": [
           "Siemens MAGNETOM Vida (3.0T, Deep Resolve)"
         ],
@@ -5166,7 +5695,9 @@
       "latest_date": "2026-08",
       "beds": 922,
       "key_equipment": {
-        "CT": [],
+        "CT": [
+          "Siemens SOMATOM Force"
+        ],
         "MRI": [
           "Philips Ingenia (3.0T)"
         ],
@@ -5264,6 +5795,29 @@
         "dorm": null,
         "pension": null,
         "perk": "혈관조영 온콜 출근 시 건당 +10만 원·교통비·추가시간 1시간 지급"
+      },
+      "key_equipment": {
+        "CT": [],
+        "MRI": [],
+        "RT": [],
+        "NM": [],
+        "Angio": [
+          "Philips AlluraClarity"
+        ],
+        "upcoming": []
+      },
+      "core_values": {
+        "mission": "건강하고 행복한 미래 — 우리가 가진 모든 능력을 이용하여 인류가 건강하고 행복한 미래를 누릴 수 있도록 최선을 다한다 (비전: 2030 세계 10대 심장전문병원)",
+        "values": [
+          "Care(케어)",
+          "Collaboration(협력)",
+          "Commitment(헌신)",
+          "Challenge(도전)"
+        ],
+        "issues": [
+          "[2026] 혈관촬영실 5실→7실(40%) 확대 등 심장 진료 인프라 증설 및 57개 이상 기관 참여 '세종심혈관네트워크(SJ-CCN)' 고도화",
+          "[2026] 국민건강보험공단 간호·간병통합서비스 성과평가 환자안전·교육 핵심 6개 부문 전 항목 만점 획득"
+        ]
       }
     },
     "서울특별시 서울의료원": {
@@ -6311,7 +6865,10 @@
         "CT": [
           "지멘스 SOMATOM Force (듀얼소스 CT)"
         ],
-        "MRI": [],
+        "MRI": [
+          "Siemens MAGNETOM Vida 3.0T",
+          "Philips Ingenia Elition"
+        ],
         "RT": [
           "엘렉타 Unity (1.5T MR-Linac, 국내 최초 도입)",
           "엘렉타 Versa HD APEX (아시아 최초 도입)",
@@ -6581,7 +7138,12 @@
       "total_items": 0,
       "latest_date": "2026-12",
       "key_equipment": {
-        "CT": [],
+        "CT": [
+          "Siemens SOMATOM Definition Flash",
+          "Siemens SOMATOM Definition Edge",
+          "GE Revolution HD",
+          "GE LightSpeed VCT"
+        ],
         "MRI": [
           "Siemens MAGNETOM Vida (3.0T)"
         ],
@@ -6669,6 +7231,18 @@
     }
   },
   "general": [
+    {
+      "category": "비임상·특수진로",
+      "title": "비임상·특수 진로 핵심 정리 (한수원·관세청·코라드·삼성메디슨·의료기기)",
+      "date": "2026-12",
+      "points": [
+        "관세청 전문경력관 다군(X-Ray): 방사선학과 졸업(면접일 기준)만으로 경력·면허·토익·RI 없이 서류 통과. 2026년 222명 역대급 선발(80% 인천공항 당비비, 초임 세전 ~4,500만+상여). 1차 영어·사회 + 2차 관세법개론(6개 파트 제외), 면접 우수 우선·보통은 필기순.",
+        "한수원·코라드(원자력 공기업): 전문대(3년제) 관련학과도 RI 없이 지원 가능(단, RI 5점·SRI 10점 가점, 기술직 토익 800 만점·오픽 IH 우대). 한수원은 주 40시간 유연근무·30분 모바일 휴가 등 워라밸 최상, 코라드 RI 주력 직무는 ‘방폐물관리’.",
+        "국민건강보험공단(건강직 6급가)·심평원(심사직 5급): RI 불필요. 건보는 신입 바로 지원(컴활1·한능검1·토익800 + NCS·건보법 법률 본문만), 심평원은 종병 1년 경력 필수(빅분기·공인영어 우대).",
+        "삼성메디슨·글로벌 의료기기(지멘스·필립스·GE): CAS(어플리케이터)는 대학병원 2~3년 경력+영어 스피킹 선호(지멘스 1년차 연차 18개·복지 최강). 신입 직행은 삼성 소노아카데미(월 100만 교육지원), 치과 CBCT(오스템·바텍·레이), 의료기기 RA/QA(RA 2급)·PACS IT(인피니트·테크하임) 추천.",
+        "상세 과목·합격선·실시간 비병원 공고는 상단 [공공·타직종] 탭(29대 분야)에서 바로 확인하세요."
+      ]
+    },
     {
       "category": "면접·자소서",
       "title": "경력·활동 자소서 성과화 및 꼬리질문 유도법",
