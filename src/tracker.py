@@ -25,6 +25,7 @@ from src.adapters import (
     enrich_job_deadline,
     scrape_portal,
 )
+from src.adapters.aggregators import _extract_salary_from_text
 from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
     KST,
@@ -579,6 +580,8 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
             deadline_val = raw.deadline or cached.get("deadline") or ""
             salary_val = raw.salary or cached.get("salary") or ""
             salary_est_val = raw.salary_est or int(cached.get("salary_est") or 0)
+            if not salary_val:
+                salary_val, salary_est_val = _extract_salary_from_text(f"{raw.title} {raw.note} {raw.extra_text}")
             note_val = raw.note
             if not raw.deadline and cached.get("deadline") == "2099-12-31" and "채용시" not in note_val:
                 note_val = f"{note_val} · 채용시 마감".strip(" ·")
@@ -619,9 +622,9 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     )[:80]
     need_gen_enrich = [
         j for j in candidates
-        if not j["closed"] and j["tier"] == "일반종합" and (not j.get("deadline") or (not j.get("salary") and not j.get("_salary_checked")))
+        if not j["closed"] and j["tier"] != "의원·로컬" and (not j.get("deadline") or (not j.get("salary") and not j.get("_salary_checked")))
         and j.get("url")
-    ][:20]
+    ][:60]
     # Also run liveness verification on previously-cached ongoing postings (catches deleted/closed clinic links!)
     need_liveness = [
         j for j in candidates
@@ -953,6 +956,8 @@ def _run_scan_locked(
             deadline_val = raw.deadline or cached.get("deadline") or ""
             salary_val = raw.salary or cached.get("salary") or ""
             salary_est_val = raw.salary_est or int(cached.get("salary_est") or 0)
+            if not salary_val:
+                salary_val, salary_est_val = _extract_salary_from_text(f"{raw.title} {raw.note} {raw.extra_text}")
             note_val = raw.note
             if not raw.deadline and cached.get("deadline") == "2099-12-31" and "채용시" not in note_val:
                 note_val = f"{note_val} · 채용시 마감".strip(" ·")
@@ -1003,9 +1008,9 @@ def _run_scan_locked(
         )[:80]
         need_gen_sal = [
             j for j in candidates
-            if not j["closed"] and j["tier"] == "일반종합" and not j.get("salary")
+            if not j["closed"] and j["tier"] != "의원·로컬" and not j.get("salary")
             and not j.get("_salary_checked") and j.get("url") and j not in need_dl
-        ][:20]
+        ][:60]
         need_sal.extend(need_gen_sal)
 
         need_liveness = [

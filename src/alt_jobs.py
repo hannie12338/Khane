@@ -14,7 +14,7 @@ import re
 import urllib.parse
 from typing import Any, Dict, List, Tuple
 
-from .adapters.aggregators import _extract_region
+from .adapters.aggregators import _extract_region, _extract_salary_from_text, enrich_job_deadline
 from .adapters.common import _clean_text, _is_closed_text
 from .classifier import days_left, extract_date_range, kst_today, make_job_id, parse_date_str
 from .http_client import fetch
@@ -142,6 +142,7 @@ def _scrape_gojobs() -> List[Dict[str, Any]]:
                 f"https://www.gojobs.go.kr/apmView.do"
                 f"?empmnsn={empmnsn}&wdcode={wdcode}&menuNo=401&mngrMenuYn=N&selMenuNo=400"
             )
+            sal_lbl, sal_est = _extract_salary_from_text(f"{title} {row_text}")
             out.append({
                 "id": make_job_id("alt_gojobs", title, detail_url),
                 "org": org,
@@ -152,6 +153,8 @@ def _scrape_gojobs() -> List[Dict[str, Any]]:
                 "region": _extract_region(f"{org} {title}"),
                 "category": _classify_alt_cat(org, title, "나라일터"),
                 "source": "나라일터",
+                "salary": sal_lbl,
+                "salary_est": sal_est,
                 "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자|취급감독", title, re.I) else "",
             })
     return out
@@ -222,6 +225,7 @@ def _scrape_alio_alt() -> List[Dict[str, Any]]:
 
             seen_idx.add(idx)
             detail_url = f"https://job.alio.go.kr/recruitview.do?idx={idx}"
+            sal_lbl, sal_est = _extract_salary_from_text(f"{title} {' '.join(tds)}")
             out.append({
                 "id": make_job_id("alt_alio", title, detail_url),
                 "org": org,
@@ -232,6 +236,8 @@ def _scrape_alio_alt() -> List[Dict[str, Any]]:
                 "region": _extract_region(f"{org} {title}"),
                 "category": _classify_alt_cat(org, title, "잡알리오"),
                 "source": "잡알리오",
+                "salary": sal_lbl,
+                "salary_est": sal_est,
                 "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리|취급감독|원자력", f"{org} {title}", re.I) else "",
             })
     return out
@@ -305,6 +311,7 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
 
             seen_gi.add(gi_id)
             clean_url = f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gi_id}"
+            sal_lbl, sal_est = _extract_salary_from_text(f"{title} {ctx_clean[:500]}")
             out.append({
                 "id": make_job_id("alt_jk", title, clean_url),
                 "org": org,
@@ -315,6 +322,8 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
                 "region": _extract_region(ctx_clean[:400]),
                 "category": _classify_alt_cat(org, title, "잡코리아"),
                 "source": "잡코리아",
+                "salary": sal_lbl,
+                "salary_est": sal_est,
                 "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자", title, re.I) else "",
             })
     return out
@@ -381,6 +390,7 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
 
             seen_rec.add(rec_idx)
             clean_url = f"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx={rec_idx}"
+            sal_lbl, sal_est = _extract_salary_from_text(f"{title} {loc_txt}")
             out.append({
                 "id": make_job_id("alt_sr", title, clean_url),
                 "org": org,
@@ -391,6 +401,8 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
                 "region": _extract_region(loc_txt or joined),
                 "category": _classify_alt_cat(org, title, "사람인"),
                 "source": "사람인",
+                "salary": sal_lbl,
+                "salary_est": sal_est,
                 "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자", title, re.I) else "",
             })
     return out
@@ -414,6 +426,9 @@ def _dedup_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             if not prev.get("deadline") and j.get("deadline"):
                 prev["deadline"] = j["deadline"]
                 prev["days_left"] = j.get("days_left")
+            if not prev.get("salary") and j.get("salary"):
+                prev["salary"] = j["salary"]
+                prev["salary_est"] = j.get("salary_est", 0)
     cat_order = {"공무원·국가기관": 0, "공기업·공공기관": 1, "의료기기·CAS/FSE": 2, "의료AI·CRO": 3, "검사·비파괴·안전": 4}
     res = list(by_key.values())
     res.sort(key=lambda x: (
@@ -425,8 +440,37 @@ def _dedup_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return res
 
 
+def _enrich_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Parallel detail-page enrichment to extract salary & deadline for alt-career postings."""
+    targets = [j for j in jobs if j.get("url") and (not j.get("salary") or not j.get("deadline"))][:45]
+    if not targets:
+        return jobs
+    today_iso = kst_today().isoformat()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+        futs = {ex.submit(enrich_job_deadline, j["url"]): j for j in targets}
+        for f in concurrent.futures.as_completed(futs):
+            j = futs[f]
+            try:
+                dl, _hint, is_cl, sal_lbl, sal_est = f.result()
+            except Exception:
+                continue
+            if is_cl:
+                j["_closed"] = True
+                continue
+            if dl and not j.get("deadline"):
+                j["deadline"] = dl
+                j["days_left"] = days_left(dl)
+            if sal_lbl and not j.get("salary"):
+                j["salary"] = sal_lbl
+                j["salary_est"] = sal_est
+    return [
+        j for j in jobs
+        if not j.get("_closed") and not (j.get("deadline") and j["deadline"] < today_iso)
+    ]
+
+
 def scrape_all_alt_jobs() -> List[Dict[str, Any]]:
-    """Run all 4 alt-career scrapers in parallel (fail-safe: never raises)."""
+    """Run all 4 alt-career scrapers in parallel + enrich salaries/deadlines (fail-safe: never raises)."""
     fns = (_scrape_gojobs, _scrape_alio_alt, _scrape_jobkorea_alt, _scrape_saramin_alt)
     all_jobs: List[Dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
@@ -436,7 +480,8 @@ def scrape_all_alt_jobs() -> List[Dict[str, Any]]:
                 all_jobs.extend(f.result())
             except Exception:
                 continue
-    return _dedup_alt_jobs(all_jobs)
+    deduped = _dedup_alt_jobs(all_jobs)
+    return _enrich_alt_jobs(deduped)
 
 
 if __name__ == "__main__":

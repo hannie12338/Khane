@@ -690,10 +690,47 @@
   .alt-job-main{flex:1 1 320px;min-width:0}
   .alt-job-org{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
   .alt-job-title{font-size:14px;font-weight:650;color:var(--ink);line-height:1.38}
+  .alt-dir{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow-card);
+  }
+  .alt-dir-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .alt-dir-head h3{margin:0;font-size:14px;font-weight:750;color:var(--ink)}
+  .alt-dir-rows{display:flex;flex-direction:column;gap:8px}
+  .alt-dir-row{display:flex;align-items:flex-start;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+  .alt-dir-row:first-child{border-top:none;padding-top:0}
+  .alt-dir-cat{flex:0 0 132px;font-size:12px;font-weight:750;color:var(--muted);padding-top:4px}
+  .alt-dir-pills{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+  .alt-dir-pill{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line-strong);background:var(--surface-subtle);color:var(--ink);
+    font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .12s;
+  }
+  .alt-dir-pill:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .alt-dir-pill.ri-req{border-style:dashed;color:var(--muted)}
+  .alt-dir-pill .d{width:6px;height:6px;border-radius:50%;flex:none}
+  .alt-dir-pill .d.none{background:var(--ok)}
+  .alt-dir-pill .d.opt{background:var(--amber)}
+  .alt-dir-pill .d.req{background:var(--warn)}
+  .alt-sec-head{
+    display:flex;align-items:center;gap:8px;margin:18px 0 10px;padding-bottom:6px;
+    border-bottom:1.5px solid var(--line-strong);
+  }
+  .alt-sec-head:first-child{margin-top:4px}
+  .alt-sec-head h3{margin:0;font-size:14.5px;font-weight:750;color:var(--ink)}
+  .insider-callout{
+    background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.28);
+    border-radius:var(--r-md);padding:11px 13px;
+  }
+  .insider-callout ul{margin:0;padding-left:17px;font-size:12.8px;color:var(--ink);line-height:1.6}
+  .insider-callout li{margin-bottom:5px}
+  .insider-callout li:last-child{margin-bottom:0}
   .alt-job-right{display:flex;align-items:center;gap:10px;flex:none}
 
   [hidden]{display:none !important}
   @media (max-width:780px){
+    .alt-dir-row{flex-direction:column;gap:5px}
+    .alt-dir-cat{flex:none;padding-top:0}
     .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
     .alt-grid{grid-template-columns:1fr}
     .brand-sub,.tg-desc{display:none}
@@ -739,9 +776,9 @@
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
-      <button type="button" role="tab" id="tAlt" aria-selected="false">공공·타직종 <span class="badge" id="bAlt">0</span></button>
       <button type="button" role="tab" id="tHosp" aria-selected="false">병원 현황 <span class="badge" id="bHosp">0</span></button>
       <button type="button" role="tab" id="tIntel" aria-selected="false">병원 인텔 <span class="badge" id="bIntel">0</span></button>
+      <button type="button" role="tab" id="tAlt" aria-selected="false">공공·타직종 <span class="badge" id="bAlt">0</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
     </div>
@@ -858,6 +895,7 @@
 
     <!-- SUB-PANE A: CAREER ENCYCLOPEDIA -->
     <div id="altGuidePane">
+      <div class="alt-dir" id="altDirMap"></div>
       <div class="alt-strat-grid" id="altStratGrid"></div>
       <div class="chips" id="altCatChips"></div>
       <div class="controls">
@@ -868,7 +906,7 @@
         <label class="chk-inline"><input type="checkbox" id="aRiOnly"> RI 불필요만 보기</label>
         <label class="chk-inline"><input type="checkbox" id="aFreshOnly"> 신입·무경력 가능만</label>
       </div>
-      <div class="alt-grid" id="altTrackGrid"></div>
+      <div id="altTrackGrid"></div>
       <div class="empty" id="emptyAltTracks" hidden>조건에 맞는 진출 분야가 없습니다.</div>
     </div>
 
@@ -1609,9 +1647,9 @@ function drawDeptChips(){
   const items = [["","전체",baseJobs.length], ...ALL_DEPTS.map(d => [d, d, cnt[d]||0])];
   const starBtn = `<button type="button" class="chip star-chip" data-star="1" aria-pressed="${STAR_ONLY}">★ 관심·지원<span class="n">${starCnt}</span></button>`;
   const clinicBtn = `<button type="button" class="chip clinic-chip" data-clinic="1" aria-pressed="${isClinicView}">의원·로컬 시세<span class="n">${clinicOpen.length}</span></button>`;
-  $("deptChips").innerHTML = starBtn + clinicBtn + items.map(([v,l,n]) =>
+  $("deptChips").innerHTML = starBtn + items.map(([v,l,n]) =>
     `<button type="button" class="chip" data-d="${v}" aria-pressed="${!STAR_ONLY && DEPT===v}">${l}<span class="n">${n}</span></button>`
-  ).join("");
+  ).join("") + clinicBtn;
   $("deptChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     if (b.dataset.star){
       STAR_ONLY = !STAR_ONLY;
@@ -2216,6 +2254,14 @@ function openAltDetail(trackId){
       <h4>실전 준비 팁</h4>
       <ul>${(t.prep_tips || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     </div>
+
+    ${(t.insider_notes && t.insider_notes.length) ? `
+    <div class="alt-detail-sec">
+      <h4>채팅방 현직자 리얼 후기 (${t.insider_notes.length})</h4>
+      <div class="insider-callout">
+        <ul>${t.insider_notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+    </div>` : ""}
   `;
 
   $("sheetFootNote").textContent = "2025~2026 공식 공고 기준 · 지원 전 최신 공고문 확인";
@@ -2236,6 +2282,27 @@ function renderAltTab(){
   $("altJobsPane").hidden = ALT_MODE !== "jobs";
   $("altPortalsPane").hidden = ALT_MODE !== "portals";
 
+  // 0. Full At-a-Glance Directory Map (no searching needed!)
+  const cats = ALT_DATA.categories || [];
+  const dirRows = cats.filter(c => c.id !== "all").map(c => {
+    const items = tracks.filter(t => t.category === c.id);
+    if (!items.length) return "";
+    const pills = items.map(t => {
+      const dc = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
+      const shortName = t.name.split("(")[0].trim();
+      return `<button type="button" class="alt-dir-pill ${dc === "req" ? "ri-req" : ""}" data-alt-track="${esc(t.id)}" title="${esc(t.name)}"><span class="d ${dc}"></span>${esc(shortName)}</button>`;
+    }).join("");
+    return `<div class="alt-dir-row"><div class="alt-dir-cat">${esc(c.label)} (${items.length})</div><div class="alt-dir-pills">${pills}</div></div>`;
+  }).join("");
+  $("altDirMap").innerHTML = `
+    <div class="alt-dir-head">
+      <h3>방사선사가 갈 수 있는 모든 비병원·타직종 한눈에 보기 (${tracks.length}개 분야)</h3>
+      <span style="font-size:11.5px;color:var(--faint)">● 초록: RI 불필요 · ● 주황: 선택/우대 · ● 빨강: RI 핵심/필수 (클릭 시 상세보기)</span>
+    </div>
+    <div class="alt-dir-rows">${dirRows}</div>
+  `;
+  $("altDirMap").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
+
   // 1. Strategy cards
   const strats = ALT_DATA.strategy_cards || [];
   $("altStratGrid").innerHTML = strats.map(s => `
@@ -2248,8 +2315,7 @@ function renderAltTab(){
     </div>
   `).join("");
 
-  // 2. Category chips & track cards
-  const cats = ALT_DATA.categories || [];
+  // 2. Category chips & grouped track cards
   $("altCatChips").innerHTML = cats.map(c => {
     const cnt = c.id === "all" ? tracks.length : tracks.filter(t => t.category === c.id).length;
     return `<button type="button" class="chip" data-acat="${esc(c.id)}" aria-pressed="${ALT_CAT === c.id}">${esc(c.label)}<span class="n">${cnt}</span></button>`;
@@ -2270,7 +2336,7 @@ function renderAltTab(){
       const hay = [
         t.name, t.category_label, t.tagline, t.salary, t.work_style, t.hiring_season,
         t.cutoff_specs, t.exam_notes,
-        ...(t.eligibility || []), ...(t.process || []), ...(t.prep_tips || []),
+        ...(t.eligibility || []), ...(t.process || []), ...(t.prep_tips || []), ...(t.insider_notes || []),
         ...(t.exam_subjects || []).map(s => `${s.name} ${s.detail}`),
       ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
@@ -2278,14 +2344,15 @@ function renderAltTab(){
     return true;
   });
 
-  $("altTrackGrid").innerHTML = shownTracks.map(t => {
+  const renderCard = t => {
     const riCls = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
     const subjSummary = (t.exam_subjects || []).map(s => s.name).slice(0, 3).join(" · ");
+    const insCnt = (t.insider_notes || []).length;
     return `<div class="acard" data-alt-track="${esc(t.id)}">
       <div class="acard-badges">
         <span class="ri-pill ${riCls}">${esc(t.ri_label)}</span>
         <span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>
-        <span class="icat-tag">${esc(t.category_label)}</span>
+        ${insCnt ? `<span class="intel-pill" style="cursor:pointer">현직후기 ${insCnt}</span>` : ""}
       </div>
       <h3>${esc(t.name)}</h3>
       <p class="acard-tag">${esc(t.tagline)}</p>
@@ -2295,11 +2362,23 @@ function renderAltTab(){
         <div><b>채용시기</b>${esc(t.hiring_season)}</div>
       </div>
       <div class="acard-foot">
-        <span>과목·제외범위·커트라인·전략 상세보기</span>
+        <span>과목·제외범위·커트라인·현직후기 상세보기</span>
         <span>&#8594;</span>
       </div>
     </div>`;
-  }).join("");
+  };
+
+  if (ALT_CAT === "all" && !q){
+    const groupedHtml = cats.filter(c => c.id !== "all").map(c => {
+      const groupItems = shownTracks.filter(t => t.category === c.id);
+      if (!groupItems.length) return "";
+      return `<div class="alt-sec-head"><h3>${esc(c.label)}</h3><span class="badge">${groupItems.length}</span></div>` +
+        `<div class="alt-grid">${groupItems.map(renderCard).join("")}</div>`;
+    }).join("");
+    $("altTrackGrid").innerHTML = groupedHtml;
+  } else {
+    $("altTrackGrid").innerHTML = `<div class="alt-grid">${shownTracks.map(renderCard).join("")}</div>`;
+  }
   $("altTrackGrid").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
   $("emptyAltTracks").hidden = shownTracks.length > 0;
 
@@ -2337,7 +2416,7 @@ function renderAltTab(){
           <span style="color:var(--faint)">· ${esc(j.source)}</span>
           ${j.ri_hint ? `<span class="ri-pill opt">${esc(j.ri_hint)}</span>` : ""}
         </div>
-        <div class="alt-job-title">${esc(j.title)}</div>
+        <div class="alt-job-title">${esc(j.title)} ${j.salary ? `<span class="sal-badge" style="margin-left:6px">${esc(j.salary)}</span>` : ""}</div>
       </div>
       <div class="alt-job-right">
         ${dlBadge}
