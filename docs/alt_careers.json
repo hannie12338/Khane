@@ -1905,5 +1905,171 @@
         "우회 루트: 일진라드 등 발전소 방사선관리 용역사(RI 취득 후 주 5일 약 3,700만)에서 경력 쌓아 SRI·공기업 점프. 최근 한국원자력안전재단·원전해체연구소·KINAC 채용도 증가."
       ]
     }
+  ],
+  "timetable_2027": [
+    {
+      "track_id": "local_medtech_9",
+      "name": "지방직 9급 의료기술직 (공채·경채)",
+      "status": "announced",
+      "status_label": "2027 일정 공개",
+      "schedule": "2월 말 지자체별 공고 · 3.22~3.26 접수 · 6.19(토) 필기",
+      "note": "2027년부터 한국사 한능검(3급↑) 대체·전문과목 25문항 확대 (경기도 등 자체 경채 3~4월 별도 확인)",
+      "months": [
+        2,
+        3,
+        6
+      ],
+      "exam_months": [
+        6
+      ]
+    },
+    {
+      "track_id": "customs_xray",
+      "name": "관세청 전문경력관 다군 (X-Ray 판독)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "1~3월 공고·접수 · 4월 필기 · 5월 면접",
+      "note": "나라일터·관세청 공고 · RI 불필요",
+      "months": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "exam_months": [
+        4
+      ]
+    },
+    {
+      "track_id": "nuclear_big4",
+      "name": "RI 일반면허 국가시험 (KINS)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "1월 말 공고 · 2월 초 접수 · 3월 말~4월 초 필기",
+      "note": "연 1회 시행 · 원자력 공기업 및 안전관리자 지원 핵심 자격",
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "exam_months": [
+        4
+      ]
+    },
+    {
+      "track_id": "military_civil_rad",
+      "name": "군무원 의료기술직 (방사선 9·7급)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "4월 초 공고 · 4월 말 접수 · 7월 초~중순 필기 · 9월 면접",
+      "note": "국방부·육해공군 채용관리 홈페이지 · RI 불필요",
+      "months": [
+        4,
+        7,
+        9
+      ],
+      "exam_months": [
+        7
+      ]
+    },
+    {
+      "track_id": "nhis_health",
+      "name": "국민건강보험공단 (건강직 6급가)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "상반기 2~3월 · 하반기 8~9월 정기 공채 (연 2회)",
+      "note": "NCS 필기 · 체험형 인턴 연초 별도 모집",
+      "months": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "hira_review",
+      "name": "건강보험심사평가원 (심사직·행정직)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "상반기 3~4월 · 하반기 9~10월 (연 1~2회)",
+      "note": "체험형 인턴은 전년 12월~연초 조기 공고 진행",
+      "months": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "comwel_bohun",
+      "name": "근로복지공단 · 한국보훈복지의료공단",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "상반기 3~5월 · 하반기 9~10월 공채 + 산하병원 수시",
+      "note": "잡알리오 및 각 공단 채용포털 공고",
+      "months": [
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "nuclear_big4",
+      "name": "원자력 공기업·출연연 (한수원·KORAD·KINS)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "상반기 3~4월 · 하반기 9~10월 정기 공채",
+      "note": "직무별 RI 필수·우대 요건 확인",
+      "months": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "univ_staff",
+      "name": "대학 교직원 (일반행정·실습조교)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "1~2월(1학기 전) · 7~8월(2학기 전) 집중 공고",
+      "note": "하이브레인넷 및 대학별 공식 채용 게시판",
+      "months": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "corp_inhouse_clinic",
+      "name": "수시·상시 트랙 (식약처·국립병원·대기업 사내·의료기기·AI)",
+      "status": "always",
+      "status_label": "연중 수시",
+      "schedule": "1~12월 결원 발생 시 수시 공고",
+      "note": "나라일터·잡알리오·잡코리아·사람인·대기업 채용포털 상시 확인",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exam_months": []
+    }
   ]
 }

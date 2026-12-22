@@ -723,6 +723,39 @@
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow-card);
   }
+  .alt-tt{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow-card);
+  }
+  .alt-tt-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .alt-tt-head h3{margin:0;font-size:14px;font-weight:750;color:var(--ink)}
+  .alt-tt-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
+  .alt-tt-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .alt-tt-list{display:flex;flex-direction:column}
+  .alt-tt-row{
+    display:grid;grid-template-columns:minmax(220px,1.35fr) minmax(240px,1fr);gap:10px 14px;align-items:center;
+    padding:9px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:6px;transition:background .12s;
+  }
+  .alt-tt-row:first-child{border-top:none;padding-top:4px}
+  .alt-tt-row:hover{background:var(--row-hover)}
+  .alt-tt-info{min-width:0}
+  .alt-tt-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--ink)}
+  .alt-tt-badge{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap}
+  .alt-tt-badge.st-announced{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
+  .alt-tt-badge.st-expected{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+  .alt-tt-badge.st-always{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .alt-tt-sched{font-size:12px;color:var(--ink-2);margin-top:2px;font-weight:600}
+  .alt-tt-note{font-size:11px;color:var(--faint);margin-top:2px;line-height:1.4}
+  .alt-tt-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+  .alt-tt-m{
+    text-align:center;font-size:10px;font-weight:600;padding:4px 0;border-radius:4px;
+    background:var(--surface-2);color:var(--faint);font-variant-numeric:tabular-nums;
+  }
+  .alt-tt-m.on{background:var(--accent-soft);color:var(--accent);font-weight:750}
+  .alt-tt-m.on.st-announced{background:var(--ok-soft);color:var(--ok)}
+  .alt-tt-m.on.st-always{background:var(--surface-subtle);color:var(--muted);border:1px solid var(--line)}
+  .alt-tt-m.exam{background:var(--accent);color:#fff;font-weight:800}
+  .alt-tt-m.exam.st-announced{background:var(--ok);color:#fff}
   .alt-dir-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .alt-dir-head h3{margin:0;font-size:14px;font-weight:750;color:var(--ink)}
   .alt-dir-rows{display:flex;flex-direction:column;gap:8px}
@@ -984,6 +1017,9 @@
     .intel-banner .seg button,#altModeSeg button{flex:1 0 auto;justify-content:center;padding:0 7px;height:30px;font-size:11.5px;gap:3px;white-space:nowrap}
     .alt-dir-row{flex-direction:column;gap:5px}
     .alt-dir-cat{flex:none;padding-top:0}
+    .alt-tt{padding:12px}
+    .alt-tt-row{grid-template-columns:1fr;gap:7px;padding:9px 2px}
+    .alt-tt-m{font-size:9.5px;padding:3px 0}
     .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
     .alt-grid{grid-template-columns:1fr}
     .brand-sub,.tg-desc{display:none}
@@ -1176,6 +1212,7 @@
 
     <!-- SUB-PANE A: CAREER ENCYCLOPEDIA -->
     <div id="altGuidePane">
+      <div class="alt-tt" id="altTimetable"></div>
       <div class="alt-dir" id="altDirMap"></div>
       <div class="alt-strat-grid" id="altStratGrid"></div>
       <div class="chips" id="altCatChips"></div>
@@ -2109,7 +2146,7 @@ function renderIntelTab(){
       }
       return true;
     });
-    list.sort((a,b) => (tierOrder(a.tier) - tierOrder(b.tier)) || ((b.total_items||officialIntelCount(b)) - (a.total_items||officialIntelCount(a))) || ((b.beds||0) - (a.beds||0)));
+    list.sort((a,b) => (tierOrder(a.tier) - tierOrder(b.tier)) || ((b.beds||0) - (a.beds||0)) || a.name.localeCompare(b.name, "ko"));
     $("intelGrid").innerHTML = list.map(h => {
       const tm = tierMeta(h.tier);
       const extraBadges = [];
@@ -2923,6 +2960,50 @@ function renderAltTab(){
   $("altGuidePane").hidden = ALT_MODE !== "guide";
   $("altJobsPane").hidden = ALT_MODE !== "jobs";
   $("altPortalsPane").hidden = ALT_MODE !== "portals";
+
+  // -1. 2027 Public & Alt-Career Expected Timetable
+  const ttEl = $("altTimetable");
+  const ttList = ALT_DATA.timetable_2027 || [];
+  if (ttEl && ttList.length){
+    const months = [1,2,3,4,5,6,7,8,9,10,11,12];
+    const rowsHtml = ttList.map(item => {
+      const mSet = new Set(item.months || []);
+      const eSet = new Set(item.exam_months || []);
+      const st = item.status || "expected";
+      const cells = months.map(m => {
+        const cls = eSet.has(m) ? `alt-tt-m exam st-${st}` : mSet.has(m) ? `alt-tt-m on st-${st}` : "alt-tt-m";
+        return `<span class="${cls}" title="${m}월${eSet.has(m)?" (필기)":mSet.has(m)?" (공고·전형)":""}">${m}</span>`;
+      }).join("");
+      return `<div class="alt-tt-row" data-alt-track="${esc(item.track_id || "")}">
+        <div class="alt-tt-info">
+          <div class="alt-tt-title">
+            <span>${esc(item.name)}</span>
+            <span class="alt-tt-badge st-${esc(st)}">${esc(item.status_label || "")}</span>
+          </div>
+          <div class="alt-tt-sched">${esc(item.schedule || "")}</div>
+          ${item.note ? `<div class="alt-tt-note">${esc(item.note)}</div>` : ""}
+        </div>
+        <div class="alt-tt-months" aria-label="월별 공채·시험 시기">${cells}</div>
+      </div>`;
+    }).join("");
+    ttEl.innerHTML = `
+      <div class="alt-tt-head">
+        <h3>2027 공공·타직종 공채 예상 타임테이블</h3>
+        <div class="alt-tt-legend">
+          <span><i style="background:var(--ok)"></i>2027 일정 공개</span>
+          <span><i style="background:var(--accent)"></i>2026 기준 예상 (진한 칸: 필기)</span>
+          <span><i style="background:var(--muted)"></i>연중 수시</span>
+        </div>
+      </div>
+      <div class="alt-tt-list">${rowsHtml}</div>
+    `;
+    ttEl.hidden = false;
+    ttEl.querySelectorAll("[data-alt-track]").forEach(el => {
+      if (el.dataset.altTrack) el.addEventListener("click", () => openAltDetail(el.dataset.altTrack));
+    });
+  } else if (ttEl) {
+    ttEl.hidden = true;
+  }
 
   // 0. Full At-a-Glance Directory Map (no searching needed!)
   const cats = ALT_DATA.categories || [];
