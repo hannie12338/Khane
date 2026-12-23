@@ -309,6 +309,16 @@
   }
   .chip.star-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
   .chip.clinic-chip[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+  .sheet-mission{margin:0 0 12px;padding-left:10px;border-left:3px solid var(--accent);font-size:13.5px;font-weight:650;line-height:1.55}
+  .sheet-mission span{display:block;font-size:11px;font-weight:750;color:var(--accent)}
+  .eq-acc{border-top:1px solid var(--line);font-size:12.5px}
+  .eq-acc:first-child{border-top:none}
+  .eq-acc summary{display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer;list-style:none;font-weight:750}
+  .eq-acc summary::-webkit-details-marker{display:none}
+  .eq-acc summary b{margin-left:auto;color:var(--ok)}
+  .eq-acc summary::after{content:"▸";width:12px;text-align:center;color:var(--faint)}
+  .eq-acc[open] summary::after{content:"▾"}
+  .eq-acc .eq-vals{padding:0 0 10px}
   .eq-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
   .eq-row:first-child{border-top:none;padding-top:0}
   .eq-lbl{flex:0 0 64px;font-weight:750;color:var(--accent);font-size:11.8px;padding-top:2px}
@@ -2281,34 +2291,7 @@ function officialIntelCount(h){
   return c;
 }
 
-// 트래커가 쌓아 둔 병원별 공고 기록 (자동으로 늘어남)
-let HIST = null, HIST_REQ = false;
-function loadHistory(){
-  if (HIST_REQ) return;
-  HIST_REQ = true;
-  fetch("https://raw.githubusercontent.com/hannie12338/Khane/main/data/history.json")
-    .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d){ HIST = d; if (!$("intelModal").hidden) renderIntelSheet(); } })
-    .catch(() => {});
-}
-
-function historySection(name){
-  if (!HIST) return "";
-  const key = normOrgKey(name);
-  const rows = Object.entries(HIST).filter(([k]) => normOrgKey(k) === key).flatMap(([,v]) => v || []);
-  if (!rows.length) return "";
-  const count = f => Object.entries(rows.reduce((m,r) => { const k = f(r) || "기타"; m[k] = (m[k]||0) + 1; return m; }, {}));
-  const list = (f, byKey) => count(f).sort((a,b) => byKey ? a[0].localeCompare(b[0]) : b[1]-a[1]).map(([k,n]) => `${k} ${n}건`).join(" · ");
-  return `<div class="sheet-sec"><h3 class="sheet-sec-title">채용 패턴 <span style="color:var(--faint);font-weight:500">(트래커가 모은 공고 ${rows.length}건)</span></h3>
-    <div class="exam-box">
-      <div class="exam-box-det"><b>월별:</b> ${esc(list(r => r.month, true))}</div>
-      <div class="exam-box-det" style="margin-top:3px"><b>고용형태:</b> ${esc(list(r => r.type === "채용공고" ? "제목에 표시 없음" : r.type))}</div>
-      <div class="exam-box-det" style="margin-top:3px"><b>부서:</b> ${esc(list(r => r.dept))}</div>
-    </div></div>`;
-}
-
 function renderIntelSheet(){
-  loadHistory();
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
   const h = found.data;
@@ -2321,18 +2304,26 @@ function renderIntelSheet(){
     (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
     (chatCnt > 0 ? `<span style="font-size:12px;color:var(--faint)">최신 ${esc(h.latest_date||"-")}</span>` : "");
 
-  const hasEq = !!(h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length));
-  const hasCv = !!(h.core_values && (h.core_values.mission || (h.core_values.values||[]).length || (h.core_values.issues||[]).length));
+  const EQ_LABELS = [["XR","일반촬영"],["CT","CT"],["MRI","MRI"],["Angio","혈관조영"],["Fluoro","투시"],["CArm","C-arm"],["Mammo","유방촬영"],["US","초음파"],["BMD","골밀도"],["RT","방사선치료"],["NM","핵의학"],["Dental","치과촬영"],["ESWL","쇄석기"]];
+  const ke = h.key_equipment || {};
+  const cv = h.core_values || {};
+  const upcoming = ke.upcoming || [];
+  const issues = cv.issues || [];
+  const hasEq = EQ_LABELS.some(([k]) => (ke[k]||[]).length);
+  const hasCv = !!(cv.values||[]).length;
   const hasAm = !!(h.apply_meta || h.group_policy);
   const hasInf = showChat && !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
   const webChips = [];
-  if (hasEq) webChips.push(["_eq", "보유장비", ["XR","CT","MRI","Angio","Fluoro","CArm","Mammo","US","BMD","RT","NM","Dental","ESWL","upcoming"].reduce((s,k)=>s+(h.key_equipment[k]?.length||0),0)]);
-  if (hasCv) webChips.push(["_cv", "핵심가치·이슈", (h.core_values.issues||[]).length || 1]);
+  if (hasEq) webChips.push(["_eq", "보유장비", EQ_LABELS.reduce((s,[k])=>s+(ke[k]?.length||0),0)]);
+  if (hasCv) webChips.push(["_cv", "핵심가치", cv.values.length]);
+  if (issues.length) webChips.push(["_is", "주요 이슈", issues.length]);
+  if (upcoming.length) webChips.push(["_up", "도입예정", upcoming.length]);
   if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
-  let html = (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
+  let html = (cv.mission && !SHEET_CAT) ? `<div class="sheet-mission"><span>미션·비전</span>${esc(cv.mission)}</div>` : "";
+  html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   else if (h.desc) html += `<div class="sheet-sum">${esc(h.desc)}</div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
@@ -2348,34 +2339,25 @@ function renderIntelSheet(){
       <div class="exam-box">${h.public_stats.rows.map(([l,v]) => `<div class="exam-box-det" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="color:var(--faint);flex:none">${esc(l)}</span><b style="text-align:right">${esc(v)}</b></div>`).join("")}
       <div class="exam-box-det" style="margin-top:6px;color:var(--faint)">${esc(h.public_stats.src)}</div></div></div>`;
   }
-  if (!SHEET_CAT) html += historySection(found.name);
 
   // Official Web & Infra Structured Blocks
   if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){
-    const eqLabels = [["XR","일반촬영"],["CT","CT"],["MRI","MRI"],["Angio","혈관조영"],["Fluoro","투시"],["CArm","C-arm"],["Mammo","유방촬영"],["US","초음파"],["BMD","골밀도"],["RT","방사선치료"],["NM","핵의학"],["Dental","치과촬영"],["ESWL","쇄석기"],["upcoming","도입예정"]];
     const ec = h.equipment_counts || {};
-    const ecParts = eqLabels.map(([k,l]) => [k, k === "NM" ? "PET·핵의학" : l])
-      .filter(([k]) => ec[k] > 0).map(([k,l]) => `${l} ${ec[k]}대`);
-    const ecBanner = ecParts.length
-      ? `<div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--ok)">보유 규모: ${esc(ecParts.join(" · "))}</div>`
-      : "";
-    const eqRow = ([k,lbl]) => {
-      const arr = h.key_equipment[k] || [];
+    const eqRows = EQ_LABELS.map(([k,lbl]) => {
+      const arr = ke[k] || [];
       if (!arr.length) return "";
-      return `<div class="eq-row"><div class="eq-lbl">${lbl}</div><div class="eq-vals">${arr.map(x => `<span class="eq-chip ${k==="upcoming"?"up":""}">${esc(x)}</span>`).join("")}</div></div>`;
-    };
-    const eqRows = eqLabels.map(eqRow).join("");
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 장비 <span style="color:var(--faint);font-weight:500">(방사선 관련 · 공공 의료장비 현황)</span></h3><div class="exam-box">${ecBanner}${eqRows}</div></div>`;
+      return `<details class="eq-acc"${k==="XR"?" open":""}><summary>${lbl}<b>${ec[k] > 0 ? ec[k] + "대" : ""}</b></summary><div class="eq-vals">${arr.map(x => `<span class="eq-chip">${esc(x)}</span>`).join("")}</div></details>`;
+    }).join("");
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 장비 <span style="color:var(--faint);font-weight:500">(누르면 모델 보기)</span></h3><div class="exam-box">${eqRows}</div></div>`;
   }
   if (hasCv && (!SHEET_CAT || SHEET_CAT === "_cv")){
-    const cv = h.core_values;
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">핵심가치 · 2025~2026 주요 이슈 <span style="color:var(--faint);font-weight:500">(자소서·면접용)</span></h3>
-      <div class="exam-box">
-        ${cv.mission ? `<div class="exam-box-det"><b>미션·비전:</b> ${esc(cv.mission)}</div>` : ""}
-        ${(cv.values||[]).length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px">${cv.values.map(v => `<span class="cv-val-chip">${esc(v)}</span>`).join("")}</div>` : ""}
-        ${(cv.issues||[]).length ? `<ul style="margin:8px 0 0;padding-left:17px;font-size:12.5px;color:var(--ink-2);line-height:1.55">${cv.issues.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      </div></div>`;
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">핵심가치 <span style="color:var(--faint);font-weight:500">(자소서·면접용)</span></h3>
+      <div class="exam-box"><div style="display:flex;flex-wrap:wrap;gap:5px">${cv.values.map(v => `<span class="cv-val-chip">${esc(v)}</span>`).join("")}</div></div></div>`;
   }
+  const listSec = (title, items) => `<div class="sheet-sec"><h3 class="sheet-sec-title">${title}</h3>
+      <div class="exam-box"><ul style="margin:0;padding-left:17px;font-size:12.5px;color:var(--ink-2);line-height:1.55">${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
+  if (issues.length && (!SHEET_CAT || SHEET_CAT === "_is")) html += listSec("주요 이슈", issues);
+  if (upcoming.length && (!SHEET_CAT || SHEET_CAT === "_up")) html += listSec("도입예정", upcoming);
   if (hasAm && (!SHEET_CAT || SHEET_CAT === "_am")){
     const am = h.apply_meta || {};
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">지원 요건 · 자소서 · 중복지원 규정</h3>
