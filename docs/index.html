@@ -2645,8 +2645,10 @@ function renderJobs(){
     return a.org.localeCompare(b.org, "ko");
   });
 
-  const mainList = list.filter(j => isBookmarked(getBookmark(j.id)) || !isOngoing(j));
-  const ongoingList = list.filter(j => !isBookmarked(getBookmark(j.id)) && isOngoing(j));
+  // 제목에 '상시공고'라고 적힌 글은 마감일이 있어도 상시 쪽에 둔다 (마감일 표시는 유지)
+  const isRolling = j => isOngoing(j) || /상시\s*(?:공고|채용|모집)/.test(j.field || "");
+  const mainList = list.filter(j => isBookmarked(getBookmark(j.id)) || !isRolling(j));
+  const ongoingList = list.filter(j => !isBookmarked(getBookmark(j.id)) && isRolling(j));
   const grouped = sort === "tier";
   const jobById = {};
 
