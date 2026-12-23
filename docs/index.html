@@ -2327,6 +2327,11 @@ function renderIntelSheet(){
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
+  if (h.pay && !SHEET_CAT){
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">신입 초임</h3>
+      <div class="exam-box"><div class="exam-box-det"><b>${esc(h.pay.text)}</b></div>
+      <div class="exam-box-det" style="margin-top:4px;color:var(--faint)">${esc(h.pay.src)}</div></div></div>`;
+  }
   if (!SHEET_CAT) html += historySection(found.name);
 
   // Official Web & Infra Structured Blocks
