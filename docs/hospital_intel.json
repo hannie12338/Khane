@@ -491,6 +491,12 @@
           "공감"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/fc8df08e4017.webp",
+        "page": "https://mjh.or.kr/main/main.do",
+        "credit": "명지병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "부산대학교병원": {
@@ -868,7 +874,13 @@
         "test": null,
         "essay": null
       },
-      "group_policy": "서울아산병원과 별도 독립 채용 진행으로 신규 공채 시 원칙적 중복지원 가능 (동일 병원 내 타 공고 중복지원 여부 및 면접일정 중복 확인 필요)"
+      "group_policy": "서울아산병원과 별도 독립 채용 진행으로 신규 공채 시 원칙적 중복지원 가능 (동일 병원 내 타 공고 중복지원 여부 및 면접일정 중복 확인 필요)",
+      "photo": {
+        "url": "photos/48c53317e027.webp",
+        "page": "https://www.asanfoundation.or.kr/af/bsns.medical.amc1.sp",
+        "credit": "강릉아산병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "가천대 길병원": {
       "tier": "상급종합",
@@ -1319,7 +1331,13 @@
         "test": "AI역량검사·전공필기 없음, 면접 후 온라인 인성검사 실시",
         "essay": "총 5문항 (각 최대 600자): 1) 성장과정, 2) 가치관·성격 장단점, 3) 지원동기·각오, 4) 업무상 강점, 5) 채용 인지 경로"
       },
-      "group_policy": "성광의료재단 차병원그룹(분당·강남·일산·구미) 동일 시즌 내 복수 병원 중복지원 원칙적 불가 (적발 시 불합격 등 불이익)"
+      "group_policy": "성광의료재단 차병원그룹(분당·강남·일산·구미) 동일 시즌 내 복수 병원 중복지원 원칙적 불가 (적발 시 불합격 등 불이익)",
+      "photo": {
+        "url": "photos/bfc2dd1faf67.webp",
+        "page": "https://bundang.m.chamc.co.kr:455/introduce/hospital/info.cha",
+        "credit": "분당차병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "가톨릭대학교 인천성모병원": {
       "tier": "상급종합",
@@ -1442,10 +1460,10 @@
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
       },
       "photo": {
-        "url": "photos/af2e3a812263.webp",
-        "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90.jpg",
-        "credit": "Kth696586",
-        "license": "CC BY-SA 4.0"
+        "url": "photos/844132d9ddcf.webp",
+        "page": "https://www.nhimc.or.kr/conts/104002001000000.do",
+        "credit": "국민건강보험 일산병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "울산대학교병원": {
@@ -1740,7 +1758,13 @@
         "test": "온라인 AI역량검사 필수 응시 (미응시·미완료 시 자동 불합격), 필기시험 없음",
         "essay": "총 5문항 (각 100~800자): 1) 전공·임상실습 기억에 남는 경험과 성장, 2) 직무 전문성 학습·노력, 3) 임상실습 난관 분석·해결 경험, 4) 임상현장 중요 가치와 사례, 5) 입사 후 목표와 구체적 계획"
       },
-      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)",
+      "photo": {
+        "url": "photos/7760534414e1.webp",
+        "page": "https://www.dcmc.co.kr/",
+        "credit": "대구가톨릭대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "칠곡경북대학교병원": {
       "tier": "상급종합",
@@ -1797,7 +1821,13 @@
         "test": "전공 필기시험 실시 (방사선학·의료법규 및 NCS, 공고별 확인)",
         "essay": null
       },
-      "group_policy": "경북대학교병원 본원과 통합 선발 또는 동일 직종 중복지원 금지"
+      "group_policy": "경북대학교병원 본원과 통합 선발 또는 동일 직종 중복지원 금지",
+      "photo": {
+        "url": "photos/f706ef0c2e79.webp",
+        "page": "https://www.knuch.kr:442/content/04info/01_01.asp?proc_type=view&b_num=5246",
+        "credit": "칠곡경북대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "순천향대학교 천안병원": {
       "tier": "2차대학",
@@ -1987,7 +2017,13 @@
         "test": "GSAT (삼성직무적성검사) 실시, 별도 AI역검 없음",
         "essay": "총 3문항 (Byte 기준, 공백 포함): 1) 지원동기 및 입사 후 목표(1,000 Byte), 2) 직무수행 역량·학업 및 실무 경험(1,500 Byte), 3) 타인과 협력하여 공동 목표 달성 경험(1,500 Byte)"
       },
-      "group_policy": "강북삼성병원·삼성창원병원과 법인 및 운영 주체가 독립되어 원칙적 중복지원 가능 (단, GSAT·면접 일정 중복 및 수도권 동시면접제 유의)"
+      "group_policy": "강북삼성병원·삼성창원병원과 법인 및 운영 주체가 독립되어 원칙적 중복지원 가능 (단, GSAT·면접 일정 중복 및 수도권 동시면접제 유의)",
+      "photo": {
+        "url": "photos/fe7561a068a0.webp",
+        "page": "http://samsunghospital.com/m/info/contentsView.do?VIEW_CODE=INTRO",
+        "credit": "삼성서울병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "서울아산병원": {
       "tier": "상급종합",
@@ -2265,7 +2301,13 @@
         "test": "AI역량검사 (서류 합격자 대상 필수 응시, 필기시험 없음)",
         "essay": "중앙대의료원 공통 계열 (성장과정·지원동기, 장단점, 소통·협업, 직무태도)"
       },
-      "group_policy": "동일 기간 내 중앙대학교의료원 서류 접수 중인 타 공고(서울병원-광명병원 간) 중복지원 엄격 불가"
+      "group_policy": "동일 기간 내 중앙대학교의료원 서류 접수 중인 타 공고(서울병원-광명병원 간) 중복지원 엄격 불가",
+      "photo": {
+        "url": "photos/2a861d4adbef.webp",
+        "page": "https://gh.cauhs.or.kr/home/conts/103005003000000.do",
+        "credit": "중앙대학교광명병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "서울대학교병원": {
       "tier": "상급종합",
@@ -2460,7 +2502,13 @@
         "test": "필기시험 별도 진행 · 인턴 1년 후 평가로 정규직 전환",
         "essay": "3문항: 1) 지원동기·입사 후 목표, 2) 직무 핵심역량과 이를 위한 노력, 3) 강점이 성과로 이어진 경험·약점 개선 사례"
       },
-      "group_policy": "모든 부문 중복지원 불가 (2026 하반기 공고)"
+      "group_policy": "모든 부문 중복지원 불가 (2026 하반기 공고)",
+      "photo": {
+        "url": "photos/2f7ad520b21c.webp",
+        "page": "https://www.wkuh.org/main/contents.do?proc_type=view&a_num=82749213&b_num=60800",
+        "credit": "원광대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "인제대학교 부산백병원": {
       "tier": "상급종합",
@@ -2576,7 +2624,13 @@
         "test": "온라인 종합인적성검사 + AI면접(뷰인터 등) 필수 병행",
         "essay": "총 5문항 (각 최대 500자): 1) 성장과정, 2) 성격(장단점), 3) 생활신조, 4) 지원동기 및 포부, 5) 특기사항"
       },
-      "group_policy": "이화의료원(이대목동·이대서울) 통합 공개채용 진행, 동일 기간 내 두 병원 간 및 타 공고 중복지원 불가"
+      "group_policy": "이화의료원(이대목동·이대서울) 통합 공개채용 진행, 동일 기간 내 두 병원 간 및 타 공고 중복지원 불가",
+      "photo": {
+        "url": "photos/98667fd7337d.webp",
+        "page": "https://part.eumc.ac.kr/dept/robot/bbs/photoList.do?menuId=004015",
+        "credit": "이대서울병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "고려대학교 안암병원": {
       "tier": "상급종합",
@@ -2756,7 +2810,13 @@
         "test": "온라인 인성검사",
         "essay": "순천향대 공통 5문항 (각 100~600자: 창의성·진취성·고객지향성·협조성·신뢰성)"
       },
-      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지"
+      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지",
+      "photo": {
+        "url": "photos/91e9f9fe50f7.webp",
+        "page": "https://www.schmc.ac.kr/seoul/selectBbsNttView.do?key=426&bbsNo=123&nttNo=281402",
+        "credit": "순천향대학교 서울병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "건양대학교병원": {
       "tier": "상급종합",
@@ -2939,6 +2999,12 @@
       "pay": {
         "text": "약 4,213만원 (2026 예산) · 2025 결산 4,008만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "photos/de7c29a43f40.webp",
+        "page": "https://www.jbuh.co.kr/main/sub05_01_02.do",
+        "credit": "전북대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "인제대학교 일산백병원": {
@@ -3066,6 +3132,12 @@
       "pay": {
         "text": "약 4,572만원 (2026 예산) · 2025 결산 4,420만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "photos/30847ee85e24.webp",
+        "page": "https://www.cnuh.co.kr/home/sub04_010703.do",
+        "credit": "충남대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "인천세종병원": {
@@ -3169,6 +3241,12 @@
           "열정"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/ca70008495ff.webp",
+        "page": "https://www.kirams.re.kr/kirams/",
+        "credit": "한국원자력의학원 원자력병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "인제대학교 해운대백병원": {
@@ -3238,6 +3316,12 @@
           "청지기정신"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/696687284ce2.webp",
+        "page": "https://www.paik.ac.kr/paik/user/contents/view.do?menuNo=200035",
+        "credit": "인제대학교 해운대백병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "고신대학교복음병원": {
@@ -3486,7 +3570,13 @@
         "qual": "관련학과 졸업자 + 면허 · 계약 6개월 후 정규직 전환 평가",
         "src": "2026.12 핵의학팀 방사선사 공고"
       },
-      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한"
+      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한",
+      "photo": {
+        "url": "photos/ce33546ec6b2.webp",
+        "page": "https://yi.severance.healthcare/yi/about/about.do",
+        "credit": "용인세브란스병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "중앙보훈병원": {
       "tier": "공공·의료원",
@@ -3543,6 +3633,12 @@
           "[2025] 보건복지부 공공보건의료계획 시행결과 평가 9년 연속 최우수기관 선정",
           "[2026] AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진"
         ]
+      },
+      "photo": {
+        "url": "photos/84476093d377.webp",
+        "page": "https://www.bohun.or.kr/seoulrefer/cm/cntnts/cntntsView.do?mi=32410&cntntsId=1625",
+        "credit": "중앙보훈병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "고려대학교 구로병원": {
@@ -3738,7 +3834,13 @@
         "test": "AI역량검사 (서류 합격자 대상 필수 응시, 필기시험 없음)",
         "essay": "성장과정·지원동기, 핵심역량 및 성격 장단점(본인 키워드), 대인관계·소통·갈등해결 경험, 직무수행 태도 관련 문항"
       },
-      "group_policy": "동일 기간 내 중앙대학교의료원 서류 접수 중인 타 공고(서울병원-광명병원 간) 중복지원 엄격 불가 (최종 합격 후 병원 사정에 따라 서울/광명 배치 조정 가능 조항 포함)"
+      "group_policy": "동일 기간 내 중앙대학교의료원 서류 접수 중인 타 공고(서울병원-광명병원 간) 중복지원 엄격 불가 (최종 합격 후 병원 사정에 따라 서울/광명 배치 조정 가능 조항 포함)",
+      "photo": {
+        "url": "photos/6d0270ae9c3d.webp",
+        "page": "https://ch.cauhs.or.kr/home/conts/103005003000000.do",
+        "credit": "중앙대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
+      }
     },
     "동아대학교병원": {
       "tier": "상급종합",
@@ -3918,6 +4020,12 @@
         "essay": "자기소개서 (블라인드)",
         "qual": "동일 공고 기간 내 중복지원 불가",
         "src": "2026.11 타직종(보건직 의료정보·임상영양) 정규직 공고 — 방사선사는 공고별 확인"
+      },
+      "photo": {
+        "url": "photos/dd3c2048045e.webp",
+        "page": "https://ncc.re.kr/webzine/201901/sub_01.jsp",
+        "credit": "국립암센터 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "한양대학교구리병원": {
@@ -4161,6 +4269,12 @@
           "Honesty(정직)"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/6a3d10bec9d7.webp",
+        "page": "https://www.schmc.ac.kr/center/contents.do?key=4169",
+        "credit": "순천향대학교 구미병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "강동경희대학교병원": {
@@ -4218,6 +4332,12 @@
           "탁월한 성취"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/98d8285e63b5.webp",
+        "page": "https://www.khnmc.or.kr/kr/introduction/pr/gallery.do",
+        "credit": "강동경희대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "강동성심병원": {
@@ -4359,6 +4479,12 @@
           "전문성"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/744ca85e5cff.webp",
+        "page": "https://www.dirams.re.kr/kor/main.do",
+        "credit": "동남권원자력의학원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "단국대학교병원": {
@@ -4612,6 +4738,12 @@
           "의료 질 향상"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/63903a7a8d7d.webp",
+        "page": "https://www.icmc.or.kr/common_page/contents_page.php?board_code=122&tsort=6&msort=77&ssort=122",
+        "credit": "인천광역시의료원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "강원특별자치도 원주의료원": {
@@ -4722,6 +4854,12 @@
           "창조적 열정"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/a6e1daec8a03.webp",
+        "page": "http://www.seoulsnh.or.kr/intro/intro01.asp?AC_F=6&AC_S=1",
+        "credit": "서울특별시 서남병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "국립소방병원": {
@@ -4746,6 +4884,12 @@
         "mission": "생명을 지키는 의료, 미래를 여는 소방의학",
         "values": [],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/a43e0b9b5b9d.webp",
+        "page": "https://www.nfh.or.kr/medical/department",
+        "credit": "국립소방병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경찰병원": {
@@ -4830,6 +4974,12 @@
           "소통과 협력"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/324234565293.webp",
+        "page": "https://newhome.bohun.or.kr/seoulrefer/cm/cntnts/cntntsView.do?mi=32414&cntntsId=1629",
+        "credit": "대전보훈병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "인천보훈병원": {
@@ -4862,6 +5012,12 @@
           "소통과 협력"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/70ce2b9cd54d.webp",
+        "page": "https://newhome.bohun.or.kr/incheon/",
+        "credit": "인천보훈병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "부산보훈병원": {
@@ -4901,6 +5057,12 @@
           "소통과 협력"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/6df9cbd9e8b1.webp",
+        "page": "https://newhome.bohun.or.kr/seoulrefer/cm/cntnts/cntntsView.do?mi=32411&cntntsId=1626",
+        "credit": "부산보훈병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "근로복지공단 산재병원": {
@@ -5046,6 +5208,12 @@
           "애사심과 열정"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/e8db33f34d02.webp",
+        "page": "https://www.asanfoundation.or.kr/af/bsns.medical.amc3.sp",
+        "credit": "보령아산병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "정읍아산병원": {
@@ -5073,6 +5241,12 @@
         "mission": "최상의 진료서비스와 봉사정신으로 지역민의 건강한 삶에 기여 (아산재단: 가장 어려운 이웃을 돕는다)",
         "values": [],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/c2e2a931fd6c.webp",
+        "page": "https://www.asanfoundation.or.kr/af/bsns.medical.amc2.sp",
+        "credit": "정읍아산병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "포항세명기독병원": {
@@ -5127,6 +5301,12 @@
           "상호 존중"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/ee18bfc0c5da.webp",
+        "page": "http://www.phgidok.com/main/info/introduce/hospitalinfo/",
+        "credit": "포항세명기독병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "포항성모병원": {
@@ -5208,6 +5388,12 @@
           "선교"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/eb8d491144eb.webp",
+        "page": "https://pssh.kr/Press/?bmode=view&idx=21739995",
+        "credit": "에스포항병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "안양샘병원": {
@@ -5393,6 +5579,12 @@
           "좋은 병원"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/a78841cdbc0d.webp",
+        "page": "https://www.samsun.or.kr/intro",
+        "credit": "좋은삼선병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "대자인병원": {
@@ -5475,6 +5667,12 @@
           "사회공헌"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/5e2d7d868db0.webp",
+        "page": "https://www.cmhos.co.kr/cmhos/about/about.asp",
+        "credit": "천안충무병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "KMI 한국의학연구소": {
@@ -5754,6 +5952,12 @@
           "인간존중"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/fa3e50cae1d4.webp",
+        "page": "http://m.chamc.co.kr/media/magazine_detail.cha?idx=603",
+        "credit": "일산차병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경북대학교치과병원": {
@@ -5835,10 +6039,10 @@
       },
       "group_policy": "원주연세의료원 소속 독립 채용으로 신촌·강남·용인 세브란스병원과 별개 지원 가능 (동일 원주연세의료원 내 중복지원 제한 여부 확인 필요)",
       "photo": {
-        "url": "photos/f5d1a4fef7fc.webp",
-        "page": "https://commons.wikimedia.org/wiki/File:2020-04-03_10.38.28_Wonju_Sevrance_Christian_Hospital.jpg",
-        "credit": "Choi Kwang-mo",
-        "license": "CC0"
+        "url": "photos/4cd9a26195eb.webp",
+        "page": "https://www.ywmc.or.kr/web/www/promotion",
+        "credit": "연세대학교 원주세브란스기독병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "화순전남대학교병원": {
@@ -6007,6 +6211,12 @@
           "조화와 협력"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/256a68e211c2.webp",
+        "page": "https://www.cnush.co.kr/main/sub04_0104.do",
+        "credit": "세종충남대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "가톨릭대학교 대전성모병원": {
@@ -6057,6 +6267,12 @@
           "윤리적 책임"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/4fc9fe01cf72.webp",
+        "page": "https://www.cmcdj.or.kr/m/bbs/bbs_view.jsp?bfid=NEWS_09_04&bdid=1884",
+        "credit": "가톨릭대학교 대전성모병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "한림대학교강남성심병원": {
@@ -6340,6 +6556,12 @@
           "인간존중"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/1ec79a1e32fd.webp",
+        "page": "http://m.chamc.co.kr/network/domestic_hospital.aspx",
+        "credit": "구미차병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "의정부을지대학교병원": {
@@ -6387,6 +6609,12 @@
           "생명존중"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/e45bb38991dc.webp",
+        "page": "https://www.uemc.ac.kr/info/info_pg05.jsp",
+        "credit": "의정부을지대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "건국대학교 충주병원": {
@@ -6485,6 +6713,12 @@
           "혁신"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/f701b0a924ad.webp",
+        "page": "https://www.jejunuh.co.kr/",
+        "credit": "제주대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경상북도 안동의료원": {
@@ -6522,6 +6756,12 @@
           "주인의식·조직윤리"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/8170b95b7751.webp",
+        "page": "https://amc.or.kr/front/page.do?pageView=/about/history2",
+        "credit": "경상북도 안동의료원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경상북도 김천의료원": {
@@ -6557,6 +6797,12 @@
         "mission": "환자 최우선의 공공의료원",
         "values": [],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/136c97e58aac.webp",
+        "page": "https://www.gcmc.or.kr/about/about_04.php",
+        "credit": "경상북도 김천의료원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경기도의료원 수원병원": {
@@ -6592,6 +6838,12 @@
           "일과 삶의 균형"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/10f417e0ae5b.webp",
+        "page": "https://www.medical.or.kr/center/contentsInfo.do?brd_mgrno=0&menu_no=1089",
+        "credit": "경기도의료원 수원병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경기도의료원 의정부병원": {
@@ -6627,6 +6879,12 @@
           "일과 삶의 균형"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/e1ad2cca2873.webp",
+        "page": "https://www.medical.or.kr/center/contentsInfo.do?brd_mgrno=0&menu_no=1090",
+        "credit": "경기도의료원 의정부병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경기도의료원 파주병원": {
@@ -6663,6 +6921,12 @@
           "일과 삶의 균형"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/97d37bc3a98d.webp",
+        "page": "https://www.medical.or.kr/center/contentsInfo.do?brd_mgrno=0&menu_no=1091",
+        "credit": "경기도의료원 파주병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경기도의료원 이천병원": {
@@ -6702,6 +6966,12 @@
           "일과 삶의 균형"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/d52e00612854.webp",
+        "page": "https://www.medical.or.kr/center/contentsInfo.do?brd_mgrno=0&menu_no=1092",
+        "credit": "경기도의료원 이천병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경기도의료원 안성병원": {
@@ -6737,6 +7007,12 @@
           "일과 삶의 균형"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/cbc64f88d74b.webp",
+        "page": "http://medical.or.kr/center/contentsInfo.do?brd_mgrno=0&menu_no=1249",
+        "credit": "경기도의료원 안성병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "경기도의료원 포천병원": {
@@ -6772,6 +7048,12 @@
           "일과 삶의 균형"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/b174fa75a3b6.webp",
+        "page": "https://www.medical.or.kr/center/contentsInfo.do?menu_no=1251",
+        "credit": "경기도의료원 포천병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     },
     "서울특별시 동부병원": {
@@ -6820,6 +7102,12 @@
           "배려"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/014ab5dcdaa3.webp",
+        "page": "https://www.seoulnmh.net/",
+        "credit": "서울특별시 북부병원 홈페이지",
+        "license": "병원 공식 홈페이지"
       }
     }
   }
