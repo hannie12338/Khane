@@ -2267,7 +2267,7 @@ function officialIntelCount(h){
   let c = 0;
   if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) c++;
   if (h.equipment_counts && Object.values(h.equipment_counts).some(v => v > 0)) c++;
-  if (h.core_values && (h.core_values.mission || (h.core_values.issues||[]).length)) c++;
+  if (h.core_values && (h.core_values.mission || (h.core_values.values||[]).length || (h.core_values.issues||[]).length)) c++;
   if (h.apply_meta || h.group_policy) c++;
   return c;
 }
@@ -2313,7 +2313,7 @@ function renderIntelSheet(){
     (chatCnt > 0 ? `<span style="font-size:12px;color:var(--faint)">최신 ${esc(h.latest_date||"-")}</span>` : "");
 
   const hasEq = !!(h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length));
-  const hasCv = !!(h.core_values && (h.core_values.mission || (h.core_values.issues||[]).length));
+  const hasCv = !!(h.core_values && (h.core_values.mission || (h.core_values.values||[]).length || (h.core_values.issues||[]).length));
   const hasAm = !!(h.apply_meta || h.group_policy);
   const hasInf = showChat && !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
   const webChips = [];
