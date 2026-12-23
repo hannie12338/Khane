@@ -1,7 +1,7 @@
 """새 공고의 원문에서 응시 조건을 읽어 docs/eligibility.json 에 채운다.
 
 - 손으로 확인한 항목("auto" 없음)은 절대 덮어쓰지 않는다.
-- 확실한 조건(필수 경력, 병상 기준, 졸업예정자 불가, 유공자 한정)만 제외 대상으로 표시한다.
+- 확실한 조건(필수 경력, 병상 기준, 유공자 한정)만 제외 대상으로 표시한다. 졸업예정자 제한은 표시하지 않는다.
 - 이미지 공고처럼 글자를 읽을 수 없으면 "원문에서 확인 필요"로 둔다.
 """
 from __future__ import annotations
@@ -145,8 +145,6 @@ def classify(text: str, title: str = "") -> Dict[str, Any]:
             continue
         conds.append(m.group(0).strip() + " 필요")
         break
-    if re.search(r"졸업\s*예정자[^.]{0,10}(?:지원|응시)?\s*(?:불가|할 수 없)", text):
-        conds.append("졸업예정자 지원 불가")
     if conds:
         return {"req": " · ".join(conds), "block": True}
     return {"req": "필수 경력 조건 안 보임 (원문도 확인)", "block": False}
