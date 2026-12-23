@@ -1125,6 +1125,9 @@
     }
     tr.job-row .icon-act .icon-lbl{display:inline}
     tr.job-row .link-primary{height:28px;padding:0 9px;font-size:12px}
+    /* 마감 임박 빨간 줄: 카드 왼쪽 끝 전체 */
+    tbody tr.job-row td:first-child,tbody tr.job-row:hover td:first-child,tbody tr.job-row.is-today td:first-child{box-shadow:none}
+    tbody tr.job-row.is-today{box-shadow:inset 4px 0 0 var(--warn),var(--shadow-card)}
     .sheet-foot{padding:10px 14px}
     #sheetFootActs{width:100%;justify-content:flex-start;margin-left:0}
     .links{text-align:right;padding-top:0}
