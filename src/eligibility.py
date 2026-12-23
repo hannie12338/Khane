@@ -23,6 +23,8 @@ PATH = Path(__file__).resolve().parent.parent / "docs" / "eligibility.json"
 TIERS = ("상급종합", "2차대학", "공공·의료원", "일반종합")
 UNKNOWN = "원문에서 확인 필요"
 MAX_TRIES = 3
+TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
+TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
 
 _SECTION = re.compile(r"응시\s*자격|지원\s*자격|자격\s*요건|자격\s*조건|필수\s*(?:사항|조건)|\[필수\]")
 _EXP = re.compile(
@@ -89,7 +91,7 @@ def ocr_images(urls: List[str], getter: Callable[[str], bytes] = fetch_bytes, ma
     return re.sub(r"\s+", " ", " ".join(texts)).strip()
 
 
-_TIME = r"\s*일?\.?\s*(?:\([^)]{1,3}\))?[\s,]*(?:(자정)|(오전|오후)?\s*(\d{1,2})\s*(?::\s*(\d{2})|시(?:\s*(\d{1,2})\s*분)?))"
+_TIME = r"\s*일?\.?\s*(?:\([월화수목금토일](?:요일)?\))?[\s,(]*(?:(자정)|(오전|오후)?\s*(\d{1,2})\s*(?::\s*(\d{2})|시(?:\s*(\d{1,2})\s*분)?))"
 
 
 def parse_time(text: str, deadline: str) -> str:
@@ -114,6 +116,29 @@ def parse_time(text: str, deadline: str) -> str:
 def parse_period_end(text: str) -> str:
     m = re.search(r"접수\s*기간[^~∼]{0,60}[~∼]\s*(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})", text)
     return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
+
+def site_time(raw: str, deadline: str) -> str:
+    """잡코리아처럼 페이지 안 데이터에 마감 시각이 있는 경우."""
+    if not deadline or deadline >= "2090":
+        return ""
+    m = re.search(r'(?:applicationEndAt|validThrough)\\?"?\s*:\s*\\?"' + re.escape(deadline) + r"T(\d\d:\d\d)", raw)
+    return m.group(1) if m else ""
+
+
+def find_time(info: Dict[str, str], deadline: str) -> Dict[str, Any]:
+    """본문 → 페이지 머리글 → 페이지 데이터 순서로 마감 시각을 찾는다."""
+    found = parse_time(info.get("body", ""), deadline) or parse_time(info.get("head", ""), deadline)
+    if found:
+        return {"time": found, "tv": TIME_VER}
+    found = site_time(info.get("page", ""), deadline)
+    return {"time": found, "tv": TIME_VER, **({"time_site": True} if found else {})}
+
+
+def _keep_time(entry: Dict[str, Any], old: Optional[Dict[str, Any]]) -> None:
+    """이미 읽은 마감 시각은 다시 읽기에 실패해도 지우지 않는다."""
+    if old and old.get("time") and not entry.get("time"):
+        entry["time"] = old["time"]
 
 
 def classify_ocr(text: str, title: str = "") -> Optional[Dict[str, Any]]:
@@ -220,13 +245,15 @@ def agg_detail(url: str, getter: Callable[[str], str]) -> Optional[Dict[str, str
         page = getter(f"https://www.saramin.co.kr/zf_user/jobs/view?rec_idx={rec}")
         raw = getter(f"https://www.saramin.co.kr/zf_user/jobs/relay/view-detail?rec_idx={rec}&rec_seq=0")
         m = re.search(r'name="description" content="[^"]*?경력:\s*([^,"]+)', page)
-        return {"career": m.group(1) if m else "", "body": page_text(raw), "raw": raw}
+        return {"career": m.group(1) if m else "", "body": page_text(raw), "raw": raw,
+                "head": page_text(page), "page": page}
     if "jobkorea" in host:
         gno = re.search(r"GI_Read/(\d+)", url).group(1)
         page = getter(f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gno}")
         raw = getter(f"https://www.jobkorea.co.kr/Recruit/GI_Read_Comt_Ifrm?Gno={gno}")
         m = re.search(r'name="description" content="[^"]*?경력\s*:\s*([^,"]+)', page)
-        return {"career": m.group(1) if m else "", "body": page_text(raw), "raw": raw}
+        return {"career": m.group(1) if m else "", "body": page_text(raw), "raw": raw,
+                "head": page_text(page), "page": page}
     if any(k in host for k in ("medijob", "nursejob", "incruit")):
         raw = getter(url)
         text = page_text(raw)
@@ -244,7 +271,7 @@ def agg_detail(url: str, getter: Callable[[str], str]) -> Optional[Dict[str, str
         else:
             a, b = text.find("상세내용"), text.find("접수기간 및 방법")
             start, end = max(a, 0), b if b > 0 else end
-        return {"career": career, "body": text[start:end], "raw": raw}
+        return {"career": career, "body": text[start:end], "raw": raw, "head": text, "page": raw}
     return None
 
 
@@ -266,18 +293,35 @@ def update_eligibility(
     work24: Optional[Dict[str, str]] = None
     fails: Dict[str, int] = {}  # 접속이 막힌 사이트는 이번 실행에서 건너뛴다
     started = time.monotonic()
-    for j in jobs:
+    for j in sorted(jobs, key=lambda x: x.get("tier") not in TIERS):  # 병원 먼저
         if done >= limit or time.monotonic() - started > budget_sec:
             break
         url, jid = j.get("url") or "", j.get("id")
-        if j.get("closed") or j.get("tier") not in TIERS or not url.startswith("http"):
+        if j.get("closed") or not url.startswith("http"):
             continue
         old = entries.get(jid)
+        deadline = j.get("deadline") or ""
+        stale_time = bool(old) and not old.get("time") and old.get("tv", 0) < TIME_VER
         retry = bool(old and old.get("auto") and old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES)
-        if old and not retry and "time" in old:
+        if j.get("tier") not in TIERS:  # 의원 등: 마감 시각만
+            host = urllib.parse.urlsplit(url).netloc
+            if (old and not stale_time) or not any(k in host for k in TIME_SITES) \
+                    or not "2000" < deadline < "2090" or fails.get(host, 0) >= 2 \
+                    or re.search(r"\d{1,2}:\d{2} 마감", str(j.get("note") or "")):
+                continue
+            try:
+                info = agg_detail(url, getter)
+            except Exception as e:
+                print(f"[eligibility] {j.get('org')}: {e}")
+                fails[host] = fails.get(host, 0) + 1
+                continue
+            entries[jid] = {**(old or {"req": "", "block": False, "auto": True}), **find_time(info, deadline)}
+            done += 1
+            continue
+        if old and not retry and "time" in old and not stale_time:
             continue
         if j.get("tier") == "일반종합":
-            if old and not (old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES):
+            if old and not stale_time and not (old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES):
                 continue
             title = j.get("field") or ""
             host = urllib.parse.urlsplit(url).netloc
@@ -300,13 +344,16 @@ def update_eligibility(
                     seen = classify_ocr(ocr_images(image_urls(info["raw"], url), image_getter), title)
                     if seen and seen["block"] and not result["block"]:
                         result = seen
-                entry = {**result, "auto": True, "time": parse_time(info["body"], j.get("deadline") or "")}
+                entry = {**result, "auto": True, **find_time(info, deadline)}
+                if old and not retry:  # 응시 조건은 그대로, 시각만 보충
+                    entry = {**old, **find_time(info, deadline)}
             except Exception as e:  # 기록하지 않고 다음 실행(또는 맥)에서 다시
                 print(f"[eligibility] {j.get('org')}: {e}")
                 fails[host] = fails.get(host, 0) + 1
                 continue
             if entry["req"] == UNKNOWN:
                 entry["tries"] = (old or {}).get("tries", 0) + 1
+            _keep_time(entry, old)
             entries[jid] = entry
             done += 1
             continue
@@ -336,6 +383,8 @@ def update_eligibility(
                 if deadline:
                     entry["deadline"] = deadline
             entry["time"] = parse_time(text, deadline or entry.get("deadline", ""))
+            entry["tv"] = TIME_VER
+        _keep_time(entry, old)
         entries[jid] = entry
         done += 1
     # 사라진 공고의 자동 항목만 정리

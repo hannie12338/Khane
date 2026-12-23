@@ -2988,7 +2988,10 @@ function renderJobs(){
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
       const timeMatch = String(j.note || "").match(/\d{1,2}:\d{2} 마감/);
-      const dlTime = timeMatch ? timeMatch[0] : (ELIG[j.id]?.time ? `${ELIG[j.id].time} 마감` : "");
+      const el = ELIG[j.id];
+      const dlTime = timeMatch ? timeMatch[0]
+        : el?.time ? `${el.time} 마감${el.time_site ? " (사이트 기준)" : ""}`
+        : el?.tv && /^20[0-8]\d-/.test(j.deadline || "") ? "시간은 원문 확인" : "";
       // 수집 출처·'채용시 마감'(마감일 칸에 이미 표시)은 숨기고 나머지 메모만 보여준다
       const noteText = String(j.note || "").split("·").map(x => x.trim())
         .filter(x => x && !/수집$/.test(x) && x !== "채용시 마감" && !/^(?:계약직|정규직|비정규직|기간제)$/.test(x) && !/^\d{1,2}:\d{2} 마감$/.test(x)).join(" · ");
