@@ -326,6 +326,7 @@ class AppHandler(BaseHTTPRequestHandler):
 
         static_docs = {
             "/sim_params.json": "application/json; charset=utf-8",
+            "/eligibility.json": "application/json; charset=utf-8",
             "/hospital_intel.json": "application/json; charset=utf-8",
             "/manifest.json": "application/manifest+json; charset=utf-8",
             "/sim_worker.js": "application/javascript; charset=utf-8",

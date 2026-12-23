@@ -40,6 +40,7 @@ from src.classifier import (
 )
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.notifier import TelegramNotifier
+from src.eligibility import update_eligibility
 from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
@@ -1398,6 +1399,12 @@ def _run_scan_locked(
     if not dry_run or write_docs:
         save_json(DOCS_JOBS_PATH, docs_payload)
         save_json(HISTORY_PATH, history)
+        try:
+            n = update_eligibility(all_rad_jobs, today=today_iso)
+            if n:
+                print(f"[eligibility] 응시 조건 {n}건 확인")
+        except Exception as e:
+            print(f"[eligibility error] {e}")
 
     notifier = TelegramNotifier(
         token=secrets.get("telegram_bot_token"),
