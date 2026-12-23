@@ -26,6 +26,7 @@ from src.adapters import (
     scrape_portal,
 )
 from src.adapters.aggregators import _extract_salary_from_text
+from src.adapters.platforms import BODY_HAS_RAD
 from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
     KST,
@@ -776,6 +777,7 @@ def _run_scan_locked(
     mode_tag = "DEEP+DAILY" if do_deep else "FAST-15M"
     print(f"[{now_str}] [{mode_tag}] Scanning {len(active_portals)} active portals ({active_hosp_count} targets)...")
 
+    BODY_HAS_RAD.update(state.get("recruiter_body") or {})
     results: Dict[str, Tuple[List[RawJob], str, float]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futs = {pool.submit(run_portal, p, deep=do_deep): p["id"] for p in active_portals}
@@ -1357,6 +1359,21 @@ def _run_scan_locked(
             b = lookup_hospital_beds(h.get("name", ""))
             if b > 0:
                 h["beds"] = b
+    # 알림 없는 수집(kr_sync 의 --dry-run)에서 처음 본 공고는 표시를 남겨,
+    # 다음 정식 실행에서 텔레그램을 보낸다.
+    pending_ids = {p.get("id") for p in (prev_docs.get("jobs") or []) if p.get("unalerted")}
+    new_ids = {j["id"] for j in new_jobs}
+    for j in all_rad_jobs:
+        flagged = bool(j.pop("unalerted", False)) or j["id"] in pending_ids
+        if j.get("closed") or j.get("tier") == "의원·로컬":
+            continue
+        if dry_run:
+            if flagged or j["id"] in new_ids:
+                j["unalerted"] = True
+        elif flagged and j["id"] not in new_ids:
+            new_jobs.append(j)
+            new_ids.add(j["id"])
+
     all_rad_jobs.sort(key=_job_sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
@@ -1545,6 +1562,7 @@ def _run_scan_locked(
             state["seen_fingerprints"] = _prune_seen_fingerprints(seen_fps, open_fps)
             state["portal_health"] = portal_health
             state["dismissed_jobs"] = dismissed_map
+            state["recruiter_body"] = dict(list(BODY_HAS_RAD.items())[-2000:])
             save_json(STATE_PATH, state)
 
     docs_payload["alerts_sent"] = alerts_sent

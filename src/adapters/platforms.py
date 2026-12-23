@@ -12,11 +12,27 @@ from ..http_client import fetch
 from .common import RawJob, _clean_text, _epoch_ms_to_kst_date, _is_closed_text
 
 
+# 제목에 '방사선'이 없는 통합 공고(예: '계약보건직_신입')는 본문까지 확인한다.
+# 공고 번호별 결과는 tracker 가 state.json 에 저장해 다시 읽지 않는다.
+BODY_HAS_RAD: Dict[str, bool] = {}
+_GENERIC_TITLE = re.compile(r"보건직|의료기술|의료직|기술직|직원|신입|공개\s*채용|계약직|정규직|기간제|휴직\s*대체|단시간|통합")
+_OTHER_ONLY = re.compile(r"전문의|전공의|전임의|인턴|교수|간호|사무|연구원|약사|영양|조리|미화|보안|운전")
+_HEALTH_TRACK = re.compile(r"보건직|의료기술|기술직")
+_RAD_IN_BODY = re.compile(r"방\s*사\s*선\s*사")
+
+
+def _needs_body_check(title: str) -> bool:
+    if "방사선" in title or "영상의학" in title or not _GENERIC_TITLE.search(title):
+        return False
+    return bool(_HEALTH_TRACK.search(title)) or not _OTHER_ONLY.search(title)
+
+
 def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
     """Covers 23+ recruiter.co.kr hospital portals (35+ university hospitals)."""
     host = portal["host"]
     url = f"https://{host}/app/jobnotice/list.json"
     jobs: List[RawJob] = []
+    body_budget = 15  # 병원 한 곳에서 한 번에 새로 읽는 본문 수
 
     for page in (1, 2, 3):
         resp = fetch(
@@ -61,6 +77,16 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
                 str(it.get(k) or "")
                 for k in ("recruitTypeName", "careerTypeName", "jobGroupName", "recruitPartName", "workPlaceName", "companyName")
             )
+            if sn and not closed and _needs_body_check(title):
+                key = f"{host}:{sn}"
+                if key not in BODY_HAS_RAD and body_budget > 0:
+                    body_budget -= 1
+                    try:
+                        BODY_HAS_RAD[key] = bool(_RAD_IN_BODY.search(fetch(job_url, timeout=10, retries=1).text))
+                    except Exception as e:  # 다음 실행에서 다시 시도
+                        print(f"[recruiter body] {host} {sn}: {e}")
+                if BODY_HAS_RAD.get(key):
+                    extra += " 방사선사"
             jobs.append(
                 RawJob(
                     title=title,
