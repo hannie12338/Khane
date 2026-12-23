@@ -31,6 +31,8 @@ OFFICIAL_HOSPITAL_KEYS = (
     "apply_meta",
     "group_policy",
     "photo",
+    "desc",
+    "pay",
 )
 
 # Official-only text overrides removing community-trend / anecdotal phrases

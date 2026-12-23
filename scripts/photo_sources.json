@@ -811,23 +811,82 @@
   "credit": "대표 사진: 원주의료원 · Aspere",
   "license": "CC0"
  },
- "KMI 한국의학연구소": {
-  "src": "https://img.etoday.co.kr/pto_db/2023/03/20230324144354_1865793_652_489.jpg",
-  "page": "https://www.etoday.co.kr/news/view/2233937",
-  "credit": "대표 사진: 제주검진센터 · KMI 제공(이투데이)",
+ "동국대학교 경주병원": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Dongguk_University_Gyeongju_Hospital_2.jpg/960px-Dongguk_University_Gyeongju_Hospital_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dongguk_University_Gyeongju_Hospital_2.jpg",
+  "credit": "85 At",
+  "license": "CC BY-SA 4.0"
+ },
+ "부산의료원": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%EB%B6%80%EC%82%B0%EC%9D%98%EB%A3%8C%EC%9B%90.gif/960px-%EB%B6%80%EC%82%B0%EC%9D%98%EB%A3%8C%EC%9B%90.gif",
+  "page": "https://commons.wikimedia.org/wiki/File:%EB%B6%80%EC%82%B0%EC%9D%98%EB%A3%8C%EC%9B%90.gif",
+  "credit": "부산광역시",
+  "license": "공공누리 1유형"
+ },
+ "안동병원": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%EC%95%88%EB%8F%99%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD%28%ED%95%AD%EA%B3%B5%29_202303_%282%29.jpg/960px-%EC%95%88%EB%8F%99%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD%28%ED%95%AD%EA%B3%B5%29_202303_%282%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%EC%95%88%EB%8F%99%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD(%ED%95%AD%EA%B3%B5)_202303_(2).jpg",
+  "credit": "경북안동",
+  "license": "CC BY-SA 4.0"
+ },
+ "광주기독병원": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%EA%B4%91%EC%A3%BC%EA%B8%B0%EB%8F%85%EB%B3%91%EC%9B%90_%EB%B3%91%EB%8F%99.jpg/960px-%EA%B4%91%EC%A3%BC%EA%B8%B0%EB%8F%85%EB%B3%91%EC%9B%90_%EB%B3%91%EB%8F%99.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%EC%A3%BC%EA%B8%B0%EB%8F%85%EB%B3%91%EC%9B%90_%EB%B3%91%EB%8F%99.jpg",
+  "credit": "Wikimedia Commons",
+  "license": "공공누리 1유형"
+ },
+ "대구파티마병원": {
+  "src": "https://www.imaeil.com/photos/2020/03/08/2020030816044679189_l.jpg",
+  "page": "https://www.imaeil.com/page/view/2020030812254368815",
+  "credit": "대구파티마병원 제공(매일신문)",
   "license": "보도사진"
  },
- "한국건강관리협회(메디체크)": {
-  "src": "https://www.livesnews.com/data/photos/20260314/art_17749623138742_88959e.jpg",
-  "page": "https://www.livesnews.com/news/article.html?no=60497",
-  "credit": "대표 사진: 인천지부 · 건협 제공(라이브뉴스)",
-  "license": "보도사진",
-  "crop": [
-   0,
-   0.27,
-   1,
-   0.75
-  ],
-  "pos": "center top"
+ "분당제생병원": {
+  "src": "https://cdn.joongboo.com/news/photo/201903/1338536_2042544_931.jpg",
+  "page": "https://www.joongboo.com/news/articleView.html?idxno=1338536",
+  "credit": "분당제생병원 제공(중부일보)",
+  "license": "보도사진"
+ },
+ "예수병원": {
+  "src": "https://file2.nocutnews.co.kr/newsroom/image/2024/05/20/202405201055146193_0.jpg",
+  "page": "https://www.nocutnews.co.kr/news/6146984",
+  "credit": "예수병원 제공(노컷뉴스)",
+  "license": "보도사진"
+ },
+ "성가롤로병원": {
+  "src": "https://file2.nocutnews.co.kr/newsroom/image/2026/02/04/202602041744459445_0.jpg",
+  "page": "https://www.nocutnews.co.kr/news/6467070",
+  "credit": "성가롤로병원 제공(노컷뉴스)",
+  "license": "보도사진"
+ },
+ "제주한라병원": {
+  "src": "https://cdn.jejusori.net/news/photo/202602/444159_478000_655.png",
+  "page": "https://www.jejusori.net/news/articleView.html?idxno=444159",
+  "credit": "제주한라병원 제공(제주의소리)",
+  "license": "보도사진"
+ },
+ "원광대학교 산본병원": {
+  "src": "https://cdn.jjan.kr/data2/content/image/2019/02/25/.cache/512/20190225244653.jpg",
+  "page": "https://www.jjan.kr/article/20190225665074",
+  "credit": "원광대 산본병원 제공(전북일보)",
+  "license": "보도사진"
+ },
+ "노원을지대학교병원": {
+  "src": "https://cgeimage.commutil.kr/phpwas/restmb_allidxmake.php?pp=002&idx=303&simg=20250421121756002526aa9cc43d0210216272.jpg&nmt=48",
+  "page": "https://www.hinews.co.kr/view.php?ud=2025042112163649436aa9cc43d0_48",
+  "credit": "노원을지대병원 제공(하이뉴스)",
+  "license": "보도사진"
+ },
+ "광주보훈병원": {
+  "src": "https://cdn.narasarang.kr/news/photo/201609/1295_1235_5620.jpg",
+  "page": "https://www.narasarang.kr/news/articleView.html?idxno=1295",
+  "credit": "광주보훈병원 제공(나라사랑신문)",
+  "license": "보도사진"
+ },
+ "대구보훈병원": {
+  "src": "https://cdn.idaegu.com/news/photo/202410/617806_289986_554.png",
+  "page": "https://www.idaegu.com/news/curationView.html?idxno=617806",
+  "credit": "대구보훈병원 제공(대구일보)",
+  "license": "보도사진"
  }
 }

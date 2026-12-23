@@ -195,8 +195,6 @@ def classify_stratum(name: str, info: dict) -> str:
         return "metro_secondary" if is_cap else "regional_secondary"
     if tier == "공공·의료원":
         return "public"
-    if tier == "검진·기관":
-        return "checkup"
     return "general"
 
 

@@ -1422,7 +1422,6 @@
           <option value="2차대학">2차 대학병원</option>
           <option value="공공·의료원">공공·의료원·보훈</option>
           <option value="일반종합">일반 종합병원</option>
-          <option value="검진·기관">검진·기관 (KMI·건협)</option>
         </select>
         <select id="ifCat">
           <option value="">전체 항목</option>
@@ -1598,7 +1597,6 @@
         <option value="상급종합">상급종합병원</option>
         <option value="2차대학">2차 대학병원</option>
         <option value="공공·의료원">공공·의료원·보훈</option>
-        <option value="검진·기관">검진·기관</option>
       </select>
       <select id="simRegion"><option value="">전체 지역</option></select>
       <select id="simGrade">
@@ -2041,12 +2039,11 @@ function isNewJob(j){
   return diff >= -3600000 && diff <= DAY;
 }
 function deptLabel(d){ return (!d || d === "기타") ? "부서 미기재" : d; }
-function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : t === "검진·기관" ? 4 : 5; }
+function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : 5; }
 function tierMeta(t){
   if (t === "상급종합") return { cls:"t1", desc:"보건복지부 지정 47개 상급종합" };
   if (t === "2차대학") return { cls:"t2", desc:"전국 2차 대학·부속병원" };
   if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
-  if (t === "검진·기관") return { cls:"t5", desc:"대형·공익 건강검진 전문기관" };
   if (t === "의원·로컬") return { cls:"t5", desc:"종합병원 제외 · 매일 09:00 자동 갱신 · 텔레그램 알림 OFF" };
   return { cls:"t4", desc:"심평원 종별11 일반 종합병원 · 무음 알림" };
 }
@@ -2337,6 +2334,7 @@ function renderIntelSheet(){
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
   let html = (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
+  else if (h.desc) html += `<div class="sheet-sum">${esc(h.desc)}</div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
@@ -2431,7 +2429,6 @@ function renderIntelSheet(){
   });
 }
 
-const CHECKUP_TIER = "검진·기관";
 const NEW_TO = [
  {
   "name": "원주세브란스 새 본관·제2병원",
@@ -2625,14 +2622,13 @@ function renderIntelTab(){
     const cat = $("ifCat")?.value || "";
     let list = Object.entries(hmap).map(([name, d]) => ({ name, ...d }));
     list = list.filter(h => {
-      if (h.tier === CHECKUP_TIER) return false;
       if (tier && h.tier !== tier) return false;
       if (cat && !(h[cat] && h[cat].length)) return false;
       if (q){
         const eqTxt = h.key_equipment ? Object.values(h.key_equipment).flat().join(" ") : "";
         const cvTxt = h.core_values ? `${h.core_values.mission||""} ${(h.core_values.values||[]).join(" ")} ${(h.core_values.issues||[]).join(" ")}` : "";
         const amTxt = `${h.group_policy||""} ${Object.values(h.apply_meta||{}).join(" ")} ${Object.values(h.infra||{}).join(" ")}`;
-        const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + eqTxt + " " + cvTxt + " " + amTxt + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
+        const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + (h.desc||"") + " " + eqTxt + " " + cvTxt + " " + amTxt + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2647,7 +2643,7 @@ function renderIntelTab(){
       if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
       if (showChat && (h.infra?.dorm || h.infra?.pension)) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
       const tags = extraBadges.join("") + (showChat ? INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("") : "");
-      const subSummary = (showChat && h.summary) || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 심평원 장비·핵심가치·지원규정을 확인하세요.");
+      const subSummary = (showChat && h.summary?.length >= 60 && h.summary) || h.desc || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 심평원 장비·핵심가치·지원규정을 확인하세요.");
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
           <h3>${esc(h.name)}</h3>
@@ -3568,16 +3564,13 @@ function renderAltTab(){
     }).join("");
     return `<div class="alt-dir-row"><div class="alt-dir-cat">${esc(c.label)} (${items.length})</div><div class="alt-dir-pills">${pills}</div></div>`;
   }).join("");
-  const checkups = Object.entries(APP.intel?.hospitals || {}).filter(([, h]) => h.tier === CHECKUP_TIER);
-  const checkupRow = checkups.length ? `<div class="alt-dir-row"><div class="alt-dir-cat">검진기관 (${checkups.length})</div><div class="alt-dir-pills">${checkups.map(([n]) => `<button type="button" class="alt-dir-pill" data-checkup="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>` : "";
   $("altDirMap").innerHTML = `
     <div class="alt-dir-head">
       <h3>방사선사가 갈 수 있는 모든 비병원·타직종 한눈에 보기 (${tracks.length}개 분야)</h3>
       <span style="font-size:11.5px;color:var(--faint)">● 초록: RI 불필요 · ● 주황: 선택/우대 · ● 빨강: RI 핵심/필수 (클릭 시 상세보기)</span>
     </div>
-    <div class="alt-dir-rows">${dirRows}${checkupRow}</div>
+    <div class="alt-dir-rows">${dirRows}</div>
   `;
-  $("altDirMap").querySelectorAll("[data-checkup]").forEach(el => el.addEventListener("click", () => openIntelSheet(el.dataset.checkup)));
   $("altDirMap").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
 
   // 1. Strategy cards
