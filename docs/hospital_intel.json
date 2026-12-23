@@ -1319,7 +1319,14 @@
         "test": "별도 전공 필기시험 없음, 온라인 AI면접(역량검사) 필수 응시",
         "essay": "총 4문항 (각 500자 이내): 1) 성장과정·장단점·생활신조, 2) 지원동기 및 입사 후 계획, 3) 성격 및 특기사항, 4) 자신의 역량 및 업적(실습경력 포함)"
       },
-      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)",
+      "photo": {
+        "url": "photos/3bbac41cec96.webp",
+        "page": "https://www.dailymedi.com/news/news_view.php?wr_id=927630",
+        "credit": "데일리메디",
+        "license": "보도사진",
+        "thumb": "UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoYABIAPu1srFEppiQiqAqpMB2JQBXJ8dguXAyj73ifBCtRaFgAAPjVbD2gt63VXNS/1N4Qp3MwyFqp05uVdbNOc+jPi8sKApCsj5RA5vc+XVPW7+4an+Oe1osClIx09R/SBab0/G1or8i6jvYwB6+LRE7ovLo0AjLSHMlz7JIlYbATGAA="
+      }
     },
     "분당차병원": {
       "tier": "2차대학",
@@ -3170,6 +3177,13 @@
           "혁신"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/bb41b3b4ea80.webp",
+        "page": "https://www.mygoyang.com/news/articleView.html?idxno=84523",
+        "credit": "고양신문",
+        "license": "보도사진",
+        "thumb": "UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZwAAW7m+07G3QERs/mmIoAD94dqoUrtzMBO8PHaAESfuH3VxadDE8qANfk7x99jTQTjqkk5wj4E8Z70ZJjE77NYKh7CoByMMK3+hwVjU45bYoFZbE6nz6O3qiPDvzr/388sQAAA="
       }
     },
     "충남대학교병원": {
@@ -3283,6 +3297,13 @@
           "Commitment"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/d92803fa1c3b.webp",
+        "page": "https://www.kukinews.com/article/view/kuk202504190032",
+        "credit": "쿠키뉴스",
+        "license": "보도사진",
+        "thumb": "UklGRogAAABXRUJQVlA4IHwAAACQBACdASoYABEAPu1osFAppaSiqAqpMB2JZQAAKq/aSa2w3r7ROJxJXuURSOAA/sa3nONeS3ghT86FJFguoO72bCYX0VOL0fLTMU4Np8Bq2CXo12r07QuCH+txgU/VqvCHXeVAn+AzHcynjYACMMAZqELFS9spUnN2AAAA"
       }
     },
     "한국원자력의학원 원자력병원": {
@@ -4529,6 +4550,13 @@
         "RT": 1,
         "NM": 2,
         "Angio": 5
+      },
+      "photo": {
+        "url": "photos/2d954c992154.webp",
+        "page": "https://www.bosa.co.kr/news/articleView.html?idxno=3009455",
+        "credit": "강동성심병원 제공(의학신문)",
+        "license": "보도사진",
+        "thumb": "UklGRpwAAABXRUJQVlA4IJAAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdMoAluBVgP6uqsA81z1iEAP7fwOMbrxopI38Mu8HdMYEVGoqyFAs1nPxKoK/Ya49g5zscNwgGIMuiQXRKW8IieetNqKv0fFTsdxexDRXuQtKFtdkHkrcjVlyHljb8+A6DdJTjhp0E3dpg0TxB40Zs8XAAAAA="
       }
     },
     "강남차병원": {
@@ -4747,6 +4775,13 @@
           "[2026] 혈관촬영실 5실→7실(40%) 확대 등 심장 진료 인프라 증설 및 57개 이상 기관 참여 '세종심혈관네트워크(SJ-CCN)' 고도화",
           "[2026] 국민건강보험공단 간호·간병통합서비스 성과평가 환자안전·교육 핵심 6개 부문 전 항목 만점 획득"
         ]
+      },
+      "photo": {
+        "url": "photos/079ffac91792.webp",
+        "page": "https://m.tf.co.kr/read/national/2361956.htm",
+        "credit": "부천세종병원 제공(더팩트)",
+        "license": "보도사진",
+        "thumb": "UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOgAZVsj4VnpZLoUAD93kN22KfRPJY1olLwKIXq8jsRL8IvVesBENzmGPbSDlJ9kvPx4hKYmcZxZdaY+5uMPEe/2eABV8yQo8fGcY2HoxSwNRk0P2Qvy1gYalFigAN7lQAA"
       }
     },
     "서울특별시 서울의료원": {
@@ -5265,6 +5300,13 @@
           "공감과 소통"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/604a56922ba1.webp",
+        "page": "https://commons.wikimedia.org/wiki/File:Korea_Workers%27_Compensation_and_Welfare_Service_Daejeon_hospital_02.jpg",
+        "credit": "대표 사진: 대전병원 · Exj",
+        "license": "CC BY-SA 4.0",
+        "thumb": "UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoYABIAPu1sqlEppaOiqAqpMB2JZQC7AAybHM/7reFyOtemigQwAP5MKTsjCm5uYOrBGe21SiNE5uMYr3NAev5bBebJipQPsdUP9lK4ntbKssBulUAZGlWbu1izNF7Dj0087iWzpa81KGPlsj6DEuKHweyvlEqRXHI3AEDSnmwrnHyYOGsNXW0OOaBJEd9neNTtkAAA"
       }
     },
     "청주의료원": {
@@ -5313,7 +5355,14 @@
     "지방의료원(공통)": {
       "tier": "공공·의료원",
       "region": "전국",
-      "place": "전국 지방의료원"
+      "place": "전국 지방의료원",
+      "photo": {
+        "url": "photos/ae2bcd192c23.webp",
+        "page": "https://commons.wikimedia.org/wiki/File:231226_%EC%9B%90%EC%A3%BC%EC%9D%98%EB%A3%8C%EC%9B%90.jpg",
+        "credit": "대표 사진: 원주의료원 · Aspere",
+        "license": "CC0",
+        "thumb": "UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYgCdABxH5NqpRZV+lp5tAAD+kr7jtrZg3TU5HJBYOS2DIxiQjsmZxAWNCZ0Um5ha7mQEa4YzGkQ7SkY0LsDGa7xX1ISajQjizXnjIesAuYWmkxaEJyFoihlqDR7aAAA="
+      }
     },
     "창원한마음병원": {
       "tier": "일반종합",
@@ -5363,6 +5412,13 @@
           "혁신"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/bfa9732821f1.webp",
+        "page": "https://www.nocutnews.co.kr/news/6479539",
+        "credit": "창원한마음병원 제공(노컷뉴스)",
+        "license": "보도사진",
+        "thumb": "UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYAA8APu1iqU2ppaQiMAgBMB2JZACdIIjDCJJ2dfi/2TRb+7YmAPyPBaQLuhWYeEptxloHB7Dzd3cNAgVJ4X92yIIEDwbLnCEfMnHmq0f/MAG8ze6nqJwwSQliJ/WzuexGVE+N0M7WdQ64iICucc+wXlgIULAA"
       }
     },
     "보령아산병원": {
@@ -5542,6 +5598,13 @@
         "mission": "",
         "values": [],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/734c8073a8da.webp",
+        "page": "https://www.inews24.com/view/1873344",
+        "credit": "포항성모병원 제공(아이뉴스24)",
+        "license": "보도사진",
+        "thumb": "UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JagCdMoADUn4Mx0iD0lkU8K9gAMtCYMj1kJXDWMN1TkotF2SCRd9Xj/xRbN0Wd5+QOA139asfsvYxqkw5iSj1bJ9SoOqFnFXcEwK2Vxs4xOUJv3fduC4kReh6EoxNdNPb+ymbkKWuJ0jf7Ws/RoDIJX5mrjjFW2rTgu3wSQAAAA=="
       }
     },
     "에스포항병원": {
@@ -5630,6 +5693,13 @@
           "의료선교"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/1b520625344d.webp",
+        "page": "https://www.ajunews.com/view/20231106102607024",
+        "credit": "안양샘병원 제공(아주경제)",
+        "license": "보도사진",
+        "thumb": "UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoYABMAPu1arE2ppKSiMBgMATAdiWIAxvWMsm+SGOJD3oh4mMpMD6cYWZUk5YAA/vNxxUxwFxHIhzJk3w+tXaSTU4wurROal42GP0RqFUx0mW0fnDzKhwKwa49vKkpzUIDHHbvQAPTly11i1Olfv7T0PeG9GDU3b8RhBSW1l0lyFtEvBZzuHqfxpO7MaHS4o/WRwInfbcEIPnlBJtXJEFrK9dV2YL/xgCcGogri91AAAA=="
       }
     },
     "동국대학교 일산병원": {
@@ -5736,6 +5806,13 @@
           "협력"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/37b420df921a.webp",
+        "page": "https://kormedi.com/2705602/",
+        "credit": "코메디닷컴",
+        "license": "보도사진",
+        "thumb": "UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JYwC7ABxJNd874M/hzoIxAAD7FwjI1dq610HmqLjxdAZ2lwJiWiJi49SPPExPhfaglfFk9wS6zT5rW90E3Vtt8Z2RrFnPHgO/q/PPP7QhmSAQ7V23699xnTYV905+KxEK/5V/C9cbqbmdHKsJ6xyzYAAAAA=="
       }
     },
     "좋은삼선병원": {
@@ -5820,6 +5897,13 @@
         "mission": "",
         "values": [],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/6dedcfd4ca15.webp",
+        "page": "https://www.newsis.com/view/NISX20240914_0002889238",
+        "credit": "대자인병원 제공(뉴시스)",
+        "license": "보도사진",
+        "thumb": "UklGRpoAAABXRUJQVlA4II4AAABwBACdASoYABAAPu1kqU2ppaQiMAgBMB2JYgCdMoADQxiGK7Bx3qP5EFUagAD+3pSt5xzK5+j4L05vm7iQPc6uXvauL1Db49S0KC9NWrlAotodcWHfjOM7mMd/I/qOM3zj8UKSXXb2PDxvYafOK9GCSgboDR45gnwwf8X1Zlix6oAOpmJAV38zBBuTAAAA"
       }
     },
     "천안충무병원": {
@@ -5884,6 +5968,13 @@
           "나눔경영"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/5345ab9eb7c7.webp",
+        "page": "https://www.etoday.co.kr/news/view/2233937",
+        "credit": "대표 사진: 제주검진센터 · KMI 제공(이투데이)",
+        "license": "보도사진",
+        "thumb": "UklGRpgAAABXRUJQVlA4IIwAAABwBACdASoYABIAPu1kqU2ppaOiMAgBMB2JYgBVuYefwteueCjWy1y/MW+UsAD6WBCzrJcyCHQnx/iTx/QJ2bXfm+UCvcgloaEcAR/61y62mb/gzoY69YwUVp2mB7sG+lqaWrHz0ewzXEvOJPPgd53gf02X/ryMPv1j6QVPeJZltKJMV6rZWjoKIAAAAA=="
       }
     },
     "한국건강관리협회(메디체크)": {
@@ -5894,6 +5985,14 @@
         "mission": "친절과 만족, 감동을 드리는 건강검진 서비스",
         "values": [],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/57c3631299e8.webp",
+        "page": "https://www.livesnews.com/news/article.html?no=60497",
+        "credit": "대표 사진: 인천지부 · 건협 제공(라이브뉴스)",
+        "license": "보도사진",
+        "thumb": "UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZQDA3BZhX3Ky3Zt+UAAA/vHftf4Wt5fVfoQcYvLWaA9j26mhc8iJmVNG0/WWos2cEwJF3yqEdRqFMMhNuxfK4wCXtGICzw3EXupjD04jB3QBSIp392ZZcmIX2PdgzjAhPUkAIsSXOkFj2fRLMAAA",
+        "pos": "center top"
       }
     },
     "강남세브란스병원": {
@@ -6177,6 +6276,13 @@
           "미래지향적 사고"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/bde53a6b0a40.webp",
+        "page": "https://kbmaeil.com/article/20250417500234",
+        "credit": "경북매일",
+        "license": "보도사진",
+        "thumb": "UklGRpoAAABXRUJQVlA4II4AAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOgAug/pq+aGFDoL4AA25G520fTIh5CnSFOTLj7OJTX658ZZbu1ImOGKS0N5V8VluS9C5q5+wi1zY0FhfTsVMRl+n5k91ba3dERI7hBPzRPMvA0lJxH759zl6vnSZkPSwnVRgYHDjVAbucFbslats9EAAAA"
       }
     },
     "연세대학교 원주세브란스기독병원": {
@@ -6648,6 +6754,13 @@
         "toeic": "2026.12 강남성심 방사선사 수시공고 제출서류에 어학성적 없음",
         "test": "서류 → 면접 → 신체검사 (2026.12 강남성심 수시공고 기준, 필기 단계 없음)",
         "essay": "2026 상반기 의료원 직원공채 문항(외부 자소서 사이트 기준): 성장과정·생활신조 / 성격 장단점·취미특기 / 지원동기·입사 후 포부 / 경력기술·기타"
+      },
+      "photo": {
+        "url": "photos/631d0aadedce.webp",
+        "page": "https://mobile.newsis.com/view/NISX20260731_0003731985",
+        "credit": "한강성심병원 제공(뉴시스)",
+        "license": "보도사진",
+        "thumb": "UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQCdMoADTGL9zVkFythUAP7fn4Y8z67Sv0GPDF1EpeMEswMZZGnbzvU/da1wHmPv838q62vYZGZZjNkWulYGI8S8R3sO9AHZ8wwQuGoQaejUONqa+S9PKIwMtiLDVJgAAA=="
       }
     },
     "한림대학교춘천성심병원": {
@@ -6698,6 +6811,13 @@
           "지속가능경영"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/02c400213abb.webp",
+        "page": "https://www.nocutnews.co.kr/news/6591415",
+        "credit": "한림대병원 제공(노컷뉴스)",
+        "license": "보도사진",
+        "thumb": "UklGRrIAAABXRUJQVlA4IKYAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdEf/gJmaSXXukxjrNhY+AAP5gF+hUDeY0JE0I9SNrsxGrT1rYQwC+cWNsysNzAHs4Y70ewrqZHPCA3CvRVwG2UI1UDhu6x8BFXixnp2EUB/Mci+F4drGZRFQkCAw5fGSzja5DRWowkaeCLprDo0whXpZDuGdFjoVZN6DIIGhDEN0GdUKYdFJ8AAAA"
       }
     },
     "영남대학교 영천병원": {
@@ -6875,6 +6995,13 @@
           "봉사하는 병원"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "photos/a549a1881f2c.webp",
+        "page": "https://www.inews365.com/news/article.html?no=878488",
+        "credit": "충북일보",
+        "license": "보도사진",
+        "thumb": "UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZQDKABPP+7Ks58yLFlQA4YtFZjHrB9mbHHE07IcxulJAafd/pip6Kyx0Z4ZBc0mKYDVtpDr1fyOSbfksehAcZeVmMnNSqbyutOW6+yrx8iDZXD6oz+Oyf1blCxvll46SqoAA"
       }
     },
     "제주대학교병원": {
