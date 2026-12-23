@@ -2582,7 +2582,7 @@ const NEW_TO = [
  }
 ];
 const TO_PREP = {"uni": "면허 + 토익 700~900점대(병원별 지원요건 확인) + AI역량검사. 개원 공채는 경력자와 함께 뽑으니 CT·MRI 등 임상 1~2년이 유리", "rt": "방사선치료 실무 경력이 사실상 핵심. RI 면허(일반·감독), 종양학과 실습·계약직 경험", "pub": "블라인드 채용 대비: NCS·전공 필기, 면허, 한국사·컴활 등 가점은 공고에서 확인"};
-const TO_NOTES = ["신규 인원은 병상 수·장비로 어림한 값이며 병원이 발표한 정원이 아닙니다 (800병상 대학병원의 방사선사 전체를 60~90명으로 가정, 기존 병원 이동분 제외).", "개원 일정은 자주 밀립니다. 공개 보도 기준이며 2026년 12월에 정리했습니다. 양성자·중입자 일정은 가동 목표입니다."];
+const TO_NOTES = ["신규 인원은 병상 수·장비로 어림한 값이며 병원이 발표한 정원이 아니다 (800병상 대학병원의 방사선사 전체를 60~90명으로 가정, 기존 병원 이동분 제외).", "개원 일정은 자주 밀린다. 공개 보도 기준이며 2026년 12월에 정리했다. 양성자·중입자 일정은 가동 목표다."];
 
 function renderIntelTab(){
   const hmap = APP.intel?.hospitals || {};
@@ -2649,7 +2649,7 @@ function renderIntelTab(){
   } else if (INTEL_MODE === "future"){
     const row = (k,v) => `<li><strong>${k}</strong> ${esc(v)}</li>`;
     $("futureGrid").innerHTML = `<div class="gcard" style="grid-column:1/-1">
-      <h3>숫자는 추정치입니다</h3>
+      <h3>숫자는 추정치다</h3>
       <ul>${TO_NOTES.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     </div>` + NEW_TO.map(f => `<div class="gcard">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
