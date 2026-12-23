@@ -2343,6 +2343,11 @@ function renderIntelSheet(){
       <div class="exam-box"><div class="exam-box-det"><b>${esc(h.pay.text)}</b></div>
       <div class="exam-box-det" style="margin-top:4px;color:var(--faint)">${esc(h.pay.src)}</div></div></div>`;
   }
+  if (h.public_stats && !SHEET_CAT){
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">연봉·인원·채용 (공시)</h3>
+      <div class="exam-box">${h.public_stats.rows.map(([l,v]) => `<div class="exam-box-det" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="color:var(--faint);flex:none">${esc(l)}</span><b style="text-align:right">${esc(v)}</b></div>`).join("")}
+      <div class="exam-box-det" style="margin-top:6px;color:var(--faint)">${esc(h.public_stats.src)}</div></div></div>`;
+  }
   if (!SHEET_CAT) html += historySection(found.name);
 
   // Official Web & Infra Structured Blocks

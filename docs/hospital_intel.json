@@ -1157,6 +1157,23 @@
       "pay": {
         "text": "약 4,841만원 (2026 예산) · 2025 결산 4,500만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,712만원"
+          ],
+          [
+            "평균 근속",
+            "9.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "879명 · 2024년 550명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "국립중앙의료원": {
@@ -1273,6 +1290,23 @@
       "pay": {
         "text": "약 3,867만원 (2026 예산) · 2025 결산 3,751만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,865만원"
+          ],
+          [
+            "평균 근속",
+            "7.4년"
+          ],
+          [
+            "신규채용 (2025)",
+            "364명 · 2024년 87명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "영남대학교병원": {
@@ -1638,7 +1672,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqIAAABXRUJQVlA4IJYAAADwBACdASoYABIAPu1sq1EppaOiqAqpMB2JZACdM2QBUWSRvI4hKUE9RBkW0M4kQQAA09MJ2qkmDfhCUMvzjW218o22LV3zzKr3NeN++cC9Yj1wH+PQEOyvs6pxIIKvo+y826FSMYbFrIrJUzNquz+NIIUqn4k6fnaS2MtYS0/m61aUhNX0gKOf85W70ElRtEHc8FMAAAA="
       },
-      "desc": "경남 창원시의 대학병원(682병상). CT 4대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 TrueBeam STx."
+      "desc": "경남 창원시의 대학병원(682병상). CT 4대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 TrueBeam STx.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "6,912만원"
+          ],
+          [
+            "평균 근속",
+            "10.2년"
+          ],
+          [
+            "신규채용 (2025)",
+            "319명 · 2024년 207명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 경상국립대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "강릉아산병원": {
       "tier": "상급종합",
@@ -2404,6 +2455,23 @@
       "pay": {
         "text": "약 4,301만원 (2026 예산) · 2025 결산 4,090만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,033만원"
+          ],
+          [
+            "평균 근속",
+            "10.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "273명 · 2024년 115명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "한림대학교성심병원": {
@@ -2908,6 +2976,23 @@
       "pay": {
         "text": "약 4,567만원 (2026 예산) · 2025 결산 4,423만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "8,231만원"
+          ],
+          [
+            "평균 근속",
+            "9.3년"
+          ],
+          [
+            "신규채용 (2025)",
+            "298명 · 2024년 186명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "울산대학교병원": {
@@ -3387,6 +3472,23 @@
       "pay": {
         "text": "약 4,476만원 (2026 예산) · 2025 결산 4,288만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,911만원"
+          ],
+          [
+            "평균 근속",
+            "13.1년"
+          ],
+          [
+            "신규채용 (2025)",
+            "672명 · 2024년 228명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "대구가톨릭대학교병원": {
@@ -3648,7 +3750,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdMoMYAEl+bhBzfA98CzAA/sUcIyvo9qTBDGa86J9JXeYsjVAc9CfZBifqPQZYnAo2JYEY7bHQrcHhLVAwqyyJ4LH0Gr5wzH+hL94LhEd2gJHpvxZbtpHYwdJ85lFwPfHvdvm0Xyuel28NlPbjDrwc6Lkp0UhEIAAA"
       },
-      "desc": "대구 북구의 상급종합병원(959병상). 지역 거점 국립대병원 계열. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 8대 · 혈관조영 8대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam, 배리안 Halcyon. 최근: 2026년 2029년 완공 목표 양성자치료센터 건립 추진 및 하버드 의대 공동 혈액 기반 암 진단 자동화 기술 개발(Nature Biomedical Engineering 표지 논문)."
+      "desc": "대구 북구의 상급종합병원(959병상). 지역 거점 국립대병원 계열. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 8대 · 혈관조영 8대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam, 배리안 Halcyon. 최근: 2026년 2029년 완공 목표 양성자치료센터 건립 추진 및 하버드 의대 공동 혈액 기반 암 진단 자동화 기술 개발(Nature Biomedical Engineering 표지 논문).",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,947만원"
+          ],
+          [
+            "평균 근속",
+            "10.3년"
+          ],
+          [
+            "신규채용 (2025)",
+            "622명 · 2024년 343명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 경북대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "순천향대학교 천안병원": {
       "tier": "2차대학",
@@ -3904,7 +4023,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JQBUieABcfP73FXoC4F307qAAy0r7zm81g3Sc2zgX7ki+43yFPXx/SPL+V/6Yw1CKSAIH9rra9nTUMPcWYJ00kOXzptZHaZNz0XJF7ZbUKM3OKijLwGOsxj7trPwA"
       },
-      "desc": "경남 양산시의 상급종합병원(1,127병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 6대 · 혈관조영 9대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Infinity, 엘렉타 Leksell Gamma Knife Esprit. 최근: 2026년 부산대와 공동으로 국내 최초 피지컬 AI 기반 '휴머노이드 의료로봇 센터' 개소 및 뉴스위크 세계 최고 병원 부울경 2년 연속 1위."
+      "desc": "경남 양산시의 상급종합병원(1,127병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 6대 · 혈관조영 9대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Infinity, 엘렉타 Leksell Gamma Knife Esprit. 최근: 2026년 부산대와 공동으로 국내 최초 피지컬 AI 기반 '휴머노이드 의료로봇 센터' 개소 및 뉴스위크 세계 최고 병원 부울경 2년 연속 1위.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,712만원"
+          ],
+          [
+            "평균 근속",
+            "9.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "879명 · 2024년 550명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 부산대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "삼성서울병원": {
       "tier": "상급종합",
@@ -4765,6 +4901,23 @@
       "pay": {
         "text": "약 5,524만원 (2026 예산) · 2025 결산 5,375만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "8,277만원"
+          ],
+          [
+            "평균 근속",
+            "11.1년"
+          ],
+          [
+            "신규채용 (2025)",
+            "1,355명 · 2024년 653명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "인하대학교병원": {
@@ -5875,6 +6028,23 @@
       "pay": {
         "text": "약 3,532만원 (2026 예산) · 2025 결산 3,413만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "6,633만원"
+          ],
+          [
+            "평균 근속",
+            "9.1년"
+          ],
+          [
+            "신규채용 (2025)",
+            "195명 · 2024년 114명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "전북대학교병원": {
@@ -6010,6 +6180,23 @@
       "pay": {
         "text": "약 4,213만원 (2026 예산) · 2025 결산 4,008만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,729만원"
+          ],
+          [
+            "평균 근속",
+            "11.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "431명 · 2024년 197명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "인제대학교 일산백병원": {
@@ -6264,6 +6451,23 @@
       "pay": {
         "text": "약 4,572만원 (2026 예산) · 2025 결산 4,420만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,658만원"
+          ],
+          [
+            "평균 근속",
+            "9.2년"
+          ],
+          [
+            "신규채용 (2025)",
+            "623명 · 2024년 165명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "인천세종병원": {
@@ -6485,6 +6689,23 @@
       "pay": {
         "text": "약 4,723만원 (2026 예산) · 2025 결산 4,723만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "9,173만원"
+          ],
+          [
+            "평균 근속",
+            "15.2년"
+          ],
+          [
+            "신규채용 (2025)",
+            "92명 · 2024년 83명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 한국원자력의학원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "인제대학교 해운대백병원": {
@@ -6883,6 +7104,23 @@
       "pay": {
         "text": "약 4,459만원 (2026 예산) · 2025 결산 4,459만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "8,299만원"
+          ],
+          [
+            "평균 근속",
+            "7.7년"
+          ],
+          [
+            "신규채용 (2025)",
+            "803명 · 2024년 545명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "가톨릭대학교 성빈센트병원": {
@@ -7244,7 +7482,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdIFzCNJCmew0GYhCDBDtAAP6xkw3SrVPIwI4ZXSJ/rPchsM6qjcvyQXdOzyqadC0wW6tCY5JJ6XhxnrJaVnRVj2IEmgfnLkBXwJ0GUJ9D7KUuwkHXuaYb03AYCZYcCtn522BnW0/NyFb3imHXAlz0neAA"
       },
-      "desc": "서울 강동구의 공공병원(1,381병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 4대 · MRI 4대 · 방사선치료기 1대 · 핵의학 장비 5대 · 혈관조영 4대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
+      "desc": "서울 강동구의 공공병원(1,381병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 4대 · MRI 4대 · 방사선치료기 1대 · 핵의학 장비 5대 · 혈관조영 4대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,172만원"
+          ],
+          [
+            "평균 근속",
+            "11.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "679명 · 2024년 856명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "고려대학교 구로병원": {
       "tier": "상급종합",
@@ -7522,7 +7777,16 @@
         "license": "CC0",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JZQCw7CGKtEd5I10lslwA/pAlKWJPVQGLtgAQK9onQUud2iM2OesFIhxbdspxgp9ZFlmuknxuQ70bSU/a4br0r3UIa3rOozG28mV1cub7gWJOZHJkeAo7aQt/ZTQAAAA="
       },
-      "desc": "서울 서초구의 상급종합병원(1,269병상). 가톨릭중앙의료원 계열. CT 9대 · MRI 9대 · 방사선치료기 5대 · 핵의학 장비 10대 · 혈관조영 10대. 방사선치료: 배리안 Halcyon, 아큐레이 Radixact, 아큐레이 TomoTherapy HI-ART. 최근: 2026년 혈액병원 다발골수종 임상시험 대상자 자동 선별 AI 소프트웨어 자체 개발·적용 및 CAR-T·이중항체 면역세포치료 고도화."
+      "desc": "서울 서초구의 상급종합병원(1,269병상). 가톨릭중앙의료원 계열. CT 9대 · MRI 9대 · 방사선치료기 5대 · 핵의학 장비 10대 · 혈관조영 10대. 방사선치료: 배리안 Halcyon, 아큐레이 Radixact, 아큐레이 TomoTherapy HI-ART. 최근: 2026년 혈액병원 다발골수종 임상시험 대상자 자동 선별 AI 소프트웨어 자체 개발·적용 및 CAR-T·이중항체 면역세포치료 고도화.",
+      "public_stats": {
+        "rows": [
+          [
+            "방사선사 수",
+            "150여 명 (영상의학·핵의학·종양·심혈관팀)"
+          ]
+        ],
+        "src": "데일리팜 인터뷰 기사 · 오래된 기사라 현재 인원과 다를 수 있음"
+      }
     },
     "중앙대학교병원": {
       "tier": "상급종합",
@@ -8026,6 +8290,23 @@
       "pay": {
         "text": "약 4,400만원 (2026 예산) · 2025 결산 4,324만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "8,242만원"
+          ],
+          [
+            "평균 근속",
+            "10.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "280명 · 2024년 201명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "한양대학교구리병원": {
@@ -8269,6 +8550,23 @@
       "pay": {
         "text": "약 4,704만원 (2026 예산) · 2025 결산 4,549만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,947만원"
+          ],
+          [
+            "평균 근속",
+            "10.3년"
+          ],
+          [
+            "신규채용 (2025)",
+            "622명 · 2024년 343명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "경상국립대학교병원": {
@@ -8401,6 +8699,23 @@
       "pay": {
         "text": "약 4,068만원 (2026 예산) · 2025 결산 4,068만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "6,912만원"
+          ],
+          [
+            "평균 근속",
+            "10.2년"
+          ],
+          [
+            "신규채용 (2025)",
+            "319명 · 2024년 207명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "순천향대학교 구미병원": {
@@ -8902,6 +9217,23 @@
       "pay": {
         "text": "약 4,304만원 (2026 예산) · 2025 결산 4,304만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "8,721만원"
+          ],
+          [
+            "평균 근속",
+            "9.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "61명 · 2024년 48명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "단국대학교병원": {
@@ -9222,7 +9554,28 @@
         "license": "CC BY-SA 3.0",
         "thumb": "UklGRpwAAABXRUJQVlA4IJAAAADQBACdASoYABIAPu1mq06ppaOiKA1RMB2JZQDDcAz+qcDf8/76Xev43acKQjnzgAD+61Ryzjk8SdKIl6z1RBDUCvQEbZneCayA2uwKE2PS8ZqLqbYLnQeQLyBOK8lecn5JiVPmJl58gHon+tfRFPhgsdRFsEnilivcgO2EI5R1PULar7IlBC8n0VxZKCwAAAA="
       },
-      "desc": "서울 중랑구의 공공병원(655병상). 지역 공공의료를 맡는 병원. CT 4대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "서울 중랑구의 공공병원(655병상). 지역 공공의료를 맡는 병원. CT 4대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "6,330만원"
+          ],
+          [
+            "보건직 인원",
+            "208명 (정원 205명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "5,709만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "7년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "성남시의료원": {
       "tier": "공공·의료원",
@@ -9310,7 +9663,28 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdACP/hc4vD0LBLhN7KWAA/pAWI26V1zGVdpqqf8u8iJghf4DqumijleC3wmwCelWpUQ6wwlikHnHbJa2VlJrfrtv4sstBOFgF92vvirtzDTpNu+MaY8pQAA=="
       },
-      "desc": "경기 성남시의 공공병원(299병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경기 성남시의 공공병원(299병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,510만원"
+          ],
+          [
+            "보건직 인원",
+            "103명 (정원 147명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,617만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "5년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "인천광역시의료원": {
       "tier": "공공·의료원",
@@ -9407,7 +9781,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JaACdACIG9rXABWe9aISgAP7G3EFihEjZmzZVH5NBQT1C9rGEpSysqPBpJXZUYsIll0CNeM5IQdM2K1iP8+4Q1nkWXM7KjwsiGrMLKqyzlCZvv67f9d0gURIAAA=="
       },
-      "desc": "인천 동구의 공공병원(317병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "인천 동구의 공공병원(317병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,427만원"
+          ],
+          [
+            "보건직 인원",
+            "86명 (정원 46명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "5,937만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "9년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "강원특별자치도 원주의료원": {
       "tier": "공공·의료원",
@@ -9494,7 +9889,28 @@
         "license": "CC0",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYgCdABxH5NqpRZV+lp5tAAD+kr7jtrZg3TU5HJBYOS2DIxiQjsmZxAWNCZ0Um5ha7mQEa4YzGkQ7SkY0LsDGa7xX1ISajQjizXnjIesAuYWmkxaEJyFoihlqDR7aAAA="
       },
-      "desc": "강원 원주시의 공공병원(279병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "강원 원주시의 공공병원(279병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,295만원"
+          ],
+          [
+            "보건직 인원",
+            "84명 (정원 84명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "3,486만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "10년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "대구의료원": {
       "tier": "공공·의료원",
@@ -9583,7 +9999,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQC7BagBmcuOrrRPvXXroADLTvB4WFWppipRBMIlLkbndUdrXP05lx3tddfEtshMsWmUtLN5YEITcN+wq16OgEiZiePbLjdNRwkNLlWrdn/XYqBthTHRlnX/Z4XY4u6Z/ebFwNuSJhKTrzaeisIrfit6Cbn2VMZoDAAA"
       },
-      "desc": "대구 서구의 공공병원(433병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "대구 서구의 공공병원(433병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,859만원"
+          ],
+          [
+            "보건직 인원",
+            "92명 (정원 89명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "3,827만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "11년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "서울특별시 서남병원": {
       "tier": "공공·의료원",
@@ -9873,7 +10310,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBafP1QHlD3SHiABZMZFdAnyIcAA9d1yIL0FTtpeXYdiUSj3kcB/WPuoXFzthFAoFtdguxBa7Rtbc1DiDNoDT6kHRNR2Jfajdg5lPOQE6Hum31yKiYkBMJnFq28NY9TvAg07tTxhYtDsalevW8STxcaHCCdDwcKiHm9+HII3Q9H/kIQqlV9Jjf8AAA=="
       },
-      "desc": "대전 대덕구의 공공병원(380병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "대전 대덕구의 공공병원(380병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,172만원"
+          ],
+          [
+            "평균 근속",
+            "11.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "679명 · 2024년 856명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "인천보훈병원": {
       "tier": "공공·의료원",
@@ -9949,7 +10403,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoYAAsAPu1iqU2ppaOiMAgBMB2JZQC7ACKa2oArkJDouS+AAP6RvCW+QsFwIe3tyfjYeKk90lokSFTpZhvQc2WWECyv4NUvnrbMa+77dPdW03URv8clsu4wgr63Gbh+nQ+RoDbD24Iln3hnRWSC2QIY4pSEYWoPogAAAA=="
       },
-      "desc": "인천 미추홀구의 공공병원(137병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "인천 미추홀구의 공공병원(137병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,172만원"
+          ],
+          [
+            "평균 근속",
+            "11.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "679명 · 2024년 856명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "부산보훈병원": {
       "tier": "공공·의료원",
@@ -10044,7 +10515,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYAA4APu1iqU2ppaQiMAgBMB2JYwC06YyA5AVlgnbxzui5rYAA/rkE+V7NDBwn6CO7yVV+nWC1VqXMHp9XJCuA0ULYcCAGfRi6ffs5sZbwUGU76mxs1HvbYpW4sPfuwnC9nnezOHErSY65rYdPjCHKUILpDHRlfmlSW8lFs3ZtjxTSXbl/Cgy/hE+EjjyzawAAAA=="
       },
-      "desc": "부산 사상구의 공공병원(475병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "부산 사상구의 공공병원(475병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,172만원"
+          ],
+          [
+            "평균 근속",
+            "11.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "679명 · 2024년 856명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "근로복지공단 산재병원": {
       "tier": "공공·의료원",
@@ -10159,7 +10647,28 @@
         "license": "CC BY-SA 3.0",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAABwBACdASoYABIAPu1eqlAppKOisBgIATAdiWUAxnwFJxrIn9X6kX/ktSAMAAD+r3foqNpmk3PgIDCvOpfdx80pWZqPFaG6bl2+DhfDp1CPhgHOw/hVaRnaacP5hDgaztuh1AsixAxJu9tyrTVJtPimbcbRFmbAAAA="
       },
-      "desc": "충북 청주시의 공공병원(583병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "충북 청주시의 공공병원(583병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,028만원"
+          ],
+          [
+            "보건직 인원",
+            "135명 (정원 122명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,228만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "9년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "지방의료원(공통)": {
       "tier": "공공·의료원",
@@ -12070,7 +12579,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDE2Yxs36dWcQQ8imQZTZuPIAD9U85LLl53RkDSHW7qdsds/fYtH3ej4zp+Um4wS9XaEHqyyl5TTJdogpBB5zrJxvLaGafpmAF7TWqJn6MlgmR+idAH7goqBGWau04rCQM3D8O66aubKSyEX5dK4Rrvnjxlf4tciKEySAAAAA=="
       },
-      "desc": "전남 화순군의 상급종합병원(655병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 8대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 Clinac 21Ex, 지멘스 ARTISTE MV, 배리안 CLINAC iX. 최근: 2026년 미국 뉴스위크 7년 연속 세계 최고 암 전문병원 선정 및 sLLM·VLM 기반 전원 암환자 진료서류 자동 요약 AI 적용."
+      "desc": "전남 화순군의 상급종합병원(655병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 8대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 Clinac 21Ex, 지멘스 ARTISTE MV, 배리안 CLINAC iX. 최근: 2026년 미국 뉴스위크 7년 연속 세계 최고 암 전문병원 선정 및 sLLM·VLM 기반 전원 암환자 진료서류 자동 요약 AI 적용.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,911만원"
+          ],
+          [
+            "평균 근속",
+            "13.1년"
+          ],
+          [
+            "신규채용 (2025)",
+            "672명 · 2024년 228명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 전남대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "조선대학교병원": {
       "tier": "상급종합",
@@ -12284,7 +12810,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRq4AAABXRUJQVlA4IKIAAABQBACdASoYAA8APu1kqU4ppaOiMAgBMB2JbACdBagBndo7ThaKO02vCbYAAP6usup2q9SREOJDApIZiEs+RDxrjxMzqKc94rHjYbYbC+e2+/A3Ewwjz6QX8zOw05A8sBOJkkwNyVvK6vF2giqv5I2YhX49ORxi+igZppWTq5owY8u6ZfYPZNLx90/jtXxZ2itGPaJV4BNUHLb6mwxMQznAAAA="
       },
-      "desc": "세종시의 대학병원(500병상). CT 3대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 3대. 방사선치료: MRIdian System, 엘렉타 Versa HD."
+      "desc": "세종시의 대학병원(500병상). CT 3대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 3대. 방사선치료: MRIdian System, 엘렉타 Versa HD.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,658만원"
+          ],
+          [
+            "평균 근속",
+            "9.2년"
+          ],
+          [
+            "신규채용 (2025)",
+            "623명 · 2024년 165명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 충남대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "가톨릭대학교 대전성모병원": {
       "tier": "2차대학",
@@ -13260,6 +13803,23 @@
       "pay": {
         "text": "약 3,819만원 (2026 예산) · 2025 결산 3,422만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,044만원"
+          ],
+          [
+            "평균 근속",
+            "10.2년"
+          ],
+          [
+            "신규채용 (2025)",
+            "107명 · 2024년 99명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "경상북도 안동의료원": {
@@ -13349,7 +13909,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoYAA0APu1iqk4ppaQiMAgBMB2JQBOkDgBgWhNZsj0PafIMwAD+YWQvH5wymszGJ61yeTb48DGOnBF2R5dPiCxaK+R3JHtLzkwVgX3xbt9vfSfNDpx6t0fGpx259/eu/FiUwmEywcyOThB4yV7M5xIB9mN2tbAmECyTBcQc9JwXcezyLgsnnOz4Celg448iIAA="
       },
-      "desc": "경북 안동시의 공공병원(246병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경북 안동시의 공공병원(246병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,716만원"
+          ],
+          [
+            "보건직 인원",
+            "41명 (정원 43명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,336만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "9년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "경상북도 김천의료원": {
       "tier": "공공·의료원",
@@ -13437,7 +14018,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYAAoAPu1mqk4ppaOiMAgBMB2JZQAAW+8vARzGsekjLvYsAP7tlwkt83TkiEnAekBfaAtWQHQCcCck0nPAlsOFjSek6NjCwMpDu6Ugd76PQAQOMmTjIh0Wh3YeqbME+YlhZiE54RCz713Rh8gAAA=="
       },
-      "desc": "경북 김천시의 공공병원(296병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경북 김천시의 공공병원(296병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,889만원"
+          ],
+          [
+            "보건직 인원",
+            "72명 (정원 56명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "3,450만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "26년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "경기도의료원 수원병원": {
       "tier": "공공·의료원",
@@ -13523,7 +14125,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JZACdMoSA2ClVhDl4olD1E7kAAP7q8Db/uEm+qOb2wAkqBY7ElXhIjrpZqPly3ERJIgMucYza7m4wHcOVT1h88x0t+obsP71Ws7HxjLlKZlKhzSYMVmTmPpz9TMkR5hv0ZSZ2koXCxoAA"
       },
-      "desc": "경기 수원시의 공공병원(156병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경기 수원시의 공공병원(156병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,567만원"
+          ],
+          [
+            "보건직 인원",
+            "59명 (정원 60명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,934만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "10년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "경기도의료원 의정부병원": {
       "tier": "공공·의료원",
@@ -13606,7 +14229,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqgAAABXRUJQVlA4IJwAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBhQBC2G41APD7Y5BEbXQIAA/u1v/NxwfnM/RdJWbOMQha75tORkjklrtn1X70+5e3lYHGH9mGzW1GH42QrI9wEoRNK1bTJClfvOyvypHhiJZInyGLAyfSD8E1R+LHDz1XBftfPR59qkx23R7D3sQk2z3LS2u+AvPCs5qw0ZI1NyAAA="
       },
-      "desc": "경기 의정부시의 공공병원(203병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경기 의정부시의 공공병원(203병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "6,698만원"
+          ],
+          [
+            "보건직 인원",
+            "46명 (정원 49명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,075만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "13년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "경기도의료원 파주병원": {
       "tier": "공공·의료원",
@@ -13687,7 +14331,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaACw/f/gPATuz5w9wEMy9oAA/tQfrQGKTlatfaxPTAxXQoa/7khtIswzSskqAZTGAZREVlpraq8GX6TheBk4uKJIttWOVzzKrmoeJ2I4lSwiI7ZrLJKbxqAAAA=="
       },
-      "desc": "경기 파주시의 공공병원(200병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경기 파주시의 공공병원(200병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "6,288만원"
+          ],
+          [
+            "보건직 인원",
+            "55명 (정원 58명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,133만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "9년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "경기도의료원 이천병원": {
       "tier": "공공·의료원",
@@ -13778,7 +14443,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCdMoAlyAhUKU32FHgA/ufYKBmvk4vdbfR8lZw1I68SoUso04Sb2Lm37DWl6IpnoL8LhYhbZ9EgWxHEMjkmSlfAGiFrs8Q9B699PqxCiCi0uSXx4fEe/OkMlzn7c01/kQZMtV41fcyx4N5f+Tq+B/bfWMj2oz9IiyUHOgAAAA=="
       },
-      "desc": "경기 이천시의 공공병원(206병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경기 이천시의 공공병원(206병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,593만원"
+          ],
+          [
+            "보건직 인원",
+            "66명 (정원 69명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,240만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "7년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "경기도의료원 안성병원": {
       "tier": "공공·의료원",
@@ -13864,7 +14550,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRowAAABXRUJQVlA4IIAAAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBadBDHH3xoqnExOYAD+alt7NTLq0DUNOvMQrQIFhhqnppKxkUAklIFKC0gqRyMq2Lvr+MEuXoQtmq/4QX47t2vsTBLpavqvbW5UZj5o++W0RgMAF4sX7+aImwItrqgFBim18AAAAA=="
       },
-      "desc": "경기 안성시의 공공병원(201병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경기 안성시의 공공병원(201병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "5,204만원"
+          ],
+          [
+            "보건직 인원",
+            "64명 (정원 70명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,082만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "7년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "경기도의료원 포천병원": {
       "tier": "공공·의료원",
@@ -13943,7 +14650,28 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdAB9PhGrJOtKhwYK3Hw3AAP7W2IKC2IDtScLLdAnx6Qp0Jp1ZEJdpWXSzEp7vdfLfSx7LFp46S9L0E1qqnjIpM3FhoQ6KfHlIcETV3erEbhYg8d0bMb/w5JEduyo8CdkbwtbmRAX44RUXoj/xSAKg1FyOWavP3Z6HVb3yGGPrp5N1JMU2G4AAAA=="
       },
-      "desc": "경기 포천시의 공공병원(150병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다."
+      "desc": "경기 포천시의 공공병원(150병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심입니다.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "6,297만원"
+          ],
+          [
+            "보건직 인원",
+            "51명 (정원 53명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "4,465만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "11년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "서울특별시 동부병원": {
       "tier": "공공·의료원",
@@ -14445,7 +15173,24 @@
         "license": "보도사진",
         "thumb": "UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdIDZgwBgG2W5RK+x6w4R0AAD94pWVk5QaZ07IWcTwwSwVN36IzU26KIPosdjSWDahZIfPxvK+9vAyw8JQyYrvWf1MHk5YZbL6zfxeSPalOM38IEo0QbPQ+QyEc2eT5BDKWVLIBEge4y8vaHL5X4TigknCUlfKk2EoQpeWNcgA"
       },
-      "desc": "광주 광산구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심입니다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
+      "desc": "광주 광산구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심입니다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,172만원"
+          ],
+          [
+            "평균 근속",
+            "11.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "679명 · 2024년 856명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "대구보훈병원": {
       "tier": "공공·의료원",
@@ -14543,7 +15288,24 @@
         "license": "보도사진",
         "thumb": "UklGRqwAAABXRUJQVlA4IKAAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZACsAB59UCfDNT05AAD+qVwdG7HgxokzgDaruFpcSBC1WPthjRuffHsK7L0WfobE1KjzGj5Vh+0iU3ARFCEkWOBtkqODl9ZxmoDaD8t+JCkfsFJdmloQbSrUKj6+VyycF82ZyXkdtg2ZW833uYiYu54r4p6tFs3ihZeFfKLqODwYsqYBi6AA"
       },
-      "desc": "대구 달서구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
+      "desc": "대구 달서구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심입니다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
+      "public_stats": {
+        "rows": [
+          [
+            "직원 평균연봉 (2025)",
+            "7,172만원"
+          ],
+          [
+            "평균 근속",
+            "11.6년"
+          ],
+          [
+            "신규채용 (2025)",
+            "679명 · 2024년 856명"
+          ]
+        ],
+        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+      }
     },
     "부산의료원": {
       "tier": "공공·의료원",
@@ -14633,7 +15395,28 @@
         "license": "공공누리 1유형",
         "thumb": "UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JQBUesYsbbafjRMMUvvYAAP1R1h5tcO33in/kj+agTm5pG4QYqlQ3fGleJF+SO64J/hT7q0yen7sDK8p5FNV+kccux2Rw8poejBIQgGlrFErY59BCIgHNREXrlGw9r6j7qe3YpzThsp0xhuXl05a5fUaNr6+QkKAAAA=="
       },
-      "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심입니다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포."
+      "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심입니다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포.",
+      "public_stats": {
+        "rows": [
+          [
+            "보건직 평균연봉 (2025)",
+            "6,150만원"
+          ],
+          [
+            "보건직 인원",
+            "122명 (정원 114명)"
+          ],
+          [
+            "신입 평균보수 (전 직종)",
+            "3,797만원"
+          ],
+          [
+            "평균 근속 (전 직종)",
+            "10년"
+          ]
+        ],
+        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
+      }
     },
     "대구파티마병원": {
       "tier": "일반종합",

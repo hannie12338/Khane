@@ -27,6 +27,7 @@ OFFICIAL_HOSPITAL_KEYS = (
     "beds",
     "key_equipment",
     "equipment_counts",
+    "public_stats",
     "core_values",
     "apply_meta",
     "group_policy",
