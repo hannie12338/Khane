@@ -126,6 +126,12 @@
           "생명존중"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Daejeon_Eulji_Medical_Center,_Eulji_University.jpg/960px-Daejeon_Eulji_Medical_Center,_Eulji_University.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Daejeon_Eulji_Medical_Center,_Eulji_University.jpg",
+        "credit": "이강철",
+        "license": "CC BY-SA 4.0"
       }
     },
     "성균관대학교 삼성창원병원": {
@@ -183,7 +189,13 @@
         "test": "GSAT 미실시, 서류 후 실무·경영진 면접 중심",
         "essay": "총 3문항 (각 최대 750 Byte): 1) 성장과정 및 학교생활, 2) 지원부문 관련 장점 및 보완점, 3) 지원동기 및 입사 후 포부"
       },
-      "group_policy": "삼성서울병원·강북삼성병원과 독립 법인으로 원칙적 중복지원 가능"
+      "group_policy": "삼성서울병원·강북삼성병원과 독립 법인으로 원칙적 중복지원 가능",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Samsung_Changwon_Hospital.jpg/960px-Samsung_Changwon_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Samsung_Changwon_Hospital.jpg",
+        "credit": "IRTC1015",
+        "license": "Public domain"
+      }
     },
     "이대목동병원": {
       "tier": "상급종합",
@@ -740,7 +752,13 @@
         "test": "온라인 AI역량검사(잡플렉스/JOBDA) 필수 응시, 별도 전공 필기시험 없음",
         "essay": "총 5문항 (각 500자 이내): 1) 성장과정, 2) 최종학교 재학시절(경력), 3) 직무 장단점·보완점, 4) 조직생활 중요 덕목과 이유, 5) 지원동기 및 입사 후 포부"
       },
-      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Dongsan_Hospital.jpg/960px-Dongsan_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Dongsan_Hospital.jpg",
+        "credit": "Rushanziatdinov",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "창원경상국립대학교병원": {
       "tier": "2차대학",
@@ -915,7 +933,13 @@
         "test": "신역검(AI역량검사: 성향·전략게임·영상면접) 실시, 필기시험 없음",
         "essay": "총 6문항 (최대 1,200자): 1) 성장과정·가정환경, 2) 성격·장단점, 3) 생활관·취미·특기, 4) 재학 중 관심영역·동아리·사회경험, 5) 지원동기, 6) 입사 후 각오·향후계획"
       },
-      "group_policy": "단독 병원 공채 (동일 병원 내 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 병원 내 중복지원 불가)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/%EA%B0%80%EC%B2%9C%EA%B8%B8%EB%B3%91%EC%9B%90_%EB%B3%B8%EA%B4%80_%EC%A0%84%EA%B2%BD,_2024%EB%85%84_10%EC%9B%94.jpg/960px-%EA%B0%80%EC%B2%9C%EA%B8%B8%EB%B3%91%EC%9B%90_%EB%B3%B8%EA%B4%80_%EC%A0%84%EA%B2%BD,_2024%EB%85%84_10%EC%9B%94.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%EC%B2%9C%EA%B8%B8%EB%B3%91%EC%9B%90_%EB%B3%B8%EA%B4%80_%EC%A0%84%EA%B2%BD,_2024%EB%85%84_10%EC%9B%94.jpg",
+        "credit": "Narubaru7",
+        "license": "CC BY 4.0"
+      }
     },
     "서울특별시 보라매병원": {
       "tier": "2차대학",
@@ -1045,7 +1069,13 @@
         "test": "필기시험 없음, AI역량검사 없음 (서류 후 면접 직행)",
         "essay": "총 3문항: 1) 지원동기 및 입사 후 포부(100~500자), 2) 직무 전문성을 위한 노력과 성과(안산 100~1,000자), 3) 의료환경 팀워크 및 협력 사례(100~500자)"
       },
-      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)"
+      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Korea_University_Ansan_Hospital.JPG/960px-Korea_University_Ansan_Hospital.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Korea_University_Ansan_Hospital.JPG",
+        "credit": "hyolee2",
+        "license": "CC BY-SA 3.0"
+      }
     },
     "가톨릭대학교 은평성모병원": {
       "tier": "2차대학",
@@ -1162,6 +1192,12 @@
       "pay": {
         "text": "약 4,301만원 (2026 예산) · 2025 결산 4,090만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chungbuk_National_University_Hospital.JPG/960px-Chungbuk_National_University_Hospital.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Chungbuk_National_University_Hospital.JPG",
+        "credit": "hyolee2",
+        "license": "CC BY-SA 3.0"
       }
     },
     "한림대학교성심병원": {
@@ -1339,7 +1375,13 @@
         "test": "인적성검사 또는 AI역량검사 (시즌별 공고 상이)",
         "essay": null
       },
-      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)"
+      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9D%B8%EC%B2%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90_2025%EB%85%84_12%EC%9B%94%EA%B2%BD.jpg/960px-%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9D%B8%EC%B2%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90_2025%EB%85%84_12%EC%9B%94%EA%B2%BD.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%9D%B8%EC%B2%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90_2025%EB%85%84_12%EC%9B%94%EA%B2%BD.jpg",
+        "credit": "Narubaru7",
+        "license": "CC BY 4.0"
+      }
     },
     "국민건강보험 일산병원": {
       "tier": "공공·의료원",
@@ -1398,6 +1440,12 @@
       "pay": {
         "text": "약 4,567만원 (2026 예산) · 2025 결산 4,423만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90.jpg/960px-%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90.jpg",
+        "credit": "Kth696586",
+        "license": "CC BY-SA 4.0"
       }
     },
     "울산대학교병원": {
@@ -1514,7 +1562,13 @@
         "test": "GSAT 생략·면접 중심 또는 시즌별 인성검사/역량검증 유동 적용",
         "essay": "총 3문항 (각 최대 250자 초단문): 1) 임상·전공 현장 자부심 경험, 2) 핵심가치 기반 5년 후 전문가 모습, 3) 변화하는 의료환경(AI·디지털헬스 등) 임상 현장 적용 아이디어"
       },
-      "group_policy": "삼성서울병원·삼성창원병원과 독립 법인으로 원칙적 중복지원 가능 (전형 일정 중복 여부 확인 필요)"
+      "group_policy": "삼성서울병원·삼성창원병원과 독립 법인으로 원칙적 중복지원 가능 (전형 일정 중복 여부 확인 필요)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kangbuk_Samsung_Hospital.JPG/960px-Kangbuk_Samsung_Hospital.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Kangbuk_Samsung_Hospital.JPG",
+        "credit": "Abasaa",
+        "license": "Public domain"
+      }
     },
     "가톨릭관동대학교 국제성모병원": {
       "tier": "2차대학",
@@ -1567,6 +1621,12 @@
           "동료의식"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%EA%B5%AD%EC%A0%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD_new_rgb.jpg/960px-%EA%B5%AD%EC%A0%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD_new_rgb.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B5%AD%EC%A0%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD_new_rgb.jpg",
+        "credit": "Ishprmkt",
+        "license": "CC BY-SA 4.0"
       }
     },
     "전남대학교병원": {
@@ -1796,7 +1856,13 @@
         "test": "온라인 인성검사",
         "essay": "순천향대 공통 5문항 (각 100~600자: 창의성·진취성·고객지향성·협조성·신뢰성)"
       },
-      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지"
+      "group_policy": "순천향대학교 중앙의료원 산하 병원(서울·부천·천안·구미) 동일 시즌 간 중복지원 엄격 금지",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EB%B3%91%EC%9B%90_%EC%B2%9C%EC%95%8820200530_174425.jpg/960px-%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EB%B3%91%EC%9B%90_%EC%B2%9C%EC%95%8820200530_174425.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EC%88%9C%EC%B2%9C%ED%96%A5%EB%8C%80%ED%95%99%EB%B3%91%EC%9B%90_%EC%B2%9C%EC%95%8820200530_174425.jpg",
+        "credit": "Bongsun",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "양산부산대학교병원": {
       "tier": "상급종합",
@@ -2065,7 +2131,13 @@
         "test": "인적성검사 또는 AI역량검사 (시즌별 공고 상이)",
         "essay": null
       },
-      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)"
+      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EB%B6%80%EC%B2%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg/960px-%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EB%B6%80%EC%B2%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EB%B6%80%EC%B2%9C%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg",
+        "credit": "Narubaru7",
+        "license": "CC BY 4.0"
+      }
     },
     "아주대학교병원": {
       "tier": "상급종합",
@@ -2729,6 +2801,12 @@
           "[2025] 상급종합병원 구조전환 지원사업 참여 및 신관(새병원) 운영 안정화·본관 연계 리모델링 추진",
           "[2026] 산자부 220억 원 규모 'AI 융합 에스테틱 의료기기 글로벌 사업화' 선정 및 과기정통부 데이터안심구역 고성능 GPU 고도화 사업 추진"
         ]
+      },
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Konyang_University_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Konyang_University_Hospital.jpg",
+        "credit": "Jorobeq",
+        "license": "CC BY-SA 3.0"
       }
     },
     "강원대학교병원": {
@@ -2785,6 +2863,12 @@
           "탁월성"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Gangwon_National_University_Hospital.jpg/960px-Gangwon_National_University_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Gangwon_National_University_Hospital.jpg",
+        "credit": "Neoalpha",
+        "license": "CC0"
       }
     },
     "전북대학교병원": {
@@ -3006,6 +3090,16 @@
         "CT": 3,
         "MRI": 2,
         "Angio": 3
+      },
+      "core_values": {
+        "mission": "",
+        "values": [
+          "Care",
+          "Collaboration",
+          "Challenge",
+          "Commitment"
+        ],
+        "issues": []
       }
     },
     "한국원자력의학원 원자력병원": {
@@ -3190,7 +3284,13 @@
         "test": "AI역량검사 및 면접 중심, 별도 전공 필기시험 없음",
         "essay": "총 4문항 (각 최대 2,000자 장문): 1) 지원동기·입사 후 꿈, 2) 직무 필요 역량과 노력·경험, 3) 차별화된 강점과 보완 약점 사례, 4) 본원 핵심가치 중 부합 가치 선택 및 경험"
       },
-      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 시즌 내 중복지원 불가)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Kosin_University_Gospel_Hospital.jpg/960px-Kosin_University_Gospel_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kosin_University_Gospel_Hospital.jpg",
+        "credit": "LittleT889",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "분당서울대학교병원": {
       "tier": "상급종합",
@@ -3499,7 +3599,13 @@
         "test": "필기시험 없음, AI역량검사 없음 (서류 후 면접 직행)",
         "essay": "총 3문항: 1) 지원동기 및 입사 후 포부(100~500자), 2) 직무 전문성을 위한 노력과 성과(구로 100~1,000자), 3) 의료환경 팀워크 및 협력 사례(100~500자)"
       },
-      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)"
+      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 불합격 처리)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90_%EA%B5%AC%EB%A1%9C%EB%B3%91%EC%9B%90.jpg/960px-%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90_%EA%B5%AC%EB%A1%9C%EB%B3%91%EC%9B%90.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90_%EA%B5%AC%EB%A1%9C%EB%B3%91%EC%9B%90.jpg",
+        "credit": "Korea University Medicine PR Manager",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "가톨릭대학교 서울성모병원": {
       "tier": "상급종합",
@@ -3995,6 +4101,12 @@
       "pay": {
         "text": "약 4,068만원 (2026 예산) · 2025 결산 4,068만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/20191208_112551Gyeongsang_university2.jpg/960px-20191208_112551Gyeongsang_university2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:20191208_112551Gyeongsang_university2.jpg",
+        "credit": "Asfreeas",
+        "license": "CC BY-SA 4.0"
       }
     },
     "순천향대학교 구미병원": {
@@ -4395,6 +4507,12 @@
           "박애·헌신"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Seoul_Medical_Center.JPG/960px-Seoul_Medical_Center.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Seoul_Medical_Center.JPG",
+        "credit": "hyolee2",
+        "license": "CC BY-SA 3.0"
       }
     },
     "성남시의료원": {
@@ -4438,6 +4556,12 @@
           "발전"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%EC%84%B1%EB%82%A8%EC%8B%9C%EC%9D%98%EB%A3%8C%EC%9B%90_%EC%A0%84%EA%B2%BD.jpg/960px-%EC%84%B1%EB%82%A8%EC%8B%9C%EC%9D%98%EB%A3%8C%EC%9B%90_%EC%A0%84%EA%B2%BD.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EC%84%B1%EB%82%A8%EC%8B%9C%EC%9D%98%EB%A3%8C%EC%9B%90_%EC%A0%84%EA%B2%BD.jpg",
+        "credit": "성남시의료원",
+        "license": "CC BY-SA 4.0"
       }
     },
     "인천광역시의료원": {
@@ -4513,6 +4637,16 @@
         "test": "서류(자격증·어학 정량, 방사선사 1명이면 10배수) → 인·적성검사(미응시 시 면접 불합격) → 면접",
         "qual": "방사선사 면허 소지자. 서류 가산 자격증: 컴활 1급 10점·2급 5점, 한국사 1급 10점·2급 5점·3급 3점 등",
         "src": "원주의료원 2025-100호 신규직원 공고 (2025.09, 보건직 8급 방사선사)"
+      },
+      "core_values": {
+        "mission": "지역주민의 건강증진과 지역보건의료 발전에 기여",
+        "values": [
+          "고객만족",
+          "혁신추구",
+          "상호협력",
+          "사회공헌"
+        ],
+        "issues": []
       }
     },
     "대구의료원": {
@@ -4538,6 +4672,11 @@
         "CT": 1,
         "MRI": 1,
         "Angio": 1
+      },
+      "core_values": {
+        "mission": "시민이 먼저 찾고 신뢰하는 지역거점 공공병원 (2026 신임 원장 비전)",
+        "values": [],
+        "issues": []
       }
     },
     "서울특별시 서남병원": {
@@ -4589,6 +4728,14 @@
       },
       "equipment_counts": {
         "CT": 1
+      },
+      "core_values": {
+        "mission": "소방공무원 건강을 지키고 충북 중부권 필수의료를 책임지는 공공병원",
+        "values": [
+          "의료의 질",
+          "환자 안전"
+        ],
+        "issues": []
       }
     },
     "경찰병원": {
@@ -4629,6 +4776,12 @@
           "책임"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/National_Police_Hospital_of_Korea.JPG/960px-National_Police_Hospital_of_Korea.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:National_Police_Hospital_of_Korea.JPG",
+        "credit": "IRTC1015",
+        "license": "Public domain"
       }
     },
     "대전보훈병원": {
@@ -4788,6 +4941,12 @@
           "신뢰·소통"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Cheongju_Medical_Center.JPG/960px-Cheongju_Medical_Center.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Cheongju_Medical_Center.JPG",
+        "credit": "hyolee2",
+        "license": "CC BY-SA 3.0"
       }
     },
     "지방의료원(공통)": {
@@ -4832,6 +4991,14 @@
         "RT": 1,
         "NM": 2,
         "Angio": 5
+      },
+      "core_values": {
+        "mission": "",
+        "values": [
+          "나눔",
+          "인류애"
+        ],
+        "issues": []
       }
     },
     "보령아산병원": {
@@ -4854,6 +5021,11 @@
       "equipment_counts": {
         "CT": 1,
         "MRI": 1
+      },
+      "core_values": {
+        "mission": "사랑과 열정으로 지역주민의 건강과 삶의 질 향상 (아산재단: 가장 어려운 이웃을 돕는다)",
+        "values": [],
+        "issues": []
       }
     },
     "정읍아산병원": {
@@ -4876,6 +5048,11 @@
       "equipment_counts": {
         "CT": 1,
         "MRI": 1
+      },
+      "core_values": {
+        "mission": "최상의 진료서비스와 봉사정신으로 지역민의 건강한 삶에 기여 (아산재단: 가장 어려운 이웃을 돕는다)",
+        "values": [],
+        "issues": []
       }
     },
     "포항세명기독병원": {
@@ -4920,6 +5097,15 @@
         "RT": 2,
         "NM": 2,
         "Angio": 4
+      },
+      "core_values": {
+        "mission": "기독교정신으로 생명의 존엄성을 지키고 국민보건 향상에 기여",
+        "values": [
+          "믿음",
+          "소망",
+          "사랑"
+        ],
+        "issues": []
       }
     },
     "포항성모병원": {
@@ -4958,6 +5144,14 @@
         "RT": 1,
         "NM": 1,
         "Angio": 2
+      },
+      "core_values": {
+        "mission": "가난하고 소외된 자, 병든 자를 위한 수도회 정신 실천",
+        "values": [
+          "사랑",
+          "박애"
+        ],
+        "issues": []
       }
     },
     "에스포항병원": {
@@ -4986,6 +5180,16 @@
         "CT": 2,
         "MRI": 2,
         "Angio": 3
+      },
+      "core_values": {
+        "mission": "",
+        "values": [
+          "소통",
+          "네트워크",
+          "연구혁신",
+          "통합"
+        ],
+        "issues": []
       }
     },
     "안양샘병원": {
@@ -5020,6 +5224,11 @@
         "RT": 1,
         "NM": 2,
         "Angio": 2
+      },
+      "core_values": {
+        "mission": "통합의료와 전인치유로 생명사랑을 실현하는 선교병원",
+        "values": [],
+        "issues": []
       }
     },
     "동국대학교 일산병원": {
@@ -5072,6 +5281,12 @@
           "상생협력"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Dongguk_University_Ilsan_Hospital.JPG/960px-Dongguk_University_Ilsan_Hospital.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Dongguk_University_Ilsan_Hospital.JPG",
+        "credit": "hyolee2",
+        "license": "CC BY-SA 4.0"
       }
     },
     "부산 온종합병원": {
@@ -5108,6 +5323,11 @@
         "RT": 1,
         "NM": 1,
         "Angio": 3
+      },
+      "core_values": {
+        "mission": "생명을 온전하게, 세상을 따뜻하게, 인류를 건강하게",
+        "values": [],
+        "issues": []
       }
     },
     "좋은삼선병원": {
@@ -5137,6 +5357,11 @@
         "CT": 2,
         "MRI": 2,
         "Angio": 3
+      },
+      "core_values": {
+        "mission": "환자에게 건강을, 직원에게 행복을, 사회에 사랑을 나누는 병원",
+        "values": [],
+        "issues": []
       }
     },
     "대자인병원": {
@@ -5172,6 +5397,11 @@
         "MRI": 3,
         "NM": 2,
         "Angio": 4
+      },
+      "core_values": {
+        "mission": "환자를 치료하는 것만이 아니라 환자의 마음을 얻는다",
+        "values": [],
+        "issues": []
       }
     },
     "천안충무병원": {
@@ -5203,6 +5433,11 @@
         "MRI": 2,
         "NM": 1,
         "Angio": 3
+      },
+      "core_values": {
+        "mission": "환자에게 사랑받고 직원이 긍지를 갖고 사회에 봉사하는 병원",
+        "values": [],
+        "issues": []
       }
     },
     "KMI 한국의학연구소": {
@@ -5294,7 +5529,13 @@
         "qual": "졸업예정자 지원 불가 · 즉시 출근 가능자 · 계약 6개월 후 정규직 전환 평가",
         "src": "2026.12 영상의학과 방사선사 공고"
       },
-      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한"
+      "group_policy": "연세의료원(신촌·강남·용인세브란스) 내 타 정규직 공고 합격자·대기자 중복지원 원칙적 제한",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Emergency_department_gangnam_severance.jpg/960px-Emergency_department_gangnam_severance.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Emergency_department_gangnam_severance.jpg",
+        "credit": "Parkyongjoo",
+        "license": "CC BY-SA 3.0"
+      }
     },
     "경희대학교병원": {
       "tier": "상급종합",
@@ -5418,6 +5659,12 @@
           "혁신"
         ],
         "issues": []
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Inje_University_Sanggye_Paik_Hospital.jpg/960px-Inje_University_Sanggye_Paik_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Inje_University_Sanggye_Paik_Hospital.jpg",
+        "credit": "U2em",
+        "license": "CC BY-SA 3.0"
       }
     },
     "일산차병원": {
@@ -5480,6 +5727,15 @@
       "pay": {
         "text": "약 4,607만원 (2026 예산) · 2025 결산 4,451만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "core_values": {
+        "mission": "",
+        "values": [
+          "실용우선 경영",
+          "정직한 진료",
+          "미래지향적 사고"
+        ],
+        "issues": []
       }
     },
     "연세대학교 원주세브란스기독병원": {
@@ -5540,7 +5796,13 @@
         "test": "자체 온라인 인적성·직무능력검사 실시",
         "essay": null
       },
-      "group_policy": "원주연세의료원 소속 독립 채용으로 신촌·강남·용인 세브란스병원과 별개 지원 가능 (동일 원주연세의료원 내 중복지원 제한 여부 확인 필요)"
+      "group_policy": "원주연세의료원 소속 독립 채용으로 신촌·강남·용인 세브란스병원과 별개 지원 가능 (동일 원주연세의료원 내 중복지원 제한 여부 확인 필요)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/2020-04-03_10.38.28_Wonju_Sevrance_Christian_Hospital.jpg/960px-2020-04-03_10.38.28_Wonju_Sevrance_Christian_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2020-04-03_10.38.28_Wonju_Sevrance_Christian_Hospital.jpg",
+        "credit": "Choi Kwang-mo",
+        "license": "CC0"
+      }
     },
     "화순전남대학교병원": {
       "tier": "상급종합",
@@ -5655,7 +5917,13 @@
         "toeic": "필수 점수 없음, 공인어학성적 제출 시 서류 가점 (2026.9 정규직 공고 기준)",
         "test": "필수: 평점 3.0/4.5 이상 · 서류 → 전공 필기+인성검사 → 면접(실기) · 인턴 3개월"
       },
-      "group_policy": "중복지원 불가 (2026.9 정규직 공고)"
+      "group_policy": "중복지원 불가 (2026.9 정규직 공고)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Chosun_University_Hospital.jpg/960px-Chosun_University_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Chosun_University_Hospital.jpg",
+        "credit": "Neoalpha",
+        "license": "CC0"
+      }
     },
     "세종충남대학교병원": {
       "tier": "2차대학",
@@ -5807,6 +6075,12 @@
         "toeic": "2026.12 강남성심 방사선사 수시공고 제출서류에 어학성적 없음",
         "test": "서류 → 면접 → 신체검사 (2026.12 강남성심 수시공고 기준, 필기 단계 없음)",
         "essay": "2026 상반기 의료원 직원공채 문항(외부 자소서 사이트 기준): 성장과정·생활신조 / 성격 장단점·취미특기 / 지원동기·입사 후 포부 / 경력기술·기타"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90_%EC%8B%A0%EA%B4%80.jpg/960px-%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90_%EC%8B%A0%EA%B4%80.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90_%EC%8B%A0%EA%B4%80.jpg",
+        "credit": "Kth696586",
+        "license": "CC BY-SA 4.0"
       }
     },
     "한림대학교동탄성심병원": {
@@ -5867,6 +6141,12 @@
         "toeic": "2026.12 강남성심 방사선사 수시공고 제출서류에 어학성적 없음",
         "test": "서류 → 면접 → 신체검사 (2026.12 강남성심 수시공고 기준, 필기 단계 없음)",
         "essay": "2026 상반기 의료원 직원공채 문항(외부 자소서 사이트 기준): 성장과정·생활신조 / 성격 장단점·취미특기 / 지원동기·입사 후 포부 / 경력기술·기타"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Q16099199_Hallym_Hospital_Dongtan_A01.JPG/960px-Q16099199_Hallym_Hospital_Dongtan_A01.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Q16099199_Hallym_Hospital_Dongtan_A01.JPG",
+        "credit": "revi",
+        "license": "CC BY 2.0 kr"
       }
     },
     "한림대학교한강성심병원": {
@@ -5975,6 +6255,15 @@
         "CT": 1,
         "MRI": 1,
         "Angio": 1
+      },
+      "core_values": {
+        "mission": "",
+        "values": [
+          "친절한 의료인",
+          "화목한 직장인",
+          "믿음직한 전문인"
+        ],
+        "issues": []
       }
     },
     "구미차병원": {
@@ -6090,6 +6379,15 @@
           "Allura Xper FD20 (심평원)",
           "Azurion 7B20 (심평원)"
         ]
+      },
+      "core_values": {
+        "mission": "구료제민 (건국대 건학이념)",
+        "values": [
+          "성(誠)",
+          "신(信)",
+          "의(義)"
+        ],
+        "issues": []
       }
     },
     "제주대학교병원": {
@@ -6206,6 +6504,11 @@
         "test": "서류 → 면접 → 채용신체검사",
         "qual": "모집 부문 중복지원 불가",
         "src": "2026.12 타직종(시설) 정규직 공고 — 방사선사는 공고별 확인"
+      },
+      "core_values": {
+        "mission": "환자 최우선의 공공의료원",
+        "values": [],
+        "issues": []
       }
     },
     "경기도의료원 수원병원": {
@@ -6460,6 +6763,15 @@
         "CT": [
           "Revolution Frontier (심평원)"
         ]
+      },
+      "core_values": {
+        "mission": "시민의 건강증진을 실현하는 최고의 공공병원",
+        "values": [
+          "안전",
+          "신뢰",
+          "배려"
+        ],
+        "issues": []
       }
     }
   }
