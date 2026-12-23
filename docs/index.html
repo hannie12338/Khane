@@ -122,6 +122,11 @@
 
   *{box-sizing:border-box}
   html{font-size:15.5px}
+  html.font-small body{zoom:.9}
+  .sheet-photo{margin:0 0 14px}
+  .sheet-photo img{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;background:var(--line)}
+  .sheet-photo figcaption{margin-top:4px;text-align:right;font-size:10.5px}
+  .sheet-photo figcaption a{color:var(--faint);text-decoration:none}
   html.font-large body{zoom:1.1}
   body{
     margin:0;
@@ -1162,6 +1167,7 @@
       <button type="button" class="btn subtle" id="btnSyncModal" title="Mac ↔ 폰 동기화"><span class="dot muted" id="dSync"></span>동기화</button>
       <button type="button" class="btn subtle" id="btnInstallGuide" title="Mac/모바일 앱으로 설치 안내"><span class="hide-sm">Mac </span>앱 설치</button>
       <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="다크/라이트 모드 전환">테마</button>
+      <button type="button" class="btn subtle" id="btnStaticFont" hidden title="글자 크기: 작게·보통·크게" aria-label="글자 크기 바꾸기">가±</button>
       <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
       <button type="button" class="btn primary local-only" id="btnScanNow">
         <svg id="scanIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
@@ -1854,9 +1860,10 @@
           <div class="pref-row">
             <div class="pref-info">
               <div class="pref-label">글자 크기</div>
-              <div class="pref-desc">화면이 작게 느껴지면 크게 모드로 전환하세요.</div>
+              <div class="pref-desc">작게 · 보통 · 크게 중에서 고르세요.</div>
             </div>
             <div class="seg" role="group" aria-label="글자 크기 선택" id="fontSeg">
+              <button type="button" data-font-val="small" aria-pressed="false">작게</button>
               <button type="button" data-font-val="normal" aria-pressed="true">보통</button>
               <button type="button" data-font-val="large" aria-pressed="false">크게</button>
             </div>
@@ -1989,11 +1996,13 @@ function applyTheme(mode){
 darkMql.addEventListener("change", () => { if (currentTheme === "system") applyTheme("system"); });
 applyTheme(currentTheme);
 
+const FONT_SIZES = { small:"작게", normal:"보통", large:"크게" };
 function applyFontSize(sz){
-  const large = sz === "large";
-  document.documentElement.classList.toggle("font-large", large);
-  try { localStorage.setItem("radFont", large ? "large" : "normal"); } catch(e){}
-  document.querySelectorAll("#fontSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fontVal === (large ? "large" : "normal"))));
+  const v = FONT_SIZES[sz] ? sz : "normal";
+  document.documentElement.classList.toggle("font-small", v === "small");
+  document.documentElement.classList.toggle("font-large", v === "large");
+  try { localStorage.setItem("radFont", v); } catch(e){}
+  document.querySelectorAll("#fontSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fontVal === v)));
 }
 applyFontSize(localStorage.getItem("radFont") || "normal");
 
@@ -2323,7 +2332,8 @@ function renderIntelSheet(){
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
-  let html = (showChat && h.summary) ? `<div class="sheet-sum">${esc(h.summary)}</div>` : "";
+  let html = (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" loading="lazy" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
+  if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
@@ -3761,6 +3771,12 @@ if ($("btnMobFilter")) $("btnMobFilter").addEventListener("click", () => {
 });
 $("cTg").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("btnScanNow").addEventListener("click", () => runScanNow("fast"));
+$("btnStaticFont").addEventListener("click", () => {
+  const order = Object.keys(FONT_SIZES);
+  const next = order[(order.indexOf(localStorage.getItem("radFont") || "normal") + 1) % order.length];
+  applyFontSize(next);
+  toast(`글자 크기: ${FONT_SIZES[next]}`, "ok");
+});
 $("btnStaticTheme").addEventListener("click", () => {
   const eff = document.documentElement.getAttribute("data-theme");
   applyTheme(eff === "dark" ? "light" : "dark");
@@ -3870,7 +3886,7 @@ document.querySelectorAll("#themeSeg button").forEach(b => b.addEventListener("c
 }));
 document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("click", () => {
   applyFontSize(b.dataset.fontVal);
-  toast(b.dataset.fontVal === "large" ? "글자 크기: 크게" : "글자 크기: 보통", "ok");
+  toast(`글자 크기: ${FONT_SIZES[b.dataset.fontVal]}`, "ok");
 }));
 
 // === Pass Probability Simulator (Web Worker 10,000-iter Monte Carlo) ===
@@ -4985,6 +5001,7 @@ document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEven
     document.querySelectorAll(".local-only").forEach(el => el.hidden = true);
     $("kpiStrip").classList.add("static-mode");
     $("btnStaticTheme").hidden = false;
+    $("btnStaticFont").hidden = false;
   }
   try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }

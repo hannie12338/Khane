@@ -71,7 +71,13 @@
         "test": "AI역량검사 (서류전형 단계 동시/연계 실시, 필기시험 없음)",
         "essay": "총 6문항 (공백 포함): 1) 성장과정/자기신조(250자), 2) 지원동기/포부(400자), 3) 업무수행능력(300자), 4) 팀웍/협력(250자), 5) 열정/몰입성(250자), 6) 동아리/사회봉사(200자)"
       },
-      "group_policy": "연세의료원(신촌·강남·용인세브란스) 산하 타 정규직 채용 합격자 또는 대기자 신분인 경우 중복지원 원칙적 제한 (원주세브란스기독병원은 원주연세의료원 별도 인사라인으로 독립)"
+      "group_policy": "연세의료원(신촌·강남·용인세브란스) 산하 타 정규직 채용 합격자 또는 대기자 신분인 경우 중복지원 원칙적 제한 (원주세브란스기독병원은 원주연세의료원 별도 인사라인으로 독립)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Severance_Hospital.jpg/960px-Severance_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Severance_Hospital.jpg",
+        "credit": "Integral",
+        "license": "CC BY-SA 2.0 kr"
+      }
     },
     "대전을지대학교병원": {
       "tier": "2차대학",
@@ -228,7 +234,13 @@
         "test": "온라인 종합인적성검사 + AI면접(뷰인터 등) 필수 병행 (미응시 시 면접 자격 박탈)",
         "essay": "총 5문항 (각 최대 500자): 1) 성장과정, 2) 성격(장단점), 3) 생활신조, 4) 지원동기 및 포부, 5) 특기사항(경험·경력기술)"
       },
-      "group_policy": "이화의료원(이대목동·이대서울) 통합 공개채용 진행, 동일 기간 내 두 병원 간 및 타 공고 중복지원 불가"
+      "group_policy": "이화의료원(이대목동·이대서울) 통합 공개채용 진행, 동일 기간 내 두 병원 간 및 타 공고 중복지원 불가",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Ewha_Womans_University_Mokdong_Hospital_at_Entrance_Spot.jpg/960px-Ewha_Womans_University_Mokdong_Hospital_at_Entrance_Spot.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Ewha_Womans_University_Mokdong_Hospital_at_Entrance_Spot.jpg",
+        "credit": "호로조",
+        "license": "CC BY-SA 3.0"
+      }
     },
     "한양대학교병원": {
       "tier": "상급종합",
@@ -283,7 +295,13 @@
         "test": "AI역량검사(AI면접) 실시, 별도 전공 필기시험 없음",
         "essay": "총 5문항 계열: 성장과정·가치관, 학교생활, 성격 장단점, 경력·실습·기타활동, 지원동기 및 입사 후 포부"
       },
-      "group_policy": "한양대학교병원(서울)과 한양대학교구리병원은 별도 독립 채용 진행으로 일정 중복 없을 시 원칙적 복수지원 가능 (단, 해당 연도 공고 유의사항 재확인 필요)"
+      "group_policy": "한양대학교병원(서울)과 한양대학교구리병원은 별도 독립 채용 진행으로 일정 중복 없을 시 원칙적 복수지원 가능 (단, 해당 연도 공고 유의사항 재확인 필요)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/2015-02-28%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90148.jpg/960px-2015-02-28%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90148.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:2015-02-28%ED%95%9C%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90148.jpg",
+        "credit": "최광모",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "건국대학교병원": {
       "tier": "상급종합",
@@ -345,7 +363,13 @@
         "test": "잡다(JOBDA) 신역검(AI역량검사: 성향·전략게임·영상면접) 서류 합격 후 실시, 필기시험 없음",
         "essay": "총 5문항 (각 500자 이내): 1) 성장과정, 2) 장단점, 3) 지원동기·입사 후 포부, 4) 대내외 주요 활동사항, 5) 본원의 현재와 미래에 대한 생각"
       },
-      "group_policy": "단독 병원 공채 (동일 병원 내 타 부서·전형 중복지원 불가)"
+      "group_policy": "단독 병원 공채 (동일 병원 내 타 부서·전형 중복지원 불가)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Konkuk_University_Hospital_20241102_003.jpg/960px-Konkuk_University_Hospital_20241102_003.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Konkuk_University_Hospital_20241102_003.jpg",
+        "credit": "Mobius6",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "가톨릭대학교 의정부성모병원": {
       "tier": "2차대학",
@@ -515,6 +539,12 @@
       "pay": {
         "text": "약 4,841만원 (2026 예산) · 2025 결산 4,500만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Pusan_National_University_Hospital.JPG/960px-Pusan_National_University_Hospital.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Pusan_National_University_Hospital.JPG",
+        "credit": "Abasaa",
+        "license": "Public domain"
       }
     },
     "국립중앙의료원": {
@@ -578,6 +608,12 @@
         "essay": "블라인드 입사지원서·자기소개서",
         "qual": "면허 소지 + 면허신고 완료 · 직무관련 전공 5과목 성적 서류 반영 · 중복지원 불가",
         "src": "2026.10 보건의료직 6급 방사선사 공고(제2026-375호)"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/National_Medical_Center.jpg/960px-National_Medical_Center.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:National_Medical_Center.jpg",
+        "credit": "parkyongjoo",
+        "license": "CC BY-SA 3.0"
       }
     },
     "영남대학교병원": {
@@ -943,7 +979,13 @@
         "src": "2026.9 하반기 블라인드 채용(장애인 특별우대) 보건직 공고 — 일반 공채는 조건 확인",
         "essay": "총 5문항 (각 최소 100자, 250~500자): 1) 지원동기·목표(300자), 2-1) 직무경험·역할(250자), 2-2) 직무수행 기여(250자), 3) 협업 문제해결 경험(300자), 4) 핵심가치 5가지 중 1개 선택 사례(500자) ※ 문항은 공고로 미확인"
       },
-      "group_policy": "서울대학교병원 본원·분당서울대병원과 독립 채용으로 교차 중복지원 가능 (필기·면접 일정 중복 유의)"
+      "group_policy": "서울대학교병원 본원·분당서울대병원과 독립 채용으로 교차 중복지원 가능 (필기·면접 일정 중복 유의)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EB%B3%91%EC%9B%90.jpg/960px-%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EB%B3%91%EC%9B%90.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EB%B3%91%EC%9B%90.jpg",
+        "credit": "Kth696586",
+        "license": "CC BY-SA 3.0"
+      }
     },
     "고려대학교 안산병원": {
       "tier": "상급종합",
@@ -1581,6 +1623,12 @@
       "pay": {
         "text": "약 4,476만원 (2026 예산) · 2025 결산 4,288만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Chonnam_National_University_Hospital%2C_Dong-gu%2C_Gwangju_03.jpg/960px-Chonnam_National_University_Hospital%2C_Dong-gu%2C_Gwangju_03.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Chonnam_National_University_Hospital,_Dong-gu,_Gwangju_03.jpg",
+        "credit": "대한민국역사박물관 현대사아카이브",
+        "license": "공공누리 1유형"
       }
     },
     "대구가톨릭대학교병원": {
@@ -1952,7 +2000,13 @@
         "test": "잡다(JOBDA) AI역량검사 (인성·적성·게임·영상면접, 기존 응시결과 불러오기 지원)",
         "essay": "총 2문항 (공백 포함): 1) 성장과정·지원동기·장단점·취미·희망업무 및 포부 등 자유서술(1,500~2,500자), 2) 본원 핵심가치 중 부합 가치 선택 및 경험(500~1,500자)"
       },
-      "group_policy": "아산사회복지재단 산하 강릉아산병원 등과 별도 독립 채용 시스템 운영으로 신규 공채 시 원칙적 중복지원 가능 (단, 전형·면접일 중복 및 공고별 유의사항 확인 필요)"
+      "group_policy": "아산사회복지재단 산하 강릉아산병원 등과 별도 독립 채용 시스템 운영으로 신규 공채 시 원칙적 중복지원 가능 (단, 전형·면접일 중복 및 공고별 유의사항 확인 필요)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Asan_Medical_Center.jpg/960px-Asan_Medical_Center.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Asan_Medical_Center.jpg",
+        "credit": "Edit4567",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "가톨릭대학교 부천성모병원": {
       "tier": "2차대학",
@@ -2209,6 +2263,12 @@
       "pay": {
         "text": "약 5,524만원 (2026 예산) · 2025 결산 5,375만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Seoul_National_University_Hospital.jpg/960px-Seoul_National_University_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seoul_National_University_Hospital.jpg",
+        "credit": "Oleg Kurtsev",
+        "license": "CC BY-SA 3.0"
       }
     },
     "인하대학교병원": {
@@ -2502,7 +2562,13 @@
         "test": "필기시험 없음, AI역량검사 없음 (서류 후 면접 직행)",
         "essay": "총 3문항: 1) 지원동기 및 입사 후 포부(100~500자), 2) 직무 전문성을 위한 노력과 성과(안암 200~500자), 3) 의료환경 팀워크 및 협력 사례(100~500자)"
       },
-      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 지원 건 무효·불합격 처리)"
+      "group_policy": "고려대학교의료원 산하 안암·구로·안산병원 동일 기간 신규 공채 중복지원 엄격 금지 (적발 시 전체 지원 건 무효·불합격 처리)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90_%EC%95%88%EC%95%94%EB%B3%91%EC%9B%90.jpg/960px-%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90_%EC%95%88%EC%95%94%EB%B3%91%EC%9B%90.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90_%EC%95%88%EC%95%94%EB%B3%91%EC%9B%90.jpg",
+        "credit": "Korea University Medicine PR Manager",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "가톨릭대학교 여의도성모병원": {
       "tier": "2차대학",
@@ -2708,6 +2774,17 @@
       "pay": {
         "text": "약 3,532만원 (2026 예산) · 2025 결산 3,413만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "core_values": {
+        "mission": "섬김과 나눔의 정신으로 최상의 교육, 연구, 진료를 통하여 국민의 건강한 삶에 기여한다 (비전: 강원 의료의 질과 품격을 높이는 병원)",
+        "values": [
+          "전문성",
+          "상호존중",
+          "변화와 혁신",
+          "사명감",
+          "탁월성"
+        ],
+        "issues": []
       }
     },
     "전북대학교병원": {
@@ -3183,6 +3260,12 @@
       "pay": {
         "text": "약 4,459만원 (2026 예산) · 2025 결산 4,459만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/%28picture%29_Seoul_National_University_Bundang_Hospital.jpg/960px-%28picture%29_Seoul_National_University_Bundang_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:(picture)_Seoul_National_University_Bundang_Hospital.jpg",
+        "credit": "Myminje",
+        "license": "CC0"
       }
     },
     "가톨릭대학교 성빈센트병원": {
@@ -3482,7 +3565,13 @@
         "test": "오프라인 인적성검사·필기시험 또는 시즌별 AI역량검사 병행/도입",
         "essay": "총 4문항: 1) 지원동기 및 입사 후 목표(500자), 2) 성장과정·가치관·생활신조 실천 사례(500자), 3) 조직 내 의사소통 및 갈등 해결 경험(500자), 4) 직무관련 경력 및 경험 활동(1,000자)"
       },
-      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)"
+      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg/960px-%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%84%9C%EC%9A%B8%EC%84%B1%EB%AA%A8%EB%B3%91%EC%9B%90.jpg",
+        "credit": "Aspere",
+        "license": "CC0"
+      }
     },
     "중앙대학교병원": {
       "tier": "상급종합",
@@ -3835,6 +3924,12 @@
       "pay": {
         "text": "약 4,704만원 (2026 예산) · 2025 결산 4,549만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD_%283%29.jpg/960px-%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD_%283%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90%EC%A0%84%EA%B2%BD_(3).jpg",
+        "credit": "대외",
+        "license": "CC BY-SA 4.0"
       }
     },
     "경상국립대학교병원": {
@@ -4134,6 +4229,18 @@
       "pay": {
         "text": "약 4,304만원 (2026 예산) · 2025 결산 4,304만원",
         "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
+      },
+      "core_values": {
+        "mission": "첨단의생명 연구를 선도하는 국가과학기술특성화병원을 기반으로 국민건강과 국민안전에 기여한다",
+        "values": [
+          "헌신",
+          "혁신",
+          "책임",
+          "적극성",
+          "상호존중",
+          "전문성"
+        ],
+        "issues": []
       }
     },
     "단국대학교병원": {
@@ -4636,7 +4743,16 @@
     "근로복지공단 산재병원": {
       "tier": "공공·의료원",
       "region": "전국",
-      "place": "전국 산재병원"
+      "place": "전국 산재병원",
+      "core_values": {
+        "mission": "근로복지공단 공통 · 산재보험과 근로복지서비스로 일하는 삶의 보호와 행복에 기여한다",
+        "values": [
+          "책임과 신뢰",
+          "전문성과 혁신",
+          "공감과 소통"
+        ],
+        "issues": []
+      }
     },
     "청주의료원": {
       "tier": "공공·의료원",
@@ -4662,6 +4778,16 @@
         "CT": 2,
         "MRI": 2,
         "Angio": 1
+      },
+      "core_values": {
+        "mission": "통합의료체계로 건강중심 사람중심의 지역거점공공병원",
+        "values": [
+          "가치추구",
+          "사회공헌",
+          "인간존중",
+          "신뢰·소통"
+        ],
+        "issues": []
       }
     },
     "지방의료원(공통)": {
@@ -5082,12 +5208,27 @@
     "KMI 한국의학연구소": {
       "tier": "검진·기관",
       "region": "전국",
-      "place": "전국 · 대형검진기관"
+      "place": "전국 · 대형검진기관",
+      "core_values": {
+        "mission": "보건이세 — 건강을 지킴으로써 세상을 이롭게 한다 (경영이념)",
+        "values": [
+          "고객사랑",
+          "정도경영",
+          "직원행복",
+          "나눔경영"
+        ],
+        "issues": []
+      }
     },
     "한국건강관리협회(메디체크)": {
       "tier": "검진·기관",
       "region": "전국",
-      "place": "전국 · 공익검진기관"
+      "place": "전국 · 공익검진기관",
+      "core_values": {
+        "mission": "친절과 만족, 감동을 드리는 건강검진 서비스",
+        "values": [],
+        "issues": []
+      }
     },
     "강남세브란스병원": {
       "tier": "상급종합",
@@ -5216,7 +5357,13 @@
         "test": "전공 필기시험 없음, 서류 후 인성검사/AI역검(시즌별 상이) 및 면접 진행",
         "essay": "각 500자 내외: 성장과정, 성격·생활신조, 세부경력(실습·동아리·봉사), 지원동기·포부, 바람직한 의료기사/전문가상"
       },
-      "group_policy": "경희대학교병원(경희의료원)과 강동경희대학교병원은 법인 및 인사시스템이 분리되어 중복지원 가능"
+      "group_policy": "경희대학교병원(경희의료원)과 강동경희대학교병원은 법인 및 인사시스템이 분리되어 중복지원 가능",
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kyunghee_University_Hospital.jpg/960px-Kyunghee_University_Hospital.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Kyunghee_University_Hospital.jpg",
+        "credit": "Multinett",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "인제대학교 상계백병원": {
       "tier": "2차대학",
@@ -5544,6 +5691,17 @@
           "Azurion 7M20 (2대 · 심평원)",
           "Azurion 7B20 (심평원)"
         ]
+      },
+      "core_values": {
+        "mission": "최상의 교육·연구·진료를 실현하여 인류의 건강과 행복에 기여한다",
+        "values": [
+          "고객공감",
+          "혁신",
+          "융합",
+          "열정",
+          "조화와 협력"
+        ],
+        "issues": []
       }
     },
     "가톨릭대학교 대전성모병원": {
