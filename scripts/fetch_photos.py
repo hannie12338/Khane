@@ -20,7 +20,7 @@ def download(src, page):
 
 def to_webp(raw, dest):
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
-    if im.width < 300 or im.height < 150:
+    if im.width < 280 or im.height < 150:
         raise ValueError(f"too small {im.size}")
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA")

@@ -84,10 +84,10 @@
   "license": "CC BY 4.0"
  },
  "국민건강보험 일산병원": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/일산병원.jpg/960px-일산병원.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90.jpg",
-  "credit": "Kth696586",
-  "license": "CC BY-SA 4.0"
+  "src": "https://www.nhimc.or.kr/common/front/kor/images/sub/hp-introduction-pic-1.png",
+  "page": "https://www.nhimc.or.kr/conts/104002001000000.do",
+  "credit": "국민건강보험 일산병원 홈페이지",
+  "license": "병원 공식 홈페이지"
  },
  "강북삼성병원": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kangbuk_Samsung_Hospital.JPG/960px-Kangbuk_Samsung_Hospital.JPG",
@@ -495,6 +495,114 @@
   "src": "https://www.uuh.ulsan.kr/_Img/Content/_history.jpg",
   "page": "https://www.uuh.ulsan.kr/kr/index.php?pCode=MN0000048",
   "credit": "울산대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "명지병원": {
+  "src": "https://mjh.or.kr/board/get_img.do?a_num=85515332&b_num=17817&thum=Y&f_num=1&type=img",
+  "page": "https://mjh.or.kr/main/main.do",
+  "credit": "명지병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "대구의료원": {
+  "src": "https://www.daegumc.co.kr/board/get_img.do?a_num=77618897&b_num=163&thum=Y&f_num=1&type=img",
+  "page": "https://www.daegumc.co.kr/main/contents.do?a_num=77618897",
+  "credit": "대구의료원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "강릉아산병원": {
+  "src": "https://www.asanfoundation.or.kr/af/images/businessInfo/pic_kangrung.jpg",
+  "page": "https://www.asanfoundation.or.kr/af/bsns.medical.amc1.sp",
+  "credit": "강릉아산병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "정읍아산병원": {
+  "src": "https://www.asanfoundation.or.kr/af/images/businessInfo/pic_jungeup.jpg",
+  "page": "https://www.asanfoundation.or.kr/af/bsns.medical.amc2.sp",
+  "credit": "정읍아산병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "좋은삼선병원": {
+  "src": "https://www.samsun.or.kr/images/sub/Intro/banner-main/banner-main-intro-pc.jpg",
+  "page": "https://www.samsun.or.kr/intro",
+  "credit": "좋은삼선병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "천안충무병원": {
+  "src": "https://www.cmhos.co.kr/images/page/introduction_copy.jpg",
+  "page": "https://www.cmhos.co.kr/cmhos/about/about.asp",
+  "credit": "천안충무병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "세종충남대학교병원": {
+  "src": "https://www.cnush.co.kr/images/main/sub04/sub040104_img47.jpg",
+  "page": "https://www.cnush.co.kr/main/sub04_0104.do",
+  "credit": "세종충남대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "전북대학교병원": {
+  "src": "https://www.jbuh.co.kr/images/main/sub05/sub050102_sec1.jpg",
+  "page": "https://www.jbuh.co.kr/main/sub05_01_02.do",
+  "credit": "전북대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "강동경희대학교병원": {
+  "src": "https://www.khnmc.or.kr/resources/KR/medical/images/introdoc/khnmc_hospital_01.jpg",
+  "page": "https://www.khnmc.or.kr/kr/introduction/pr/gallery.do",
+  "credit": "강동경희대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "대구가톨릭대학교병원": {
+  "src": "https://www.dcmc.co.kr/data/board/board_7/00(2).jpg",
+  "page": "https://www.dcmc.co.kr/",
+  "credit": "대구가톨릭대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "중앙대학교광명병원": {
+  "src": "https://gh.cauhs.or.kr/common/front/home/images/sub/img_building01.jpg",
+  "page": "https://gh.cauhs.or.kr/home/conts/103005003000000.do",
+  "credit": "중앙대학교광명병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "용인세브란스병원": {
+  "src": "https://yi.severance.healthcare/_res/yuhs/yi/img/about/about/img-about1_260303.png",
+  "page": "https://yi.severance.healthcare/yi/about/about.do",
+  "credit": "용인세브란스병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "인천광역시의료원": {
+  "src": "https://www.icmc.or.kr/cgi/upload_img/20201042411_editor_image.jpg",
+  "page": "https://www.icmc.or.kr/common_page/contents_page.php?board_code=122&tsort=6&msort=77&ssort=122",
+  "credit": "인천광역시의료원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "제주대학교병원": {
+  "src": "https://www.jejunuh.co.kr/thumbnail/BBSMSTR_000000000062/920_BBS_202612031009575000.JPG",
+  "page": "https://www.jejunuh.co.kr/",
+  "credit": "제주대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "서울특별시 서남병원": {
+  "src": "http://www.seoulsnh.or.kr/images/m6_l1_photo.jpg",
+  "page": "http://www.seoulsnh.or.kr/intro/intro01.asp?AC_F=6&AC_S=1",
+  "credit": "서울특별시 서남병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "동남권원자력의학원": {
+  "src": "https://www.dirams.re.kr/file/imageSrc.do?sfn=20261215121146907_%eb%8f%99%eb%82%a8%ea%b6%8c%ec%9b%90%ec%9e%90%eb%a0%a5%ec%9d%98%ed%95%99%ec%9b%90+%ec%a0%84%ea%b2%bd_%eb%b3%b4%eb%8f%84%ec%9e%90%eb%a3%8c%ec%9a%a9.jpg&ofn=%eb%8f%99%eb%82%a8%ea%b6%8c%ec%9b%90%ec%9e%90%eb%a0%a5%ec%9d%98%ed%95%99%ec%9b%90+%ec%a0%84%ea%b2%bd_%eb%b3%b4%eb%8f%84%ec%9e%90%eb%a3%8c%ec%9a%a9.jpg",
+  "page": "https://www.dirams.re.kr/kor/main.do",
+  "credit": "동남권원자력의학원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "의정부을지대학교병원": {
+  "src": "https://www.uemc.ac.kr/images/sub/foreground_241104.jpg",
+  "page": "https://www.uemc.ac.kr/info/info_pg05.jsp",
+  "credit": "의정부을지대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "한국원자력의학원 원자력병원": {
+  "src": "https://www.kirams.re.kr/common/front/kirams/images/main/img_visual_20240408.jpg",
+  "page": "https://www.kirams.re.kr/kirams/",
+  "credit": "한국원자력의학원 원자력병원 홈페이지",
   "license": "병원 공식 홈페이지"
  }
 }
