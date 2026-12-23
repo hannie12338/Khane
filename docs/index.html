@@ -1025,7 +1025,8 @@
 
   @media (max-width:780px){
     .wrap{padding:0 14px}
-    .brand h1{font-size:14.5px}
+    .brand h1{font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+    .hide-sm{display:none}
     .head-actions{gap:5px}
     .head-actions .btn{height:30px;padding:0 9px;font-size:12px}
     .sim-field input:not([type="range"]):not([type="checkbox"]),.sim-field select{font-size:16px;height:38px}
@@ -1141,7 +1142,7 @@
     </div>
     <div class="head-actions">
       <button type="button" class="btn subtle" id="btnSyncModal" title="Mac ↔ 폰 동기화"><span class="dot muted" id="dSync"></span>동기화</button>
-      <button type="button" class="btn subtle" id="btnInstallGuide" title="Mac/모바일 앱으로 설치 안내">Mac 앱 설치</button>
+      <button type="button" class="btn subtle" id="btnInstallGuide" title="Mac/모바일 앱으로 설치 안내"><span class="hide-sm">Mac </span>앱 설치</button>
       <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="다크/라이트 모드 전환">테마</button>
       <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
       <button type="button" class="btn primary local-only" id="btnScanNow">
@@ -2045,6 +2046,12 @@ function shortTitle(j){
     .replace(/(^|\s)(?:세브|연세암)\)\s*/g, "$1")
     .replace(/(^|\s)\d{2}\.\d{1,2}\s*(?=모집|$)/g, "$1");
   if (empKind(j)) t = t.replace(/(^|\s)(?:계약직|정규직|비정규직|임시직)(?=\s|$)/g, "$1");
+  const kind = (empKind(j) || [])[0];
+  if (kind === "계약직") t = t.replace(/(^|[^\/가-힣])(?:계약직|비정규직|기간제(?:\s*근로자)?)(?!\s*(?:\/|or|및))/g, "$1 ");
+  if (kind === "정규직") t = t.replace(/(^|[^\/가-힣])정규직(?!\s*(?:\/|or|및|전환|[,.]))/g, "$1 ");
+  if (kind === "휴직대체") t = t.replace(/(?:육아\s*)?휴직\s*(?:기간\s*)?대체\s*(?:근로자|인력|자)?|(?:육아\s*)?대체\s*(?:근로자|인력)/g, " ");
+  if (kind === "파트타임") t = t.replace(/\(\s*(?:아르바이트|파트\s*타임|알바)\s*\)/g, " ");
+  t = t.replace(/([(\[])\s*[:,\/·\-]\s*/g, "$1").replace(/\(\s*\)|\[\s*\]/g, " ");
   const words = t.trim().split(/\s+/);
   while (words.length > 1 && /병원$|의료원$|^(?:학교법인)$/.test(words[0]) && isOrg(words[0])) words.shift();
   t = words.join(" ").replace(/^[\s\-_·:]+|[\s\-_·:]+$/g, "");
@@ -2081,6 +2088,39 @@ function applyEligDeadlines(){
     const d = ELIG[j.id]?.deadline;
     if (d && String(j.deadline || "2099") >= "2090") j.deadline = d;
   }));
+  closePastShortJobs();
+}
+// 제목에 적힌 근무 날짜가 모두 지난 단기 알바, '구인완료' 글은 마감으로 처리한다
+function pastShortJobDate(j){
+  const t = String(j.field || "");
+  const today = kstTodayMs();
+  if (/(?:구인|채용|모집)\s*완료/.test(t)) return today - DAY;
+  if (!/알바|아르바이트|단기|대진|일일|하루/.test(t)) return null;
+  if (/부터|시작|장기|매주|격주|매월|고정|상시|이후|~\s*(?:$|[)\]])|주\s*\d\s*(?:회|일)/.test(t)) return null;
+  const re = /(?<![\d.])(1[0-2]|0?[1-9])\s*(?:월\s*|\/)(3[01]|[12]\d|0?[1-9])(?!\d)((?:\s*일?\s*(?:\([^)]{0,3}\))?\s*[~,\-]\s*(?:(?:1[0-2]|0?[1-9])\s*(?:월\s*|\/))?(?:3[01]|[12]\d|0?[1-9])(?!\d))*)/g;
+  const base = new Date(today), dates = [];
+  for (const m of t.matchAll(re)){
+    let mon = +m[1];
+    const add = (mo, d) => {
+      let x = Date.UTC(base.getUTCFullYear(), mo - 1, d);
+      if (x - today > 180 * DAY) x = Date.UTC(base.getUTCFullYear() - 1, mo - 1, d);
+      if (today - x > 185 * DAY) x = Date.UTC(base.getUTCFullYear() + 1, mo - 1, d);
+      dates.push(x);
+    };
+    add(mon, +m[2]);
+    for (const n of (m[3] || "").matchAll(/(?:(1[0-2]|0?[1-9])\s*(?:월\s*|\/))?(3[01]|[12]\d|0?[1-9])(?!\d)/g)){
+      if (n[1]) mon = +n[1];
+      add(mon, +n[2]);
+    }
+  }
+  const last = dates.length ? Math.max(...dates) : null;
+  return last !== null && last < today ? last : null;
+}
+function closePastShortJobs(){
+  (APP?.docs?.jobs || []).forEach(j => {
+    const d = pastShortJobDate(j);
+    if (d !== null) j.deadline = new Date(d).toISOString().slice(0, 10);
+  });
 }
 function needsCondition(j){ return !!(ELIG[j.id] && ELIG[j.id].block) || isExperiencedOnly(j); }
 function displaySpecs(j){
@@ -2678,7 +2718,9 @@ function renderJobs(){
 
       const timeMatch = String(j.note || "").match(/\d{1,2}:\d{2} 마감/);
       const dlTime = timeMatch ? timeMatch[0] : (ELIG[j.id]?.time ? `${ELIG[j.id].time} 마감` : "");
-      const noteText = timeMatch ? String(j.note).replace(dlTime, "").replace(/^[\s·]+|[\s·]+$/g, "") : (j.note || "");
+      // 수집 출처·'채용시 마감'(마감일 칸에 이미 표시)은 숨기고 나머지 메모만 보여준다
+      const noteText = String(j.note || "").split("·").map(x => x.trim())
+        .filter(x => x && !/수집$/.test(x) && x !== "채용시 마감" && !/^(?:계약직|정규직|비정규직|기간제)$/.test(x) && !/^\d{1,2}:\d{2} 마감$/.test(x)).join(" · ");
 
       rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
         <td class="col-org">
@@ -2860,6 +2902,7 @@ function renderHospitals(){
           <span style="font-size:12px;color:var(--faint)">${esc(h.place || h.region)}</span>
         </div>
         ${isErr ? `<div class="hcard-status"><span class="dot err"></span><span>${statusText}</span></div>` : ""}
+        ${isStale(h) ? `<div class="hcard-status"><span class="dot amber"></span><span>${shortDay(h.last_ok)} 이후 새 공고 확인 안 됨</span></div>` : ""}
         ${isErr && h.last_error ? `<div class="hcard-err">${esc(h.last_error)}</div>` : ""}
         ${histHtml}
       </div>
@@ -2980,6 +3023,9 @@ function applyPreset(name){
   toast("프리셋을 선택했습니다. 저장 및 스캔을 눌러 반영하세요.");
 }
 
+function isStale(h){ return h.status === "kr_only" && !!h.last_ok && h.last_ok.slice(0,10) < String(APP.docs.updated || "").slice(0,10); }
+function shortDay(s){ const [, m, d] = String(s).slice(0,10).split("-"); return `${+m}/${+d}`; }
+
 function updateSummaryCards(){
   const s = APP.docs.summary || {};
   const active = s.active_hospitals ?? s.total_hospitals ?? 0;
@@ -2990,7 +3036,8 @@ function updateSummaryCards(){
   const intelCnt = Object.keys(APP.intel?.hospitals || {}).length;
   $("topMeta").textContent = updShort ? `최근 확인 ${updShort}` : "전국 병원 채용 모니터링";
   $("sHealth").textContent = `${ok} / ${active}`;
-  $("sHealthSub").textContent = err > 0 ? `오류 ${err}곳` : `인텔 ${intelCnt}곳`;
+  const stale = (APP.docs.hospitals || []).filter(isStale);
+  $("sHealthSub").textContent = err > 0 ? `오류 ${err}곳` : stale.length ? `${stale.length}곳은 ${shortDay(stale[0].last_ok)} 기준` : `인텔 ${intelCnt}곳`;
   $("cHealth").classList.toggle("err", err > 0);
   $("dHealth").hidden = err === 0;
   $("dHealth").className = "dot " + (err > 0 ? "err" : "ok");
