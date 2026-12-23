@@ -22,7 +22,7 @@ INTEL_DOCS_PATH = ROOT / "docs" / "hospital_intel.json"
 
 G2B_ENDPOINT = "http://apis.data.go.kr/1230000/BidPublicInfoService02/getBidPblancListInfoServc"
 
-# Exact HIRA `장비대분류명` -> our 5 radiology modalities (excludes dental CBCT / eye CT)
+# Exact HIRA `장비대분류명` -> 방사선사가 다루는 장비 분류 (안과 CT 등은 제외)
 HIRA_BIGCAT_MAP = {
     "전산화단층촬영장치": "CT",
     "자기공명영상진단기": "MRI",
@@ -34,8 +34,34 @@ HIRA_BIGCAT_MAP = {
     "중입자치료기": "RT",
     "양전자단층촬영장치": "NM",
     "감마카메라": "NM",
+    "후장전치료기": "RT",
     "혈관조영촬영장치": "Angio",
+    "일반엑스선촬영장치": "XR",
+    "엑스선촬영.투시장치": "Fluoro",
+    "유방촬영용장치": "Mammo",
+    "C-Arm형 엑스선장치": "CArm",
+    "초음파영상진단기": "US",
+    "골밀도검사기": "BMD",
+    "치과용방사선촬영장치": "Dental",
+    "치과방사선파노라마장치": "Dental",
+    "콘 빔(Cone beam) CT": "Dental",
+    "체외충격파쇄석기": "ESWL",
 }
+
+EQUIP_ORDER = ("CT", "MRI", "RT", "NM", "Angio", "XR", "Fluoro", "Mammo", "CArm", "US", "BMD", "Dental", "ESWL")
+
+
+def equip_cat(row: Dict[str, str]):
+    """장비 행 -> 분류. 세분류로 방사선사 업무가 아닌 것은 뺀다."""
+    cat = HIRA_BIGCAT_MAP.get((row.get("장비대분류명") or "").strip())
+    sub = (row.get("장비세분류명") or "").strip()
+    if cat == "US" and sub != "범용초음파영상진단기":   # 안과·뇌혈류 전용 제외
+        return None
+    if cat == "BMD" and "초음파" in sub:                 # 초음파 골밀도(QUS) 제외
+        return None
+    if cat == "ESWL" and "투시장치 부착" not in sub:
+        return None
+    return cat
 
 # Non-hospital / group summary cards in hospital_intel.json (not a single HIRA hospital)
 NON_SINGLE_HOSPITAL = {
@@ -206,8 +232,7 @@ def merge_hira_csv(intel: Dict[str, Any]) -> Dict[str, Any]:
     with HIRA_CSV_PATH.open("r", encoding="cp949", newline="", errors="replace") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            big = (row.get("장비대분류명") or "").strip()
-            cat = HIRA_BIGCAT_MAP.get(big)
+            cat = equip_cat(row)
             if not cat:
                 continue
             target = match(row)
@@ -229,7 +254,7 @@ def merge_hira_csv(intel: Dict[str, Any]) -> Dict[str, Any]:
 
     for hname, cnts in counts_by_hosp.items():
         # Store in consistent modality order
-        ordered = {k: cnts[k] for k in ("CT", "MRI", "RT", "NM", "Angio") if cnts.get(k, 0) > 0}
+        ordered = {k: cnts[k] for k in EQUIP_ORDER if cnts.get(k, 0) > 0}
         hmap[hname]["equipment_counts"] = ordered
 
     all_single = [k for k in hmap if k not in NON_SINGLE_HOSPITAL]

@@ -2326,7 +2326,7 @@ function renderIntelSheet(){
   const hasAm = !!(h.apply_meta || h.group_policy);
   const hasInf = showChat && !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
   const webChips = [];
-  if (hasEq) webChips.push(["_eq", "보유장비", Object.values(h.key_equipment).reduce((s,a)=>s+(a?.length||0),0)]);
+  if (hasEq) webChips.push(["_eq", "보유장비", ["CT","MRI","RT","NM","Angio","extra","upcoming"].reduce((s,k)=>s+(h.key_equipment[k]?.length||0),0)]);
   if (hasCv) webChips.push(["_cv", "핵심가치·이슈", (h.core_values.issues||[]).length || 1]);
   if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
@@ -2348,18 +2348,24 @@ function renderIntelSheet(){
   // Official Web & Infra Structured Blocks
   if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){
     const eqLabels = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","핵의학"],["Angio","혈관조영"],["extra","대수 미확인"],["upcoming","도입예정"]];
+    const eqMore = [["XR","일반촬영"],["Fluoro","투시"],["Mammo","유방촬영"],["CArm","C-arm"],["US","초음파"],["BMD","골밀도"],["Dental","치과촬영"],["ESWL","쇄석기"]];
     const ec = h.equipment_counts || {};
-    const ecParts = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","PET·핵의학"],["Angio","혈관조영"]]
+    const ecParts = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","PET·핵의학"],["Angio","혈관조영"],...eqMore]
       .filter(([k]) => ec[k] > 0).map(([k,l]) => `${l} ${ec[k]}대`);
     const ecBanner = ecParts.length
       ? `<div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--ok)">보유 규모: ${esc(ecParts.join(" · "))}</div>`
       : "";
-    const eqRows = eqLabels.map(([k,lbl]) => {
+    const eqRow = ([k,lbl]) => {
       const arr = h.key_equipment[k] || [];
       if (!arr.length) return "";
       return `<div class="eq-row"><div class="eq-lbl">${lbl}</div><div class="eq-vals">${arr.map(x => `<span class="eq-chip ${k==="upcoming"?"up":""}">${esc(x)}</span>`).join("")}</div></div>`;
-    }).join("");
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 핵심 장비 · 특수 모달리티 <span style="color:var(--faint);font-weight:500">(공식·논문 확인)</span></h3><div class="exam-box">${ecBanner}${eqRows}</div></div>`;
+    };
+    const eqRows = eqLabels.map(eqRow).join("");
+    const moreRows = eqMore.map(eqRow).join("");
+    const eqMoreBox = moreRows
+      ? `<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent)">일반촬영·투시·초음파 등 모델 보기</summary><div style="margin-top:6px">${moreRows}</div></details>`
+      : "";
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 장비 <span style="color:var(--faint);font-weight:500">(방사선 관련 · 공공 의료장비 현황)</span></h3><div class="exam-box">${ecBanner}${eqRows}${eqMoreBox}</div></div>`;
   }
   if (hasCv && (!SHEET_CAT || SHEET_CAT === "_cv")){
     const cv = h.core_values;

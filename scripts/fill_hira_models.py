@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""심평원 장비 CSV로 key_equipment(CT·MRI·RT·NM·Angio)를 "제조사 모델 (N대)" 목록으로 만든다.
+"""심평원 장비 CSV로 key_equipment(방사선사가 다루는 장비 전체)를 "제조사 모델 (N대)" 목록으로 만든다.
 
 - CSV에 있는 분류는 CSV 목록으로 교체한다(합계 = equipment_counts).
 - CSV에 없는 신기술 장비(공식 발표)만 "대수 미확인" 줄(extra)에 남긴다.
@@ -10,10 +10,12 @@ import json
 import re
 from collections import defaultdict
 
-from merge_public_equipment import (HIRA_BIGCAT_MAP, HIRA_CSV_PATH, INTEL_DATA_PATH,
-                                    INTEL_DOCS_PATH, make_matcher)
+from merge_public_equipment import (EQUIP_ORDER, HIRA_CSV_PATH, INTEL_DATA_PATH,
+                                    INTEL_DOCS_PATH, equip_cat, make_matcher, merge_hira_csv)
 
-CATS = ("CT", "MRI", "RT", "NM", "Angio")
+CATS = EQUIP_ORDER
+MAIN_CATS = ("CT", "MRI", "RT", "NM", "Angio")
+TOP_N = 6  # 일반촬영 등 종류가 많은 분류는 상위 모델만 적고 나머지는 합쳐 적는다
 LABEL = {"CT": "CT", "MRI": "MRI", "RT": "방사선치료", "NM": "핵의학", "Angio": "혈관조영"}
 # 심평원 등록 목록에 없어도 남길 가치가 있는 공식 발표 장비
 NOTABLE = re.compile(r"NAEOTOM|Cima\.X|BNCT|중성자|AlignRT|C-RAD|근접치료|HDR|Angio-CT|X\.ceed|HyperSight|Ethos", re.I)
@@ -70,7 +72,7 @@ def collect(hmap):
     out = defaultdict(lambda: defaultdict(dict))  # 병원 -> 분류 -> {키: [표기, 대수]}
     with HIRA_CSV_PATH.open(encoding="cp949", errors="replace", newline="") as f:
         for r in csv.DictReader(f):
-            cat = HIRA_BIGCAT_MAP.get((r.get("장비대분류명") or "").strip())
+            cat = equip_cat(r)
             t = match(r) if cat else None
             if not t:
                 continue
@@ -80,6 +82,13 @@ def collect(hmap):
             item = out[t][cat].setdefault(key, [model, 0])
             item[1] += n
     return out
+
+
+def brachy_hospitals(hmap):
+    match = make_matcher(hmap)
+    with HIRA_CSV_PATH.open(encoding="cp949", errors="replace", newline="") as f:
+        return {match(r) for r in csv.DictReader(f)
+                if (r.get("장비대분류명") or "").strip() == "후장전치료기"} - {None}
 
 
 def apply(data, found):
@@ -106,8 +115,12 @@ def apply(data, found):
                         extra.append(item)
                 else:
                     dropped.append((name, cat, old))
-            if rows:
-                eq[cat] = [f"{display(m)} ({n}대)" for m, n in rows]
+            if rows and cat not in MAIN_CATS and len(rows) > TOP_N + 1:
+                rest = rows[TOP_N:]
+                eq[cat] = [f"{m} ({n}대)" for m, n in rows[:TOP_N]]
+                eq[cat].append(f"그 외 {len(rest)}종 ({sum(n for _, n in rest)}대)")
+            elif rows:
+                eq[cat] = [f"{display(m) if cat in MAIN_CATS else m} ({n}대)" for m, n in rows]
             else:
                 eq.pop(cat, None)
         if extra:
@@ -126,10 +139,18 @@ def strip_label(data):
 def main():
     docs = json.loads(INTEL_DOCS_PATH.read_text(encoding="utf-8"))
     found = collect(docs["hospitals"])
+    brachy = brachy_hospitals(docs["hospitals"])
     for path in (INTEL_DOCS_PATH, INTEL_DATA_PATH):
         text = path.read_text(encoding="utf-8")
         data = json.loads(text)
+        merge_hira_csv(data)
         dropped = apply(data, found)
+        for name in brachy:  # 근접치료기가 목록에 있으면 "대수 미확인" 중복 제거
+            eq = (data["hospitals"].get(name) or {}).get("key_equipment") or {}
+            if eq.get("extra"):
+                eq["extra"] = [x for x in eq["extra"] if not re.search(r"근접치료|HDR", x)]
+                if not eq["extra"]:
+                    del eq["extra"]
         strip_label(data)
         indent = 2 if '\n  "' in text else None
         path.write_text(json.dumps(data, ensure_ascii=False, indent=indent,
