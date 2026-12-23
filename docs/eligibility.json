@@ -3,7 +3,8 @@
   "jobs": {
     "96e2fe646f060786": {
       "req": "",
-      "block": false
+      "block": false,
+      "time": "23:59"
     },
     "e3a399daf58cb2c3": {
       "req": "",
@@ -13,7 +14,8 @@
     "2332af1d309f0e52": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": ""
     },
     "83eed019d89f1d7f": {
       "req": "",
@@ -22,7 +24,8 @@
     "a08ed88226d6fcb0": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": "23:59"
     },
     "a1e4d39876dfc468": {
       "req": "",
@@ -43,12 +46,14 @@
     },
     "5bb47f8f339a21b4": {
       "req": "",
-      "block": false
+      "block": false,
+      "time": "17:00"
     },
     "09eb54fd9402f115": {
       "req": "",
       "block": false,
-      "emp": "임시직"
+      "emp": "임시직",
+      "time": "10:00"
     },
     "244158344c6a6f7a": {
       "req": "",
@@ -69,12 +74,14 @@
     "ab7854aaf48381dd": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "09:00"
     },
     "c51a77b061af71b6": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "09:00"
     },
     "6121fb7468b4a342": {
       "req": "",
@@ -90,12 +97,14 @@
     },
     "7c76a0b7bc7f2e26": {
       "req": "",
-      "block": false
+      "block": false,
+      "time": ""
     },
     "6f9d4844edfb1d54": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": ""
     },
     "289dabdd430288b8": {
       "req": "",
@@ -105,7 +114,8 @@
     },
     "c520402b2b4d49be": {
       "req": "",
-      "block": false
+      "block": false,
+      "time": ""
     },
     "be4f96461101669f": {
       "req": "",
@@ -114,22 +124,26 @@
     },
     "c60030f0eef89182": {
       "req": "종합병원 1년 이상 경력 필수",
-      "block": true
+      "block": true,
+      "time": ""
     },
     "ee3f9447c4c651ae": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": "17:00"
     },
     "9c08fad53e22b95c": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": "17:00"
     },
     "fe0de20ecfa34972": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": "17:00"
     },
     "f39ac4277364fb75": {
       "req": "",
@@ -156,27 +170,32 @@
     "5627f4fc44dac4f5": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": "17:00"
     },
     "c27083d133ba7ad4": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": ""
     },
     "757fdd0ec2bbc672": {
       "req": "500병상 이상 종합병원 경력 6개월 이상 필수",
       "block": true,
-      "emp": "정규직"
+      "emp": "정규직",
+      "time": ""
     },
     "bfca36772b77170f": {
       "req": "국가유공자 등 취업지원 대상자만",
       "block": true,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": ""
     },
     "49d497f8bcf6d705": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": ""
     },
     "b3599ea5983b5a96": {
       "req": "",
@@ -259,6 +278,234 @@
     },
     "7ddd6f1a0e02d747": {
       "req": "공고 경력란: 경력 1년, 본문엔 우대로 표기 (원문 확인)",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "82f322f4321c365d": {
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "block": false,
+      "auto": true,
+      "time": "23:59"
+    },
+    "505e2953daf94157": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "381006f2ca37910f": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "30a6b5fe1049cccf": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "9d366e5b2f610c24": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "12728c98d9d0e5a8": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "914486baab23d45d": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "931978ae3d18b305": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "d625d09f64dfff6b": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "bbc2c8a4b13b3027": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "c8e34d50f40a52d2": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "a0d47969ed9da52b": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "9f6ff290e3f99af0": {
+      "req": "공고 경력란: 신입",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "38d801340c5d6106": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "207518056514c151": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "e9858d0362683d46": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "dcb6786bf5b8826d": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "a41e4ec62ff28799": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "aff5beab710979c0": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "c8cf3572cd8d5d02": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "691d51fe78cf4bb4": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "2af31cc9378f9d3d": {
+      "req": "공고 경력란: 신입·경력",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "507540edf51230bf": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "875e6bb3b4995d5b": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "0642f0df53ddea2e": {
+      "req": "공고 경력란: 신입",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "51e2e5f7907923a6": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "6cfa29bf0fc88483": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "bf7c98429e743041": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "8e2a3602a9b345cf": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "530dd7eb0cb66093": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "925fcc5abc14ab50": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "2bc18c57f22a07b7": {
+      "req": "공고 경력란: 신입·경력",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "6deae9771e481b40": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "14845ffd2974130e": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "c821d8a2c10c418d": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "6b06c7083395ac9c": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "ec6db7fc1d83c227": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": ""
+    },
+    "b3f6aee3c1990885": {
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "time": ""
