@@ -1209,6 +1209,12 @@ def _run_scan_locked(
             "clinic_jobs": dedup_clinics,
             "deep_hospital_jobs": dedup_deep_hosps,
         }
+        # 타직종 공고도 같이 갱신 (빠뜨리면 캐시에서 지워져 '타직종 공고 0건'이 된다)
+        try:
+            alt = scrape_all_alt_jobs()
+        except Exception:
+            alt = []
+        active_cache["alt_jobs"] = alt or prev_cache.get("alt_jobs") or []
         if not dry_run or write_docs:
             save_json(CLINIC_CACHE_PATH, active_cache)
 
