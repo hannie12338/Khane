@@ -2606,15 +2606,10 @@ function renderJobs(){
         : (j.tier === "의원·로컬" ? '<span class="sal-badge muted">급여 협의</span>' : "");
       const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
       const nameTier = `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
-      const metaLower = metaParts.join(" ").toLowerCase();
-      const specChips = displaySpecs(j).length ? displaySpecs(j).map(s => {
-        const sl = String(s || "").toLowerCase();
-        const isDup = sl && (metaLower.includes(sl) || (deptLabel(j.dept)||"").toLowerCase().includes(sl));
-        return { text: s, isDup };
-      }) : [];
-      const allDupSpecs = specChips.length > 0 && specChips.every(c => c.isDup);
-      const specsHtml = specChips.length
-        ? `<div class="spec-row ${allDupSpecs ? "mob-hide" : ""}">${specChips.map(c => `<span class="spec-chip ${c.isDup ? "mob-dup-spec" : ""}">${esc(c.text)}</span>`).join("")}</div>` : "";
+      // 키워드는 박스 대신 점 나열에 합침 (부서명 등과 겹치면 생략)
+      displaySpecs(j).forEach(k => {
+        if (!metaParts.join(" ").toLowerCase().includes(String(k).toLowerCase())) metaParts.push(k);
+      });
       const stagePill = bm.stage
         ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
         : "";
@@ -2651,7 +2646,6 @@ function renderJobs(){
         <td class="col-title">
           <div class="job-title">${esc(j.field)}${newBadge}</div>
           <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
-          ${specsHtml}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
         </td>
