@@ -2335,7 +2335,7 @@ function renderIntelSheet(){
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
-  let html = (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url.replace("/960px-", "/500px-"))}" alt="${esc(found.name)} 전경" crossorigin="anonymous" decoding="async" fetchpriority="high" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
+  let html = (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url.replace("/960px-", "/500px-"))}" alt="${esc(found.name)} 전경" crossorigin="anonymous" decoding="sync" fetchpriority="high" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
@@ -3395,6 +3395,21 @@ async function refresh(updateForm=false){
   renderHospitals();
   renderIntelTab();
   if (updateForm && LOCAL_MODE) renderSettingsForm();
+  prefetchPhotos();
+}
+
+// 앱 안에 저장한 병원 사진을 미리 받아둬서 상세를 열자마자 보이게 한다
+let photosPrefetched = false;
+function prefetchPhotos(){
+  if (photosPrefetched) return;
+  const urls = Object.values((APP.intel || {}).hospitals || {}).map(h => h.photo && h.photo.url).filter(u => u && u.startsWith("photos/"));
+  if (!urls.length) return;
+  photosPrefetched = true;
+  setTimeout(async () => {
+    for (let i = 0; i < urls.length; i += 4){
+      await Promise.all(urls.slice(i, i + 4).map(u => fetch(u, { priority: "low" }).catch(() => null)));
+    }
+  }, 800);
 }
 
 async function loadAltCareers(){

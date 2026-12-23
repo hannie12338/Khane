@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""scripts/photo_sources.json 의 병원 사진을 받아 docs/photos/*.webp 로 압축 저장하고
+docs/hospital_intel.json 의 photo 를 그 파일로 바꾼다. 실패한 곳은 기존 값을 그대로 둔다."""
+import hashlib, io, json, sys, time, urllib.parse, urllib.request
+from pathlib import Path
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs" / "photos"
+INTEL = ROOT / "docs" / "hospital_intel.json"
+UA = "rad-job-tracker-photos/1.0 (https://github.com/hannie12338/Khane)"
+
+def download(src, page):
+    url = urllib.parse.quote(src, safe=":/?&=%#,+()!*'~@;$-._")
+    headers = {"User-Agent": UA}
+    if "wikimedia" not in url:
+        headers = {"User-Agent": "Mozilla/5.0 " + UA, "Referer": urllib.parse.quote(page, safe=":/?&=%#")}
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+        return r.read(15_000_000)
+
+def to_webp(raw, dest):
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+    if im.width < 300 or im.height < 150:
+        raise ValueError(f"too small {im.size}")
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGBA", im.size, "white")
+        im = Image.alpha_composite(bg, im)
+    im = im.convert("RGB")
+    im.thumbnail((720, 560), Image.LANCZOS)
+    im.save(dest, "WEBP", quality=72, method=6)
+
+def main():
+    sources = json.loads((ROOT / "scripts" / "photo_sources.json").read_text(encoding="utf-8"))
+    intel = json.loads(INTEL.read_text(encoding="utf-8"))
+    OUT.mkdir(exist_ok=True)
+    failed, used = [], set()
+    for name, s in sources.items():
+        if name not in intel["hospitals"]:
+            failed.append(f"{name}: 병원 이름 없음"); continue
+        dest = OUT / (hashlib.sha1(s["src"].encode()).hexdigest()[:12] + ".webp")
+        try:
+            if not dest.exists():
+                to_webp(download(s["src"], s["page"]), dest)
+                time.sleep(1)
+        except Exception as e:
+            failed.append(f"{name}: {e}"); continue
+        used.add(dest.name)
+        intel["hospitals"][name]["photo"] = {"url": f"photos/{dest.name}", "page": s["page"],
+                                             "credit": s["credit"], "license": s["license"]}
+    INTEL.write_text(json.dumps(intel, ensure_ascii=False, indent=2), encoding="utf-8")
+    referenced = {h["photo"]["url"].split("/")[-1] for h in intel["hospitals"].values() if h.get("photo")}
+    for f in OUT.glob("*.webp"):
+        if f.name not in referenced:
+            f.unlink()
+    print(f"저장 {len(used)} / 실패 {len(failed)}")
+    for f in failed:
+        print("  -", f)
+
+if __name__ == "__main__":
+    main()
