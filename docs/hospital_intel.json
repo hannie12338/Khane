@@ -4020,7 +4020,14 @@
         "test": "별도 인적성·필기시험 없음 (서류 후 1·2차 다대다 심층면접 중심)",
         "essay": "총 5문항 (각 700자 이내): 1) 지원동기·목표, 2) 성장과정(큰 영향 사건·인물), 3) 직무관련 가장 어려웠던 과제와 해결방안, 4) 최근 의료계 이슈 견해, 5) 성격 장단점과 사례"
       },
-      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)"
+      "group_policy": "단독 의료원 공채 (동일 시즌 내 중복지원 불가)",
+      "photo": {
+        "url": "photos/10527828a03e.webp",
+        "page": "https://www.damc.or.kr/06/01_2017.php",
+        "credit": "동아대학교병원 홈페이지",
+        "license": "병원 공식 홈페이지",
+        "thumb": "UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoYAA0APu1iqU2ppaQiMAgBMB2JZQCsAYvW27onxaNuZ1jHwiEAAP7uNPuxliMNaEFoCvM1r2c6SXcUaFoMMs6cltk7IY+8qZiDEy0E0seLh70++fdd9qym3Tx4MC65QuCyvX8S0/Rk2IRyzHpKjTkSRIedlOtZSkdp/YOH5XyaTHCxeGDMlnXDOM3GrY2blHtAAA=="
+      }
     },
     "순천향대학교 부천병원": {
       "tier": "상급종합",
