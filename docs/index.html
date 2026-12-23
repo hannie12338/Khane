@@ -2122,6 +2122,43 @@ function closePastShortJobs(){
     if (d !== null) j.deadline = new Date(d).toISOString().slice(0, 10);
   });
 }
+// 같은 공고가 여러 수집 사이트에 올라온 것은 하나만 남긴다 (병원명이 조금 달라도, 제목에 남는 말이 같을 때만)
+const dedupeOrg = o => String(o || "").replace(/\([^)]*\)|㈔|사단법인|\S*부설|의료법인|재단|종합병원|병원|\s|의원$/g, "");
+// 이름이 다르면, 남는 부분(수원·포천·김포공항 등)이 제목이나 지역에 있을 때만 같은 곳으로 본다
+function sameOrg(a, b){
+  if (a.org === b.org) return true;
+  const [s, l] = a.org.length <= b.org.length ? [a, b] : [b, a];
+  if (!l.org.includes(s.org)) return false;
+  const extra = l.org.replace(s.org, "");
+  return extra === l.job.region || (a.job.field + b.job.field).replace(/\s/g, "").includes(extra);
+}
+const dedupeTitle = t => String(t || "")
+  .replace(/\S*병원\S*/g, " ")
+  .replace(/정규직|계약직|영상의학(?:과|팀|실)?|방사선사?|선생님[을들]*|모집|채용|구인|공고|합니다|모십니다|함께|일하실|근무하실|에서/g, " ")
+  .replace(/[^0-9a-zA-Z가-힣]/g, "");
+function dedupeJobs(){
+  const list = APP?.docs?.jobs;
+  if (!list) return;
+  const today = new Date(kstTodayMs()).toISOString().slice(0, 10);
+  const host = j => { try { return new URL(j.url).host; } catch(e){ return ""; } };
+  const rank = j => (isBookmarked(getBookmark(j.id)) ? 8 : 0) + (sourceRank(j) ? 0 : 4) + (String(j.deadline || "2099") < "2090" ? 2 : 0);
+  const open = list.filter(j => !j.closed && String(j.deadline || "2099") >= today)
+    .sort((a, b) => rank(b) - rank(a) || String(a.deadline).localeCompare(String(b.deadline)));
+  const kept = [], drop = new Set();
+  for (const j of open){
+    const org = dedupeOrg(j.org), title = dedupeTitle(j.field), kind = (empKind(j) || [])[0];
+    const same = org.length >= 1 && kept.find(k => {
+      const kk = (empKind(k.job) || [])[0];
+      return k.region === j.region && host(k.job) !== host(j) && k.title === title
+        && sameOrg(k, { job: j, org }) && (!kind || !kk || kind === kk);
+    });
+    if (same){
+      drop.add(j.id);
+      if (ELIG[j.id]?.block && !ELIG[same.job.id]?.block) ELIG[same.job.id] = ELIG[j.id];
+    } else if (org.length >= 1) kept.push({ job: j, org, title, region: j.region, url: j.url });
+  }
+  if (drop.size) APP.docs.jobs = list.filter(j => !drop.has(j.id));
+}
 function needsCondition(j){ return !!(ELIG[j.id] && ELIG[j.id].block) || isExperiencedOnly(j); }
 function displaySpecs(j){
   const rest = (j.specs || []).filter(s => !["신입","경력","전환형"].includes(s));
@@ -3095,6 +3132,7 @@ async function refresh(updateForm=false){
     cleanDocTitles();
     await loadEligibility();
     applyEligDeadlines();
+    dedupeJobs();
   } else {
     const ts = Date.now();
     const [rJobs, rIntel] = await Promise.all([
@@ -3110,6 +3148,7 @@ async function refresh(updateForm=false){
     cleanDocTitles();
     await loadEligibility();
     applyEligDeadlines();
+    dedupeJobs();
   }
   fillRegionSelects();
   syncJobTierPills();
