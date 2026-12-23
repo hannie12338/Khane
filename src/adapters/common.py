@@ -59,7 +59,7 @@ def _epoch_ms_to_kst_date(obj: Any) -> Tuple[Optional[str], Optional[str]]:
             d = dt.datetime.fromtimestamp(ts / 1000.0, tz=KST)
             if d.year >= 2090:
                 return "2099-12-31", None
-            hm = f"{d.hour:02d}:{d.minute:02d}" if (d.hour, d.minute) not in ((0, 0), (23, 59)) else None
+            hm = f"{d.hour:02d}:{d.minute:02d}" if (d.hour, d.minute) != (0, 0) else None
             return d.strftime("%Y-%m-%d"), hm
         except (OverflowError, OSError, ValueError):
             return "2099-12-31", None

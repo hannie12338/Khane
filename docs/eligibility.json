@@ -27,16 +27,19 @@
     "a1e4d39876dfc468": {
       "req": "",
       "block": false,
-      "emp": "휴직대체"
+      "emp": "휴직대체",
+      "time": "23:59"
     },
     "10f6a244925af2bd": {
       "req": "졸업예정자 지원 불가",
-      "block": true
+      "block": true,
+      "time": "23:59"
     },
     "42dc7eebfa471948": {
       "req": "",
       "block": false,
-      "emp": "정규직"
+      "emp": "정규직",
+      "time": "23:00"
     },
     "5bb47f8f339a21b4": {
       "req": "",
@@ -60,7 +63,8 @@
     "e702f9a7797c9cc5": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "23:59"
     },
     "ab7854aaf48381dd": {
       "req": "",
@@ -75,12 +79,14 @@
     "6121fb7468b4a342": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "23:00"
     },
     "11a09c3c3caa7dcc": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "23:59"
     },
     "7c76a0b7bc7f2e26": {
       "req": "",
@@ -94,7 +100,8 @@
     "289dabdd430288b8": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "23:59"
     },
     "c520402b2b4d49be": {
       "req": "",
@@ -102,7 +109,8 @@
     },
     "be4f96461101669f": {
       "req": "",
-      "block": false
+      "block": false,
+      "time": "24:00"
     },
     "c60030f0eef89182": {
       "req": "종합병원 1년 이상 경력 필수",
@@ -126,20 +134,24 @@
     "f39ac4277364fb75": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "10:00"
     },
     "18f3f14b3c0091cf": {
       "req": "",
       "block": false,
-      "emp": "계약직"
+      "emp": "계약직",
+      "time": "23:59"
     },
     "21048cef60e3036c": {
       "req": "",
-      "block": false
+      "block": false,
+      "time": "17:00"
     },
     "915bc6936b1da767": {
       "req": "",
-      "block": false
+      "block": false,
+      "time": "23:59"
     },
     "5627f4fc44dac4f5": {
       "req": "",
@@ -169,7 +181,9 @@
     "b3599ea5983b5a96": {
       "req": "",
       "block": false,
-      "emp": "임시직"
+      "emp": "임시직",
+      "time": "23:59",
+      "deadline": "2026-12-27"
     }
   }
 }

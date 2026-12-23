@@ -2032,6 +2032,24 @@ function cleanTitle(t){
     .trim();
   return out || raw;
 }
+// 화면용 제목: 왼쪽 병원명·아래 칩과 겹치는 말만 뺀다 (원본 j.field 는 분류·검색에 그대로 사용)
+const EMP_WORDS = /계약직|정규직|비정규직|임시직|기간제|휴직|대체\s*(?:인력|근로)?|전환|탄력적\s*근로/;
+function shortTitle(j){
+  const full = String(j.field || "");
+  const norm = s => String(s || "").replace(/\s|대학교|가톨릭|학교법인|의료원/g, "");
+  const org = norm(j.org);
+  const isOrg = s => { const n = norm(s).replace(/병원$/, ""); return n.length >= 2 && org.includes(n); };
+  const redundant = x => /병원|^일반-|^\s*신입\s*$|^\d{2}\.\d{1,2}\.\d{1,2}|^(?:안암|구로|안산)병원/.test(x) || isOrg(x)
+    || (EMP_WORDS.test(x) && !/(팀|과|실|센터|파트|야간|시간)/.test(x.replace(new RegExp(EMP_WORDS.source + "|시간제", "g"), "")));
+  let t = full.replace(/\[([^\]]*)\]|\(([^()]*)\)/g, (m, a, b) => redundant(a ?? b) ? " " : m)
+    .replace(/(^|\s)(?:세브|연세암)\)\s*/g, "$1")
+    .replace(/(^|\s)\d{2}\.\d{1,2}\s*(?=모집|$)/g, "$1");
+  if (empKind(j)) t = t.replace(/(^|\s)(?:계약직|정규직|비정규직|임시직)(?=\s|$)/g, "$1");
+  const words = t.trim().split(/\s+/);
+  while (words.length > 1 && /병원$|의료원$|^(?:학교법인)$/.test(words[0]) && isOrg(words[0])) words.shift();
+  t = words.join(" ").replace(/^[\s\-_·:]+|[\s\-_·:]+$/g, "");
+  return t.length >= 4 ? t : full;
+}
 // 태그: 전환형은 '정규직전환'(파란색), '경력'은 제목이 경력직 채용일 때만, '신입'은 표시 안 함
 function isConvertJob(j){
   const t = String(j.field || "");
@@ -2048,7 +2066,7 @@ function empKind(j){
   if (o) return [o, o === "정규직" ? "full" : o === "계약직" ? "mid" : "low"];
   if ((j.sub || "").includes("대체") || j.type === "대체" || /휴직\s*대체|육아\s*휴직|대체\s*(?:인력|근로)/.test(j.field || "")) return ["휴직대체","low"];
   if (j.type === "정규직") return ["정규직","full"];
-  if (isConvertJob(j)) return ["정규직전환","convert"];
+  if (isConvertJob(j)) return ["정규직전환","full"];
   if (j.type === "계약직" || j.type === "기간제") return ["계약직","mid"];
   if (j.type === "임시직" || j.type === "파트타임") return [j.type,"low"];
   return null;
@@ -2057,6 +2075,12 @@ function empKind(j){
 let ELIG = {};
 async function loadEligibility(){
   try { const r = await fetch("eligibility.json", {cache:"no-store"}); if (r.ok) ELIG = (await r.json()).jobs || {}; } catch (e) {}
+}
+function applyEligDeadlines(){
+  [APP?.docs?.jobs].forEach(list => (list || []).forEach(j => {
+    const d = ELIG[j.id]?.deadline;
+    if (d && String(j.deadline || "2099") >= "2090") j.deadline = d;
+  }));
 }
 function needsCondition(j){ return !!(ELIG[j.id] && ELIG[j.id].block) || isExperiencedOnly(j); }
 function displaySpecs(j){
@@ -2653,8 +2677,8 @@ function renderJobs(){
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
       const timeMatch = String(j.note || "").match(/\d{1,2}:\d{2} 마감/);
-      const dlTime = timeMatch ? timeMatch[0] : "";
-      const noteText = dlTime ? String(j.note).replace(dlTime, "").replace(/^[\s·]+|[\s·]+$/g, "") : (j.note || "");
+      const dlTime = timeMatch ? timeMatch[0] : (ELIG[j.id]?.time ? `${ELIG[j.id].time} 마감` : "");
+      const noteText = timeMatch ? String(j.note).replace(dlTime, "").replace(/^[\s·]+|[\s·]+$/g, "") : (j.note || "");
 
       rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
         <td class="col-org">
@@ -2667,7 +2691,7 @@ function renderJobs(){
           </div>
         </td>
         <td class="col-title">
-          <div class="job-title">${esc(j.field)}${newBadge}</div>
+          <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}</div>
           <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
@@ -3021,6 +3045,7 @@ async function refresh(updateForm=false){
     APP = await api("/api/state");
     cleanDocTitles();
     await loadEligibility();
+    applyEligDeadlines();
   } else {
     const ts = Date.now();
     const [rJobs, rIntel] = await Promise.all([
@@ -3035,6 +3060,7 @@ async function refresh(updateForm=false){
     APP = { docs, settings:{}, bookmarks: localBms, intel, all_hospitals: docs.hospitals || [] };
     cleanDocTitles();
     await loadEligibility();
+    applyEligDeadlines();
   }
   fillRegionSelects();
   syncJobTierPills();

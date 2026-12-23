@@ -89,6 +89,33 @@ def ocr_images(urls: List[str], getter: Callable[[str], bytes] = fetch_bytes, ma
     return re.sub(r"\s+", " ", " ".join(texts)).strip()
 
 
+_TIME = r"\s*일?\.?\s*(?:\([^)]{1,3}\))?[\s,]*(?:(자정)|(오전|오후)?\s*(\d{1,2})\s*(?::\s*(\d{2})|시(?:\s*(\d{1,2})\s*분)?))"
+
+
+def parse_time(text: str, deadline: str) -> str:
+    """마감 날짜 바로 뒤에 적힌 시각만 읽는다. 없으면 빈 문자열."""
+    m = re.match(r"20(\d\d)-(\d\d)-(\d\d)$", deadline or "")
+    if not m or deadline >= "2090":
+        return ""
+    mon, day = int(m.group(2)), int(m.group(3))
+    pat = rf"(?<![\d:])0?{mon}\s*[.\-/월]\s*0?{day}(?!\d)" + _TIME
+    found = re.search(pat, text)
+    if not found:
+        return ""
+    midnight, ampm, hh, mm1, mm2 = found.groups()
+    if midnight:
+        return "23:59"
+    hour, minute = int(hh), int(mm1 or mm2 or 0)
+    if ampm == "오후" and hour < 12:
+        hour += 12
+    return f"{hour:02d}:{minute:02d}" if hour <= 24 and minute < 60 else ""
+
+
+def parse_period_end(text: str) -> str:
+    m = re.search(r"접수\s*기간[^~∼]{0,60}[~∼]\s*(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})", text)
+    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
+
 def classify_ocr(text: str, title: str = "") -> Optional[Dict[str, Any]]:
     """이미지 판독 결과는 오타가 많아서, 조건이 보일 때만 제외 표시한다."""
     if len(text) < 100:
@@ -148,19 +175,35 @@ def update_eligibility(
         if j.get("closed") or j.get("tier") not in TIERS or not url.startswith("http"):
             continue
         old = entries.get(jid)
-        if old and not (old.get("auto") and old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES):
+        retry = bool(old and old.get("auto") and old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES)
+        if old and not retry and "time" in old:
             continue
+        raw, failed = "", False
         try:
-            raw, title = getter(url), j.get("field") or ""
-            result = classify(page_text(raw), title)
-            if result["req"] == UNKNOWN:
-                result = classify_ocr(ocr_images(image_urls(raw, url), image_getter), title) or result
+            raw = getter(url)
         except Exception as e:  # 한 곳이 실패해도 수집은 계속
             print(f"[eligibility] {j.get('org')}: {e}")
+            failed = True
+        if old and not retry:
+            entry = dict(old)  # 확인한 항목은 그대로 두고 마감 시각만 보충
+        else:
+            title = j.get("field") or ""
             result = {"req": UNKNOWN, "block": False}
-        entry = {**result, "auto": True}
-        if result["req"] == UNKNOWN:
-            entry["tries"] = (old or {}).get("tries", 0) + 1
+            if not failed:
+                result = classify(page_text(raw), title)
+                if result["req"] == UNKNOWN:
+                    result = classify_ocr(ocr_images(image_urls(raw, url), image_getter), title) or result
+            entry = {**result, "auto": True}
+            if result["req"] == UNKNOWN:
+                entry["tries"] = (old or {}).get("tries", 0) + 1
+        if not failed:
+            text = page_text(raw) + " " + re.sub(r"<[^>]+>|\s+", " ", raw)
+            deadline = j.get("deadline") or ""
+            if deadline >= "2090":
+                deadline = parse_period_end(text)
+                if deadline:
+                    entry["deadline"] = deadline
+            entry["time"] = parse_time(text, deadline or entry.get("deadline", ""))
         entries[jid] = entry
         done += 1
     # 사라진 공고의 자동 항목만 정리
