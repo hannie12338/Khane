@@ -15,7 +15,7 @@ from merge_public_equipment import (EQUIP_ORDER, HIRA_CSV_PATH, INTEL_DATA_PATH,
 
 CATS = EQUIP_ORDER
 MAIN_CATS = ("CT", "MRI", "RT", "NM", "Angio")
-TOP_N = 6  # 일반촬영 등 종류가 많은 분류는 상위 모델만 적고 나머지는 합쳐 적는다
+TOP_N = 10**6  # 방사선사가 쓰는 장비는 모델을 접지 않고 전부 표시
 LABEL = {"CT": "CT", "MRI": "MRI", "RT": "방사선치료", "NM": "핵의학", "Angio": "혈관조영"}
 # 심평원 등록 목록에 없어도 남길 가치가 있는 공식 발표 장비
 NOTABLE = re.compile(r"NAEOTOM|Cima\.X|BNCT|중성자|AlignRT|C-RAD|근접치료|HDR|Angio-CT|X\.ceed|HyperSight|Ethos", re.I)
