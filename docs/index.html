@@ -218,6 +218,17 @@
   }
   .tabs button[aria-selected="true"] .badge:not(.err){background:var(--accent-soft);color:var(--accent)}
   .tabs .badge.err{background:var(--warn-soft);color:var(--warn)}
+  .tabs .tab-short{display:none}
+  .mob-kpi-line{display:none}
+  .mob-search-row{display:contents}
+  .mob-filter-btn{display:none}
+  .filter-extras{display:contents}
+  .org-name-btn{
+    border:none;background:transparent;padding:0;margin:0;color:inherit;font:inherit;
+    text-align:left;cursor:pointer;display:inline;font-size:14.5px;font-weight:700;line-height:1.38;
+  }
+  .org-name-btn:hover{color:var(--accent)}
+  .mob-chev,.mob-tier,.icon-act .icon-lbl{display:none}
 
   main{padding:18px 0 52px}
 
@@ -1010,8 +1021,17 @@
     .sim-row{padding:11px 12px;gap:8px}
     .sim-right{min-width:92px}
     .sim-prob{font-size:17px}
-    #fTierPills{gap:5px;margin-bottom:8px}
-    #fTierPills .chip{height:29px;padding:0 10px;font-size:12px}
+    #fTierPills{
+      flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;margin-bottom:8px;padding-bottom:2px;
+    }
+    #fTierPills::-webkit-scrollbar{display:none}
+    #fTierPills .chip{flex:none;white-space:nowrap;height:29px;padding:0 10px;font-size:12px}
+    .tabs{gap:0;justify-content:space-between}
+    .tabs button{padding:10px 3px;font-size:12.5px;gap:3px}
+    .tabs .badge{font-size:10px;padding:1px 4px;min-width:0}
+    .tabs .tab-full{display:none}
+    .tabs .tab-short{display:inline}
     .intel-banner{padding:10px 12px;gap:8px}
     .intel-banner .seg,#altModeSeg{display:flex;width:100%}
     .intel-banner .seg button,#altModeSeg button{flex:1 0 auto;justify-content:center;padding:0 7px;height:30px;font-size:11.5px;gap:3px;white-space:nowrap}
@@ -1023,26 +1043,72 @@
     .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
     .alt-grid{grid-template-columns:1fr}
     .brand-sub,.tg-desc{display:none}
-    .strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
-    .strip.static-mode{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .strip-cell{padding:9px 7px}
-    .strip-cell.clickable::after{display:none}
-    .strip-head{gap:4px;margin-bottom:4px}
-    .kpi-icon{width:18px;height:18px;border-radius:5px}
-    .kpi-icon svg{width:10px;height:10px}
-    .strip-label{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:4px}
-    .strip-val{font-size:16px}
-    .strip-sub{font-size:10px;margin-top:2px}
+    #kpiStrip{display:none}
+    .mob-kpi-line{
+      display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;
+      background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+      padding:8px 11px;margin:0 0 10px;font-size:12px;color:var(--muted);
+      box-shadow:var(--shadow-sm);white-space:nowrap;overflow-x:auto;scrollbar-width:none;
+    }
+    .mob-kpi-line::-webkit-scrollbar{display:none}
+    .mob-kpi-line b{color:var(--ink);font-weight:750;font-variant-numeric:tabular-nums}
+    .mob-kpi-line .soon-b{color:var(--warn)}
+    .mob-kpi-star{
+      border:1px solid var(--line-strong);background:var(--surface-subtle);color:var(--ink-2);
+      border-radius:999px;padding:2px 8px;font:inherit;font-size:11.5px;font-weight:650;
+      cursor:pointer;display:inline-flex;align-items:center;gap:3px;flex:none;
+    }
+    .mob-kpi-star[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber)}
+    .mob-search-row{display:flex;align-items:center;gap:6px;width:100%}
+    .mob-search-row .search-wrap{flex:1 1 auto;min-width:0}
+    .mob-filter-btn{
+      display:inline-flex;align-items:center;gap:4px;flex:none;height:36px;padding:0 11px;
+      border-radius:var(--r-sm);font-size:12.5px;font-weight:650;white-space:nowrap;
+    }
+    .mob-filter-btn[aria-expanded="true"]{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+    .mob-fcnt{
+      display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;
+      padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:750;
+    }
+    .filter-extras{display:none;width:100%;flex-wrap:wrap;gap:6px;padding-top:2px}
+    .filter-extras.is-open{display:flex}
+    .filter-extras select{flex:1 1 calc(50% - 3px);min-width:0}
     .table-shell{border:none;background:transparent;box-shadow:none}
     table,thead,tbody,tr,th,td{display:block;width:100%}
     thead{display:none}
     tr.tier-group td{border-radius:var(--r-md);margin:10px 0 6px;border:1px solid var(--line)}
-    tr.job-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:9px;padding:7px 0;box-shadow:var(--shadow-card)}
-    tr.job-row td{border:none;padding:4px 14px}
+    tr.job-row{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+      background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+      margin-bottom:9px;padding:10px 12px 9px;gap:2px 8px;box-shadow:var(--shadow-card);
+    }
+    tr.job-row td{border:none;padding:0;width:auto}
+    tr.job-row td.col-org{grid-column:1;grid-row:1;min-width:0}
+    tr.job-row td.col-dl{grid-column:2;grid-row:1;justify-self:end;text-align:right}
+    tr.job-row td.col-title{grid-column:1 / -1;grid-row:2;padding-top:5px}
+    tr.job-row td.col-place{grid-column:1 / -1;grid-row:3;justify-self:start;align-self:center;padding-top:6px;max-width:calc(100% - 215px)}
+    tr.job-row td.col-links{grid-column:1 / -1;grid-row:3;justify-self:end;padding-top:6px}
+    tr.job-row .org-head{display:flex;align-items:center;gap:4px 5px;flex-wrap:wrap}
+    tr.job-row .org-name,tr.job-row .org-name-btn{font-size:14px}
+    tr.job-row .mob-chev{display:inline;margin-left:2px;color:var(--faint);font-weight:700}
+    tr.job-row .mob-tier{display:inline-flex;font-size:10px;padding:1px 5px;line-height:1.25}
+    tr.job-row .org-sub .tier-micro,tr.job-row .intel-pill,tr.job-row .link-sub,tr.job-row .mob-dup-spec,tr.job-row .spec-row.mob-hide{display:none}
+    tr.job-row .org-sub{margin-top:3px}
+    tr.job-row .org-sub:empty{display:none}
+    tr.job-row .dl-main{flex-direction:column;align-items:flex-end;gap:2px;font-size:11.5px;color:var(--muted)}
+    tr.job-row .dday{font-size:10.5px;padding:1px 6px}
+    tr.job-row .place-txt{font-size:12px;color:var(--faint)}
+    tr.job-row .link-stack{align-items:flex-end}
+    tr.job-row .link-btn-row{gap:5px}
+    tr.job-row .icon-act{
+      width:auto;height:28px;padding:0 8px;gap:4px;font-size:11.5px;font-weight:600;color:var(--ink-2);
+    }
+    tr.job-row .icon-act .icon-lbl{display:inline}
+    tr.job-row .link-primary{height:28px;padding:0 9px;font-size:12px}
     .sheet-foot{padding:10px 14px}
     #sheetFootActs{width:100%;justify-content:flex-start;margin-left:0}
-    .links{text-align:left;padding-top:6px}
-    .link-stack{align-items:flex-start}
+    .links{text-align:right;padding-top:0}
+    .link-stack{align-items:flex-end}
   }
 </style>
 </head>
@@ -1075,11 +1141,11 @@
 <nav class="tabbar" aria-label="주요 메뉴">
   <div class="wrap">
     <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tJobs" aria-selected="true">채용 공고 <span class="badge" id="bJobs">0</span></button>
-      <button type="button" role="tab" id="tHosp" aria-selected="false">공고 수집 병원 <span class="badge" id="bHosp">0</span></button>
-      <button type="button" role="tab" id="tIntel" aria-selected="false">병원 인텔 DB <span class="badge" id="bIntel">0</span></button>
-      <button type="button" role="tab" id="tSim" aria-selected="false">서류 통과 추정 <span class="badge" id="bSim">0</span></button>
-      <button type="button" role="tab" id="tAlt" aria-selected="false">공공·타직종 <span class="badge" id="bAlt">0</span></button>
+      <button type="button" role="tab" id="tJobs" aria-selected="true"><span class="tab-full">채용 공고</span><span class="tab-short">공고</span> <span class="badge" id="bJobs">0</span></button>
+      <button type="button" role="tab" id="tHosp" aria-selected="false"><span class="tab-full">공고 수집 병원</span><span class="tab-short">병원</span> <span class="badge" id="bHosp">0</span></button>
+      <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 인텔 DB</span><span class="tab-short">인텔</span> <span class="badge" id="bIntel">0</span></button>
+      <button type="button" role="tab" id="tSim" aria-selected="false"><span class="tab-full">서류 통과 추정</span><span class="tab-short">추정</span> <span class="badge" id="bSim">0</span></button>
+      <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt">0</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
     </div>
@@ -1131,6 +1197,10 @@
         <div class="strip-sub" id="sTgSub">설정에서 연동</div>
       </div>
     </div>
+    <div class="mob-kpi-line" id="mobKpiLine">
+      <span>접수 중 <b id="mOpen">-</b> · 3일내 마감 <b class="soon-b" id="mSoon">-</b></span>
+      <button type="button" class="mob-kpi-star" id="mStarBtn" aria-pressed="false">★ 관심 <b id="mStar">0건</b></button>
+    </div>
     <div class="chips" id="fTierPills" role="group" aria-label="병원 등급 복수 선택">
       <button type="button" class="chip" data-jtier="" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-jtier="상급종합" aria-pressed="false">상급종합</button>
@@ -1140,28 +1210,33 @@
       <button type="button" class="chip" data-jtier="의원·로컬" aria-pressed="false">의원·로컬</button>
     </div>
     <div class="controls">
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="q" placeholder="병원명, 공고명, MR·CT·초음파 검색">
+      <div class="mob-search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="q" placeholder="병원명, 공고명, MR·CT·초음파 검색">
+        </div>
+        <button type="button" class="btn mob-filter-btn" id="btnMobFilter" aria-expanded="false">필터 <span class="mob-fcnt" id="mobFilterCnt" hidden>0</span></button>
       </div>
-      <select id="fDept" aria-label="분야 필터">
-        <option value="">전체 분야</option>
-      </select>
-      <select id="fRegion"><option value="">전체 지역</option></select>
-      <select id="fType">
-        <option value="">전체 고용형태</option>
-        <option value="정규직">정규직</option>
-        <option value="계약직">계약직·기간제</option>
-        <option value="대체">휴직대체</option>
-      </select>
-      <select id="sort">
-        <option value="deadline" selected>마감 임박순 (기본)</option>
-        <option value="tier">병원 등급순</option>
-        <option value="salary">예상 연봉순</option>
-        <option value="seen">최근 발견순</option>
-        <option value="org">병원명순</option>
-      </select>
-      <label class="chk-inline"><input type="checkbox" id="hideClosed" checked> 마감 제외</label>
+      <div class="filter-extras" id="jobFilterExtras">
+        <select id="fDept" aria-label="분야 필터">
+          <option value="">전체 분야</option>
+        </select>
+        <select id="fRegion"><option value="">전체 지역</option></select>
+        <select id="fType">
+          <option value="">전체 고용형태</option>
+          <option value="정규직">정규직</option>
+          <option value="계약직">계약직·기간제</option>
+          <option value="대체">휴직대체</option>
+        </select>
+        <select id="sort">
+          <option value="deadline" selected>마감 임박순 (기본)</option>
+          <option value="tier">병원 등급순</option>
+          <option value="salary">예상 연봉순</option>
+          <option value="seen">최근 발견순</option>
+          <option value="org">병원명순</option>
+        </select>
+        <label class="chk-inline"><input type="checkbox" id="hideClosed" checked> 마감 제외</label>
+      </div>
     </div>
 
     <div class="clinic-banner" id="clinicBanner" hidden></div>
@@ -2366,6 +2441,10 @@ function renderJobs(){
   $("sOpenSub").textContent = soonCount > 0 ? `3일내 마감 ${soonCount}건` : "접수 중";
   $("sOpenSub").classList.toggle("soon-alert", soonCount > 0);
   $("bJobs").textContent = openHospList.length;
+  if ($("mOpen")) $("mOpen").textContent = openHospList.length + "건";
+  if ($("mSoon")) $("mSoon").textContent = soonCount + "건";
+  if ($("mStarBtn")) $("mStarBtn").setAttribute("aria-pressed", String(STAR_ONLY));
+  updateMobFilterCount();
 
   renderClinicBanner(JOB_TIERS.has("의원·로컬"));
 
@@ -2487,8 +2566,16 @@ function renderJobs(){
         : (j.tier === "의원·로컬" ? '<span class="sal-badge muted">급여 협의</span>' : "");
       const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
       const tierMicro = useTierGroup ? "" : `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
-      const specsHtml = (j.specs && j.specs.length)
-        ? `<div class="spec-row">${j.specs.map(s => `<span class="spec-chip">${esc(s)}</span>`).join("")}</div>` : "";
+      const mobTierMicro = `<span class="tier-micro ${tm.cls} mob-tier">${esc(j.tier)}</span>`;
+      const metaLower = metaParts.join(" ").toLowerCase();
+      const specChips = (j.specs && j.specs.length) ? j.specs.map(s => {
+        const sl = String(s || "").toLowerCase();
+        const isDup = sl && (metaLower.includes(sl) || (deptLabel(j.dept)||"").toLowerCase().includes(sl));
+        return { text: s, isDup };
+      }) : [];
+      const allDupSpecs = specChips.length > 0 && specChips.every(c => c.isDup);
+      const specsHtml = specChips.length
+        ? `<div class="spec-row ${allDupSpecs ? "mob-hide" : ""}">${specChips.map(c => `<span class="spec-chip ${c.isDup ? "mob-dup-spec" : ""}">${esc(c.text)}</span>`).join("")}</div>` : "";
       const stagePill = bm.stage
         ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
         : "";
@@ -2496,40 +2583,43 @@ function renderJobs(){
       const intelPill = intelMatch
         ? `<button type="button" class="intel-pill" data-intel-hosp="${esc(intelMatch.name)}" title="장비·핵심가치·지원규정 보기">${(LOCAL_MODE && (intelMatch.data.total_items||0)>0) ? `인텔 ${intelMatch.data.total_items}` : "상세"}</button>`
         : "";
+      const orgNameHtml = intelMatch
+        ? `<button type="button" class="org-name-btn" data-intel-hosp="${esc(intelMatch.name)}" title="병원 상세 보기">${esc(j.org)}<span class="mob-chev" aria-hidden="true">›</span></button>`
+        : `<div class="org-name">${esc(j.org)}</div>`;
       const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
 
       const canCal = /^20\d{2}-\d{2}-\d{2}$/.test(j.deadline || "") && !isOngoing(j);
       const calTitle = LOCAL_MODE ? "Apple 캘린더에 마감일 추가" : "캘린더 일정(.ics) 다운로드";
       const calBtn = canCal
-        ? `<button type="button" class="icon-act" data-cal-id="${esc(j.id)}" title="${calTitle}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>` : "";
-      const memoBtn = `<button type="button" class="icon-act" data-bm-open="${esc(j.id)}" title="지원 상태 · 메모 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>`;
+        ? `<button type="button" class="icon-act" data-cal-id="${esc(j.id)}" title="${calTitle}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="icon-lbl">달력</span></button>` : "";
+      const memoBtn = `<button type="button" class="icon-act" data-bm-open="${esc(j.id)}" title="지원 상태 · 메모 기록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span class="icon-lbl">메모</span></button>`;
 
       const starSvg = bm.starred
         ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
       rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
-        <td>
+        <td class="col-org">
           <div class="org-row">
             <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표">${starSvg}</button>
-            <div>
-              <div class="org-name">${esc(j.org)}</div>
+            <div style="min-width:0">
+              <div class="org-head">${orgNameHtml}${mobTierMicro}</div>
               <div class="org-sub">${tierMicro}${intelPill}${stagePill}</div>
             </div>
           </div>
         </td>
-        <td>
+        <td class="col-title">
           <div class="job-title">${esc(j.field)}${newBadge}</div>
           <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${specsHtml}
           ${j.note ? `<div class="job-note">${esc(j.note)}</div>` : ""}
           ${memoPreview}
         </td>
-        <td><span class="place-txt">${esc(j.place || j.region)}</span></td>
-        <td>
+        <td class="col-place"><span class="place-txt">${esc(j.place || j.region)}</span></td>
+        <td class="col-dl">
           <div class="dl-main"><span>${fmtDate(j)}</span>${badge}</div>
         </td>
-        <td class="links">
+        <td class="links col-links">
           <div class="link-stack">
             <div class="link-btn-row">
               ${calBtn}${memoBtn}
@@ -2836,6 +2926,7 @@ function updateSummaryCards(){
   const appliedCnt = openBms.filter(b => b.stage === "지원완료" || b.stage === "서류합격" || b.stage === "면접").length;
   $("sStar").textContent = starTotal + "건";
   $("sStarSub").textContent = appliedCnt > 0 ? `지원 진행 ${appliedCnt}건` : "클릭해 모아보기";
+  if ($("mStar")) $("mStar").textContent = starTotal + "건";
 
   if (LOCAL_MODE){
     const tg = APP.telegram || {};
@@ -3235,7 +3326,7 @@ document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListene
 }));
 ["iq","ifTier","ifCat"].forEach(id => $(id).addEventListener("input", renderIntelTab));
 $("btnQuickGuide").addEventListener("click", () => setTab("guide"));
-$("cStar").addEventListener("click", () => {
+function toggleStarOnly(){
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
   if (STAR_ONLY){
@@ -3243,6 +3334,26 @@ $("cStar").addEventListener("click", () => {
     if ($("sort").value === "salary") $("sort").value = "deadline";
   }
   drawDeptChips(); renderJobs();
+}
+function updateMobFilterCount(){
+  const badge = $("mobFilterCnt");
+  if (!badge) return;
+  let cnt = 0;
+  if ($("fDept")?.value) cnt++;
+  if ($("fRegion")?.value) cnt++;
+  if ($("fType")?.value) cnt++;
+  if (($("sort")?.value || "deadline") !== "deadline") cnt++;
+  if ($("hideClosed") && !$("hideClosed").checked) cnt++;
+  badge.textContent = cnt;
+  badge.hidden = cnt === 0;
+}
+$("cStar").addEventListener("click", toggleStarOnly);
+if ($("mStarBtn")) $("mStarBtn").addEventListener("click", toggleStarOnly);
+if ($("btnMobFilter")) $("btnMobFilter").addEventListener("click", () => {
+  const box = $("jobFilterExtras");
+  const open = !box.classList.contains("is-open");
+  box.classList.toggle("is-open", open);
+  $("btnMobFilter").setAttribute("aria-expanded", String(open));
 });
 $("cTg").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("btnScanNow").addEventListener("click", () => runScanNow("fast"));
@@ -4462,6 +4573,8 @@ document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEven
     LOCAL_MODE = h.ok;
   } catch (e) { LOCAL_MODE = false; }
 
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIOS && $("btnInstallGuide")) $("btnInstallGuide").hidden = true;
   if (!LOCAL_MODE){
     document.querySelectorAll(".local-only").forEach(el => el.hidden = true);
     $("kpiStrip").classList.add("static-mode");
