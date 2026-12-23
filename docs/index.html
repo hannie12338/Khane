@@ -1176,7 +1176,7 @@
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tJobs" aria-selected="true"><span class="tab-full">채용 공고</span><span class="tab-short">공고</span> <span class="badge" id="bJobs">0</span></button>
       <button type="button" role="tab" id="tHosp" aria-selected="false"><span class="tab-full">공고 수집 병원</span><span class="tab-short">병원</span> <span class="badge" id="bHosp">0</span></button>
-      <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 인텔 DB</span><span class="tab-short">인텔</span> <span class="badge" id="bIntel">0</span></button>
+      <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 정보</span><span class="tab-short">병원정보</span> <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSim" aria-selected="false"><span class="tab-full">서류 통과 추정</span><span class="tab-short">추정</span> <span class="badge" id="bSim">0</span></button>
       <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt">0</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
@@ -1393,7 +1393,7 @@
   <!-- TAB 2.5: HOSPITAL INTEL (BOTH MAC APP & MOBILE WEB) -->
   <section id="pIntel" hidden>
     <div class="intel-banner">
-      <div><strong id="intelBannerTitle">병원 인텔 DB (심평원 장비·핵심가치·지원규정)</strong></div>
+      <div><strong id="intelBannerTitle">병원 정보 (심평원 장비·핵심가치·지원규정)</strong></div>
       <div class="seg" role="group" id="intelModeSeg">
         <button type="button" data-imode="hosp" aria-pressed="true">병원별 정보</button>
         <button type="button" data-imode="future" aria-pressed="false" id="btnIntelFuture">신설·TO</button>
@@ -1426,7 +1426,7 @@
         </select>
       </div>
       <div class="intel-grid" id="intelGrid"></div>
-      <div class="empty" id="emptyIntel" hidden>조건에 맞는 병원 인텔이 없습니다.</div>
+      <div class="empty" id="emptyIntel" hidden>조건에 맞는 병원이 없습니다.</div>
     </div>
 
     <div id="intelFuturePane" hidden>
@@ -1892,7 +1892,7 @@
       </div>
 
       <div class="guide-card">
-        <div class="guide-head"><span class="step-num">3</span><h3>전국 <span id="guideHospCnt">106</span>개 공고 수집 대상 · <span id="guideIntelCnt">109</span>개 병원 인텔 DB</h3></div>
+        <div class="guide-head"><span class="step-num">3</span><h3>전국 <span id="guideHospCnt">106</span>개 공고 수집 대상 · <span id="guideIntelCnt">109</span>개 병원 정보</h3></div>
         <ul>
           <li>전국 <strong>제5기 상급종합병원 47개소 전체</strong>와 주요 2차 대학병원, 공공의료원, 일반 종합병원까지 <strong>공고 수집 대상</strong>을 실시간 감시하고, 검진기관 등을 포함한 <strong>병원 인텔 DB</strong>를 통합 제공합니다.</li>
           <li><strong>공고 수집 병원</strong> 탭의 각 병원 카드에서 최근 누적 채용 이력(정규직/계약직 패턴)을 펼쳐볼 수 있습니다.</li>
@@ -2255,7 +2255,7 @@ function findHospitalIntel(orgName){
 
 function openIntelSheet(orgName, initialCat=""){
   const found = findHospitalIntel(orgName);
-  if (!found){ toast("해당 병원의 수집된 인텔이 아직 없습니다."); return; }
+  if (!found){ toast("해당 병원의 수집된 정보가 아직 없습니다."); return; }
   SHEET_HOSP = found.name;
   SHEET_CAT = initialCat;
   renderIntelSheet();
@@ -2384,12 +2384,178 @@ function renderIntelSheet(){
 }
 
 const CHECKUP_TIER = "검진·기관";
+const NEW_TO = [
+ {
+  "name": "원주세브란스 새 본관·제2병원",
+  "year": "2028년 (제2병원 6월)",
+  "region": "강원 원주",
+  "size": "본원 약 900병상(소폭 증가) · 제2병원 50병상(외래·검진)",
+  "hire": "5~12명",
+  "when": "2027년 하반기~2028년",
+  "type": "uni"
+ },
+ {
+  "name": "서부산의료원",
+  "year": "2028년 이후 (2027 착공 추진)",
+  "region": "부산 사하",
+  "size": "300병상 공공",
+  "hire": "12~20명",
+  "when": "개원 6~12개월 전",
+  "type": "pub"
+ },
+ {
+  "name": "국립암센터 양성자치료기 추가",
+  "year": "2028년 가동 예정",
+  "region": "경기 고양",
+  "size": "치료기 1대 추가",
+  "hire": "2~5명",
+  "when": "2027~2028년",
+  "type": "rt"
+ },
+ {
+  "name": "군산전북대학교병원",
+  "year": "2028년 10월 목표",
+  "region": "전북 군산",
+  "size": "500병상",
+  "hire": "25~40명",
+  "when": "2027년 말~2028년",
+  "type": "uni"
+ },
+ {
+  "name": "고려대의료원 양성자치료기",
+  "year": "2029~ (추진)",
+  "region": "서울·안산",
+  "size": "방사선종양학과 신규 장비",
+  "hire": "센터당 4~8명",
+  "when": "가동 1~2년 전",
+  "type": "rt"
+ },
+ {
+  "name": "시흥배곧서울대학교병원",
+  "year": "2029년 목표",
+  "region": "경기 시흥",
+  "size": "800병상",
+  "hire": "30~50명 (내부 이동 뒤 외부 공채)",
+  "when": "2028년~",
+  "type": "uni"
+ },
+ {
+  "name": "서울아산청라병원",
+  "year": "2029년 하반기 목표 (지연 가능)",
+  "region": "인천 청라",
+  "size": "800병상",
+  "hire": "30~50명",
+  "when": "2028년 하반기~",
+  "type": "uni"
+ },
+ {
+  "name": "송도세브란스병원",
+  "year": "2029년 전후 (불확실)",
+  "region": "인천 송도",
+  "size": "800병상",
+  "hire": "30~50명",
+  "when": "2028년~",
+  "type": "uni"
+ },
+ {
+  "name": "서울성모병원 양성자치료센터",
+  "year": "2029년 목표",
+  "region": "서울 서초",
+  "size": "방사선종양학과 신규",
+  "hire": "5~10명",
+  "when": "2028년~",
+  "type": "rt"
+ },
+ {
+  "name": "계명대 동산병원 양성자치료기",
+  "year": "2029년 12월 가동 목표",
+  "region": "대구",
+  "size": "비수도권 최초 도입 계약",
+  "hire": "5~10명",
+  "when": "2028~2029년",
+  "type": "rt"
+ },
+ {
+  "name": "대전의료원",
+  "year": "2030년 목표",
+  "region": "대전 동구",
+  "size": "319병상 공공",
+  "hire": "12~20명",
+  "when": "2029년~",
+  "type": "pub"
+ },
+ {
+  "name": "분당서울대 감염병전문병원",
+  "year": "2030년 완공 목표",
+  "region": "경기 성남",
+  "size": "348병상",
+  "hire": "8~15명",
+  "when": "2029년~",
+  "type": "pub"
+ },
+ {
+  "name": "국립중앙의료원 신축이전",
+  "year": "2031년까지",
+  "region": "서울 방산동",
+  "size": "499 → 776병상, 중앙외상·감염병병원",
+  "hire": "10~25명 (증원분)",
+  "when": "2029년~",
+  "type": "pub"
+ },
+ {
+  "name": "서울아산병원 중입자치료센터",
+  "year": "2031년 가동 목표",
+  "region": "서울 송파",
+  "size": "중입자치료기 3대",
+  "hire": "8~15명",
+  "when": "2029년~",
+  "type": "rt"
+ },
+ {
+  "name": "아주대 평택병원",
+  "year": "2031년 예상 (지연 중)",
+  "region": "경기 평택",
+  "size": "500병상 이상",
+  "hire": "25~40명",
+  "when": "2030년~",
+  "type": "uni"
+ },
+ {
+  "name": "인하대 김포메디컬캠퍼스",
+  "year": "2031년 500병상 우선",
+  "region": "경기 김포",
+  "size": "500 → 700병상",
+  "hire": "25~40명",
+  "when": "2030년~",
+  "type": "uni"
+ },
+ {
+  "name": "위례성심병원 (강동성심)",
+  "year": "개원 미정 (2027년 착공 목표)",
+  "region": "서울 송파 위례",
+  "size": "700병상",
+  "hire": "30~45명",
+  "when": "2030년 이후",
+  "type": "uni"
+ },
+ {
+  "name": "고려대 동탄병원",
+  "year": "2035년 목표",
+  "region": "경기 화성",
+  "size": "700병상",
+  "hire": "30~45명",
+  "when": "2033년~",
+  "type": "uni"
+ }
+];
+const TO_PREP = {"uni": "면허 + 토익 700~900점대(병원별 지원요건 확인) + AI역량검사. 개원 공채는 경력자와 함께 뽑으니 CT·MRI 등 임상 1~2년이 유리", "rt": "방사선치료 실무 경력이 사실상 핵심. RI 면허(일반·감독), 종양학과 실습·계약직 경험", "pub": "블라인드 채용 대비: NCS·전공 필기, 면허, 한국사·컴활 등 가점은 공고에서 확인"};
+const TO_NOTES = ["신규 인원은 병상 수·장비로 어림한 값이며 병원이 발표한 정원이 아닙니다 (800병상 대학병원의 방사선사 전체를 60~90명으로 가정, 기존 병원 이동분 제외).", "개원 일정은 자주 밀립니다. 공개 보도 기준이며 2026년 12월에 정리했습니다. 양성자·중입자 일정은 가동 목표입니다."];
 
 function renderIntelTab(){
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
   const showChat = LOCAL_MODE;
-  const hasFuture = showChat && (APP.intel?.future_to || []).length > 0;
+  const hasFuture = NEW_TO.length > 0;
   const hasGeneral = showChat && (APP.intel?.general || []).length > 0;
   const hasChatCats = showChat && Object.values(hmap).some(h => (h.total_items || 0) > 0);
   if ($("btnIntelFuture")) $("btnIntelFuture").hidden = !hasFuture;
@@ -2449,14 +2615,17 @@ function renderIntelTab(){
     $("intelGrid").querySelectorAll("[data-intel-hosp]").forEach(el => el.addEventListener("click", () => openIntelSheet(el.dataset.intelHosp)));
     $("emptyIntel").hidden = list.length > 0;
   } else if (INTEL_MODE === "future"){
-    const futs = APP.intel?.future_to || [];
-    $("futureGrid").innerHTML = futs.map(f => `<div class="gcard">
+    const row = (k,v) => `<li><strong>${k}</strong> ${esc(v)}</li>`;
+    $("futureGrid").innerHTML = `<div class="gcard" style="grid-column:1/-1">
+      <h3>숫자는 추정치입니다</h3>
+      <ul>${TO_NOTES.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>` + NEW_TO.map(f => `<div class="gcard">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
         <span class="ri-pill opt">${esc(f.year)}</span>
         <span style="font-size:11.5px;color:var(--faint)">${esc(f.region)}</span>
       </div>
       <h3 style="margin-top:6px">${esc(f.name)}</h3>
-      <p style="margin:6px 0 0;font-size:13px;color:var(--ink-2);line-height:1.6">${esc(f.summary)}</p>
+      <ul style="margin-top:6px">${row("규모", f.size)}${row("방사선사 신규(추정)", f.hire)}${row("채용 예상", f.when)}${row("준비", TO_PREP[f.type])}</ul>
     </div>`).join("");
   } else {
     const gens = APP.intel?.general || [];
@@ -3103,7 +3272,7 @@ function updateSummaryCards(){
   $("bHosp").classList.toggle("err", err > 0);
   $("bHosp").textContent = err > 0 ? `오류 ${err}` : `${active}`;
   if ($("hospScopeNote")){
-    $("hospScopeNote").innerHTML = `<span><strong>공고 수집 대상 ${active}개 병원</strong>${err > 0 ? ` (오류 ${err}곳)` : ""} · <strong>병원 인텔 DB ${intelCnt}개</strong></span>`;
+    $("hospScopeNote").innerHTML = `<span><strong>공고 수집 대상 ${active}개 병원</strong>${err > 0 ? ` (오류 ${err}곳)` : ""} · <strong>병원 정보 ${intelCnt}곳</strong></span>`;
   }
   if ($("guideHospCnt")) $("guideHospCnt").textContent = active;
   if ($("guideIntelCnt")) $("guideIntelCnt").textContent = intelCnt;
@@ -3723,7 +3892,7 @@ function openInstallGuide(){
         하단 <strong>공유 버튼(□↑)</strong> → <strong>홈 화면에 추가</strong> → 우측 상단 <strong>추가</strong>
       </div>
     </div>`;
-  $("sheetFootNote").textContent = "Network-First 서비스워커 적용 · 온라인 시 항상 최신 공고·인텔 자동 로드";
+  $("sheetFootNote").textContent = "Network-First 서비스워커 적용 · 온라인 시 항상 최신 공고·병원 정보 자동 로드";
   $("sheetFootActs").innerHTML = hasNativePrompt
     ? `<button type="button" class="btn sm primary" id="btnPwaInstallNow">바로 앱 설치</button>`
     : `<button type="button" class="btn sm" id="btnCloseInstallGuide">닫기</button>`;
