@@ -2272,7 +2272,34 @@ function officialIntelCount(h){
   return c;
 }
 
+// 트래커가 쌓아 둔 병원별 공고 기록 (자동으로 늘어남)
+let HIST = null, HIST_REQ = false;
+function loadHistory(){
+  if (HIST_REQ) return;
+  HIST_REQ = true;
+  fetch("https://raw.githubusercontent.com/hannie12338/Khane/main/data/history.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d){ HIST = d; if (!$("intelModal").hidden) renderIntelSheet(); } })
+    .catch(() => {});
+}
+
+function historySection(name){
+  if (!HIST) return "";
+  const key = normOrgKey(name);
+  const rows = Object.entries(HIST).filter(([k]) => normOrgKey(k) === key).flatMap(([,v]) => v || []);
+  if (!rows.length) return "";
+  const count = f => Object.entries(rows.reduce((m,r) => { const k = f(r) || "기타"; m[k] = (m[k]||0) + 1; return m; }, {}));
+  const list = (f, byKey) => count(f).sort((a,b) => byKey ? a[0].localeCompare(b[0]) : b[1]-a[1]).map(([k,n]) => `${k} ${n}건`).join(" · ");
+  return `<div class="sheet-sec"><h3 class="sheet-sec-title">채용 패턴 <span style="color:var(--faint);font-weight:500">(트래커가 모은 공고 ${rows.length}건)</span></h3>
+    <div class="exam-box">
+      <div class="exam-box-det"><b>월별:</b> ${esc(list(r => r.month, true))}</div>
+      <div class="exam-box-det" style="margin-top:3px"><b>고용형태:</b> ${esc(list(r => r.type === "채용공고" ? "제목에 표시 없음" : r.type))}</div>
+      <div class="exam-box-det" style="margin-top:3px"><b>부서:</b> ${esc(list(r => r.dept))}</div>
+    </div></div>`;
+}
+
 function renderIntelSheet(){
+  loadHistory();
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
   const h = found.data;
@@ -2300,6 +2327,7 @@ function renderIntelSheet(){
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
+  if (!SHEET_CAT) html += historySection(found.name);
 
   // Official Web & Infra Structured Blocks
   if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){
