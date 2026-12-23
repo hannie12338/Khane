@@ -2326,7 +2326,7 @@ function renderIntelSheet(){
   const hasAm = !!(h.apply_meta || h.group_policy);
   const hasInf = showChat && !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
   const webChips = [];
-  if (hasEq) webChips.push(["_eq", "보유장비", ["CT","MRI","RT","NM","Angio","extra","upcoming"].reduce((s,k)=>s+(h.key_equipment[k]?.length||0),0)]);
+  if (hasEq) webChips.push(["_eq", "보유장비", ["CT","MRI","RT","NM","Angio","upcoming"].reduce((s,k)=>s+(h.key_equipment[k]?.length||0),0)]);
   if (hasCv) webChips.push(["_cv", "핵심가치·이슈", (h.core_values.issues||[]).length || 1]);
   if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
@@ -2344,7 +2344,7 @@ function renderIntelSheet(){
       <div class="exam-box-det" style="margin-top:4px;color:var(--faint)">${esc(h.pay.src)}</div></div></div>`;
   }
   if (h.public_stats && !SHEET_CAT){
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">연봉·인원·채용 (공시)</h3>
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">방사선사 수 · 연봉 · 채용</h3>
       <div class="exam-box">${h.public_stats.rows.map(([l,v]) => `<div class="exam-box-det" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="color:var(--faint);flex:none">${esc(l)}</span><b style="text-align:right">${esc(v)}</b></div>`).join("")}
       <div class="exam-box-det" style="margin-top:6px;color:var(--faint)">${esc(h.public_stats.src)}</div></div></div>`;
   }
@@ -2352,7 +2352,7 @@ function renderIntelSheet(){
 
   // Official Web & Infra Structured Blocks
   if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){
-    const eqLabels = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","핵의학"],["Angio","혈관조영"],["extra","대수 미확인"],["upcoming","도입예정"]];
+    const eqLabels = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","핵의학"],["Angio","혈관조영"],["upcoming","도입예정"]];
     const eqMore = [["XR","일반촬영"],["Fluoro","투시"],["Mammo","유방촬영"],["CArm","C-arm"],["US","초음파"],["BMD","골밀도"],["Dental","치과촬영"],["ESWL","쇄석기"]];
     const ec = h.equipment_counts || {};
     const ecParts = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","PET·핵의학"],["Angio","혈관조영"],...eqMore]

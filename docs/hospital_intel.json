@@ -31,7 +31,8 @@
           "GE Revolution EVO (1대)",
           "지멘스 SOMATOM Definition AS (1대)",
           "지멘스 SOMATOM Definition Flash (1대)",
-          "지멘스 SOMATOM X.cite (1대)"
+          "지멘스 SOMATOM X.cite (1대)",
+          "심혈관전용 640-MSCT Angio-CT (대수 미확인)"
         ],
         "MRI": [
           "필립스 Ingenia 3.0T CX (4대)",
@@ -76,14 +77,11 @@
           "필립스 Azurion 7B20 (1대)",
           "필립스 Azurion 7M12 (1대)",
           "GE Innova IGS 540 (1대)",
-          "캐논 Ultimax-i DREX-UI80 (1대)"
+          "캐논 Ultimax-i DREX-UI80 (1대)",
+          "심혈관전용 Angio-CT 하이브리드 시스템 (대수 미확인)"
         ],
         "upcoming": [
           "송도세브란스병원(800병상, 2028년 말 완공·개원 목표)"
-        ],
-        "extra": [
-          "CT · 심혈관전용 640-MSCT Angio-CT",
-          "혈관조영 · 심혈관전용 Angio-CT 하이브리드 시스템"
         ],
         "XR": [
           "Mobile X-ray System MobileDaRt Evolution (10대)",
@@ -436,7 +434,8 @@
         "RT": [
           "Flexitron HDR (1대)",
           "아큐레이 TomoTherapy HD (1대)",
-          "배리안 Trilogy (1대)"
+          "배리안 Trilogy (1대)",
+          "배리안 TrueBeam STx (대수 미확인)"
         ],
         "NM": [
           "지멘스 Biograph mCT Series (1대)",
@@ -451,9 +450,6 @@
           "필립스 Azurion 7B12 (1대)"
         ],
         "upcoming": [],
-        "extra": [
-          "방사선치료 · 배리안 TrueBeam STx"
-        ],
         "XR": [
           "DRX-Revolution (3대)",
           "Definium 6000 (1대)",
@@ -683,7 +679,8 @@
         ],
         "RT": [
           "배리안 CLINAC iX (1대)",
-          "엘렉타 Leksell Gamma Knife C (1대)"
+          "엘렉타 Leksell Gamma Knife C (1대)",
+          "배리안 Halcyon HyperSight (대수 미확인)"
         ],
         "NM": [
           "GE Discovery NM 630 (2대)",
@@ -701,9 +698,6 @@
         ],
         "upcoming": [
           "신규 외래센터 증축(2027년 완공 목표, 본관 MRI·초음파 검사공간 확충 예정)"
-        ],
-        "extra": [
-          "방사선치료 · 배리안 Halcyon HyperSight"
         ],
         "XR": [
           "72 (3대)",
@@ -901,7 +895,24 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYAAoAPu1iqU2ppaOiMAgBMB2JZACdAB07M+1AUAF7WRJiAAD+4KtBs+/xlkwwgsqz+/w5/c01QncTafuJCgryitWxjt7lk2ZbxJedQCrxNjvsi7nHn1GjLS21qg2Iuji4Dgs6F6Uk/mgycfcGonsHHPI5BT/Z/zfgyb7+S1hAAA=="
       },
-      "desc": "경기 의정부시의 대학병원(707병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX. 최근: 2026년 의료진 업무 부담 경감 및 환자 중심 케어 강화를 위한 AI 업무 혁신 시스템 본격 도입."
+      "desc": "경기 의정부시의 대학병원(707병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX. 최근: 2026년 의료진 업무 부담 경감 및 환자 중심 케어 강화를 위한 AI 업무 혁신 시스템 본격 도입.",
+      "public_stats": {
+        "rows": [
+          [
+            "영상의학팀",
+            "65명 + 임시직 28명"
+          ],
+          [
+            "방사선사 · 핵의학팀",
+            "5명"
+          ],
+          [
+            "방사선사 · 방사선종양학팀",
+            "4명"
+          ]
+        ],
+        "src": "의정부성모병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 영상의학팀은 직종 표기가 대부분 없어 팀 명단 수"
+      }
     },
     "명지병원": {
       "tier": "일반종합",
@@ -1328,7 +1339,9 @@
         ],
         "RT": [
           "배리안 VitalBeam (1대)",
-          "선형가속기 (1대)"
+          "선형가속기 (1대)",
+          "배리안 Halcyon 4.0 (대수 미확인)",
+          "Vision RT AlignRT Advance (대수 미확인)"
         ],
         "NM": [
           "지멘스 Symbia Evo Excel (2대)",
@@ -1346,10 +1359,6 @@
           "시마즈 Sonialvision G4 (1대)"
         ],
         "upcoming": [],
-        "extra": [
-          "방사선치료 · 배리안 Halcyon 4.0",
-          "방사선치료 · Vision RT AlignRT Advance"
-        ],
         "XR": [
           "ELMO-T6S (4대)",
           "INNOVISION-SH (4대)",
@@ -1828,7 +1837,9 @@
           "지멘스 SOMATOM Force (2대)",
           "지멘스 SOMATOM Confidence (1대)",
           "지멘스 SOMATOM Definition AS (1대)",
-          "지멘스 SOMATOM Definition Flash (1대)"
+          "지멘스 SOMATOM Definition Flash (1대)",
+          "지멘스 NAEOTOM Alpha.Prime (대수 미확인)",
+          "지멘스 SOMATOM X.ceed (대수 미확인)"
         ],
         "MRI": [
           "지멘스 MAGNETOM Vida (4대)",
@@ -1838,7 +1849,8 @@
           "배리안 CLINAC iX (2대)",
           "배리안 Halcyon (1대)",
           "MICROSELECTRON-HDR (1대)",
-          "배리안 TrueBeam (1대)"
+          "배리안 TrueBeam (1대)",
+          "가속기 기반 붕소중성자포획치료기 (대수 미확인)"
         ],
         "NM": [
           "지멘스 Biograph 6 (1대)",
@@ -1863,11 +1875,6 @@
         "upcoming": [
           "가속기 기반 붕소중성자포획치료기(A-BNCT) 임상 2상·상용화 추진",
           "초고자장 11.7T 뇌전용 MRI 연구시스템 (송도 브레인밸리)"
-        ],
-        "extra": [
-          "CT · 지멘스 NAEOTOM Alpha.Prime",
-          "CT · 지멘스 SOMATOM X.ceed",
-          "방사선치료 · 가속기 기반 붕소중성자포획치료기"
         ],
         "XR": [
           "DRX-Revolution (7대)",
@@ -2102,7 +2109,8 @@
         ],
         "RT": [
           "배리안 TrueBeam STx (1대)",
-          "배리안 VitalBeam (1대)"
+          "배리안 VitalBeam (1대)",
+          "배리안 Halcyon 5.0 (대수 미확인)"
         ],
         "NM": [
           "GE Discovery MI Gen2 (1대)",
@@ -2118,9 +2126,6 @@
         "upcoming": [
           "고대동탄병원(700병상, 2035년 개원 목표)",
           "양성자치료기 도입 추진 (고려대의료원 사업)"
-        ],
-        "extra": [
-          "방사선치료 · 배리안 Halcyon 5.0"
         ],
         "XR": [
           "GM85 (5대)",
@@ -2327,7 +2332,16 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAAWj32hEAiDncAAP6O0akHcRfZZh2vIp5KElpOt0vTofkrXv0iH9x+2skWGcy5ykusmtemE84g+pzEne2cD64HeqM+jFylCbVDrC3UjNTpct+H00AA"
       },
-      "desc": "서울 은평구의 대학병원(808병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 5대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 전신마취 수술 전 환자평가 AI·다제약물 검토(PolyCheck) 등 EMR 실시간 연동 진료 지원 체계 구축."
+      "desc": "서울 은평구의 대학병원(808병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 5대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 전신마취 수술 전 환자평가 AI·다제약물 검토(PolyCheck) 등 EMR 실시간 연동 진료 지원 체계 구축.",
+      "public_stats": {
+        "rows": [
+          [
+            "영상의학팀",
+            "93명 (휴직 4명 포함)"
+          ]
+        ],
+        "src": "은평성모병원 2024 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 직종 표기가 없어 팀 명단 수"
+      }
     },
     "충북대학교병원": {
       "tier": "상급종합",
@@ -2980,6 +2994,14 @@
       "public_stats": {
         "rows": [
           [
+            "방사선사 · 영상의학과",
+            "54명 + 팀장급 6명"
+          ],
+          [
+            "방사선사 · 방사선종양학과",
+            "3명"
+          ],
+          [
             "직원 평균연봉 (2025)",
             "8,231만원"
           ],
@@ -2992,7 +3014,7 @@
             "298명 · 2024년 186명"
           ]
         ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
+        "src": "일산병원 2023 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 이후 연보는 직종을 합쳐 적어 구분 불가 / 그 외: 알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
       }
     },
     "울산대학교병원": {
@@ -3510,7 +3532,8 @@
           "배리안 Clinac 21Ex (1대)",
           "Flexitron HDR (1대)",
           "MICROSELECTRON-HDR (1대)",
-          "배리안 VitalBeam (1대)"
+          "배리안 VitalBeam (1대)",
+          "C-RAD Catalyst+ HD (대수 미확인)"
         ],
         "NM": [
           "GE Discovery IQ (1대)",
@@ -3526,9 +3549,6 @@
           "GE Innova IGS 5 (1대)"
         ],
         "upcoming": [],
-        "extra": [
-          "방사선치료 · C-RAD Catalyst+ HD"
-        ],
         "XR": [
           "GM85 (4대)",
           "DigitalDiagnost (3대)",
@@ -4484,7 +4504,20 @@
         "license": "CC BY 4.0",
         "thumb": "UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABEAPu1osFAppaSiqAqpMB2JYgCpJ0LBCvVlDHGMs9jHHDAA7oacwQNXZ/deHeEoG41QObmk3a0uZll3sEozs8FZHNn/5N8d0oT64FJsZUHsj9b7qdiMScCwVihV57/oBrUaHsArQ7dm1Z08P0oiU6Tb8/vst8NOKBqCZ1RXsDvpLYzXZAAA"
       },
-      "desc": "경기 부천시의 대학병원(662병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 4대 · 혈관조영 3대. 방사선치료: 배리안 Halcyon, 엘렉타 Infinity. 최근: 2026년 '메디컬 코리아 2026' 글로벌 헬스케어 유공 보건복지부 장관상 수상 및 실시간 모니터링(thynC) 등 스마트 간호 인프라 확대."
+      "desc": "경기 부천시의 대학병원(662병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 4대 · 혈관조영 3대. 방사선치료: 배리안 Halcyon, 엘렉타 Infinity. 최근: 2026년 '메디컬 코리아 2026' 글로벌 헬스케어 유공 보건복지부 장관상 수상 및 실시간 모니터링(thynC) 등 스마트 간호 인프라 확대.",
+      "public_stats": {
+        "rows": [
+          [
+            "영상의학팀",
+            "58명"
+          ],
+          [
+            "방사선사 · 핵의학팀",
+            "6명"
+          ]
+        ],
+        "src": "부천성모병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 영상의학팀은 직종 표기가 없어 팀 명단 수(보조사원 제외)"
+      }
     },
     "아주대학교병원": {
       "tier": "상급종합",
@@ -5188,7 +5221,8 @@
           "GE Discovery CT750 HD (1대)",
           "지멘스 SOMATOM Drive (1대)",
           "지멘스 SOMATOM Perspective (1대)",
-          "지멘스 SOMATOM Sensation Open (1대)"
+          "지멘스 SOMATOM Sensation Open (1대)",
+          "지멘스 NAEOTOM Alpha.Prime (대수 미확인)"
         ],
         "MRI": [
           "필립스 Achieva 3.0T (1대)",
@@ -5218,9 +5252,6 @@
           "필립스 Azurion 7M20 (1대)"
         ],
         "upcoming": [],
-        "extra": [
-          "CT · 지멘스 NAEOTOM Alpha.Prime"
-        ],
         "XR": [
           "INNOVISION-EXII (4대)",
           "DRS-800 (2대)",
@@ -5329,7 +5360,8 @@
         "MRI": [
           "GE SIGNA Architect (2대)",
           "지멘스 MAGNETOM Vida (1대)",
-          "GE SIGNA Premier (1대)"
+          "GE SIGNA Premier (1대)",
+          "지멘스 MAGNETOM Cima.X (대수 미확인)"
         ],
         "RT": [
           "배리안 TrueBeam STx (1대)"
@@ -5350,9 +5382,6 @@
           "GE Innova IGS 5 (1대)"
         ],
         "upcoming": [],
-        "extra": [
-          "MRI · 지멘스 MAGNETOM Cima.X"
-        ],
         "XR": [
           "DigitalDiagnost (8대)",
           "DRX-Revolution (3대)",
@@ -5691,7 +5720,20 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAAwAPu1kqk4ppaQiMAgBMB2JZgCdMoABCJrg742n0ACmqbbhEuFEOfZ6YvLIDRHRj7Ycx5htq/DH5UDD4UrNM806MLRJWXdRniHfMb1lEM2CuTCVG9eykE6/h+VxL5dpfnZzoAA="
       },
-      "desc": "서울 영등포구의 대학병원(440병상). 가톨릭중앙의료원 계열. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 림프종센터 중심 국내 최초 첨단재생의료 치료 본격 시행."
+      "desc": "서울 영등포구의 대학병원(440병상). 가톨릭중앙의료원 계열. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 림프종센터 중심 국내 최초 첨단재생의료 치료 본격 시행.",
+      "public_stats": {
+        "rows": [
+          [
+            "방사선사 · 영상의학팀",
+            "40명 (계약 8명 포함)"
+          ],
+          [
+            "방사선사 · 방사선종양학팀",
+            "3명"
+          ]
+        ],
+        "src": "여의도성모병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 간호사 제외"
+      }
     },
     "순천향대학교 서울병원": {
       "tier": "2차대학",
@@ -6986,7 +7028,8 @@
         "RT": [
           "배리안 VitalBeam (2대)",
           "엘렉타 Leksell Gamma Knife Perfexion (1대)",
-          "배리안 TrueBeam STx (1대)"
+          "배리안 TrueBeam STx (1대)",
+          "배리안 Ethos (대수 미확인)"
         ],
         "NM": [
           "지멘스 Biograph mCT Series (1대)",
@@ -7007,9 +7050,6 @@
         ],
         "upcoming": [
           "수도권 감염병전문병원(348병상, 2030년 완공 목표)"
-        ],
-        "extra": [
-          "방사선치료 · 배리안 Ethos"
         ],
         "XR": [
           "GM85 (8대)",
@@ -7244,7 +7284,16 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBOmUABpYAEYTWDOeAD+5y1pwmReTDL+FPiQ5YjELCrs448xoZifIa85yYaeec8tec9bLxu7nRbZ1wpRhaU+DUkIsacwosZzYjIgxn8w46+5AwNSt1+LcjhR1L3nQeav9wAA"
       },
-      "desc": "경기 수원시의 상급종합병원(796병상). 가톨릭중앙의료원 계열. CT 4대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 아큐레이 Radixact, 엘렉타 Versa HD. 최근: 2026년 제3회 스마트의료 심포지엄 개최 및 AI 에이전트 업무 자동화(Vincent-AX)·생성형 AI 환자 설명 연구 등 임상 AX 확대."
+      "desc": "경기 수원시의 상급종합병원(796병상). 가톨릭중앙의료원 계열. CT 4대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 아큐레이 Radixact, 엘렉타 Versa HD. 최근: 2026년 제3회 스마트의료 심포지엄 개최 및 AI 에이전트 업무 자동화(Vincent-AX)·생성형 AI 환자 설명 연구 등 임상 AX 확대.",
+      "public_stats": {
+        "rows": [
+          [
+            "방사선사 · 영상의학팀",
+            "73명 (계약 8명 포함)"
+          ]
+        ],
+        "src": "성빈센트병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음)"
+      }
     },
     "용인세브란스병원": {
       "tier": "2차대학",
@@ -7520,7 +7569,8 @@
           "필립스 Ingenia Elition X (1대)",
           "지멘스 MAGNETOM Avanto (1대)",
           "지멘스 MAGNETOM Prisma fit (1대)",
-          "지멘스 MAGNETOM Skyra (1대)"
+          "지멘스 MAGNETOM Skyra (1대)",
+          "지멘스 MAGNETOM Cima.X 3.0T (대수 미확인)"
         ],
         "RT": [
           "GammaMed Plus (1대)",
@@ -7546,9 +7596,6 @@
         "upcoming": [
           "고대동탄병원(700병상, 2035년 개원 목표)",
           "양성자치료기 도입 추진 (고려대의료원 사업)"
-        ],
-        "extra": [
-          "MRI · 지멘스 MAGNETOM Cima.X 3.0T"
         ],
         "XR": [
           "DigitalDiagnost (7대)",
@@ -7781,11 +7828,19 @@
       "public_stats": {
         "rows": [
           [
-            "방사선사 수",
-            "150여 명 (영상의학·핵의학·종양·심혈관팀)"
+            "방사선사 · 영상의학팀",
+            "186명"
+          ],
+          [
+            "방사선사 · 핵의학팀",
+            "17명"
+          ],
+          [
+            "방사선직 · 방사선종양학팀",
+            "23명"
           ]
         ],
-        "src": "데일리팜 인터뷰 기사 · 오래된 기사라 현재 인원과 다를 수 있음"
+        "src": "서울성모병원 연보 2026.1.1 기준 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 영상의학팀은 직종 표기가 없어 팀 전체 명단 수"
       }
     },
     "중앙대학교병원": {
@@ -8590,7 +8645,8 @@
         "RT": [
           "엘렉타 Versa HD (2대)",
           "배리안 CLINAC iX (1대)",
-          "아큐레이 CyberKnife (1대)"
+          "아큐레이 CyberKnife (1대)",
+          "Vision RT AlignRT (대수 미확인)"
         ],
         "NM": [
           "GE Discovery PET/CT 710 (1대)",
@@ -8607,9 +8663,6 @@
           "필립스 Azurion 7M20 (1대)"
         ],
         "upcoming": [],
-        "extra": [
-          "방사선치료 · Vision RT AlignRT"
-        ],
         "XR": [
           "Digital Diagnost (4대)",
           "YSIO MAX (4대)",
@@ -9562,10 +9615,6 @@
             "6,330만원"
           ],
           [
-            "보건직 인원",
-            "208명 (정원 205명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "5,709만원"
           ],
@@ -9669,10 +9718,6 @@
           [
             "보건직 평균연봉 (2025)",
             "5,510만원"
-          ],
-          [
-            "보건직 인원",
-            "103명 (정원 147명)"
           ],
           [
             "신입 평균보수 (전 직종)",
@@ -9789,10 +9834,6 @@
             "5,427만원"
           ],
           [
-            "보건직 인원",
-            "86명 (정원 46명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "5,937만원"
           ],
@@ -9895,10 +9936,6 @@
           [
             "보건직 평균연봉 (2025)",
             "5,295만원"
-          ],
-          [
-            "보건직 인원",
-            "84명 (정원 84명)"
           ],
           [
             "신입 평균보수 (전 직종)",
@@ -10005,10 +10042,6 @@
           [
             "보건직 평균연봉 (2025)",
             "5,859만원"
-          ],
-          [
-            "보건직 인원",
-            "92명 (정원 89명)"
           ],
           [
             "신입 평균보수 (전 직종)",
@@ -10653,10 +10686,6 @@
           [
             "보건직 평균연봉 (2025)",
             "5,028만원"
-          ],
-          [
-            "보건직 인원",
-            "135명 (정원 122명)"
           ],
           [
             "신입 평균보수 (전 직종)",
@@ -13917,10 +13946,6 @@
             "5,716만원"
           ],
           [
-            "보건직 인원",
-            "41명 (정원 43명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "4,336만원"
           ],
@@ -14026,10 +14051,6 @@
             "5,889만원"
           ],
           [
-            "보건직 인원",
-            "72명 (정원 56명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "3,450만원"
           ],
@@ -14133,10 +14154,6 @@
             "5,567만원"
           ],
           [
-            "보건직 인원",
-            "59명 (정원 60명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "4,934만원"
           ],
@@ -14237,10 +14254,6 @@
             "6,698만원"
           ],
           [
-            "보건직 인원",
-            "46명 (정원 49명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "4,075만원"
           ],
@@ -14337,10 +14350,6 @@
           [
             "보건직 평균연봉 (2025)",
             "6,288만원"
-          ],
-          [
-            "보건직 인원",
-            "55명 (정원 58명)"
           ],
           [
             "신입 평균보수 (전 직종)",
@@ -14451,10 +14460,6 @@
             "5,593만원"
           ],
           [
-            "보건직 인원",
-            "66명 (정원 69명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "4,240만원"
           ],
@@ -14558,10 +14563,6 @@
             "5,204만원"
           ],
           [
-            "보건직 인원",
-            "64명 (정원 70명)"
-          ],
-          [
             "신입 평균보수 (전 직종)",
             "4,082만원"
           ],
@@ -14656,10 +14657,6 @@
           [
             "보건직 평균연봉 (2025)",
             "6,297만원"
-          ],
-          [
-            "보건직 인원",
-            "51명 (정원 53명)"
           ],
           [
             "신입 평균보수 (전 직종)",
@@ -15401,10 +15398,6 @@
           [
             "보건직 평균연봉 (2025)",
             "6,150만원"
-          ],
-          [
-            "보건직 인원",
-            "122명 (정원 114명)"
           ],
           [
             "신입 평균보수 (전 직종)",

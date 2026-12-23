@@ -2,7 +2,7 @@
 """심평원 장비 CSV로 key_equipment(방사선사가 다루는 장비 전체)를 "제조사 모델 (N대)" 목록으로 만든다.
 
 - CSV에 있는 분류는 CSV 목록으로 교체한다(합계 = equipment_counts).
-- CSV에 없는 신기술 장비(공식 발표)만 "대수 미확인" 줄(extra)에 남긴다.
+- CSV에 없는 신기술 장비(공식 발표)는 해당 분류 끝에 "(대수 미확인)"으로 남긴다.
 - upcoming(도입예정)과 CSV에 없는 병원(묶음 카드 등)은 건드리지 않는다.
 """
 import csv
@@ -98,21 +98,23 @@ def apply(data, found):
         if h is None:
             continue
         eq = h.get("key_equipment") or {}
-        extra = [x for x in eq.get("extra", [])]
+        legacy = eq.pop("extra", [])  # 옛 "분류 · 모델" 줄은 해당 분류로 옮긴다
         for cat in CATS:
             rows = sorted(cats.get(cat, {}).values(), key=lambda x: (-x[1], x[0]))
             have = [clean_model(m).lower() for m, _ in rows]
-            for old in eq.get(cat) or []:
+            keep = []
+            olds = (eq.get(cat) or []) + [x.split(" · ", 1)[1] for x in legacy if x.startswith(LABEL.get(cat, cat) + " · ")]
+            for old in olds:
                 if "심평원" in old or re.search(r"\(\d+대\)$", old):
                     continue
                 base = re.sub(r"\s*\([^)]*\)", "", old).strip()
                 bare = re.sub(r"^(지멘스|Siemens|GE|필립스|Philips|캐논|Canon|배리안|Varian|아큐레이|Accuray)\s+", "", base).lower()
                 if any(bare in x or x in bare for x in have if x):
                     continue
-                if NOTABLE.search(old):
-                    item = f"{LABEL[cat]} · {base}"
-                    if item not in extra:
-                        extra.append(item)
+                if old.endswith("(대수 미확인)") or NOTABLE.search(old):
+                    item = f"{base} (대수 미확인)"
+                    if item not in keep:
+                        keep.append(item)
                 else:
                     dropped.append((name, cat, old))
             if rows and cat not in MAIN_CATS and len(rows) > TOP_N + 1:
@@ -123,8 +125,8 @@ def apply(data, found):
                 eq[cat] = [f"{display(m) if cat in MAIN_CATS else m} ({n}대)" for m, n in rows]
             else:
                 eq.pop(cat, None)
-        if extra:
-            eq["extra"] = extra
+            if keep:
+                eq[cat] = eq.get(cat, []) + keep
         h["key_equipment"] = eq
     return dropped
 
@@ -145,12 +147,10 @@ def main():
         data = json.loads(text)
         merge_hira_csv(data)
         dropped = apply(data, found)
-        for name in brachy:  # 근접치료기가 목록에 있으면 "대수 미확인" 중복 제거
+        for name in brachy:  # 근접치료기가 CSV에 있으면 "(대수 미확인)" 중복 제거
             eq = (data["hospitals"].get(name) or {}).get("key_equipment") or {}
-            if eq.get("extra"):
-                eq["extra"] = [x for x in eq["extra"] if not re.search(r"근접치료|HDR", x)]
-                if not eq["extra"]:
-                    del eq["extra"]
+            if eq.get("RT"):
+                eq["RT"] = [x for x in eq["RT"] if not (x.endswith("(대수 미확인)") and re.search(r"근접치료|HDR", x))]
         strip_label(data)
         indent = 2 if '\n  "' in text else None
         path.write_text(json.dumps(data, ensure_ascii=False, indent=indent,
