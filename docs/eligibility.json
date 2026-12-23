@@ -184,6 +184,84 @@
       "emp": "임시직",
       "time": "23:59",
       "deadline": "2026-12-27"
+    },
+    "3b7ed732c1131d4d": {
+      "req": "공고 경력란: 경력 2년",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "ebfb73a4425d4d34": {
+      "req": "공고 경력란: 경력 1년",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "07a43ea92d89834e": {
+      "req": "공고 경력란: 경력 1년",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "a875fa29ca3db807": {
+      "req": "공고 경력란: 경력 1~3년",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "8855d2b01b19edec": {
+      "req": "공고 경력란: 경력 1년 이상",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "19798634f0e901fd": {
+      "req": "공고 경력란: 경력 8년 이하",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "72f9f51eb957f169": {
+      "req": "공고 경력란: 경력 1년이상",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "71a65bf0105be653": {
+      "req": "공고 경력란: 경력",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "aebb47868ee1d358": {
+      "req": "공고 경력란: 경력 1년이상",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "c3748bcda4b2ebbd": {
+      "req": "공고 경력란: 경력 2년이상",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "ec2d87fc139c93c5": {
+      "req": "공고 경력란: 경력1년",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "20afe3ab9cd27d60": {
+      "req": "공고 경력란: 경력1년",
+      "block": true,
+      "auto": true,
+      "time": ""
+    },
+    "7ddd6f1a0e02d747": {
+      "req": "공고 경력란: 경력 1년, 본문엔 우대로 표기 (원문 확인)",
+      "block": false,
+      "auto": true,
+      "time": ""
     }
   }
 }

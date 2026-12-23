@@ -1406,7 +1406,7 @@ def _run_scan_locked(
         save_json(DOCS_JOBS_PATH, docs_payload)
         save_json(HISTORY_PATH, history)
         try:
-            n = update_eligibility(all_rad_jobs, today=today_iso)
+            n = update_eligibility(all_rad_jobs, limit=60, budget_sec=240, today=today_iso)
             if n:
                 print(f"[eligibility] 응시 조건 {n}건 확인")
         except Exception as e:

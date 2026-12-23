@@ -24,7 +24,7 @@ python3 -c "
 import json
 from src.eligibility import update_eligibility
 jobs = json.load(open('docs/jobs.json', encoding='utf-8'))['jobs']
-print('응시 조건·마감 시각 확인', update_eligibility(jobs, limit=80, budget_sec=600), '건')
+print('응시 조건·마감 시각 확인', update_eligibility(jobs, limit=200, budget_sec=600), '건')
 "
 for f in docs/jobs.json docs/eligibility.json data/history.json data/clinic_cache.json; do
   [ -f "$f" ] && git add "$f"

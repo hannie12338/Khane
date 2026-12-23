@@ -20,7 +20,7 @@ from src.http_client import DEFAULT_HEADERS, SSL_CTX, fetch
 from src.storage import load_json, save_json
 
 PATH = Path(__file__).resolve().parent.parent / "docs" / "eligibility.json"
-TIERS = ("상급종합", "2차대학", "공공·의료원")
+TIERS = ("상급종합", "2차대학", "공공·의료원", "일반종합")
 UNKNOWN = "원문에서 확인 필요"
 MAX_TRIES = 3
 
@@ -152,6 +152,104 @@ def classify(text: str, title: str = "") -> Dict[str, Any]:
     return {"req": "필수 경력 조건 안 보임 (원문도 확인)", "block": False}
 
 
+# ── 수집 사이트(일반종합) 공고: 사이트가 주는 "경력" 칸 + 본문 ──────────────
+_NEW_OK = re.compile(
+    r"신입\s*(?:및|/|·|,|or|또는)\s*[^ ]{0,10}\s?경력|경력(?:직|자)?\s*(?:및|/|·|,|또는)\s*신입"
+    r"|신입\s*(?:도\s*)?(?:지원\s*)?(?:가능|환영|채용|모집)|신입\s*\(|신규\s*(?:졸업|면허)[^.]{0,10}(?:가능|환영)"
+    r"|신규\s*지원|졸업\s*예정자[^.]{0,8}지원\s*가능|경력\s*(?::\s*)?무관"
+)
+_PREF_YEARS = re.compile(r"우대[^■○●▪]{0,25}?경력\s*\d+\s*(?:년|개월)")
+
+
+def classify_agg(career: str, body: str) -> Dict[str, Any]:
+    """잘못 거르지 않는 쪽으로: 본문에 신입 가능 표현이 있으면 제외하지 않는다."""
+    career = re.sub(r"\s+", " ", career or "").strip()
+    newcomer = bool(_NEW_OK.search(body))
+    if career.startswith("경력") and "무관" not in career and "신입" not in career:
+        label = f"공고 경력란: {career}"
+        if newcomer:
+            return {"req": f"{label}, 본문엔 신입 가능 표현 있음 (원문 확인)", "block": False}
+        if _PREF_YEARS.search(body):
+            return {"req": f"{label}, 본문엔 우대로 표기 (원문 확인)", "block": False}
+        return {"req": label, "block": True}
+    if not newcomer or career == "":
+        for start in _SECTION.finditer(body):
+            area = body[start.start():start.start() + 400]
+            for m in _EXP.finditer(area):
+                before = area[:m.start()]
+                pref = max((x.end() for x in _PREFER.finditer(before)), default=-1)
+                req = max((x.end() for x in _REQUIRE.finditer(before)), default=-1)
+                if pref > req or _AFTER_PREF.match(area[m.end():m.end() + 20]) or newcomer:
+                    continue
+                return {"req": m.group(0).strip() + " 필요", "block": True}
+    bed = _BED.search(body)
+    if bed and not newcomer and "우대" not in body[bed.start():bed.end() + 20]:
+        return {"req": f"{bed.group(1)}병상 이상 병원 경력 조건 (원문 확인)", "block": True}
+    if not career:
+        return {"req": UNKNOWN, "block": False}
+    return {"req": f"공고 경력란: {career}", "block": False}
+
+
+def _work24_careers(getter_post: Optional[Callable] = None) -> Dict[str, str]:
+    """고용24 상세는 비어 있어서, 검색 목록의 경력 칸을 읽는다."""
+    out: Dict[str, str] = {}
+    for page in ("1", "2", "3"):
+        form = {
+            "srcKeyword": "방사선사", "keyword": "방사선사", "keywordWantedTitle": "Y",
+            "keywordBusiNm": "Y", "keywordJobCont": "Y", "keywordStaAreaNm": "Y",
+            "currentPageNo": page, "pageIndex": page, "resultCnt": "50",
+            "sortField": "DATE", "sortOrderBy": "DESC", "codeDepth1Info": "11000", "keywordFlag": "Y",
+        }
+        url = "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do"
+        try:
+            text = fetch(url, method="POST", form_data=form, headers={"Referer": url}, timeout=15, retries=1).text
+        except Exception as e:
+            print(f"[eligibility work24] {e}")
+            continue
+        for row in re.findall(r'<tr\s+id="list\d+"[^>]*>.*?</tr>', text, re.S):
+            auth = re.search(r"wantedAuthNo=([A-Z0-9]+)", row)
+            career = re.search(r"경력\s*무관|신입\s*/\s*경력|신입|경력\s*\d+\s*(?:년|개월)(?:\s*이상)?", page_text(row))
+            if auth and career:
+                out[auth.group(1)] = career.group(0)
+    return out
+
+
+def agg_detail(url: str, getter: Callable[[str], str]) -> Optional[Dict[str, str]]:
+    """수집 사이트별로 (경력 칸, 본문 평문, 본문 HTML). 모르는 사이트는 None."""
+    host = urllib.parse.urlsplit(url).netloc
+    if "saramin" in host:
+        rec = re.search(r"rec_idx=(\d+)", url).group(1)
+        page = getter(f"https://www.saramin.co.kr/zf_user/jobs/view?rec_idx={rec}")
+        raw = getter(f"https://www.saramin.co.kr/zf_user/jobs/relay/view-detail?rec_idx={rec}&rec_seq=0")
+        m = re.search(r'name="description" content="[^"]*?경력:\s*([^,"]+)', page)
+        return {"career": m.group(1) if m else "", "body": page_text(raw), "raw": raw}
+    if "jobkorea" in host:
+        gno = re.search(r"GI_Read/(\d+)", url).group(1)
+        page = getter(f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gno}")
+        raw = getter(f"https://www.jobkorea.co.kr/Recruit/GI_Read_Comt_Ifrm?Gno={gno}")
+        m = re.search(r'name="description" content="[^"]*?경력\s*:\s*([^,"]+)', page)
+        return {"career": m.group(1) if m else "", "body": page_text(raw), "raw": raw}
+    if any(k in host for k in ("medijob", "nursejob", "incruit")):
+        raw = getter(url)
+        text = page_text(raw)
+        m = re.search(r"(?<!\S)경력 (.{1,20}?) (?:학력|근무지역)", text)
+        career = m.group(1).strip() if m else ""
+        if career and not career.startswith(("경력", "신입")):
+            career = "경력무관" if career == "무관" else f"경력 {career}"
+        start, end = 0, len(text)
+        if "medijob" in host:
+            a, b = text.find("병원정보 지원자 현황"), text.find("접수기간/방법 남은시간")
+            start, end = max(a, 0), b if b > 0 else end
+        elif "nursejob" in host:
+            a, b = text.find("모집분야 및 지원자격"), text.find("구직자 현황 통계")
+            start, end = max(a, 0), b if b > 0 else end
+        else:
+            a, b = text.find("상세내용"), text.find("접수기간 및 방법")
+            start, end = max(a, 0), b if b > 0 else end
+        return {"career": career, "body": text[start:end], "raw": raw}
+    return None
+
+
 def update_eligibility(
     jobs: List[Dict[str, Any]],
     *,
@@ -167,6 +265,8 @@ def update_eligibility(
     data = load_json(path, {"jobs": {}})
     entries: Dict[str, Any] = data.get("jobs") or {}
     done = 0
+    work24: Optional[Dict[str, str]] = None
+    fails: Dict[str, int] = {}  # 접속이 막힌 사이트는 이번 실행에서 건너뛴다
     started = time.monotonic()
     for j in jobs:
         if done >= limit or time.monotonic() - started > budget_sec:
@@ -177,6 +277,40 @@ def update_eligibility(
         old = entries.get(jid)
         retry = bool(old and old.get("auto") and old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES)
         if old and not retry and "time" in old:
+            continue
+        if j.get("tier") == "일반종합":
+            if old and not (old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES):
+                continue
+            title = j.get("field") or ""
+            host = urllib.parse.urlsplit(url).netloc
+            if fails.get(host, 0) >= 2:
+                continue
+            try:
+                if "work24" in url:
+                    if work24 is None:
+                        work24 = _work24_careers()
+                    auth = re.search(r"wantedAuthNo=([A-Z0-9]+)", url).group(1)
+                    if auth not in work24:
+                        continue
+                    info = {"career": work24[auth], "body": "", "raw": ""}
+                else:
+                    info = agg_detail(url, getter)
+                if info is None:
+                    continue
+                result = classify_agg(info["career"], info["body"])
+                if not info["body"].strip("  ") or len(info["body"]) < 50:  # 그림 공고
+                    seen = classify_ocr(ocr_images(image_urls(info["raw"], url), image_getter), title)
+                    if seen and seen["block"] and not result["block"]:
+                        result = seen
+                entry = {**result, "auto": True, "time": parse_time(info["body"], j.get("deadline") or "")}
+            except Exception as e:  # 기록하지 않고 다음 실행(또는 맥)에서 다시
+                print(f"[eligibility] {j.get('org')}: {e}")
+                fails[host] = fails.get(host, 0) + 1
+                continue
+            if entry["req"] == UNKNOWN:
+                entry["tries"] = (old or {}).get("tries", 0) + 1
+            entries[jid] = entry
+            done += 1
             continue
         raw, failed = "", False
         try:
