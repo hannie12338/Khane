@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scripts/photo_sources.json 의 병원 사진을 받아 docs/photos/*.webp 로 압축 저장하고
 docs/hospital_intel.json 의 photo 를 그 파일로 바꾼다. 실패한 곳은 기존 값을 그대로 둔다."""
-import hashlib, io, json, sys, time, urllib.parse, urllib.request
+import base64, hashlib, io, json, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -15,8 +15,15 @@ def download(src, page):
     headers = {"User-Agent": UA}
     if "wikimedia" not in url:
         headers = {"User-Agent": "Mozilla/5.0 " + UA, "Referer": urllib.parse.quote(page, safe=":/?&=%#")}
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
-        return r.read(15_000_000)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+            return r.read(15_000_000)
+    except OSError:
+        # 일부 병원 서버는 urllib 접속만 실패한다. 시스템 curl 로 한 번 더 시도(인증서 검증 유지).
+        cmd = ["curl", "-sSfL", "--max-time", "30", "--max-filesize", "15000000"]
+        for k, v in headers.items():
+            cmd += ["-H", f"{k}: {v}"]
+        return subprocess.run(cmd + [url], capture_output=True, check=True).stdout
 
 def to_webp(raw, dest):
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
@@ -29,6 +36,13 @@ def to_webp(raw, dest):
     im = im.convert("RGB")
     im.thumbnail((720, 560), Image.LANCZOS)
     im.save(dest, "WEBP", quality=72, method=6)
+
+def tiny_preview(path):
+    im = Image.open(path).convert("RGB")
+    im.thumbnail((24, 24), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=40, method=6)
+    return base64.b64encode(buf.getvalue()).decode()
 
 def main():
     sources = json.loads((ROOT / "scripts" / "photo_sources.json").read_text(encoding="utf-8"))
@@ -47,7 +61,10 @@ def main():
             failed.append(f"{name}: {e}"); continue
         used.add(dest.name)
         intel["hospitals"][name]["photo"] = {"url": f"photos/{dest.name}", "page": s["page"],
-                                             "credit": s["credit"], "license": s["license"]}
+                                             "credit": s["credit"], "license": s["license"],
+                                             "thumb": tiny_preview(dest)}
+        if s.get("pos"):
+            intel["hospitals"][name]["photo"]["pos"] = s["pos"]
     INTEL.write_text(json.dumps(intel, ensure_ascii=False, indent=2), encoding="utf-8")
     referenced = {h["photo"]["url"].split("/")[-1] for h in intel["hospitals"].values() if h.get("photo")}
     for f in OUT.glob("*.webp"):

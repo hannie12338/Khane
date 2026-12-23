@@ -316,6 +316,20 @@ class AppHandler(BaseHTTPRequestHandler):
             self.wfile.write(html_bytes)
             return
 
+        photo = re.fullmatch(r"/photos/([0-9a-f]{12}\.webp)", path)
+        if photo:
+            fpath = ROOT / "docs" / "photos" / photo.group(1)
+            if fpath.is_file():
+                raw = fpath.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/webp")
+                # 파일 이름이 원본 주소의 해시라 내용이 바뀌면 이름도 바뀐다
+                self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
         if path == "/jobs.json":
             self._send_json(200, load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []}))
             return
