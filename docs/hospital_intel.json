@@ -5123,7 +5123,29 @@
         "NM": 3,
         "Angio": 3
       },
-      "group_policy": "충남대학교병원(대전 본원)-세종충남대학교병원 동시 진행 타 채용 중복지원 불가 / 타 국립대병원과는 일정 미중복 시 중복지원 가능"
+      "group_policy": "충남대학교병원(대전 본원)-세종충남대학교병원 동시 진행 타 채용 중복지원 불가 / 타 국립대병원과는 일정 미중복 시 중복지원 가능",
+      "key_equipment": {
+        "CT": [
+          "IQon Spectral CT (2대 · 심평원)",
+          "SOMATOM X.cite (심평원)"
+        ],
+        "MRI": [
+          "Ingenia Elition X (2대 · 심평원)"
+        ],
+        "RT": [
+          "MRIdian System, Model 20000 (심평원)",
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "Discovery St PET Diagnostic Imaging System (심평원)",
+          "NM 830 (심평원)",
+          "NM/CT 870 DR (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7M20 (2대 · 심평원)",
+          "Azurion 7B20 (심평원)"
+        ]
+      }
     },
     "가톨릭대학교 대전성모병원": {
       "tier": "2차대학",
@@ -5137,7 +5159,32 @@
         "NM": 3,
         "Angio": 5
       },
-      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)"
+      "group_policy": "가톨릭중앙의료원(CMC) 산하 동일 병원 내 중복지원 불가 (산하 타 기관 간 중복지원 가능 여부 및 전형 일정 중복은 공고별 유의사항 확인 필수)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Force (2대 · 심평원)",
+          "SOMATOM Confidence (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T CX (심평원)",
+          "MAGNETOM Verio (심평원)"
+        ],
+        "RT": [
+          "VitalBeam (심평원)"
+        ],
+        "NM": [
+          "Biograph mCT Series Positron Emission Tomography(PET)/Computed Tomograhy(CT) Scanner (심평원)",
+          "Symbia E (심평원)",
+          "Symbia Intevo Bold (심평원)"
+        ],
+        "Angio": [
+          "ARTIS icono biplane (2대 · 심평원)",
+          "Artis Zee Biplane (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "Azurion 7M12 (심평원)"
+        ]
+      }
     },
     "한림대학교강남성심병원": {
       "tier": "2차대학",
@@ -5151,7 +5198,32 @@
         "NM": 2,
         "Angio": 4
       },
-      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)",
+      "key_equipment": {
+        "CT": [
+          "Revolution Apex Elite (심평원)",
+          "SOMATOM Confidence (심평원)",
+          "SOMATOM Drive (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Skyra (2대 · 심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "NM 830 (심평원)",
+          "Omni Legend 32 (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)",
+          "Azurion 7M20 (심평원)",
+          "Sonialvision G4 (심평원)"
+        ]
+      }
     },
     "한림대학교동탄성심병원": {
       "tier": "2차대학",
@@ -5165,7 +5237,37 @@
         "NM": 4,
         "Angio": 7
       },
-      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(100kW) (심평원)",
+          "SOMATOM Definition AS(80kW) (심평원)",
+          "SOMATOM Force (심평원)",
+          "Somatom Definition Flash (심평원)",
+          "Spectral CT 7500 (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Skyra (심평원)",
+          "MAGNETOM Verio (심평원)",
+          "MAGNETOM Vida (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)"
+        ],
+        "NM": [
+          "Biograph mCT Series Positron Emission Tomography(PET) / Computed Tomograhy(CT) Scanner (심평원)",
+          "Symbia E (심평원)",
+          "Symbia Evo Excel (심평원)",
+          "Symbia Pro.specta Q3 (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Ceiling (2대 · 심평원)",
+          "Azurion 7B20 (2대 · 심평원)",
+          "Allura Xper FD20/15 (심평원)",
+          "Allura Xper FD20/15 OR table model AlluraClarity (심평원)",
+          "Sonialvision G4 (심평원)"
+        ]
+      }
     },
     "한림대학교한강성심병원": {
       "tier": "2차대학",
@@ -5176,7 +5278,15 @@
         "CT": 1,
         "NM": 1
       },
-      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)",
+      "key_equipment": {
+        "CT": [
+          "Revolution Ascend (심평원)"
+        ],
+        "NM": [
+          "E.CAM (심평원)"
+        ]
+      }
     },
     "한림대학교춘천성심병원": {
       "tier": "2차대학",
@@ -5190,14 +5300,55 @@
         "NM": 2,
         "Angio": 4
       },
-      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)"
+      "group_policy": "한림대학교의료원 산하 5개 병원(성심·강남·동탄·한강·춘천) 통합 공고 진행, 복수 병원 교차 중복지원 불가 (1개 병원만 선택)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Confidence (심평원)",
+          "SOMATOM Definition Edge (심평원)",
+          "SOMATON Defininition flash (심평원)",
+          "Somatom Definition Flash (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)"
+        ],
+        "NM": [
+          "Discovery MI Gen2 (심평원)",
+          "Symbia E (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Ceiling (심평원)",
+          "Azurion 7B20 (심평원)",
+          "Azurion 7M12 (심평원)",
+          "BV Pulsera (심평원)"
+        ]
+      }
     },
     "영남대학교 영천병원": {
       "tier": "2차대학",
       "region": "경북",
       "place": "경북 영천시",
       "beds": 200,
-      "group_policy": "단독/영남대의료원 공채 (동일 시즌 내 중복지원 여부 공고 유의사항 확인 필요)"
+      "group_policy": "단독/영남대의료원 공채 (동일 시즌 내 중복지원 여부 공고 유의사항 확인 필요)",
+      "key_equipment": {
+        "CT": [
+          "Optima CT 660 (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "Angio": [
+          "Ziehm Vision FD (심평원)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1
+      }
     },
     "구미차병원": {
       "tier": "2차대학",
@@ -5209,7 +5360,23 @@
         "MRI": 2,
         "Angio": 3
       },
-      "group_policy": "성광의료재단 차병원그룹(분당·강남·일산·구미) 동일 시즌 내 복수 병원 중복지원 원칙적 불가"
+      "group_policy": "성광의료재단 차병원그룹(분당·강남·일산·구미) 동일 시즌 내 복수 병원 중복지원 원칙적 불가",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(80kW) (심평원)",
+          "Somatom Definition AS(100kW) (심평원)",
+          "TOSHIBA SCANNER Aquilion ONE MODEL TSX-301A (심평원)"
+        ],
+        "MRI": [
+          "SIGNA Architect (심평원)",
+          "Signa1.5T Excite (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20/20 (심평원)",
+          "Azurion 7M20 (심평원)",
+          "DREX-UI80 (심평원)"
+        ]
+      }
     },
     "의정부을지대학교병원": {
       "tier": "2차대학",
@@ -5223,7 +5390,32 @@
         "NM": 3,
         "Angio": 5
       },
-      "group_policy": "을지대학교의료원 산하 병원 간 중복지원 여부 공고별 유의사항 확인 필요"
+      "group_policy": "을지대학교의료원 산하 병원 간 중복지원 여부 공고별 유의사항 확인 필요",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition Edge (3대 · 심평원)",
+          "SOMATOM Confidence (심평원)",
+          "SOMATOM Force (심평원)",
+          "SOMATOM X.cite (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Vida (3대 · 심평원)"
+        ],
+        "RT": [
+          "Versa HD (심평원)"
+        ],
+        "NM": [
+          "Biograph Vision 600 (심평원)",
+          "Symbia Evo Excel (심평원)",
+          "Symbia Intevo Bold (심평원)"
+        ],
+        "Angio": [
+          "Artis Q Ceiling (2대 · 심평원)",
+          "ARTIS icono biplane (심평원)",
+          "Artis Q Biplane (심평원)",
+          "Artis zee multi-purpose (심평원)"
+        ]
+      }
     },
     "건국대학교 충주병원": {
       "tier": "2차대학",
@@ -5236,7 +5428,23 @@
         "NM": 1,
         "Angio": 2
       },
-      "group_policy": "건국대학교병원(서울)과 별도 독립 채용 진행 (전형 일정 중복 여부 확인 필요)"
+      "group_policy": "건국대학교병원(서울)과 별도 독립 채용 진행 (전형 일정 중복 여부 확인 필요)",
+      "key_equipment": {
+        "CT": [
+          "LightSpeed VCT (심평원)",
+          "TOSHIBA SCANNER Aquilion ONE VISION EDITION MODEL TSX-301C (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T (심평원)"
+        ],
+        "NM": [
+          "Symbia E (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20 (심평원)",
+          "Azurion 7B20 (심평원)"
+        ]
+      }
     },
     "제주대학교병원": {
       "tier": "2차대학",
@@ -5250,7 +5458,33 @@
         "NM": 2,
         "Angio": 5
       },
-      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 내 중복지원 불가)"
+      "group_policy": "타 국립대병원과 독립 법인으로 필기일정 미중복 시 중복지원 가능 (동일 병원 내 중복지원 불가)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Force (2대 · 심평원)",
+          "SOMATOM Definition Edge (심평원)",
+          "SOMATOM go.Sim (심평원)"
+        ],
+        "MRI": [
+          "Achieva 3.0T (심평원)",
+          "MAGNETOM Skyra (심평원)"
+        ],
+        "RT": [
+          "CLINAC iX (심평원)",
+          "VitalBeam (심평원)"
+        ],
+        "NM": [
+          "Biograph 40 TruePoint Positron Emission Tomography(PET)/Computed Tomography(CT) Scanner (심평원)",
+          "NM 830 (심평원)"
+        ],
+        "Angio": [
+          "Allura Xper FD20/20 (심평원)",
+          "Artis Zee Ceiling (심평원)",
+          "Artis zee multi-purpose (심평원)",
+          "INFX-8000C (심평원)",
+          "Innova IGS 5 (심평원)"
+        ]
+      }
     },
     "경상북도 안동의료원": {
       "tier": "공공·의료원",
@@ -5261,7 +5495,16 @@
         "CT": 2,
         "MRI": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(80KW) (심평원)",
+          "SOMATOM Definition Edge (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Skyra (심평원)"
+        ]
+      }
     },
     "경상북도 김천의료원": {
       "tier": "공공·의료원",
@@ -5273,7 +5516,20 @@
         "MRI": 2,
         "Angio": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "Revolution Ascend (심평원)",
+          "Revolution Maxima (심평원)"
+        ],
+        "MRI": [
+          "Ingenia 3.0T CX (심평원)",
+          "MAGNETOM Avanto (심평원)"
+        ],
+        "Angio": [
+          "ARTIS icono biplane (심평원)"
+        ]
+      }
     },
     "경기도의료원 수원병원": {
       "tier": "공공·의료원",
@@ -5284,7 +5540,15 @@
         "CT": 1,
         "MRI": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition Edge (심평원)"
+        ],
+        "MRI": [
+          "SIGNA Architect (심평원)"
+        ]
+      }
     },
     "경기도의료원 의정부병원": {
       "tier": "공공·의료원",
@@ -5295,7 +5559,15 @@
         "CT": 1,
         "MRI": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "Revolution Maxima (심평원)"
+        ],
+        "MRI": [
+          "Achieva 1.5T (심평원)"
+        ]
+      }
     },
     "경기도의료원 파주병원": {
       "tier": "공공·의료원",
@@ -5306,7 +5578,16 @@
         "CT": 1,
         "MRI": 2
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition Edge (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Verio (심평원)",
+          "SIGNA Hero (심평원)"
+        ]
+      }
     },
     "경기도의료원 이천병원": {
       "tier": "공공·의료원",
@@ -5318,7 +5599,18 @@
         "MRI": 1,
         "Angio": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(100kW) (심평원)"
+        ],
+        "MRI": [
+          "SIGNA Hero (심평원)"
+        ],
+        "Angio": [
+          "Azurion 7M20 (심평원)"
+        ]
+      }
     },
     "경기도의료원 안성병원": {
       "tier": "공공·의료원",
@@ -5329,7 +5621,15 @@
         "CT": 1,
         "MRI": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "SOAMATOM Definition AS(100KW) (심평원)"
+        ],
+        "MRI": [
+          "MAGNETOM Verio (심평원)"
+        ]
+      }
     },
     "경기도의료원 포천병원": {
       "tier": "공공·의료원",
@@ -5340,7 +5640,15 @@
         "CT": 1,
         "MRI": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "Ingenuity CT (심평원)"
+        ],
+        "MRI": [
+          "SIGNA Hero (심평원)"
+        ]
+      }
     },
     "서울특별시 동부병원": {
       "tier": "공공·의료원",
@@ -5351,7 +5659,15 @@
         "CT": 1,
         "MRI": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "SOMATOM Definition AS(100kW) (심평원)"
+        ],
+        "MRI": [
+          "GYROSCAN ACHIEVA (심평원)"
+        ]
+      }
     },
     "서울특별시 북부병원": {
       "tier": "공공·의료원",
@@ -5361,7 +5677,12 @@
       "equipment_counts": {
         "CT": 1
       },
-      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)"
+      "group_policy": "공공·지방의료원 독립 채용 (전형 일정 미중복 시 타 기관 복수지원 가능)",
+      "key_equipment": {
+        "CT": [
+          "Revolution Frontier (심평원)"
+        ]
+      }
     }
   }
 }
