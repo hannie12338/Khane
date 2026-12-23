@@ -124,7 +124,7 @@
   html{font-size:15.5px}
   html.font-small body{zoom:.9}
   .sheet-photo{margin:0 0 14px}
-  .sheet-photo img{display:block;width:100%;aspect-ratio:16/9;height:auto;max-height:320px;object-fit:cover;object-position:center;border-radius:12px;background:var(--line) center/cover no-repeat}
+  .sheet-photo img{display:block;width:100%;aspect-ratio:16/9;height:auto;max-height:320px;object-fit:cover;object-position:center 35%;border-radius:12px;background:var(--line) center 35%/cover no-repeat}
   .sheet-photo figcaption{margin-top:4px;text-align:right;font-size:10.5px}
   .sheet-photo figcaption a{color:var(--faint);text-decoration:none}
   html.font-large body{zoom:1.1}
@@ -2335,7 +2335,7 @@ function renderIntelSheet(){
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
-  let html = (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="object-position:${esc(h.photo.pos||"center")};${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
+  let html = (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`

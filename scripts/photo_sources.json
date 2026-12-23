@@ -9,7 +9,8 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Daejeon_Eulji_Medical_Center,_Eulji_University.jpg/960px-Daejeon_Eulji_Medical_Center,_Eulji_University.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Daejeon_Eulji_Medical_Center,_Eulji_University.jpg",
   "credit": "이강철",
-  "license": "CC BY-SA 4.0"
+  "license": "CC BY-SA 4.0",
+  "pos": "center top"
  },
  "성균관대학교 삼성창원병원": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/성균관대학교_삼성창원병원.jpg/960px-성균관대학교_삼성창원병원.jpg",
@@ -21,7 +22,8 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Ewha_Womans_University_Mokdong_Hospital_at_Entrance_Spot.jpg/960px-Ewha_Womans_University_Mokdong_Hospital_at_Entrance_Spot.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Ewha_Womans_University_Mokdong_Hospital_at_Entrance_Spot.jpg",
   "credit": "호로조",
-  "license": "CC BY-SA 3.0"
+  "license": "CC BY-SA 3.0",
+  "pos": "center top"
  },
  "한양대학교병원": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/2015-02-28한양대학교병원148.jpg/960px-2015-02-28한양대학교병원148.jpg",
@@ -51,7 +53,8 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Dongsan_Hospital.jpg/960px-Dongsan_Hospital.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Dongsan_Hospital.jpg",
   "credit": "Rushanziatdinov",
-  "license": "CC BY-SA 4.0"
+  "license": "CC BY-SA 4.0",
+  "pos": "center top"
  },
  "가천대 길병원": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/가천길병원_본관_전경,_2024년_10월.jpg/960px-가천길병원_본관_전경,_2024년_10월.jpg",
@@ -93,7 +96,8 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kangbuk_Samsung_Hospital.JPG/960px-Kangbuk_Samsung_Hospital.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Kangbuk_Samsung_Hospital.JPG",
   "credit": "Abasaa",
-  "license": "Public domain"
+  "license": "Public domain",
+  "pos": "center top"
  },
  "가톨릭관동대학교 국제성모병원": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/국제성모병원전경_new_rgb.jpg/960px-국제성모병원전경_new_rgb.jpg",
@@ -216,10 +220,10 @@
   "license": "CC BY-SA 4.0"
  },
  "강남세브란스병원": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Emergency_department_gangnam_severance.jpg/960px-Emergency_department_gangnam_severance.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Emergency_department_gangnam_severance.jpg",
-  "credit": "Parkyongjoo",
-  "license": "CC BY-SA 3.0"
+  "src": "https://gs.severance.healthcare/_res/yuhs/gs/img/about/about/img-about1.jpg",
+  "page": "https://gs.severance.healthcare/gs/about/about.do",
+  "credit": "강남세브란스병원 홈페이지",
+  "license": "병원 공식 홈페이지"
  },
  "경희대학교병원": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kyunghee_University_Hospital.jpg/960px-Kyunghee_University_Hospital.jpg",
@@ -246,10 +250,16 @@
   "license": "CC0"
  },
  "한림대학교강남성심병원": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/한림대학교_강남성심병원_신관.jpg/960px-한림대학교_강남성심병원_신관.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90_%EC%8B%A0%EA%B4%80.jpg",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90.jpg/960px-%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%ED%95%9C%EB%A6%BC%EB%8C%80%ED%95%99%EA%B5%90_%EA%B0%95%EB%82%A8%EC%84%B1%EC%8B%AC%EB%B3%91%EC%9B%90.jpg",
   "credit": "Kth696586",
-  "license": "CC BY-SA 4.0"
+  "license": "CC BY-SA 3.0",
+  "crop": [
+   0,
+   0,
+   0.72,
+   0.62
+  ]
  },
  "한림대학교동탄성심병원": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Q16099199_Hallym_Hospital_Dongtan_A01.JPG/960px-Q16099199_Hallym_Hospital_Dongtan_A01.JPG",
@@ -318,10 +328,10 @@
   "license": "병원 공식 홈페이지"
  },
  "순천향대학교 서울병원": {
-  "src": "https://www.schmc.ac.kr/attach/DATA/crosseditor/uploadfile/images/000109/발페파킹-서비스-후-사진(압축).jpg",
-  "page": "https://www.schmc.ac.kr/seoul/selectBbsNttView.do?key=426&bbsNo=123&nttNo=281402",
-  "credit": "순천향대학교 서울병원 홈페이지",
-  "license": "병원 공식 홈페이지"
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Soonchunhyang_University_Seoul_Hospital.png/960px-Soonchunhyang_University_Seoul_Hospital.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Soonchunhyang_University_Seoul_Hospital.png",
+  "credit": "C8h10n4o2guna",
+  "license": "CC BY-SA 4.0"
  },
  "가톨릭대학교 성빈센트병원": {
   "src": "https://www.cmcvincent.or.kr/api/attach/editor/view/7/2022/03/e7uLXp1DQyvbtG7Rxmhk_1_",
@@ -381,7 +391,13 @@
   "src": "https://newhome.bohun.or.kr/upload/incheon/widg/img_14fdv6eca=9av4d=4bv6a=86v31=ed8fv1a56ve191_v4134.png",
   "page": "https://newhome.bohun.or.kr/incheon/",
   "credit": "인천보훈병원 홈페이지",
-  "license": "병원 공식 홈페이지"
+  "license": "병원 공식 홈페이지",
+  "crop": [
+   0.02,
+   0,
+   0.92,
+   0.69
+  ]
  },
  "부산보훈병원": {
   "src": "https://newhome.bohun.or.kr/images/web/seoulrefer/sub/hos_img02.jpg",
@@ -483,7 +499,8 @@
   "src": "https://www.paik.ac.kr/contents/commoneditor/type1/ha1.gif",
   "page": "https://www.paik.ac.kr/paik/user/contents/view.do?menuNo=200035",
   "credit": "인제대학교 해운대백병원 홈페이지",
-  "license": "병원 공식 홈페이지"
+  "license": "병원 공식 홈페이지",
+  "pos": "center top"
  },
  "구미차병원": {
   "src": "http://m.chamc.co.kr/images/network/subimg_c3_3_v08.png",
@@ -603,6 +620,99 @@
   "src": "https://www.kirams.re.kr/common/front/kirams/images/main/img_visual_20240408.jpg",
   "page": "https://www.kirams.re.kr/kirams/",
   "credit": "한국원자력의학원 원자력병원 홈페이지",
+  "license": "병원 공식 홈페이지",
+  "pos": "80% center"
+ },
+ "순천향대학교 부천병원": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Soonchunhyang_University_Bucheon_Hospital.jpg/960px-Soonchunhyang_University_Bucheon_Hospital.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Soonchunhyang_University_Bucheon_Hospital.jpg",
+  "credit": "C8h10n4o2guna",
+  "license": "CC BY-SA 4.0"
+ },
+ "강원특별자치도 원주의료원": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/231226_%EC%9B%90%EC%A3%BC%EC%9D%98%EB%A3%8C%EC%9B%90.jpg/960px-231226_%EC%9B%90%EC%A3%BC%EC%9D%98%EB%A3%8C%EC%9B%90.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:231226_%EC%9B%90%EC%A3%BC%EC%9D%98%EB%A3%8C%EC%9B%90.jpg",
+  "credit": "Aspere",
+  "license": "CC0"
+ },
+ "가톨릭대학교 은평성모병원": {
+  "src": "https://www.cmcep.or.kr/images/hospitalinfo/history_cmc_bg.jpg",
+  "page": "https://www.cmcep.or.kr/hospitalinfo.history_cmc.sp",
+  "credit": "은평성모병원 홈페이지",
+  "license": "병원 공식 홈페이지",
+  "crop": [
+   0,
+   0,
+   0.62,
+   1
+  ]
+ },
+ "인하대학교병원": {
+  "src": "https://www.inha.com/assets/editor/image/2026/12/xZuvLYDtcAgHPIGDioqm_1_.JPG",
+  "page": "https://www.inha.com/page/about/inhanews/168870",
+  "credit": "인하대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "양산부산대학교병원": {
+  "src": "https://www.pnuyh.or.kr/_res/pnuyh/pnuyh/img/contents/20260428.jpg",
+  "page": "https://www.pnuyh.or.kr/pnuyh/index.do",
+  "credit": "양산부산대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지",
+  "crop": [
+   0,
+   0,
+   0.56,
+   0.85
+  ]
+ },
+ "창원경상국립대학교병원": {
+  "src": "https://www.gnuch.co.kr/gnuh/images/contents/img_panorama_04.gif",
+  "page": "https://www.gnuch.co.kr/gnuh/contents/contentsView.do?rbsIdx=96",
+  "credit": "창원경상국립대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지"
+ },
+ "동아대학교병원": {
+  "src": "https://www.damc.or.kr/images/06/summary_img.png",
+  "page": "https://www.damc.or.kr/06/01_2017.php",
+  "credit": "동아대학교병원 홈페이지",
+  "license": "병원 공식 홈페이지",
+  "crop": [
+   0,
+   0.4,
+   1,
+   1
+  ]
+ },
+ "한양대학교구리병원": {
+  "src": "https://guri.hyumc.com/_upload/banner/main_vis0102_1776776754263.jpg",
+  "page": "https://guri.hyumc.com/",
+  "credit": "한양대학교구리병원 홈페이지",
+  "license": "병원 공식 홈페이지",
+  "bright": 1.45
+ },
+ "강남차병원": {
+  "src": "https://gangnam.chamc.co.kr/en/asset/img/main01.png",
+  "page": "https://gangnam.chamc.co.kr/",
+  "credit": "강남차병원 홈페이지",
+  "license": "병원 공식 홈페이지",
+  "pos": "center 65%"
+ },
+ "서울특별시 동부병원": {
+  "src": "https://www.dbhosp.go.kr/images/main/img_emved04_on.jpg",
+  "page": "https://www.dbhosp.go.kr/",
+  "credit": "서울특별시 동부병원 홈페이지",
+  "license": "병원 공식 홈페이지",
+  "crop": [
+   0,
+   0,
+   1,
+   0.83
+  ]
+ },
+ "인제대학교 부산백병원": {
+  "src": "https://www.paik.ac.kr/contents/commoneditor/202302271931180dd149e7-962f-4d53-8660-6ed70ad11e09.png",
+  "page": "https://www.paik.ac.kr/busan/user/contents/view.do?menuNo=800165",
+  "credit": "인제대학교 부산백병원 홈페이지",
   "license": "병원 공식 홈페이지"
  }
 }

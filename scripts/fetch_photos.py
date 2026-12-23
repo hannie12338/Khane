@@ -3,7 +3,7 @@
 docs/hospital_intel.json 의 photo 를 그 파일로 바꾼다. 실패한 곳은 기존 값을 그대로 둔다."""
 import base64, hashlib, io, json, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageEnhance
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "photos"
@@ -25,8 +25,11 @@ def download(src, page):
             cmd += ["-H", f"{k}: {v}"]
         return subprocess.run(cmd + [url], capture_output=True, check=True).stdout
 
-def to_webp(raw, dest):
+def to_webp(raw, dest, crop=None, bright=None):
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+    if crop:  # [왼, 위, 오른, 아래] 비율 — 글자 띠·빈 도로 등을 잘라낸다
+        l, t, r, b = crop
+        im = im.crop((int(im.width * l), int(im.height * t), int(im.width * r), int(im.height * b)))
     if im.width < 280 or im.height < 150:
         raise ValueError(f"too small {im.size}")
     if im.mode in ("RGBA", "LA", "P"):
@@ -34,6 +37,8 @@ def to_webp(raw, dest):
         bg = Image.new("RGBA", im.size, "white")
         im = Image.alpha_composite(bg, im)
     im = im.convert("RGB")
+    if bright:  # 원본에 어두운 막이 씌워진 배너는 밝기를 되살린다
+        im = ImageEnhance.Brightness(im).enhance(bright)
     im.thumbnail((720, 560), Image.LANCZOS)
     im.save(dest, "WEBP", quality=72, method=6)
 
@@ -52,10 +57,11 @@ def main():
     for name, s in sources.items():
         if name not in intel["hospitals"]:
             failed.append(f"{name}: 병원 이름 없음"); continue
-        dest = OUT / (hashlib.sha1(s["src"].encode()).hexdigest()[:12] + ".webp")
+        key = s["src"] + (json.dumps(s["crop"]) if s.get("crop") else "") + (f"b{s['bright']}" if s.get("bright") else "")
+        dest = OUT / (hashlib.sha1(key.encode()).hexdigest()[:12] + ".webp")
         try:
             if not dest.exists():
-                to_webp(download(s["src"], s["page"]), dest)
+                to_webp(download(s["src"], s["page"]), dest, s.get("crop"), s.get("bright"))
                 time.sleep(1)
         except Exception as e:
             failed.append(f"{name}: {e}"); continue
