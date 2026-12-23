@@ -1941,22 +1941,6 @@
       ]
     },
     {
-      "track_id": "nuclear_big4",
-      "name": "RI 일반면허 국가시험 (KINS)",
-      "status": "expected",
-      "status_label": "2026 기준 예상",
-      "schedule": "1월 말 공고 · 2월 초 접수 · 3월 말~4월 초 필기",
-      "note": "연 1회 시행 · 원자력 공기업 및 안전관리자 지원 핵심 자격",
-      "months": [
-        2,
-        3,
-        4
-      ],
-      "exam_months": [
-        4
-      ]
-    },
-    {
       "track_id": "military_civil_rad",
       "name": "군무원 의료기술직 (방사선 9·7급)",
       "status": "expected",

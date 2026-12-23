@@ -1125,6 +1125,24 @@
     .links{text-align:right;padding-top:0}
     .link-stack{align-items:flex-end}
   }
+  /* 탭 옆 숫자 숨김 */
+  .tabs .badge{display:none}
+  /* 가이드는 상단 버튼만 사용 */
+  #tGuide{display:none !important}
+  /* 타임테이블 압축: 일정 하나 = 두 줄 */
+  .alt-tt-list .alt-tt-row{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:2px 12px;align-items:center;padding:6px 2px}
+  .alt-tt-list .alt-tt-info{min-width:0}
+  .alt-tt-list .alt-tt-badge,.alt-tt-list .alt-tt-note{display:none}
+  .alt-tt-list .alt-tt-title,.alt-tt-list .alt-tt-sched{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .alt-tt-list .alt-tt-title span{font-size:13px}
+  .alt-tt-list .alt-tt-sched{font-size:11.5px;font-weight:400;color:var(--faint)}
+  .alt-tt-list .alt-tt-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;width:100%;margin:0}
+  .alt-tt-list .alt-tt-m{width:auto;min-width:0;height:20px;line-height:20px;padding:0;font-size:10px}
+  @media (max-width:700px){
+    .alt-tt-list .alt-tt-row{grid-template-columns:minmax(0,1fr)}
+    .alt-tt-list .alt-tt-sched{display:none}
+    .alt-tt-list .alt-tt-m{height:15px;line-height:15px;font-size:9px}
+  }
 </style>
 </head>
 <body>
@@ -1375,7 +1393,7 @@
   <!-- TAB 2.5: HOSPITAL INTEL (BOTH MAC APP & MOBILE WEB) -->
   <section id="pIntel" hidden>
     <div class="intel-banner">
-      <div><strong id="intelBannerTitle">병원 인텔 DB (<span id="intelTotalCount">109</span>개 병원 · 심평원 장비·핵심가치·지원규정 공식 정보)</strong></div>
+      <div><strong id="intelBannerTitle">병원 인텔 DB (심평원 장비·핵심가치·지원규정)</strong></div>
       <div class="seg" role="group" id="intelModeSeg">
         <button type="button" data-imode="hosp" aria-pressed="true">병원별 정보</button>
         <button type="button" data-imode="future" aria-pressed="false" id="btnIntelFuture">신설·TO</button>
@@ -2265,7 +2283,7 @@ function renderIntelSheet(){
   $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
     (h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : "") +
     (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
-    (chatCnt > 0 ? `<span style="font-size:12px;color:var(--faint)">총 ${chatCnt}건 · 최신 ${esc(h.latest_date||"-")}</span>` : `<span style="font-size:12px;color:var(--faint)">공식 공개 정보</span>`);
+    (chatCnt > 0 ? `<span style="font-size:12px;color:var(--faint)">최신 ${esc(h.latest_date||"-")}</span>` : "");
 
   const hasEq = !!(h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length));
   const hasCv = !!(h.core_values && (h.core_values.mission || (h.core_values.issues||[]).length));
@@ -2365,6 +2383,8 @@ function renderIntelSheet(){
   });
 }
 
+const CHECKUP_TIER = "검진·기관";
+
 function renderIntelTab(){
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
@@ -2391,6 +2411,7 @@ function renderIntelTab(){
     const cat = $("ifCat")?.value || "";
     let list = Object.entries(hmap).map(([name, d]) => ({ name, ...d }));
     list = list.filter(h => {
+      if (h.tier === CHECKUP_TIER) return false;
       if (tier && h.tier !== tier) return false;
       if (cat && !(h[cat] && h[cat].length)) return false;
       if (q){
@@ -2412,12 +2433,10 @@ function renderIntelTab(){
       if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
       if (showChat && (h.infra?.dorm || h.infra?.pension)) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
       const tags = extraBadges.join("") + (showChat ? INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("") : "");
-      const pillTxt = (showChat && (h.total_items || 0) > 0) ? `인텔 ${h.total_items}` : "공식정보";
       const subSummary = (showChat && h.summary) || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 심평원 장비·핵심가치·지원규정을 확인하세요.");
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
           <h3>${esc(h.name)}</h3>
-          <span class="intel-pill">${pillTxt}</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
@@ -2927,7 +2946,7 @@ function renderHospitals(){
     const hIntel = findHospitalIntel(h.name);
     const hBeds = h.beds || hIntel?.data?.beds || 0;
     const hIntelBtn = hIntel
-      ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">${(hIntel.data.total_items||0)>0 ? `인텔 ${hIntel.data.total_items}` : "공식정보"}</button>`
+      ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">상세</button>`
       : "";
 
     return `<div class="hcard ${cls}">
@@ -3310,13 +3329,16 @@ function renderAltTab(){
     }).join("");
     return `<div class="alt-dir-row"><div class="alt-dir-cat">${esc(c.label)} (${items.length})</div><div class="alt-dir-pills">${pills}</div></div>`;
   }).join("");
+  const checkups = Object.entries(APP.intel?.hospitals || {}).filter(([, h]) => h.tier === CHECKUP_TIER);
+  const checkupRow = checkups.length ? `<div class="alt-dir-row"><div class="alt-dir-cat">검진기관 (${checkups.length})</div><div class="alt-dir-pills">${checkups.map(([n]) => `<button type="button" class="alt-dir-pill" data-checkup="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>` : "";
   $("altDirMap").innerHTML = `
     <div class="alt-dir-head">
       <h3>방사선사가 갈 수 있는 모든 비병원·타직종 한눈에 보기 (${tracks.length}개 분야)</h3>
       <span style="font-size:11.5px;color:var(--faint)">● 초록: RI 불필요 · ● 주황: 선택/우대 · ● 빨강: RI 핵심/필수 (클릭 시 상세보기)</span>
     </div>
-    <div class="alt-dir-rows">${dirRows}</div>
+    <div class="alt-dir-rows">${dirRows}${checkupRow}</div>
   `;
+  $("altDirMap").querySelectorAll("[data-checkup]").forEach(el => el.addEventListener("click", () => openIntelSheet(el.dataset.checkup)));
   $("altDirMap").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
 
   // 1. Strategy cards
