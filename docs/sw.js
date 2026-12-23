@@ -1,5 +1,5 @@
 // Network-First Service Worker for 방사선사 채용 트래커 PWA
-const CACHE_NAME = "rad-tracker-v22";
+const CACHE_NAME = "rad-tracker-v23";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

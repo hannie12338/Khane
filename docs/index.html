@@ -459,6 +459,7 @@
 
   .place-txt{font-size:13.5px;color:var(--ink-2);font-weight:500}
   .dl-main{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+  .dl-time{margin-top:4px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
   .dday{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--ink-2);border:1px solid transparent}
   .dday.today{background:var(--warn);color:#fff;border-color:var(--warn);box-shadow:0 1px 3px rgba(217,45,32,0.34)}
   .dday.soon{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
@@ -1011,6 +1012,8 @@
   /* 넓은 화면: 가장 긴 병원명 + 분류 배지가 한 줄에 들어가는 열 폭 */
   @media (min-width:1100px){
     .job-table col:first-child{width:350px !important}
+    .job-table col:nth-child(4){width:205px !important}
+    .job-table .dl-main{flex-wrap:nowrap;white-space:nowrap}
     .job-table tr.job-row .org-head{flex-wrap:nowrap}
     .job-table .org-head .org-name,.job-table .org-head .org-name-btn,.job-table .org-head .tier-micro{white-space:nowrap}
   }
@@ -2011,6 +2014,22 @@ function tierMeta(t){
   return { cls:"t4", desc:"심평원 종별11 일반 종합병원 · 무음 알림" };
 }
 function deadlineBucket(j){ const dl = j.deadline || ""; return !dl ? 2 : dl >= "2090-01-01" ? 1 : 0; }
+// 수집 원문에 섞여 온 접수기간·회차·버튼 글자를 화면에서만 제거 (공고 id는 그대로)
+function cleanTitle(t){
+  const raw = String(t || "");
+  const out = raw
+    .replace(/^\s*(?:모집중|접수중|모집마감|마감)?\s*20\d\d[.\-]\d\d?[.\-]\d\d?\s*(?:\d\d?:\d\d)?\s*~\s*20\d\d[.\-]\d\d?[.\-]\d\d?\s*(?:\d\d?:\d\d)?\s*/, "")
+    .replace(/^\[\d+회차\]\s*/, "")
+    .replace(/★\s*내용\s*수정\s*★\s*/g, "")
+    .replace(/\s*자세히\s*보기\s*$/, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return out || raw;
+}
+function cleanDocTitles(){
+  [APP.docs && APP.docs.jobs, APP.docs && APP.docs.alt_jobs].forEach(list =>
+    (list || []).forEach(j => { j.field = cleanTitle(j.field); }));
+}
 function sourceRank(j){ const n = j.note || ""; return ["잡코리아 수집","인크루트 수집","사람인 수집","메디잡 수집","고용24 수집","널스잡 수집"].some(k => n.includes(k)) ? 1 : 0; }
 function typeGroup(j){ if ((j.sub||"").includes("대체")) return "대체"; if (j.type === "정규직") return "정규직"; return "계약직"; }
 function stageClass(st){
@@ -2600,6 +2619,10 @@ function renderJobs(){
         ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
+      const timeMatch = String(j.note || "").match(/\d{1,2}:\d{2} 마감/);
+      const dlTime = timeMatch ? timeMatch[0] : "";
+      const noteText = dlTime ? String(j.note).replace(dlTime, "").replace(/^[\s·]+|[\s·]+$/g, "") : (j.note || "");
+
       rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
         <td class="col-org">
           <div class="org-row">
@@ -2614,12 +2637,13 @@ function renderJobs(){
           <div class="job-title">${esc(j.field)}${newBadge}</div>
           <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${specsHtml}
-          ${j.note ? `<div class="job-note">${esc(j.note)}</div>` : ""}
+          ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
         </td>
         <td class="col-place"><span class="place-txt">${esc(j.place || j.region)}</span></td>
         <td class="col-dl">
           <div class="dl-main"><span>${fmtDate(j)}</span>${badge}</div>
+          ${dlTime ? `<div class="dl-time">${esc(dlTime)}</div>` : ""}
         </td>
         <td class="links col-links">
           <div class="link-stack">
@@ -2962,6 +2986,7 @@ function fillRegionSelects(){
 async function refresh(updateForm=false){
   if (LOCAL_MODE){
     APP = await api("/api/state");
+    cleanDocTitles();
   } else {
     const ts = Date.now();
     const [rJobs, rIntel] = await Promise.all([
@@ -2974,6 +2999,7 @@ async function refresh(updateForm=false){
     let localBms = {};
     try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
     APP = { docs, settings:{}, bookmarks: localBms, intel, all_hospitals: docs.hospitals || [] };
+    cleanDocTitles();
   }
   fillRegionSelects();
   syncJobTierPills();
