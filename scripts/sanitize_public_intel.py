@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INTEL_DATA_PATH = ROOT / "data" / "hospital_intel.json"
 INTEL_DOCS_PATH = ROOT / "docs" / "hospital_intel.json"
 
-PUBLIC_SOURCE = "공식 공개 정보 통합 (심평원 의료장비 현황 · Europe PMC 논문 · 병원 공식 공고·미션·핵심가치)"
+PUBLIC_SOURCE = "공식 공개 정보 통합 (공공 의료장비 현황 · Europe PMC 논문 · 병원 공식 공고·미션·핵심가치)"
 OFFICIAL_HOSPITAL_KEYS = (
     "tier",
     "region",

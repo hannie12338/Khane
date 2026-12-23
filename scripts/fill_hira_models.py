@@ -1,58 +1,141 @@
 #!/usr/bin/env python3
-"""심평원 장비 CSV의 모델명으로 key_equipment의 빈 분류만 채운다. 기존 항목은 건드리지 않음."""
-import csv, json, re
+"""심평원 장비 CSV로 key_equipment(CT·MRI·RT·NM·Angio)를 "제조사 모델 (N대)" 목록으로 만든다.
+
+- CSV에 있는 분류는 CSV 목록으로 교체한다(합계 = equipment_counts).
+- CSV에 없는 신기술 장비(공식 발표)만 "대수 미확인" 줄(extra)에 남긴다.
+- upcoming(도입예정)과 CSV에 없는 병원(묶음 카드 등)은 건드리지 않는다.
+"""
+import csv
+import json
+import re
 from collections import defaultdict
 
-from merge_public_equipment import (HIRA_BIGCAT_MAP, HIRA_CSV_PATH, HIRA_EXPLICIT_ALIASES,
-    INTEL_DATA_PATH, INTEL_DOCS_PATH, NON_SINGLE_HOSPITAL, _norm_hosp)
+from merge_public_equipment import (HIRA_BIGCAT_MAP, HIRA_CSV_PATH, INTEL_DATA_PATH,
+                                    INTEL_DOCS_PATH, make_matcher)
 
-MAX_PER_CAT = 8
+CATS = ("CT", "MRI", "RT", "NM", "Angio")
+LABEL = {"CT": "CT", "MRI": "MRI", "RT": "방사선치료", "NM": "핵의학", "Angio": "혈관조영"}
+# 심평원 등록 목록에 없어도 남길 가치가 있는 공식 발표 장비
+NOTABLE = re.compile(r"NAEOTOM|Cima\.X|BNCT|중성자|AlignRT|C-RAD|근접치료|HDR|Angio-CT|X\.ceed|HyperSight|Ethos", re.I)
 
-def collect(names):
-    nk = {_norm_hosp(k): k for k in names if k not in NON_SINGLE_HOSPITAL}
-    alias = {re.sub(r"\s+", "", k): v for k, v in HIRA_EXPLICIT_ALIASES.items() if v in names}
-    out = defaultdict(lambda: defaultdict(dict))  # 병원 -> 분류 -> {소문자: [표기, 대수]}
+VENDORS = (
+    ("지멘스", r"SOMATOM|MAGNETOM|Artis|AXIOM|Biograph|Symbia|E\.CAM|ARTISTE|ONCOR|Mevatron|NAEOTOM|Cios|ARCADIS"),
+    ("GE", r"Discovery|Revolution|SIGNA|Optima|BrightSpeed|LightSpeed|Innova|Infinia|Millennium|NM 8|NM/CT|Ventri|Omni|OEC|Brivo|Hispeed|Allia"),
+    ("필립스", r"Ingenia|Ingenuity|Achieva|Azurion|Allura|Brilliance|IQon|CT 5300|BrightView|GEMINI|Forte|Intera|Gyroscan|MR 7700|Ambition|Elition|Prodiva|Multiva|Incisive|Spectral CT|BV |MX 16|CT Big Bore"),
+    ("캐논", r"Aquilion|TSX|INFX|Alphenix|Vantage|Alexion|ZEXIRA|Ultimax"),
+    ("배리안", r"TrueBeam|VitalBeam|Halcyon|Clinac|Trilogy"),
+    ("아큐레이", r"Radixact|Tomo|CyberKnife"),
+    ("엘렉타", r"Versa|Infinity|Synergy|Unity|Leksell|Harmony"),
+    ("시마즈", r"Sonialvision|Trinias"),
+    ("UIH", r"uCT|uMI|uMR"),
+)
+
+
+def clean_model(raw: str) -> str:
+    m = re.sub(r"\([^)]*\)|（[^）]*）", " ", raw or "")
+    m = re.sub(r"[™®ⓡ]", "", m)
+    m = re.sub(r"(?i),?\s*options? and accessories.*$|,?\s*Model\s*:.*$", "", m)
+    m = re.sub(r"(?i)S[OA]+MATOM|SOMATON", "SOMATOM", m)
+    m = re.sub(r"(?i)Defininition flash", "Definition Flash", m)
+    m = m.replace("AIIura", "Allura")
+    m = re.sub(r"(?i)\s*(X-ray Computed Tomography Scanner System|Magnetic Resonance Systems?)$", "", m)
+    m = re.sub(r"(?i)^([13]\.[05]T)\s+Signa HDxt", r"Signa HDxt \1", m)
+    m = re.sub(r"(?i)^Philips\s+", "", m)
+    if "치료용하전입자" in m:
+        return "선형가속기"
+    if re.search(r"(?i)TomoTherapy HI-?ART", m):
+        return "TomoTherapy HI-ART"
+    if re.search(r"(?i)TomoTherapy", m) and "TomoHD" in m:
+        return "TomoTherapy HD"
+    m = re.sub(r"(?i)^Cilnac\s*", "Clinac ", m)
+    m = re.sub(r"(?i)^(CT SCANNER|TOSHIBA SCANNER)\s*", "", m)
+    m = re.sub(r"(?i)\s*MODEL\s*TSX.*$", "", m)
+    m = re.sub(r"(?i)\s*(Positron Emission( Tomography)?.*|PET Diagnostic Imaging.*|PET[/-]CT Imaging [Ss]ystem.*|Gamma Camera System|Imaging System.*|Robotic Radiosurgery System|Treatment Delivery System)$", "", m)
+    m = re.sub(r"(?i),\s*Model\s*\d+$", "", m)
+    m = re.sub(r"(?i)^Somatom", "SOMATOM", m)
+    m = re.sub(r"(?i)^Elekta\s+", "", m) if re.search(r"(?i)^Elekta\s+(Versa|Infinity|Synergy|Unity)", m) else m
+    m = re.sub(r"Leksell Gamma Knife\s*-?\s*(Elekta)?\s*", "Leksell Gamma Knife ", m)
+    return re.sub(r"\s+", " ", m).strip(" -_,")
+
+
+def display(model: str) -> str:
+    for vendor, pat in VENDORS:
+        if re.match(r"(?i)(%s)" % pat, model):
+            return f"{vendor} {model}"
+    return model
+
+
+def collect(hmap):
+    match = make_matcher(hmap)
+    out = defaultdict(lambda: defaultdict(dict))  # 병원 -> 분류 -> {키: [표기, 대수]}
     with HIRA_CSV_PATH.open(encoding="cp949", errors="replace", newline="") as f:
         for r in csv.DictReader(f):
             cat = HIRA_BIGCAT_MAP.get((r.get("장비대분류명") or "").strip())
-            if not cat:
+            t = match(r) if cat else None
+            if not t:
                 continue
-            org = (r.get("요양기관명") or "").strip()
-            t = org if org in names else alias.get(re.sub(r"\s+", "", org)) or nk.get(_norm_hosp(org))
-            model = re.sub(r"\s+", " ", r.get("모델명") or "").strip()
-            if not t or len(model) < 2 or not re.search(r"[A-Za-z가-힣]", model):
-                continue
+            model = clean_model(r.get("모델명")) or (r.get("장비대분류명") or "").strip()
             n = int(re.sub(r"\D", "", r.get("장비수") or "") or 1) or 1
-            item = out[t][cat].setdefault(model.lower(), [model, 0])
+            key = re.sub(r"[^0-9a-z가-힣]", "", model.lower())
+            item = out[t][cat].setdefault(key, [model, 0])
             item[1] += n
     return out
 
+
+def apply(data, found):
+    dropped = []
+    for name, cats in found.items():
+        h = data["hospitals"].get(name)
+        if h is None:
+            continue
+        eq = h.get("key_equipment") or {}
+        extra = [x for x in eq.get("extra", [])]
+        for cat in CATS:
+            rows = sorted(cats.get(cat, {}).values(), key=lambda x: (-x[1], x[0]))
+            have = [clean_model(m).lower() for m, _ in rows]
+            for old in eq.get(cat) or []:
+                if "심평원" in old or re.search(r"\(\d+대\)$", old):
+                    continue
+                base = re.sub(r"\s*\([^)]*\)", "", old).strip()
+                bare = re.sub(r"^(지멘스|Siemens|GE|필립스|Philips|캐논|Canon|배리안|Varian|아큐레이|Accuray)\s+", "", base).lower()
+                if any(bare in x or x in bare for x in have if x):
+                    continue
+                if NOTABLE.search(old):
+                    item = f"{LABEL[cat]} · {base}"
+                    if item not in extra:
+                        extra.append(item)
+                else:
+                    dropped.append((name, cat, old))
+            if rows:
+                eq[cat] = [f"{display(m)} ({n}대)" for m, n in rows]
+            else:
+                eq.pop(cat, None)
+        if extra:
+            eq["extra"] = extra
+        h["key_equipment"] = eq
+    return dropped
+
+
+def strip_label(data):
+    """CSV에 없는 병원의 남은 표기 정리."""
+    for h in data["hospitals"].values():
+        for cat, arr in (h.get("key_equipment") or {}).items():
+            h["key_equipment"][cat] = [re.sub(r"\s*·\s*심평원\)", ")", re.sub(r"\s*\(심평원\)", "", x)) for x in arr]
+
+
 def main():
     docs = json.loads(INTEL_DOCS_PATH.read_text(encoding="utf-8"))
-    found = collect(set(docs["hospitals"]))
+    found = collect(docs["hospitals"])
     for path in (INTEL_DOCS_PATH, INTEL_DATA_PATH):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        filled = set()
-        for name, cats in found.items():
-            h = data["hospitals"].get(name)
-            if h is None:
-                continue
-            eq = h.get("key_equipment") or {}
-            for cat in ("CT", "MRI", "RT", "NM", "Angio"):
-                if eq.get(cat) or cat not in cats:
-                    continue
-                top = sorted(cats[cat].values(), key=lambda x: (-x[1], x[0]))[:MAX_PER_CAT]
-                eq[cat] = [f"{m} ({n}대 · 심평원)" if n > 1 else f"{m} (심평원)" for m, n in top]
-                filled.add(name)
-            if eq:
-                h["key_equipment"] = eq
         text = path.read_text(encoding="utf-8")
+        data = json.loads(text)
+        dropped = apply(data, found)
+        strip_label(data)
         indent = 2 if '\n  "' in text else None
         path.write_text(json.dumps(data, ensure_ascii=False, indent=indent,
             separators=None if indent else (",", ":")), encoding="utf-8")
-        print(path.parent.name, "채운 병원", len(filled))
-    empty = [k for k, v in docs["hospitals"].items() if k not in found]
-    print("심평원에서 못 찾음:", empty)
+        print(path.parent.name, "병원", len(found), "제외한 옛 항목", len(dropped))
+
 
 if __name__ == "__main__":
     main()

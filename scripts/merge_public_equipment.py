@@ -108,6 +108,8 @@ HIRA_EXPLICIT_ALIASES = {
     "국민건강보험공단일산병원": "국민건강보험 일산병원",
     "한국원자력의학원원자력병원": "한국원자력의학원 원자력병원",
     "동남권원자력의학원": "동남권원자력의학원",
+    "동남권원자력의학원원자력병원": "동남권원자력의학원",
+    "한국보훈복지의료공단 인천보훈병원": "인천보훈병원",
     "경북대학교치과병원": "경북대학교치과병원",
     "온종합병원": "부산 온종합병원",
     "의료법인온그룹의료재단온종합병원": "부산 온종합병원",
@@ -160,19 +162,45 @@ HIRA_EXPLICIT_ALIASES = {
 }
 
 
+def _sido(s: str) -> str:
+    s = str(s or "")
+    for long, short in (("경상북", "경북"), ("경상남", "경남"), ("충청북", "충북"),
+                        ("충청남", "충남"), ("전라북", "전북"), ("전라남", "전남")):
+        if s.startswith(long):
+            return short
+    return s[:2]
+
+
+def make_matcher(hmap: Dict[str, Any]):
+    """HIRA 행 -> 병원 카드 이름. 동명 병원(지역·종별이 다른 곳)은 매칭하지 않는다."""
+    nk = {_norm_hosp(k): k for k in hmap if k not in NON_SINGLE_HOSPITAL and _norm_hosp(k)}
+    alias = {re.sub(r"\s+", "", k): v for k, v in HIRA_EXPLICIT_ALIASES.items() if v in hmap}
+
+    def match(row: Dict[str, str]):
+        org = (row.get("요양기관명") or "").strip()
+        if not org:
+            return None
+        named = org if org in hmap else alias.get(re.sub(r"\s+", "", org))
+        target = named or nk.get(_norm_hosp(org))
+        if not target:
+            return None
+        region = hmap[target].get("region")
+        if region and _sido(row.get("시도명")) != _sido(region):
+            return None
+        if not named and (row.get("요양종별") or "").strip() not in ("상급종합", "상급종합병원", "종합병원"):
+            return None
+        return target
+
+    return match
+
+
 def merge_hira_csv(intel: Dict[str, Any]) -> Dict[str, Any]:
     if not HIRA_CSV_PATH.exists():
         print(f"[HIRA] Skip: {HIRA_CSV_PATH} not found.")
         return {"matched": 0, "unmatched": []}
 
     hmap = intel["hospitals"]
-    nk_to_name: Dict[str, str] = {}
-    for k in hmap:
-        if k in NON_SINGLE_HOSPITAL:
-            continue
-        nk_to_name[_norm_hosp(k)] = k
-    # Also register explicit aliases
-    exp_norm = {re.sub(r"\s+", "", k): v for k, v in HIRA_EXPLICIT_ALIASES.items() if v in hmap}
+    match = make_matcher(hmap)
 
     counts_by_hosp: Dict[str, Dict[str, int]] = {}
     with HIRA_CSV_PATH.open("r", encoding="cp949", newline="", errors="replace") as f:
@@ -182,15 +210,7 @@ def merge_hira_csv(intel: Dict[str, Any]) -> Dict[str, Any]:
             cat = HIRA_BIGCAT_MAP.get(big)
             if not cat:
                 continue
-            org_raw = (row.get("요양기관명") or "").strip()
-            if not org_raw:
-                continue
-            org_compact = re.sub(r"\s+", "", org_raw)
-            target = (
-                org_raw if org_raw in hmap
-                else exp_norm.get(org_compact)
-                or nk_to_name.get(_norm_hosp(org_raw))
-            )
+            target = match(row)
             if not target:
                 continue
             cnt_raw = (row.get("장비수") or "").strip()
@@ -202,6 +222,10 @@ def merge_hira_csv(intel: Dict[str, Any]) -> Dict[str, Any]:
                 cnt = 1
             d = counts_by_hosp.setdefault(target, {})
             d[cat] = d.get(cat, 0) + cnt
+
+    for hname, h in hmap.items():
+        if hname not in NON_SINGLE_HOSPITAL and hname not in counts_by_hosp:
+            h.pop("equipment_counts", None)
 
     for hname, cnts in counts_by_hosp.items():
         # Store in consistent modality order

@@ -1402,7 +1402,7 @@
   <!-- TAB 2.5: HOSPITAL INTEL (BOTH MAC APP & MOBILE WEB) -->
   <section id="pIntel" hidden>
     <div class="intel-banner">
-      <div><strong id="intelBannerTitle">병원 정보 (심평원 장비·핵심가치·지원규정)</strong></div>
+      <div><strong id="intelBannerTitle">병원 정보 (장비·핵심가치·지원규정)</strong></div>
       <div class="seg" role="group" id="intelModeSeg">
         <button type="button" data-imode="hosp" aria-pressed="true">병원별 정보</button>
         <button type="button" data-imode="future" aria-pressed="false" id="btnIntelFuture">신설·TO</button>
@@ -2045,7 +2045,7 @@ function tierMeta(t){
   if (t === "2차대학") return { cls:"t2", desc:"전국 2차 대학·부속병원" };
   if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
   if (t === "의원·로컬") return { cls:"t5", desc:"종합병원 제외 · 매일 09:00 자동 갱신 · 텔레그램 알림 OFF" };
-  return { cls:"t4", desc:"심평원 종별11 일반 종합병원 · 무음 알림" };
+  return { cls:"t4", desc:"일반 종합병원 · 무음 알림" };
 }
 function deadlineBucket(j){ const dl = j.deadline || ""; return !dl ? 2 : dl >= "2090-01-01" ? 1 : 0; }
 // 수집 원문에 섞여 온 접수기간·회차·버튼 글자를 화면에서만 제거 (공고 id는 그대로)
@@ -2347,12 +2347,12 @@ function renderIntelSheet(){
 
   // Official Web & Infra Structured Blocks
   if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){
-    const eqLabels = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","핵의학"],["Angio","혈관조영"],["upcoming","도입예정"]];
+    const eqLabels = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","핵의학"],["Angio","혈관조영"],["extra","대수 미확인"],["upcoming","도입예정"]];
     const ec = h.equipment_counts || {};
     const ecParts = [["CT","CT"],["MRI","MRI"],["RT","방사선치료"],["NM","PET·핵의학"],["Angio","혈관조영"]]
       .filter(([k]) => ec[k] > 0).map(([k,l]) => `${l} ${ec[k]}대`);
     const ecBanner = ecParts.length
-      ? `<div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--ok)">보유 규모(심평원): ${esc(ecParts.join(" · "))}</div>`
+      ? `<div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--ok)">보유 규모: ${esc(ecParts.join(" · "))}</div>`
       : "";
     const eqRows = eqLabels.map(([k,lbl]) => {
       const arr = h.key_equipment[k] || [];
@@ -2413,7 +2413,7 @@ function renderIntelSheet(){
   const openCnt = (APP.docs.jobs || []).filter(j => dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)).length;
   $("sheetFootNote").textContent = chatCnt > 0
     ? "공식 공개 정보(장비·가치·규정) + 로컬 참고 후기"
-    : "공식 공개 정보 (심평원 장비 · 논문 · 병원 공식 공고·핵심가치)";
+    : "공식 공개 정보 (의료장비 현황 · 논문 · 병원 공식 공고·핵심가치)";
   $("sheetFootActs").innerHTML =
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
     (hospMeta?.site ? `<a class="btn sm" style="text-decoration:none" href="${esc(hospMeta.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
@@ -2643,7 +2643,7 @@ function renderIntelTab(){
       if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
       if (showChat && (h.infra?.dorm || h.infra?.pension)) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
       const tags = extraBadges.join("") + (showChat ? INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("") : "");
-      const subSummary = (showChat && h.summary?.length >= 60 && h.summary) || h.desc || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 심평원 장비·핵심가치·지원규정을 확인하세요.");
+      const subSummary = (showChat && h.summary?.length >= 60 && h.summary) || h.desc || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 장비·핵심가치·지원규정을 확인하세요.");
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
           <h3>${esc(h.name)}</h3>
