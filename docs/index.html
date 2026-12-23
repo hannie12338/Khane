@@ -1008,6 +1008,13 @@
   .sim-foot-note{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
 
   [hidden]{display:none !important}
+  /* 넓은 화면: 가장 긴 병원명 + 분류 배지가 한 줄에 들어가는 열 폭 */
+  @media (min-width:1100px){
+    .job-table col:first-child{width:350px !important}
+    .job-table tr.job-row .org-head{flex-wrap:nowrap}
+    .job-table .org-head .org-name,.job-table .org-head .org-name-btn,.job-table .org-head .tier-micro{white-space:nowrap}
+  }
+
   @media (max-width:780px){
     .wrap{padding:0 14px}
     .brand h1{font-size:14.5px}
@@ -1241,7 +1248,7 @@
     <div class="clinic-banner" id="clinicBanner" hidden></div>
 
     <div class="table-shell">
-      <table>
+      <table class="job-table">
         <colgroup>
           <col style="width:22%">
           <col>
@@ -1260,7 +1267,7 @@
     <details class="ongoing-fold" id="ongoingFold" hidden>
       <summary id="ongoingSummary">상시 채용 공고</summary>
       <div class="table-shell">
-        <table>
+        <table class="job-table">
           <colgroup>
             <col style="width:22%">
             <col>
