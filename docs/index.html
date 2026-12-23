@@ -2362,6 +2362,8 @@ function renderIntelSheet(){
         ${am.toeic ? `<div class="exam-box-det" style="margin-top:3px"><b>공인영어:</b> ${esc(am.toeic)}</div>` : ""}
         ${am.test ? `<div class="exam-box-det" style="margin-top:3px"><b>필기·역검:</b> ${esc(am.test)}</div>` : ""}
         ${am.essay ? `<div class="exam-box-det" style="margin-top:3px"><b>자소서:</b> ${esc(am.essay)}</div>` : ""}
+        ${am.qual ? `<div class="exam-box-det" style="margin-top:3px"><b>응시자격:</b> ${esc(am.qual)}</div>` : ""}
+        ${h.apply_meta ? `<div class="exam-box-det" style="margin-top:6px;color:var(--faint)">${am.src ? "출처: " + esc(am.src) : "※ 공고 원문으로 확인하지 않은 정보 — 지원 전 공고 확인 필수"}</div>` : ""}
       </div>
       ${h.group_policy ? `<div class="policy-warn"><b>중복지원 규정:</b> ${esc(h.group_policy)}</div>` : ""}
     </div>`;
