@@ -2026,6 +2026,20 @@ function cleanTitle(t){
     .trim();
   return out || raw;
 }
+// 태그: 전환형은 '정규직전환'(파란색), '경력'은 제목이 경력직 채용일 때만, '신입'은 표시 안 함
+function isConvertJob(j){
+  const t = String(j.field || "");
+  if (/전환\s*(?:없|불가)/.test(t)) return false;
+  return j.sub === "정규직전환형" || (j.specs || []).includes("전환형");
+}
+function isExperiencedOnly(j){
+  const t = String(j.field || "");
+  return /경력/.test(t) && !/신입|신규|졸업|경력\s*(?:무관|우대|없)/.test(t);
+}
+function displaySpecs(j){
+  const rest = (j.specs || []).filter(s => !["신입","경력","전환형"].includes(s));
+  return isExperiencedOnly(j) ? [...rest, "경력"] : rest;
+}
 function cleanDocTitles(){
   [APP.docs && APP.docs.jobs, APP.docs && APP.docs.alt_jobs].forEach(list =>
     (list || []).forEach(j => { j.field = cleanTitle(j.field); }));
@@ -2583,16 +2597,17 @@ function renderJobs(){
 
       const metaParts = [deptLabel(j.dept)];
       if (j.type && j.type !== "채용공고" && j.type !== "정규직") metaParts.push(j.type);
-      if (j.sub) metaParts.push(j.sub);
+      if (j.sub && !["신입","경력","정규직전환형"].includes(j.sub)) metaParts.push(j.sub);
       if (j.dupCount > 1) metaParts.push(`동일 공고 ${j.dupCount}건 통합`);
-      const regChip = j.type === "정규직" ? '<span class="emp-reg">정규직</span>' : "";
+      const regChip = j.type === "정규직" ? '<span class="emp-reg">정규직</span>'
+        : (isConvertJob(j) ? '<span class="emp-reg">정규직전환</span>' : "");
       const salBadge = j.salary
         ? `<span class="sal-badge">${esc(j.salary)}</span>`
         : (j.tier === "의원·로컬" ? '<span class="sal-badge muted">급여 협의</span>' : "");
       const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
       const nameTier = `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
       const metaLower = metaParts.join(" ").toLowerCase();
-      const specChips = (j.specs && j.specs.length) ? j.specs.map(s => {
+      const specChips = displaySpecs(j).length ? displaySpecs(j).map(s => {
         const sl = String(s || "").toLowerCase();
         const isDup = sl && (metaLower.includes(sl) || (deptLabel(j.dept)||"").toLowerCase().includes(sl));
         return { text: s, isDup };
