@@ -1,5 +1,5 @@
 // Network-First Service Worker for 방사선사 채용 트래커 PWA
-const CACHE_NAME = "rad-tracker-v65";
+const CACHE_NAME = "rad-tracker-v66";
 // 병원 사진은 한 번 받으면 다시 받지 않는다 (앱 업데이트에도 유지)
 const PHOTO_CACHE = "rad-photos-v1";
 const SHELL_ASSETS = [
@@ -52,12 +52,14 @@ self.addEventListener("fetch", (event) => {
       .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          // ?t=… 처럼 매번 바뀌는 꼬리는 빼고 저장해서 같은 파일이 캐시에 계속 쌓이지 않게 한다
+          const key = url.search ? url.origin + url.pathname : req;
+          caches.open(CACHE_NAME).then((cache) => cache.put(key, clone)).catch(() => {});
         }
         return res;
       })
       .catch(() =>
-        caches.match(req).then((cached) => {
+        caches.match(req, { ignoreSearch: true }).then((cached) => {
           if (cached) return cached;
           if (req.mode === "navigate") return caches.match("./index.html");
           return new Response("Offline", { status: 503, statusText: "Offline" });

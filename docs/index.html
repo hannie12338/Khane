@@ -3351,6 +3351,7 @@ async function refresh(updateForm=false){
     dedupeJobs();
   } else {
     const ts = Date.now();
+    const eligP = loadEligibility(); // 공고 파일과 동시에 받는다
     const [rJobs, rIntel] = await Promise.all([
       fetch("./jobs.json?t=" + ts),
       fetch("./hospital_intel.json?t=" + ts).catch(() => null),
@@ -3362,7 +3363,7 @@ async function refresh(updateForm=false){
     try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
     APP = { docs, settings:{}, bookmarks: localBms, intel, all_hospitals: docs.hospitals || [] };
     cleanDocTitles();
-    await loadEligibility();
+    await eligP;
     applyEligDeadlines();
     dedupeJobs();
   }
@@ -3371,9 +3372,8 @@ async function refresh(updateForm=false){
   updateSummaryCards();
   drawDeptChips();
   renderJobs();
-  renderAltTab();
-  renderHospitals();
-  renderIntelTab();
+  // 다른 탭은 첫 화면이 그려진 다음에 채운다
+  setTimeout(() => { renderAltTab(); renderHospitals(); renderIntelTab(); }, 0);
   if (updateForm && LOCAL_MODE) renderSettingsForm();
   prefetchPhotos();
 }
@@ -3730,7 +3730,10 @@ document.querySelectorAll("#altModeSeg button").forEach(b => b.addEventListener(
   document.querySelectorAll("#altModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.amode === ALT_MODE)));
   renderAltTab();
 }));
-["aq","aRiOnly","aFreshOnly","ajq","ajNoRi"].forEach(id => $(id).addEventListener("input", renderAltTab));
+// 검색어는 입력이 잠깐 멈췄을 때 한 번만 다시 그린다 (한글 조합 중 매 글자마다 그리지 않게)
+function debounced(fn, ms=140){ let t; return () => { clearTimeout(t); t = setTimeout(() => fn(), ms); }; }
+["aRiOnly","aFreshOnly","ajNoRi"].forEach(id => $(id).addEventListener("input", () => renderAltTab()));
+["aq","ajq"].forEach(id => $(id).addEventListener("input", debounced(() => renderAltTab())));
 $("btnCloseSheet").addEventListener("click", () => { $("intelModal").hidden = true; });
 $("intelModal").addEventListener("click", e => { if (e.target === $("intelModal")) $("intelModal").hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("intelModal").hidden = true; });
@@ -3739,7 +3742,8 @@ document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListene
   document.querySelectorAll("#intelModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.imode === INTEL_MODE)));
   renderIntelTab();
 }));
-["iq","ifTier","ifCat"].forEach(id => $(id).addEventListener("input", renderIntelTab));
+["ifTier","ifCat"].forEach(id => $(id).addEventListener("input", () => renderIntelTab()));
+$("iq").addEventListener("input", debounced(() => renderIntelTab()));
 $("btnQuickGuide").addEventListener("click", () => setTab("guide"));
 function toggleStarOnly(){
   setTab("jobs");
@@ -3787,7 +3791,8 @@ $("btnStaticTheme").addEventListener("click", () => {
 
 try { $("hideCond").checked = localStorage.getItem("radHideCond") === "1"; } catch(e){}
 $("hideCond").addEventListener("change", () => { try { localStorage.setItem("radHideCond", $("hideCond").checked ? "1" : "0"); } catch(e){} });
-["q","fRegion","fType","sort","hideClosed","hideCond"].forEach(id => $(id).addEventListener("input", renderJobs));
+["fRegion","fType","sort","hideClosed","hideCond"].forEach(id => $(id).addEventListener("input", () => renderJobs()));
+$("q").addEventListener("input", debounced(() => renderJobs()));
 $("fDept").addEventListener("input", () => {
   STAR_ONLY = false;
   DEPT = $("fDept").value;
@@ -3809,7 +3814,8 @@ document.querySelectorAll("#fTierPills [data-jtier]").forEach(btn => btn.addEven
   else if (!JOB_TIERS.has("의원·로컬") && $("sort").value === "salary") $("sort").value = "deadline";
   drawDeptChips(); renderJobs();
 }));
-["hq","hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", renderHospitals));
+["hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", () => renderHospitals()));
+$("hq").addEventListener("input", debounced(() => renderHospitals()));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 
 // Scope Save
@@ -4978,7 +4984,8 @@ $("simExpTier").addEventListener("change", () => {
   });
   $(id).addEventListener("change", runSimAll);
 });
-["simQ","simTier","simRegion","simGrade","simSort"].forEach(id => $(id).addEventListener("input", renderSimResults));
+["simTier","simRegion","simGrade","simSort"].forEach(id => $(id).addEventListener("input", () => renderSimResults()));
+$("simQ").addEventListener("input", debounced(() => renderSimResults()));
 document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEventListener("click", () => {
   const b = btn.dataset.sband;
   SIM_BAND = SIM_BAND === b ? "" : b;
@@ -5000,7 +5007,9 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")){
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
-  try {
+  // 공개 사이트(github.io)에는 맥 앱 서버가 없으니 확인 요청을 건너뛴다
+  if (/\.github\.io$/.test(location.hostname)) LOCAL_MODE = false;
+  else try {
     const h = await fetch("/api/health", { cache:"no-store" });
     LOCAL_MODE = h.ok;
   } catch (e) { LOCAL_MODE = false; }
