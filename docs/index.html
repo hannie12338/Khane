@@ -2118,8 +2118,8 @@ function empKind(j){
   const o = ELIG[j.id] && ELIG[j.id].emp; // 원문에서 확인한 고용형태가 있으면 우선
   if (o) return [o, o === "정규직" ? "full" : o === "계약직" ? "mid" : "low"];
   const info = (ELIG[j.id] && ELIG[j.id].info) || ""; // 통합 공고의 방사선사 칸 설명
-  if ((j.sub || "").includes("대체") || j.type === "대체" || /휴직\s*대체|육아\s*휴직|대체\s*(?:인력|근로)/.test(j.field || "")
-      || (/휴직\s*대체/.test(info) && !/정규직|무기/.test(info))) return ["휴직대체","low"];
+  if ((j.sub || "").includes("대체") || j.type === "대체" || /휴직\s*대체|육아\s*(?:휴직|대체)|대체\s*(?:인력|근로)/.test(j.field || "")
+      || (/(?:휴직|육아)\s*대체/.test(info) && !/정규직|무기/.test(info))) return ["휴직대체","low"];
   if (j.type === "정규직") return ["정규직","full"];
   if (isConvertJob(j)) return ["정규직전환","full"];
   if (j.type === "계약직" || j.type === "기간제") return ["계약직","mid"];

@@ -1,5 +1,5 @@
 // Network-First Service Worker for 방사선사 채용 트래커 PWA
-const CACHE_NAME = "rad-tracker-v60";
+const CACHE_NAME = "rad-tracker-v61";
 // 병원 사진은 한 번 받으면 다시 받지 않는다 (앱 업데이트에도 유지)
 const PHOTO_CACHE = "rad-photos-v1";
 const SHELL_ASSETS = [
