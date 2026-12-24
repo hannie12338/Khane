@@ -1886,13 +1886,6 @@
       "time": "",
       "tv": 2
     },
-    "8092a7bfbe92ad47": {
-      "req": "공고 경력란: 경력 1년 이상",
-      "block": true,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2
-    },
     "600be1bc820694a8": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -2113,15 +2106,6 @@
       "auto": true,
       "time": "",
       "tv": 2
-    },
-    "f92dfac9bb88b77b": {
-      "req": "필수 경력 조건 안 보임 (원문도 확인)",
-      "block": false,
-      "auto": true,
-      "rv": 2,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-30"
     },
     "a5098912c814cca3": {
       "req": "원문에서 확인 필요",
@@ -2438,14 +2422,6 @@
       "time": "24:00",
       "tv": 2,
       "td": "2027-01-17"
-    },
-    "334f80c2479afafe": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21"
     },
     "c116e69228bb2eb3": {
       "req": "공고 경력란: 경력 2년 이상",
@@ -3424,6 +3400,49 @@
       "time": "24:00",
       "tv": 2,
       "td": "2027-01-09"
+    },
+    "a04a47cf9de5f0bc": {
+      "req": "원문에서 확인 필요",
+      "block": false,
+      "auto": true,
+      "rv": 2,
+      "tries": 1,
+      "time": "",
+      "tv": 2,
+      "td": "2026-12-28"
+    },
+    "2af31cc9378f9d3d": {
+      "req": "공고 경력란: 신입·경력",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 2,
+      "td": "2027-01-22",
+      "time_site": true
+    },
+    "55084d668bb154af": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-15"
+    },
+    "7ff0fbcd86d41323": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-20"
+    },
+    "84c1fc66998edcd1": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-21"
     }
   }
 }
