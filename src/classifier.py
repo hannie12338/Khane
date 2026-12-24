@@ -27,6 +27,9 @@ EXCLUDE_OTHER_ROLE_RE = re.compile(
     re.I,
 )
 
+# 통합 공고 본문(그림 포함)에서 방사선사를 직접 확인했을 때 붙이는 표시
+BODY_CONFIRMED = "본문확인:방사선사"
+
 _VOLATILE_QUERY_KEYS = frozenset({"cpage", "page", "pageno", "pageindex", "innlist", "listno", "logpath", "oem_code", "stext"})
 
 
@@ -35,7 +38,7 @@ def is_radiographer_job(title: str, extra_text: str = "") -> bool:
     t = f"{title} {extra_text}".strip()
     if not t:
         return False
-    if DIRECT_ROLE_RE.search(title):
+    if BODY_CONFIRMED in extra_text or DIRECT_ROLE_RE.search(title):
         return True
     if DIRECT_ROLE_RE.search(extra_text):
         # e.g., title is "2026년 12월 직원 공개채용" and extra mentions 방사선사

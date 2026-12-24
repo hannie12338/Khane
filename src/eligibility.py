@@ -83,7 +83,7 @@ def ocr_images(urls: List[str], getter: Callable[[str], bytes] = fetch_bytes, ma
             used += 1
             res = subprocess.run(
                 ["tesseract", "stdin", "stdout", "-l", "kor+eng", "--psm", "6"],
-                input=blob, capture_output=True, timeout=45, check=False,
+                input=blob, capture_output=True, timeout=30, check=False,
             )
             texts.append(res.stdout.decode("utf-8", "replace"))
         except Exception as e:
@@ -275,6 +275,14 @@ def agg_detail(url: str, getter: Callable[[str], str]) -> Optional[Dict[str, str
     return None
 
 
+def _get_page(url: str) -> str:
+    if "recruiter.co.kr/app/" in url:
+        from src.adapters.platforms import recruiter_page
+
+        return recruiter_page(url, timeout=8)
+    return fetch(url, timeout=8, retries=0).text
+
+
 def update_eligibility(
     jobs: List[Dict[str, Any]],
     *,
@@ -286,7 +294,7 @@ def update_eligibility(
     budget_sec: float = 120,
 ) -> int:
     """아직 없는 공고만 최대 limit 건 읽는다. 다음 실행에서 이어서 채워진다."""
-    getter = getter or (lambda u: fetch(u, timeout=8, retries=0).text)
+    getter = getter or _get_page
     data = load_json(path, {"jobs": {}})
     entries: Dict[str, Any] = data.get("jobs") or {}
     done = 0

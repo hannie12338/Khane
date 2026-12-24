@@ -31,7 +31,7 @@ concurrency:
 jobs:
   track:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

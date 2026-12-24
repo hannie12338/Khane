@@ -777,7 +777,9 @@ def _run_scan_locked(
     mode_tag = "DEEP+DAILY" if do_deep else "FAST-15M"
     print(f"[{now_str}] [{mode_tag}] Scanning {len(active_portals)} active portals ({active_hosp_count} targets)...")
 
-    BODY_HAS_RAD.update(state.get("recruiter_body") or {})
+    # 예전 캐시의 False 는 그림 공고를 못 읽은 것일 수 있어 버리고 다시 확인한다
+    BODY_HAS_RAD.update({k: v for k, v in (state.get("recruiter_body") or {}).items() if v})
+    BODY_HAS_RAD.update(state.get("recruiter_body2") or {})
     results: Dict[str, Tuple[List[RawJob], str, float]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         futs = {pool.submit(run_portal, p, deep=do_deep): p["id"] for p in active_portals}
@@ -1423,7 +1425,7 @@ def _run_scan_locked(
         save_json(DOCS_JOBS_PATH, docs_payload)
         save_json(HISTORY_PATH, history)
         try:
-            n = update_eligibility(all_rad_jobs, limit=60, budget_sec=240, today=today_iso)
+            n = update_eligibility(all_rad_jobs, limit=30, budget_sec=90, today=today_iso)
             if n:
                 print(f"[eligibility] 응시 조건 {n}건 확인")
         except Exception as e:
@@ -1562,7 +1564,8 @@ def _run_scan_locked(
             state["seen_fingerprints"] = _prune_seen_fingerprints(seen_fps, open_fps)
             state["portal_health"] = portal_health
             state["dismissed_jobs"] = dismissed_map
-            state["recruiter_body"] = dict(list(BODY_HAS_RAD.items())[-2000:])
+            state.pop("recruiter_body", None)
+            state["recruiter_body2"] = dict(list(BODY_HAS_RAD.items())[-2000:])
             save_json(STATE_PATH, state)
 
     docs_payload["alerts_sent"] = alerts_sent

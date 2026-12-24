@@ -4,10 +4,12 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
+import time
 import urllib.parse
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
-from ..classifier import extract_date_range, parse_date_str
+from ..classifier import BODY_CONFIRMED, extract_date_range, parse_date_str
 from ..http_client import fetch
 from .common import RawJob, _clean_text, _epoch_ms_to_kst_date, _is_closed_text
 
@@ -19,6 +21,44 @@ _GENERIC_TITLE = re.compile(r"보건직|의료기술|의료직|기술직|직원|
 _OTHER_ONLY = re.compile(r"전문의|전공의|전임의|인턴|교수|간호|사무|연구원|약사|영양|조리|미화|보안|운전")
 _HEALTH_TRACK = re.compile(r"보건직|의료기술|기술직")
 _RAD_IN_BODY = re.compile(r"방\s*사\s*선\s*사")
+_RAD_IN_OCR = re.compile(r"방\s*사\s*선")  # 그림 판독은 글자가 빠지는 일이 있어 느슨하게
+_JOBFLEX = re.compile(r"/career/jobs/(\d+)")
+OCR_BUDGET_SEC = 150.0  # 한 번 실행에서 본문 그림 판독에 쓰는 시간 상한
+_ocr_spent = [0.0]
+
+
+def recruiter_page(url: str, *, timeout: int = 10) -> str:
+    """recruiter.co.kr 공고 원문. 새 화면(/career/jobs/N)은 본문이 API 에만 있어 받아서 뒤에 붙인다."""
+    raw = fetch(url, timeout=timeout, retries=1).text
+    if 'id="jobnoticeContents"' in raw:
+        return raw
+    m = _JOBFLEX.search(raw)
+    if not m:
+        return raw
+    host = urllib.parse.urlsplit(url).netloc
+    api = f"https://api-recruiter.recruiter.co.kr/position/v2/jobflex/{m.group(1)}"
+    headers = {"prefix": host, "Origin": f"https://{host}", "Referer": f"https://{host}/"}
+    body = json.loads(fetch(api, headers=headers, timeout=timeout, retries=1).text).get("jobDescription") or ""
+    return f'{raw}<textarea id="jobnoticeContents">{html.escape(body)}</textarea>'
+
+
+def _body_has_rad(url: str) -> Optional[bool]:
+    """본문에 방사선사가 있는지. 그림 공고인데 지금 판독할 수 없으면 None(다음에 다시)."""
+    from ..eligibility import image_urls, ocr_images, page_text
+
+    raw = recruiter_page(url)
+    text = page_text(raw)
+    if _RAD_IN_BODY.search(raw) or _RAD_IN_BODY.search(text):
+        return True
+    images = image_urls(raw, url) if 'id="jobnoticeContents"' in raw else []
+    if not images or len(text) > 300:
+        return False
+    if not shutil.which("tesseract") or _ocr_spent[0] >= OCR_BUDGET_SEC:
+        return None
+    started = time.monotonic()
+    seen = ocr_images(images, max_images=3)
+    _ocr_spent[0] += time.monotonic() - started
+    return bool(_RAD_IN_OCR.search(seen)) if seen else None
 
 
 def _needs_body_check(title: str) -> bool:
@@ -82,11 +122,13 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
                 if key not in BODY_HAS_RAD and body_budget > 0:
                     body_budget -= 1
                     try:
-                        BODY_HAS_RAD[key] = bool(_RAD_IN_BODY.search(fetch(job_url, timeout=10, retries=1).text))
+                        found = _body_has_rad(job_url)
+                        if found is not None:
+                            BODY_HAS_RAD[key] = found
                     except Exception as e:  # 다음 실행에서 다시 시도
                         print(f"[recruiter body] {host} {sn}: {e}")
                 if BODY_HAS_RAD.get(key):
-                    extra += " 방사선사"
+                    extra += f" {BODY_CONFIRMED}"
             jobs.append(
                 RawJob(
                     title=title,
