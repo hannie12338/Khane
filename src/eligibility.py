@@ -136,9 +136,9 @@ def find_time(info: Dict[str, str], deadline: str) -> Dict[str, Any]:
     """본문 → 페이지 머리글 → 페이지 데이터 순서로 마감 시각을 찾는다."""
     found = parse_time(info.get("body", ""), deadline) or parse_time(info.get("head", ""), deadline)
     if found:
-        return {"time": found, "tv": TIME_VER}
+        return {"time": found, "tv": TIME_VER, "td": deadline}
     found = site_time(info.get("page", ""), deadline)
-    return {"time": found, "tv": TIME_VER, **({"time_site": True} if found else {})}
+    return {"time": found, "tv": TIME_VER, "td": deadline, **({"time_site": True} if found else {})}
 
 
 def _keep_time(entry: Dict[str, Any], old: Optional[Dict[str, Any]]) -> None:
@@ -363,6 +363,8 @@ def update_eligibility(
             continue
         old = entries.get(jid)
         deadline = j.get("deadline") or ""
+        if old and old.get("td") and old["td"] != deadline:  # 마감일이 바뀌면 예전에 읽은 시각은 버린다
+            old = entries[jid] = {k: v for k, v in old.items() if k not in ("time", "time_site", "tv", "td")}
         stale_time = bool(old) and not old.get("time") and old.get("tv", 0) < TIME_VER
         retry = bool(old and old.get("auto") and old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES)
         if j.get("tier") not in TIERS:  # 의원 등: 마감 시각만
@@ -458,6 +460,7 @@ def update_eligibility(
                     entry["deadline"] = deadline
             entry["time"] = parse_time(text, deadline or entry.get("deadline", ""))
             entry["tv"] = TIME_VER
+            entry["td"] = j.get("deadline") or ""
         _keep_time(entry, old)
         entries[jid] = entry
         done += 1
