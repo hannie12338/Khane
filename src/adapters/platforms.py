@@ -24,6 +24,8 @@ _HEALTH_TRACK = re.compile(r"보건직|의료기술|기술직")
 _RAD_IN_BODY = re.compile(r"방\s*사\s*선\s*사")
 _RAD_IN_OCR = re.compile(r"방\s*사\s*선")  # 그림 판독은 글자가 빠지는 일이 있어 느슨하게
 _JOBFLEX = re.compile(r"/career/jobs/(\d+)")
+# 원문을 눈으로 확인한 공고. 그림 판독이 틀린 경우를 바로잡는다.
+BODY_CHECKED = {"pnuh.recruiter.co.kr:275976": False}  # 청년인턴: 임상병리사만 모집
 OCR_BUDGET_SEC = 150.0  # 한 번 실행에서 본문 그림 판독에 쓰는 시간 상한
 _ocr_spent = [0.0]
 _ocr_lock = threading.Lock()  # tesseract 는 한 번에 하나씩 (동시에 여러 개면 급격히 느려진다)
@@ -141,7 +143,7 @@ def scrape_recruiter(portal: Dict[str, Any]) -> List[RawJob]:
                             BODY_HAS_RAD[key] = found
                     except Exception as e:  # 다음 실행에서 다시 시도
                         print(f"[recruiter body] {host} {sn}: {e}")
-                if BODY_HAS_RAD.get(key):
+                if BODY_CHECKED.get(key, BODY_HAS_RAD.get(key)):
                     extra += f" {BODY_CONFIRMED}"
             jobs.append(
                 RawJob(
@@ -182,6 +184,19 @@ def scrape_ninehire(portal: Dict[str, Any]) -> List[RawJob]:
                 walk(x)
 
     walk(page_props)
+
+    # 첫 화면에는 1페이지(10건)만 실려 있어, 나머지는 목록 API 로 받는다.
+    m_cid = re.search(r'"companyId":"([0-9a-f-]{36})"', m.group(1))
+    if m_cid:
+        try:
+            for page in (1, 2, 3):
+                api = f"{origin}/_backend/identity-access/homepage/recruitments?companyId={m_cid.group(1)}&page={page}&countPerPage=100&order=created_at_desc"
+                data = json.loads(fetch(api).text)
+                walk(data.get("results") or [])
+                if page * 100 >= int(data.get("count") or 0):
+                    break
+        except Exception as e:  # API 가 바뀌어도 1페이지는 수집
+            print(f"[ninehire] {list_url}: {e}")
 
     emp_map = {"contractor": "계약직", "full_time": "정규직", "part_time": "파트타임", "intern": "인턴"}
     jobs: List[RawJob] = []

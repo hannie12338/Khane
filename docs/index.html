@@ -1917,6 +1917,15 @@
         </ul>
       </div>
 
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">4</span><h3>방사선사 임금 통계 (전국)</h3></div>
+        <ul>
+          <li>평균 보수 <strong>5,060만 원</strong> — 보건복지부 「제2차 보건의료인력 실태조사」, 2023년 건강보험 보수월액 기준</li>
+          <li>하위 25% <strong>3,800만</strong> · 중간 <strong>5,000만</strong> · 상위 25% <strong>6,450만</strong> — 대입정보포털 어디가 직업정보, 2023년</li>
+          <li>경력 전체를 합친 값이라 신입 초임은 이보다 낮을 수 있습니다.</li>
+        </ul>
+      </div>
+
       <div class="guide-note">
         프로젝트 폴더: <code id="guideProjectPath">-</code> · 병원 목록은 <code>data/hospitals.json</code>에서 편집할 수 있습니다.
       </div>
@@ -2988,6 +2997,7 @@ function renderJobs(){
           <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}</div>
           <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
+          ${ELIG[j.id]?.info ? `<div style="font-size:12px;color:var(--faint);margin-top:4px">${esc(ELIG[j.id].info)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
         </td>
