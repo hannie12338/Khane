@@ -307,8 +307,6 @@
     background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:600;
     box-shadow:0 2px 6px rgba(15,23,42,0.16);
   }
-  .chip.star-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
-  .chip.clinic-chip[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
   .sheet-mission{margin:0 0 12px;padding-left:10px;border-left:3px solid var(--accent);font-size:13.5px;font-weight:650;line-height:1.55}
   .sheet-mission span{display:block;font-size:11px;font-weight:750;color:var(--accent)}
   .eq-acc{border-top:1px solid var(--line);font-size:12.5px}
@@ -319,12 +317,8 @@
   .eq-acc summary::after{content:"▸";width:12px;text-align:center;color:var(--faint)}
   .eq-acc[open] summary::after{content:"▾"}
   .eq-acc .eq-vals{padding:0 0 10px}
-  .eq-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
-  .eq-row:first-child{border-top:none;padding-top:0}
-  .eq-lbl{flex:0 0 64px;font-weight:750;color:var(--accent);font-size:11.8px;padding-top:2px}
   .eq-vals{display:flex;flex-wrap:wrap;gap:5px;flex:1}
   .eq-chip{font-size:11.8px;padding:2px 8px;border-radius:6px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
-  .eq-chip.up{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line);font-weight:650}
   .cv-val-chip{font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
   .policy-warn{background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:var(--r-md);padding:9px 12px;font-size:12.5px;color:var(--ink);line-height:1.55;margin-top:8px}
   .bed-pill{
@@ -456,15 +450,9 @@
   .job-meta{font-size:13px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .emp-chip{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px;line-height:18px;border:1px solid transparent}
   .emp-chip.full{background:var(--ink);border-color:var(--ink);color:var(--card)}
-  .emp-chip.convert{border:1.5px solid var(--ink);color:var(--ink);line-height:17px}
   .emp-chip.mid{border-color:var(--line-strong);background:var(--surface-2);color:var(--ink)}
   .emp-chip.low{border:1px dashed var(--line-strong);color:var(--faint);font-weight:600}
   .job-req{margin-top:4px;font-size:12px;color:var(--warn);font-weight:650}
-  .spec-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-  .spec-chip{
-    font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;
-    background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
-  }
   .job-note{font-size:12px;color:var(--faint);margin-top:4px;line-height:1.45}
   .bm-memo-preview{
     margin-top:5px;padding:4px 8px;border-radius:6px;font-size:12px;color:var(--ink-2);
@@ -894,10 +882,8 @@
   .sim-roi-card{
     background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;
   }
-  .sim-roi-rank{font-size:11px;font-weight:700;color:var(--accent)}
   .sim-roi-lbl{font-size:12.5px;font-weight:700;color:var(--ink);margin-top:2px}
   .sim-roi-delta{font-size:14px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums;margin-top:4px}
-  .sim-roi-delta.zero{color:var(--faint)}
   .sim-roi-sub{font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
   .hosp-scope-note{
     font-size:12px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
@@ -937,7 +923,6 @@
     position:absolute;top:0;left:0;height:2px;width:0;background:var(--accent);
     opacity:0;pointer-events:none;transition:opacity .25s;
   }
-  .sim-stage.is-running .sim-progress-bar{opacity:1;animation:simLine 0.72s cubic-bezier(.22,1,.36,1) forwards}
   @keyframes simLine{0%{width:0%}100%{width:100%}}
   .sim-stage-inner{padding:16px 18px 14px}
   .sim-hud-top{
@@ -1123,7 +1108,7 @@
     tr.job-row td.col-place{grid-column:1 / -1;grid-row:3;justify-self:start;align-self:center;padding-top:6px;max-width:calc(100% - 215px)}
     tr.job-row td.col-links{grid-column:1 / -1;grid-row:3;justify-self:end;padding-top:6px}
     tr.job-row .org-name,tr.job-row .org-name-btn{font-size:14px}
-    tr.job-row .link-sub,tr.job-row .mob-dup-spec,tr.job-row .spec-row.mob-hide{display:none}
+    tr.job-row .link-sub{display:none}
     tr.job-row .org-sub{margin-top:3px}
     tr.job-row .dl-main{flex-direction:column;align-items:flex-end;gap:2px;font-size:11.5px;color:var(--muted)}
     tr.job-row .dday{font-size:10.5px;padding:1px 6px}
@@ -2288,17 +2273,6 @@ function normOrgKey(s){
     .replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
 }
 
-function findHospitalBeds(orgName, intelMatch){
-  if (intelMatch?.data?.beds) return Number(intelMatch.data.beds) || 0;
-  const target = normOrgKey(orgName);
-  if (!target) return 0;
-  const hosps = APP.docs?.hospitals || [];
-  for (const h of hosps){
-    if (h.beds && normOrgKey(h.name) === target) return Number(h.beds) || 0;
-  }
-  return 0;
-}
-
 function findHospitalIntel(orgName){
   const map = APP.intel?.hospitals || {};
   if (map[orgName]) return { name: orgName, data: map[orgName] };
@@ -2317,16 +2291,6 @@ function openIntelSheet(orgName, initialCat=""){
   SHEET_CAT = initialCat;
   renderIntelSheet();
   $("intelModal").hidden = false;
-}
-
-function officialIntelCount(h){
-  if (!h) return 0;
-  let c = 0;
-  if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) c++;
-  if (h.equipment_counts && Object.values(h.equipment_counts).some(v => v > 0)) c++;
-  if (h.core_values && (h.core_values.mission || (h.core_values.values||[]).length || (h.core_values.issues||[]).length)) c++;
-  if (h.apply_meta || h.group_policy) c++;
-  return c;
 }
 
 function renderIntelSheet(){
@@ -5023,6 +4987,14 @@ document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEven
 }));
 
 // Boot: detect Local Control-Center mode vs Static GitHub Pages mode
+// 주소 끝에 ?perf 를 붙이면 화면 그리는 데 걸린 시간을 알림으로 보여준다 (평소엔 꺼짐)
+const PERF = /[?&]perf\b/.test(location.search) ? { log: [] } : null;
+if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","renderSimResults"].forEach(n => {
+  const f = window[n];
+  if (typeof f !== "function") return;
+  window[n] = function(){ const t = performance.now(); const r = f.apply(this, arguments);
+    const ms = Math.round(performance.now() - t); PERF.log.push(n + " " + ms + "ms"); if (PERF.ready) toast(n.replace("render","") + " " + ms + "ms"); return r; };
+});
 (async function boot(){
   writeSimForm(loadSimProfile());
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")){
@@ -5043,6 +5015,7 @@ document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEven
   }
   try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
+  if (PERF){ PERF.ready = true; toast("첫 화면 " + Math.round(performance.now()) + "ms · " + PERF.log.join(", ")); }
   updateSyncIndicator();
   if (loadSyncConfig()) syncPullAndMerge(true, true);
   document.addEventListener("visibilitychange", () => {
