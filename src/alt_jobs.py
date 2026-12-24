@@ -445,7 +445,9 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
 # RI 면허·방사성동위원소·방사선·비파괴가 있으면 잡는다. 본문이 그림이면 글자를 판독한다.
 CORP_RECRUITER_SITES = (("대한항공", "koreanair.recruiter.co.kr"),)
 _CORP_SKIP_TITLE = re.compile(r"조종사|승무원|의사|간호|운항|합격자|발표")
-_RI_BODY_RE = re.compile(r"방\s*사\s*성\s*동\s*위\s*원\s*소|방\s*사\s*선|R\s*I\s*면\s*허|비\s*파\s*괴", re.I)
+# 비파괴만 있는 정비 공고(엔진기술훈련생 등)는 방사선사와 무관해서 뺀다
+_RI_BODY_RE = re.compile(r"방\s*사\s*성\s*동\s*위\s*원\s*소|방\s*사\s*선|R\s*I\s*면\s*허", re.I)
+_WORKPLACE_RE = re.compile(r"근\s*무\s*지\S{0,3}\s*[:：]?\s*(서울|부산|인천|대구|대전|광주|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)")
 _BODY_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "alt_body_cache.json"
 
 
@@ -481,7 +483,7 @@ def _scrape_corp_sites() -> List[Dict[str, Any]]:
             if deadline and deadline < today_iso:
                 continue
             url = f"https://{host}/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn={sn}"
-            key = f"{host}:{sn}"
+            key = f"v2:{host}:{sn}"
             hit = cache.get(key)
             if hit is None:
                 try:
@@ -495,7 +497,8 @@ def _scrape_corp_sites() -> List[Dict[str, Any]]:
                             continue  # 지금 판독 못 함 → 다음 실행에서 다시
                         found = bool(_RI_BODY_RE.search(seen))
                         region_text = seen
-                    hit = {"ri": found, "region": list(_extract_region(region_text[:3000])) if found else []}
+                    wp = _WORKPLACE_RE.search(region_text) if found else None
+                    hit = {"ri": found, "region": [wp.group(1), wp.group(1)] if wp else []}
                     cache[key] = hit
                 except Exception as e:
                     print(f"[alt corp] {host} {sn}: {e}")
