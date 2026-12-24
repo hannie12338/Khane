@@ -950,7 +950,9 @@
     },
     {
       "id": "damc",
-      "more_pages": ["https://www.damc.or.kr/05/03_2017.php?p=2"],
+      "more_pages": [
+        "https://www.damc.or.kr/05/03_2017.php?p=2"
+      ],
       "adapter": "generic_html",
       "geo_restricted_kr": true,
       "list_url": "https://www.damc.or.kr/05/03_2017.php",
@@ -1252,6 +1254,24 @@
           "match": []
         }
       ]
+    },
+    {
+      "id": "youngwol_mc",
+      "adapter": "generic_html",
+      "list_url": "https://www.youngwol.org/bbs/board.php?bo_table=info_05",
+      "site_url": "https://www.youngwol.org/bbs/board.php?bo_table=info_05",
+      "geo_restricted_kr": true,
+      "default_hospital": "강원특별자치도영월의료원",
+      "hospitals": [
+        {
+          "name": "강원특별자치도영월의료원",
+          "tier": "공공·의료원",
+          "region": "강원",
+          "place": "강원 영월군",
+          "match": []
+        }
+      ],
+      "strict": true
     },
     {
       "id": "ggmc",
@@ -1880,7 +1900,10 @@
     },
     {
       "id": "andong",
-      "more_pages": ["https://www.andonghospital.co.kr/job/list.do?page=2&", "https://www.andonghospital.co.kr/job/list.do?page=3&"],
+      "more_pages": [
+        "https://www.andonghospital.co.kr/job/list.do?page=2&",
+        "https://www.andonghospital.co.kr/job/list.do?page=3&"
+      ],
       "adapter": "generic_html",
       "list_url": "https://www.andonghospital.co.kr/job/list.do",
       "site_url": "https://www.andonghospital.co.kr/job/list.do",
