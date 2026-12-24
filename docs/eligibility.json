@@ -219,387 +219,12 @@
       "time": "23:59",
       "deadline": "2026-12-27"
     },
-    "3b7ed732c1131d4d": {
-      "req": "공고 경력란: 경력 2년",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "ebfb73a4425d4d34": {
-      "req": "공고 경력란: 경력 1년",
-      "block": true,
-      "auto": true,
-      "time": ""
-    },
-    "07a43ea92d89834e": {
-      "req": "공고 경력란: 경력 1년",
-      "block": true,
-      "auto": true,
-      "time": ""
-    },
-    "8855d2b01b19edec": {
-      "req": "공고 경력란: 경력 1년 이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "19798634f0e901fd": {
-      "req": "공고 경력란: 경력 8년 이하",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "71a65bf0105be653": {
-      "req": "공고 경력란: 경력",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "aebb47868ee1d358": {
-      "req": "공고 경력란: 경력 1년이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "c3748bcda4b2ebbd": {
-      "req": "공고 경력란: 경력 2년이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "ec2d87fc139c93c5": {
-      "req": "공고 경력란: 경력1년",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "20afe3ab9cd27d60": {
-      "req": "공고 경력란: 경력1년",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "7ddd6f1a0e02d747": {
-      "req": "공고 경력란: 경력 1년, 본문엔 우대로 표기 (원문 확인)",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
     "82f322f4321c365d": {
       "req": "방사선사 지원자격: 6개월 이상 경력 필수",
       "block": true,
       "auto": true,
       "time": "23:59",
       "rv": 2
-    },
-    "381006f2ca37910f": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "9d366e5b2f610c24": {
-      "req": "공고 경력란: 신입/경력",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "12728c98d9d0e5a8": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "time_site": true,
-      "tv": 2
-    },
-    "914486baab23d45d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "time_site": true,
-      "tv": 2
-    },
-    "931978ae3d18b305": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "bbc2c8a4b13b3027": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "a0d47969ed9da52b": {
-      "req": "공고 경력란: 신입/경력",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "9f6ff290e3f99af0": {
-      "req": "공고 경력란: 신입",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "time_site": true,
-      "tv": 2
-    },
-    "38d801340c5d6106": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "207518056514c151": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "e9858d0362683d46": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "dcb6786bf5b8826d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "time_site": true,
-      "tv": 2
-    },
-    "a41e4ec62ff28799": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "aff5beab710979c0": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "691d51fe78cf4bb4": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "time_site": true,
-      "tv": 2
-    },
-    "507540edf51230bf": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "time_site": true,
-      "tv": 2
-    },
-    "875e6bb3b4995d5b": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "0642f0df53ddea2e": {
-      "req": "공고 경력란: 신입",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "51e2e5f7907923a6": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "bf7c98429e743041": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "8e2a3602a9b345cf": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "530dd7eb0cb66093": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "925fcc5abc14ab50": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "6deae9771e481b40": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "c821d8a2c10c418d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "6b06c7083395ac9c": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "ec6db7fc1d83c227": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "b3f6aee3c1990885": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "60352a68b6971232": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "17:00",
-      "tv": 2
-    },
-    "c2c49e0d910ac051": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2
-    },
-    "7bdaaf6278fd89f5": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:00",
-      "tv": 2
-    },
-    "11c6dc651ffd63bd": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "ee9962a6bb9c0a2a": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2
-    },
-    "c495fa9fd4cb084a": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2
-    },
-    "06daf4fa6dff1b71": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "fb1c0014a70fed27": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "0d97743af2905500": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "6027ff2f617f37cb": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "558e7501986d63bf": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "7fcba38c30013a52": {
-      "req": "공고 경력란: 신입/경력",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2
-    },
-    "be4e061d14441175": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2
-    },
-    "262a7008610f9842": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
     },
     "13a6b0aa3a498118": {
       "req": "",
@@ -1252,102 +877,6 @@
       "time": "23:59",
       "time_site": true,
       "tv": 2
-    },
-    "5d2fec8508dd9077": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "70342379bbcc0ba3": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "89acc51b1c564b45": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "8f7aa2cf67c424de": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "76cfb47d4aa31e8b": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "edd4c206830a6491": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "4ca029a49bdcf735": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "0008c31bff8dee08": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "eb1cbf60df788a9f": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "c5d54ae969a9fe24": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "7abc81cf9f358cb4": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
-    },
-    "11a6329cb0b6deae": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "tries": 0
     },
     "feed72a735230288": {
       "req": "",
@@ -2336,34 +1865,6 @@
       "time": "",
       "tv": 2
     },
-    "5e3d3c03d0f42e34": {
-      "req": "공고 경력란: 경력 3년↑",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "161072225c91a01a": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "ea6c6d9fb2272e92": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "67145810fd7759a9": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
     "a5098912c814cca3": {
       "req": "원문에서 확인 필요",
       "block": false,
@@ -2389,46 +1890,28 @@
       "time": "17:00",
       "tv": 2
     },
-    "986f1db9a0cd2f35": {
-      "req": "이미지 공고 — 원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 2,
-      "time": "10:00",
-      "tv": 2
-    },
     "28952679c07b3553": {
-      "req": "이미지 공고 — 원문에서 확인 필요",
+      "req": "방사선사 1명(방사선종양학과·휴직대체) · 경력 조건 없음",
       "block": false,
-      "auto": true,
-      "rv": 2,
       "time": "10:00",
-      "tv": 2
+      "tv": 2,
+      "rv": 2,
+      "info": "방사선종양학과 방사선사 1명 (휴직대체)"
     },
     "81dc0c072012af17": {
-      "req": "이미지 공고 — 원문에서 확인 필요",
+      "req": "방사선사 1명(영상의학과·휴직대체) · 경력 조건 없음",
       "block": false,
-      "auto": true,
+      "time": "10:00",
+      "tv": 2,
       "rv": 2,
-      "time": "",
-      "tv": 2
-    },
-    "985f047e2baa7ca4": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 2,
-      "tries": 3,
-      "time": "",
-      "tv": 2
+      "info": "영상의학과 방사선사 1명 (휴직대체)"
     },
     "fceba664a6b3f562": {
-      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "req": "필수 경력 조건 없음 (핵의학 업무 경력 우대)",
       "block": false,
-      "auto": true,
-      "rv": 2,
-      "time": "",
-      "tv": 2
+      "time": "16:00",
+      "tv": 2,
+      "rv": 2
     },
     "b3da215f62a2f116": {
       "req": "원문에서 확인 필요",
@@ -2439,145 +1922,39 @@
       "time": "",
       "tv": 2
     },
-    "cefcc402e7acca7f": {
-      "req": "공고 경력란: 경력무관",
+    "fc29c33736d504a8": {
+      "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "time": "17:00",
-      "tv": 2
-    },
-    "8baf19cdcf70cfd2": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "6590b54dfff82af7": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
+      "rv": 2,
+      "tries": 1,
       "time": "",
       "tv": 2
     },
-    "d595d39b9e88145d": {
-      "req": "공고 경력란: 경력무관",
+    "7cdc5112f6bb05c2": {
+      "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
+      "rv": 2,
+      "tries": 1,
       "time": "",
       "tv": 2
     },
-    "334f80c2479afafe": {
-      "req": "공고 경력란: 경력무관",
+    "1c4938e29acbc2d2": {
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "eb2bd2826e756381": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
+      "rv": 2,
       "time": "",
       "tv": 2
     },
-    "6a11f72f563b4757": {
-      "req": "공고 경력란: 경력 1년이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "8092a7bfbe92ad47": {
-      "req": "공고 경력란: 경력 1년 이상",
-      "block": true,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2
-    },
-    "600be1bc820694a8": {
-      "req": "공고 경력란: 경력무관",
+    "ba7bf86a173d8792": {
+      "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "be17c660a2c0a6ef": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "time_site": true
-    },
-    "bf04c9287f10e085": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2
-    },
-    "570b6bbc15d8c8f7": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "eb6134748131688c": {
-      "req": "공고 경력란: 경력 1년 이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "7ba63f57b6c70c66": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "3a400974fa5599cb": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "dc82df076072596e": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "fb901630c9599a2a": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "826082359918e4ec": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "7ee59e44f05717ec": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "1e9b5f1b3392b2d1": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
+      "rv": 2,
+      "tries": 1,
+      "time": "10:00",
       "tv": 2
     },
     "e6096aa53193fd64": {
@@ -2593,6 +1970,147 @@
       "auto": true,
       "time": "23:59",
       "tv": 2
+    },
+    "76bfe16972668b68": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "72b11e6feb043983": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2
+    },
+    "a82ad1cdef2135ea": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "8e6aab43b2f36314": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "4ec99e7b000966a8": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "0735bb3675f33b4d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 2
+    },
+    "b9eef5e7700fde1f": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "9c83e98c43e286e4": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "d375b50be53bb936": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "c3af7fee08ac171c": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 2
+    },
+    "9deaed96a19a3685": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "65519c213239a048": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "82b4674b31023da5": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "dd53b454f89c2fb4": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "7ab607b52e406c44": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "9d8565f6666baf32": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "9ad5a2af986fd3b0": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "e5090ec549f37e16": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2
+    },
+    "59a424c8f5f14270": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "rv": 2,
+      "time": "",
+      "tv": 2
+    },
+    "985f047e2baa7ca4": {
+      "req": "경력 무관",
+      "block": false,
+      "time": "10:00",
+      "tv": 2,
+      "rv": 2
     }
   }
 }
