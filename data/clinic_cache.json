@@ -26585,6 +26585,40 @@
       "ri_hint": ""
     },
     {
+      "id": "dc8abec87e1332e4",
+      "org": "대한항공",
+      "title": "2027 상반기 정비훈련원 엔진기술훈련생 모집",
+      "url": "https://koreanair.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274529",
+      "deadline": "2026-12-29",
+      "days_left": 4,
+      "region": [
+        "전국",
+        "전국"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "대한항공 채용 사이트",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": "RI 면허 응시 가능"
+    },
+    {
+      "id": "6525805d4eb3d147",
+      "org": "대한항공",
+      "title": "2027년 항공우주인턴 모집",
+      "url": "https://koreanair.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276105",
+      "deadline": "2027-01-13",
+      "days_left": 19,
+      "region": [
+        "서울",
+        "서울"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "대한항공 채용 사이트",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": "RI 면허 응시 가능"
+    },
+    {
       "id": "b7b13e677c19334b",
       "org": "(사)비파괴검사인재육성회",
       "title": "2027년 상반기 비파괴검사원 채용공고",
@@ -26839,5 +26873,6 @@
       "salary_est": 0,
       "ri_hint": ""
     }
-  ]
+  ],
+  "alt_synced_ts": 1798133827
 }
