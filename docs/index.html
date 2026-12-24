@@ -3343,6 +3343,7 @@ function fillRegionSelects(){
 }
 
 async function refresh(updateForm=false){
+  let intelP = null;
   if (LOCAL_MODE){
     APP = await api("/api/state");
     cleanDocTitles();
@@ -3352,15 +3353,12 @@ async function refresh(updateForm=false){
   } else {
     const ts = Date.now();
     const eligP = loadEligibility(); // 공고 파일과 동시에 받는다
-    const [rJobs, rIntel] = await Promise.all([
-      fetch("./jobs.json?t=" + ts),
-      fetch("./hospital_intel.json?t=" + ts).catch(() => null),
-    ]);
-    const docs = await rJobs.json();
-    let intel = { hospitals:{}, general:[], stats:{} };
-    if (rIntel && rIntel.ok) { try { intel = await rIntel.json(); } catch(e){} }
+    // 병원 정보(장비·전형 등, 공고 파일만큼 큼)는 공고 목록을 먼저 보여준 뒤 채운다
+    intelP = fetch("./hospital_intel.json?t=" + ts).then(r => r.ok ? r.json() : null).catch(() => null);
+    const docs = await (await fetch("./jobs.json?t=" + ts)).json();
     let localBms = {};
     try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
+    const intel = APP.intel && Object.keys(APP.intel.hospitals || {}).length ? APP.intel : { hospitals:{}, general:[], stats:{} };
     APP = { docs, settings:{}, bookmarks: localBms, intel, all_hospitals: docs.hospitals || [] };
     cleanDocTitles();
     await eligP;
@@ -3375,6 +3373,10 @@ async function refresh(updateForm=false){
   // 다른 탭은 첫 화면이 그려진 다음에 채운다
   setTimeout(() => { renderAltTab(); renderHospitals(); renderIntelTab(); }, 0);
   if (updateForm && LOCAL_MODE) renderSettingsForm();
+  if (intelP){
+    const intel = await intelP;
+    if (intel){ APP.intel = intel; updateSummaryCards(); renderJobs(); renderIntelTab(); }
+  }
   prefetchPhotos();
 }
 
@@ -5000,7 +5002,8 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   const f = window[n];
   if (typeof f !== "function") return;
   window[n] = function(){ const t = performance.now(); const r = f.apply(this, arguments);
-    const ms = Math.round(performance.now() - t); PERF.log.push(n + " " + ms + "ms"); if (PERF.ready) document.title = "⏱ " + n.replace("render","") + " " + ms + "ms"; return r; };
+    const ms = Math.round(performance.now() - t); PERF.log.push(n + " " + ms + "ms");
+    if (n === "renderJobs" && !PERF.firstJobs) PERF.firstJobs = Math.round(performance.now()); if (PERF.ready) document.title = "⏱ " + n.replace("render","") + " " + ms + "ms"; return r; };
 });
 (async function boot(){
   writeSimForm(loadSimProfile());
@@ -5024,7 +5027,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   }
   try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
-  if (PERF){ PERF.ready = true; document.title = "⏱ 첫 화면 " + Math.round(performance.now()) + "ms · " + PERF.log.join(", "); }
+  if (PERF){ PERF.ready = true; document.title = "⏱ 공고 목록 " + PERF.firstJobs + "ms · 전부 " + Math.round(performance.now()) + "ms · " + PERF.log.join(", "); }
   updateSyncIndicator();
   if (loadSyncConfig()) syncPullAndMerge(true, true);
   document.addEventListener("visibilitychange", () => {
