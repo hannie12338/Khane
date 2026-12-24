@@ -103,6 +103,8 @@ def parse_time(text: str, deadline: str) -> str:
     if not m or deadline >= "2090":
         return ""
     mon, day = int(m.group(2)), int(m.group(3))
+    # 공백이 길게 이어지면 아래 패턴의 \s* 여러 개가 겹쳐 정규식이 사실상 멈춘다(실제로 수집이 15분 제한에 걸림)
+    text = re.sub(r"\s+", " ", text)
     pat = rf"(?<![\d:])0?{mon}\s*[.\-/월]\s*0?{day}(?!\d)" + _TIME
     found = re.search(pat, text)
     if not found:
@@ -412,7 +414,7 @@ def update_eligibility(
             if result["req"] == UNKNOWN:
                 entry["tries"] = (old or {}).get("tries", 0) + 1
         if not failed:
-            text = page_text(raw) + " " + re.sub(r"<[^>]+>|\s+", " ", raw)
+            text = page_text(raw) + " " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw))
             deadline = j.get("deadline") or ""
             if deadline >= "2090":
                 deadline = parse_period_end(text)
