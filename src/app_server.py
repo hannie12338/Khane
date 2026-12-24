@@ -87,7 +87,7 @@ def set_autostart(enabled: bool, interval_minutes: int) -> Dict[str, Any]:
 
     plist_data = {
         "Label": PLIST_LABEL,
-        "ProgramArguments": [sys.executable, str(ROOT / "src" / "tracker.py")],
+        "ProgramArguments": [sys.executable, str(ROOT / "scripts" / "kr_auto.py")],
         "WorkingDirectory": str(ROOT),
         "StartInterval": interval_sec,
         "RunAtLoad": True,

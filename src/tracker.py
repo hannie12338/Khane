@@ -888,6 +888,7 @@ def _run_scan_locked(
                 seen_fps.setdefault(make_job_fingerprint(str(pj["org"]), str(pj["field"])), str(pj.get("first_seen") or now_str))
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     geo_carried_jobs: List[Dict[str, Any]] = []
+    kr_ok = load_json(STATE_PATH.parent / "kr_ping.json", {}).get("ok") or {}
     carry_cutoff = (kst_today() - dt.timedelta(days=5)).isoformat()
     dismissed_map: Dict[str, str] = dict(state.get("dismissed_jobs") or {})
     dismiss_cutoff = (kst_today() - dt.timedelta(days=30)).isoformat()
@@ -922,7 +923,7 @@ def _run_scan_locked(
                     "alerted": False,
                     "last_error": err if "시간 초과" in err else "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
                     "last_checked": now_str,
-                    "last_ok": prev_h.get("last_ok", ""),
+                    "last_ok": max(prev_h.get("last_ok", ""), kr_ok.get(pid, "")),
                     "total_scanned": 0,
                     "elapsed_sec": elapsed,
                 }

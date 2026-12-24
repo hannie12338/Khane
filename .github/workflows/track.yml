@@ -8,6 +8,10 @@ on:
     # 평일 야간(KST 22:00~06:00) 및 주말: 2시간 간격 체크
     - cron: '0 13,15,17,19,21 * * *'
     - cron: '0 1,3,5,7,9,11 * * 6,0'
+  # 맥(국내 IP)이 data/kr_ping.json 을 올리면 바로 실행
+  push:
+    branches: [main]
+    paths: [data/kr_ping.json]
   workflow_dispatch:
     inputs:
       daily_summary:
@@ -35,6 +39,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main  # 대기하다 실행돼도 직전 실행의 알림 기록을 이어받는다
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -62,7 +68,7 @@ jobs:
           # 매일 KST 09:00 (UTC 00:00) 실행 또는 수동 요청 시 일일 리포트 + 의원·로컬 1일 1회 딥 스캔
           HOUR_UTC=$(date -u +%H)
           MIN_UTC=$(date -u +%M)
-          if [ "${{ github.event.inputs.daily_summary }}" = "true" ] || { [ "$HOUR_UTC" = "00" ] && [ "$MIN_UTC" -lt 15 ]; }; then
+          if [ "${{ github.event.inputs.daily_summary }}" = "true" ] || { [ "${{ github.event_name }}" != "push" ] && [ "$HOUR_UTC" = "00" ] && [ "$MIN_UTC" -lt 15 ]; }; then
             EXTRA_ARGS="$EXTRA_ARGS --daily-summary"
           fi
           if [ "${{ github.event.inputs.deep_clinics }}" = "true" ] || { [ "$HOUR_UTC" = "00" ] && [ "$MIN_UTC" -lt 15 ]; }; then
@@ -80,6 +86,16 @@ jobs:
           [ -f docs/eligibility.json ] && git add docs/eligibility.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radiographer jobs ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
-            git pull --rebase origin main || true
-            git push
+            # 그 사이 맥이 올렸으면 최신 코드 위에 이번 결과 파일을 다시 얹는다(알림 기록이 사라지면 중복 발송)
+            for try in 1 2 3; do
+              git push && exit 0
+              out=$(mktemp -d)
+              files=$(git diff --name-only HEAD~1 HEAD)
+              for f in $files; do mkdir -p "$out/$(dirname "$f")"; cp "$f" "$out/$f"; done
+              git fetch origin main
+              git reset --hard origin/main
+              for f in $files; do cp "$out/$f" "$f"; git add "$f"; done
+              git commit -m "chore: update radiographer jobs ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))" || exit 0
+            done
+            exit 1
           fi

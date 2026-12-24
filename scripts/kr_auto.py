@@ -1,0 +1,147 @@
+"""맥에서 15분마다 실행(launchd). 해외 서버에서 막히는 병원까지 여기서 수집해 GitHub 에 올린다.
+
+- 내 작업 폴더의 설정과 섞이지 않게 origin/main 의 임시 복사본에서 수집한다.
+- 텔레그램은 직접 보내지 않는다. tracker 의 --dry-run 이 새 공고에 unalerted 표시를 남기면 GitHub Actions 가 보낸다.
+- data/kr_ping.json 을 올리면 GitHub Actions 가 바로 실행된다(예약 실행은 1시간씩 밀려서).
+- rebase 하지 않는다. 올리기가 밀리면 최신 상태에서 처음부터 다시 한다.
+"""
+import datetime as dt
+import fcntl
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+GENERATED = ["docs/jobs.json", "docs/eligibility.json", "data/history.json", "data/clinic_cache.json"]
+PING = "data/kr_ping.json"
+PING_AFTER_SEC = 10 * 60      # 마지막 자동 수집이 이보다 오래됐으면 Actions 를 깨운다
+REFRESH_AFTER_SEC = 6 * 3600  # 변화가 없어도 이 간격으로는 수집 결과를 올린다
+
+
+def log(msg):
+    print(f"[kr {dt.datetime.now():%m-%d %H:%M:%S}] {msg}", flush=True)
+
+
+def git(*args, cwd=REPO, check=True):
+    cmd = ["git", "-C", str(cwd), "-c", "maintenance.auto=false", "-c", "gc.auto=0", *args]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"git {args[0]}: {(r.stderr or r.stdout).strip()[:300]}")
+    return r
+
+
+def read(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def write(path, data):
+    tmp = Path(f"{path}.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def commit_age(grep):
+    out = git("log", "-1", "--format=%ct", f"--grep={grep}", "origin/main").stdout.strip()
+    return time.time() - int(out) if out else float("inf")
+
+
+def cycle(work):
+    """수집해서 올린다. 그 사이 원격이 바뀌어 올리기가 거절되면 False."""
+    git("fetch", "-q", "origin", "main")
+    git("worktree", "add", "-q", "--detach", str(work), "origin/main")
+    base = read(work / "docs/jobs.json")
+
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "TELEGRAM_"))}
+    subprocess.run([sys.executable, "src/tracker.py", "--dry-run", "--write-docs"], cwd=work, env=env, check=True, timeout=900)
+    new = read(work / "docs/jobs.json")
+
+    open_count = lambda d: sum(not j.get("closed") for j in d.get("jobs") or [])
+    if open_count(new) * 10 < open_count(base) * 7:
+        log(f"중단: 공고가 {open_count(base)} -> {open_count(new)} 건으로 크게 줄었어요")
+        return True
+
+    portals = [p for p in read(work / "data/hospitals.json").get("portals") or []
+               if p.get("geo_restricted_kr") and not p.get("is_aggregator")]
+    sites = {p.get("site_url") for p in portals}
+    ids = {p.get("id") for p in portals}
+
+    def geo(d):
+        return {j["id"]: j for j in d.get("jobs") or []
+                if j.get("site") in sites and j.get("tier") != "의원·로컬" and not j.get("closed")}
+
+    before, after = geo(base), geo(new)
+
+    key = lambda jobs: {i: j.get("deadline") for i, j in jobs.items()}
+    changed = key(before) != key(after)
+    send_data = changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
+    idle = not 7 <= dt.datetime.now().hour < 23  # 밤에는 Actions 예약 실행에 맡긴다
+    if not send_data and (idle or commit_age("update radiographer jobs") < PING_AFTER_SEC):
+        log("변화 없음")
+        return True
+
+    ok = {h["portal_id"]: h.get("last_ok", "") for h in new.get("hospitals") or []
+          if h.get("portal_id") in ids and h.get("status") == "ok"}
+    write(work / PING, {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "ok": ok})
+
+    if send_data:
+        git("add", *[f for f in GENERATED if (work / f).exists()], PING, cwd=work)
+        message = "chore: 국내 IP 수집 반영"
+    else:
+        git("add", PING, cwd=work)
+        message = "chore: 국내 IP 확인 신호"
+    git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
+        "commit", "-q", "-m", message, cwd=work)
+    pushed = git("push", "-q", "origin", "HEAD:main", cwd=work, check=False)
+    if pushed.returncode != 0:
+        log(f"올리기 실패: {pushed.stderr.strip()[:200]}")
+        return False
+    waiting = sum(bool(j.get("unalerted")) for j in new.get("jobs") or [])
+    log(f"{message} (국내 전용 {len(after)}건, 알림 대기 {waiting}건)")
+    return True
+
+
+def update_app_folder():
+    """맥 앱이 최신 목록을 보여 주도록 작업 폴더를 앞으로만 당긴다. 내가 고친 파일과 겹치면 건드리지 않는다."""
+    git("fetch", "-q", "origin", "main")
+    if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
+        return
+    if git("rev-list", "--count", "origin/main..HEAD").stdout.strip() != "0":
+        return
+    for f in GENERATED:  # 앱에서 수동 스캔하면 생기는 결과물. 다시 만들 수 있다
+        git("checkout", "-q", "--", f, check=False)
+    mine = set(git("diff", "--name-only", "HEAD").stdout.split())
+    incoming = set(git("diff", "--name-only", "HEAD", "origin/main").stdout.split())
+    if mine & incoming:
+        log(f"작업 폴더 갱신 건너뜀: {sorted(mine & incoming)}")
+        return
+    git("merge", "-q", "--ff-only", "origin/main", check=False)
+
+
+def main():
+    lock = open(Path(tempfile.gettempdir()) / "rad-tracker-kr.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return
+    for _ in range(2):
+        tmp = Path(tempfile.mkdtemp(prefix="rad-kr-"))
+        try:
+            done = cycle(tmp / "scan")
+        finally:
+            git("worktree", "remove", "--force", str(tmp / "scan"), check=False)
+            shutil.rmtree(tmp, ignore_errors=True)
+        if done:
+            break
+    update_app_folder()
+
+
+if __name__ == "__main__":
+    main()
