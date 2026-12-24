@@ -280,6 +280,17 @@ def detect_telegram_chat_id(token: str) -> Dict[str, Any]:
     }
 
 
+def load_app_intel() -> Dict[str, Any]:
+    """맥 앱용 병원 정보. 겹치는 항목은 최신인 공개 파일(docs)을 쓰고, 이 컴퓨터에만 있는 항목(후기 등)은 유지한다."""
+    local = load_intel()
+    public = load_json(ROOT / "docs" / "hospital_intel.json", {})
+    hospitals = dict(local.get("hospitals") or {})
+    for name, info in (public.get("hospitals") or {}).items():
+        hospitals[name] = {**hospitals.get(name, {}), **info}
+    rest = {k: v for k, v in public.items() if k != "hospitals"}
+    return {**local, **rest, "hospitals": hospitals}
+
+
 class AppHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         # Quiet console logging
@@ -387,7 +398,7 @@ class AppHandler(BaseHTTPRequestHandler):
                     "docs": docs,
                     "settings": load_settings(),
                     "bookmarks": load_bookmarks(),
-                    "intel": load_intel(),
+                    "intel": load_app_intel(),
                     "telegram": {
                         "configured": bool(tok and secrets.get("telegram_chat_id")),
                         "token_masked": masked,
