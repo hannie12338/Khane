@@ -45,6 +45,7 @@ from src.classifier import (
 )
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.notifier import TelegramNotifier
+from src.reminders import reminder_key, remote_bookmark
 from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
@@ -1136,6 +1137,13 @@ def _run_scan_locked(
     today_iso = kst_today().isoformat()
     sound_tiers_cfg = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
 
+    # 그림 공고처럼 자동으로 못 읽는 마감일은 eligibility.json 의 손 입력 항목(auto=false)을 쓴다
+    manual = load_json(DOCS_JOBS_PATH.parent / "eligibility.json", {}).get("jobs") or {}
+    for j in candidates:
+        m = manual.get(j.get("id")) or {}
+        if not j["deadline"] and not m.get("auto", True) and m.get("deadline"):
+            j["deadline"] = m["deadline"]
+
     for j in candidates:
         dl_left = days_left(j["deadline"])
         is_closed = bool(j["closed"]) or (dl_left is not None and dl_left < 0)
@@ -1592,10 +1600,14 @@ def _run_scan_locked(
 
             kst_hour = dt.datetime.now(KST).hour
             reminded_map: Dict[str, str] = dict(state.get("reminded_bookmarks") or {})
-            if settings.get("alert_on_new_job", True) and bookmarks and (daily_summary or kst_hour >= 8):
+            token = load_secrets().get("telegram_bot_token", "")
+            remote_keys = set(load_json(ROOT / "data" / "reminders.json", {}).get("keys") or [])
+            # 올라온 표식이 실제 공고와 맞는지 개수만 남긴다(토큰이 맞는지 확인용)
+            state["reminder_match"] = [sum(bool(remote_bookmark(j["id"], remote_keys, token)) for j in open_jobs + clinic_open_jobs), len(remote_keys)]
+            if settings.get("alert_on_new_job", True) and (bookmarks or remote_keys) and (daily_summary or kst_hour >= 8):
                 due_reminders: List[Dict[str, Any]] = []
                 for j in open_jobs + clinic_open_jobs:
-                    bm = bookmarks.get(j["id"])
+                    bm = bookmarks.get(j["id"]) or remote_bookmark(j["id"], remote_keys, token)
                     if not isinstance(bm, dict):
                         continue
                     stage = bm.get("stage") or ""
@@ -1607,15 +1619,16 @@ def _run_scan_locked(
                     if not dl or dl >= "2090-01-01":
                         continue
                     lf = days_left(dl)
-                    rkey = f"{j['id']}:{today_iso}"
+                    mark = reminder_key(j["id"], "sent", token) if token else j["id"]
+                    rkey = f"{mark}:{today_iso}"
                     if lf is not None and 0 <= lf <= 1 and rkey not in reminded_map:
-                        due_reminders.append({"job": j, "days_left": lf, "stage": stage or "관심", "memo": bm.get("memo") or ""})
+                        due_reminders.append({"job": j, "rkey": rkey, "days_left": lf, "stage": stage or "관심", "memo": bm.get("memo") or ""})
                 if due_reminders:
                     try:
                         if notifier.notify_bookmark_reminders(due_reminders):
                             alerts_sent += 1
                             for r in due_reminders:
-                                reminded_map[f"{r['job']['id']}:{today_iso}"] = now_str
+                                reminded_map[r["rkey"]] = now_str
                     except Exception as e:
                         print(f"[Telegram bookmark reminder error] {e}")
             rem_cutoff = (kst_today() - dt.timedelta(days=7)).isoformat()

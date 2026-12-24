@@ -20,3 +20,7 @@ data/private_full_info.md
 
 # 심평원 분기 현황 원본 (커밋 금지)
 data/hira_current/
+
+# 별표 원본(개인 기록)과 임시 백업은 올리지 않는다. 알림용 표식은 data/reminders.json
+data/bookmarks.json
+_to_delete/

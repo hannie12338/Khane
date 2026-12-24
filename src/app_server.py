@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
 from src.config import load_secrets, load_settings, save_secrets, save_settings
 from src.http_client import fetch
 from src.notifier import TelegramNotifier
+from src.reminders import build_reminders
 from src.storage import load_bookmarks, load_intel, load_json, save_bookmarks, save_json
 from src.tracker import CLINIC_CACHE_PATH, DOCS_JOBS_PATH, HOSPITALS_PATH, STATE_PATH, run_clinic_sweep, run_scan
 
@@ -156,7 +157,10 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
         if not get_git_status().get("remote_url"):
             return {"ok": False, "error": "먼저 GitHub 저장소 URL을 입력해 주세요."}
 
-        add_targets = [p for p in ("data/settings.json", "data/hospitals.json", "data/general_hospitals.json", "data/bookmarks.json") if (ROOT / p).exists()]
+        token = load_secrets().get("telegram_bot_token", "")
+        if token:  # 별표 원본 대신 표식만 올린다 (src/reminders.py)
+            save_json(ROOT / "data" / "reminders.json", build_reminders(load_bookmarks(), token))
+        add_targets = [p for p in ("data/settings.json", "data/hospitals.json", "data/general_hospitals.json", "data/reminders.json") if (ROOT / p).exists()]
         if add_targets:
             subprocess.run(
                 ["git", "-C", str(ROOT), "add", *add_targets],

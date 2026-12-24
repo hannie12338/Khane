@@ -17,6 +17,8 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from src.reminders import build_reminders  # noqa: E402
 GENERATED = ["docs/jobs.json", "docs/eligibility.json", "data/history.json", "data/clinic_cache.json"]
 PING = "data/kr_ping.json"
 PING_AFTER_SEC = 10 * 60      # 마지막 자동 수집이 이보다 오래됐으면 Actions 를 깨운다
@@ -53,6 +55,19 @@ def commit_age(grep):
     return time.time() - int(out) if out else float("inf")
 
 
+def sync_reminders(work):
+    """내 맥의 별표가 바뀌었으면 표식 파일을 갱신한다. 바뀌었으면 True."""
+    token = str(read(REPO / "data/secrets.json").get("telegram_bot_token") or "").strip()
+    bookmarks = read(REPO / "data/bookmarks.json")
+    if not token or not (REPO / "data/bookmarks.json").exists():
+        return False
+    new = build_reminders(bookmarks, token)
+    if new == (read(work / "data/reminders.json") or {"v": 1, "keys": []}):
+        return False
+    write(work / "data/reminders.json", new)
+    return True
+
+
 def cycle(work):
     """수집해서 올린다. 그 사이 원격이 바뀌어 올리기가 거절되면 False."""
     git("fetch", "-q", "origin", "main")
@@ -82,8 +97,11 @@ def cycle(work):
     key = lambda jobs: {i: j.get("deadline") for i, j in jobs.items()}
     changed = key(before) != key(after)
     send_data = changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
+    starred_changed = sync_reminders(work)
+    if starred_changed:
+        git("add", "data/reminders.json", cwd=work)
     idle = not 7 <= dt.datetime.now().hour < 23  # 밤에는 Actions 예약 실행에 맡긴다
-    if not send_data and (idle or commit_age("update radiographer jobs") < PING_AFTER_SEC):
+    if not send_data and not starred_changed and (idle or commit_age("update radiographer jobs") < PING_AFTER_SEC):
         log("변화 없음")
         return True
 

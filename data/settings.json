@@ -18,5 +18,12 @@
   "fail_alert_threshold": 3,
   "alert_on_failure": true,
   "alert_on_new_job": true,
-  "dashboard_url": ""
+  "alert_sound_tiers": [
+    "상급종합",
+    "2차대학"
+  ],
+  "digest_threshold": 4,
+  "local_scan_send_alerts": false,
+  "dashboard_url": "",
+  "theme": "system"
 }
