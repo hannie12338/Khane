@@ -461,6 +461,7 @@ def _scrape_corp_sites() -> List[Dict[str, Any]]:
         cache = {}
     out: List[Dict[str, Any]] = []
     today_iso = kst_today().isoformat()
+    ocr_left = 1  # 그림 판독은 한 번 실행에 1건만 (타직종 전체가 시간 제한에 걸리지 않게)
     for org, host in CORP_RECRUITER_SITES:
         try:
             resp = fetch(
@@ -492,6 +493,9 @@ def _scrape_corp_sites() -> List[Dict[str, Any]]:
                     found = bool(_RI_BODY_RE.search(text))
                     region_text = text
                     if not found and len(text) < 400:
+                        if ocr_left <= 0:
+                            continue  # 다음 실행에서 읽는다
+                        ocr_left -= 1
                         seen = ocr_images(image_urls(raw, url), max_images=3)
                         if not seen:
                             continue  # 지금 판독 못 함 → 다음 실행에서 다시
