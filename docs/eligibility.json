@@ -2383,11 +2383,12 @@
     "d41a76b7f93d160e": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
-      "auto": true,
+      "auto": false,
       "rv": 2,
       "time": "",
       "tv": 2,
-      "td": ""
+      "td": "",
+      "deadline": "2027-01-04"
     },
     "c8cf3572cd8d5d02": {
       "req": "공고 경력란: 경력무관",
