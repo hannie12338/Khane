@@ -133,10 +133,18 @@
   "license": "CC BY 4.0"
  },
  "서울대학교병원": {
-  "src": "http://www.snuh.org/upload/board/DF/3ab96c9afaf7456ea59fd0a316000e7b.jpg",
-  "page": "https://news.snuh.org/board/B003/view.do?bbs_no=7531&pageIndex=1&type=HOS",
+  "src": "https://www.snuh.org/upload/about/gallery/f3bfe1705b624f9bab1193f83cb819bf.jpg",
+  "page": "https://www.snuh.org/about/gallery.do",
   "credit": "서울대학교병원 홈페이지",
-  "license": "병원 공식 홈페이지"
+  "license": "병원 공식 홈페이지",
+  "alt": [
+   {
+    "src": "https://i.namu.wiki/i/QDdnomeJb9OiR2eToJw9K6zyI8PFxnjwDsXXAblwSr1LBeaFSOD0sP3F9dzSyOK0v4WMY58UKSAVnbj-s2jVvA.webp",
+    "page": "https://namu.wiki/w/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90",
+    "credit": "나무위키",
+    "license": "출처 링크 참조"
+   }
+  ]
  },
  "고려대학교 안암병원": {
   "src": "https://cdn.coenworks.com/Files/176/News/202606/3246_20260605203535715.jpg",
@@ -915,10 +923,18 @@
   "license": "보도사진"
  },
  "안동성소병원": {
-  "src": "https://newsimg.hankookilbo.com/big/2025/03/06/18c2f516-ce86-4af7-9ad0-17b8c372daf3.jpg",
-  "page": "https://www.hankookilbo.com/news/article/A2025030611120001642",
-  "credit": "한국일보",
-  "license": "보도사진"
+  "src": "https://i.namu.wiki/i/aic9y4MUyujXI5Yf-B_GNHmU7kL7SNEPFSDjLSQphMg204Rxs--o5RLBuotdPwolPEcmDADHtd7piU5yPO6yRw.webp",
+  "page": "https://namu.wiki/w/%EC%95%88%EB%8F%99%EC%84%B1%EC%86%8C%EB%B3%91%EC%9B%90",
+  "credit": "나무위키",
+  "license": "출처 링크 참조",
+  "alt": [
+   {
+    "src": "https://cdn.datanet.co.kr/news/photo/202612/300817_200793_2228.png",
+    "page": "https://www.datanet.co.kr/news/articleView.html?idxno=300817",
+    "credit": "데이터넷",
+    "license": "보도사진"
+   }
+  ]
  },
  "동강병원": {
   "src": "https://www.15774129.go.kr/BCUser/facilitypic/1706250050457.jpg",
@@ -930,6 +946,24 @@
   "src": "https://kr.object.ncloudstorage.com/common-samgo/funeral-images/597/dae1b056-d972-4903-b426-c728368252fb.webp",
   "page": "https://samgolife.co.kr/funeral/597",
   "credit": "삼고라이프",
+  "license": "보도사진"
+ },
+ "시화병원": {
+  "src": "https://static.wixstatic.com/media/ec0587_b4c9f86fbe974b33acf36577cd4d6438~mv2.jpg/v1/fill/w_1600,h_1000,al_c,q_90/photo.jpg",
+  "page": "https://www.hyunshin.com/projects-1/%EC%8B%9C%ED%9D%A5-%EC%8B%9C%ED%99%94%EB%B3%91%EC%9B%90-%EC%8B%A0%EC%B6%95-",
+  "credit": "hyunshin.com",
+  "license": "설계사 홈페이지"
+ },
+ "목포한국병원": {
+  "src": "https://i.namu.wiki/i/bigh-YRdQPKo3osvRdbJuGr_ig27V90WQopqccgx_YcBlfmNe-F-un-avDJh0AjwebuUqqz6TEzCEQ-AJ1g_Pg.webp",
+  "page": "https://namu.wiki/w/%EB%AA%A9%ED%8F%AC%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90",
+  "credit": "나무위키",
+  "license": "출처 링크 참조"
+ },
+ "근로복지공단 대전병원": {
+  "src": "https://img.khan.co.kr/news/2017/02/15/2017021601001881900171031.jpg",
+  "page": "https://www.khan.co.kr/article/201702151631015",
+  "credit": "경향신문",
   "license": "보도사진"
  }
 }

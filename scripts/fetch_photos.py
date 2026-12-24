@@ -57,14 +57,20 @@ def main():
     for name, s in sources.items():
         if name not in intel["hospitals"]:
             failed.append(f"{name}: 병원 이름 없음"); continue
-        key = s["src"] + (json.dumps(s["crop"]) if s.get("crop") else "") + (f"b{s['bright']}" if s.get("bright") else "")
-        dest = OUT / (hashlib.sha1(key.encode()).hexdigest()[:12] + ".webp")
-        try:
-            if not dest.exists():
-                to_webp(download(s["src"], s["page"]), dest, s.get("crop"), s.get("bright"))
-                time.sleep(1)
-        except Exception as e:
-            failed.append(f"{name}: {e}"); continue
+        err = None
+        for c in [s] + [{**s, **x} for x in s.get("alt", [])]:  # 첫 주소가 안 받아지면 alt 를 차례로
+            key = c["src"] + (json.dumps(c["crop"]) if c.get("crop") else "") + (f"b{c['bright']}" if c.get("bright") else "")
+            dest = OUT / (hashlib.sha1(key.encode()).hexdigest()[:12] + ".webp")
+            try:
+                if not dest.exists():
+                    to_webp(download(c["src"], c["page"]), dest, c.get("crop"), c.get("bright"))
+                    time.sleep(1)
+                s, err = c, None
+                break
+            except Exception as e:
+                err = e
+        if err:
+            failed.append(f"{name}: {err}"); continue
         used.add(dest.name)
         intel["hospitals"][name]["photo"] = {"url": f"photos/{dest.name}", "page": s["page"],
                                              "credit": s["credit"], "license": s["license"],
