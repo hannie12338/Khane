@@ -313,6 +313,11 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
     """Generic HTML <tr>/<li> notice-board scraper."""
     resp = fetch(portal["list_url"])
     body = resp.text
+    for extra_url in portal.get("more_pages") or []:  # 접수 중인 공고가 뒤 페이지로 밀리는 게시판
+        try:
+            body += fetch(extra_url).text
+        except Exception as e:
+            print(f"[more_pages] {portal.get('id')}: {e}")
     if portal.get("strict"):
         # 긴 class·아이콘 때문에 행이 길이 제한에 걸리지 않게 정리
         body = re.sub(r"<svg\b.*?</svg>", "", body, flags=re.S | re.I)
@@ -361,11 +366,16 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
         if re.match(r"^(채용공고|인재채용|채용안내|채용정보|입사지원|공지사항|지원서작성)$", title):
             continue
 
+        note = ""
+        if not deadline and re.search(r"~\s*채용\s*시", text):
+            deadline, note = "2099-12-31", "채용시 마감"
+
         seen_titles.add(title)
         jobs.append(
             RawJob(
                 title=title,
                 url=href,
+                note=note,
                 start=start,
                 deadline=deadline,
                 closed=_is_closed_text(text),

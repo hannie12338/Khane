@@ -904,6 +904,9 @@ def _run_scan_locked(
 
         raw_items, err, elapsed = results[pid]
         prev_h = portal_health.get(pid, {"consecutive_failures": 0, "alerted": False, "last_ok": ""})
+        # 국내 전용 병원은 해외 서버에 오류 대신 빈 목록을 주기도 한다. 그대로 믿으면 맥에서 올린 공고가 지워진다
+        if not err and not raw_items and is_github_actions and portal.get("geo_restricted_kr"):
+            err = "시간 초과: 해외 IP에서 빈 목록"
 
         if err:
             # Self-healing overseas firewall handler on GitHub Actions (US runner IP):
@@ -936,7 +939,8 @@ def _run_scan_locked(
                                 continue
                             dl = str(pj.get("deadline") or "")
                             lf = days_left(dl)
-                            if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff:
+                            mac_checked = str(kr_ok.get(pid, ""))[:10] >= (kst_today() - dt.timedelta(days=2)).isoformat()
+                            if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff and not mac_checked:
                                 continue
                             if lf is None or lf >= 0:
                                 cj = dict(pj)
@@ -1065,7 +1069,11 @@ def _run_scan_locked(
             candidates.append(job_obj)
 
     # Phase 2: Enrich missing deadlines (always for hospitals) & clinic/general salaries (only on deep daily runs)
-    need_dl = [j for j in candidates if not j["closed"] and j["tier"] != "의원·로컬" and not j["deadline"] and j.get("url")]
+    need_dl = [
+        j for j in candidates
+        if not j["closed"] and j["tier"] != "의원·로컬" and not j["deadline"]
+        and j.get("url") and j["url"] != j.get("site")  # 목록 주소는 상세가 아니라서 남의 '마감'을 읽는다
+    ]
     need_sal: List[Dict[str, Any]] = []
     if do_deep:
         _PRIORITY_ENRICH_REGIONS = {"대구", "부산", "대전", "울산", "광주", "충북", "전북", "강원"}

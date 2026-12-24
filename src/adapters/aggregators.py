@@ -743,7 +743,7 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
     seen_ids = set()
 
     if api_key:
-        starts = (0, 1) if deep else (0,)
+        starts = range(12) if deep else (0,)
         for st_idx in starts:
             url = (
                 "https://oapi.saramin.co.kr/job-search?access-key="
@@ -753,7 +753,10 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
             )
             resp = fetch(url, headers={"Accept": "application/json"}, timeout=14, retries=1)
             data = json.loads(resp.text)
-            for it in (data.get("jobs", {}).get("job") or []):
+            page_items = data.get("jobs", {}).get("job") or []
+            if not page_items:
+                break
+            for it in page_items:
                 jid = str(it.get("id") or "")
                 if not jid or jid in seen_ids:
                     continue
@@ -796,9 +799,9 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
     # Fallback: zero-key public HTML search (works on KR IPs; geo_restricted_kr protects GHA)
     # In deep mode, job_cd=468 with recruitPageCount=100 pulls up to 100 radiographer jobs per page!
     if deep:
-        urls = [
-            "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&job_cd=468&recruitPage=1&recruitSort=reg_dt&recruitPageCount=100",
-            "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&job_cd=468&recruitPage=2&recruitSort=reg_dt&recruitPageCount=100",
+        # 직종코드(468) 검색은 1천 건 가까이라 끝까지 읽는다. 오래전에 올라와 아직 접수 중인 공고가 뒤쪽에 있다
+        coded = "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&job_cd=468&recruitSort=reg_dt&recruitPageCount=100&recruitPage="
+        urls = [coded + str(n) for n in range(1, 13)] + [
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%9D%98%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%8C%80%EA%B5%AC+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
@@ -1208,7 +1211,7 @@ def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool, s
             return dl, None, False, sal_lbl, sal_est
 
     m_range = re.search(
-        r"(?:접수기간|모집기간|지원기간)\s*[:：]?.{0,40}?(20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}).{0,25}?~\s*(20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2})",
+        r"(?:접수기간|모집기간|지원기간|공고기간)\s*[:：]?.{0,40}?(20\d{2}[.\-/]\s*\d{1,2}[.\-/]\s*\d{1,2}).{0,25}?~\s*(20\d{2}[.\-/]\s*\d{1,2}[.\-/]\s*\d{1,2})",
         clean,
     )
     if m_range:

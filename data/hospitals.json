@@ -331,7 +331,8 @@
           "region": "전남",
           "place": "전남 화순군",
           "match": [
-            "화순"
+            "화순",
+            "화순전남대학교병원"
           ]
         }
       ]
@@ -839,6 +840,7 @@
     },
     {
       "id": "dkuh",
+      "geo_restricted_kr": true,
       "adapter": "generic_html",
       "list_url": "https://www.dkuh.co.kr/board5/bbs/board?bo_table=01_03_05",
       "site_url": "https://www.dkuh.co.kr/board5/bbs/board?bo_table=01_03_05",
@@ -948,6 +950,7 @@
     },
     {
       "id": "damc",
+      "more_pages": ["https://www.damc.or.kr/05/03_2017.php?p=2"],
       "adapter": "generic_html",
       "geo_restricted_kr": true,
       "list_url": "https://www.damc.or.kr/05/03_2017.php",
@@ -1877,6 +1880,7 @@
     },
     {
       "id": "andong",
+      "more_pages": ["https://www.andonghospital.co.kr/job/list.do?page=2&", "https://www.andonghospital.co.kr/job/list.do?page=3&"],
       "adapter": "generic_html",
       "list_url": "https://www.andonghospital.co.kr/job/list.do",
       "site_url": "https://www.andonghospital.co.kr/job/list.do",

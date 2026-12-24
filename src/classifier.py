@@ -151,7 +151,7 @@ def extract_date_range(text: str) -> Tuple[Optional[str], Optional[str]]:
     """Extract (start_date, deadline_date) from text, preferring explicit `date1 ~ date2` ranges."""
     if not text:
         return None, None
-    date_pat = r"(?:(20\d{2})|(?<!\d)(2[4-9]|3\d))\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)"
+    date_pat = r"(?:(20\d{2})|(?<!\d)(2[4-9]|3\d))\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)(?!\s*차(?![가-힣]))"  # "12월 5차" 는 날짜가 아니다
     # Prefer explicit start ~ end range (avoids grabbing 등록일 as deadline when 3 dates appear)
     range_m = re.search(date_pat + r"[^~\n]{0,28}~\s*" + date_pat, text)
     if range_m:
