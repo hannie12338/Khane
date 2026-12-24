@@ -133,16 +133,16 @@
   "license": "CC BY 4.0"
  },
  "서울대학교병원": {
-  "src": "https://www.snuh.org/upload/about/gallery/f3bfe1705b624f9bab1193f83cb819bf.jpg",
-  "page": "https://www.snuh.org/about/gallery.do",
-  "credit": "서울대학교병원 홈페이지",
-  "license": "병원 공식 홈페이지",
+  "src": "https://webzine.medicine.snu.ac.kr/201801/img/menu6-1.jpg",
+  "page": "https://webzine.medicine.snu.ac.kr/201801/menu6.php",
+  "credit": "서울의대 웹진",
+  "license": "출처 링크 참조",
   "alt": [
    {
-    "src": "https://i.namu.wiki/i/QDdnomeJb9OiR2eToJw9K6zyI8PFxnjwDsXXAblwSr1LBeaFSOD0sP3F9dzSyOK0v4WMY58UKSAVnbj-s2jVvA.webp",
-    "page": "https://namu.wiki/w/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90",
-    "credit": "나무위키",
-    "license": "출처 링크 참조"
+    "src": "https://img.seoul.co.kr/img/upload/2024/06/17/SSC_20240617143605_O2.jpg",
+    "page": "https://m.go.seoul.co.kr/news/society/2024/06/24/20240624500074?cp=en",
+    "credit": "서울신문",
+    "license": "보도사진"
    }
   ]
  },
@@ -923,18 +923,10 @@
   "license": "보도사진"
  },
  "안동성소병원": {
-  "src": "https://i.namu.wiki/i/aic9y4MUyujXI5Yf-B_GNHmU7kL7SNEPFSDjLSQphMg204Rxs--o5RLBuotdPwolPEcmDADHtd7piU5yPO6yRw.webp",
-  "page": "https://namu.wiki/w/%EC%95%88%EB%8F%99%EC%84%B1%EC%86%8C%EB%B3%91%EC%9B%90",
-  "credit": "나무위키",
-  "license": "출처 링크 참조",
-  "alt": [
-   {
-    "src": "https://cdn.datanet.co.kr/news/photo/202612/300817_200793_2228.png",
-    "page": "https://www.datanet.co.kr/news/articleView.html?idxno=300817",
-    "credit": "데이터넷",
-    "license": "보도사진"
-   }
-  ]
+  "src": "https://cdn.datanet.co.kr/news/photo/202612/300817_200793_2228.png",
+  "page": "https://www.datanet.co.kr/news/articleView.html?idxno=300817",
+  "credit": "데이터넷",
+  "license": "보도사진"
  },
  "동강병원": {
   "src": "https://www.15774129.go.kr/BCUser/facilitypic/1706250050457.jpg",
@@ -955,10 +947,18 @@
   "license": "설계사 홈페이지"
  },
  "목포한국병원": {
-  "src": "https://i.namu.wiki/i/bigh-YRdQPKo3osvRdbJuGr_ig27V90WQopqccgx_YcBlfmNe-F-un-avDJh0AjwebuUqqz6TEzCEQ-AJ1g_Pg.webp",
-  "page": "https://namu.wiki/w/%EB%AA%A9%ED%8F%AC%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90",
-  "credit": "나무위키",
-  "license": "출처 링크 참조"
+  "src": "https://www.15774129.go.kr/BCUser/facilitypic/1000000852/1564466734499.jpg",
+  "page": "https://www.goifuneral.co.kr/parlor/814/",
+  "credit": "e하늘 장사정보시스템",
+  "license": "출처 링크 참조",
+  "alt": [
+   {
+    "src": "https://cdn.docdocdoc.co.kr/news/photo/202604/3038302_3041660_2842.jpg",
+    "page": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3038302",
+    "credit": "청년의사",
+    "license": "보도사진"
+   }
+  ]
  },
  "근로복지공단 대전병원": {
   "src": "https://img.khan.co.kr/news/2017/02/15/2017021601001881900171031.jpg",
