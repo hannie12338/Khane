@@ -4993,7 +4993,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   const f = window[n];
   if (typeof f !== "function") return;
   window[n] = function(){ const t = performance.now(); const r = f.apply(this, arguments);
-    const ms = Math.round(performance.now() - t); PERF.log.push(n + " " + ms + "ms"); if (PERF.ready) toast(n.replace("render","") + " " + ms + "ms"); return r; };
+    const ms = Math.round(performance.now() - t); PERF.log.push(n + " " + ms + "ms"); if (PERF.ready) document.title = "⏱ " + n.replace("render","") + " " + ms + "ms"; return r; };
 });
 (async function boot(){
   writeSimForm(loadSimProfile());
@@ -5015,7 +5015,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   }
   try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
-  if (PERF){ PERF.ready = true; toast("첫 화면 " + Math.round(performance.now()) + "ms · " + PERF.log.join(", ")); }
+  if (PERF){ PERF.ready = true; document.title = "⏱ 첫 화면 " + Math.round(performance.now()) + "ms · " + PERF.log.join(", "); }
   updateSyncIndicator();
   if (loadSyncConfig()) syncPullAndMerge(true, true);
   document.addEventListener("visibilitychange", () => {
