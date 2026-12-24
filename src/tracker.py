@@ -39,6 +39,7 @@ from src.classifier import (
     days_left,
     extract_job_specs,
     is_radiographer_job,
+    is_result_notice,
     kst_now_str,
     kst_today,
     make_job_id,
@@ -1136,6 +1137,8 @@ def _run_scan_locked(
     direct_cores: set = set()  # (병원, 괄호 뺀 제목 핵심, 마감일)
     today_iso = kst_today().isoformat()
     sound_tiers_cfg = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
+
+    candidates = [j for j in candidates if not is_result_notice(j["field"])]  # 이어받은 예전 항목 포함
 
     # 그림 공고처럼 자동으로 못 읽는 마감일은 eligibility.json 의 손 입력 항목(auto=false)을 쓴다
     manual = load_json(DOCS_JOBS_PATH.parent / "eligibility.json", {}).get("jobs") or {}

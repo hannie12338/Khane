@@ -2117,7 +2117,9 @@ function isExperiencedOnly(j){
 function empKind(j){
   const o = ELIG[j.id] && ELIG[j.id].emp; // 원문에서 확인한 고용형태가 있으면 우선
   if (o) return [o, o === "정규직" ? "full" : o === "계약직" ? "mid" : "low"];
-  if ((j.sub || "").includes("대체") || j.type === "대체" || /휴직\s*대체|육아\s*휴직|대체\s*(?:인력|근로)/.test(j.field || "")) return ["휴직대체","low"];
+  const info = (ELIG[j.id] && ELIG[j.id].info) || ""; // 통합 공고의 방사선사 칸 설명
+  if ((j.sub || "").includes("대체") || j.type === "대체" || /휴직\s*대체|육아\s*휴직|대체\s*(?:인력|근로)/.test(j.field || "")
+      || (/휴직\s*대체/.test(info) && !/정규직|무기/.test(info))) return ["휴직대체","low"];
   if (j.type === "정규직") return ["정규직","full"];
   if (isConvertJob(j)) return ["정규직전환","full"];
   if (j.type === "계약직" || j.type === "기간제") return ["계약직","mid"];
@@ -2215,7 +2217,7 @@ function cleanDocTitles(){
     (list || []).forEach(j => { j.field = cleanTitle(j.field); }));
 }
 function sourceRank(j){ const n = j.note || ""; return ["잡코리아 수집","인크루트 수집","사람인 수집","메디잡 수집","고용24 수집","널스잡 수집"].some(k => n.includes(k)) ? 1 : 0; }
-function typeGroup(j){ if ((j.sub||"").includes("대체")) return "대체"; if (j.type === "정규직") return "정규직"; return "계약직"; }
+function typeGroup(j){ if ((j.sub||"").includes("대체") || (empKind(j) || [])[0] === "휴직대체") return "대체"; if (j.type === "정규직") return "정규직"; return "계약직"; }
 function stageClass(st){
   if (st === "지원예정" || st === "관심") return "s-plan";
   if (st === "지원완료") return "s-applied";

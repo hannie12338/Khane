@@ -33,10 +33,21 @@ BODY_CONFIRMED = "본문확인:방사선사"
 _VOLATILE_QUERY_KEYS = frozenset({"cpage", "page", "pageno", "pageindex", "innlist", "listno", "logpath", "oem_code", "stext"})
 
 
+# 모집이 아닌 안내 글(합격자 발표, 전형 결과, 면접 일정 등)
+RESULT_NOTICE_RE = re.compile(
+    r"합격\s*(?:자)?\s*(?:발표|공고|안내|명단|공지)|전형\s*(?:결과|합격)|결과\s*(?:발표|공고|안내)|후보자\s*등록"
+    r"|(?:면접|필기)\s*(?:시험|전형)?\s*(?:일정|장소|시간|대상자)\s*(?:안내|공고|공지|발표)"
+)
+
+
+def is_result_notice(title: str) -> bool:
+    return bool(RESULT_NOTICE_RE.search(title or ""))
+
+
 def is_radiographer_job(title: str, extra_text: str = "") -> bool:
     """Return True if the posting is for a radiographer (방사선사)."""
     t = f"{title} {extra_text}".strip()
-    if not t:
+    if not t or is_result_notice(title):
         return False
     if BODY_CONFIRMED in extra_text or DIRECT_ROLE_RE.search(title):
         return True

@@ -68,9 +68,11 @@ def image_urls(raw: str, base: str) -> List[str]:
     out: List[str] = []
     for src in re.findall(r'<img[^>]+src=["\']([^"\']+)', body, re.I):
         url = urllib.parse.urljoin(base, htmllib.unescape(src))
-        if url.startswith("http") and not re.search(r"logo|icon|btn|banner|\.svg|\.gif", url, re.I) and url not in out:
+        if url.startswith("http") and url not in out and not re.search(
+                r"logo|icon|btn|banner|\.svg|\.gif|/skin/|/common/|/builder/|youtube\.com", url, re.I):
             out.append(url)
-    return out
+    # 게시글에 올린 그림을 먼저 읽는다(홈페이지 장식이 앞에 많으면 본문 그림까지 못 간다)
+    return sorted(out, key=lambda u: not re.search(r"upload|userfile|editor|attach|namo|dext|board|bbs", u, re.I))
 
 
 def vision_ocr_binary() -> str:
