@@ -552,7 +552,7 @@
       "desc": "경남 창원시의 상급종합병원(731병상). CT 6대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam STx. 최근: 2026년 연면적 약 7,000평 규모 신축 '미래관(가칭)' 건립 착수(2030년 준공 목표) 및 본관 암센터·별관 응급필수의료 기능별 전면 구조전환 선언."
     },
     "이대목동병원": {
-      "tier": "상급종합",
+      "tier": "2차대학",
       "region": "서울",
       "place": "서울 양천구",
       "beds": 667,
@@ -716,7 +716,7 @@
         "thumb": "UklGRpIAAABXRUJQVlA4IIYAAADwBACdASoYABIAPu1wsFKppiSiqAgBMB2JZwDLaBE8vGCOjHRwfAuQSa6IiN/J9YAA/OLp+HkONb1SksMym7p+9VVtcI6Susoidv3vfP+6v3sZMHPNj+rZKElqc02GRbDqjNSixCrD2RFjrR89IDM18Ozatvxu4bblFbBxGmSTNGCHaAAAAA==",
         "pos": "center top"
       },
-      "desc": "서울 양천구의 상급종합병원(667병상). 이화여대의료원 산하. CT 5대 · MRI 4대 · 방사선치료기 2대 · 핵의학 장비 4대 · 혈관조영 4대. 방사선치료: 아큐레이 TomoTherapy HD, 배리안 Trilogy. 최근: 2025년 이대여성암병원·이대비뇨기병원·이대혈액암병원(CAR-T 세포치료센터) 3대 특성화 전문병원 중심 중증·고난도 진료체계 안착."
+      "desc": "서울 양천구의 대학병원(667병상). 이화여대의료원 산하. CT 5대 · MRI 4대 · 방사선치료기 2대 · 핵의학 장비 4대 · 혈관조영 4대. 방사선치료: 아큐레이 TomoTherapy HD, 배리안 Trilogy. 최근: 2025년 이대여성암병원·이대비뇨기병원·이대혈액암병원(CAR-T 세포치료센터) 3대 특성화 전문병원 중심 중증·고난도 진료체계 안착."
     },
     "한양대학교병원": {
       "tier": "상급종합",
@@ -1016,7 +1016,7 @@
       "desc": "서울 광진구의 상급종합병원(785병상). CT 5대 · MRI 5대 · 방사선치료기 2대 · 핵의학 장비 5대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife C. 최근: 2026년 '디지털 혁신, AI로 미래를 여는 해' 선언 및 야간 응급실 뇌출혈 탐지 AI·폐쇄형 의료 AI 플랫폼·스마트병상 모니터링 고도화."
     },
     "가톨릭대학교 의정부성모병원": {
-      "tier": "2차대학",
+      "tier": "상급종합",
       "region": "경기",
       "place": "경기 의정부시",
       "beds": 707,
@@ -1169,24 +1169,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYAAoAPu1iqU2ppaOiMAgBMB2JZACdAB07M+1AUAF7WRJiAAD+4KtBs+/xlkwwgsqz+/w5/c01QncTafuJCgryitWxjt7lk2ZbxJedQCrxNjvsi7nHn1GjLS21qg2Iuji4Dgs6F6Uk/mgycfcGonsHHPI5BT/Z/zfgyb7+S1hAAA=="
       },
-      "desc": "경기 의정부시의 대학병원(707병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX. 최근: 2026년 의료진 업무 부담 경감 및 환자 중심 케어 강화를 위한 AI 업무 혁신 시스템 본격 도입.",
-      "public_stats": {
-        "rows": [
-          [
-            "영상의학팀 전체 (직종 미표기)",
-            "65명 + 임시직 28명"
-          ],
-          [
-            "방사선사 · 핵의학팀",
-            "5명"
-          ],
-          [
-            "방사선사 · 방사선종양학팀",
-            "4명"
-          ]
-        ],
-        "src": "의정부성모병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 영상의학팀은 직종 표기가 대부분 없어 팀 명단 수"
-      }
+      "desc": "경기 의정부시의 상급종합병원(707병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX. 최근: 2026년 의료진 업무 부담 경감 및 환자 중심 케어 강화를 위한 AI 업무 혁신 시스템 본격 도입."
     },
     "명지병원": {
       "tier": "일반종합",
@@ -1527,28 +1510,7 @@
         "license": "Public domain",
         "thumb": "UklGRrAAAABXRUJQVlA4IKQAAAAwBQCdASoYABIAPu1oqU+ppaOiKA1RMB2JYwCxH4CBWmuSiIWensEtY0t+yObgAqCQYAD+Fhuj6kpJWlB6YuLu9kpzJEETWMUosZvtjkdlmgHxqHY7etuvBeeABcu/LN6UjpbSAOq+QSmstWTLC+U79tF9rWaCAVleNKHSd9MLqG2z8jf2ZKWRYexjM2561qrhQnQZ7jnmuDz8SSrW4smUAAAAAA=="
       },
-      "desc": "부산 서구의 상급종합병원(1,051병상). 지역 거점 국립대병원 계열. CT 11대 · MRI 6대 · 방사선치료기 6대 · 핵의학 장비 5대 · 혈관조영 11대. 방사선치료: 엘렉타 Versa HD, 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife Esprit. 최근: 2026년 권역외상센터 평가 8년 연속 최고 A등급·보건복지부 의료질평가 최상위 '1-가' 획득 및 생성형 AI 흉부 X-ray 소견서 솔루션 도입.",
-      "pay": {
-        "text": "약 4,841만원 (2026 예산) · 2025 결산 4,500만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,712만원"
-          ],
-          [
-            "평균 근속",
-            "9.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "879명 · 2024년 550명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "부산 서구의 상급종합병원(1,051병상). 지역 거점 국립대병원 계열. CT 11대 · MRI 6대 · 방사선치료기 6대 · 핵의학 장비 5대 · 혈관조영 11대. 방사선치료: 엘렉타 Versa HD, 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife Esprit. 최근: 2026년 권역외상센터 평가 8년 연속 최고 A등급·보건복지부 의료질평가 최상위 '1-가' 획득 및 생성형 AI 흉부 X-ray 소견서 솔루션 도입."
     },
     "국립중앙의료원": {
       "tier": "공공·의료원",
@@ -1682,28 +1644,7 @@
         "license": "CC BY-SA 3.0",
         "thumb": "UklGRoYAAABXRUJQVlA4IHoAAACwBACdASoYABIAPu1or1AppaSiqAqpMB2JQAAFO65GGtAQe05dNyeXamGm9fCAAP7IpaQHLY1hA4z0i4R/AyVsRJA38TLVjiTY/vhgbKCqZ344t3AsaygZdUMV/DpqYmCw+rN1j+tveEGATGlo8+MAmxV9+CsnUAAAAA=="
       },
-      "desc": "서울 중구의 공공병원(499병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 3대. 방사선치료: 엘렉타 Synergy Platform. 최근: 2026년 제3차 공공보건의료 기본계획에 따라 국가 필수의료 컨트롤타워로 격상 및 '(가칭)공공보건의료개발원' 확대 개편 추진.",
-      "pay": {
-        "text": "약 3,867만원 (2026 예산) · 2025 결산 3,751만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,865만원"
-          ],
-          [
-            "평균 근속",
-            "7.4년"
-          ],
-          [
-            "신규채용 (2025)",
-            "364명 · 2024년 87명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "서울 중구의 공공병원(499병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 3대. 방사선치료: 엘렉타 Synergy Platform. 최근: 2026년 제3차 공공보건의료 기본계획에 따라 국가 필수의료 컨트롤타워로 격상 및 '(가칭)공공보건의료개발원' 확대 개편 추진."
     },
     "영남대학교병원": {
       "tier": "상급종합",
@@ -2199,27 +2140,10 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqIAAABXRUJQVlA4IJYAAADwBACdASoYABIAPu1sq1EppaOiqAqpMB2JZACdM2QBUWSRvI4hKUE9RBkW0M4kQQAA09MJ2qkmDfhCUMvzjW218o22LV3zzKr3NeN++cC9Yj1wH+PQEOyvs6pxIIKvo+y826FSMYbFrIrJUzNquz+NIIUqn4k6fnaS2MtYS0/m61aUhNX0gKOf85W70ElRtEHc8FMAAAA="
       },
-      "desc": "경남 창원시의 대학병원(682병상). CT 4대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 TrueBeam STx.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "6,912만원"
-          ],
-          [
-            "평균 근속",
-            "10.2년"
-          ],
-          [
-            "신규채용 (2025)",
-            "319명 · 2024년 207명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 경상국립대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "경남 창원시의 대학병원(682병상). CT 4대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 TrueBeam STx."
     },
     "강릉아산병원": {
-      "tier": "상급종합",
+      "tier": "2차대학",
       "region": "강원",
       "place": "강원 강릉시",
       "beds": 710,
@@ -2383,7 +2307,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRr4AAABXRUJQVlA4ILIAAADwBACdASoYABQAPu1sqlEppaOiqAqpMB2JbAC1CTNBg4hS9ZtVQ13sD8wWiBzdZAAA/lFEXgWy/3bhd4hgWJv5xTzel+vE8yY63RKnMzUa6rrvxRv+H3dl9Zwa2ISSb2u+VdgV/d2byi2XcPD5MugKpozGIuP9E1qBsQAsEjPmjJbuOBa2HoqRd9mq60l0OdKaqd1mVl0u2UzBAh1u6SKY52O4P9TumBHyzN04WhuoAAAA"
       },
-      "desc": "강원 강릉시의 상급종합병원(710병상). 아산사회복지재단 병원. CT 6대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam, 배리안 TrueBeam STx. 최근: 2026년 웨어러블 기반 AI 스마트 케어 병동 164병상 확대 운영 및 AI 적용 차세대 디지털 혈관조영장비 도입."
+      "desc": "강원 강릉시의 대학병원(710병상). 아산사회복지재단 병원. CT 6대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam, 배리안 TrueBeam STx. 최근: 2026년 웨어러블 기반 AI 스마트 케어 병동 164병상 확대 운영 및 AI 적용 차세대 디지털 혈관조영장비 도입."
     },
     "가천대 길병원": {
       "tier": "상급종합",
@@ -3107,16 +3031,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAAWj32hEAiDncAAP6O0akHcRfZZh2vIp5KElpOt0vTofkrXv0iH9x+2skWGcy5ykusmtemE84g+pzEne2cD64HeqM+jFylCbVDrC3UjNTpct+H00AA"
       },
-      "desc": "서울 은평구의 대학병원(808병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 5대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 전신마취 수술 전 환자평가 AI·다제약물 검토(PolyCheck) 등 EMR 실시간 연동 진료 지원 체계 구축.",
-      "public_stats": {
-        "rows": [
-          [
-            "영상의학팀 전체 (직종 미표기)",
-            "93명 (휴직 4명 포함)"
-          ]
-        ],
-        "src": "은평성모병원 2024 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 직종 표기가 없어 팀 명단 수"
-      }
+      "desc": "서울 은평구의 대학병원(808병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 5대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 전신마취 수술 전 환자평가 AI·다제약물 검토(PolyCheck) 등 EMR 실시간 연동 진료 지원 체계 구축."
     },
     "충북대학교병원": {
       "tier": "상급종합",
@@ -3284,28 +3199,7 @@
         "license": "CC BY-SA 3.0",
         "thumb": "UklGRpwAAABXRUJQVlA4IJAAAABQBQCdASoYABIAPu1mqk8ppaOiKA1RMB2JZQCxH4CBp8Oy0TRK3rIQzPdDCumfJMDITAAA/pYXGryWoCEcm2tHm1amz2AKIcjGC7PNGfBvCT+MZPyyRfMs8Jw8C8TuuWbAU1GmqZolK10fGcI6f5U7dPqR5BY8yQE7tPGh4j/kgqi7ZgcwYHaEJFJEXNLQAAA="
       },
-      "desc": "충북 청주시의 상급종합병원(847병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 2대 · 혈관조영 7대. 방사선치료: 엘렉타 Leksell Gamma Knife Icon, 지멘스 Oncor Expression, 엘렉타 Versa HD. 최근: 2026년 개원 35주년 AX(인공지능 전환) 로드맵 발표 및 보건복지부 AI 진료시스템 지원사업(11억 원) 수주로 패혈증 예측·영상판독·음성 EMR 도입.",
-      "pay": {
-        "text": "약 4,301만원 (2026 예산) · 2025 결산 4,090만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,033만원"
-          ],
-          [
-            "평균 근속",
-            "10.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "273명 · 2024년 115명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "충북 청주시의 상급종합병원(847병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 2대 · 혈관조영 7대. 방사선치료: 엘렉타 Leksell Gamma Knife Icon, 지멘스 Oncor Expression, 엘렉타 Versa HD. 최근: 2026년 개원 35주년 AX(인공지능 전환) 로드맵 발표 및 보건복지부 AI 진료시스템 지원사업(11억 원) 수주로 패혈증 예측·영상판독·음성 EMR 도입."
     },
     "한림대학교성심병원": {
       "tier": "상급종합",
@@ -3473,7 +3367,7 @@
       "desc": "경기 안양시의 상급종합병원(811병상). 한림대학교의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 9대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Infinity. 최근: 2026년 과기정통부 'AI 휴머노이드 원천기술 고도화(K-문샷 프로젝트)' 의료기관 유일 컨소시엄 참여기관 선정 및 병동 현장 실증 착수."
     },
     "분당차병원": {
-      "tier": "2차대학",
+      "tier": "상급종합",
       "region": "경기",
       "place": "경기 성남시",
       "beds": 881,
@@ -3632,7 +3526,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpwAAABXRUJQVlA4IJAAAADQBQCdASoYABEAPu1qqU8ppiOiMBgIATAdiWYAuzNaQBq2AEeTfPIHi/SP+61TKSgZ52RtnaiYAMqxh6AXMvp4qbw5lxL6WZWp0wusx68JF5Hn8bthXuq8/UVrj9cLlbZpvxBhrkgvLdDu2bcRm4h4gUUoEhEWvyTT60hp2KTxDYA1FRvJLCDvBm2wWfjhQAA="
       },
-      "desc": "경기 성남시의 대학병원(881병상). 차의과학대학교 계열 병원. CT 6대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 배리안 Halcyon, Novalis. 최근: 2026년 보건복지부 의료 AI 보건의료인 직무교육사업 최우수 교육운영기관(장관상) 선정 및 'AI Hospital TF' 중심 원내 AX 가속화."
+      "desc": "경기 성남시의 상급종합병원(881병상). 차의과학대학교 계열 병원. CT 6대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 배리안 Halcyon, Novalis. 최근: 2026년 보건복지부 의료 AI 보건의료인 직무교육사업 최우수 교육운영기관(장관상) 선정 및 'AI Hospital TF' 중심 원내 AX 가속화."
     },
     "가톨릭대학교 인천성모병원": {
       "tier": "상급종합",
@@ -3971,36 +3865,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoYAAwAPu1kqU2ppaQiMAgBMB2JZACdMoRwABhfxKUXJvx3EBBQAAD+6pbHw7GgDQ1Jb17+ofWUqA6bw+Yj8qPgsdY9rlTBkA6or3PBkahOimlv83/EgEyDi/j35ha3K7ko51VvTkMaeRRI6ME67AAA"
       },
-      "desc": "경기 고양시의 공공병원(831병상). CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam. 최근: 2026년 공공보건의료계획 시행결과 4년 연속 최우수 기관 및 간호·간병통합서비스 성과평가 S등급(전국 3위) 선정.",
-      "pay": {
-        "text": "약 4,567만원 (2026 예산) · 2025 결산 4,423만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "방사선사 · 영상의학과",
-            "54명 + 팀장급 6명"
-          ],
-          [
-            "방사선사 · 방사선종양학과",
-            "3명"
-          ],
-          [
-            "직원 평균연봉 (2025)",
-            "8,231만원"
-          ],
-          [
-            "평균 근속",
-            "9.3년"
-          ],
-          [
-            "신규채용 (2025)",
-            "298명 · 2024년 186명"
-          ]
-        ],
-        "src": "일산병원 2023 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 이후 연보는 직종을 합쳐 적어 구분 불가 / 그 외: 알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "경기 고양시의 공공병원(831병상). CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam. 최근: 2026년 공공보건의료계획 시행결과 4년 연속 최우수 기관 및 간호·간병통합서비스 성과평가 S등급(전국 3위) 선정."
     },
     "울산대학교병원": {
       "tier": "상급종합",
@@ -4630,28 +4495,7 @@
         "license": "공공누리 1유형",
         "thumb": "UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwC7ACG6E/X2C+LCFW0VI8USAAD+1RRQZXsIk6J8cAzncXIU2WoXVpLXW7c+l5iRLqlduAslckehWDTkCgnfCq2oNrqvG9BrcA15Zh6YNnV2q9MfJUBSOGr9eLrIwlhtBdWA+ijSuBt/4JrThoqzB/X3l0WAAAA="
       },
-      "desc": "광주 동구의 상급종합병원(1,045병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 3대 · 핵의학 장비 4대 · 혈관조영 10대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 새병원 신축 방식을 '단일 통합동' 일괄 건립으로 재편(준공 2031년으로 5년 단축, 국고지원율 46.4% 상향·총사업비 9,629억 원).",
-      "pay": {
-        "text": "약 4,476만원 (2026 예산) · 2025 결산 4,288만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,911만원"
-          ],
-          [
-            "평균 근속",
-            "13.1년"
-          ],
-          [
-            "신규채용 (2025)",
-            "672명 · 2024년 228명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "광주 동구의 상급종합병원(1,045병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 3대 · 핵의학 장비 4대 · 혈관조영 10대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 새병원 신축 방식을 '단일 통합동' 일괄 건립으로 재편(준공 2031년으로 5년 단축, 국고지원율 46.4% 상향·총사업비 9,629억 원)."
     },
     "대구가톨릭대학교병원": {
       "tier": "상급종합",
@@ -5013,27 +4857,10 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdMoMYAEl+bhBzfA98CzAA/sUcIyvo9qTBDGa86J9JXeYsjVAc9CfZBifqPQZYnAo2JYEY7bHQrcHhLVAwqyyJ4LH0Gr5wzH+hL94LhEd2gJHpvxZbtpHYwdJ85lFwPfHvdvm0Xyuel28NlPbjDrwc6Lkp0UhEIAAA"
       },
-      "desc": "대구 북구의 상급종합병원(959병상). 지역 거점 국립대병원 계열. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 8대 · 혈관조영 8대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam, 배리안 Halcyon. 최근: 2026년 2029년 완공 목표 양성자치료센터 건립 추진 및 하버드 의대 공동 혈액 기반 암 진단 자동화 기술 개발(Nature Biomedical Engineering 표지 논문).",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,947만원"
-          ],
-          [
-            "평균 근속",
-            "10.3년"
-          ],
-          [
-            "신규채용 (2025)",
-            "622명 · 2024년 343명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 경북대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "대구 북구의 상급종합병원(959병상). 지역 거점 국립대병원 계열. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 8대 · 혈관조영 8대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam, 배리안 Halcyon. 최근: 2026년 2029년 완공 목표 양성자치료센터 건립 추진 및 하버드 의대 공동 혈액 기반 암 진단 자동화 기술 개발(Nature Biomedical Engineering 표지 논문)."
     },
     "순천향대학교 천안병원": {
-      "tier": "2차대학",
+      "tier": "상급종합",
       "region": "충남",
       "place": "충남 천안시",
       "beds": 1000,
@@ -5185,7 +5012,7 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdAB6VfcqyUkZ5HPIAAPyNpt3qleigcvUjYW1PKGkXGTd+pCm72N8tT8tqqafl6chq1Hs3O2bDvwqIHF62KEA5cMzFAvuaSB3uIh4YapdpDRQAAA=="
       },
-      "desc": "충남 천안시의 대학병원(1,000병상). 순천향대학교 부속 병원 중 하나. CT 7대 · MRI 4대 · 방사선치료기 4대 · 핵의학 장비 3대 · 혈관조영 7대. 방사선치료: 배리안 Halcyon, 배리안 TrueBeam, 엘렉타 Versa HD. 최근: 2026년 새병원 개원 1주년 맞아 전국 대학병원 최초 여성암 전용 방사선치료기 가동·다빈치Xi 로봇수술 400례 달성 및 상급종합병원 재진입 추진."
+      "desc": "충남 천안시의 상급종합병원(1,000병상). 순천향대학교 부속 병원 중 하나. CT 7대 · MRI 4대 · 방사선치료기 4대 · 핵의학 장비 3대 · 혈관조영 7대. 방사선치료: 배리안 Halcyon, 배리안 TrueBeam, 엘렉타 Versa HD. 최근: 2026년 새병원 개원 1주년 맞아 전국 대학병원 최초 여성암 전용 방사선치료기 가동·다빈치Xi 로봇수술 400례 달성 및 상급종합병원 재진입 추진."
     },
     "양산부산대학교병원": {
       "tier": "상급종합",
@@ -5375,24 +5202,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JQBUieABcfP73FXoC4F307qAAy0r7zm81g3Sc2zgX7ki+43yFPXx/SPL+V/6Yw1CKSAIH9rra9nTUMPcWYJ00kOXzptZHaZNz0XJF7ZbUKM3OKijLwGOsxj7trPwA"
       },
-      "desc": "경남 양산시의 상급종합병원(1,127병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 6대 · 혈관조영 9대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Infinity, 엘렉타 Leksell Gamma Knife Esprit. 최근: 2026년 부산대와 공동으로 국내 최초 피지컬 AI 기반 '휴머노이드 의료로봇 센터' 개소 및 뉴스위크 세계 최고 병원 부울경 2년 연속 1위.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,712만원"
-          ],
-          [
-            "평균 근속",
-            "9.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "879명 · 2024년 550명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 부산대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "경남 양산시의 상급종합병원(1,127병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 6대 · 혈관조영 9대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Infinity, 엘렉타 Leksell Gamma Knife Esprit. 최근: 2026년 부산대와 공동으로 국내 최초 피지컬 AI 기반 '휴머노이드 의료로봇 센터' 개소 및 뉴스위크 세계 최고 병원 부울경 2년 연속 1위."
     },
     "삼성서울병원": {
       "tier": "상급종합",
@@ -6020,20 +5830,7 @@
         "license": "CC BY 4.0",
         "thumb": "UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoYABEAPu1osFAppaSiqAqpMB2JYgCpJ0LBCvVlDHGMs9jHHDAA7oacwQNXZ/deHeEoG41QObmk3a0uZll3sEozs8FZHNn/5N8d0oT64FJsZUHsj9b7qdiMScCwVihV57/oBrUaHsArQ7dm1Z08P0oiU6Tb8/vst8NOKBqCZ1RXsDvpLYzXZAAA"
       },
-      "desc": "경기 부천시의 대학병원(662병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 4대 · 혈관조영 3대. 방사선치료: 배리안 Halcyon, 엘렉타 Infinity. 최근: 2026년 '메디컬 코리아 2026' 글로벌 헬스케어 유공 보건복지부 장관상 수상 및 실시간 모니터링(thynC) 등 스마트 간호 인프라 확대.",
-      "public_stats": {
-        "rows": [
-          [
-            "영상의학팀 전체 (직종 미표기)",
-            "58명"
-          ],
-          [
-            "방사선사 · 핵의학팀",
-            "6명"
-          ]
-        ],
-        "src": "부천성모병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 영상의학팀은 직종 표기가 없어 팀 명단 수(보조사원 제외)"
-      }
+      "desc": "경기 부천시의 대학병원(662병상). 가톨릭중앙의료원 계열. CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 4대 · 혈관조영 3대. 방사선치료: 배리안 Halcyon, 엘렉타 Infinity. 최근: 2026년 '메디컬 코리아 2026' 글로벌 헬스케어 유공 보건복지부 장관상 수상 및 실시간 모니터링(thynC) 등 스마트 간호 인프라 확대."
     },
     "아주대학교병원": {
       "tier": "상급종합",
@@ -6664,28 +6461,7 @@
         "license": "CC BY-SA 3.0",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoYABIAPu1mq06ppaOiKA1RMB2JZwDKABFBdYcT5UYZ+9HJOB/AzFAA/d0aKfhAt93BioLxeCOw62Pc3koK8BsXW5Fw39zJvqTysvN8j8/uqeNZhtcZUVXiVV9PHsajPolxzzfP8etNm97jk2Gs/RCO/N9qiG33C4jrAmAA"
       },
-      "desc": "서울 종로구의 상급종합병원(1,656병상). 서울대학교병원 계열. CT 18대 · MRI 13대 · 방사선치료기 8대 · 핵의학 장비 9대 · 혈관조영 17대. 방사선치료: 배리안 VitalBeam, 배리안 CLINAC iX, 배리안 Clinac 21Ex. 최근: 2026년 원내 소버린 의료 AI 플랫폼(SNUH.AI) 고도화 및 기장중입자치료센터(2027년 개원 목표) 구축 추진.",
-      "pay": {
-        "text": "약 5,524만원 (2026 예산) · 2025 결산 5,375만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "8,277만원"
-          ],
-          [
-            "평균 근속",
-            "11.1년"
-          ],
-          [
-            "신규채용 (2025)",
-            "1,355명 · 2024년 653명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "서울 종로구의 상급종합병원(1,656병상). 서울대학교병원 계열. CT 18대 · MRI 13대 · 방사선치료기 8대 · 핵의학 장비 9대 · 혈관조영 17대. 방사선치료: 배리안 VitalBeam, 배리안 CLINAC iX, 배리안 Clinac 21Ex. 최근: 2026년 원내 소버린 의료 AI 플랫폼(SNUH.AI) 고도화 및 기장중입자치료센터(2027년 개원 목표) 구축 추진."
     },
     "인하대학교병원": {
       "tier": "상급종합",
@@ -7707,20 +7483,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAAwAPu1kqk4ppaQiMAgBMB2JZgCdMoABCJrg742n0ACmqbbhEuFEOfZ6YvLIDRHRj7Ycx5htq/DH5UDD4UrNM806MLRJWXdRniHfMb1lEM2CuTCVG9eykE6/h+VxL5dpfnZzoAA="
       },
-      "desc": "서울 영등포구의 대학병원(440병상). 가톨릭중앙의료원 계열. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 림프종센터 중심 국내 최초 첨단재생의료 치료 본격 시행.",
-      "public_stats": {
-        "rows": [
-          [
-            "방사선사 · 영상의학팀",
-            "40명 (계약 8명 포함)"
-          ],
-          [
-            "방사선사 · 방사선종양학팀",
-            "3명"
-          ]
-        ],
-        "src": "여의도성모병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 간호사 제외"
-      }
+      "desc": "서울 영등포구의 대학병원(440병상). 가톨릭중앙의료원 계열. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 림프종센터 중심 국내 최초 첨단재생의료 치료 본격 시행."
     },
     "순천향대학교 서울병원": {
       "tier": "2차대학",
@@ -8156,28 +7919,7 @@
         "license": "CC0",
         "thumb": "UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZQCsAB5PtZgjkLKDwgAA/mfaJZpUIXwtq5Q8wVx3lvOXb+a85l6ViOXMMGgQznkXeFtyvufdAZhX6JTgiuDA3jn1XQ9o/j6hL7Rg7v0G7sw6jhjNY4rSRaBdaY9sgvemgAAA"
       },
-      "desc": "강원 춘천시의 대학병원(756병상). CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX.",
-      "pay": {
-        "text": "약 3,532만원 (2026 예산) · 2025 결산 3,413만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "6,633만원"
-          ],
-          [
-            "평균 근속",
-            "9.1년"
-          ],
-          [
-            "신규채용 (2025)",
-            "195명 · 2024년 114명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "강원 춘천시의 대학병원(756병상). CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX."
     },
     "전북대학교병원": {
       "tier": "상급종합",
@@ -8361,28 +8103,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAAYAPu1mqk4ppaOiMAgBMB2JQBOiP/wHjHOvqS/P5+M5QAD331A5bTYTYJg62v18C7yQWbJAGuQoZPfBVZ6qG6sA6XsN0yEUHx7LYQWX5IA7fmhPZEmblkUTusbpvwAAAA=="
       },
-      "desc": "전북 전주시의 상급종합병원(1,050병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife Esprit, 배리안 TrueBeam STx. 최근: 2026년 보건복지부 권역책임의료기관 AI 기반 진료시스템 지원사업 선정 및 현대자동차와 '피지컬 AI' 의료로봇 공동연구·실증 협약 체결.",
-      "pay": {
-        "text": "약 4,213만원 (2026 예산) · 2025 결산 4,008만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,729만원"
-          ],
-          [
-            "평균 근속",
-            "11.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "431명 · 2024년 197명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "전북 전주시의 상급종합병원(1,050병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife Esprit, 배리안 TrueBeam STx. 최근: 2026년 보건복지부 권역책임의료기관 AI 기반 진료시스템 지원사업 선정 및 현대자동차와 '피지컬 AI' 의료로봇 공동연구·실증 협약 체결."
     },
     "인제대학교 일산백병원": {
       "tier": "2차대학",
@@ -8715,28 +8436,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYAAwAPu1iqU2ppaOiMAgBMB2JZQCdACHM1/+fXGJjZ6+qAAD7I4McZOY+/d1do/kqmiLsURjcefJJXsNl2dpiPfp4v6dkQGvryFTwV16IorrsPQ5P3Gt/twF0T4zXl5vryRVTRRLGzFkJUjXQAA=="
       },
-      "desc": "대전 중구의 상급종합병원(1,186병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 5대 · 혈관조영 5대. 방사선치료: 배리안 Halcyon, 엘렉타 Leksell Gamma Knife Perfexion, 지멘스 ONCOR Impression Plus. 최근: 2026년 보건복지부 한국형 ARPA-H '헬스케어 Agentic AI' 공동연구기관 선정 및 국내 최초 병원 실외 자율주행 배송 로봇 실증 착수.",
-      "pay": {
-        "text": "약 4,572만원 (2026 예산) · 2025 결산 4,420만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,658만원"
-          ],
-          [
-            "평균 근속",
-            "9.2년"
-          ],
-          [
-            "신규채용 (2025)",
-            "623명 · 2024년 165명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "대전 중구의 상급종합병원(1,186병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 5대 · 혈관조영 5대. 방사선치료: 배리안 Halcyon, 엘렉타 Leksell Gamma Knife Perfexion, 지멘스 ONCOR Impression Plus. 최근: 2026년 보건복지부 한국형 ARPA-H '헬스케어 Agentic AI' 공동연구기관 선정 및 국내 최초 병원 실외 자율주행 배송 로봇 실증 착수."
     },
     "인천세종병원": {
       "tier": "일반종합",
@@ -8991,31 +8691,10 @@
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoYAAYAPu1Ct1apoqakGAEwHYlkALsygVYAA6rb9H85dUAA/sRq2L1hd9oM8cCOtWZu8f0qjqU7jkINRcSzZfWaBUwdHx2gzsvc85kD83TWqgZPsg23Uj3Byvebpd5+55ax7v38fO3OcmI+7PatgAAA",
         "pos": "80% center"
       },
-      "desc": "서울 노원구의 공공병원(483병상). CT 5대 · MRI 2대 · 방사선치료기 6대 · 핵의학 장비 9대 · 혈관조영 2대. 방사선치료: 배리안 CLINAC iX, 아큐레이 CyberKnife, 엘렉타 Infinity.",
-      "pay": {
-        "text": "약 4,723만원 (2026 예산) · 2025 결산 4,723만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "9,173만원"
-          ],
-          [
-            "평균 근속",
-            "15.2년"
-          ],
-          [
-            "신규채용 (2025)",
-            "92명 · 2024년 83명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 한국원자력의학원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "서울 노원구의 공공병원(483병상). CT 5대 · MRI 2대 · 방사선치료기 6대 · 핵의학 장비 9대 · 혈관조영 2대. 방사선치료: 배리안 CLINAC iX, 아큐레이 CyberKnife, 엘렉타 Infinity."
     },
     "인제대학교 해운대백병원": {
-      "tier": "2차대학",
+      "tier": "상급종합",
       "region": "부산",
       "place": "부산 해운대구",
       "beds": 872,
@@ -9185,10 +8864,10 @@
         "thumb": "UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoYABEAPu1qr1CppaQiqAqpMB2JYwC3uBEx8uvwWGdYbmuNTpnbtCtAAP6Rp2YASSUBSltn1GI/XQO/3ksBR9sOzqQ1tK2+pvSpPLiOwKJ3l+3YSSs4l47KGvr+QUqdwp4S/GlQYSpso8ONu5sPyzWLZQLKuCmmgaGaSWkQBkCtct1QUI9m64uEk3GZqGAA",
         "pos": "center top"
       },
-      "desc": "부산 해운대구의 대학병원(872병상). 인제대학교 백병원 계열. CT 7대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 5대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife Perfexion, 배리안 TrueBeam STx."
+      "desc": "부산 해운대구의 상급종합병원(872병상). 인제대학교 백병원 계열. CT 7대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 5대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife Perfexion, 배리안 TrueBeam STx."
     },
     "고신대학교복음병원": {
-      "tier": "상급종합",
+      "tier": "2차대학",
       "region": "부산",
       "place": "부산 서구",
       "beds": 840,
@@ -9349,7 +9028,7 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBjehDvpLBvEb8G1LgAA/vHQpwrWh8XksAk5FOAxgZewL2UJ6jjS5Q6ecRTVajynd4icqEMAWYzjk5RAKxFFxBphmyCNqFJjX2/nn69tieI8qMuOhFvY0ZSwCeEwAAA="
       },
-      "desc": "부산 서구의 상급종합병원(840병상). CT 4대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam STx. 최근: 2026년 미래의료연구센터 중심 디지털헬스 글로벌 심포지엄 개최(스마트폰·AI 기반 자궁경부암 조기검진 국제 공동연구) 및 AI 정밀의료 사업화 협력."
+      "desc": "부산 서구의 대학병원(840병상). CT 4대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam STx. 최근: 2026년 미래의료연구센터 중심 디지털헬스 글로벌 심포지엄 개최(스마트폰·AI 기반 자궁경부암 조기검진 국제 공동연구) 및 AI 정밀의료 사업화 협력."
     },
     "분당서울대학교병원": {
       "tier": "상급종합",
@@ -9549,28 +9228,7 @@
         "license": "CC0",
         "thumb": "UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JagCdLwAagA2BWfiNkgWQdf24ofAA/mbYiFfSav5FsR9Fg5EnncEOP0FlvwMkxa67JL+hHNJcDmC3YX+qqdETSIPTtyINBHUy65CNprv6Yioczvw78CRxsCK55ITE6wCCQrcDXKZ8PjnnklH3nnEQAwdBjuPaLgwYQJFUtlE1bHBuHKEdgx6XGKdt5q0AAAA="
       },
-      "desc": "경기 성남시의 상급종합병원(1,245병상). 서울대학교병원 계열. CT 13대 · MRI 11대 · 방사선치료기 4대 · 핵의학 장비 5대 · 혈관조영 14대. 방사선치료: 배리안 VitalBeam, 엘렉타 Leksell Gamma Knife Perfexion, 배리안 TrueBeam STx. 최근: 2026년 헬스케어혁신파크(HIP) 개원 10주년 맞아 글로벌 바이오헬스 혁신클러스터 새 비전 선포 및 연구중심병원 1기 인증 기반 R&D 확대.",
-      "pay": {
-        "text": "약 4,459만원 (2026 예산) · 2025 결산 4,459만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "8,299만원"
-          ],
-          [
-            "평균 근속",
-            "7.7년"
-          ],
-          [
-            "신규채용 (2025)",
-            "803명 · 2024년 545명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "경기 성남시의 상급종합병원(1,245병상). 서울대학교병원 계열. CT 13대 · MRI 11대 · 방사선치료기 4대 · 핵의학 장비 5대 · 혈관조영 14대. 방사선치료: 배리안 VitalBeam, 엘렉타 Leksell Gamma Knife Perfexion, 배리안 TrueBeam STx. 최근: 2026년 헬스케어혁신파크(HIP) 개원 10주년 맞아 글로벌 바이오헬스 혁신클러스터 새 비전 선포 및 연구중심병원 1기 인증 기반 R&D 확대."
     },
     "가톨릭대학교 성빈센트병원": {
       "tier": "상급종합",
@@ -9732,16 +9390,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBOmUABpYAEYTWDOeAD+5y1pwmReTDL+FPiQ5YjELCrs448xoZifIa85yYaeec8tec9bLxu7nRbZ1wpRhaU+DUkIsacwosZzYjIgxn8w46+5AwNSt1+LcjhR1L3nQeav9wAA"
       },
-      "desc": "경기 수원시의 상급종합병원(796병상). 가톨릭중앙의료원 계열. CT 4대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 아큐레이 Radixact, 엘렉타 Versa HD. 최근: 2026년 제3회 스마트의료 심포지엄 개최 및 AI 에이전트 업무 자동화(Vincent-AX)·생성형 AI 환자 설명 연구 등 임상 AX 확대.",
-      "public_stats": {
-        "rows": [
-          [
-            "방사선사 · 영상의학팀",
-            "약 73명 (계약 8명 포함)"
-          ]
-        ],
-        "src": "성빈센트병원 2025 연보 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음)"
-      }
+      "desc": "경기 수원시의 상급종합병원(796병상). 가톨릭중앙의료원 계열. CT 4대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 아큐레이 Radixact, 엘렉타 Versa HD. 최근: 2026년 제3회 스마트의료 심포지엄 개최 및 AI 에이전트 업무 자동화(Vincent-AX)·생성형 AI 환자 설명 연구 등 임상 AX 확대."
     },
     "용인세브란스병원": {
       "tier": "2차대학",
@@ -10035,24 +9684,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdIFzCNJCmew0GYhCDBDtAAP6xkw3SrVPIwI4ZXSJ/rPchsM6qjcvyQXdOzyqadC0wW6tCY5JJ6XhxnrJaVnRVj2IEmgfnLkBXwJ0GUJ9D7KUuwkHXuaYb03AYCZYcCtn522BnW0/NyFb3imHXAlz0neAA"
       },
-      "desc": "서울 강동구의 공공병원(1,381병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 4대 · MRI 4대 · 방사선치료기 1대 · 핵의학 장비 5대 · 혈관조영 4대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,172만원"
-          ],
-          [
-            "평균 근속",
-            "11.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "679명 · 2024년 856명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "서울 강동구의 공공병원(1,381병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 4대 · MRI 4대 · 방사선치료기 1대 · 핵의학 장비 5대 · 혈관조영 4대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
     },
     "고려대학교 구로병원": {
       "tier": "상급종합",
@@ -10445,24 +10077,7 @@
         "license": "CC0",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JZQCw7CGKtEd5I10lslwA/pAlKWJPVQGLtgAQK9onQUud2iM2OesFIhxbdspxgp9ZFlmuknxuQ70bSU/a4br0r3UIa3rOozG28mV1cub7gWJOZHJkeAo7aQt/ZTQAAAA="
       },
-      "desc": "서울 서초구의 상급종합병원(1,269병상). 가톨릭중앙의료원 계열. CT 9대 · MRI 9대 · 방사선치료기 5대 · 핵의학 장비 10대 · 혈관조영 10대. 방사선치료: 배리안 Halcyon, 아큐레이 Radixact, 아큐레이 TomoTherapy HI-ART. 최근: 2026년 혈액병원 다발골수종 임상시험 대상자 자동 선별 AI 소프트웨어 자체 개발·적용 및 CAR-T·이중항체 면역세포치료 고도화.",
-      "public_stats": {
-        "rows": [
-          [
-            "영상의학팀 전체 (직종 미표기)",
-            "186명"
-          ],
-          [
-            "방사선사 · 핵의학팀",
-            "17명"
-          ],
-          [
-            "방사선직 · 방사선종양학팀",
-            "23명"
-          ]
-        ],
-        "src": "서울성모병원 연보 2026.1.1 기준 · 연보 명단을 직접 센 값(현재 인원과 다를 수 있음) · 영상의학팀은 직종 표기가 없어 팀 전체 명단 수"
-      }
+      "desc": "서울 서초구의 상급종합병원(1,269병상). 가톨릭중앙의료원 계열. CT 9대 · MRI 9대 · 방사선치료기 5대 · 핵의학 장비 10대 · 혈관조영 10대. 방사선치료: 배리안 Halcyon, 아큐레이 Radixact, 아큐레이 TomoTherapy HI-ART. 최근: 2026년 혈액병원 다발골수종 임상시험 대상자 자동 선별 AI 소프트웨어 자체 개발·적용 및 CAR-T·이중항체 면역세포치료 고도화."
     },
     "중앙대학교병원": {
       "tier": "상급종합",
@@ -11134,28 +10749,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JbACdIIjDAxCXBDzEdi9gAPfTxDAVIjLTnGxZ0VXYINh+sB3yBtBiw4hK6wlXbB3RR1557OPw0YZxl6MqufNUoifD7/BJqA8uKOBirwJB5pjpgUyc1EmA1NsqQ3kTheQSoAcv4AA="
       },
-      "desc": "경기 고양시의 공공병원(599병상). 암 진료·연구를 맡는 국가 전문기관. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 7대 · 혈관조영 4대. 방사선치료: Proteus 235, 아큐레이 Radixact, 아큐레이 TomoTherapy HI-ART. 최근: 2026년 자체 개발 지방산 산화 표적 항암제 췌장암 다기관 임상 2상 진입 및 국내 의료기관 최초 AI 국제표준 인증 획득.",
-      "pay": {
-        "text": "약 4,400만원 (2026 예산) · 2025 결산 4,324만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "8,242만원"
-          ],
-          [
-            "평균 근속",
-            "10.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "280명 · 2024년 201명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "경기 고양시의 공공병원(599병상). 암 진료·연구를 맡는 국가 전문기관. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 7대 · 혈관조영 4대. 방사선치료: Proteus 235, 아큐레이 Radixact, 아큐레이 TomoTherapy HI-ART. 최근: 2026년 자체 개발 지방산 산화 표적 항암제 췌장암 다기관 임상 2상 진입 및 국내 의료기관 최초 AI 국제표준 인증 획득."
     },
     "한양대학교구리병원": {
       "tier": "2차대학",
@@ -11453,28 +11047,7 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRqoAAABXRUJQVlA4IJ4AAADQBACdASoYABIAPu1qrlCppaQiqAqpMB2JZQDOOBEbAQlGeZxGhzEIlNZLiAgRwAD+8jRLJ571cp2hVbK45EQmCJkOW3G9iZZuC3XdpclUIbRfWFPhycxkzXRVqApFLTYl0tVCcZINEUYLVcrI+AzZAlgJHSYXmG5JEF7pA1RJ0VFvsaYbKDfQQQ8sKaf8CXCQGma9GndMQhFdodHoAA=="
       },
-      "desc": "대구 중구의 상급종합병원(867병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 8대. 방사선치료: 배리안 VitalBeam, 엘렉타 Leksell Gamma Knife Perfexion. 최근: 2026년 491억 원 규모 과기정통부 'AIx바이오 혁신연구거점 조성' 데이터 주관기관 선정 및 한국형 ARPA-H 스마트 응급이송 시스템(MAISTER) 시연.",
-      "pay": {
-        "text": "약 4,704만원 (2026 예산) · 2025 결산 4,549만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,947만원"
-          ],
-          [
-            "평균 근속",
-            "10.3년"
-          ],
-          [
-            "신규채용 (2025)",
-            "622명 · 2024년 343명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "대구 중구의 상급종합병원(867병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 8대. 방사선치료: 배리안 VitalBeam, 엘렉타 Leksell Gamma Knife Perfexion. 최근: 2026년 491억 원 규모 과기정통부 'AIx바이오 혁신연구거점 조성' 데이터 주관기관 선정 및 한국형 ARPA-H 스마트 응급이송 시스템(MAISTER) 시연."
     },
     "경상국립대학교병원": {
       "tier": "상급종합",
@@ -11636,28 +11209,7 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYAAsAPu1iqU2ppaOiMAgBMB2JbACdMoRisAuRNHFzt7NijpygAAD+RtajPmFkBugYiyFpP1h3G7cFaXDtP0/7VkV74b91wYIev4sI/d8/zvCtMD27avsV75J6gqd91EYV4+dJugtJ16CCdkKx3PQJz32sIHBJKni5wSAA"
       },
-      "desc": "경남 진주시의 상급종합병원(836병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 3대 · 방사선치료기 4대 · 핵의학 장비 4대 · 혈관조영 7대. 방사선치료: 엘렉타 Versa HD, 배리안 CLINAC iX, 아큐레이 CyberKnife. 최근: 2026년 보건복지부 '권역책임의료기관 AI 기반 진료시스템 지원사업' 선정으로 뇌졸중·심혈관·치매 중증응급 AI 보조 시스템 도입.",
-      "pay": {
-        "text": "약 4,068만원 (2026 예산) · 2025 결산 4,068만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "6,912만원"
-          ],
-          [
-            "평균 근속",
-            "10.2년"
-          ],
-          [
-            "신규채용 (2025)",
-            "319명 · 2024년 207명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "경남 진주시의 상급종합병원(836병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 3대 · 방사선치료기 4대 · 핵의학 장비 4대 · 혈관조영 7대. 방사선치료: 엘렉타 Versa HD, 배리안 CLINAC iX, 아큐레이 CyberKnife. 최근: 2026년 보건복지부 '권역책임의료기관 AI 기반 진료시스템 지원사업' 선정으로 뇌졸중·심혈관·치매 중증응급 AI 보조 시스템 도입."
     },
     "순천향대학교 구미병원": {
       "tier": "2차대학",
@@ -12238,28 +11790,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpAAAABXRUJQVlA4IIQAAADwBACdASoYABEAPu1grFAppKQisBgIATAdiWIAnTNMQamuavr3D8ECFwPYDWvBEwAA/nbA1snrxWkP+RrBHaEyyKaioST+drdfb8begPEwivGDiQxxCJXjOeTG7WpmZHKAKSCF2aZY8B0+BZ4pOhAVJDp8vy3Fj41lzsmeRKe8SAugAAA="
       },
-      "desc": "부산 기장군의 공공병원(254병상). CT 3대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 3대 · 혈관조영 2대. 방사선치료: 엘렉타 Infinity, 엘렉타 Versa HD.",
-      "pay": {
-        "text": "약 4,304만원 (2026 예산) · 2025 결산 4,304만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "8,721만원"
-          ],
-          [
-            "평균 근속",
-            "9.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "61명 · 2024년 48명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "부산 기장군의 공공병원(254병상). CT 3대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 3대 · 혈관조영 2대. 방사선치료: 엘렉타 Infinity, 엘렉타 Versa HD."
     },
     "단국대학교병원": {
       "tier": "상급종합",
@@ -12652,24 +12183,7 @@
         "license": "CC BY-SA 3.0",
         "thumb": "UklGRpwAAABXRUJQVlA4IJAAAADQBACdASoYABIAPu1mq06ppaOiKA1RMB2JZQDDcAz+qcDf8/76Xev43acKQjnzgAD+61Ryzjk8SdKIl6z1RBDUCvQEbZneCayA2uwKE2PS8ZqLqbYLnQeQLyBOK8lecn5JiVPmJl58gHon+tfRFPhgsdRFsEnilivcgO2EI5R1PULar7IlBC8n0VxZKCwAAAA="
       },
-      "desc": "서울 중랑구의 공공병원(655병상). 지역 공공의료를 맡는 병원. CT 4대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "6,330만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "5,709만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "7년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "서울 중랑구의 공공병원(655병상). 지역 공공의료를 맡는 병원. CT 4대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "성남시의료원": {
       "tier": "공공·의료원",
@@ -12765,24 +12279,7 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdACP/hc4vD0LBLhN7KWAA/pAWI26V1zGVdpqqf8u8iJghf4DqumijleC3wmwCelWpUQ6wwlikHnHbJa2VlJrfrtv4sstBOFgF92vvirtzDTpNu+MaY8pQAA=="
       },
-      "desc": "경기 성남시의 공공병원(299병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,510만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,617만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "5년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경기 성남시의 공공병원(299병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "인천광역시의료원": {
       "tier": "공공·의료원",
@@ -12888,24 +12385,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JaACdACIG9rXABWe9aISgAP7G3EFihEjZmzZVH5NBQT1C9rGEpSysqPBpJXZUYsIll0CNeM5IQdM2K1iP8+4Q1nkWXM7KjwsiGrMLKqyzlCZvv67f9d0gURIAAA=="
       },
-      "desc": "인천 동구의 공공병원(317병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,427만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "5,937만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "9년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "인천 동구의 공공병원(317병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "강원특별자치도 원주의료원": {
       "tier": "공공·의료원",
@@ -12992,24 +12472,7 @@
         "license": "CC0",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYgCdABxH5NqpRZV+lp5tAAD+kr7jtrZg3TU5HJBYOS2DIxiQjsmZxAWNCZ0Um5ha7mQEa4YzGkQ7SkY0LsDGa7xX1ISajQjizXnjIesAuYWmkxaEJyFoihlqDR7aAAA="
       },
-      "desc": "강원 원주시의 공공병원(279병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,295만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "3,486만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "10년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "강원 원주시의 공공병원(279병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "대구의료원": {
       "tier": "공공·의료원",
@@ -13106,24 +12569,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQC7BagBmcuOrrRPvXXroADLTvB4WFWppipRBMIlLkbndUdrXP05lx3tddfEtshMsWmUtLN5YEITcN+wq16OgEiZiePbLjdNRwkNLlWrdn/XYqBthTHRlnX/Z4XY4u6Z/ebFwNuSJhKTrzaeisIrfit6Cbn2VMZoDAAA"
       },
-      "desc": "대구 서구의 공공병원(433병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,859만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "3,827만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "11년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "대구 서구의 공공병원(433병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "서울특별시 서남병원": {
       "tier": "공공·의료원",
@@ -13433,24 +12879,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBafP1QHlD3SHiABZMZFdAnyIcAA9d1yIL0FTtpeXYdiUSj3kcB/WPuoXFzthFAoFtdguxBa7Rtbc1DiDNoDT6kHRNR2Jfajdg5lPOQE6Hum31yKiYkBMJnFq28NY9TvAg07tTxhYtDsalevW8STxcaHCCdDwcKiHm9+HII3Q9H/kIQqlV9Jjf8AAA=="
       },
-      "desc": "대전 대덕구의 공공병원(380병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,172만원"
-          ],
-          [
-            "평균 근속",
-            "11.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "679명 · 2024년 856명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "대전 대덕구의 공공병원(380병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "인천보훈병원": {
       "tier": "공공·의료원",
@@ -13527,24 +12956,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoYAAsAPu1iqU2ppaOiMAgBMB2JZQC7ACKa2oArkJDouS+AAP6RvCW+QsFwIe3tyfjYeKk90lokSFTpZhvQc2WWECyv4NUvnrbMa+77dPdW03URv8clsu4wgr63Gbh+nQ+RoDbD24Iln3hnRWSC2QIY4pSEYWoPogAAAA=="
       },
-      "desc": "인천 미추홀구의 공공병원(137병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,172만원"
-          ],
-          [
-            "평균 근속",
-            "11.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "679명 · 2024년 856명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "인천 미추홀구의 공공병원(137병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "부산보훈병원": {
       "tier": "공공·의료원",
@@ -13656,24 +13068,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYAA4APu1iqU2ppaQiMAgBMB2JYwC06YyA5AVlgnbxzui5rYAA/rkE+V7NDBwn6CO7yVV+nWC1VqXMHp9XJCuA0ULYcCAGfRi6ffs5sZbwUGU76mxs1HvbYpW4sPfuwnC9nnezOHErSY65rYdPjCHKUILpDHRlfmlSW8lFs3ZtjxTSXbl/Cgy/hE+EjjyzawAAAA=="
       },
-      "desc": "부산 사상구의 공공병원(475병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,172만원"
-          ],
-          [
-            "평균 근속",
-            "11.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "679명 · 2024년 856명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "부산 사상구의 공공병원(475병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "근로복지공단 산재병원": {
       "tier": "공공·의료원",
@@ -13799,24 +13194,7 @@
         "license": "CC BY-SA 3.0",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAABwBACdASoYABIAPu1eqlAppKOisBgIATAdiWUAxnwFJxrIn9X6kX/ktSAMAAD+r3foqNpmk3PgIDCvOpfdx80pWZqPFaG6bl2+DhfDp1CPhgHOw/hVaRnaacP5hDgaztuh1AsixAxJu9tyrTVJtPimbcbRFmbAAAA="
       },
-      "desc": "충북 청주시의 공공병원(583병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,028만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,228만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "9년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "충북 청주시의 공공병원(583병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "지방의료원(공통)": {
       "tier": "공공·의료원",
@@ -15129,7 +14507,7 @@
       "desc": "충남 천안시의 종합병원(373병상). CT 2대 · MRI 2대 · 핵의학 장비 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "강남세브란스병원": {
-      "tier": "상급종합",
+      "tier": "2차대학",
       "region": "서울",
       "place": "서울 강남구",
       "beds": 768,
@@ -15295,7 +14673,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JZACdAB42TfjenCEh/JQA/IH+LhvukdIDuq5YljBWAidm5aasOoLxFkHwSCQMVzgx6YEtq9kw828TOetivEhi723hMpl52QQVWErevjNsiwE+epKYvotUEOgAAA=="
       },
-      "desc": "서울 강남구의 상급종합병원(768병상). 연세의료원 계열. CT 6대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 배리안 Halcyon, 엘렉타 Unity, 엘렉타 Versa HD. 최근: 2026년 상급종합병원 구조전환에 맞춘 전문의 중심 중증·응급·희귀질환 진료체계 개편 및 연구중심병원 5대 핵심 연구 코어 육성."
+      "desc": "서울 강남구의 대학병원(768병상). 연세의료원 계열. CT 6대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 배리안 Halcyon, 엘렉타 Unity, 엘렉타 Versa HD. 최근: 2026년 상급종합병원 구조전환에 맞춘 전문의 중심 중증·응급·희귀질환 진료체계 개편 및 연구중심병원 5대 핵심 연구 코어 육성."
     },
     "경희대학교병원": {
       "tier": "상급종합",
@@ -15733,10 +15111,6 @@
         "thumb": "UklGRpoAAABXRUJQVlA4II4AAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOgAug/pq+aGFDoL4AA25G520fTIh5CnSFOTLj7OJTX658ZZbu1ImOGKS0N5V8VluS9C5q5+wi1zY0FhfTsVMRl+n5k91ba3dERI7hBPzRPMvA0lJxH759zl6vnSZkPSwnVRgYHDjVAbucFbslats9EAAAA"
       },
       "desc": "대구 중구 · 국립치과병원의 대학병원(12병상).",
-      "pay": {
-        "text": "약 4,607만원 (2026 예산) · 2025 결산 4,451만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
       "equipment_counts": {
         "XR": 1,
         "US": 1,
@@ -15954,7 +15328,7 @@
       "desc": "강원 원주시의 상급종합병원(826병상). 연세의료원 계열. CT 6대 · MRI 4대 · 방사선치료기 4대 · 핵의학 장비 4대 · 혈관조영 9대. 방사선치료: 엘렉타 Versa HD, 배리안 Halcyon, 엘렉타 Leksell Gamma Knife C. 최근: 2026년 130억 원 규모 차세대 의료정보시스템(HIS)·CDW·AI 연동 PACS 개통 및 보건복지부 거점외상센터 최종 선정·응급의료평가 강원 1위(A등급)."
     },
     "화순전남대학교병원": {
-      "tier": "상급종합",
+      "tier": "2차대학",
       "region": "전남",
       "place": "전남 화순군",
       "beds": 655,
@@ -16098,24 +15472,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDE2Yxs36dWcQQ8imQZTZuPIAD9U85LLl53RkDSHW7qdsds/fYtH3ej4zp+Um4wS9XaEHqyyl5TTJdogpBB5zrJxvLaGafpmAF7TWqJn6MlgmR+idAH7goqBGWau04rCQM3D8O66aubKSyEX5dK4Rrvnjxlf4tciKEySAAAAA=="
       },
-      "desc": "전남 화순군의 상급종합병원(655병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 8대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 Clinac 21Ex, 지멘스 ARTISTE MV, 배리안 CLINAC iX. 최근: 2026년 미국 뉴스위크 7년 연속 세계 최고 암 전문병원 선정 및 sLLM·VLM 기반 전원 암환자 진료서류 자동 요약 AI 적용.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,911만원"
-          ],
-          [
-            "평균 근속",
-            "13.1년"
-          ],
-          [
-            "신규채용 (2025)",
-            "672명 · 2024년 228명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 전남대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "전남 화순군의 대학병원(655병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 8대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 Clinac 21Ex, 지멘스 ARTISTE MV, 배리안 CLINAC iX. 최근: 2026년 미국 뉴스위크 7년 연속 세계 최고 암 전문병원 선정 및 sLLM·VLM 기반 전원 암환자 진료서류 자동 요약 AI 적용."
     },
     "조선대학교병원": {
       "tier": "상급종합",
@@ -16394,24 +15751,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRq4AAABXRUJQVlA4IKIAAABQBACdASoYAA8APu1kqU4ppaOiMAgBMB2JbACdBagBndo7ThaKO02vCbYAAP6usup2q9SREOJDApIZiEs+RDxrjxMzqKc94rHjYbYbC+e2+/A3Ewwjz6QX8zOw05A8sBOJkkwNyVvK6vF2giqv5I2YhX49ORxi+igZppWTq5owY8u6ZfYPZNLx90/jtXxZ2itGPaJV4BNUHLb6mwxMQznAAAA="
       },
-      "desc": "세종시의 대학병원(500병상). CT 3대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 3대. 방사선치료: MRIdian System, 엘렉타 Versa HD.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,658만원"
-          ],
-          [
-            "평균 근속",
-            "9.2년"
-          ],
-          [
-            "신규채용 (2025)",
-            "623명 · 2024년 165명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 충남대학교병원 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "세종시의 대학병원(500병상). CT 3대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 3대. 방사선치료: MRIdian System, 엘렉타 Versa HD."
     },
     "가톨릭대학교 대전성모병원": {
       "tier": "2차대학",
@@ -17461,7 +16801,7 @@
       "desc": "충북 충주시의 대학병원(306병상). CT 2대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "제주대학교병원": {
-      "tier": "2차대학",
+      "tier": "상급종합",
       "region": "제주",
       "place": "제주 제주시",
       "beds": 655,
@@ -17592,28 +16932,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JbACdMoR3ACVImtCOOuY4YAD8jCcFupVlqwF13vdLUG/mGN62Yu+mzl+F3Nn2BzTvqqr0el/N+iktZEdyUW7qBBHDCVbyPCj77DoUtbwkYYyGXt74apB33MDILzxRhNdzmpDMzyIzQp5QRLIAAA=="
       },
-      "desc": "제주 제주시의 대학병원(655병상). CT 4대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 2대 · 혈관조영 5대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam.",
-      "pay": {
-        "text": "약 3,819만원 (2026 예산) · 2025 결산 3,422만원",
-        "src": "알리오(ALIO) 직원 평균보수 공시 · 대졸 사무직 무경력 최하위 직급 기준, 수당 포함 · 방사선사 실수령과 다를 수 있음"
-      },
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,044만원"
-          ],
-          [
-            "평균 근속",
-            "10.2년"
-          ],
-          [
-            "신규채용 (2025)",
-            "107명 · 2024년 99명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "제주 제주시의 상급종합병원(655병상). CT 4대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 2대 · 혈관조영 5대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam."
     },
     "경상북도 안동의료원": {
       "tier": "공공·의료원",
@@ -17708,24 +17027,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoYAA0APu1iqk4ppaQiMAgBMB2JQBOkDgBgWhNZsj0PafIMwAD+YWQvH5wymszGJ61yeTb48DGOnBF2R5dPiCxaK+R3JHtLzkwVgX3xbt9vfSfNDpx6t0fGpx259/eu/FiUwmEywcyOThB4yV7M5xIB9mN2tbAmECyTBcQc9JwXcezyLgsnnOz4Celg448iIAA="
       },
-      "desc": "경북 안동시의 공공병원(246병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,716만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,336만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "9년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경북 안동시의 공공병원(246병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "경상북도 김천의료원": {
       "tier": "공공·의료원",
@@ -17824,24 +17126,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYAAoAPu1mqk4ppaOiMAgBMB2JZQAAW+8vARzGsekjLvYsAP7tlwkt83TkiEnAekBfaAtWQHQCcCck0nPAlsOFjSek6NjCwMpDu6Ugd76PQAQOMmTjIh0Wh3YeqbME+YlhZiE54RCz713Rh8gAAA=="
       },
-      "desc": "경북 김천시의 공공병원(296병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,889만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "3,450만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "26년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경북 김천시의 공공병원(296병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "경기도의료원 수원병원": {
       "tier": "공공·의료원",
@@ -17927,24 +17212,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JZACdMoSA2ClVhDl4olD1E7kAAP7q8Db/uEm+qOb2wAkqBY7ElXhIjrpZqPly3ERJIgMucYza7m4wHcOVT1h88x0t+obsP71Ws7HxjLlKZlKhzSYMVmTmPpz9TMkR5hv0ZSZ2koXCxoAA"
       },
-      "desc": "경기 수원시의 공공병원(156병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,567만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,934만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "10년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경기 수원시의 공공병원(156병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "경기도의료원 의정부병원": {
       "tier": "공공·의료원",
@@ -18027,24 +17295,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqgAAABXRUJQVlA4IJwAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBhQBC2G41APD7Y5BEbXQIAA/u1v/NxwfnM/RdJWbOMQha75tORkjklrtn1X70+5e3lYHGH9mGzW1GH42QrI9wEoRNK1bTJClfvOyvypHhiJZInyGLAyfSD8E1R+LHDz1XBftfPR59qkx23R7D3sQk2z3LS2u+AvPCs5qw0ZI1NyAAA="
       },
-      "desc": "경기 의정부시의 공공병원(203병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "6,698만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,075만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "13년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경기 의정부시의 공공병원(203병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "경기도의료원 파주병원": {
       "tier": "공공·의료원",
@@ -18128,24 +17379,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaACw/f/gPATuz5w9wEMy9oAA/tQfrQGKTlatfaxPTAxXQoa/7khtIswzSskqAZTGAZREVlpraq8GX6TheBk4uKJIttWOVzzKrmoeJ2I4lSwiI7ZrLJKbxqAAAA=="
       },
-      "desc": "경기 파주시의 공공병원(200병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "6,288만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,133만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "9년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경기 파주시의 공공병원(200병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "경기도의료원 이천병원": {
       "tier": "공공·의료원",
@@ -18239,24 +17473,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCdMoAlyAhUKU32FHgA/ufYKBmvk4vdbfR8lZw1I68SoUso04Sb2Lm37DWl6IpnoL8LhYhbZ9EgWxHEMjkmSlfAGiFrs8Q9B699PqxCiCi0uSXx4fEe/OkMlzn7c01/kQZMtV41fcyx4N5f+Tq+B/bfWMj2oz9IiyUHOgAAAA=="
       },
-      "desc": "경기 이천시의 공공병원(206병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,593만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,240만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "7년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경기 이천시의 공공병원(206병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "경기도의료원 안성병원": {
       "tier": "공공·의료원",
@@ -18342,24 +17559,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRowAAABXRUJQVlA4IIAAAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBadBDHH3xoqnExOYAD+alt7NTLq0DUNOvMQrQIFhhqnppKxkUAklIFKC0gqRyMq2Lvr+MEuXoQtmq/4QX47t2vsTBLpavqvbW5UZj5o++W0RgMAF4sX7+aImwItrqgFBim18AAAAA=="
       },
-      "desc": "경기 안성시의 공공병원(201병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "5,204만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,082만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "7년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경기 안성시의 공공병원(201병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "경기도의료원 포천병원": {
       "tier": "공공·의료원",
@@ -18438,24 +17638,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdAB9PhGrJOtKhwYK3Hw3AAP7W2IKC2IDtScLLdAnx6Qp0Jp1ZEJdpWXSzEp7vdfLfSx7LFp46S9L0E1qqnjIpM3FhoQ6KfHlIcETV3erEbhYg8d0bMb/w5JEduyo8CdkbwtbmRAX44RUXoj/xSAKg1FyOWavP3Z6HVb3yGGPrp5N1JMU2G4AAAA=="
       },
-      "desc": "경기 포천시의 공공병원(150병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "6,297만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "4,465만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "11년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "경기 포천시의 공공병원(150병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
     },
     "서울특별시 동부병원": {
       "tier": "공공·의료원",
@@ -19026,24 +18209,7 @@
         "license": "보도사진",
         "thumb": "UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdIDZgwBgG2W5RK+x6w4R0AAD94pWVk5QaZ07IWcTwwSwVN36IzU26KIPosdjSWDahZIfPxvK+9vAyw8JQyYrvWf1MHk5YZbL6zfxeSPalOM38IEo0QbPQ+QyEc2eT5BDKWVLIBEge4y8vaHL5X4TigknCUlfKk2EoQpeWNcgA"
       },
-      "desc": "광주 광산구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,172만원"
-          ],
-          [
-            "평균 근속",
-            "11.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "679명 · 2024년 856명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "광주 광산구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
     },
     "대구보훈병원": {
       "tier": "공공·의료원",
@@ -19151,24 +18317,7 @@
         "license": "보도사진",
         "thumb": "UklGRqwAAABXRUJQVlA4IKAAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZACsAB59UCfDNT05AAD+qVwdG7HgxokzgDaruFpcSBC1WPthjRuffHsK7L0WfobE1KjzGj5Vh+0iU3ARFCEkWOBtkqODl9ZxmoDaD8t+JCkfsFJdmloQbSrUKj6+VyycF82ZyXkdtg2ZW833uYiYu54r4p6tFs3ihZeFfKLqODwYsqYBi6AA"
       },
-      "desc": "대구 달서구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
-      "public_stats": {
-        "rows": [
-          [
-            "직원 평균연봉 (2025)",
-            "7,172만원"
-          ],
-          [
-            "평균 근속",
-            "11.6년"
-          ],
-          [
-            "신규채용 (2025)",
-            "679명 · 2024년 856명"
-          ]
-        ],
-        "src": "알리오(ALIO) 공시 · 한국보훈복지의료공단 전체 기준 · 일반정규직 전 직종 평균(방사선사만의 수치 아님) · 신규채용은 전환 인원 포함"
-      }
+      "desc": "대구 달서구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
     },
     "부산의료원": {
       "tier": "공공·의료원",
@@ -19268,24 +18417,7 @@
         "license": "공공누리 1유형",
         "thumb": "UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JQBUesYsbbafjRMMUvvYAAP1R1h5tcO33in/kj+agTm5pG4QYqlQ3fGleJF+SO64J/hT7q0yen7sDK8p5FNV+kccux2Rw8poejBIQgGlrFErY59BCIgHNREXrlGw9r6j7qe3YpzThsp0xhuXl05a5fUaNr6+QkKAAAA=="
       },
-      "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포.",
-      "public_stats": {
-        "rows": [
-          [
-            "보건직 평균연봉 (2025)",
-            "6,150만원"
-          ],
-          [
-            "신입 평균보수 (전 직종)",
-            "3,797만원"
-          ],
-          [
-            "평균 근속 (전 직종)",
-            "10년"
-          ]
-        ],
-        "src": "보건복지부 지역거점공공병원 알리미 2025년 공시 · 보건직은 방사선사·임상병리사 등 여러 직종 합산"
-      }
+      "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포."
     },
     "대구파티마병원": {
       "tier": "일반종합",
@@ -20212,6 +19344,48 @@
         "thumb": "UklGRroAAABXRUJQVlA4IK4AAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JaACdMoMsrGqAlPTFS6sSx6zeMXNaUAD8eO59TbV+tQeQTP+2mHNvprlKLIpfawNo8QjpmXweZ388NaMHNFcJtTHfDZ7WKw8P2ZSb5cwgiSkxnPGr/4fjn0qdvsVl98O/LZ6ssGBn6W5xUmd5a8kc8qpxeHunxQl79cYX4XPY/gpt8kYWm6gznaNULNGqGC3L/X4AAAA="
       },
       "desc": "제주 제주시의 종합병원. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료: 엘렉타 Versa HD. 최근: 2025년 방사선치료기 Versa HD 도입."
+    },
+    "근로복지공단 대전병원": {
+      "tier": "공공·의료원",
+      "region": "대전",
+      "place": "대전 대덕구",
+      "beds": 262,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (1대)"
+        ],
+        "MRI": [
+          "모델 미공개 (1대)"
+        ],
+        "XR": [
+          "모델 미공개 (6대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (1대)"
+        ],
+        "US": [
+          "모델 미공개 (5대)"
+        ],
+        "BMD": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 6,
+        "Mammo": 1,
+        "US": 5,
+        "BMD": 1
+      },
+      "core_values": {
+        "mission": "환자에게 정성을, 진료에는 최선을",
+        "values": [],
+        "issues": [
+          "[2025] 본관 2층 증축·노후시설 개선 완료, 재활치료실·내시경센터 새 단장"
+        ]
+      },
+      "desc": "대전 대덕구의 근로복지공단 직영 종합병원(262병상). 산업재해 환자의 치료·재활 중심, 1991년 개원. CT 1대 · MRI 1대."
     }
   }
 }

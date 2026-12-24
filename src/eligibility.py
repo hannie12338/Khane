@@ -25,6 +25,7 @@ TIERS = ("상급종합", "2차대학", "공공·의료원", "일반종합")
 UNKNOWN = "원문에서 확인 필요"
 MAX_TRIES = 3
 MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리면 더 읽지 않는다
+REQ_VER = 2  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고를 다시 읽는다.
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
 
@@ -159,11 +160,39 @@ def classify_ocr(text: str, title: str = "") -> Optional[Dict[str, Any]]:
     return {"req": "이미지 공고 — 원문에서 확인 필요", "block": False}
 
 
+_RAD_ROW = re.compile(r"방사선사\s*면허(?:증)?\s*(?:를\s*)?(?:소지|취득)(?:한)?\s*(?:자|후)")
+_RAD_EXP = re.compile(
+    r"^\s*(?:로서|로써|로|이며|이면서|이고|,|및)?[^■○●▪\[\]]{0,30}?"
+    r"(?:(?:경력|경험)[^■○●▪\[\].]{0,10}?(\d+\s*(?:년|개월))\s*이상"
+    r"|(\d+\s*(?:년|개월))\s*이상[^■○●▪\[\].]{0,25}?(?:경력|경험))"
+)
+
+
+def radiographer_career(text: str) -> Optional[Dict[str, Any]]:
+    """"방사선사 면허 소지자로서 … N개월 이상" 처럼 방사선사 칸에 직접 붙은 경력 조건.
+    제목이 '신입'이어도 방사선사 칸만 경력을 요구하는 통합 공고가 있다."""
+    rows, need = 0, []
+    for m in _RAD_ROW.finditer(text):
+        tail = re.split(r"면허|[■○●▪\[\]]", text[m.end():m.end() + 80])[0]
+        rows += 1
+        found = _RAD_EXP.match(tail)
+        if found and "우대" not in tail[:found.end() + 12]:
+            need.append(found.group(1) or found.group(2))
+    if not need:
+        return None
+    if len(need) == rows:
+        return {"req": f"방사선사 지원자격: {need[0]} 이상 경력 필수", "block": True}
+    return {"req": f"방사선사 일부 분야는 {need[0]} 이상 경력 필요 (원문 확인)", "block": False}
+
+
 def classify(text: str, title: str = "") -> Dict[str, Any]:
     start = _SECTION.search(text)
     conds: List[str] = []
     if "국가유공자" in title and "채용" in title:
         conds.append("국가유공자 등 취업지원 대상자만")
+    rad = radiographer_career(text)
+    if rad:
+        return {"req": " · ".join(conds + [rad["req"]]), "block": rad["block"] or bool(conds)}
     if not start or "면허" not in text[start.start():start.start() + 1200]:
         return {"req": " · ".join(conds) or UNKNOWN, "block": bool(conds)}
     area = text[start.start():start.start() + 1200]
@@ -326,7 +355,7 @@ def update_eligibility(
     work24: Optional[Dict[str, str]] = None
     fails: Dict[str, int] = {}  # 접속이 막힌 사이트는 이번 실행에서 건너뛴다
     started = time.monotonic()
-    for j in sorted(jobs, key=lambda x: x.get("tier") not in TIERS):  # 병원 먼저
+    for j in sorted(jobs, key=lambda x: (x.get("tier") not in TIERS, x.get("id") in entries)):  # 병원·새 공고 먼저
         if done >= limit or time.monotonic() - started > budget_sec:
             break
         url, jid = j.get("url") or "", j.get("id")
@@ -353,6 +382,9 @@ def update_eligibility(
             done += 1
             finish()
             continue
+        recheck = bool(old and old.get("auto") and not old.get("block") and old.get("rv", 0) < REQ_VER
+                       and j.get("tier") in TIERS and j.get("tier") != "일반종합")
+        retry = retry or recheck
         if old and not retry and "time" in old and not stale_time:
             continue
         if j.get("tier") == "일반종합":
@@ -401,6 +433,8 @@ def update_eligibility(
         except Exception as e:  # 한 곳이 실패해도 수집은 계속
             print(f"[eligibility] {j.get('org')}: {e}")
             failed = True
+        if failed and recheck:
+            continue
         if old and not retry:
             entry = dict(old)  # 확인한 항목은 그대로 두고 마감 시각만 보충
         else:
@@ -410,7 +444,9 @@ def update_eligibility(
                 result = classify(page_text(raw), title)
                 if result["req"] == UNKNOWN:
                     result = classify_ocr(ocr_images(image_urls(raw, url), image_getter), title) or result
-            entry = {**result, "auto": True}
+            if recheck and result["req"] == UNKNOWN:
+                result = {"req": old.get("req", UNKNOWN), "block": False}
+            entry = {**result, "auto": True, "rv": REQ_VER}
             if result["req"] == UNKNOWN:
                 entry["tries"] = (old or {}).get("tries", 0) + 1
         if not failed:

@@ -1912,7 +1912,7 @@
       <div class="guide-card">
         <div class="guide-head"><span class="step-num">3</span><h3>전국 <span id="guideHospCnt">106</span>개 공고 수집 대상 · <span id="guideIntelCnt">109</span>개 병원 정보</h3></div>
         <ul>
-          <li>전국 <strong>제5기 상급종합병원 47개소 전체</strong>와 주요 2차 대학병원, 공공의료원, 일반 종합병원까지 <strong>공고 수집 대상</strong>을 실시간 감시하고, 검진기관 등을 포함한 <strong>병원 인텔 DB</strong>를 통합 제공합니다.</li>
+          <li>전국 <strong>제6기(2027~2029) 상급종합병원 47개소 전체</strong>와 주요 2차 대학병원, 공공의료원, 일반 종합병원까지 <strong>공고 수집 대상</strong>을 실시간 감시하고, 검진기관 등을 포함한 <strong>병원 인텔 DB</strong>를 통합 제공합니다.</li>
           <li><strong>공고 수집 병원</strong> 탭의 각 병원 카드에서 최근 누적 채용 이력(정규직/계약직 패턴)을 펼쳐볼 수 있습니다.</li>
         </ul>
       </div>
@@ -2329,16 +2329,6 @@ function renderIntelSheet(){
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
-  if (h.pay && !SHEET_CAT){
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">신입 초임</h3>
-      <div class="exam-box"><div class="exam-box-det"><b>${esc(h.pay.text)}</b></div>
-      <div class="exam-box-det" style="margin-top:4px;color:var(--faint)">${esc(h.pay.src)}</div></div></div>`;
-  }
-  if (h.public_stats && !SHEET_CAT){
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">방사선사 수 · 연봉 · 채용</h3>
-      <div class="exam-box">${h.public_stats.rows.map(([l,v]) => `<div class="exam-box-det" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="color:var(--faint);flex:none">${esc(l)}</span><b style="text-align:right">${esc(v)}</b></div>`).join("")}
-      <div class="exam-box-det" style="margin-top:6px;color:var(--faint)">${esc(h.public_stats.src)}</div></div></div>`;
-  }
 
   // Official Web & Infra Structured Blocks
   if (hasEq && (!SHEET_CAT || SHEET_CAT === "_eq")){

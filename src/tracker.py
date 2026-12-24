@@ -1120,6 +1120,7 @@ def _run_scan_locked(
     deadline_changes: List[Dict[str, Any]] = []
     portal_rad_by_hosp: Dict[str, int] = {}
     agg_seen_sigs: set = set()
+    direct_cores: set = set()  # (병원, 괄호 뺀 제목 핵심, 마감일)
     today_iso = kst_today().isoformat()
     sound_tiers_cfg = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
 
@@ -1149,7 +1150,12 @@ def _run_scan_locked(
                 if j["deadline"]:
                     direct_job_sigs.add(sig_dept_dl)
                 direct_job_sigs.add((norm_org, j["dept"], "*"))
+                core = _core_title_key(j["field"], j["org"])
+                if len(core) >= 4 and j["deadline"]:
+                    direct_cores.add((norm_org, core, j["deadline"]))
         else:
+            if (norm_org, _core_title_key(j["field"], j["org"]), j["deadline"]) in direct_cores:
+                continue
             if (
                 sig_exact in direct_job_sigs
                 or (j["deadline"] and sig_dept_dl in direct_job_sigs)
@@ -1318,6 +1324,8 @@ def _run_scan_locked(
             sig = (_norm_org(clean_dh["org"]), _norm_title_key(clean_dh["field"]))
             dsig = (_norm_org(clean_dh["org"]), clean_dh.get("dept", "기타"), "*")
             if sig in direct_job_sigs or dsig in direct_job_sigs or sig in agg_seen_sigs:
+                continue
+            if (_norm_org(clean_dh["org"]), _core_title_key(clean_dh["field"], clean_dh["org"]), clean_dh.get("deadline")) in direct_cores:
                 continue
             agg_seen_sigs.add(sig)
             all_rad_jobs.append(clean_dh)
