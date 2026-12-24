@@ -3342,6 +3342,28 @@ function fillRegionSelects(){
   });
 }
 
+// 지난번에 받아 둔 공고 파일(서비스워커 캐시)로 먼저 화면을 그리고, 새 파일은 뒤에서 받는다
+let PRIMED_FROM_CACHE = false;
+async function cachedJson(name){
+  try {
+    if (!("caches" in window)) return null;
+    const r = await caches.match(new URL(name, location.href).href.split("?")[0], { ignoreSearch: true });
+    return r ? await r.json() : null;
+  } catch (e) { return null; }
+}
+async function primeFromCache(){
+  const [docs, elig, intel] = await Promise.all([cachedJson("./jobs.json"), cachedJson("./eligibility.json"), cachedJson("./hospital_intel.json")]);
+  if (!docs || !Array.isArray(docs.jobs)) return false;
+  let localBms = {};
+  try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
+  if (elig) ELIG = elig.jobs || {};
+  APP = { docs, settings:{}, bookmarks: localBms, intel: intel || { hospitals:{}, general:[], stats:{} }, all_hospitals: docs.hospitals || [] };
+  cleanDocTitles(); applyEligDeadlines(); dedupeJobs();
+  fillRegionSelects(); syncJobTierPills(); updateSummaryCards(); drawDeptChips(); renderJobs();
+  setTimeout(() => { renderHospitals(); renderIntelTab(); }, 0);
+  PRIMED_FROM_CACHE = true;
+  return true;
+}
 async function refresh(updateForm=false){
   let intelP = null;
   if (LOCAL_MODE){
@@ -3356,6 +3378,16 @@ async function refresh(updateForm=false){
     // 병원 정보(장비·전형 등, 공고 파일만큼 큼)는 공고 목록을 먼저 보여준 뒤 채운다
     intelP = fetch("./hospital_intel.json?t=" + ts).then(r => r.ok ? r.json() : null).catch(() => null);
     const docs = await (await fetch("./jobs.json?t=" + ts)).json();
+    if (PRIMED_FROM_CACHE && docs.updated && docs.updated === APP.docs?.updated){
+      // 캐시와 같은 파일이면 다시 그리지 않는다 (응시조건·병원 정보만 새로 반영)
+      PRIMED_FROM_CACHE = false;
+      await eligP; applyEligDeadlines();
+      const hadIntel = Object.keys(APP.intel?.hospitals || {}).length > 0;
+      const intel = await intelP;
+      if (intel){ APP.intel = intel; if (!hadIntel){ renderJobs(); renderIntelTab(); } }
+      return;
+    }
+    PRIMED_FROM_CACHE = false;
     let localBms = {};
     try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
     const intel = APP.intel && Object.keys(APP.intel.hospitals || {}).length ? APP.intel : { hospitals:{}, general:[], stats:{} };
@@ -5025,6 +5057,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
     $("btnStaticTheme").hidden = false;
     $("btnStaticFont").hidden = false;
   }
+  if (!LOCAL_MODE) await primeFromCache();
   try { await Promise.all([refresh(true), loadAltCareers()]); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
   if (PERF){ PERF.ready = true; PERF.summary = "⏱ 공고 목록 " + PERF.firstJobs + "ms · 전부 " + Math.round(performance.now()) + "ms"; document.title = PERF.summary; }
