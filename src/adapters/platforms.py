@@ -5,6 +5,7 @@ import html
 import json
 import re
 import shutil
+import threading
 import time
 import urllib.parse
 from typing import Any, Dict, List, Optional
@@ -25,6 +26,14 @@ _RAD_IN_OCR = re.compile(r"방\s*사\s*선")  # 그림 판독은 글자가 빠�
 _JOBFLEX = re.compile(r"/career/jobs/(\d+)")
 OCR_BUDGET_SEC = 150.0  # 한 번 실행에서 본문 그림 판독에 쓰는 시간 상한
 _ocr_spent = [0.0]
+_ocr_lock = threading.Lock()  # tesseract 는 한 번에 하나씩 (동시에 여러 개면 급격히 느려진다)
+BODY_WINDOW_SEC = 240.0  # 수집을 시작하고 이 시간이 지나면 새 본문 확인은 다음 실행으로
+_body_deadline = [0.0]
+
+
+def start_body_window() -> None:
+    _ocr_spent[0] = 0.0
+    _body_deadline[0] = time.monotonic() + BODY_WINDOW_SEC
 
 
 def recruiter_page(url: str, *, timeout: int = 10) -> str:
@@ -46,6 +55,8 @@ def _body_has_rad(url: str) -> Optional[bool]:
     """본문에 방사선사가 있는지. 그림 공고인데 지금 판독할 수 없으면 None(다음에 다시)."""
     from ..eligibility import image_urls, ocr_images, page_text
 
+    if _body_deadline[0] and time.monotonic() > _body_deadline[0]:
+        return None
     raw = recruiter_page(url)
     text = page_text(raw)
     if _RAD_IN_BODY.search(raw) or _RAD_IN_BODY.search(text):
@@ -53,11 +64,14 @@ def _body_has_rad(url: str) -> Optional[bool]:
     images = image_urls(raw, url) if 'id="jobnoticeContents"' in raw else []
     if not images or len(text) > 300:
         return False
-    if not shutil.which("tesseract") or _ocr_spent[0] >= OCR_BUDGET_SEC:
+    if not shutil.which("tesseract"):
         return None
-    started = time.monotonic()
-    seen = ocr_images(images, max_images=3)
-    _ocr_spent[0] += time.monotonic() - started
+    with _ocr_lock:
+        if _ocr_spent[0] >= OCR_BUDGET_SEC or (_body_deadline[0] and time.monotonic() > _body_deadline[0]):
+            return None
+        started = time.monotonic()
+        seen = ocr_images(images, max_images=3)
+        _ocr_spent[0] += time.monotonic() - started
     return bool(_RAD_IN_OCR.search(seen)) if seen else None
 
 

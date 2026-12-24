@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import html as htmllib
+import os
 import re
 import shutil
 import subprocess
@@ -71,6 +72,7 @@ def ocr_images(urls: List[str], getter: Callable[[str], bytes] = fetch_bytes, ma
     """큰 이미지만 tesseract(한글)로 읽는다. 설치돼 있지 않으면 빈 문자열."""
     if not shutil.which("tesseract"):
         return ""
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     texts: List[str] = []
     used = 0
     for url in urls[:10]:

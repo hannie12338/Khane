@@ -48,7 +48,10 @@ jobs:
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor
 
       - name: Run radiographer job tracker
+        timeout-minutes: 15
         env:
+          PYTHONUNBUFFERED: '1'
+          OMP_THREAD_LIMIT: '1'
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
@@ -68,6 +71,7 @@ jobs:
           python3 src/tracker.py $EXTRA_ARGS
 
       - name: Commit updated jobs & state
+        if: always()  # 수집이 중간에 끊겨도 저장된 결과는 올린다
         run: |
           git config user.name "rad-tracker-bot"
           git config user.email "actions@users.noreply.github.com"

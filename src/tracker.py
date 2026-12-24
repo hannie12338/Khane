@@ -6,6 +6,7 @@ import argparse
 import concurrent.futures
 import datetime as dt
 import fcntl
+import functools
 import os
 import re
 import sys
@@ -26,7 +27,7 @@ from src.adapters import (
     scrape_portal,
 )
 from src.adapters.aggregators import _extract_salary_from_text
-from src.adapters.platforms import BODY_HAS_RAD
+from src.adapters.platforms import BODY_HAS_RAD, start_body_window
 from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
     KST,
@@ -53,6 +54,12 @@ DOCS_JOBS_PATH = ROOT / "docs" / "jobs.json"
 MAX_WORKERS = int(os.environ.get("TRACKER_WORKERS", "12"))
 CLINIC_TTL_SECONDS = 24 * 3600
 
+# 단계별 시간 상한(초). 합쳐서 워크플로 제한(15분)보다 짧아야 결과가 항상 저장된다
+PORTAL_BUDGET_SEC = 420
+ENRICH_BUDGET_SEC = 150
+ALT_BUDGET_SEC = 90
+ELIGIBILITY_BUDGET_SEC = 150
+
 _PORTAL_SOURCE_LABELS = {
     "jobkorea_general": "잡코리아",
     "saramin_general": "사람인",
@@ -62,6 +69,27 @@ _PORTAL_SOURCE_LABELS = {
     "nursejob_daily": "널스잡",
     "alio_public": "잡알리오",
 }
+
+
+def _run_bounded(calls: Dict[Any, Any], workers: int, budget_sec: float) -> Dict[Any, Any]:
+    """병렬로 실행하고 시간 안에 성공한 것만 돌려준다. 늦는 작업은 기다리지 않는다."""
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
+    futs = {pool.submit(fn): key for key, fn in calls.items()}
+    done, _ = concurrent.futures.wait(futs, timeout=budget_sec)
+    pool.shutdown(wait=False, cancel_futures=True)
+    out: Dict[Any, Any] = {}
+    for f in done:
+        try:
+            out[futs[f]] = f.result()
+        except Exception as e:
+            print(f"[bounded] {futs[f]}: {e}")
+    return out
+
+
+def _mark(label: str, started: float) -> None:
+    """단계별 걸린 시간. GitHub 에서는 로그인 없이 볼 수 있는 알림 줄로 남긴다."""
+    head = "::notice title=scan-time::" if os.environ.get("GITHUB_ACTIONS") else "[time] "
+    print(f"{head}{label} at {time.monotonic() - started:.0f}s", flush=True)
 
 
 def _norm_org(name: str) -> str:
@@ -781,11 +809,20 @@ def _run_scan_locked(
     BODY_HAS_RAD.update({k: v for k, v in (state.get("recruiter_body") or {}).items() if v})
     BODY_HAS_RAD.update(state.get("recruiter_body2") or {})
     results: Dict[str, Tuple[List[RawJob], str, float]] = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        futs = {pool.submit(run_portal, p, deep=do_deep): p["id"] for p in active_portals}
-        for fut in concurrent.futures.as_completed(futs):
-            pid, items, err, elapsed = fut.result()
-            results[pid] = (items, err, elapsed)
+    started = time.monotonic()
+    start_body_window()
+    finished = _run_bounded(
+        {p["id"]: functools.partial(run_portal, p, deep=do_deep) for p in active_portals},
+        MAX_WORKERS,
+        PORTAL_BUDGET_SEC,
+    )
+    for p in active_portals:
+        if p["id"] in finished:
+            _, items, err, elapsed = finished[p["id"]]
+        else:  # 오류와 같게 처리해 이전 공고를 유지한다
+            items, err, elapsed = [], "timeout: 시간 초과로 이번 실행은 건너뜀", PORTAL_BUDGET_SEC
+        results[p["id"]] = (items, err, elapsed)
+    _mark(f"portals {len(finished)}/{len(active_portals)}", started)
 
     seen_jobs: Dict[str, Any] = dict(state.get("seen_jobs", {}))
     prev_seen_snapshot: Dict[str, Any] = {k: dict(v) for k, v in seen_jobs.items() if isinstance(v, dict)}
@@ -855,7 +892,7 @@ def _run_scan_locked(
                     "status": "kr_only",
                     "consecutive_failures": 0,
                     "alerted": False,
-                    "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
+                    "last_error": err if "시간 초과" in err else "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
                     "last_checked": now_str,
                     "last_ok": prev_h.get("last_ok", ""),
                     "total_scanned": 0,
@@ -1028,24 +1065,24 @@ def _run_scan_locked(
 
     need_enrich = need_dl + need_sal
     if need_enrich:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as epool:
-            efuts = {epool.submit(enrich_job_deadline, j["url"]): j for j in need_enrich}
-            for efut in concurrent.futures.as_completed(efuts):
-                j = efuts[efut]
-                j["_salary_checked"] = True
-                try:
-                    dl, hint, is_cl, sal_lbl, sal_est = efut.result()
-                except Exception:
-                    continue
-                if sal_lbl and not j.get("salary"):
-                    j["salary"] = sal_lbl
-                    j["salary_est"] = sal_est
-                if is_cl:
-                    j["closed"] = True
-                elif dl and not j.get("deadline"):
-                    j["deadline"] = dl
-                    if hint and hint not in (j.get("note") or ""):
-                        j["note"] = f"{j['note']} · {hint}".strip(" ·")
+        enriched = _run_bounded(
+            {i: functools.partial(enrich_job_deadline, j["url"]) for i, j in enumerate(need_enrich)},
+            10,
+            ENRICH_BUDGET_SEC,
+        )
+        for i, (dl, hint, is_cl, sal_lbl, sal_est) in enriched.items():
+            j = need_enrich[i]
+            j["_salary_checked"] = True
+            if sal_lbl and not j.get("salary"):
+                j["salary"] = sal_lbl
+                j["salary_est"] = sal_est
+            if is_cl:
+                j["closed"] = True
+            elif dl and not j.get("deadline"):
+                j["deadline"] = dl
+                if hint and hint not in (j.get("note") or ""):
+                    j["note"] = f"{j['note']} · {hint}".strip(" ·")
+        _mark(f"enrich {len(enriched)}/{len(need_enrich)}", started)
 
     # Phase 3: Finalize closed status, cross-source deduplication, per-hospital counts, new_jobs & seen_jobs
     all_rad_jobs: List[Dict[str, Any]] = []
@@ -1214,10 +1251,8 @@ def _run_scan_locked(
             "deep_hospital_jobs": dedup_deep_hosps,
         }
         # 타직종 공고도 같이 갱신 (빠뜨리면 캐시에서 지워져 '타직종 공고 0건'이 된다)
-        try:
-            alt = scrape_all_alt_jobs()
-        except Exception:
-            alt = []
+        alt = _run_bounded({"alt": scrape_all_alt_jobs}, 1, ALT_BUDGET_SEC).get("alt") or []
+        _mark(f"alt {len(alt)}", started)
         active_cache["alt_jobs"] = alt or prev_cache.get("alt_jobs") or []
         if not dry_run or write_docs:
             save_json(CLINIC_CACHE_PATH, active_cache)
@@ -1424,12 +1459,7 @@ def _run_scan_locked(
     if not dry_run or write_docs:
         save_json(DOCS_JOBS_PATH, docs_payload)
         save_json(HISTORY_PATH, history)
-        try:
-            n = update_eligibility(all_rad_jobs, limit=30, budget_sec=90, today=today_iso)
-            if n:
-                print(f"[eligibility] 응시 조건 {n}건 확인")
-        except Exception as e:
-            print(f"[eligibility error] {e}")
+        _mark(f"saved jobs open={len(open_jobs)} new={len(new_jobs)}", started)
 
     notifier = TelegramNotifier(
         token=secrets.get("telegram_bot_token"),
@@ -1567,6 +1597,16 @@ def _run_scan_locked(
             state.pop("recruiter_body", None)
             state["recruiter_body2"] = dict(list(BODY_HAS_RAD.items())[-2000:])
             save_json(STATE_PATH, state)
+            _mark(f"alerts {alerts_sent}, state saved", started)
+
+    # 느린 작업(그림 판독)은 알림과 저장이 끝난 다음에 한다
+    if not dry_run or write_docs:
+        read = _run_bounded(
+            {"eligibility": functools.partial(update_eligibility, all_rad_jobs, limit=30, budget_sec=90, today=today_iso)},
+            1,
+            ELIGIBILITY_BUDGET_SEC,
+        )
+        _mark(f"eligibility {read.get('eligibility', 'timeout')}", started)
 
     docs_payload["alerts_sent"] = alerts_sent
     return docs_payload
@@ -1595,4 +1635,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    code = main()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)  # 버려둔 느린 작업을 기다리다 시간 초과되지 않게 바로 끝낸다
