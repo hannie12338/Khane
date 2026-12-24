@@ -2826,18 +2826,29 @@
       "block": false,
       "auto": true,
       "rv": 2,
-      "tries": 2,
+      "tries": 3,
       "time": "",
-      "tv": 2
+      "tv": 2,
+      "td": ""
     },
-    "a04a47cf9de5f0bc": {
+    "f92dfac9bb88b77b": {
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "block": false,
+      "auto": true,
+      "rv": 2,
+      "time": "",
+      "tv": 2,
+      "td": "2026-12-30"
+    },
+    "a5098912c814cca3": {
       "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
       "rv": 2,
       "tries": 1,
-      "time": "",
-      "tv": 2
+      "time": "13:00",
+      "tv": 2,
+      "td": "2026-12-30"
     }
   }
 }
