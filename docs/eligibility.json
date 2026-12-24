@@ -2618,14 +2618,6 @@
       "time": "",
       "tv": 2
     },
-    "f92dfac9bb88b77b": {
-      "req": "필수 경력 조건 안 보임 (원문도 확인)",
-      "block": false,
-      "auto": true,
-      "rv": 2,
-      "time": "",
-      "tv": 2
-    },
     "ed3c0dce7964875b": {
       "req": "원문에서 확인 필요",
       "block": false,
@@ -2839,6 +2831,15 @@
       "tv": 2
     },
     "69a01d124371aa12": {
+      "req": "원문에서 확인 필요",
+      "block": false,
+      "auto": true,
+      "rv": 2,
+      "tries": 2,
+      "time": "",
+      "tv": 2
+    },
+    "a04a47cf9de5f0bc": {
       "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
