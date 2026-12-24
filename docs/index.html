@@ -2131,10 +2131,25 @@ let ELIG = {};
 async function loadEligibility(){
   try { const r = await fetch("eligibility.json", {cache:"no-store"}); if (r.ok) ELIG = (await r.json()).jobs || {}; } catch (e) {}
 }
+// 제목에 방사선사가 없는 통합 공고는 원문에서 읽은 방사선사 칸 설명(info)으로 분야를 정한다
+function deptFromInfo(info){
+  const t = String(info || "");
+  if (/초음파/.test(t)) return "초음파";
+  if (/혈관조영|심혈관|심장혈관/.test(t)) return "혈관조영";
+  if (/핵의학/.test(t)) return "핵의학과";
+  if (/방사선종양|방사선치료/.test(t)) return "방사선종양학과";
+  if (/건강검진|검진센터|건진/.test(t)) return "건강검진";
+  if (/영상의학/.test(t)) return "영상의학과";
+  return "";
+}
 function applyEligDeadlines(){
   [APP?.docs?.jobs].forEach(list => (list || []).forEach(j => {
     const d = ELIG[j.id]?.deadline;
     if (d && String(j.deadline || "2099") >= "2090") j.deadline = d;
+    if (!j.dept || j.dept === "기타"){
+      const dept = deptFromInfo(ELIG[j.id]?.info);
+      if (dept) j.dept = dept;
+    }
   }));
   closePastShortJobs();
 }
@@ -2848,7 +2863,7 @@ function renderJobs(){
     if (typ && typeGroup(j) !== typ) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
     if (q){
-      const hay = `${j.org} ${j.field} ${j.place} ${deptLabel(j.dept)} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
+      const hay = `${j.org} ${j.field} ${j.place} ${deptLabel(j.dept)} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${ELIG[j.id]?.info||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
