@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-22 10:28",
+  "updated": "2026-12-24 23:30",
   "source": "공식 공개 정보 통합 (공공 의료장비 현황 · Europe PMC 논문 · 병원 공식 공고·미션·핵심가치)",
   "stats": {
-    "hospitals_count": 141,
+    "hospitals_count": 150,
     "equipment_count": 138,
     "core_values_count": 138,
     "apply_meta_count": 104,
@@ -18018,7 +18018,8 @@
         "license": "보도사진",
         "thumb": "UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdACK12fisD7sCNWfgJUdqkAD+01WnfW+M0YEb/a26RUq33TYQ2+zVxw62MJg5hdtWMQfu8o6dV+G0TOkjeABdZF9krU8wINvOMuHWuyqelGe6LstB04vy0+34bTm2qJsTUu3mEoH+JnF2js7ihDnF+fAVNFgAAA=="
       },
-      "desc": "서울 노원구의 대학병원. 을지재단 계열. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료: 엘렉타 Synergy."
+      "desc": "서울 노원구의 대학병원. 을지재단 계열. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료: 엘렉타 Synergy.",
+      "beds": 553
     },
     "원광대학교 산본병원": {
       "tier": "2차대학",
@@ -18209,7 +18210,8 @@
         "license": "보도사진",
         "thumb": "UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdIDZgwBgG2W5RK+x6w4R0AAD94pWVk5QaZ07IWcTwwSwVN36IzU26KIPosdjSWDahZIfPxvK+9vAyw8JQyYrvWf1MHk5YZbL6zfxeSPalOM38IEo0QbPQ+QyEc2eT5BDKWVLIBEge4y8vaHL5X4TigknCUlfKk2EoQpeWNcgA"
       },
-      "desc": "광주 광산구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
+      "desc": "광주 광산구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
+      "beds": 542
     },
     "대구보훈병원": {
       "tier": "공공·의료원",
@@ -18417,7 +18419,8 @@
         "license": "공공누리 1유형",
         "thumb": "UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JQBUesYsbbafjRMMUvvYAAP1R1h5tcO33in/kj+agTm5pG4QYqlQ3fGleJF+SO64J/hT7q0yen7sDK8p5FNV+kccux2Rw8poejBIQgGlrFErY59BCIgHNREXrlGw9r6j7qe3YpzThsp0xhuXl05a5fUaNr6+QkKAAAA=="
       },
-      "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포."
+      "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포.",
+      "beds": 539
     },
     "대구파티마병원": {
       "tier": "일반종합",
@@ -18825,7 +18828,8 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZwC/OCHmlmNt7mVWaAAA/f0zJD8ttRU5bBYF9xq5xvW6Et6LQSNO+wiem3JO8sdZaeNjJyQisHs2EABWSZRHbJIFLjIUe0+A6D8AAAA="
       },
-      "desc": "경북 안동시의 종합병원. CT 6대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX."
+      "desc": "경북 안동시의 종합병원. CT 6대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX.",
+      "beds": 1049
     },
     "예수병원": {
       "tier": "일반종합",
@@ -18968,7 +18972,8 @@
         "license": "보도사진",
         "thumb": "UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JQBOgtQI/wXdwTRW0Q/jFrQDx4AD+00k/e+KM8lETiz3FdT0J2UR0FNmzfrPfpGHSdFqQlvdZHafP8AaIL1WnGul+5g/X38rF/Sj1waHMOyeBXTLFRfQUzw3O7ZJ1qS2ESLbNPzkG6grqS7mx8wR+1NQrXCpFDA8BYHV1MQdsrB7ViuxbW2GiRUqKGZAA"
       },
-      "desc": "전북 전주시의 종합병원. CT 4대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 엘렉타 Versa HD."
+      "desc": "전북 전주시의 종합병원. CT 4대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 엘렉타 Versa HD.",
+      "beds": 754
     },
     "광주기독병원": {
       "tier": "일반종합",
@@ -19343,7 +19348,8 @@
         "license": "보도사진",
         "thumb": "UklGRroAAABXRUJQVlA4IK4AAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JaACdMoMsrGqAlPTFS6sSx6zeMXNaUAD8eO59TbV+tQeQTP+2mHNvprlKLIpfawNo8QjpmXweZ388NaMHNFcJtTHfDZ7WKw8P2ZSb5cwgiSkxnPGr/4fjn0qdvsVl98O/LZ6ssGBn6W5xUmd5a8kc8qpxeHunxQl79cYX4XPY/gpt8kYWm6gznaNULNGqGC3L/X4AAAA="
       },
-      "desc": "제주 제주시의 종합병원. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료: 엘렉타 Versa HD. 최근: 2025년 방사선치료기 Versa HD 도입."
+      "desc": "제주 제주시의 종합병원. CT 3대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료: 엘렉타 Versa HD. 최근: 2025년 방사선치료기 Versa HD 도입.",
+      "beds": 552
     },
     "근로복지공단 대전병원": {
       "tier": "공공·의료원",
@@ -19386,6 +19392,366 @@
         ]
       },
       "desc": "대전 대덕구의 근로복지공단 직영 종합병원(262병상). 산업재해 환자의 치료·재활 중심, 1991년 개원. CT 1대 · MRI 1대."
+    },
+    "국군수도병원": {
+      "tier": "공공·의료원",
+      "region": "경기",
+      "place": "경기 성남시",
+      "beds": 680,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (3대)"
+        ],
+        "MRI": [
+          "모델 미공개 (4대)"
+        ],
+        "NM": [
+          "모델 미공개 (1대)"
+        ],
+        "US": [
+          "모델 미공개 (16대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (1대)"
+        ],
+        "BMD": [
+          "모델 미공개 (1대)"
+        ],
+        "Dental": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 4,
+        "NM": 1,
+        "US": 16,
+        "Mammo": 1,
+        "BMD": 1,
+        "Dental": 1
+      },
+      "core_values": {
+        "mission": "국군 장병과 국민의 생명 수호",
+        "values": [],
+        "issues": [
+          "2022년 국군외상센터 개소"
+        ]
+      },
+      "desc": "경기 성남시 분당구의 군 최상위 병원(680병상). 국군의무사령부 소속이며 국군외상센터를 운영한다. 방사선사는 병원 자체 공고가 아니라 국방부 군무원 채용으로 뽑는 점이 다르다. CT 3대 · MRI 4대 · PET 1대."
+    },
+    "문경제일병원": {
+      "tier": "일반종합",
+      "region": "경북",
+      "place": "경북 문경시",
+      "beds": 638,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (2대)"
+        ],
+        "MRI": [
+          "모델 미공개 (1대)"
+        ],
+        "US": [
+          "모델 미공개 (9대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (1대)"
+        ],
+        "BMD": [
+          "모델 미공개 (1대)"
+        ],
+        "Dental": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 1,
+        "US": 9,
+        "Mammo": 1,
+        "BMD": 1,
+        "Dental": 1
+      },
+      "core_values": {
+        "mission": "Good Friends — 친구 같은 병원",
+        "values": [
+          "박애",
+          "사랑",
+          "친절",
+          "환자 중심"
+        ],
+        "issues": []
+      },
+      "desc": "경북 문경시의 종합병원(638병상). 1981년 개원했고 급성기·산재·정신과 병동과 지역응급의료센터, 건강증진센터를 운영한다. CT 2대 · MRI 1대."
+    },
+    "안동성소병원": {
+      "tier": "일반종합",
+      "region": "경북",
+      "place": "경북 안동시",
+      "beds": 619,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (2대)"
+        ],
+        "MRI": [
+          "모델 미공개 (2대)"
+        ],
+        "US": [
+          "모델 미공개 (19대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (2대)"
+        ],
+        "BMD": [
+          "모델 미공개 (1대)"
+        ],
+        "Dental": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "US": 19,
+        "Mammo": 2,
+        "BMD": 1,
+        "Dental": 1
+      },
+      "core_values": {
+        "mission": "믿을 수 있는 병원, 고객감동으로 지역사회와 하나 되는 병원",
+        "values": [],
+        "issues": []
+      },
+      "desc": "경북 안동시의 종합병원(619병상). 1909년 선교사들의 진료에서 시작한 병원이다. 응급의료센터와 건강검진센터를 운영한다. CT 2대 · MRI 2대."
+    },
+    "목포한국병원": {
+      "tier": "일반종합",
+      "region": "전남",
+      "place": "전남 목포시",
+      "beds": 577,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (4대)"
+        ],
+        "MRI": [
+          "모델 미공개 (2대)"
+        ],
+        "US": [
+          "모델 미공개 (32대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (1대)"
+        ],
+        "BMD": [
+          "모델 미공개 (1대)"
+        ],
+        "Dental": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "US": 32,
+        "Mammo": 1,
+        "BMD": 1,
+        "Dental": 1
+      },
+      "core_values": {
+        "mission": "지역의 응급의료를 책임지는 병원",
+        "values": [],
+        "issues": [
+          "2026년 가천대 길병원과 중증외상 진료 협력"
+        ]
+      },
+      "desc": "전남 목포시의 종합병원(577병상). 권역응급의료센터와 권역외상센터, 닥터헬기를 운영해 응급·외상 영상검사 비중이 크다. CT 4대 · MRI 2대."
+    },
+    "좋은강안병원": {
+      "tier": "일반종합",
+      "region": "부산",
+      "place": "부산 수영구",
+      "beds": 570,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (5대)"
+        ],
+        "MRI": [
+          "모델 미공개 (3대)"
+        ],
+        "NM": [
+          "모델 미공개 (1대)"
+        ],
+        "US": [
+          "모델 미공개 (45대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (3대)"
+        ],
+        "BMD": [
+          "모델 미공개 (3대)"
+        ],
+        "Dental": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 5,
+        "MRI": 3,
+        "NM": 1,
+        "US": 45,
+        "Mammo": 3,
+        "BMD": 3,
+        "Dental": 1
+      },
+      "core_values": {
+        "mission": "환자가 좋아하고 직원이 좋아하며 사회가 좋아하는 병원",
+        "values": [],
+        "issues": [
+          "2026년 11월 지역응급의료센터 개소",
+          "암센터 특성화(2020년부터)"
+        ]
+      },
+      "desc": "부산 수영구의 종합병원(570병상). 은성의료재단(좋은병원들) 소속이며 암센터·유방센터·응급의료센터를 운영한다. 방사선 치료까지 하는 병원이다. CT 5대 · MRI 3대 · PET 1대."
+    },
+    "동강병원": {
+      "tier": "일반종합",
+      "region": "울산",
+      "place": "울산 중구",
+      "beds": 552,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (4대)"
+        ],
+        "MRI": [
+          "모델 미공개 (2대)"
+        ],
+        "NM": [
+          "모델 미공개 (1대)"
+        ],
+        "US": [
+          "모델 미공개 (39대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (1대)"
+        ],
+        "BMD": [
+          "모델 미공개 (2대)"
+        ],
+        "Dental": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 2,
+        "NM": 1,
+        "US": 39,
+        "Mammo": 1,
+        "BMD": 2,
+        "Dental": 1
+      },
+      "core_values": {
+        "mission": "신뢰와 존중의 고객중심병원",
+        "values": [
+          "성실",
+          "화합",
+          "친절"
+        ],
+        "issues": []
+      },
+      "desc": "울산 중구의 종합병원(552병상). 1981년 개원했고 지역응급의료센터와 심장·뇌혈관 진료가 강점이다. CT 4대 · MRI 2대 · PET 1대."
+    },
+    "김포우리병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 김포시",
+      "beds": 525,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (4대)"
+        ],
+        "MRI": [
+          "모델 미공개 (3대)"
+        ],
+        "NM": [
+          "모델 미공개 (1대)"
+        ],
+        "US": [
+          "모델 미공개 (35대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (2대)"
+        ],
+        "BMD": [
+          "모델 미공개 (2대)"
+        ],
+        "Dental": [
+          "모델 미공개 (1대)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 4,
+        "MRI": 3,
+        "NM": 1,
+        "US": 35,
+        "Mammo": 2,
+        "BMD": 2,
+        "Dental": 1
+      },
+      "core_values": {
+        "mission": "환자에게 신뢰받고 지역사회와 함께 성장하는 병원",
+        "values": [
+          "환자중심",
+          "지역상생"
+        ],
+        "issues": [
+          "2023년 11층 신관 개원, 핵의학과 신설"
+        ]
+      },
+      "desc": "경기 김포시의 종합병원(525병상). 2002년 개원했고 2023년 신관을 열어 암 진료와 건강증진센터를 키웠다. CT 4대 · MRI 3대 · PET 1대."
+    },
+    "시화병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 시흥시",
+      "beds": 515,
+      "key_equipment": {
+        "CT": [
+          "모델 미공개 (3대)"
+        ],
+        "MRI": [
+          "모델 미공개 (3대)"
+        ],
+        "US": [
+          "모델 미공개 (10대)"
+        ],
+        "Mammo": [
+          "모델 미공개 (1대)"
+        ],
+        "BMD": [
+          "모델 미공개 (1대)"
+        ],
+        "upcoming": [
+          "중입자치료센터 (2025년 투자 양해각서, 추진 중)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 3,
+        "US": 10,
+        "Mammo": 1,
+        "BMD": 1
+      },
+      "core_values": {
+        "mission": "고객이 신뢰하고 사랑하는 세계 최고의 병원",
+        "values": [
+          "환자의 필요 최우선"
+        ],
+        "issues": [
+          "2025년 중입자치료센터 추진(투자 양해각서 5000억 원)"
+        ]
+      },
+      "desc": "경기 시흥시의 종합병원(515병상). 2020년 신축 이전했고 심뇌혈관센터와 산업보건센터를 운영한다. CT 3대 · MRI 3대."
     }
   }
 }

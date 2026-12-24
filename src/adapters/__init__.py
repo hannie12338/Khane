@@ -27,7 +27,7 @@ from .hospitals import (
     scrape_uuh,
     scrape_yumc,
 )
-from .platforms import scrape_generic_html, scrape_ninehire, scrape_recruiter
+from .platforms import scrape_generic_html, scrape_hanheart, scrape_jesus, scrape_kdh, scrape_ninehire, scrape_recruiter
 
 ADAPTERS: Dict[str, Callable[[Dict[str, Any]], List[RawJob]]] = {
     "recruiter": scrape_recruiter,
@@ -41,6 +41,9 @@ ADAPTERS: Dict[str, Callable[[Dict[str, Any]], List[RawJob]]] = {
     "uuh": scrape_uuh,
     "chamc": scrape_chamc,
     "generic_html": scrape_generic_html,
+    "kdh": scrape_kdh,
+    "jesus": scrape_jesus,
+    "hanheart": scrape_hanheart,
     "alio": scrape_alio,
     "jobkorea": scrape_jobkorea,
     "incruit": scrape_incruit,

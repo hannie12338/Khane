@@ -260,10 +260,63 @@ def scrape_ninehire(portal: Dict[str, Any]) -> List[RawJob]:
     return jobs
 
 
+def scrape_kdh(portal: Dict[str, Any]) -> List[RawJob]:
+    """강동성심병원 채용 사이트 (div 목록)."""
+    body = fetch(portal["list_url"]).text
+    jobs: List[RawJob] = []
+    for block in body.split('class="main_list_line">')[1:]:
+        m = re.search(r'main_list_line_tit[^>]*>\s*<div>(.*?)</div>', block, re.S)
+        if not m:
+            continue
+        title = _clean_text(m.group(1))
+        dates = re.findall(r"20\d\d\.\d\d\.\d\d", block[:900])
+        deadline = dates[0].replace(".", "-") if dates else ""
+        jobs.append(RawJob(title=title, url=portal["site_url"], start="", deadline=deadline,
+                           closed=False, extra_text=title))
+    return jobs
+
+
+def scrape_jesus(portal: Dict[str, Any]) -> List[RawJob]:
+    """예수병원 채용 공개 API."""
+    data = json.loads(fetch("https://www.jesushospital.com/api/public/recruit?langCd=ko").text)
+    jobs: List[RawJob] = []
+    for x in data.get("noticeList") or []:
+        title = _clean_text(str(x.get("title") or ""))
+        if not title:
+            continue
+        st = str(x.get("applyStDt") or "")[:10].replace(".", "-")
+        ed = str(x.get("applyEdDt") or "")[:10].replace(".", "-")
+        jobs.append(RawJob(title=title, url="https://www.jesushospital.com/recruit/" + str(x.get("recruitId") or ""),
+                           start=st, deadline=ed, closed=False,
+                           extra_text=title + " " + str(x.get("deptNm") or "")))
+    return jobs
+
+
+def scrape_hanheart(portal: Dict[str, Any]) -> List[RawJob]:
+    """창원한마음병원 채용 사이트 (카드 목록)."""
+    resp = fetch(portal["list_url"])
+    jobs: List[RawJob] = []
+    for href, inner in re.findall(r'<a\s+href="([^"]*mode=view[^"]*)"[^>]*>(.*?)</a>', resp.text, re.S):
+        m = re.search(r"<h4[^>]*>(.*?)</h4>", inner, re.S)
+        if not m:
+            continue
+        text = _clean_text(inner)
+        start, deadline = extract_date_range(text)
+        jobs.append(RawJob(title=_clean_text(m.group(1)),
+                           url=urllib.parse.urljoin(resp.url, html.unescape(href)),
+                           start=start, deadline=deadline,
+                           closed="지원마감" in text, extra_text=text))
+    return jobs
+
+
 def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
     """Generic HTML <tr>/<li> notice-board scraper."""
     resp = fetch(portal["list_url"])
     body = resp.text
+    if portal.get("strict"):
+        # 긴 class·아이콘 때문에 행이 길이 제한에 걸리지 않게 정리
+        body = re.sub(r"<svg\b.*?</svg>", "", body, flags=re.S | re.I)
+        body = re.sub(r'\s(?:class|style)="[^"]*"', "", body)
     jobs: List[RawJob] = []
     seen_titles = set()
 
@@ -301,6 +354,9 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
                 continue
 
         if len(title) > 200 or title in seen_titles:
+            continue
+        # strict: 진료과 메뉴 같은 링크를 공고로 잡지 않는다
+        if portal.get("strict") and not re.search(r"채용|모집|공고|방사선사|직원", title):
             continue
         if re.match(r"^(채용공고|인재채용|채용안내|채용정보|입사지원|공지사항|지원서작성)$", title):
             continue

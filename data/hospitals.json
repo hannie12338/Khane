@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "전국 제6기 상급종합병원(47) + 주요 2차 대학병원(32) + 공공·지방의료원(21) + 전국 종합병원·의원 통합 수집기 (총 106개 대상)",
+    "description": "전국 제6기 상급종합병원(47) + 주요 2차 대학병원(32) + 공공·지방의료원(21) + 전국 종합병원·의원 통합 수집기 (총 133개 대상)",
     "tertiary_count": 47
   },
   "portals": [
@@ -1408,6 +1408,490 @@
           "match": []
         }
       ]
+    },
+    {
+      "id": "bohun_seoul",
+      "adapter": "generic_html",
+      "list_url": "https://www.bohun.or.kr/seoul/na/ntt/selectNttList.do?mi=32253&bbsId=1158",
+      "site_url": "https://www.bohun.or.kr/seoul/na/ntt/selectNttList.do?mi=32253&bbsId=1158",
+      "geo_restricted_kr": true,
+      "default_hospital": "중앙보훈병원",
+      "hospitals": [
+        {
+          "name": "중앙보훈병원",
+          "tier": "공공·의료원",
+          "region": "서울",
+          "place": "서울 강동구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "bohun_gwangju",
+      "adapter": "generic_html",
+      "list_url": "https://www.bohun.or.kr/gwangju/na/ntt/selectNttList.do?mi=32890&bbsId=1158",
+      "site_url": "https://www.bohun.or.kr/gwangju/na/ntt/selectNttList.do?mi=32890&bbsId=1158",
+      "geo_restricted_kr": true,
+      "default_hospital": "광주보훈병원",
+      "hospitals": [
+        {
+          "name": "광주보훈병원",
+          "tier": "공공·의료원",
+          "region": "광주",
+          "place": "광주 광산구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "hanheart",
+      "adapter": "hanheart",
+      "list_url": "https://recruit.hanheart.co.kr/02_recruit/01_recruit.php",
+      "site_url": "https://recruit.hanheart.co.kr/02_recruit/01_recruit.php",
+      "geo_restricted_kr": true,
+      "default_hospital": "창원한마음병원",
+      "hospitals": [
+        {
+          "name": "창원한마음병원",
+          "tier": "일반종합",
+          "region": "경남",
+          "place": "경남 창원시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "jesus",
+      "adapter": "jesus",
+      "list_url": "https://www.jesushospital.com/recruit",
+      "site_url": "https://www.jesushospital.com/recruit",
+      "geo_restricted_kr": true,
+      "default_hospital": "예수병원",
+      "hospitals": [
+        {
+          "name": "예수병원",
+          "tier": "일반종합",
+          "region": "전북",
+          "place": "전북 전주시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "eulji_daejeon",
+      "adapter": "generic_html",
+      "list_url": "https://www.emc.ac.kr/info/info_pg06_04.jsp",
+      "site_url": "https://www.emc.ac.kr/info/info_pg06_04.jsp",
+      "geo_restricted_kr": true,
+      "default_hospital": "대전을지대학교병원",
+      "hospitals": [
+        {
+          "name": "대전을지대학교병원",
+          "tier": "2차대학",
+          "region": "대전",
+          "place": "대전 서구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "eulji_nowon",
+      "adapter": "generic_html",
+      "list_url": "https://www.eulji.or.kr/info/info_pg06_04.jsp",
+      "site_url": "https://www.eulji.or.kr/info/info_pg06_04.jsp",
+      "geo_restricted_kr": true,
+      "default_hospital": "노원을지대학교병원",
+      "hospitals": [
+        {
+          "name": "노원을지대학교병원",
+          "tier": "2차대학",
+          "region": "서울",
+          "place": "서울 노원구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "semyung",
+      "adapter": "generic_html",
+      "list_url": "https://www.phgidok.com/main/custom/recruiter/",
+      "site_url": "https://www.phgidok.com/main/custom/recruiter/",
+      "geo_restricted_kr": true,
+      "default_hospital": "포항세명기독병원",
+      "hospitals": [
+        {
+          "name": "포항세명기독병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 포항시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "onhospital",
+      "adapter": "generic_html",
+      "list_url": "https://onhospital.org/board_RdSH58",
+      "site_url": "https://onhospital.org/board_RdSH58",
+      "geo_restricted_kr": true,
+      "default_hospital": "부산 온종합병원",
+      "hospitals": [
+        {
+          "name": "부산 온종합병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 부산진구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "dumc_ilsan",
+      "adapter": "generic_html",
+      "list_url": "https://www.dumc.or.kr/is/board/commBoardRecruitList.do",
+      "site_url": "https://www.dumc.or.kr/is/board/commBoardRecruitList.do",
+      "geo_restricted_kr": true,
+      "default_hospital": "동국대학교 일산병원",
+      "hospitals": [
+        {
+          "name": "동국대학교 일산병원",
+          "tier": "2차대학",
+          "region": "경기",
+          "place": "경기 고양시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "mgjh",
+      "adapter": "generic_html",
+      "list_url": "https://www.mgjh.co.kr/bbs/board.php?bo_table=job_01",
+      "site_url": "https://www.mgjh.co.kr/bbs/board.php?bo_table=job_01",
+      "geo_restricted_kr": true,
+      "default_hospital": "문경제일병원",
+      "hospitals": [
+        {
+          "name": "문경제일병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 문경시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "knuh_kangwon",
+      "adapter": "generic_html",
+      "list_url": "https://www.knuh.or.kr/hospitalinfo/hospitalinfo_03_05_list.asp",
+      "site_url": "https://www.knuh.or.kr/hospitalinfo/hospitalinfo_03_05_list.asp",
+      "geo_restricted_kr": true,
+      "default_hospital": "강원대학교병원",
+      "hospitals": [
+        {
+          "name": "강원대학교병원",
+          "tier": "2차대학",
+          "region": "강원",
+          "place": "강원 춘천시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "kdh",
+      "adapter": "kdh",
+      "list_url": "https://recruit.kdh.or.kr/",
+      "site_url": "https://recruit.kdh.or.kr/",
+      "geo_restricted_kr": true,
+      "default_hospital": "강동성심병원",
+      "hospitals": [
+        {
+          "name": "강동성심병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 강동구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "sungso",
+      "adapter": "generic_html",
+      "list_url": "https://sungso.com/bj_board/bjbrd_list.htm?board_id=0505",
+      "site_url": "https://sungso.com/bj_board/bjbrd_list.htm?board_id=0505",
+      "geo_restricted_kr": true,
+      "default_hospital": "안동성소병원",
+      "hospitals": [
+        {
+          "name": "안동성소병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 안동시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "stcarollo",
+      "adapter": "recruiter",
+      "host": "stcarollo.recruiter.co.kr",
+      "site_url": "https://stcarollo.recruiter.co.kr/app/jobnotice/list",
+      "default_hospital": "성가롤로병원",
+      "hospitals": [
+        {
+          "name": "성가롤로병원",
+          "tier": "일반종합",
+          "region": "전남",
+          "place": "전남 순천시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "hank",
+      "adapter": "generic_html",
+      "list_url": "https://www.hank.co.kr/pages/job/CV_list.php",
+      "site_url": "https://www.hank.co.kr/pages/job/CV_list.php",
+      "geo_restricted_kr": true,
+      "default_hospital": "목포한국병원",
+      "hospitals": [
+        {
+          "name": "목포한국병원",
+          "tier": "일반종합",
+          "region": "전남",
+          "place": "전남 목포시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "gangan",
+      "adapter": "generic_html",
+      "list_url": "https://www.gang-an.or.kr/news/recruit",
+      "site_url": "https://www.gang-an.or.kr/news/recruit",
+      "geo_restricted_kr": true,
+      "default_hospital": "좋은강안병원",
+      "hospitals": [
+        {
+          "name": "좋은강안병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 수영구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "mjh",
+      "adapter": "generic_html",
+      "list_url": "https://mjh.or.kr/employ/recruit_notice/list.do",
+      "site_url": "https://mjh.or.kr/employ/recruit_notice/list.do",
+      "geo_restricted_kr": true,
+      "default_hospital": "명지병원",
+      "hospitals": [
+        {
+          "name": "명지병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 고양시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "pohangsmh",
+      "adapter": "generic_html",
+      "list_url": "https://www.pohangsmh.co.kr/content/01intro/12_01.php",
+      "site_url": "https://www.pohangsmh.co.kr/content/01intro/12_01.php",
+      "geo_restricted_kr": true,
+      "default_hospital": "포항성모병원",
+      "hospitals": [
+        {
+          "name": "포항성모병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 포항시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "dkmc",
+      "adapter": "generic_html",
+      "list_url": "https://www.dkmc.or.kr/hosguide/hosguide04_01.php",
+      "site_url": "https://www.dkmc.or.kr/hosguide/hosguide04_01.php",
+      "geo_restricted_kr": true,
+      "default_hospital": "동강병원",
+      "hospitals": [
+        {
+          "name": "동강병원",
+          "tier": "일반종합",
+          "region": "울산",
+          "place": "울산 중구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "halla",
+      "adapter": "generic_html",
+      "list_url": "https://www.hallahosp.co.kr/bbs/board.php?bo_table=5_3_2_1",
+      "site_url": "https://www.hallahosp.co.kr/bbs/board.php?bo_table=5_3_2_1",
+      "geo_restricted_kr": true,
+      "default_hospital": "제주한라병원",
+      "hospitals": [
+        {
+          "name": "제주한라병원",
+          "tier": "일반종합",
+          "region": "제주",
+          "place": "제주 제주시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "kch",
+      "adapter": "generic_html",
+      "list_url": "https://www.kch.or.kr/user/board/lists/board_cd/notice",
+      "site_url": "https://www.kch.or.kr/user/board/lists/board_cd/notice",
+      "geo_restricted_kr": true,
+      "default_hospital": "광주기독병원",
+      "hospitals": [
+        {
+          "name": "광주기독병원",
+          "tier": "일반종합",
+          "region": "광주",
+          "place": "광주 남구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "busanmc",
+      "adapter": "generic_html",
+      "list_url": "https://www.busanmc.or.kr/busanmc/index.php?pCode=recruit",
+      "site_url": "https://www.busanmc.or.kr/busanmc/index.php?pCode=recruit",
+      "geo_restricted_kr": true,
+      "default_hospital": "부산의료원",
+      "hospitals": [
+        {
+          "name": "부산의료원",
+          "tier": "공공·의료원",
+          "region": "부산",
+          "place": "부산 연제구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "gwhospital",
+      "adapter": "generic_html",
+      "list_url": "http://www.gwhospital.co.kr/intro/recruit_list.php",
+      "site_url": "http://www.gwhospital.co.kr/intro/recruit_list.php",
+      "geo_restricted_kr": true,
+      "default_hospital": "김포우리병원",
+      "hospitals": [
+        {
+          "name": "김포우리병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 김포시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "dmc_bundang",
+      "adapter": "generic_html",
+      "list_url": "https://www.dmc.or.kr/recruit/",
+      "site_url": "https://www.dmc.or.kr/recruit/",
+      "geo_restricted_kr": true,
+      "default_hospital": "분당제생병원",
+      "hospitals": [
+        {
+          "name": "분당제생병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 성남시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "shhosp",
+      "adapter": "generic_html",
+      "list_url": "https://www.shhosp.co.kr/group/intro/job/noticeList.do",
+      "site_url": "https://www.shhosp.co.kr/group/intro/job/noticeList.do",
+      "geo_restricted_kr": true,
+      "default_hospital": "시화병원",
+      "hospitals": [
+        {
+          "name": "시화병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 시흥시",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "fatima",
+      "adapter": "generic_html",
+      "list_url": "https://www.fatima.or.kr/main/contents.do?a_num=84812516",
+      "site_url": "https://www.fatima.or.kr/main/contents.do?a_num=84812516",
+      "geo_restricted_kr": true,
+      "default_hospital": "대구파티마병원",
+      "hospitals": [
+        {
+          "name": "대구파티마병원",
+          "tier": "일반종합",
+          "region": "대구",
+          "place": "대구 동구",
+          "match": []
+        }
+      ],
+      "strict": true
+    },
+    {
+      "id": "andong",
+      "adapter": "generic_html",
+      "list_url": "https://www.andonghospital.co.kr/job/list.do",
+      "site_url": "https://www.andonghospital.co.kr/job/list.do",
+      "geo_restricted_kr": true,
+      "default_hospital": "안동병원",
+      "hospitals": [
+        {
+          "name": "안동병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 안동시",
+          "match": []
+        }
+      ],
+      "strict": true
     },
     {
       "id": "alio_public",
