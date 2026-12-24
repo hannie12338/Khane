@@ -68,15 +68,15 @@ def classify_dept(title: str, note: str = "") -> str:
     t = f"{title} {note}"
     if re.search(r"초음파|소노그래퍼|sonographer", t, re.I):
         return "초음파"
-    if re.search(r"혈관조영|혈관중재|중재시술|인터벤션|심뇌혈관|심혈관|심장혈관|심장센터|조영실|angio", t, re.I):
+    if re.search(r"혈관조영|혈관중재|중재시술|인터벤션|심뇌혈관|심혈관|심장혈관|심장센터|조영실|angio|심장\s*전기\s*생리|EP실|부정맥|심방세동", t, re.I):
         return "혈관조영"
     if re.search(r"핵의학|PET|동위원소", t, re.I):
         return "핵의학과"
-    if re.search(r"방사선종양|방사선치료|선형가속|치료실", t):
+    if re.search(r"방사선종양|방사선치료|선형가속|치료실|선량\s*설계", t):
         return "방사선종양학과"
-    if re.search(r"건강증진|검진|건진", t):
+    if re.search(r"건강증진|검진|건진|차움", t):
         return "건강검진"
-    if re.search(r"영상|\bCT\b|\bMR[IA]?\b|일반촬영|촬영", t, re.I):
+    if re.search(r"영상|\bCT\b|\bMR[IA]?\b|일반촬영|촬영|방사선\s*검사", t, re.I):
         return "영상의학과"
     return "기타"
 

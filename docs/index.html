@@ -2075,6 +2075,7 @@ function cleanTitle(t){
     .replace(/^\[\d+회차\]\s*/, "")
     .replace(/★\s*내용\s*수정\s*★\s*/g, "")
     .replace(/\s*자세히\s*보기\s*$/, "")
+    .replace(/\s*D-\d{1,3}\s*$/, "")
     .replace(/\s{2,}/g, " ")
     .trim();
   return out || raw;
@@ -2093,14 +2094,16 @@ function shortTitle(j){
     .replace(/(^|\s)\d{2}\.\d{1,2}\s*(?=모집|$)/g, "$1");
   if (empKind(j)) t = t.replace(/(^|\s)(?:계약직|정규직|비정규직|임시직)(?=\s|$)/g, "$1");
   const kind = (empKind(j) || [])[0];
-  if (kind === "계약직") t = t.replace(/(^|[^\/가-힣])(?:계약직|비정규직|기간제(?:\s*근로자)?)(?!\s*(?:\/|or|및))/g, "$1 ");
+  if (kind === "계약직") t = t.replace(/(^|[^\/가-힣])(?:계약직|비정규직|기간제(?:\s*근로자)?)(?![원으이은을]|\s*(?:\/|or|및))/g, "$1 ");
   if (kind === "정규직") t = t.replace(/(^|[^\/가-힣])정규직(?!\s*(?:\/|or|및|전환|[,.]))/g, "$1 ");
-  if (kind === "휴직대체") t = t.replace(/(?:육아\s*)?휴직\s*(?:기간\s*)?대체\s*(?:근로자|인력|자)?|(?:육아\s*)?대체\s*(?:근로자|인력)/g, " ");
+  if (kind === "휴직대체") t = t.replace(/(?:출산\s*휴가\s*|육아\s*)?휴직\s*(?:기간\s*)?대체\s*(?:근로자|인력|자)?|(?:출산\s*휴가\s*|육아\s*)?대체\s*(?:근로자|인력)/g, " ");
   if (kind === "파트타임") t = t.replace(/\(\s*(?:아르바이트|파트\s*타임|알바)\s*\)/g, " ");
   t = t.replace(/([(\[])\s*[:,\/·\-]\s*/g, "$1").replace(/\(\s*\)|\[\s*\]/g, " ");
   const words = t.trim().split(/\s+/);
   while (words.length > 1 && /병원$|의료원$|^(?:학교법인)$/.test(words[0]) && isOrg(words[0])) words.shift();
-  t = words.join(" ").replace(/^[\s\-_·:]+|[\s\-_·:]+$/g, "");
+  t = words.join(" ").replace(/^[\s\-_·:]+|[\s\-_·:]+$/g, "")
+    .replace(/([)\]])\s*[-–]\s+/g, "$1 ")
+    .replace(/^\(([^()]*방사선사[^()]*)\)\s*/, "$1 ").replace(/\s{2,}/g, " ").trim();
   return t.length >= 4 ? t : full;
 }
 // 태그: 전환형은 '정규직전환'(파란색), '경력'은 제목이 경력직 채용일 때만, '신입'은 표시 안 함
@@ -2142,12 +2145,21 @@ function deptFromInfo(info){
   if (/영상의학/.test(t)) return "영상의학과";
   return "";
 }
+// 서버 분류가 놓친 부서 이름(선량설계·EP실·방사선검사팀 등)을 제목에서 보완
+function deptFromTitle(title){
+  const t = String(title || "");
+  if (/선량\s*설계|방사선\s*종양|방사선\s*치료/.test(t)) return "방사선종양학과";
+  if (/심장\s*전기\s*생리|EP실|부정맥|심방세동|심도자|카테터/i.test(t)) return "혈관조영";
+  if (/차움|검진센터|건강검진/.test(t)) return "건강검진";
+  if (/방사선\s*(?:검사|촬영)|영상\s*(?:검사|의학|진단)/.test(t)) return "영상의학과";
+  return "";
+}
 function applyEligDeadlines(){
   [APP?.docs?.jobs].forEach(list => (list || []).forEach(j => {
     const d = ELIG[j.id]?.deadline;
     if (d && String(j.deadline || "2099") >= "2090") j.deadline = d;
     if (!j.dept || j.dept === "기타"){
-      const dept = deptFromInfo(ELIG[j.id]?.info);
+      const dept = deptFromInfo(ELIG[j.id]?.info) || deptFromTitle(j.field);
       if (dept) j.dept = dept;
     }
   }));
@@ -2958,7 +2970,7 @@ function renderJobs(){
       else if (j.left === 0) badge = '<span class="dday today">오늘 마감</span>';
       else badge = `<span class="dday ${j.left<=3?"soon":""}">D-${j.left}</span>`;
 
-      const metaParts = [deptLabel(j.dept)];
+      const metaParts = (j.dept && j.dept !== "기타") ? [j.dept] : [];
       if (j.sub && !["신입","경력","정규직전환형"].includes(j.sub) && !j.sub.includes("대체")) metaParts.push(j.sub);
       if (j.dupCount > 1) metaParts.push(`동일 공고 ${j.dupCount}건 통합`);
       const ek = empKind(j);
