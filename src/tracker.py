@@ -7,9 +7,12 @@ import concurrent.futures
 import datetime as dt
 import fcntl
 import functools
+import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -42,7 +45,6 @@ from src.classifier import (
 )
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.notifier import TelegramNotifier
-from src.eligibility import update_eligibility
 from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
@@ -84,6 +86,32 @@ def _run_bounded(calls: Dict[Any, Any], workers: int, budget_sec: float) -> Dict
         except Exception as e:
             print(f"[bounded] {futs[f]}: {e}")
     return out
+
+
+def _run_eligibility(jobs: List[Dict[str, Any]], today_iso: str) -> str:
+    """응시 조건 읽기(그림 판독 포함)는 따로 띄운 프로세스에서 한다.
+
+    같은 프로세스의 스레드로 돌리면 정규식이 큰 페이지에서 멈췄을 때 시간 상한도 못 지키고
+    수집 전체가 15분 제한에 걸려 실패했다. 따로 띄우면 시간이 되면 강제로 끝낼 수 있다.
+    """
+    fd, name = tempfile.mkstemp(prefix="eligibility-jobs-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(jobs, f, ensure_ascii=False, default=str)
+        res = subprocess.run(
+            [sys.executable, "-m", "src.eligibility", name, today_iso],
+            cwd=str(ROOT),
+            timeout=ELIGIBILITY_BUDGET_SEC,
+            check=False,
+        )
+        return "ok" if res.returncode == 0 else f"exit {res.returncode}"
+    except subprocess.TimeoutExpired:
+        return "timeout (강제 종료)"
+    finally:
+        try:
+            os.unlink(name)
+        except OSError:
+            pass
 
 
 def _mark(label: str, started: float) -> None:
@@ -1601,12 +1629,7 @@ def _run_scan_locked(
 
     # 느린 작업(그림 판독)은 알림과 저장이 끝난 다음에 한다
     if not dry_run or write_docs:
-        read = _run_bounded(
-            {"eligibility": functools.partial(update_eligibility, all_rad_jobs, limit=30, budget_sec=90, today=today_iso)},
-            1,
-            ELIGIBILITY_BUDGET_SEC,
-        )
-        _mark(f"eligibility {read.get('eligibility', 'timeout')}", started)
+        _mark(f"eligibility {_run_eligibility(all_rad_jobs, today_iso)}", started)
 
     docs_payload["alerts_sent"] = alerts_sent
     return docs_payload

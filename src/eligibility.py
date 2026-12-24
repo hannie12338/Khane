@@ -24,6 +24,7 @@ PATH = Path(__file__).resolve().parent.parent / "docs" / "eligibility.json"
 TIERS = ("상급종합", "2차대학", "공공·의료원", "일반종합")
 UNKNOWN = "원문에서 확인 필요"
 MAX_TRIES = 3
+MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리면 더 읽지 않는다
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
 
@@ -299,6 +300,26 @@ def update_eligibility(
     getter = getter or _get_page
     data = load_json(path, {"jobs": {}})
     entries: Dict[str, Any] = data.get("jobs") or {}
+    data["jobs"] = entries
+    # 지난 실행이 이 공고를 읽다가 멈춰 강제로 끝났으면 기록해 두고, 반복되면 건너뛴다
+    stuck: Dict[str, int] = data.get("stuck") or {}
+    data["stuck"] = stuck
+    prev = data.pop("inflight", None)
+    if prev:
+        stuck[prev] = stuck.get(prev, 0) + 1
+        print(f"[eligibility] 지난번에 읽다 멈춘 공고: {prev} ({stuck[prev]}회)")
+
+    def begin(jid: Any) -> None:
+        """읽기 시작 전에 표시해 둔다. 중간에 강제 종료돼도 다음 실행이 알 수 있게."""
+        data["inflight"] = jid
+        save_json(path, data)
+
+    def finish() -> None:
+        data.pop("inflight", None)
+        if today:
+            data["checked"] = today
+        save_json(path, data)
+
     done = 0
     work24: Optional[Dict[str, str]] = None
     fails: Dict[str, int] = {}  # 접속이 막힌 사이트는 이번 실행에서 건너뛴다
@@ -307,7 +328,7 @@ def update_eligibility(
         if done >= limit or time.monotonic() - started > budget_sec:
             break
         url, jid = j.get("url") or "", j.get("id")
-        if j.get("closed") or not url.startswith("http"):
+        if j.get("closed") or not url.startswith("http") or stuck.get(jid, 0) >= MAX_STUCK:
             continue
         old = entries.get(jid)
         deadline = j.get("deadline") or ""
@@ -319,6 +340,7 @@ def update_eligibility(
                     or not "2000" < deadline < "2090" or fails.get(host, 0) >= 2 \
                     or re.search(r"\d{1,2}:\d{2} 마감", str(j.get("note") or "")):
                 continue
+            begin(jid)
             try:
                 info = agg_detail(url, getter)
             except Exception as e:
@@ -327,6 +349,7 @@ def update_eligibility(
                 continue
             entries[jid] = {**(old or {"req": "", "block": False, "auto": True}), **find_time(info, deadline)}
             done += 1
+            finish()
             continue
         if old and not retry and "time" in old and not stale_time:
             continue
@@ -337,6 +360,7 @@ def update_eligibility(
             host = urllib.parse.urlsplit(url).netloc
             if fails.get(host, 0) >= 2:
                 continue
+            begin(jid)
             try:
                 if "work24" in url:
                     if work24 is None:
@@ -366,8 +390,10 @@ def update_eligibility(
             _keep_time(entry, old)
             entries[jid] = entry
             done += 1
+            finish()
             continue
         raw, failed = "", False
+        begin(jid)
         try:
             raw = getter(url)
         except Exception as e:  # 한 곳이 실패해도 수집은 계속
@@ -397,14 +423,32 @@ def update_eligibility(
         _keep_time(entry, old)
         entries[jid] = entry
         done += 1
+        finish()
     # 사라진 공고의 자동 항목만 정리
     alive = {j.get("id") for j in jobs}
     stale = [k for k, v in entries.items() if v.get("auto") and k not in alive]
     for k in stale:
         del entries[k]
-    if done or stale:
-        data["jobs"] = entries
-        if today:
-            data["checked"] = today
-        save_json(path, data)
+    for k in [k for k in stuck if k not in alive]:
+        del stuck[k]
+    if not stuck:
+        data.pop("stuck", None)
+    if done or stale or prev or "inflight" in data:
+        finish()
     return done
+
+
+if __name__ == "__main__":
+    # tracker.py 가 따로 띄우는 응시 조건 읽기. 사용법: python -m src.eligibility 공고목록.json 오늘날짜
+    import faulthandler
+    import json
+    import sys
+
+    # 멈추면 어디서 멈췄는지 로그에 남긴다 (부모가 150초에 강제 종료하기 전에)
+    faulthandler.dump_traceback_later(120, exit=False)
+    with open(sys.argv[1], encoding="utf-8") as f:
+        _jobs = json.load(f)
+    _n = update_eligibility(_jobs, limit=30, budget_sec=90, today=sys.argv[2] if len(sys.argv) > 2 else "")
+    print(f"[eligibility] 응시 조건 {_n}건 확인", flush=True)
+    sys.stdout.flush()
+    os._exit(0)
