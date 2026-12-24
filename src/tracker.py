@@ -1141,8 +1141,10 @@ def _run_scan_locked(
     manual = load_json(DOCS_JOBS_PATH.parent / "eligibility.json", {}).get("jobs") or {}
     for j in candidates:
         m = manual.get(j.get("id")) or {}
-        if not j["deadline"] and not m.get("auto", True) and m.get("deadline"):
+        if not j["deadline"] and m.get("deadline") and (m.get("dl_ocr") or not m.get("auto", True)):
             j["deadline"] = m["deadline"]
+            if m.get("dl_ocr") and "그림 판독" not in (j.get("note") or ""):
+                j["note"] = f"{j.get('note') or ''} · 마감일 그림 판독(원문 확인)".strip(" ·")
 
     for j in candidates:
         dl_left = days_left(j["deadline"])

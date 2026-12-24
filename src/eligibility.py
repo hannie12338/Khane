@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import html as htmllib
 import os
+import datetime as dt
+import hashlib
+import sys
 import re
 import shutil
 import subprocess
@@ -70,10 +73,33 @@ def image_urls(raw: str, base: str) -> List[str]:
     return out
 
 
-def ocr_images(urls: List[str], getter: Callable[[str], bytes] = fetch_bytes, max_images: int = 4) -> str:
-    """큰 이미지만 tesseract(한글)로 읽는다. 설치돼 있지 않으면 빈 문자열."""
-    if not shutil.which("tesseract"):
+def vision_ocr_binary() -> str:
+    """맥에서는 내장 문자인식(Vision)이 tesseract 보다 정확하고 빠르다. 처음 한 번만 빌드한다."""
+    if sys.platform != "darwin":
         return ""
+    source = Path(__file__).resolve().parent / "native" / "ocr.swift"
+    try:
+        name = f"ocr-{hashlib.sha1(source.read_bytes()).hexdigest()[:10]}"
+        binary = Path.home() / "Library" / "Caches" / "rad-tracker" / name
+        if not binary.exists():
+            if subprocess.run(["xcode-select", "-p"], capture_output=True, timeout=10).returncode != 0:
+                return ""
+            binary.parent.mkdir(parents=True, exist_ok=True)
+            built = binary.with_suffix(f".{os.getpid()}")
+            subprocess.run(["swiftc", "-O", str(source), "-o", str(built)], capture_output=True, timeout=80, check=True)
+            os.replace(built, binary)
+        return str(binary)
+    except Exception as e:
+        print(f"[eligibility vision] {e}")
+        return ""
+
+
+def ocr_images(urls: List[str], getter: Callable[[str], bytes] = fetch_bytes, max_images: int = 4) -> str:
+    """큰 이미지만 읽는다(맥은 Vision, 서버는 tesseract). 둘 다 없으면 빈 문자열."""
+    vision = vision_ocr_binary()
+    if not vision and not shutil.which("tesseract"):
+        return ""
+    command = [vision] if vision else ["tesseract", "stdin", "stdout", "-l", "kor+eng", "--psm", "6"]
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     texts: List[str] = []
     used = 0
@@ -85,10 +111,7 @@ def ocr_images(urls: List[str], getter: Callable[[str], bytes] = fetch_bytes, ma
             if len(blob) < 30_000:  # 로고·장식 그림
                 continue
             used += 1
-            res = subprocess.run(
-                ["tesseract", "stdin", "stdout", "-l", "kor+eng", "--psm", "6"],
-                input=blob, capture_output=True, timeout=30, check=False,
-            )
+            res = subprocess.run(command, input=blob, capture_output=True, timeout=30, check=False)
             texts.append(res.stdout.decode("utf-8", "replace"))
         except Exception as e:
             print(f"[eligibility ocr] {e}")
@@ -122,6 +145,49 @@ def parse_time(text: str, deadline: str) -> str:
 def parse_period_end(text: str) -> str:
     m = re.search(r"접수\s*기간[^~∼]{0,60}[~∼]\s*(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})", text)
     return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
+
+_DL_KEY = re.compile(r"(?:접\s*수|제\s*출|모\s*집|지\s*원|공\s*고|응시\s*원서)\s*(?:기\s*간|기\s*한|마\s*감)|원서\s*접수|서류\s*접수|마감\s*일")
+_DL_DATE = re.compile(
+    r"(?<![\d:])(?:(20\d\d)\s*[.\-/년]\s*|\d\d\s*[.]\s*(?=\d))?(1[0-2]|0?[1-9])\s*[.\-/월]\s*(3[01]|[12]\d|0?[1-9])(?!\d)(?!\s*차)"
+)
+
+
+def parse_image_deadline(text: str, posted: str) -> str:
+    """그림에서 읽은 글의 접수 마감일. 오독이 잦으니 애매하면 비워 둔다.
+    접수기간 근처의 끝 날짜만 보고, 게시일부터 90일 안이어야 하며, 후보가 갈리면 버린다."""
+    try:
+        base = dt.date.fromisoformat(posted[:10])
+    except ValueError:
+        return ""
+    found = set()
+    for key in _DL_KEY.finditer(text):
+        seg = text[key.end():key.end() + 100]
+        dates = list(_DL_DATE.finditer(seg))
+        tilde = re.search(r"[~∼〜～]|부터", seg)
+        if tilde:
+            pick = next((d for d in dates if d.start() >= tilde.start()), None)
+        else:
+            pick = dates[0] if len(dates) == 1 and "까지" in seg[dates[0].end():dates[0].end() + 40] else None
+        if not pick:
+            continue
+        try:
+            day = dt.date(int(pick.group(1) or base.year), int(pick.group(2)), int(pick.group(3)))
+            if not pick.group(1) and day < base:
+                day = day.replace(year=day.year + 1)
+        except ValueError:
+            continue
+        if base <= day <= base + dt.timedelta(days=90):
+            found.add(day.isoformat())
+    return found.pop() if len(found) == 1 else ""
+
+
+def fill_image_deadline(entry: Dict[str, Any], text: str, posted: str) -> None:
+    deadline = parse_image_deadline(text, posted)
+    if deadline:
+        entry.update({"deadline": deadline, "dl_ocr": True, "time": parse_time(text, deadline), "tv": TIME_VER})
+    else:
+        entry["dl_tries"] = entry.get("dl_tries", 0) + 1
 
 
 def site_time(raw: str, deadline: str) -> str:
@@ -465,6 +531,32 @@ def update_eligibility(
         entries[jid] = entry
         done += 1
         finish()
+    # 마감일이 비어 있는 그림 공고는 그림을 읽어 마감일을 채운다(성공하면 다시 안 읽는다)
+    for j in jobs:
+        url, jid = j.get("url") or "", j.get("id")
+        if time.monotonic() - started > budget_sec + 20:
+            break
+        if j.get("closed") or j.get("deadline") or j.get("tier") not in TIERS \
+                or not url.startswith("http") or url == j.get("site"):
+            continue
+        if jid not in entries and j.get("tier") != "일반종합":
+            continue
+        entry = dict(entries.get(jid) or {"req": "", "block": False, "auto": True})
+        if entry.get("deadline") or entry.get("dl_tries", 0) >= MAX_TRIES:
+            continue
+        try:
+            info = agg_detail(url, getter)
+            text = ocr_images(image_urls(info["raw"] if info else getter(url), url), image_getter)
+        except Exception as e:
+            print(f"[eligibility 그림] {j.get('org')}: {e}")
+            continue
+        if not text:  # 문자인식이 없는 환경이거나 그림이 없음
+            continue
+        fill_image_deadline(entry, text, str(j.get("start") or j.get("first_seen") or ""))
+        entries[jid] = entry
+        done += 1
+        finish()
+
     # 사라진 공고의 자동 항목만 정리
     alive = {j.get("id") for j in jobs}
     stale = [k for k, v in entries.items() if v.get("auto") and k not in alive]

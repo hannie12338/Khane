@@ -73,6 +73,9 @@ def cycle(work):
     git("fetch", "-q", "origin", "main")
     git("worktree", "add", "-q", "--detach", str(work), "origin/main")
     base = read(work / "docs/jobs.json")
+    image_deadlines = lambda: {i: e.get("deadline") for i, e in (read(work / "docs/eligibility.json").get("jobs") or {}).items()
+                               if e.get("deadline")}
+    before_images = image_deadlines()
 
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "TELEGRAM_"))}
     subprocess.run([sys.executable, "src/tracker.py", "--dry-run", "--write-docs"], cwd=work, env=env, check=True, timeout=900)
@@ -95,7 +98,7 @@ def cycle(work):
     before, after = geo(base), geo(new)
 
     key = lambda jobs: {i: j.get("deadline") for i, j in jobs.items()}
-    changed = key(before) != key(after)
+    changed = key(before) != key(after) or before_images != image_deadlines()
     send_data = changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
     starred_changed = sync_reminders(work)
     if starred_changed:
