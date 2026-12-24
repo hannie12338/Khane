@@ -62,6 +62,7 @@ CLINIC_TTL_SECONDS = 24 * 3600
 PORTAL_BUDGET_SEC = 420
 ENRICH_BUDGET_SEC = 150
 ALT_BUDGET_SEC = 90
+ALT_REFRESH_SEC = 3 * 3600  # 타직종 공고는 하루 한 번이 아니라 3시간마다 새로 받는다
 ELIGIBILITY_BUDGET_SEC = 150
 
 _PORTAL_SOURCE_LABELS = {
@@ -1313,12 +1314,23 @@ def _run_scan_locked(
         alt = _run_bounded({"alt": scrape_all_alt_jobs}, 1, ALT_BUDGET_SEC).get("alt") or []
         _mark(f"alt {len(alt)}", started)
         active_cache["alt_jobs"] = alt or prev_cache.get("alt_jobs") or []
+        if alt:
+            active_cache["alt_synced_ts"] = int(time.time())
         if not dry_run or write_docs:
             save_json(CLINIC_CACHE_PATH, active_cache)
 
         for cj in dedup_clinics:
             all_rad_jobs.append({k: v for k, v in cj.items() if not k.startswith("_")})
     else:
+        # 타직종(대한항공 RI 등)은 의원 캐시와 달리 3시간마다 새로 받는다
+        if time.time() - float(prev_cache.get("alt_synced_ts") or 0) > ALT_REFRESH_SEC:
+            alt = _run_bounded({"alt": scrape_all_alt_jobs}, 1, ALT_BUDGET_SEC).get("alt") or []
+            _mark(f"alt {len(alt)}", started)
+            if alt:
+                active_cache["alt_jobs"] = alt
+                active_cache["alt_synced_ts"] = int(time.time())
+                if not dry_run or write_docs:
+                    save_json(CLINIC_CACHE_PATH, active_cache)
         # Fast 15-min run: merge surviving cached clinics + deep general hospitals cleanly without re-scraping
         for cached_c in prev_cache.get("clinic_jobs") or []:
             if cached_c.get("id") in dismissed_ids:
