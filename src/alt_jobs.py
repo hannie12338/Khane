@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import concurrent.futures
 import html
+import json
 import re
 import urllib.parse
+from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 from .adapters.aggregators import _extract_region, _extract_salary_from_text, enrich_job_deadline
-from .adapters.common import _clean_text, _is_closed_text
+from .adapters.common import _clean_text, _epoch_ms_to_kst_date, _is_closed_text
 from .classifier import days_left, extract_date_range, kst_today, make_job_id, parse_date_str
 from .http_client import fetch
 
@@ -439,6 +441,89 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
     return out
 
 
+# 대기업 채용 사이트를 직접 본다. 제목에 '방사선'이 없어도(예: 대한항공 '항공우주인턴') 본문에
+# RI 면허·방사성동위원소·방사선·비파괴가 있으면 잡는다. 본문이 그림이면 글자를 판독한다.
+CORP_RECRUITER_SITES = (("대한항공", "koreanair.recruiter.co.kr"),)
+_CORP_SKIP_TITLE = re.compile(r"조종사|승무원|의사|간호|운항|합격자|발표")
+_RI_BODY_RE = re.compile(r"방\s*사\s*성\s*동\s*위\s*원\s*소|방\s*사\s*선|R\s*I\s*면\s*허|비\s*파\s*괴", re.I)
+_BODY_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "alt_body_cache.json"
+
+
+def _scrape_corp_sites() -> List[Dict[str, Any]]:
+    from .adapters.platforms import recruiter_page
+    from .eligibility import image_urls, ocr_images, page_text
+
+    try:
+        cache: Dict[str, Any] = json.loads(_BODY_CACHE_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        cache = {}
+    out: List[Dict[str, Any]] = []
+    today_iso = kst_today().isoformat()
+    for org, host in CORP_RECRUITER_SITES:
+        try:
+            resp = fetch(
+                f"https://{host}/app/jobnotice/list.json",
+                method="POST",
+                form_data={"systemKindCode": "MRS2", "currentPage": 1, "pageSize": 25},
+                headers={"X-Requested-With": "XMLHttpRequest", "Referer": f"https://{host}/"},
+                timeout=14,
+            )
+            items = json.loads(resp.text).get("list") or []
+        except Exception as e:
+            print(f"[alt corp] {host}: {e}")
+            continue
+        for it in items:
+            sn, title = it.get("jobnoticeSn"), (it.get("jobnoticeName") or "").strip()
+            state = (it.get("receiptState") or "").strip()
+            deadline, _ = _epoch_ms_to_kst_date(it.get("applyEndDate"))
+            if not sn or not title or state in ("마감", "접수마감", "종료") or _CORP_SKIP_TITLE.search(title):
+                continue
+            if deadline and deadline < today_iso:
+                continue
+            url = f"https://{host}/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn={sn}"
+            key = f"{host}:{sn}"
+            hit = cache.get(key)
+            if hit is None:
+                try:
+                    raw = recruiter_page(url)
+                    text = page_text(raw)
+                    found = bool(_RI_BODY_RE.search(text))
+                    region_text = text
+                    if not found and len(text) < 400:
+                        seen = ocr_images(image_urls(raw, url), max_images=3)
+                        if not seen:
+                            continue  # 지금 판독 못 함 → 다음 실행에서 다시
+                        found = bool(_RI_BODY_RE.search(seen))
+                        region_text = seen
+                    hit = {"ri": found, "region": list(_extract_region(region_text[:3000])) if found else []}
+                    cache[key] = hit
+                except Exception as e:
+                    print(f"[alt corp] {host} {sn}: {e}")
+                    continue
+            if not hit.get("ri"):
+                continue
+            out.append({
+                "id": make_job_id("alt_corp", title, url),
+                "org": org,
+                "title": title,
+                "url": url,
+                "deadline": deadline or "",
+                "days_left": days_left(deadline) if deadline else None,
+                "region": hit.get("region") or ["전국", "전국"],
+                "category": "검사·비파괴·안전",
+                "source": f"{org} 채용 사이트",
+                "salary": "",
+                "salary_est": 0,
+                "ri_hint": "RI 면허 응시 가능",
+            })
+    try:
+        keep = dict(list(cache.items())[-300:])
+        _BODY_CACHE_PATH.write_text(json.dumps(keep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except Exception:
+        pass
+    return out
+
+
 def _dedup_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Merge duplicates across 나라일터/잡알리오/잡코리아/사람인 by normalized org + title."""
     by_key: Dict[Tuple[str, str], Dict[str, Any]] = {}
@@ -502,9 +587,9 @@ def _enrich_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 def scrape_all_alt_jobs() -> List[Dict[str, Any]]:
     """Run all 4 alt-career scrapers in parallel + enrich salaries/deadlines (fail-safe: never raises)."""
-    fns = (_scrape_gojobs, _scrape_alio_alt, _scrape_jobkorea_alt, _scrape_saramin_alt)
+    fns = (_scrape_gojobs, _scrape_alio_alt, _scrape_jobkorea_alt, _scrape_saramin_alt, _scrape_corp_sites)
     all_jobs: List[Dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
         futs = [ex.submit(fn) for fn in fns]
         for f in concurrent.futures.as_completed(futs):
             try:
