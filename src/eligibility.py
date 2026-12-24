@@ -27,6 +27,8 @@ PATH = Path(__file__).resolve().parent.parent / "docs" / "eligibility.json"
 TIERS = ("상급종합", "2차대학", "공공·의료원", "일반종합")
 UNKNOWN = "원문에서 확인 필요"
 MAX_TRIES = 3
+# 그림 마감일 시도 횟수는 맥(Vision)과 서버(tesseract)를 따로 센다. 서버가 못 읽어도 맥은 계속 시도한다.
+DL_TRIES_KEY = "dl_tries" if sys.platform == "darwin" else "dl_tries_srv"
 MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리면 더 읽지 않는다
 REQ_VER = 2  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고를 다시 읽는다.
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
@@ -189,7 +191,7 @@ def fill_image_deadline(entry: Dict[str, Any], text: str, posted: str) -> None:
     if deadline:
         entry.update({"deadline": deadline, "dl_ocr": True, "time": parse_time(text, deadline), "tv": TIME_VER})
     else:
-        entry["dl_tries"] = entry.get("dl_tries", 0) + 1
+        entry[DL_TRIES_KEY] = entry.get(DL_TRIES_KEY, 0) + 1
 
 
 def site_time(raw: str, deadline: str) -> str:
@@ -544,7 +546,7 @@ def update_eligibility(
         if jid not in entries and j.get("tier") != "일반종합":
             continue
         entry = dict(entries.get(jid) or {"req": "", "block": False, "auto": True})
-        if entry.get("deadline") or entry.get("dl_tries", 0) >= MAX_TRIES:
+        if entry.get("deadline") or entry.get(DL_TRIES_KEY, 0) >= MAX_TRIES:
             continue
         try:
             info = agg_detail(url, getter)

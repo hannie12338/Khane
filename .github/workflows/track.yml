@@ -94,7 +94,12 @@ jobs:
               for f in $files; do mkdir -p "$out/$(dirname "$f")"; cp "$f" "$out/$f"; done
               git fetch origin main
               git reset --hard origin/main
-              for f in $files; do cp "$out/$f" "$f"; git add "$f"; done
+              for f in $files; do
+                if [ "$f" = docs/eligibility.json ] && [ -f scripts/merge_eligibility.py ]; then
+                  python3 scripts/merge_eligibility.py "$out/$f" "$f"  # 맥이 읽어낸 마감일을 지우지 않는다
+                else cp "$out/$f" "$f"; fi
+                git add "$f"
+              done
               git commit -m "chore: update radiographer jobs ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))" || exit 0
             done
             exit 1
