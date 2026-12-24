@@ -60,6 +60,7 @@ jobs:
           OMP_THREAD_LIMIT: '1'
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RAD_SYNC_CODE: ${{ secrets.RAD_SYNC_CODE }}
           SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
           DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
           FAIL_ALERT_THRESHOLD: '3'

@@ -46,7 +46,7 @@ from src.classifier import (
 )
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.notifier import TelegramNotifier
-from src.reminders import reminder_key, remote_bookmark
+from src.reminders import gist_bookmarks, reminder_key, remote_bookmark
 from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
@@ -1609,10 +1609,14 @@ def _run_scan_locked(
             remote_keys = set(load_json(ROOT / "data" / "reminders.json", {}).get("keys") or [])
             # 올라온 표식이 실제 공고와 맞는지 개수만 남긴다(토큰이 맞는지 확인용)
             state["reminder_match"] = [sum(bool(remote_bookmark(j["id"], remote_keys, token)) for j in open_jobs + clinic_open_jobs), len(remote_keys)]
-            if settings.get("alert_on_new_job", True) and (bookmarks or remote_keys) and (daily_summary or kst_hour >= 8):
+            # 폰 별표(비공개 Gist)는 맥이 꺼져 있어도 Actions 가 직접 읽는다
+            phone_bms = gist_bookmarks(os.environ.get("RAD_SYNC_CODE", "")) if os.environ.get("RAD_SYNC_CODE") else {}
+            if phone_bms:
+                print(f"[reminders] 폰 별표 {len(phone_bms)}건 읽음")
+            if settings.get("alert_on_new_job", True) and (bookmarks or remote_keys or phone_bms) and (daily_summary or kst_hour >= 8):
                 due_reminders: List[Dict[str, Any]] = []
                 for j in open_jobs + clinic_open_jobs:
-                    bm = bookmarks.get(j["id"]) or remote_bookmark(j["id"], remote_keys, token)
+                    bm = bookmarks.get(j["id"]) or phone_bms.get(j["id"]) or remote_bookmark(j["id"], remote_keys, token)
                     if not isinstance(bm, dict):
                         continue
                     stage = bm.get("stage") or ""
