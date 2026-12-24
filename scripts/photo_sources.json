@@ -525,10 +525,18 @@
   "license": "보도사진"
  },
  "구미차병원": {
-  "src": "http://m.chamc.co.kr/images/network/subimg_c3_3_v08.png",
-  "page": "http://m.chamc.co.kr/network/domestic_hospital.aspx",
-  "credit": "구미차병원 홈페이지",
-  "license": "병원 공식 홈페이지"
+  "src": "https://theindigo.co.kr/wp-content/uploads/2023/12/1.-%EA%B5%AC%EB%AF%B8-%EC%B0%A8%EB%B3%91%EC%9B%90-%EC%A0%84%EA%B2%BD.jpg",
+  "page": "https://theindigo.co.kr/archives/53420",
+  "credit": "더인디고",
+  "license": "보도사진",
+  "alt": [
+   {
+    "src": "https://newsimg.hankookilbo.com/2016/05/12/201605121969006067_1.jpg",
+    "page": "https://www.hankookilbo.com/news/article/201605121969006067",
+    "credit": "한국일보",
+    "license": "보도사진"
+   }
+  ]
  },
  "울산대학교병원": {
   "src": "https://cdn.kyongbuk.co.kr/news/photo/201704/989736_267751_5649.jpg",
