@@ -1028,7 +1028,10 @@ def _run_scan_locked(
             cached = prev_clinic_by_id.get(jid) if tier_val == "의원·로컬" else seen_jobs.get(jid, {})
             if not isinstance(cached, dict):
                 cached = {}
-            deadline_val = raw.deadline or cached.get("deadline") or ""
+            cached_dl = cached.get("deadline") or ""
+            if not raw.deadline and cached_dl and cached_dl == raw.start:
+                cached_dl = ""  # 예전에 등록일을 마감일로 잘못 저장한 값. 상세 페이지에서 다시 읽는다
+            deadline_val = raw.deadline or cached_dl
             salary_val = raw.salary or cached.get("salary") or ""
             salary_est_val = raw.salary_est or int(cached.get("salary_est") or 0)
             if not salary_val:
