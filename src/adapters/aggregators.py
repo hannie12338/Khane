@@ -425,6 +425,10 @@ def _extract_salary_from_jsonld(raw_html: str) -> Tuple[str, int]:
     return "", 0
 
 
+# 동물병원·수의대 병원은 방사선사를 직접 뽑는 공고만 받는다(수의테크니션 공고 제외)
+_VET_RE = re.compile(r"동물병원|동물의료센터|동물의료원|동물메디컬|동물암센터|수의과대학")
+
+
 def _classify_aggregator_org(
     org: str,
     title: str,
@@ -441,6 +445,9 @@ def _classify_aggregator_org(
     stripped_org = _strip_corp_prefix(org_clean)
     compact_full = _norm_match_key(combined_raw)
     compact_extra = _norm_match_key(extra)
+
+    if _VET_RE.search(combined_raw):
+        return "동물병원" if "방사선사" in title and not any(s in title for s in _EXCLUDE_SALES_TITLE) else None
 
     # 1. Exclude non-radiographer / sales / agency / nursing / dental / oriental facilities
     ex_list = rules.get("exclude_facility_keywords") or []
@@ -589,6 +596,7 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
     qpages = (
         [
             ("종합병원 방사선사", (1, 2, 3)),
+            ("동물병원 방사선사", (1, 2)),
             ("의료원 방사선사", (1,)),
             ("병원 방사선사", (1, 2)),
             ("방사선사 의원", (1, 2, 3)),
@@ -818,6 +826,7 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
         urls = [coded + str(n) for n in range(1, 13)] + [
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%9D%98%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
+            "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%8F%99%EB%AC%BC+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%8C%80%EA%B5%AC+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
             "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%B6%80%EC%82%B0+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC&recruitPage=1&recruitSort=reg_dt&recruitPageCount=60",
         ]

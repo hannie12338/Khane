@@ -1255,6 +1255,7 @@
       <button type="button" class="chip" data-jtier="2차대학" aria-pressed="false">2차대학</button>
       <button type="button" class="chip" data-jtier="공공·의료원" aria-pressed="false">공공·의료원</button>
       <button type="button" class="chip" data-jtier="일반종합" aria-pressed="false">일반종합</button>
+      <button type="button" class="chip" data-jtier="동물병원" aria-pressed="false">동물병원</button>
       <button type="button" class="chip" data-jtier="의원·로컬" aria-pressed="false">의원·로컬</button>
     </div>
     <div class="controls">
@@ -2050,7 +2051,7 @@ const DAY = 86400000;
 const ALL_REGIONS = ["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"];
 const ALL_DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","방사선종양학과","건강검진","기타"];
 const STAGES = ["", "관심", "지원예정", "지원완료", "서류합격", "면접", "불합격"];
-const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원","의원·로컬":"의원·로컬 (알림없음·시세 참고)"};
+const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원","동물병원":"동물병원","의원·로컬":"의원·로컬 (알림없음·시세 참고)"};
 
 let LOCAL_MODE = false;
 let APP = { docs:{jobs:[],alt_jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, intel:{hospitals:{},general:[],stats:{}}, all_hospitals:[] };
@@ -2150,11 +2151,12 @@ function isNewJob(j){
   return diff >= -3600000 && diff <= DAY;
 }
 function deptLabel(d){ return (!d || d === "기타") ? "부서 미기재" : d; }
-function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : 5; }
+function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : t === "동물병원" ? 4 : 5; }
 function tierMeta(t){
   if (t === "상급종합") return { cls:"t1", desc:"보건복지부 지정 47개 상급종합" };
   if (t === "2차대학") return { cls:"t2", desc:"전국 2차 대학·부속병원" };
   if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
+  if (t === "동물병원") return { cls:"t4", desc:"수의대 동물병원 · 동물의료센터 방사선사 공고" };
   if (t === "의원·로컬") return { cls:"t5", desc:"종합병원 제외 · 매일 09:00 자동 갱신 · 텔레그램 알림 OFF" };
   return { cls:"t4", desc:"일반 종합병원 · 무음 알림" };
 }

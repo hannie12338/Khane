@@ -95,7 +95,7 @@ def job_matches_settings(job: Dict[str, Any], settings: Dict[str, Any]) -> bool:
     if job.get("tier") == "의원·로컬":
         return True
     tiers = settings.get("tiers") or []
-    if tiers and job.get("tier") not in tiers:
+    if tiers and job.get("tier") != "동물병원" and job.get("tier") not in tiers:
         return False
 
     regions = settings.get("regions") or []

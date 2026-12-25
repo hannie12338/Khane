@@ -490,7 +490,7 @@ def _compute_clinic_stats(clinic_open_jobs: List[Dict[str, Any]], cache: Dict[st
 
 
 def _job_sort_key(j: Dict[str, Any]) -> Tuple[int, int, int, int, str, str]:
-    tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3, "의원·로컬": 4}
+    tier_rank = {"상급종합": 0, "2차대학": 1, "공공·의료원": 2, "일반종합": 3, "동물병원": 4, "의원·로컬": 5}
     closed_flag = 1 if j.get("closed") else 0
     tr = tier_rank.get(j.get("tier", ""), 9)
     dl = j.get("deadline") or ""
@@ -772,7 +772,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
             continue
         if j["tier"] == "의원·로컬":
             fresh_clinics.append(j)
-        elif j["tier"] in ("일반종합", "공공·의료원", "2차대학", "상급종합"):
+        elif j["tier"] in ("일반종합", "공공·의료원", "2차대학", "상급종합", "동물병원"):
             fresh_deep_hosps.append(j)
 
     # Preserve unexpired jobs from geo_restricted_kr portals that failed on GitHub Actions
