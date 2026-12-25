@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import base64
 import json
 import os
 import plistlib
@@ -367,6 +368,7 @@ class AppHandler(BaseHTTPRequestHandler):
             return
 
         static_docs = {
+            "/apps_template.xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "/sim_params.json": "application/json; charset=utf-8",
             "/eligibility.json": "application/json; charset=utf-8",
             "/hospital_intel.json": "application/json; charset=utf-8",
@@ -441,6 +443,19 @@ class AppHandler(BaseHTTPRequestHandler):
             body = self._read_json()
         except Exception as e:
             self._send_json(400, {"ok": False, "error": f"Invalid JSON: {e}"})
+            return
+
+        if path == "/api/export-xlsx":
+            # 지원 현황 엑셀을 다운로드 폴더에 저장 (같은 이름이 있으면 덮어쓰지 않고 번호를 붙임)
+            stem = os.path.basename(str(body.get("name") or "지원현황.xlsx")).replace("\x00", "")
+            stem = stem[:-5] if stem.endswith(".xlsx") else stem
+            folder = os.path.expanduser("~/Downloads")
+            name, n = f"{stem}.xlsx", 2
+            while os.path.exists(os.path.join(folder, name)):
+                name, n = f"{stem} {n}.xlsx", n + 1
+            with open(os.path.join(folder, name), "wb") as f:
+                f.write(base64.b64decode(body.get("data") or ""))
+            self._send_json(200, {"ok": True, "name": name})
             return
 
         if path == "/api/settings":

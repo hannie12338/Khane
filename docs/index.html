@@ -1222,7 +1222,7 @@
       <select class="input" id="apTerm" aria-label="시기"></select>
       <span class="ap-code" id="apCode"></span>
       <button type="button" class="btn sm primary" id="apAdd">+ 지원 추가</button>
-      <button type="button" class="btn sm" id="apIoBtn">가져오기·내보내기</button>
+      <button type="button" class="btn sm" id="apXlsx">엑셀로 내보내기</button><button type="button" class="btn sm" id="apIoBtn">가져오기·내보내기</button>
     </div>
     <div class="ap-stats" id="apStats"></div>
     <form class="ap-form" id="apForm" hidden>
@@ -5717,6 +5717,78 @@ $("apDel").addEventListener("click", () => {
   if (b.dataset.sure !== AP_EDIT){ b.dataset.sure = AP_EDIT; b.textContent = "한 번 더 누르면 삭제"; return; }
   $("apForm").hidden = true; apPut(AP_EDIT, { del: true });
 });
+// 원래 쓰던 엑셀 양식(빈 틀: apps_template.xlsx)에 기록을 채워 내려받는다. 틀은 압축하지 않은 zip이라 라이브러리 없이 고친다
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function zipCrc(b){ let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zipRead(buf){
+  const v = new DataView(buf), u = new Uint8Array(buf); let e = u.length - 22; while (v.getUint32(e, true) !== 0x06054b50) e--;
+  let p = v.getUint32(e + 16, true); const files = [];
+  for (let i = 0; i < v.getUint16(e + 10, true); i++){
+    const size = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), off = v.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u.subarray(p + 46, p + 46 + nl));
+    const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
+    files.push({ name, data: u.slice(start, start + size) });
+    p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return files;
+}
+function zipWrite(files){
+  const parts = [], central = []; let off = 0;
+  const head = (len, fill) => { const a = new Uint8Array(len); fill(new DataView(a.buffer)); return a; };
+  files.forEach(f => {
+    const name = new TextEncoder().encode(f.name), crc = zipCrc(f.data), n = f.data.length;
+    const lh = head(30, v => { v.setUint32(0, 0x04034b50, true); v.setUint16(4, 20, true); v.setUint32(10, 0x21 << 16, true); v.setUint32(14, crc, true); v.setUint32(18, n, true); v.setUint32(22, n, true); v.setUint16(26, name.length, true); });
+    const ch = head(46, v => { v.setUint32(0, 0x02014b50, true); v.setUint16(4, 20, true); v.setUint16(6, 20, true); v.setUint32(12, 0x21 << 16, true); v.setUint32(16, crc, true); v.setUint32(20, n, true); v.setUint32(24, n, true); v.setUint16(28, name.length, true); v.setUint32(42, off, true); });
+    parts.push(lh, name, f.data); central.push(ch, name); off += 30 + name.length + n;
+  });
+  const csize = central.reduce((a, x) => a + x.length, 0);
+  const end = head(22, v => { v.setUint32(0, 0x06054b50, true); v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, csize, true); v.setUint32(16, off, true); });
+  return new Blob([...parts, ...central, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function xlsxSet(xml, ref, value){
+  return xml.replace(new RegExp(`<c r="${ref}"([^>]*?)(?:/>|>[\\s\\S]*?</c>)`), (_, attrs) => {
+    const a = attrs.replace(/\s+t="[^"]*"/, "");
+    if (value === "" || value == null) return `<c r="${ref}"${a}/>`;
+    if (typeof value === "number") return `<c r="${ref}"${a}><v>${value}</v></c>`;
+    const t = String(value).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return `<c r="${ref}"${a} t="inlineStr"><is><t xml:space="preserve">${t}</t></is></c>`;
+  });
+}
+async function apXlsxExport(){
+  // 지원 예정은 지원 수에 섞이지 않게 뺀다
+  const rows = Object.values(loadApps()).filter(r => r && !r.del && !apBlank(r) && (!AP_TERM || r.term === AP_TERM))
+    .sort((a, b) => String(a.applied || "9999").localeCompare(String(b.applied || "9999")));
+  if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }
+  const res = await fetch("./apps_template.xlsx", { cache: "no-store" }); if (!res.ok) throw new Error("template");
+  const files = zipRead(await res.arrayBuffer());
+  const sheet = files.find(f => f.name === "xl/worksheets/sheet1.xml");
+  let xml = new TextDecoder().decode(sheet.data);
+  const serial = d => d ? Math.round((Date.parse(d) - Date.UTC(1899, 11, 30)) / 86400000) : "";
+  const terms = [...new Set(rows.map(r => r.term))];
+  const title = terms.length === 1 && terms[0] ? terms[0].replace(" ", "년 ") : "전체 시기";
+  xml = xlsxSet(xml, "A1", title);
+  xml = xlsxSet(xml, "I1", apToday());
+  rows.slice(0, 70).forEach((r, i) => {
+    const s = r.s || [];
+    const v = { B: r.org, C: r.size, D: r.role, E: r.type, F: r.exam, G: s[0], H: s[1], I: s[2], J: s[3], K: serial(r.applied), L: serial(r.due), O: r.memo };
+    Object.entries(v).forEach(([col, val]) => { xml = xlsxSet(xml, col + (9 + i), val || ""); });
+  });
+  sheet.data = new TextEncoder().encode(xml);
+  const blob = zipWrite(files), name = `취업 지원현황 ${title} ${apToday()}.xlsx`;
+  const over = rows.length > 70 ? " (양식이 70줄이라 앞의 70건만)" : "";
+  if (LOCAL_MODE){
+    // 맥 앱 창은 내려받기가 안 되므로 앱이 다운로드 폴더에 저장한다
+    const b64 = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+    const out = await api("/api/export-xlsx", { name, data: b64 });
+    if (!out.ok) throw new Error("save");
+    toast(`다운로드 폴더에 저장했습니다: ${out.name}${over}`, "ok");
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast(`${name} 내려받기${over}`, "ok");
+  }
+}
+$("apXlsx").addEventListener("click", () => apXlsxExport().catch(() => toast("엑셀 내보내기에 실패했습니다. 앱을 다시 켜고 시도해 주세요.", "err")));
 $("apIoBtn").addEventListener("click", () => { $("apIo").hidden = !$("apIo").hidden; });
 $("apImport").addEventListener("click", () => {
   const n = apImportText($("apIoText").value);
