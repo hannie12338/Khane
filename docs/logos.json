@@ -912,12 +912,6 @@
    "page": "https://www.airportsc.kr",
    "from": "www.airportsc.kr"
   },
-  "한국비파괴검사협회": {
-   "url": "logos/638cab7a5084.png",
-   "src": "https://ksnt.or.kr/images/main/top_logo.gif?202301",
-   "page": "https://ksnt.or.kr/main/",
-   "from": "www.ksnt.or.kr"
-  },
   "한국수력원자력": {
    "url": "logos/99a1d65938e5.png",
    "src": "https://www.khnp.co.kr/site/main/images/common/logo_footer.png",
@@ -1170,38 +1164,39 @@
    "page": "https://www.ktr.or.kr/main/index.do",
    "from": "www.ktr.or.kr"
   },
-  "원자력안전위원회": {
-   "url": "logos/095433b5c625.png",
-   "src": "https://www.nssc.go.kr/type/KOR_A/img/layout/logo.png",
-   "page": "https://www.nssc.go.kr",
-   "from": "www.nssc.go.kr"
-  },
   "KHIDI": {
    "url": "logos/d2be49ac1b81.png",
    "src": "https://www.khidi.or.kr/resources/images/kps/intro/sm-logo.png",
    "page": "https://www.khidi.or.kr/intro",
    "from": "www.khidi.or.kr"
   },
-  "NECA": {
-   "url": "logos/c4a43371ac1b.png",
-   "src": "https://www.neca.re.kr/images/header/grade_logo.png",
-   "page": "https://www.neca.re.kr/",
-   "from": "www.neca.re.kr"
+  "뷰노": {
+   "url": "logos/f8abbd0241db.svg",
+   "src": "https://vuno.co/icon.svg",
+   "page": "https://www.vuno.co",
+   "from": "https://vuno.co/icon.svg"
+  },
+  "한국비파괴검사학회": {
+   "url": "logos/5ec70f8995ea.png",
+   "src": "https://ksnt.or.kr/images/main/top_logo.gif?202301",
+   "page": "https://ksnt.or.kr/main/",
+   "from": "www.ksnt.or.kr"
   }
  },
  "failed": {
   "서울특별시 북부병원": "www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
   "국군수도병원": "www.afmc.mil.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.afmc.mil.kr']' returned non-zero exit status 6.",
   "국민건강보험공단": "https://i.namu.wiki/i/Tv8C64yWg0lWG1jAzrcpdqanjtrq_LC6na6uEeuGHkC77UdHBX_91nej3h9KkoiIe8QN94ZhCghjaS28NEmRkwMtFtyOCzzV40aB0fYjd4SuKfb-xbZ0A5su0W5Y2KXB7RgKkhI6ZpdrtMUaX7eR5w.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
-  "대한결핵협회": "https://www.knta.or.kr/assets/images/common/header_logo_b.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.knta.or",
-  "뷰노": "로고 후보 없음",
+  "대한결핵협회": "https://i.namu.wiki/i/8h0-QvomnxWB9W30L6lE8lWgXHVm46EGHt6f2_qEaW-PcavqOVZYSax0VMIbJe4g6ws9tqKw-HV4wy2nbpXkPBnxWTHd7gNTQaIQeovgMazIejDItQA6EzVD8SEVTbitSVnm4tw3ni5LwsHfyBf9ug.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
   "레이": "www.raymedical.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.raymedical.com']' returned non-zero exit status 22.",
   "테크하임": "www.techheim.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.techheim.com']' returned non-zero exit status 60.",
-  "메디칼스탠다드": "로고 후보 없음",
-  "KTC": "https://www.ktc.re.kr/web_united/img/common/footer_logo.gif: background is not white",
-  "KORAD": "www.korad.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.korad.or.kr/hlwp/index.do']' returned non-zero exit status 22.",
-  "KINS": "https://www.kins.re.kr/humanframe/theme/kins_kor/assets/images/f_logo.jpg: background is not white",
-  "KAERI": "로고 후보 없음",
-  "한국공항보안": "www.kasc.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.kasc.co.kr']' returned non-zero exit status 28."
+  "메디칼스탠다드": "https://www.medicalstandard.com/imgs/logo.jpg: cannot identify image file <_io.BytesIO object at 0x7f3902dd0b30>",
+  "KTC": "https://i.namu.wiki/i/BmtRK953baZ6CuGGQfECg75j-oVS4vCgktv_SaRHreZ0zn6BR5IMLZNle2dH9kB7fNdndV0u4D4aoZATabHxhiedmQzptuo8roC26SLelJDFwGGMoLyUStRL4r0H_joo-xKd2patsUx8H3AMi8wLNQ.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "KORAD": "https://i.namu.wiki/i/wSwMj7m5VeqeDglRWOS4vdOeJZBF_O0YQgc6UmlDobzoJcIJG96UWdFOUxFNdFs_XHT7fwl-Pyzvs4Lb6C9JItGU_3beV-BXjsSO2hBP6WKRjf8wue4wt5ji0PXP5rwd-s-Vv893RoW2r2BLh_s7oQ.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "KINS": "https://i.namu.wiki/i/qb_MUrzBk62KZIHbsvKCKDA5UR34Lgg5-j-Q77EeLy-86bTTy0qBr4ZMXLWhPMh6kyymG2kPCW1T8sM4GA1Ljhz8FMwlPS42OSgj_LPXvL2GLJTQr6GXQPpPM9iMrgoVXMmb7YRq-J8SUURjW3eURA.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "KAERI": "https://i.namu.wiki/i/bL_SY0_lcuKgKrZOru0-e8-CZryAzlQ458dqbGSey3Nx7yLEAl8CaDrptVId_B5NeRHNywyzi4pnJBjxw2qTLRrUbqN8ShNyTTIJsjiS-YgROPPDraAIB1-5l0b5zcgH2c8kI7jXBjZNhVQ0hFCnpA.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "원자력안전위원회": "https://i.namu.wiki/i/jyH7TwjXBbez_P3fDiMOTQvxq1Pi7bHwEJe36l4Vow4YeLt5JOgzCvVz7unHz6_gaN9XcwTUdA848oZrS8hneiEhYOtYDpbN6ojLCMGsL1qbyH-JUHDWgpF7H2k0VCxDssK3dl9RipmANXgbCPVU7g.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "한국공항보안": "https://i.namu.wiki/i/G38QM9rQNnIOap5sD106bwsOyX8SjBYUoNrmXi-fIFsR_gdQot20Ttp9GmxjRY4HDx1M5CPkTEDi0mpKnbrcaZbuNSM2pqRoW_yTn-VF2IJ10hcjlqslmCRgp-9reqFZ0VIK3L6T6g8u4qeIP4XzfQ.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "NECA": "https://i.namu.wiki/i/Wj9z1p9yL8hpA3FDWGdsqj6xi55Y75Y7tB-OA3rGyC8OV2ySWUrhiFqquU4_m9XKT2jOW7WzeluckShBONRUyzxW5wddeGErgc36bicrhugGSKHGky95nWh7ppYrHdSw482hFqn0WBFXwadVA899FQ.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:"
  }
 }
