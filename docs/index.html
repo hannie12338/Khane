@@ -596,6 +596,8 @@
   .sheet-head-right{display:flex;align-items:center;gap:10px;flex:none}
   .sheet-logo{display:block;flex:none;box-sizing:border-box;width:112px;height:30px;object-fit:contain;object-position:right center}
   .sheet-logo[hidden]{display:none}
+  .sheet-logos{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 16px;margin:0 0 12px}
+  .sheet-logos img{display:block;max-width:104px;height:26px;object-fit:contain}
   .cv-vision{font-size:12.5px;line-height:1.55;color:var(--ink);margin-bottom:8px}
   .cv-vision b{display:block;font-size:11px;font-weight:750;color:var(--accent)}
   .sheet-body{flex:1;overflow-y:auto;padding:16px 20px 28px}
@@ -708,7 +710,6 @@
   }
   .acard:hover{border-color:var(--accent-line);transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.08)}
   .acard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .acard-logo{display:block;flex:none;width:96px;height:28px;object-fit:contain;object-position:right center}
   .acard-sub{font-size:11.5px;color:var(--faint)}
   .guide-card.in-sheet{border:0;box-shadow:none;background:none;padding:0;margin:0}
   .acard-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
@@ -1190,7 +1191,6 @@
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tJobs" aria-selected="true"><span class="tab-full">채용 공고</span><span class="tab-short">공고</span> <span class="badge" id="bJobs">0</span></button>
-      <button type="button" role="tab" id="tHosp" aria-selected="false"><span class="tab-full">공고 수집 병원</span><span class="tab-short">병원</span> <span class="badge" id="bHosp">0</span></button>
       <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 정보</span><span class="tab-short">병원정보</span> <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSim" aria-selected="false"><span class="tab-full">서류 통과 추정</span><span class="tab-short">추정</span> <span class="badge" id="bSim">0</span></button>
       <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt">0</span></button>
@@ -1458,6 +1458,7 @@
 
   <!-- TAB 2: HOSPITAL STATUS -->
   <section id="pHosp" hidden>
+    <button type="button" class="btn subtle" id="btnHospBack" style="margin:0 0 10px">← 설정</button>
     <div class="hosp-scope-note" id="hospScopeNote">공고 수집 대상 병원의 실시간 감시 상태입니다.</div>
     <div class="controls">
       <div class="search-wrap">
@@ -1705,6 +1706,19 @@
   <!-- TAB 3: SETTINGS (LOCAL APP ONLY) -->
   <section id="pSet" hidden class="local-only">
     <div class="narrow">
+
+      <div class="pref-section">
+        <div class="pref-title">공고 수집 병원</div>
+        <div class="pref-card">
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">수집 상태 확인</div>
+              <div class="pref-desc">병원별 감시 상태와 수집 오류를 봅니다.</div>
+            </div>
+            <button type="button" class="btn subtle" id="tHosp">열기 <span class="badge" id="bHosp">0</span></button>
+          </div>
+        </div>
+      </div>
 
       <div class="pref-section">
         <div class="pref-title">
@@ -2354,6 +2368,7 @@ function setTab(name){
     $(t).setAttribute("aria-selected", String(k===name));
     $(p).hidden = k !== name;
   });
+  if (name === "hosp") $("tSet").setAttribute("aria-selected", "true");
 }
 
 function normOrgKey(s){
@@ -3571,9 +3586,10 @@ function setSheetLogo(key){
   if (logo){ el.onerror = () => { el.hidden = true; }; el.src = logo.url; el.alt = key + " 로고"; }
   else el.removeAttribute("src");
 }
-function logoImg(key){
-  const logo = (LOGOS || {})[key];
-  return logo ? `<img class="acard-logo" src="${esc(logo.url)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+// 여러 회사가 함께 있는 칸은 상세창 윗부분 오른쪽에 로고를 나란히 둔다
+function sheetLogoRow(keys){
+  const imgs = (keys || []).map(k => (LOGOS || {})[k] ? `<img src="${esc(LOGOS[k].url)}" alt="${esc(k)} 로고" onerror="this.remove()">` : "").join("");
+  return imgs ? `<div class="sheet-logos">${imgs}</div>` : "";
 }
 // 해외 이민 4개국: 본문은 index.html의 #altAbroadSrc, 카드는 거기서 읽어 만든다
 function abroadCards(){
@@ -3607,7 +3623,7 @@ function openAltDetail(trackId){
   if (!t) return;
   SHEET_HOSP = "";
   $("sheetTitle").textContent = t.name;
-  setSheetLogo(t.logo);
+  setSheetLogo(t.logos ? "" : t.logo);
   $("sheetSub").innerHTML =
     riPill(t) +
     `<span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>` +
@@ -3618,6 +3634,7 @@ function openAltDetail(trackId){
   ).join("");
 
   $("sheetBody").innerHTML = `
+    ${sheetLogoRow(t.logos)}
     <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5">${esc(t.tagline)}</p>
 
     <div class="exam-box" style="margin-bottom:14px">
@@ -3636,7 +3653,7 @@ function openAltDetail(trackId){
       <ul>${(t.process || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     </div>
 
-    <div class="alt-detail-sec">
+    <div class="alt-detail-sec" ${subjectsHtml || t.exam_notes ? "" : "hidden"}>
       <h4>필기 · 실기 과목 및 출제 범위</h4>
       ${subjectsHtml}
       ${t.exam_notes ? `<div class="exam-callout"><b>핵심 포인트 · 제외 범위:</b> ${esc(t.exam_notes)}</div>` : ""}
@@ -3814,7 +3831,7 @@ function renderAltTab(){
   const renderCard = t => {
     const insCnt = LOCAL_MODE ? (t.insider_notes || []).length : 0;
     return `<div class="acard" data-alt-track="${esc(t.id)}">
-      <div class="acard-top"><h3>${esc(t.name)}</h3>${logoImg(t.logo)}</div>
+      <div class="acard-top"><h3>${esc(t.name)}</h3></div>
       <div class="acard-badges">
         ${riPill(t)}
         <span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>
@@ -3825,7 +3842,7 @@ function renderAltTab(){
     </div>`;
   };
   const renderAbroad = c => `<div class="acard" data-abroad="${c.id}">
-      <div class="acard-top"><h3>${esc(c.name)}</h3>${logoImg(c.logo)}</div>
+      <div class="acard-top"><h3>${esc(c.name)}</h3></div>
       <div class="acard-badges"><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "신졸 바로 지원 어려움"}</span></div>
       <p class="acard-tag">${esc(c.tag)}</p>
     </div>`;
@@ -3936,6 +3953,7 @@ function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 $("tJobs").addEventListener("click", () => { setTab("jobs"); syncJobTierPills(); renderJobs(); });
 $("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); });
 $("tHosp").addEventListener("click", () => setTab("hosp"));
+$("btnHospBack").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });
 $("tSim").addEventListener("click", () => { setTab("sim"); ensureSimLoaded(); });
 $("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });

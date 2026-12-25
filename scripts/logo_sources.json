@@ -525,7 +525,7 @@
  },
  "국민건강보험공단": {
   "home": "www.nhis.or.kr",
-  "src": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png"
+  "src": "https://i.namu.wiki/i/Tv8C64yWg0lWG1jAzrcpdqanjtrq_LC6na6uEeuGHkC77UdHBX_91nej3h9KkoiIe8QN94ZhCghjaS28NEmRkwMtFtyOCzzV40aB0fYjd4SuKfb-xbZ0A5su0W5Y2KXB7RgKkhI6ZpdrtMUaX7eR5w.svg"
  },
  "건강보험심사평가원": {
   "home": "www.hira.or.kr"
@@ -612,5 +612,105 @@
  },
  "AHPC": {
   "home": "www.ahpc.gov.sg"
+ },
+ "KMI 한국의학연구소": {
+  "home": "www.kmi.or.kr",
+  "src": "https://www.kmi.or.kr/images/common/logo/img-kmi-logotype.webp"
+ },
+ "대한결핵협회": {
+  "home": "www.knta.or.kr",
+  "src": "https://www.knta.or.kr/assets/images/common/header_logo_b.svg"
+ },
+ "인구보건복지협회": {
+  "home": "www.ppfk.or.kr",
+  "src": "https://www.ppfk.or.kr/_nuxt/img/logo_b.5a5e9be.svg"
+ },
+ "대한적십자사": {
+  "home": "www.redcross.or.kr",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Korean_Red_Cross-KO.svg"
+ },
+ "한국보훈복지의료공단": {
+  "home": "www.bohun.or.kr",
+  "src": "https://www.bohun.or.kr/images/web/main/common/logo.png"
+ },
+ "현대자동차": {
+  "home": "www.hyundai.com",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg"
+ },
+ "삼성전자": {
+  "home": "www.samsung.com",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg"
+ },
+ "SK하이닉스": {
+  "home": "www.skhynix.com",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/2/24/SK_Hynix.svg"
+ },
+ "NAVER": {
+  "home": "www.navercorp.com",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/2/23/Naver_Logotype.svg"
+ },
+ "Siemens Healthineers": {
+  "home": "www.siemens-healthineers.com",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/7/79/Siemens_Healthineers_logo.svg"
+ },
+ "Philips": {
+  "home": "www.philips.co.kr",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/5/52/Philips_logo_new.svg"
+ },
+ "삼성메디슨": {
+  "home": "www.samsungmedison.com",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Samsung_Medison_logo.svg"
+ },
+ "병무청": {
+  "home": "www.mma.go.kr",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Military_Manpower_Administration_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+ },
+ "뷰노": {
+  "home": "www.vuno.co"
+ },
+ "코어라인": {
+  "home": "www.corelinesoft.com"
+ },
+ "제이엘케이": {
+  "home": "www.jlkgroup.com"
+ },
+ "덴티움": {
+  "home": "www.dentium.co.kr"
+ },
+ "레이": {
+  "home": "www.raymedical.com"
+ },
+ "테크하임": {
+  "home": "www.techheim.com"
+ },
+ "메디칼스탠다드": {
+  "home": "www.medicalstandard.com"
+ },
+ "KTC": {
+  "home": "www.ktc.re.kr"
+ },
+ "KTR": {
+  "home": "www.ktr.or.kr"
+ },
+ "KORAD": {
+  "home": "www.korad.or.kr"
+ },
+ "KINS": {
+  "home": "www.kins.re.kr"
+ },
+ "KAERI": {
+  "home": "www.kaeri.re.kr"
+ },
+ "원자력안전위원회": {
+  "home": "www.nssc.go.kr"
+ },
+ "한국공항보안": {
+  "home": "www.kasc.co.kr"
+ },
+ "KHIDI": {
+  "home": "www.khidi.or.kr"
+ },
+ "NECA": {
+  "home": "www.neca.re.kr"
  }
 }

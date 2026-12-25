@@ -531,6 +531,90 @@ def _scrape_corp_sites() -> List[Dict[str, Any]]:
     return out
 
 
+# 네이버·SK(하이닉스) 사내 부속의원 공고는 각 회사 채용 사이트의 목록(JSON)에서 직접 본다
+_BIGCO_TITLE_RE = re.compile(r"방사선|의료기사|영상의학")
+
+
+def _bigco_item(org: str, title: str, url: str, deadline: str, region: str) -> Dict[str, Any]:
+    return {
+        "id": make_job_id("alt_corp", title, url),
+        "org": org,
+        "title": title,
+        "url": url,
+        "deadline": deadline,
+        "days_left": days_left(deadline) if deadline else None,
+        "region": _extract_region(region) if region else ["전국", "전국"],
+        "category": "기업 사내·부속의원",
+        "source": f"{org} 채용 사이트",
+        "salary": "",
+        "salary_est": 0,
+        "ri_hint": "",
+    }
+
+
+def _scrape_naver_careers() -> List[Dict[str, Any]]:
+    out: List[Dict[str, Any]] = []
+    seen = set()
+    today_iso = kst_today().isoformat()
+    index = 0
+    for _ in range(40):
+        try:
+            resp = fetch(
+                f"https://recruit.navercorp.com/rcrt/loadJobList.do?firstIndex={index}",
+                headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://recruit.navercorp.com/rcrt/list.do"},
+                timeout=14,
+            )
+            items = json.loads(resp.text).get("list") or []
+        except Exception as e:
+            print(f"[alt naver] {e}")
+            break
+        new = [it for it in items if it.get("annoId") not in seen]
+        if not new:
+            break
+        index += len(items)
+        for it in new:
+            seen.add(it.get("annoId"))
+            title = (it.get("annoSubject") or "").strip()
+            if not _BIGCO_TITLE_RE.search(title):
+                continue
+            deadline = (it.get("endYmdTime") or "")[:10].replace(".", "-")
+            if deadline and deadline < today_iso:
+                continue
+            url = it.get("jobDetailLink") or f"https://recruit.navercorp.com/rcrt/view.do?annoId={it.get('annoId')}"
+            out.append(_bigco_item("NAVER", title, url, deadline, "경기 성남" if "부속의원" in title else ""))
+    return out
+
+
+def _scrape_sk_careers() -> List[Dict[str, Any]]:
+    out: List[Dict[str, Any]] = []
+    today_iso = kst_today().isoformat()
+    try:
+        resp = fetch(
+            "https://www.skcareers.com/Recruit/GetRecruitList",
+            method="POST",
+            form_data={"sort": "2", "searchText": "", "corpCode": "", "jobRole": "", "recruitType": "",
+                       "workingType": "", "workingRegion": "", "page": 1, "pageSize": 500},
+            headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www.skcareers.com/Recruit"},
+            timeout=14,
+        )
+        items = json.loads(resp.text).get("list") or []
+    except Exception as e:
+        print(f"[alt sk] {e}")
+        return out
+    for it in items:
+        title = (it.get("title") or "").strip()
+        if not _BIGCO_TITLE_RE.search(title):
+            continue
+        m = re.search(r"(\d{4})\D+(\d{1,2})\D+(\d{1,2})", it.get("end") or "")
+        deadline = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+        if deadline and deadline < today_iso:
+            continue
+        url = f"https://www.skcareers.com/Recruit/Detail/{it.get('noticeID')}"
+        region = "경기 용인" if "용인" in title else "경기 이천" if "이천" in title else "충북 청주" if "청주" in title else ""
+        out.append(_bigco_item((it.get("corpName") or "SK").strip(), title, url, deadline, region))
+    return out
+
+
 def _dedup_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Merge duplicates across 나라일터/잡알리오/잡코리아/사람인 by normalized org + title."""
     by_key: Dict[Tuple[str, str], Dict[str, Any]] = {}
@@ -594,9 +678,10 @@ def _enrich_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 def scrape_all_alt_jobs() -> List[Dict[str, Any]]:
     """Run all 4 alt-career scrapers in parallel + enrich salaries/deadlines (fail-safe: never raises)."""
-    fns = (_scrape_gojobs, _scrape_alio_alt, _scrape_jobkorea_alt, _scrape_saramin_alt, _scrape_corp_sites)
+    fns = (_scrape_gojobs, _scrape_alio_alt, _scrape_jobkorea_alt, _scrape_saramin_alt, _scrape_corp_sites,
+           _scrape_naver_careers, _scrape_sk_careers)
     all_jobs: List[Dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
         futs = [ex.submit(fn) for fn in fns]
         for f in concurrent.futures.as_completed(futs):
             try:
