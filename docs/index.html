@@ -700,13 +700,17 @@
   .alt-strat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .alt-strat h4{margin:0;font-size:13.5px;font-weight:700;color:var(--ink)}
   .alt-strat p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
-  .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:12px}
+  .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
   .acard{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:15px 17px;box-shadow:var(--shadow-card);cursor:pointer;
     display:flex;flex-direction:column;gap:9px;transition:transform .12s,border-color .14s,box-shadow .14s;
   }
   .acard:hover{border-color:var(--accent-line);transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .acard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .acard-logo{display:block;flex:none;width:96px;height:28px;object-fit:contain;object-position:right center}
+  .acard-sub{font-size:11.5px;color:var(--faint)}
+  .guide-card.in-sheet{border:0;box-shadow:none;background:none;padding:0;margin:0}
   .acard-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
   .ri-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:17px}
   .ri-pill.none{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
@@ -715,10 +719,7 @@
   .fresh-pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);line-height:17px}
   .fresh-pill.exp{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
   .acard h3{margin:0;font-size:15.5px;font-weight:750;color:var(--ink);letter-spacing:-0.015em;line-height:1.32}
-  .acard-tag{margin:0;font-size:12.8px;color:var(--ink-2);line-height:1.5}
-  .acard-meta{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--line);font-size:12.2px;color:var(--muted)}
-  .acard-meta b{color:var(--ink-2);font-weight:650;margin-right:4px}
-  .acard-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;font-size:12px;color:var(--accent);font-weight:650}
+  .acard-tag{margin:0;font-size:12.8px;color:var(--ink-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .alt-detail-sec{margin-bottom:15px}
   .alt-detail-sec h4{margin:0 0 7px;font-size:13px;font-weight:750;color:var(--ink);display:flex;align-items:center;gap:6px}
   .alt-detail-sec ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.6}
@@ -1330,9 +1331,8 @@
         <button type="button" data-amode="guide" aria-pressed="true">진출 백과 <span id="altGuideCnt"></span></button>
         <button type="button" data-amode="jobs" aria-pressed="false">타직종 공고 <span id="altJobsCnt"></span></button>
         <button type="button" data-amode="portals" aria-pressed="false">공식 사이트</button>
-        <button type="button" data-amode="abroad" aria-pressed="false">해외 이민</button>
       </div>
-      <span style="font-size:12px;color:var(--faint)" id="altMetaNote">RI 미취득 상태에서도 바로 도전 가능한 비병원·공공·기업 16대 트랙</span>
+      <span style="font-size:12px;color:var(--faint)" id="altMetaNote">비병원·공공·기업·해외 진출 분야</span>
     </div>
 
     <!-- SUB-PANE A: CAREER ENCYCLOPEDIA -->
@@ -1346,7 +1346,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="search" id="aq" placeholder="관세청, 군무원, 건보, 과목, 연봉, 의료기기, AI 검색">
         </div>
-        <label class="chk-inline"><input type="checkbox" id="aRiOnly"> RI 불필요만 보기</label>
+        <label class="chk-inline"><input type="checkbox" id="aRiOnly"> RI 없는 것만</label>
         <label class="chk-inline"><input type="checkbox" id="aFreshOnly"> 신입·무경력 가능만</label>
       </div>
       <div id="altTrackGrid"></div>
@@ -1374,10 +1374,21 @@
         <p style="font-size:12.8px;color:var(--muted);margin:0 0 10px">나라일터·잡알리오·잡코리아·사람인에서 자동 수집되지 않는 원서접수 전용 포털 및 외국계 본사 커리어 페이지 바로가기입니다.</p>
         <div class="portal-chips" id="altPortalChips"></div>
       </div>
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">&#8599;</span><h3>해외 이민 (면허·영어·비자) 공식 사이트</h3></div>
+        <p style="margin:10px 0 0;font-weight:700">호주</p>
+        <div class="portal-chips"><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/Internationally-qualified-medical-radiation-practitioners.aspx" target="_blank" rel="noopener">AHPRA 방사선 면허위원회 &#8599;</a><a class="portal-link" href="https://asmirt.org/" target="_blank" rel="noopener">ASMIRT 경력평가 &#8599;</a><a class="portal-link" href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list" target="_blank" rel="noopener">이민부 기술이민 직업목록 &#8599;</a><a class="portal-link" href="https://www.pearsonpte.com" target="_blank" rel="noopener">PTE &#8599;</a><a class="portal-link" href="https://ielts.org" target="_blank" rel="noopener">IELTS &#8599;</a><a class="portal-link" href="https://oet.com" target="_blank" rel="noopener">OET &#8599;</a></div>
+        <p style="margin:10px 0 0;font-weight:700">캐나다</p>
+        <div class="portal-chips"><a class="portal-link" href="https://camrt.ca/certification-4/internationally-educated-medical-radiation-technologists-iemrts/" target="_blank" rel="noopener">CAMRT 해외 졸업자 &#8599;</a><a class="portal-link" href="https://www.wes.org/ca/" target="_blank" rel="noopener">WES 학력평가 &#8599;</a><a class="portal-link" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html" target="_blank" rel="noopener">Express Entry &#8599;</a></div>
+        <p style="margin:10px 0 0;font-weight:700">미국</p>
+        <div class="portal-chips"><a class="portal-link" href="https://www.arrt.org/pages/contact/frequent-questions/international" target="_blank" rel="noopener">ARRT 국제 FAQ &#8599;</a><a class="portal-link" href="https://travel.state.gov/content/travel/en/us-visas/immigrate/employment-based-immigrant-visas.html" target="_blank" rel="noopener">취업이민 비자 &#8599;</a></div>
+        <p style="margin:10px 0 0;font-weight:700">싱가포르</p>
+        <div class="portal-chips"><a class="portal-link" href="https://www.ahpc.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/foreign-trained-allied-health-professionals/" target="_blank" rel="noopener">AHPC 해외 졸업자 &#8599;</a><a class="portal-link" href="https://www.mom.gov.sg/passes-and-permits" target="_blank" rel="noopener">MOM 취업비자 &#8599;</a></div>
+      </div>
     </div>
     <!-- SUB-PANE D: 해외 이민 (면허·영어·비자, 2026-12-25 확인) -->
-    <div id="altAbroadPane" hidden>
-      <div class="guide-note">
+    <div id="altAbroadSrc" hidden>
+      <div class="guide-note" id="abroadNote">
         <b>한눈에 보기 (국내 대학 졸업·신졸 기준)</b>
         <ul style="margin:6px 0 0;padding-left:18px">
           <li><b>호주</b>: 면허는 신졸도 도전할 수 있다. 기술이민용 경력평가는 졸업 후 임상 2년이 필요하다.</li>
@@ -1387,7 +1398,7 @@
         </ul>
         <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">토익은 호주 면허 영어로 인정되지 않는다. 수수료·일정·비자는 자주 바뀌니 신청 전에 공식 사이트에서 다시 확인한다.</p>
       </div>
-      <div class="guide-card">
+      <div class="guide-card" data-country="au" data-logo="AHPRA" data-fresh="1">
         <div class="guide-head"><span class="step-num">1</span><h3>호주: AHPRA 면허부터 취업까지</h3></div>
         <p><b>현실적인 순서: 국시 → 국내 경력 2년 + 영어 → 학력평가·시험 → 비자</b></p>
         <p style="font-size:12px;color:var(--muted)">졸업 전에 상세 강의계획서와 실습 기록을 받아둔다. 후기는 개인 경험(블로그 「방사선사 짜니의 호주 유학/이민 일지」 2023~2025년 글 등)이라 지금 공식 기준과 다를 수 있다.</p>
@@ -1424,19 +1435,19 @@
           <div class="au-exp"><p><b>후기</b></p><ul></ul></div>
         </details>
       </div>
-      <div class="guide-card">
+      <div class="guide-card" data-country="ca" data-logo="CAMRT" data-fresh="1">
         <div class="guide-head"><span class="step-num">2</span><h3>캐나다: CAMRT 자격 (일부 주는 주 규제기관)</h3></div>
         <p><b>신졸도 면허 평가는 가능하고, 영주권에는 경력이 필요하다</b></p>
         <ul><li>서류: WES 학력평가, 학위·성적증명서, 과목별 강의계획서, 영어 또는 불어 능력 증빙.</li><li>최근 졸업해 방사선사 경력이 없으면 임상역량 평가서와 재직증명은 면제된다.</li><li>수수료: 신청 C$150 + 심사 C$300. 통과하면 CAMRT 시험을 본다.</li><li>온타리오·앨버타·퀘벡은 CAMRT가 아니라 주 규제기관에 먼저 신청한다.</li><li>원하는 시험의 접수가 열리기 3개월 전까지 서류를 모두 내야 한다.</li><li>이민: Express Entry 보건 분야 대상 직종(NOC 32121)이다. 해당 직종 경력 1년 이상이 필요하다.</li></ul>
         <div class="portal-chips"><a class="portal-link" href="https://camrt.ca/certification-4/internationally-educated-medical-radiation-technologists-iemrts/" target="_blank" rel="noopener">CAMRT 해외 졸업자 &#8599;</a></div>
       </div>
-      <div class="guide-card">
+      <div class="guide-card" data-country="us" data-logo="ARRT" data-fresh="0">
         <div class="guide-head"><span class="step-num">3</span><h3>미국: ARRT</h3></div>
         <p><b>사실상 미국에서 방사선 학과를 다시 다니는 길이다</b></p>
         <ul><li>ARRT는 국내외 지원자에게 같은 학력 요건을 적용한다.</li><li>해외에서 교육받았고 학교가 ARRT 확인 교육과정 목록에 없으면 학력 요건을 채우지 못한다.</li><li>그래서 학력평가만으로는 부족하고, 인정되는 방사선 교육과정을 마쳐야 한다.</li><li>그다음에 주 면허와 취업비자·영주권을 따로 준비한다.</li></ul>
         <div class="portal-chips"><a class="portal-link" href="https://www.arrt.org/pages/contact/frequent-questions/international" target="_blank" rel="noopener">ARRT 국제 FAQ &#8599;</a></div>
       </div>
-      <div class="guide-card">
+      <div class="guide-card" data-country="sg" data-logo="AHPC" data-fresh="0">
         <div class="guide-head"><span class="step-num">4</span><h3>싱가포르: AHPC 등록</h3></div>
         <p><b>채용 제안을 먼저 받고 자격시험(QE)을 보는 길이다</b></p>
         <ul><li>인정 학과 목록에는 싱가포르·호주·아일랜드·말레이시아·뉴질랜드·영국 대학만 있다. 한국 대학은 없다.</li><li>목록에 없으면 자격시험(QE)을 본다. 2027년 방사선 QE: 2월 18~19일, 4월 26~27일, 8월 23~24일.</li><li>현지 채용 제안서와 지도 감독자 확약서가 있어야 신청할 수 있다. 고용주도 기관 요건을 갖춰야 한다.</li><li>신청비는 S$200이다. 등록 후 업무증(Practising Certificate)과 취업 비자가 필요하다.</li></ul>
@@ -2381,7 +2392,7 @@ async function loadLogos(){
   logosLoading = true;
   try {
     const r = await fetch("./logos.json");
-    if (r.ok){ LOGOS = (await r.json()).logos || {}; if (!$("intelModal").hidden) renderIntelSheet(); }
+    if (r.ok){ LOGOS = (await r.json()).logos || {}; if (!$("intelModal").hidden && SHEET_HOSP) renderIntelSheet(); if (!$("pAlt").hidden) renderAltTab(); }
   } catch(e){}
   logosLoading = false;
 }
@@ -3550,14 +3561,55 @@ async function loadAltCareers(){
   renderAltTab();
 }
 
+function riPill(t){
+  if (t.ri_status === "none") return "";
+  return `<span class="ri-pill req">${esc(t.ri_short || (t.ri_status === "optional" ? "RI 우대" : "RI 필수"))}</span>`;
+}
+function setSheetLogo(key){
+  const el = $("sheetLogo"), logo = (LOGOS || {})[key];
+  el.hidden = !logo;
+  if (logo){ el.onerror = () => { el.hidden = true; }; el.src = logo.url; el.alt = key + " 로고"; }
+  else el.removeAttribute("src");
+}
+function logoImg(key){
+  const logo = (LOGOS || {})[key];
+  return logo ? `<img class="acard-logo" src="${esc(logo.url)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+}
+// 해외 이민 4개국: 본문은 index.html의 #altAbroadSrc, 카드는 거기서 읽어 만든다
+function abroadCards(){
+  return [...document.querySelectorAll("#altAbroadSrc .guide-card[data-country]")].map(el => ({
+    id: el.dataset.country, el, logo: el.dataset.logo, fresh: el.dataset.fresh === "1",
+    name: el.querySelector("h3").textContent.trim(),
+    tag: (el.querySelector("p b") || {}).textContent || ""
+  }));
+}
+function openAbroadDetail(id){
+  const c = abroadCards().find(x => x.id === id);
+  if (!c) return;
+  SHEET_HOSP = "";
+  $("sheetTitle").textContent = c.name;
+  setSheetLogo(c.logo);
+  $("sheetSub").innerHTML = `<span class="icat-tag">해외 이민</span><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "신졸 바로 지원 어려움"}</span>`;
+  const box = document.createElement("div");
+  box.className = "guide-card in-sheet";
+  box.innerHTML = c.el.innerHTML;
+  box.querySelector(".guide-head").remove();
+  renderAbroadPrivate(box);
+  $("sheetBody").replaceChildren(box);
+  $("sheetBody").scrollTop = 0;
+  $("sheetFootNote").textContent = "2026-12-25 확인 · 신청 전 공식 사이트에서 다시 확인";
+  $("sheetFootActs").innerHTML = "";
+  $("intelModal").hidden = false;
+}
+
 function openAltDetail(trackId){
   const t = (ALT_DATA.tracks || []).find(x => x.id === trackId);
   if (!t) return;
-  const riCls = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
+  SHEET_HOSP = "";
   $("sheetTitle").textContent = t.name;
-  $("sheetLogo").hidden = true;
+  setSheetLogo(t.logo);
   $("sheetSub").innerHTML =
-    `<span class="ri-pill ${riCls}">${esc(t.ri_label)}</span>` +
+    riPill(t) +
     `<span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>` +
     `<span class="icat-tag">${esc(t.category_label)}</span>`;
 
@@ -3625,9 +3677,9 @@ function openAltDetail(trackId){
 }
 
 // 후기 칸에 맥에만 있는 메모(data/abroad_private.json)를 섞는다. 공개 웹에는 데이터가 없어 블로그 후기만 보인다
-function renderAbroadPrivate(){
+function renderAbroadPrivate(root){
   const au = (APP.abroad_private && APP.abroad_private.au) || {};
-  document.querySelectorAll("#altAbroadPane details[data-au]").forEach(det => {
+  root.querySelectorAll("details[data-au]").forEach(det => {
     const exp = det.querySelector(".au-exp"), ul = exp.querySelector("ul");
     ul.querySelectorAll("li[data-priv]").forEach(x => x.remove());
     (au[det.dataset.au] || []).forEach(t => {
@@ -3642,14 +3694,14 @@ function renderAltTab(){
   const tracks = ALT_DATA.tracks || [];
   const altJobs = APP.docs?.alt_jobs || [];
   $("bAlt").textContent = tracks.length;
-  $("altGuideCnt").textContent = tracks.length ? `(${tracks.length})` : "";
+  const abroad = abroadCards();
+  $("altGuideCnt").textContent = tracks.length ? `(${tracks.length + abroad.length})` : "";
+  if (!LOGOS) loadLogos();
   $("altJobsCnt").textContent = `(${altJobs.length})`;
 
   $("altGuidePane").hidden = ALT_MODE !== "guide";
   $("altJobsPane").hidden = ALT_MODE !== "jobs";
   $("altPortalsPane").hidden = ALT_MODE !== "portals";
-  $("altAbroadPane").hidden = ALT_MODE !== "abroad";
-  renderAbroadPrivate();
 
   // -1. 2027 Public & Alt-Career Expected Timetable
   const ttEl = $("altTimetable");
@@ -3701,20 +3753,22 @@ function renderAltTab(){
     const items = tracks.filter(t => t.category === c.id);
     if (!items.length) return "";
     const pills = items.map(t => {
-      const dc = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
+      const dc = t.ri_status === "none" ? "" : "req";
       const shortName = t.name.split("(")[0].trim();
-      return `<button type="button" class="alt-dir-pill ${dc === "req" ? "ri-req" : ""}" data-alt-track="${esc(t.id)}" title="${esc(t.name)}"><span class="d ${dc}"></span>${esc(shortName)}</button>`;
+      return `<button type="button" class="alt-dir-pill ${dc === "req" ? "ri-req" : ""}" data-alt-track="${esc(t.id)}" title="${esc(t.name)}">${dc ? '<span class="d req"></span>' : ""}${esc(shortName)}</button>`;
     }).join("");
     return `<div class="alt-dir-row"><div class="alt-dir-cat">${esc(c.label)} (${items.length})</div><div class="alt-dir-pills">${pills}</div></div>`;
   }).join("");
+  const abroadRow = `<div class="alt-dir-row"><div class="alt-dir-cat">해외 이민 (${abroad.length})</div><div class="alt-dir-pills">${abroad.map(c => `<button type="button" class="alt-dir-pill" data-abroad="${c.id}">${esc(c.name.split(":")[0])}</button>`).join("")}</div></div>`;
   $("altDirMap").innerHTML = `
     <div class="alt-dir-head">
       <h3>방사선사가 갈 수 있는 모든 비병원·타직종 한눈에 보기 (${tracks.length}개 분야)</h3>
-      <span style="font-size:11.5px;color:var(--faint)">● 초록: RI 불필요 · ● 주황: 선택/우대 · ● 빨강: RI 핵심/필수 (클릭 시 상세보기)</span>
+      <span style="font-size:11.5px;color:var(--faint)">● 빨강: RI 우대·필수 (누르면 상세보기)</span>
     </div>
-    <div class="alt-dir-rows">${dirRows}</div>
+    <div class="alt-dir-rows">${dirRows}${abroadRow}</div>
   `;
   $("altDirMap").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
+  $("altDirMap").querySelectorAll("[data-abroad]").forEach(el => el.addEventListener("click", () => openAbroadDetail(el.dataset.abroad)));
 
   // 1. Strategy cards
   const strats = ALT_DATA.strategy_cards || [];
@@ -3729,8 +3783,8 @@ function renderAltTab(){
   `).join("");
 
   // 2. Category chips & grouped track cards
-  $("altCatChips").innerHTML = cats.map(c => {
-    const cnt = c.id === "all" ? tracks.length : tracks.filter(t => t.category === c.id).length;
+  $("altCatChips").innerHTML = cats.concat([{ id: "abroad", label: "해외 이민" }]).map(c => {
+    const cnt = c.id === "all" ? tracks.length + abroad.length : c.id === "abroad" ? abroad.length : tracks.filter(t => t.category === c.id).length;
     return `<button type="button" class="chip" data-acat="${esc(c.id)}" aria-pressed="${ALT_CAT === c.id}">${esc(c.label)}<span class="n">${cnt}</span></button>`;
   }).join("");
   $("altCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
@@ -3758,28 +3812,29 @@ function renderAltTab(){
   });
 
   const renderCard = t => {
-    const riCls = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
-    const subjSummary = (t.exam_subjects || []).map(s => s.name).slice(0, 3).join(" · ");
     const insCnt = LOCAL_MODE ? (t.insider_notes || []).length : 0;
     return `<div class="acard" data-alt-track="${esc(t.id)}">
+      <div class="acard-top"><h3>${esc(t.name)}</h3>${logoImg(t.logo)}</div>
       <div class="acard-badges">
-        <span class="ri-pill ${riCls}">${esc(t.ri_label)}</span>
+        ${riPill(t)}
         <span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>
         ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}
       </div>
-      <h3>${esc(t.name)}</h3>
       <p class="acard-tag">${esc(t.tagline)}</p>
-      <div class="acard-meta">
-        <div><b>연봉</b>${esc(t.salary)}</div>
-        <div><b>전형·과목</b>${esc(subjSummary || "서류 · 면접")}</div>
-        <div><b>채용시기</b>${esc(t.hiring_season)}</div>
-      </div>
-      <div class="acard-foot">
-        <span>과목·제외범위·커트라인 상세보기</span>
-        <span>&#8594;</span>
-      </div>
+      <div class="acard-sub">채용 ${esc(t.hiring_season)}</div>
     </div>`;
   };
+  const renderAbroad = c => `<div class="acard" data-abroad="${c.id}">
+      <div class="acard-top"><h3>${esc(c.name)}</h3>${logoImg(c.logo)}</div>
+      <div class="acard-badges"><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "신졸 바로 지원 어려움"}</span></div>
+      <p class="acard-tag">${esc(c.tag)}</p>
+    </div>`;
+  const shownAbroad = abroad.filter(c => (ALT_CAT === "all" || ALT_CAT === "abroad") && !(freshOnly && !c.fresh) && (!q || `해외 이민 ${c.el.textContent}`.toLowerCase().includes(q)));
+  const abroadHtml = shownAbroad.length
+    ? `<div class="alt-sec-head"><h3>해외 이민</h3><span class="badge">${shownAbroad.length}</span></div>` +
+      (q ? "" : `<div class="guide-note">${$("abroadNote").innerHTML}</div>`) +
+      `<div class="alt-grid">${shownAbroad.map(renderAbroad).join("")}</div>`
+    : "";
 
   if (ALT_CAT === "all" && !q){
     const groupedHtml = cats.filter(c => c.id !== "all").map(c => {
@@ -3788,12 +3843,13 @@ function renderAltTab(){
       return `<div class="alt-sec-head"><h3>${esc(c.label)}</h3><span class="badge">${groupItems.length}</span></div>` +
         `<div class="alt-grid">${groupItems.map(renderCard).join("")}</div>`;
     }).join("");
-    $("altTrackGrid").innerHTML = groupedHtml;
+    $("altTrackGrid").innerHTML = groupedHtml + abroadHtml;
   } else {
-    $("altTrackGrid").innerHTML = `<div class="alt-grid">${shownTracks.map(renderCard).join("")}</div>`;
+    $("altTrackGrid").innerHTML = `<div class="alt-grid">${shownTracks.map(renderCard).join("")}</div>` + abroadHtml;
   }
   $("altTrackGrid").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
-  $("emptyAltTracks").hidden = shownTracks.length > 0;
+  $("altTrackGrid").querySelectorAll("[data-abroad]").forEach(el => el.addEventListener("click", () => openAbroadDetail(el.dataset.abroad)));
+  $("emptyAltTracks").hidden = shownTracks.length + shownAbroad.length > 0;
 
   // 3. Live non-hospital jobs pane
   const jCats = ["all", "공무원·국가기관", "공기업·공공기관", "기업 사내·부속의원", "의료기기·CAS/FSE", "의료AI·CRO", "검사·비파괴·안전"];
@@ -3827,7 +3883,7 @@ function renderAltTab(){
           <span>${esc(j.org)}</span>
           ${j.region && j.region !== "전국" ? `<span style="color:var(--faint)">· ${esc(j.region)}</span>` : ""}
           <span style="color:var(--faint)">· ${esc(j.source)}</span>
-          ${j.ri_hint ? `<span class="ri-pill opt">${esc(j.ri_hint)}</span>` : ""}
+          ${j.ri_hint ? `<span class="ri-pill req">${esc(j.ri_hint === "RI 필요/우대" ? "RI 우대·필수" : j.ri_hint)}</span>` : ""}
         </div>
         <div class="alt-job-title">${esc(j.title)} ${j.salary ? `<span class="sal-badge" style="margin-left:6px">${esc(j.salary)}</span>` : ""}</div>
       </div>
