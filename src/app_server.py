@@ -345,6 +345,19 @@ class AppHandler(BaseHTTPRequestHandler):
                 self.wfile.write(raw)
                 return
 
+        logo = re.fullmatch(r"/logos/([0-9a-f]{12})\.(png|svg)", path)
+        if logo:
+            fpath = ROOT / "docs" / "logos" / f"{logo.group(1)}.{logo.group(2)}"
+            if fpath.is_file():
+                raw = fpath.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png" if logo.group(2) == "png" else "image/svg+xml")
+                self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
         if path == "/jobs.json":
             self._send_json(200, load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []}))
             return
@@ -357,6 +370,7 @@ class AppHandler(BaseHTTPRequestHandler):
             "/sim_params.json": "application/json; charset=utf-8",
             "/eligibility.json": "application/json; charset=utf-8",
             "/hospital_intel.json": "application/json; charset=utf-8",
+            "/logos.json": "application/json; charset=utf-8",
             "/manifest.json": "application/manifest+json; charset=utf-8",
             "/sim_worker.js": "application/javascript; charset=utf-8",
             "/sw.js": "application/javascript; charset=utf-8",

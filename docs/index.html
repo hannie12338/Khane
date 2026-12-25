@@ -592,6 +592,12 @@
     display:inline-flex;align-items:center;justify-content:center;flex:none;
   }
   .sheet-close:hover{background:var(--surface-2)}
+  .sheet-head-right{display:flex;align-items:center;gap:10px;flex:none}
+  .sheet-logo{display:block;height:auto;width:auto;max-height:30px;max-width:128px;object-fit:contain}
+  .sheet-logo[hidden]{display:none}
+  :root[data-theme="dark"] .sheet-logo{background:#fff;border-radius:6px;padding:3px 6px}
+  .cv-vision{font-size:12.5px;line-height:1.55;color:var(--ink);margin-bottom:8px}
+  .cv-vision b{display:block;font-size:11px;font-weight:750;color:var(--accent)}
   .sheet-body{flex:1;overflow-y:auto;padding:16px 20px 28px}
   .sheet-sum{
     background:var(--t3-bg);border:1px solid var(--t3-line);border-left:3px solid var(--t3);
@@ -1925,7 +1931,10 @@
         <h2 id="sheetTitle">-</h2>
         <div style="display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap" id="sheetSub"></div>
       </div>
-      <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="닫기">&times;</button>
+      <div class="sheet-head-right">
+        <img id="sheetLogo" class="sheet-logo" alt="" hidden>
+        <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="닫기">&times;</button>
+      </div>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot">
@@ -2293,6 +2302,17 @@ function openIntelSheet(orgName, initialCat=""){
   $("intelModal").hidden = false;
 }
 
+let LOGOS = null, logosLoading = false;
+async function loadLogos(){
+  if (logosLoading) return;
+  logosLoading = true;
+  try {
+    const r = await fetch("./logos.json");
+    if (r.ok){ LOGOS = (await r.json()).logos || {}; if (!$("intelModal").hidden) renderIntelSheet(); }
+  } catch(e){}
+  logosLoading = false;
+}
+
 function renderIntelSheet(){
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
@@ -2301,6 +2321,15 @@ function renderIntelSheet(){
   const showChat = LOCAL_MODE;
   const chatCnt = showChat ? (h.total_items || 0) : 0;
   $("sheetTitle").textContent = found.name;
+  const logoEl = $("sheetLogo");
+  const logo = (LOGOS || {})[found.name];
+  logoEl.hidden = !logo;
+  if (logo){
+    logoEl.onerror = () => { logoEl.hidden = true; };
+    logoEl.src = logo.url;
+    logoEl.alt = found.name + " 로고";
+  } else logoEl.removeAttribute("src");
+  if (!LOGOS) loadLogos();
   $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
     (h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : "") +
     (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
@@ -2312,19 +2341,25 @@ function renderIntelSheet(){
   const upcoming = ke.upcoming || [];
   const issues = cv.issues || [];
   const hasEq = EQ_LABELS.some(([k]) => (ke[k]||[]).length);
-  const hasCv = !!(cv.values||[]).length;
+  // "미션 (비전: …)" 형태는 미션만 위에 두고 비전은 핵심가치 쪽에 보여준다
+  const mv = String(cv.mission || "").match(/^([\s\S]*?)\s*\(([^()]*비전[^():]*):\s*([\s\S]*)\)\s*$/);
+  const mission = mv ? mv[1] : (cv.mission || "");
+  const visionLabel = mv ? mv[2].trim() : "";
+  const vision = mv ? mv[3].trim() : "";
+  const cvTitle = vision ? "핵심가치 · 비전" : "핵심가치";
+  const hasCv = !!(cv.values||[]).length || !!vision;
   const hasAm = !!(h.apply_meta || h.group_policy);
   const hasInf = showChat && !!(h.infra && (h.infra.dorm || h.infra.pension || h.infra.perk));
   const webChips = [];
   if (hasEq) webChips.push(["_eq", "보유장비", EQ_LABELS.reduce((s,[k])=>s+(ke[k]?.length||0),0)]);
-  if (hasCv) webChips.push(["_cv", "핵심가치", cv.values.length]);
+  if (hasCv) webChips.push(["_cv", vision ? "핵심가치·비전" : "핵심가치", (cv.values||[]).length + (vision ? 1 : 0)]);
   if (issues.length) webChips.push(["_is", "주요 이슈", issues.length]);
   if (upcoming.length) webChips.push(["_up", "도입예정", upcoming.length]);
   if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
-  let html = (cv.mission && !SHEET_CAT) ? `<div class="sheet-mission"><span>미션·비전</span>${esc(cv.mission)}</div>` : "";
+  let html = (mission && !SHEET_CAT) ? `<div class="sheet-mission"><span>미션</span>${esc(mission)}</div>` : "";
   html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   else if (h.desc) html += `<div class="sheet-sum">${esc(h.desc)}</div>`;
@@ -2343,8 +2378,8 @@ function renderIntelSheet(){
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 장비 <span style="color:var(--faint);font-weight:500">(누르면 모델 보기)</span></h3><div class="exam-box">${eqRows}</div></div>`;
   }
   if (hasCv && (!SHEET_CAT || SHEET_CAT === "_cv")){
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">핵심가치 <span style="color:var(--faint);font-weight:500">(자소서·면접용)</span></h3>
-      <div class="exam-box"><div style="display:flex;flex-wrap:wrap;gap:5px">${cv.values.map(v => `<span class="cv-val-chip">${esc(v)}</span>`).join("")}</div></div></div>`;
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${cvTitle} <span style="color:var(--faint);font-weight:500">(자소서·면접용)</span></h3>
+      <div class="exam-box">${vision ? `<div class="cv-vision"><b>${esc(visionLabel)}</b>${esc(vision)}</div>` : ""}<div style="display:flex;flex-wrap:wrap;gap:5px">${(cv.values||[]).map(v => `<span class="cv-val-chip">${esc(v)}</span>`).join("")}</div></div></div>`;
   }
   const listSec = (title, items) => `<div class="sheet-sec"><h3 class="sheet-sec-title">${title}</h3>
       <div class="exam-box"><ul style="margin:0;padding-left:17px;font-size:12.5px;color:var(--ink-2);line-height:1.55">${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
