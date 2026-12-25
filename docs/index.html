@@ -2319,7 +2319,7 @@ function renderIntelSheet(){
   if (!found) return;
   const h = found.data;
   const tm = tierMeta(h.tier);
-  const showChat = LOCAL_MODE;
+  const showChat = hasChatIntel();
   const chatCnt = showChat ? (h.total_items || 0) : 0;
   $("sheetTitle").textContent = found.name;
   const logoEl = $("sheetLogo");
@@ -2615,7 +2615,7 @@ const TO_NOTES = ["신규 인원은 병상 수·장비로 어림한 값이며 �
 function renderIntelTab(){
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
-  const showChat = LOCAL_MODE;
+  const showChat = hasChatIntel();
   const hasFuture = NEW_TO.length > 0;
   const hasGeneral = showChat && (APP.intel?.general || []).length > 0;
   const hasChatCats = showChat && Object.values(hmap).some(h => (h.total_items || 0) > 0);
@@ -3393,7 +3393,7 @@ async function primeFromCache(){
   let localBms = {};
   try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
   if (elig) ELIG = elig.jobs || {};
-  APP = { docs, settings:{}, bookmarks: localBms, intel: intel || { hospitals:{}, general:[], stats:{} }, all_hospitals: docs.hospitals || [] };
+  APP = { docs, settings:{}, bookmarks: localBms, intel: withPrivIntel(intel || { hospitals:{}, general:[], stats:{} }), all_hospitals: docs.hospitals || [] };
   cleanDocTitles(); applyEligDeadlines(); dedupeJobs();
   fillRegionSelects(); syncJobTierPills(); updateSummaryCards(); drawDeptChips(); renderJobs();
   setTimeout(() => { renderHospitals(); renderIntelTab(); }, 0);
@@ -3420,7 +3420,7 @@ async function refresh(updateForm=false){
       await eligP; applyEligDeadlines();
       const hadIntel = Object.keys(APP.intel?.hospitals || {}).length > 0;
       const intel = await intelP;
-      if (intel){ APP.intel = intel; if (!hadIntel){ renderJobs(); renderIntelTab(); } }
+      if (intel){ APP.intel = withPrivIntel(intel); if (!hadIntel){ renderJobs(); renderIntelTab(); } }
       return;
     }
     PRIMED_FROM_CACHE = false;
@@ -3443,7 +3443,7 @@ async function refresh(updateForm=false){
   if (updateForm && LOCAL_MODE) renderSettingsForm();
   if (intelP){
     const intel = await intelP;
-    if (intel){ APP.intel = intel; updateSummaryCards(); renderJobs(); renderIntelTab(); }
+    if (intel){ APP.intel = withPrivIntel(intel); updateSummaryCards(); renderJobs(); renderIntelTab(); }
   }
   prefetchPhotos();
 }
@@ -4655,6 +4655,61 @@ let SYNC_PUSH_TIMER = null;
 let SYNC_BUSY = false;
 let SYNC_LAST_PULL_MS = 0;
 
+// 맥 앱에만 있는 병원 후기 요약은 공개 파일에 올리지 않고, 비공개 Gist 로만 내 폰에 보낸다
+const SYNC_INTEL_FILE = "rad_tracker_intel.json";
+const PRIV_INTEL_KEY = "radPrivIntel";
+const PRIV_FIELDS = ["summary","total_items","latest_date","salary","interview","spec","conversion","culture","tips","infra"];
+let PRIV_INTEL = null;
+try { PRIV_INTEL = JSON.parse(localStorage.getItem(PRIV_INTEL_KEY) || "null"); } catch (e) {}
+function hasChatIntel(){ return LOCAL_MODE || !!PRIV_INTEL; }
+function buildPrivIntel(){
+  const hospitals = {};
+  Object.entries(APP.intel?.hospitals || {}).forEach(([name, h]) => {
+    const keep = {};
+    PRIV_FIELDS.forEach(k => { if (h[k] !== undefined) keep[k] = h[k]; });
+    if (Object.keys(keep).length) hospitals[name] = keep;
+  });
+  return { v: 1, hospitals, general: APP.intel?.general || [] };
+}
+function withPrivIntel(intel){
+  if (LOCAL_MODE || !PRIV_INTEL || !intel) return intel;
+  const hospitals = { ...(intel.hospitals || {}) };
+  Object.entries(PRIV_INTEL.hospitals || {}).forEach(([name, extra]) => {
+    if (hospitals[name]) hospitals[name] = { ...hospitals[name], ...extra };
+  });
+  const out = { ...intel, hospitals, general: PRIV_INTEL.general || intel.general };
+  return out;
+}
+function setPrivIntel(obj){
+  PRIV_INTEL = obj;
+  try {
+    if (obj) localStorage.setItem(PRIV_INTEL_KEY, JSON.stringify(obj));
+    else localStorage.removeItem(PRIV_INTEL_KEY);
+  } catch (e) {}
+}
+// 맥: 바뀐 경우에만 올린다 / 폰: 받아서 화면에 합친다
+async function syncIntel(cfg, gist){
+  const file = gist?.files?.[SYNC_INTEL_FILE];
+  let raw = file?.content || "";
+  if (file?.truncated && file.raw_url) raw = await (await fetch(file.raw_url, { cache:"no-store" })).text();
+  if (LOCAL_MODE){
+    const mine = buildPrivIntel();
+    if (!Object.keys(mine.hospitals).length) return;
+    const text = JSON.stringify(mine);
+    if (text === raw) return;
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}`, {
+      method: "PATCH",
+      headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+      body: JSON.stringify({ files: { [SYNC_INTEL_FILE]: { content: text } } }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  } else if (raw && raw !== JSON.stringify(PRIV_INTEL)){
+    setPrivIntel(JSON.parse(raw));
+    APP.intel = withPrivIntel(APP.intel);
+    renderIntelTab();
+  }
+}
+
 function loadSyncConfig(){
   try {
     const raw = localStorage.getItem(SYNC_CFG_KEY);
@@ -4875,6 +4930,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
       saveSyncMeta(meta);
     }
 
+    try { await syncIntel(cfg, g); } catch (e) { console.warn("병원 후기 동기화 실패", e); }
     cfg.last_sync = Date.now();
     saveSyncConfig(cfg);
     if (uiChanged){
@@ -4939,7 +4995,8 @@ function openSyncModal(){
         <div class="exam-box-det">
           · 비공개 Gist ID: <code>${esc(cfg.gist_id.slice(0, 10))}…</code><br>
           · 마지막 동기화: <b>${esc(lastTxt)}</b><br>
-          · 별표(★)·스펙·등급 필터 변경 시 자동 저장되며, 다른 기기에서 열면 자동 병합됩니다.
+          · 별표(★)·스펙·등급 필터 변경 시 자동 저장되며, 다른 기기에서 열면 자동 병합됩니다.<br>
+          · 병원 후기 요약: ${LOCAL_MODE ? "이 맥에서 비공개 Gist 로 보냅니다" : (PRIV_INTEL ? `맥에서 받음 (${Object.keys(PRIV_INTEL.hospitals || {}).length}곳)` : "아직 못 받음 — 맥 앱을 한 번 켠 뒤 지금 동기화")}
         </div>
       </div>
       <div class="exam-box" style="margin-bottom:12px">
@@ -4996,6 +5053,7 @@ function openSyncModal(){
     });
     $("btnDisconnectSync").addEventListener("click", () => {
       saveSyncConfig(null);
+      if (!LOCAL_MODE && PRIV_INTEL){ setPrivIntel(null); location.reload(); return; }
       toast("이 기기의 동기화 연결을 해제했습니다.", "ok");
       openSyncModal();
     });
