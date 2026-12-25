@@ -2174,6 +2174,13 @@
    "from": "https://www.fatimahosp.co.kr/css/app.219679ce.css",
    "algo": 2
   },
+  "경상남도 마산의료원": {
+   "url": "logos/71656a7c7474.png",
+   "src": "https://www.mmc.or.kr/homepage/img/cmm/splite_logo.png",
+   "page": "https://www.mmc.or.kr/",
+   "from": "https://www.mmc.or.kr/homepage/img/cmm/splite_logo.png",
+   "algo": 2
+  },
   "청주 하나병원": {
    "url": "logos/a6baba0d3616.svg",
    "src": "https://www.cjhana.co.kr/skin/basic/css/style.css?ver=2023092112",
@@ -2194,7 +2201,6 @@
   "건양대학교 부여병원": "http://www.kyuh.co.kr/buyeo/: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.kyuh.co.kr/buyeo/']' returned non-zero exit status 28.",
   "국립마산병원": "http://www.nmh.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.nmh.go.kr']' returned non-zero exit status 6.",
   "강원특별자치도 삼척의료원": "http://www.ksmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.ksmc.or.kr']' returned non-zero exit status 28.",
-  "경상남도 마산의료원": "https://www.mmc.or.kr/homepage/img/cmm/splite_logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.mmc.or.kr/', '",
   "전북특별자치도 군산의료원": "http://www.gunmed.or.kr/: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.gunmed.or.kr/']' returned non-zero exit status 6.",
   "제주특별자치도 서귀포의료원": "로고 후보 없음",
   "평택 굿모닝병원": "https://cdn01.nxcloud.biz/web/298/menu_02/6af3dbc1b9070.jpg: background is not white",
