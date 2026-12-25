@@ -1908,7 +1908,7 @@
       "gv": 3,
       "time": "",
       "tv": 2,
-      "td": "2027-01-23"
+      "td": "2027-02-05"
     },
     "a091980f93c8212f": {
       "req": "",
@@ -3101,7 +3101,7 @@
       "time": "",
       "tv": 2,
       "td": "2026-12-27",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "381006f2ca37910f": {
       "req": "공고 경력란: 경력무관",
@@ -3110,7 +3110,7 @@
       "time": "",
       "tv": 2,
       "td": "2026-12-27",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "931978ae3d18b305": {
       "req": "공고 경력란: 경력무관",
@@ -3119,7 +3119,7 @@
       "time": "",
       "tv": 2,
       "td": "2027-01-01",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "bbc2c8a4b13b3027": {
       "req": "공고 경력란: 경력무관",
@@ -3224,10 +3224,10 @@
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
+      "gt_srv": 1,
       "time": "",
       "tv": 2,
-      "td": "2027-01-31",
-      "gt_srv": 1
+      "td": "2027-01-30"
     },
     "0642f0df53ddea2e": {
       "req": "공고 경력란: 신입",
@@ -3329,7 +3329,7 @@
       "time": "24:00",
       "tv": 2,
       "td": "2027-01-01",
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "a4cc6b5a21453fc3": {
       "req": "공고 경력란: 경력무관",
@@ -3543,25 +3543,249 @@
       "req": "",
       "block": false,
       "auto": true,
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "8f7aa2cf67c424de": {
       "req": "",
       "block": false,
       "auto": true,
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "76cfb47d4aa31e8b": {
       "req": "",
       "block": false,
       "auto": true,
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "edd4c206830a6491": {
       "req": "",
       "block": false,
       "auto": true,
-      "gt_srv": 1
+      "gt_srv": 2
+    },
+    "c448aa1b5e69e898": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 2,
+      "td": "2027-02-12"
+    },
+    "262a7008610f9842": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2,
+      "td": "2027-02-17"
+    },
+    "eb6134748131688c": {
+      "req": "공고 경력란: 경력 1년 이상",
+      "block": true,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "a5153b83cc27c410": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "7ba63f57b6c70c66": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "d6a9176e59d221ba": {
+      "req": "공고 경력란: 경력",
+      "block": true,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "c431969bf6498889": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "5fb496403a16f261": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "3a400974fa5599cb": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "fdc0ab0a420e2075": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "0a9658145f8b1315": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "a35480dd67b21708": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "b4da4ab816a01f5d": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "dc82df076072596e": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "fb901630c9599a2a": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "7ee59e44f05717ec": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "cdc524dc0ed555b6": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "ded0481d66898543": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "1cd3b5187b85708e": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "bd21d439eb0fbefd": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "feafdc7da1e51e60": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "573c290139319a05": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "2483268a8918aa7e": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "1e9b5f1b3392b2d1": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31"
+    },
+    "c7eee4a6b31da747": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": ""
+    },
+    "744825299bfe8376": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": ""
+    },
+    "b2d03792ac3095b3": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": ""
+    },
+    "4bfe367ece20daf9": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-02"
     }
   }
 }
