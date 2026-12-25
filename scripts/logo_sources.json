@@ -353,7 +353,12 @@
   ]
  },
  "서울특별시 북부병원": {
-  "home": "http://www.bbhosp.go.kr"
+  "home": "http://www.bbhosp.go.kr",
+  "src": "local:서울특별시 북부병원/27475460",
+  "holes": [
+   0.37,
+   1
+  ]
  },
  "국립소방병원": {
   "home": "www.nfhh.go.kr",
@@ -465,7 +470,8 @@
   "home": "www.hallahosp.co.kr"
  },
  "국군수도병원": {
-  "home": "https://afmd.mnd.go.kr"
+  "home": "https://afmd.mnd.go.kr",
+  "src": "https://afmd.mnd.go.kr/sites/afmd/images/logo.png"
  },
  "문경제일병원": {
   "home": "www.mgjh.co.kr"
@@ -747,10 +753,12 @@
   "src": "https://www.snudh.org/static/img/gw/intro/logo.png"
  },
  "경희대학교치과병원": {
-  "home": "https://dent.khmc.or.kr"
+  "home": "https://dent.khmc.or.kr",
+  "src": "local:경희대학교치과병원/3c9b20c2"
  },
  "강동경희대학교치과병원": {
-  "home": "http://dent.khnmc.or.kr"
+  "home": "http://dent.khnmc.or.kr",
+  "src": "local:강동경희대학교치과병원/3c9b20c2"
  },
  "단국대학교치과대학병원": {
   "home": "http://dudh.dankook.ac.kr"
@@ -775,7 +783,8 @@
   ]
  },
  "전북대학교치과병원": {
-  "home": "www.jbudh.co.kr"
+  "home": "www.jbudh.co.kr",
+  "src": "local:전북대학교치과병원/797fc9f5"
  },
  "부산대학교치과병원": {
   "home": "www.pnudh.co.kr",
@@ -793,10 +802,12 @@
   ]
  },
  "계명대학교 경주동산병원": {
-  "home": "http://kjds.or.kr/new/main/index.php"
+  "home": "http://kjds.or.kr/new/main/index.php",
+  "src": "local:계명대학교 경주동산병원/01b9f834"
  },
  "건양대학교 부여병원": {
-  "home": "http://www.kyuh.co.kr/buyeo/"
+  "home": "http://www.kyuh.co.kr/buyeo/",
+  "src": "local:건양대학교 부여병원/4c5a2a02"
  },
  "근로복지공단 인천병원": {
   "home": "www.comwel.or.kr",
@@ -874,7 +885,8 @@
   ]
  },
  "국립마산병원": {
-  "home": "http://www.nmh.go.kr"
+  "home": "http://www.nmh.go.kr",
+  "src": "https://i.namu.wiki/i/hUngjD521aA10s9pP8xUaVUHPsBioqoYJyjUSxWfOuIvg8oG2rQ5Qu7SeruvuHW7h7Nk8QQKq3me10l_o2MUgiTPDcE507ASmH2hAEKhfDxd1fLZrYlli07tF0wxyci8zx7vD7cj2sdJIapT8Tdc4w.svg"
  },
  "국립목포병원": {
   "home": "http://www.tbmokpo.go.kr",
@@ -893,7 +905,8 @@
   ]
  },
  "강원특별자치도 삼척의료원": {
-  "home": "http://www.ksmc.or.kr"
+  "home": "http://www.ksmc.or.kr",
+  "src": "local:강원특별자치도 삼척의료원/d367f279"
  },
  "강원특별자치도 속초의료원": {
   "home": "http://www.sokchomc.co.kr",
@@ -914,7 +927,8 @@
   ]
  },
  "전북특별자치도 군산의료원": {
-  "home": "http://www.gunmed.or.kr/"
+  "home": "http://www.gunmed.or.kr/",
+  "src": "local:전북특별자치도 군산의료원/75492dc4"
  },
  "전북특별자치도 남원의료원": {
   "home": "http://www.namwonmed.or.kr",
@@ -924,7 +938,8 @@
   ]
  },
  "제주특별자치도 서귀포의료원": {
-  "home": "http://www.smed.or.kr"
+  "home": "http://www.smed.or.kr",
+  "src": "local:제주특별자치도 서귀포의료원/a078bb9c"
  },
  "제주특별자치도 제주의료원": {
   "home": "http://www.jejumed.com"
@@ -1003,10 +1018,16 @@
   ]
  },
  "평택 굿모닝병원": {
-  "home": "http://www.goodmhospital.co.kr"
+  "home": "http://www.goodmhospital.co.kr",
+  "src": "local:평택 굿모닝병원/4b3c75aa"
  },
  "청주 효성병원": {
-  "home": "http://5388hyosunghospital.com"
+  "home": "http://5388hyosunghospital.com",
+  "src": "local:청주 효성병원/c56da12d",
+  "holes": [
+   0.23,
+   1
+  ]
  },
  "인천 한림병원": {
   "home": "http://www.hallym.net/",
@@ -1016,10 +1037,12 @@
   "home": "http://www.ccmc.or.kr"
  },
  "봉생기념병원": {
-  "home": "http://www.bongseng.co.kr/index.asp"
+  "home": "http://www.bongseng.co.kr/index.asp",
+  "src": "local:봉생기념병원/c10b2853"
  },
  "부산성모병원": {
-  "home": "http://bsm.or.kr"
+  "home": "http://bsm.or.kr",
+  "src": "local:부산성모병원/35595c12"
  },
  "한일병원": {
   "home": "http://www.kepcomedi.co.kr",
@@ -1226,7 +1249,8 @@
   "home": "http://www.yscnhosp.com"
  },
  "정읍한국병원": {
-  "home": "https://www.jehk.kr"
+  "home": "https://www.jehk.kr",
+  "src": "local:정읍한국병원/99866d00"
  },
  "영도병원": {
   "home": "http://www.ydh.co.kr",
@@ -1311,7 +1335,8 @@
   ]
  },
  "연세대학교치과대학병원": {
-  "home": "www.yuhs.or.kr"
+  "home": "www.yuhs.or.kr",
+  "src": "local:연세대학교치과대학병원/a0024e85"
  },
  "계명대학교 대구동산병원": {
   "home": "https://daegu.dsmc.or.kr:49880",
@@ -1366,7 +1391,8 @@
   ]
  },
  "해남우리종합병원": {
-  "home": "http://hnwoori.co.kr"
+  "home": "http://hnwoori.co.kr",
+  "src": "local:해남우리종합병원/fa885834"
  },
  "나은병원": {
   "home": "http://www.luga.co.kr",
