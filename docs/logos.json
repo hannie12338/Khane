@@ -1073,11 +1073,135 @@
    "src": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg",
    "page": "https://vmth.snu.ac.kr",
    "from": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg"
+  },
+  "KMI 한국의학연구소": {
+   "url": "logos/92ade64cf1d2.png",
+   "src": "https://www.kmi.or.kr/images/common/logo/img-kmi-logotype.webp",
+   "page": "https://www.kmi.or.kr",
+   "from": "https://www.kmi.or.kr/images/common/logo/img-kmi-logotype.webp"
+  },
+  "인구보건복지협회": {
+   "url": "logos/dcbd43ddfa3f.svg",
+   "src": "https://www.ppfk.or.kr/_nuxt/img/logo_b.5a5e9be.svg",
+   "page": "https://www.ppfk.or.kr",
+   "from": "https://www.ppfk.or.kr/_nuxt/img/logo_b.5a5e9be.svg"
+  },
+  "대한적십자사": {
+   "url": "logos/3ac655e02a1e.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Korean_Red_Cross-KO.svg",
+   "page": "https://www.redcross.or.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Korean_Red_Cross-KO.svg"
+  },
+  "한국보훈복지의료공단": {
+   "url": "logos/2d115038f9de.png",
+   "src": "https://www.bohun.or.kr/images/web/main/common/logo.png",
+   "page": "https://www.bohun.or.kr",
+   "from": "https://www.bohun.or.kr/images/web/main/common/logo.png"
+  },
+  "현대자동차": {
+   "url": "logos/40240f3a3335.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg",
+   "page": "https://www.hyundai.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg"
+  },
+  "삼성전자": {
+   "url": "logos/2d69d7e04bd5.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
+   "page": "https://www.samsung.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg"
+  },
+  "SK하이닉스": {
+   "url": "logos/76d791954384.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/2/24/SK_Hynix.svg",
+   "page": "https://www.skhynix.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/2/24/SK_Hynix.svg"
+  },
+  "NAVER": {
+   "url": "logos/5e86ab268863.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/2/23/Naver_Logotype.svg",
+   "page": "https://www.navercorp.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/2/23/Naver_Logotype.svg"
+  },
+  "Siemens Healthineers": {
+   "url": "logos/2ccd8ad449bf.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/7/79/Siemens_Healthineers_logo.svg",
+   "page": "https://www.siemens-healthineers.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/7/79/Siemens_Healthineers_logo.svg"
+  },
+  "Philips": {
+   "url": "logos/6035734ec33d.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/52/Philips_logo_new.svg",
+   "page": "https://www.philips.co.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/5/52/Philips_logo_new.svg"
+  },
+  "삼성메디슨": {
+   "url": "logos/8feae48d957b.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Samsung_Medison_logo.svg",
+   "page": "https://www.samsungmedison.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Samsung_Medison_logo.svg"
+  },
+  "병무청": {
+   "url": "logos/a65420369087.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Military_Manpower_Administration_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg",
+   "page": "https://www.mma.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Military_Manpower_Administration_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+  },
+  "코어라인": {
+   "url": "logos/8ec6fdd888d3.svg",
+   "src": "https://corelinesoft.com/wp-content/uploads/2026/06/logo-coreline.svg",
+   "page": "https://corelinesoft.com/",
+   "from": "www.corelinesoft.com"
+  },
+  "제이엘케이": {
+   "url": "logos/cccb08b998c2.svg",
+   "src": "https://www.jlkgroup.com/static/images/common/jlkLogo.svg",
+   "page": "https://www.jlkgroup.com",
+   "from": "www.jlkgroup.com"
+  },
+  "덴티움": {
+   "url": "logos/bde6bb20f125.png",
+   "src": "https://www.dentium.co.kr/images/layout/logo_02.png",
+   "page": "https://www.dentium.co.kr/dsn/",
+   "from": "www.dentium.co.kr"
+  },
+  "KTR": {
+   "url": "logos/d3d56be29b6d.png",
+   "src": "https://www.ktr.or.kr/common/images/logo.png",
+   "page": "https://www.ktr.or.kr/main/index.do",
+   "from": "www.ktr.or.kr"
+  },
+  "원자력안전위원회": {
+   "url": "logos/095433b5c625.png",
+   "src": "https://www.nssc.go.kr/type/KOR_A/img/layout/logo.png",
+   "page": "https://www.nssc.go.kr",
+   "from": "www.nssc.go.kr"
+  },
+  "KHIDI": {
+   "url": "logos/d2be49ac1b81.png",
+   "src": "https://www.khidi.or.kr/resources/images/kps/intro/sm-logo.png",
+   "page": "https://www.khidi.or.kr/intro",
+   "from": "www.khidi.or.kr"
+  },
+  "NECA": {
+   "url": "logos/c4a43371ac1b.png",
+   "src": "https://www.neca.re.kr/images/header/grade_logo.png",
+   "page": "https://www.neca.re.kr/",
+   "from": "www.neca.re.kr"
   }
  },
  "failed": {
   "서울특별시 북부병원": "www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
   "국군수도병원": "www.afmc.mil.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.afmc.mil.kr']' returned non-zero exit status 6.",
-  "국민건강보험공단": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.nhis"
+  "국민건강보험공단": "https://i.namu.wiki/i/Tv8C64yWg0lWG1jAzrcpdqanjtrq_LC6na6uEeuGHkC77UdHBX_91nej3h9KkoiIe8QN94ZhCghjaS28NEmRkwMtFtyOCzzV40aB0fYjd4SuKfb-xbZ0A5su0W5Y2KXB7RgKkhI6ZpdrtMUaX7eR5w.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "대한결핵협회": "https://www.knta.or.kr/assets/images/common/header_logo_b.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.knta.or",
+  "뷰노": "로고 후보 없음",
+  "레이": "www.raymedical.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.raymedical.com']' returned non-zero exit status 22.",
+  "테크하임": "www.techheim.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.techheim.com']' returned non-zero exit status 60.",
+  "메디칼스탠다드": "로고 후보 없음",
+  "KTC": "https://www.ktc.re.kr/web_united/img/common/footer_logo.gif: background is not white",
+  "KORAD": "www.korad.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.korad.or.kr/hlwp/index.do']' returned non-zero exit status 22.",
+  "KINS": "https://www.kins.re.kr/humanframe/theme/kins_kor/assets/images/f_logo.jpg: background is not white",
+  "KAERI": "로고 후보 없음",
+  "한국공항보안": "www.kasc.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.kasc.co.kr']' returned non-zero exit status 28."
  }
 }
