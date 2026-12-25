@@ -793,10 +793,14 @@
   ]
  },
  "경상남도 마산의료원": {
-  "from": "http://www.mmc.or.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://www.mmc.or.kr/homepage/img/cmm/splite_logo.png",
+  "page": "https://www.mmc.or.kr/",
+  "files": [
+   {
+    "url": "https://www.mmc.or.kr/homepage/img/cmm/splite_logo.png",
+    "file": "1bc1187a8b6a.bin"
+   }
+  ]
  },
  "전북특별자치도 군산의료원": {
   "from": "http://www.gunmed.or.kr/",
