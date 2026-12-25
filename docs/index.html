@@ -5583,8 +5583,8 @@ function renderApps(){
   const terms = [...new Set(all.map(([, r]) => r.term).filter(Boolean))].sort().reverse();
   if (AP_TERM && !terms.includes(AP_TERM)) AP_TERM = "";
   $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
-  // 지원 예정은 마감 빠른 순으로 위에(지난 것은 뒤), 지원한 것은 최근 순
-  const rank = r => !apBlank(r) ? "2" : (r.due && r.due < apToday() ? "1" : "0" + (r.due || "9999"));
+  // 지원 예정을 위에(나중에 별표한 것이 더 위), 그 아래 지원한 것은 최근 순
+  const rank = r => apBlank(r) ? "0" + String(1e14 - (r.at || 0)).padStart(15, "0") : "1";
   const rows = all.filter(([, r]) => !AP_TERM || r.term === AP_TERM).sort((a, b) => rank(a[1]).localeCompare(rank(b[1])) || String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
   const planned = rows.filter(([, r]) => apBlank(r)).length;
   const c = loadSyncConfig();
@@ -5660,7 +5660,7 @@ function apTypeOf(j){
 }
 function apNewRec(j){
   const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
-  return { org: j.org, size, role: apRoleOf(j), type: apTypeOf(j), exam: "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "" };
+  return { org: j.org, size, role: apRoleOf(j), type: apTypeOf(j), exam: "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "", at: Date.now() };
 }
 // 별표 = 지원 예정. 지원일은 비워 두고, 지원 전 기록은 별표를 빼면 같이 지운다 (지원한 기록은 남긴다)
 function apOnStar(jobId, on){
@@ -5677,12 +5677,13 @@ function apFromStars(){
     const j = apJob(id), key = "j:" + id;
     if (!b || !b.starred || !j || all[key] || dleft(j) < 0) return;
     if (live.some(r => r.org === j.org && apDue(j) && r.due === apDue(j))) return;
-    all[key] = { ...apNewRec(j), ts: 1 }; changed = true;
+    all[key] = { ...apNewRec(j), at: Date.parse(String(b.updated || "").replace(" ", "T")) || Date.now(), ts: 1 }; changed = true;
   });
   Object.entries(all).forEach(([id, r]) => {
     if (!id.startsWith("j:") || r.del) return;
     const j = apJob(id.slice(2)), due = apDue(j);
     if (due && r.due !== due){ r.due = due; changed = true; }
+    if (!r.at){ r.at = Date.parse(String(APP.bookmarks?.[id.slice(2)]?.updated || "").replace(" ", "T")) || Date.now(); changed = true; }
     // 예전에 공고 제목이 그대로 들어간 기록은 양식 값으로 고친다
     if (j && r.role === j.field){ r.role = apRoleOf(j); r.type = apTypeOf(j) || r.type; changed = true; }
   });
@@ -5719,7 +5720,7 @@ $("apAdd").addEventListener("click", () => apOpen(null));
 $("apCancel").addEventListener("click", () => { $("apForm").hidden = true; });
 $("apForm").addEventListener("submit", e => {
   e.preventDefault();
-  const r = {}; AP_FIELDS.forEach((f, i) => { r[AP_KEYS[i]] = $(f).value.trim(); });
+  const r = { ...(AP_EDIT ? loadApps()[AP_EDIT] : {}) }; AP_FIELDS.forEach((f, i) => { r[AP_KEYS[i]] = $(f).value.trim(); });
   if (!r.org) return;
   r.term = r.term || apTermOf(r.applied);
   r.s = [0,1,2,3].map(i => $("apS" + i).value);
@@ -5772,7 +5773,7 @@ function xlsxSet(xml, ref, value){
 }
 async function apXlsxExport(){
   // 순번은 기입한 순서 그대로, 지원 예정은 그 뒤에. 예정은 틀의 수식이 지원 수에서 뺀다
-  const key = r => apBlank(r) ? "1" : "0";
+  const key = r => apBlank(r) ? "1" + String(r.at || 0).padStart(15, "0") : "0";
   const rows = Object.values(loadApps()).filter(r => r && !r.del && (!AP_TERM || r.term === AP_TERM))
     .sort((a, b) => key(a).localeCompare(key(b)));
   if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }
