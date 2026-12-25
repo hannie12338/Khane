@@ -129,6 +129,31 @@ def cycle(work):
     return True
 
 
+def collect_logos():
+    """해외 서버에서 안 열리는 병원 홈페이지의 로고 원본을 맥에서 한 번씩 받아 올린다."""
+    def show(path):
+        r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/main:{path}"], capture_output=True, timeout=60)
+        return json.loads(r.stdout.decode("utf-8")) if r.returncode == 0 else {}
+    sources, tried = show("scripts/logo_sources.json"), show("scripts/logo_raw/index.json")
+    pending = [n for n in show("docs/logos.json").get("failed", {}) if n in sources
+               and tried.get(n, {}).get("from") != (sources[n].get("src") or sources[n]["home"])]
+    if not pending:
+        return
+    tmp = Path(tempfile.mkdtemp(prefix="rad-logo-"))
+    work = tmp / "repo"
+    try:
+        git("worktree", "add", "-q", "--detach", str(work), "origin/main")
+        subprocess.run([sys.executable, "scripts/fetch_logos.py", "--raw"], cwd=work, check=True, timeout=900)
+        git("add", "scripts/logo_raw", cwd=work)
+        git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
+            "commit", "-q", "-m", "chore: 병원 로고 원본 받기", cwd=work)
+        git("push", "-q", "origin", "HEAD:main", cwd=work)
+        log(f"로고 원본 {len(pending)}곳 올림")
+    finally:
+        git("worktree", "remove", "--force", str(work), check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def update_app_folder():
     """맥 앱이 최신 목록을 보여 주도록 작업 폴더를 앞으로만 당긴다. 내가 고친 파일과 겹치면 건드리지 않는다."""
     git("fetch", "-q", "origin", "main")
@@ -161,6 +186,10 @@ def main():
             shutil.rmtree(tmp, ignore_errors=True)
         if done:
             break
+    try:
+        collect_logos()
+    except Exception as e:  # 로고는 부가 작업. 실패해도 수집에는 영향이 없어야 한다
+        log(f"로고 받기 실패: {e}")
     update_app_folder()
 
 

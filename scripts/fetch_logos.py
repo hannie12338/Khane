@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """scripts/logo_sources.json 의 병원 홈페이지에서 로고를 찾아 배경을 투명하게 만들고
 docs/logos/ 와 docs/logos.json 에 저장한다. 이미 받은 곳은 다시 받지 않는다(home/src 가 바뀌면 다시 받음)."""
-import hashlib, io, json, re, subprocess, urllib.parse, urllib.request
+import hashlib, io, json, re, subprocess, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
-from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "logos"
 INDEX = ROOT / "docs" / "logos.json"
+RAW = ROOT / "scripts" / "logo_raw"   # 해외 서버에서 안 열리는 곳은 맥이 원본을 여기에 받아 둔다
+keyof = lambda s: s.get("src") or s["home"]
 UA = "Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)"
 
 def get(url, referer=None):
@@ -83,6 +84,7 @@ def candidates(html, base, name):
 
 def to_logo(raw):
     """(확장자, 바이트). 쓸 수 없으면 ValueError."""
+    from PIL import Image, ImageChops, ImageDraw  # --raw(맥)에서는 필요 없다
     head = raw[:600].lstrip().lower()
     if head.startswith(b"<?xml") or head.startswith(b"<svg") or b"<svg" in head:
         text = decode(raw)
@@ -121,37 +123,90 @@ def to_logo(raw):
     buf = io.BytesIO(); im.save(buf, "PNG")
     return "png", buf.getvalue()
 
-def fetch_one(item):
-    name, s = item
+def find_urls(name, s):
+    """(후보 주소들, 기준 페이지)"""
     home = s["home"] if "://" in s["home"] else "https://" + s["home"]
+    if s.get("src"):
+        return [s["src"]], home
+    raw, page = get(home)
+    html = decode(raw)
+    jump = re.search(r"(?:location(?:\.href)?\s*=\s*|location\.replace\(|http-equiv=[\"']refresh[\"'][^>]*url=)[\"']?([^\"'>\s);]+)", html, re.I)
+    if jump and len(html) < 4000:
+        raw, page = get(urllib.parse.urljoin(page, jump.group(1)))
+        html = decode(raw)
+    return candidates(html, page, name), page
+
+def fetch_one(item):
+    name, s, saved = item
     try:
-        if s.get("src"):
-            urls, page = [s["src"]], home
+        if saved:
+            page = saved["page"]
+            urls = {f["url"]: RAW / f["file"] for f in saved["files"]}
+            load = lambda u: urls[u].read_bytes()
         else:
-            raw, page = get(home)
-            html = decode(raw)
-            jump = re.search(r"(?:location(?:\.href)?\s*=\s*|location\.replace\(|http-equiv=[\"']refresh[\"'][^>]*url=)[\"']?([^\"'>\s);]+)", html, re.I)
-            if jump and len(html) < 4000:
-                raw, page = get(urllib.parse.urljoin(page, jump.group(1)))
-                html = decode(raw)
-            urls = candidates(html, page, name)
+            urls, page = find_urls(name, s)
+            load = lambda u: get(u, page)[0]
         last = "로고 후보 없음"
         for u in urls:
             try:
-                ext, data = to_logo(get(u, page)[0])
+                ext, data = to_logo(load(u))
                 return name, (ext, data, u, page), None
             except Exception as e:
                 last = f"{u}: {e}"
         return name, None, last
     except Exception as e:
-        return name, None, f"{home}: {e}"
+        return name, None, f"{s['home']}: {e}"
+
+def raw_one(item):
+    """맥에서 원본만 받는다(PIL 필요 없음)."""
+    name, s = item
+    entry = {"from": keyof(s), "page": "", "files": []}
+    try:
+        urls, entry["page"] = find_urls(name, s)
+        for u in urls[:3]:
+            try:
+                data = get(u, entry["page"])[0]
+            except Exception as e:
+                entry["error"] = f"{u}: {e}"[:200]
+                continue
+            if 0 < len(data) <= 600_000:
+                fn = hashlib.sha1(data).hexdigest()[:12] + ".bin"
+                (RAW / fn).write_bytes(data)
+                entry["files"].append({"url": u, "file": fn})
+    except Exception as e:
+        entry["error"] = str(e)[:200]
+    return name, entry
+
+def read_json(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+def collect_raw():
+    sources = read_json(ROOT / "scripts" / "logo_sources.json", {})
+    failed = read_json(INDEX, {}).get("failed", {})
+    tried = read_json(RAW / "index.json", {})
+    todo = [(n, sources[n]) for n in failed if n in sources and tried.get(n, {}).get("from") != keyof(sources[n])]
+    if not todo:
+        return
+    RAW.mkdir(exist_ok=True)
+    with ThreadPoolExecutor(6) as pool:
+        tried.update(pool.map(raw_one, todo))
+    (RAW / "index.json").write_text(json.dumps(tried, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"원본 받기 {len(todo)}곳, 성공 {sum(bool(tried[n]['files']) for n, _ in todo)}곳")
 
 def main():
-    sources = json.loads((ROOT / "scripts" / "logo_sources.json").read_text(encoding="utf-8"))
-    index = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else {"logos": {}, "failed": {}}
+    sources = read_json(ROOT / "scripts" / "logo_sources.json", {})
+    index = read_json(INDEX, {"logos": {}, "failed": {}})
+    tried = read_json(RAW / "index.json", {})
     OUT.mkdir(exist_ok=True)
-    keyof = lambda s: s.get("src") or s["home"]
-    todo = [(n, s) for n, s in sources.items() if index["logos"].get(n, {}).get("from") != keyof(s)]
+    # 주소를 고친 곳은 예전 로고(잘못 받은 것)를 먼저 버린다
+    index["logos"] = {n: v for n, v in index["logos"].items() if n in sources and v.get("from") == keyof(sources[n])}
+    todo = []
+    for n, s in sources.items():
+        if n in index["logos"]:
+            continue
+        saved = tried.get(n)
+        usable = saved and saved["from"] == keyof(s) and all((RAW / f["file"]).exists() for f in saved["files"]) and saved["files"]
+        todo.append((n, s, saved if usable else None))
     failed = {}
     with ThreadPoolExecutor(8) as pool:
         for name, got, err in pool.map(fetch_one, todo):
@@ -167,8 +222,10 @@ def main():
     for f in OUT.iterdir():
         if f.name not in used:
             f.unlink()
+    for f in RAW.glob("*.bin"):   # 처리한 원본은 지운다(시도 기록은 남긴다)
+        f.unlink()
     INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"저장 {len(index['logos'])} / 실패 {len(failed)}")
 
 if __name__ == "__main__":
-    main()
+    collect_raw() if "--raw" in sys.argv else main()

@@ -3,7 +3,7 @@ name: Fetch Hospital Logos
 on:
   push:
     branches: [main]
-    paths: ['scripts/logo_sources.json', 'scripts/fetch_logos.py']
+    paths: ['scripts/logo_sources.json', 'scripts/fetch_logos.py', 'scripts/logo_raw/index.json']
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/logos docs/logos.json
+          [ -d scripts/logo_raw ] && git add -A scripts/logo_raw
           git diff --cached --quiet && exit 0
           git commit -m "병원 로고 저장"
           for i in 1 2 3; do

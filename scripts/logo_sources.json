@@ -24,7 +24,8 @@
   "home": "www.samsunghospital.com"
  },
  "강북삼성병원": {
-  "home": "www.kbsmc.co.kr"
+  "home": "www.kbsmc.co.kr",
+  "src": "https://main.kbsmc.co.kr/data/builder/logo.png"
  },
  "서울아산병원": {
   "home": "www.amc.seoul.kr"
@@ -66,7 +67,8 @@
   "home": "www.kuh.ac.kr"
  },
  "건국대학교 충주병원": {
-  "home": "www.kuh.co.kr"
+  "home": "www.kuh.co.kr",
+  "src": "https://www.kuh.co.kr/ibuilder/template/theme_skin/theme100/images/logo.png"
  },
  "가톨릭대학교 서울성모병원": {
   "home": "www.cmcseoul.or.kr"
@@ -96,7 +98,8 @@
   "home": "www.mjh.or.kr"
  },
  "부산대학교병원": {
-  "home": "www.pnuh.or.kr"
+  "home": "www.pnuh.or.kr",
+  "src": "https://www.pnuh.or.kr/_res/pnuh/pnuh/img/ren-layout/logo.svg"
  },
  "양산부산대학교병원": {
   "home": "www.pnuyh.or.kr"
@@ -120,16 +123,20 @@
   "home": "www.gnuch.co.kr"
  },
  "가천대 길병원": {
-  "home": "www.gilhospital.com"
+  "home": "www.gilhospital.com",
+  "src": "https://www.gilhospital.com/html-repositories/pc/img/main/logo.png"
  },
  "고려대학교 안암병원": {
-  "home": "anam.kumc.or.kr"
+  "home": "anam.kumc.or.kr",
+  "src": "https://anam.kumc.or.kr/img/logo_top01_on.01cb34c7.svg"
  },
  "고려대학교 구로병원": {
-  "home": "guro.kumc.or.kr"
+  "home": "guro.kumc.or.kr",
+  "src": "https://guro.kumc.or.kr/img/logo_top01_guro_on.0fded3da.svg"
  },
  "고려대학교 안산병원": {
-  "home": "ansan.kumc.or.kr"
+  "home": "ansan.kumc.or.kr",
+  "src": "https://ansan.kumc.or.kr/img/logo_top01_on_ansan.bc20d64a.svg"
  },
  "충북대학교병원": {
   "home": "www.cbnuh.or.kr"
@@ -177,13 +184,15 @@
   "home": "www.dcmc.co.kr"
  },
  "칠곡경북대학교병원": {
-  "home": "www.knuch.kr"
+  "home": "www.knuch.kr",
+  "src": "https://www.knuch.kr:442/img/common/logo.png"
  },
  "경북대학교병원": {
-  "home": "www.knuh.kr"
+  "home": "www.knuh.kr",
+  "src": "https://www.knuh.kr/img/common/logo.gif"
  },
  "경북대학교치과병원": {
-  "home": "www.knudh.org"
+  "home": "knudh.kr"
  },
  "순천향대학교 서울병원": {
   "home": "www.schmc.ac.kr/seoul/index.do"
@@ -207,7 +216,8 @@
   "home": "gm.cauhs.or.kr"
  },
  "인하대학교병원": {
-  "home": "www.inha.com"
+  "home": "www.inha.com",
+  "src": "https://www.inha.com/assets/imc/img/logo.png"
  },
  "원광대학교병원": {
   "home": "www.wkuh.org"
@@ -228,31 +238,37 @@
   "home": "www.paik.ac.kr/haeundae"
  },
  "건양대학교병원": {
-  "home": "www.kyuh.ac.kr"
+  "home": "www.kyuh.ac.kr",
+  "src": "https://www.kyuh.ac.kr/images/main/main/2025/logo.png"
  },
  "강원대학교병원": {
   "home": "www.knuh.or.kr"
  },
  "전북대학교병원": {
-  "home": "www.jbuh.co.kr"
+  "home": "www.jbuh.co.kr",
+  "src": "https://www.jbuh.co.kr/pcms/common/images/logo.svg"
  },
  "충남대학교병원": {
-  "home": "www.cnuh.co.kr"
+  "home": "www.cnuh.co.kr",
+  "src": "https://www.cnuh.co.kr/images/home/layout/logo.png"
  },
  "세종충남대학교병원": {
-  "home": "www.cnush.co.kr"
+  "home": "www.cnush.co.kr",
+  "src": "https://www.cnush.co.kr/images/skin/logo.png"
  },
  "인천세종병원": {
   "home": "incheon.sejongh.co.kr"
  },
  "부천세종병원": {
-  "home": "www.sejongh.co.kr"
+  "home": "www.sejongh.co.kr",
+  "src": "https://bucheon.sejongh.co.kr/data/file/siteinfo/6a969140c20b3_logo_bucheon.svg"
  },
  "한국원자력의학원 원자력병원": {
   "home": "www.kirams.re.kr"
  },
  "고신대학교복음병원": {
-  "home": "www.kosinmed.or.kr"
+  "home": "www.kosinmed.or.kr",
+  "src": "https://www.kosinmed.or.kr/pub/images/common/logo.svg"
  },
  "중앙보훈병원": {
   "home": "www.bohun.or.kr/seoul/main.do"
@@ -276,7 +292,8 @@
   "home": "www.damc.or.kr"
  },
  "국립암센터": {
-  "home": "www.ncc.re.kr"
+  "home": "www.ncc.re.kr",
+  "src": "https://www.ncc.re.kr/images/common/logo.png"
  },
  "경희대학교병원": {
   "home": "www.khmc.or.kr"
@@ -288,10 +305,12 @@
   "home": "www.kdh.or.kr"
  },
  "동남권원자력의학원": {
-  "home": "www.dirams.re.kr"
+  "home": "www.dirams.re.kr",
+  "src": "https://www.dirams.re.kr/resources/AD/main/img/common/logo_mobile.png"
  },
  "단국대학교병원": {
-  "home": "www.dkuh.co.kr"
+  "home": "www.dkuh.co.kr",
+  "src": "https://www.dkuh.co.kr/html_2016/images/common/logo.png"
  },
  "서울특별시 서울의료원": {
   "home": "www.seoulmc.or.kr"
@@ -321,7 +340,8 @@
   "home": "www.nfhh.go.kr"
  },
  "경찰병원": {
-  "home": "www.nph.go.kr"
+  "home": "www.nph.go.kr",
+  "src": "https://www.nph.go.kr/static/img/nph/common/flogo.png"
  },
  "근로복지공단 대전병원": {
   "home": "www.comwel.or.kr"
@@ -330,7 +350,8 @@
   "home": "www.comwel.or.kr"
  },
  "청주의료원": {
-  "home": "www.cjmc.or.kr"
+  "home": "www.cjmc.or.kr",
+  "src": "https://www.cjmc.or.kr/new/img/logo.png"
  },
  "창원한마음병원": {
   "home": "www.hanheart.co.kr"
@@ -348,7 +369,8 @@
   "home": "www.samhospital.com"
  },
  "동국대학교 일산병원": {
-  "home": "www.dumc.or.kr"
+  "home": "www.dumc.or.kr",
+  "src": "https://www.dumc.or.kr/common/front/kor/images/layout/hd_logo.png"
  },
  "동국대학교 경주병원": {
   "home": "www.dumc.or.kr/gj"
@@ -369,7 +391,8 @@
   "home": "www.choongmoo.co.kr"
  },
  "연세대학교 원주세브란스기독병원": {
-  "home": "www.ywmc.or.kr"
+  "home": "www.ywmc.or.kr",
+  "src": "https://www.ywmc.or.kr/image/layout_set_logo?img_id=32383"
  },
  "조선대학교병원": {
   "home": "hosp.chosun.ac.kr"
@@ -378,7 +401,8 @@
   "home": "www.andongmc.or.kr"
  },
  "경상북도 김천의료원": {
-  "home": "www.gcmc.or.kr"
+  "home": "www.gcmc.or.kr",
+  "src": "https://www.gcmc.or.kr/pub/images/common/logo.png"
  },
  "경기도의료원 수원병원": {
   "home": "www.medical.or.kr"
@@ -399,7 +423,8 @@
   "home": "www.medical.or.kr"
  },
  "제주대학교병원": {
-  "home": "www.jejunuh.co.kr"
+  "home": "www.jejunuh.co.kr",
+  "src": "https://www.jejunuh.co.kr/assets/images/common/logo.svg"
  },
  "광주기독병원": {
   "home": "www.kch.or.kr"
