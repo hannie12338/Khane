@@ -779,16 +779,31 @@
    "src": "https://www.khnmc.or.kr/resources/KR/medical/images/common/footer_logo.png",
    "page": "https://www.khnmc.or.kr",
    "from": "https://www.khnmc.or.kr/resources/KR/medical/images/common/footer_logo.png"
+  },
+  "성균관대학교 삼성창원병원": {
+   "url": "logos/8fa76b1142e8.png",
+   "src": "https://smc.skku.edu/smc/img/common/logo02.png",
+   "page": "https://smc.skku.edu",
+   "from": "https://smc.skku.edu/smc/img/common/logo02.png"
+  },
+  "서울대학교병원": {
+   "url": "logos/d03cf17ab0d1.svg",
+   "src": "https://www.snuh.org/asset/img/common/logo.svg",
+   "page": "https://www.snuh.org",
+   "from": "https://www.snuh.org/asset/img/common/logo.svg"
+  },
+  "동아대학교병원": {
+   "url": "logos/f1d1d67b3d30.png",
+   "src": "https://www.damc.or.kr/images/common/logo.png",
+   "page": "https://www.damc.or.kr",
+   "from": "https://www.damc.or.kr/images/common/logo.png"
   }
  },
  "failed": {
-  "성균관대학교 삼성창원병원": "https://smc.skku.edu/smc/img/common/logo02.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://smc.skku.edu', 'https://sm",
   "보령아산병원": "www.brah.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.brah.co.kr']' returned non-zero exit status 6.",
   "정읍아산병원": "www.jeah.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.jeah.co.kr']' returned non-zero exit status 6.",
-  "서울대학교병원": "https://www.snuh.org/asset/img/common/logo.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.snuh.org', 'https://ww",
   "경북대학교치과병원": "https://knudh.kr/nanum/site/builder/skin/knudh/img/intro/logo3.png: white logo",
   "중앙대학교광명병원": "gm.cauhs.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://gm.cauhs.or.kr']' returned non-zero exit status 6.",
-  "동아대학교병원": "https://www.damc.or.kr/images/common/logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.damc.or.kr', 'https://w",
   "서울특별시 서울의료원": "https://www.seoulmc.or.kr/site/images/common/footer_logo.png: white logo",
   "대구의료원": "www.dgmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.dgmc.or.kr']' returned non-zero exit status 6.",
   "서울특별시 북부병원": "www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
