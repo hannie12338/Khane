@@ -4129,10 +4129,26 @@
       "block": false,
       "auto": true,
       "rv": 2,
-      "tries": 1,
+      "tries": 2,
       "time": "",
       "tv": 2,
       "td": "2026-12-28"
+    },
+    "334f80c2479afafe": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 2,
+      "td": "2027-01-21"
+    },
+    "8092a7bfbe92ad47": {
+      "req": "공고 경력란: 경력 1년 이상",
+      "block": true,
+      "auto": true,
+      "time": "23:59",
+      "tv": 2,
+      "td": "2027-01-23"
     },
     "2af31cc9378f9d3d": {
       "req": "공고 경력란: 신입·경력",
