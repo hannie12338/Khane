@@ -58,6 +58,8 @@ _BED = re.compile(r"(\d{3})\s*병\s*상[^■※]{0,45}?경\s*력")
 
 
 def fetch_bytes(url: str) -> bytes:
+    # 그림 파일 이름에 한글·공백이 있으면 그대로는 요청할 수 없다(이미 인코딩된 %는 그대로 둔다)
+    url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
     req = urllib.request.Request(url, headers=DEFAULT_HEADERS)
     with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as resp:
         return resp.read(8_000_000)
