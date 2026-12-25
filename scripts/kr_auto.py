@@ -165,7 +165,7 @@ def run_once(script, source, result, label):
     try:
         git("worktree", "add", "-q", "--detach", str(work), "origin/main")
         subprocess.run([sys.executable, script], cwd=work, check=True, timeout=900,
-                       env={**os.environ, "RAD_MAIN": str(ROOT)})
+                       env={**os.environ, "RAD_MAIN": str(REPO)})
         git("add", result, cwd=work)
         git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
             "commit", "-q", "-m", f"chore: {label}", cwd=work)
