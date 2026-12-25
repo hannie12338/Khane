@@ -5544,7 +5544,8 @@ document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEven
 const AP_STAGES = ["서류","필기","1차 면접","최종 면접"];
 const AP_FIELDS = ["apOrg","apTermIn","apSize","apRole","apType","apExam","apApplied","apDue","apMemo"];
 const AP_KEYS = ["org","term","size","role","type","exam","applied","due","memo"];
-let AP_EDIT = null, AP_TERM = "";
+// AP_PICK: null = 오늘이 속한 반기 자동, "" = 전체, 그 외 = 직접 고른 시기
+let AP_EDIT = null, AP_TERM = "", AP_PICK = null;
 function apKey(){ const c = loadSyncConfig(); return c ? "radApps:" + c.gist_id : "radApps"; }
 function apRead(k){ try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
 function loadApps(){ return apRead(apKey()); }
@@ -5580,12 +5581,16 @@ function renderApps(){
   if (!$("apList")) return;
   const all = Object.entries(loadApps()).filter(([, r]) => r && !r.del);
   $("bApps").textContent = all.length;
-  const terms = [...new Set(all.map(([, r]) => r.term).filter(Boolean))].sort().reverse();
-  if (AP_TERM && !terms.includes(AP_TERM)) AP_TERM = "";
+  const now = apTermOf();
+  const terms = [...new Set([now, ...all.map(([, r]) => r.term).filter(Boolean)])].sort().reverse();
+  if (AP_PICK && !terms.includes(AP_PICK)) AP_PICK = null;
+  AP_TERM = AP_PICK === null ? now : AP_PICK;
+  // 자동 보기에서는 다음 반기 마감인 지원 예정도 함께 보여준다 (별표했는데 안 보이는 일이 없게)
+  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && apBlank(r) && r.term > AP_TERM);
   $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
   // 지원 예정을 위에(나중에 별표한 것이 더 위), 그 아래 지원한 것은 최근 순
   const rank = r => apBlank(r) ? "0" + String(1e14 - (r.at || 0)).padStart(15, "0") : "1";
-  const rows = all.filter(([, r]) => !AP_TERM || r.term === AP_TERM).sort((a, b) => rank(a[1]).localeCompare(rank(b[1])) || String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
+  const rows = all.filter(([, r]) => inView(r)).sort((a, b) => rank(a[1]).localeCompare(rank(b[1])) || String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
   const planned = rows.filter(([, r]) => apBlank(r)).length;
   const c = loadSyncConfig();
   $("apCode").textContent = c ? `내 코드 ${c.gist_id.slice(0,6)} 에 저장` : "이 기기에만 저장 (위 '동기화'에서 내 코드 연결)";
@@ -5597,7 +5602,7 @@ function renderApps(){
   $("apList").innerHTML = rows.map(([id, r]) => {
     const days = r.applied ? Math.round((Date.parse(apToday()) - Date.parse(r.applied)) / 86400000) : null;
     return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span>${esc(apProgress(r))}</span></div>
-      <div class="ap-sub">${[r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "필기 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (d => d > 0 ? ` (D-${d})` : d === 0 ? " (오늘)" : " (지남)")(Math.round((Date.parse(r.due) - Date.parse(apToday())) / 86400000)) : "") : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "필기 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (d => d > 0 ? ` (D-${d})` : d === 0 ? " (오늘)" : " (지남)")(Math.round((Date.parse(r.due) - Date.parse(apToday())) / 86400000)) : "") : ""].filter(Boolean).map(esc).join(" · ")}</div>
       <div class="ap-steps">${AP_STAGES.map((n, i) => `<span class="ap-step ${cls((r.s||[])[i])}">${n} ${esc((r.s||[])[i] || "-")}</span>`).join("")}</div>
       ${r.memo ? `<div class="ap-memo">${esc(r.memo)}</div>` : ""}</div>`;
   }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원완료"로 저장하면 여기에 생깁니다.</div>`;
@@ -5715,7 +5720,9 @@ $("apOrg").addEventListener("change", () => {
   const due = (APP.docs.jobs || []).filter(j => k && normOrgKey(j.org) === k && dleft(j) >= 0).map(apDue).filter(Boolean).sort()[0];
   if (due) $("apDue").value = due;
 });
-$("apTerm").addEventListener("change", () => { AP_TERM = $("apTerm").value; renderApps(); });
+$("apTerm").addEventListener("change", () => { const v = $("apTerm").value; AP_PICK = v === apTermOf() ? null : v; renderApps(); });
+// 지원일(없으면 마감일)을 고치면 시기도 날짜에 맞춘다
+["apApplied","apDue"].forEach(f => $(f).addEventListener("change", () => { const d = $("apApplied").value || $("apDue").value; if (d) $("apTermIn").value = apTermOf(d); }));
 $("apAdd").addEventListener("click", () => apOpen(null));
 $("apCancel").addEventListener("click", () => { $("apForm").hidden = true; });
 $("apForm").addEventListener("submit", e => {
