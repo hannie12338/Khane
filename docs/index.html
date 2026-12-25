@@ -5214,9 +5214,19 @@ function buildSyncPayload(){
 }
 async function syncPushNow(silent=true){
   const cfg = loadSyncConfig();
-  if (!cfg || SYNC_BUSY) return false;
+  if (!cfg) return false;
+  // 불러오는 중이면 버리지 말고 잠시 뒤 다시 올린다
+  if (SYNC_BUSY){ scheduleSyncPush(); return false; }
   SYNC_BUSY = true;
   try {
+    // 다른 기기가 먼저 올린 지원 기록을 덮어쓰지 않게, 올리기 직전에 서버 것과 합친다
+    try {
+      const cur = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`, {
+        cache: "no-store", headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json" },
+      });
+      const raw = cur.ok ? (await cur.json())?.files?.[SYNC_GIST_FILE]?.content : "";
+      if (raw) apMerge(JSON.parse(raw).apps || {});
+    } catch (e) {}
     const payload = buildSyncPayload();
     const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}`, {
       method: "PATCH",
@@ -5593,7 +5603,8 @@ function renderApps(){
   const rows = all.filter(([, r]) => inView(r)).sort((a, b) => rank(a[1]).localeCompare(rank(b[1])) || String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
   const planned = rows.filter(([, r]) => apBlank(r)).length;
   const c = loadSyncConfig();
-  $("apCode").textContent = c ? `내 코드 ${c.gist_id.slice(0,6)} 에 저장` : "이 기기에만 저장 (위 '동기화'에서 내 코드 연결)";
+  const synced = c && c.last_sync ? ` · ${new Date(c.last_sync + 9*3600000).toISOString().slice(5,16).replace("-",".").replace("T"," ")} 동기화` : "";
+  $("apCode").textContent = c ? `내 코드 ${c.gist_id.slice(0,6)} 에 저장${synced}` : "이 기기에만 저장돼 다른 기기와 안 맞춰져요 (위 '동기화'에서 내 코드 연결)";
   const cnt = (i, v) => rows.filter(([, r]) => (r.s || [])[i] === v).length;
   const rate = i => { const p = cnt(i,"합격"), t = p + cnt(i,"불합격"); return t ? `${Math.round(p / t * 100)}%` : "-"; };
   $("apStats").innerHTML = `<div><b>${rows.length - planned}</b>지원${planned ? ` · 예정 ${planned}` : ""}</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
@@ -5712,7 +5723,10 @@ function apMerge(remote){
   if (changed){ storeApps(all); renderApps(); }
   return newer;
 }
-$("tApps").addEventListener("click", () => { setTab("apps"); apFromStars(); renderApps(); });
+$("tApps").addEventListener("click", () => {
+  setTab("apps"); apFromStars(); renderApps();
+  if (loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 10000) syncPullAndMerge(true, true);
+});
 // 직접 추가할 때 병원을 고르면 열려 있는 공고의 마감일을 채운다
 $("apOrg").addEventListener("change", () => {
   if ($("apDue").value) return;
@@ -5863,8 +5877,12 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   if (loadSyncConfig()) syncPullAndMerge(true, true);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000){
-      syncPullAndMerge(false, true);
+      syncPullAndMerge(true, true);
     }
+  });
+  // 맥 앱은 창을 바꿔도 visibilitychange가 안 올 때가 있어 창이 앞으로 올 때도 맞춘다
+  window.addEventListener("focus", () => {
+    if (loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000) syncPullAndMerge(true, true);
   });
   fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json?t=" + Date.now())
     .then(r => r.ok ? r.json() : null)
