@@ -96,12 +96,26 @@ _FOUNDATION_TO_HOSPITAL = {
 }
 
 
+# 채용 사이트가 다르게 적는 병원 이름 (공백을 뺀 형태 -> 병원 정보의 이름)
+_DISPLAY_ALIASES = {
+    "연세대학교강남세브란스병원": "강남세브란스병원",
+    "동국대학교의료원(일산)": "동국대학교 일산병원",
+    "동국대학교일산병원": "동국대학교 일산병원",
+}
+
+
+def alias_display_org(org: str) -> str:
+    return _DISPLAY_ALIASES.get(re.sub(r"\s+", "", str(org or "")), org)
+
+
 def canonicalize_display_org(org: str, title: str = "") -> str:
     """Resolve proxy/parent/corporate-only org names (e.g. 인재채움뱅크, 근로복지공단, (의)OO의료재단) to clean hospital names."""
     raw_org = _clean_text(org)
     raw_title = _clean_text(title)
     if not raw_org:
         return ""
+    if alias_display_org(raw_org) != raw_org:
+        return alias_display_org(raw_org)
 
     # 1. Proxy posting accounts (e.g. 인재채움뱅크 posting `[근로복지공단 대전병원] ...`)
     if any(px in raw_org for px in _PROXY_ORGS):

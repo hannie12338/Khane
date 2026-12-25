@@ -19802,6 +19802,85 @@
         "license": "설계사 홈페이지",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdMoABdnSi1HnCzF05gAD+jOuKm68bOdbW4rKjTDCtUT1aZRaRLuQjjQA/LDk4dkR1sEdDXEeMhDAzD6Txe29gpMp26gdgyjDvufiOifdfRyNCB8MXItcjsp9Cdzjb2knRihertdliRXD8oRoysg90F/278qKf/7jkWYGAAA=="
       }
+    },
+    "강원특별자치도 영월의료원": {
+      "tier": "공공·의료원",
+      "region": "강원",
+      "place": "강원 영월군",
+      "beds": 188,
+      "core_values": {
+        "mission": "사랑과 정성으로 지역주민의 건강을 회복시키는 따뜻한 의료를 실천한다 (비전: 신뢰와 사랑을 바탕으로 맞춤형 치유를 제공하는 공공의료의 선도병원)",
+        "values": [
+          "공감",
+          "책임",
+          "신뢰",
+          "탁월함",
+          "혁신",
+          "협력"
+        ],
+        "issues": [
+          "[2026] 패혈증 조기 감지·영상판독 보조 등 의료 AI 4종 도입, 분만 기능 복원과 소아 야간진료 운영"
+        ]
+      },
+      "desc": "강원 영월군의 공공병원(188병상). 영월·평창·정선권 지역책임의료기관이다. CT 1대 · MRI 1대. 2030년을 목표로 300병상 규모 이전 신축을 준비 중이다.",
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 6,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 1,
+        "US": 11,
+        "BMD": 2,
+        "Dental": 2
+      },
+      "key_equipment": {
+        "CT": [
+          "지멘스 SOMATOM Definition AS (1대)"
+        ],
+        "MRI": [
+          "필립스 Ingenia 3.0T (1대)"
+        ],
+        "XR": [
+          "Digital Diagnost (2대)",
+          "ELMO-MX8 (1대)",
+          "GXR-C52S (1대)",
+          "Mobile X-ray System MobileDaRt Evolution MX8 (1대)",
+          "Sirius 130HP (1대)"
+        ],
+        "Fluoro": [
+          "Digital X-ray Radiographic / Fluoroscopic Table System EXAVISTA (1대)"
+        ],
+        "Mammo": [
+          "MAMMOMAT Revelation (1대)"
+        ],
+        "CArm": [
+          "OEC Elite (1대)"
+        ],
+        "US": [
+          "Vscan Extend (2대)",
+          "EPIQ 7 (1대)",
+          "LOGIQ P5 (1대)",
+          "LOGIQ α200 (1대)",
+          "Logiq 9 Ultrasound System (1대)",
+          "SA9900 (1대)",
+          "VIVID i (1대)",
+          "Versana Premier (1대)",
+          "Vivid E90 (1대)",
+          "Voluson E8 (1대)"
+        ],
+        "BMD": [
+          "Prodigy Advance (1대)",
+          "QCT-3000 Bone Densitometry System (1대)"
+        ],
+        "Dental": [
+          "Point 200 HD (1대)",
+          "Point-X (1대)"
+        ],
+        "upcoming": [
+          "이전 신축 영월의료원 (188→300병상, 2030년 목표)"
+        ]
+      }
     }
   }
 }

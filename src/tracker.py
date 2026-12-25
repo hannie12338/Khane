@@ -29,7 +29,7 @@ from src.adapters import (
     enrich_job_deadline,
     scrape_portal,
 )
-from src.adapters.aggregators import _extract_salary_from_text
+from src.adapters.aggregators import _extract_salary_from_text, alias_display_org
 from src.adapters.platforms import BODY_HAS_RAD, start_body_window
 from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
@@ -518,6 +518,7 @@ def _sanitize_cached_job(
     if (not dl or dl >= "2090-01-01") and str(j.get("first_seen") or "")[:10] < carry_cutoff:
         return None
     out = dict(j)
+    out["org"] = alias_display_org(out.get("org", ""))
     norm_org = _norm_org(out.get("org", ""))
     if norm_org in known_tier_map:
         out["tier"] = known_tier_map[norm_org]
