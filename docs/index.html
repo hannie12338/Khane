@@ -211,6 +211,7 @@
     padding:12px 14px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
     display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:color .12s;
   }
+  .tabs button[hidden]{display:none}
   .tabs button:hover{color:var(--ink)}
   .tabs button[aria-selected="true"]{color:var(--accent);font-weight:650}
   .tabs button[aria-selected="true"]::after{
@@ -566,6 +567,10 @@
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:16px 18px;box-shadow:var(--shadow-card);
   }
+  .gcard.to-link{cursor:pointer}
+  .gcard.to-link:hover{border-color:var(--accent-line)}
+  .to-more{margin-top:8px;font-size:12px;font-weight:600;color:var(--accent)}
+  .to-photo img{aspect-ratio:auto;max-height:none}
   .gcard h3{margin:6px 0 8px;font-size:14.5px;font-weight:700;color:var(--ink)}
   .gcard ul{margin:0;padding-left:18px}
   .gcard li{font-size:13px;color:var(--ink-2);margin:4px 0;line-height:1.5}
@@ -1208,6 +1213,7 @@
       <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 정보</span><span class="tab-short">병원정보</span> <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSim" aria-selected="false"><span class="tab-full">서류 통과 추정</span><span class="tab-short">추정</span> <span class="badge" id="bSim">0</span></button>
       <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt">0</span></button>
+      <button type="button" role="tab" id="tPrep" aria-selected="false" hidden><span class="tab-full">취준 가이드</span><span class="tab-short">취준</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
     </div>
@@ -1505,7 +1511,6 @@
       <div class="seg" role="group" id="intelModeSeg">
         <button type="button" data-imode="hosp" aria-pressed="true">병원별 정보</button>
         <button type="button" data-imode="future" aria-pressed="false" id="btnIntelFuture">신설·TO</button>
-        <button type="button" data-imode="general" aria-pressed="false" id="btnIntelGen">취준 가이드</button>
       </div>
     </div>
 
@@ -1540,10 +1545,12 @@
       <div class="intel-grid" id="futureGrid"></div>
     </div>
 
-    <div id="intelGenPane" hidden>
-      <div class="chips" id="genCatChips"></div>
-      <div class="intel-grid" id="genGrid"></div>
-    </div>
+  </section>
+
+  <!-- TAB 2.7: PREP GUIDE (Mac app only: general notes live in local intel) -->
+  <section id="pPrep" hidden>
+    <div class="chips" id="genCatChips"></div>
+    <div class="intel-grid" id="genGrid"></div>
   </section>
 
   <!-- TAB 2.8: PASS PROBABILITY SIMULATOR -->
@@ -2091,6 +2098,8 @@ function saveJobTiers(fromSync=false){
   }
 }
 let JOB_TIERS = loadSavedJobTiers();
+// 동물병원 공고는 의원·로컬을 골라도 함께 보인다
+const tierOn = t => JOB_TIERS.has(t) || (t === "동물병원" && JOB_TIERS.has("의원·로컬"));
 let STAR_ONLY = false;
 let OPEN_DRAWER_ID = null;
 let INTEL_MODE = "hosp";
@@ -2376,7 +2385,7 @@ function setStatusBox(id, msg, kind=""){
 }
 
 function setTab(name){
-  const map = {jobs:["tJobs","pJobs"], alt:["tAlt","pAlt"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], sim:["tSim","pSim"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  const map = {jobs:["tJobs","pJobs"], alt:["tAlt","pAlt"], prep:["tPrep","pPrep"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], sim:["tSim","pSim"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
   Object.entries(map).forEach(([k,[t,p]]) => {
     if (!$(t) || !$(p)) return;
     $(t).setAttribute("aria-selected", String(k===name));
@@ -2559,6 +2568,51 @@ function renderIntelSheet(){
 
 const NEW_TO = [
  {
+  "name": "근로복지공단 울산병원",
+  "year": "2027년 1월 8일 정식 개원",
+  "region": "울산 울주",
+  "size": "300병상 산재·공공병원 (2026년 10월 20일 외래 시작)",
+  "hire": "12~20명 (개원 인력 포함)",
+  "when": "개원 뒤 결원·증원 수시",
+  "type": "pub"
+ },
+ {
+  "name": "조선대병원 호남권 감염병전문병원",
+  "year": "2027년 5월 개원 목표",
+  "region": "광주 동구",
+  "size": "98병상 (음압 36병상)",
+  "hire": "3~6명",
+  "when": "2027년 상반기",
+  "type": "pub"
+ },
+ {
+  "name": "연세하남병원",
+  "year": "2027년 개원 목표",
+  "region": "경기 하남 미사",
+  "size": "210병상 종합병원",
+  "hire": "6~10명",
+  "when": "개원 3~6개월 전",
+  "type": "gen"
+ },
+ {
+  "name": "서울대병원 기장 중입자치료센터",
+  "year": "2027년 하반기 개원 목표",
+  "region": "부산 기장",
+  "size": "중입자치료센터 신축",
+  "hire": "8~15명",
+  "when": "2027년",
+  "type": "rt"
+ },
+ {
+  "name": "용인세브란스병원 암센터",
+  "year": "2028년 2월 준공 목표",
+  "region": "경기 용인",
+  "size": "120~150병상 증축 (2026년 11월 착공)",
+  "hire": "8~15명",
+  "when": "2027년 하반기~2028년",
+  "type": "uni"
+ },
+ {
   "name": "원주세브란스 새 본관·제2병원",
   "year": "2028년 (제2병원 6월)",
   "region": "강원 원주",
@@ -2595,6 +2649,15 @@ const NEW_TO = [
   "type": "uni"
  },
  {
+  "name": "내포어린이병원 (단국대병원 위탁)",
+  "year": "2028년 10월 개원 목표",
+  "region": "충남 내포",
+  "size": "30~40병상대 소아 특화",
+  "hire": "2~4명",
+  "when": "2028년",
+  "type": "pub"
+ },
+ {
   "name": "고려대의료원 양성자치료기",
   "year": "2029~ (추진)",
   "region": "서울·안산",
@@ -2610,15 +2673,6 @@ const NEW_TO = [
   "size": "800병상",
   "hire": "30~50명 (내부 이동 뒤 외부 공채)",
   "when": "2028년~",
-  "type": "uni"
- },
- {
-  "name": "서울아산청라병원",
-  "year": "2029년 하반기 목표 (지연 가능)",
-  "region": "인천 청라",
-  "size": "800병상",
-  "hire": "30~50명",
-  "when": "2028년 하반기~",
   "type": "uni"
  },
  {
@@ -2640,6 +2694,42 @@ const NEW_TO = [
   "type": "rt"
  },
  {
+  "name": "국립경찰병원 아산분원",
+  "year": "2029년 준공 목표 (2027년 착공)",
+  "region": "충남 아산",
+  "size": "300병상 (550병상에서 축소)",
+  "hire": "12~20명",
+  "when": "2029년~",
+  "type": "pub"
+ },
+ {
+  "name": "의왕해밀리병원",
+  "year": "2029년 목표",
+  "region": "경기 의왕",
+  "size": "250병상 종합병원",
+  "hire": "7~12명",
+  "when": "2028년 하반기~",
+  "type": "gen"
+ },
+ {
+  "name": "금천종합병원 (부영)",
+  "year": "2029년 준공 계획 (장기 지연)",
+  "region": "서울 금천",
+  "size": "810병상 종합병원",
+  "hire": "30~50명",
+  "when": "공사 진행 확인 필요",
+  "type": "gen"
+ },
+ {
+  "name": "서울아산청라병원",
+  "year": "2029년 하반기 목표 (지연 가능)",
+  "region": "인천 청라",
+  "size": "800병상",
+  "hire": "30~50명",
+  "when": "2028년 하반기~",
+  "type": "uni"
+ },
+ {
   "name": "계명대 동산병원 양성자치료기",
   "year": "2029년 12월 가동 목표",
   "region": "대구",
@@ -2647,6 +2737,15 @@ const NEW_TO = [
   "hire": "5~10명",
   "when": "2028~2029년",
   "type": "rt"
+ },
+ {
+  "name": "고려대 구로병원 새암병원",
+  "year": "2029년 말 완공 목표",
+  "region": "서울 구로",
+  "size": "암병원 신축 (2026년 9월 기공)",
+  "hire": "8~15명",
+  "when": "2029년~",
+  "type": "uni"
  },
  {
   "name": "대전의료원",
@@ -2664,6 +2763,15 @@ const NEW_TO = [
   "size": "348병상",
   "hire": "8~15명",
   "when": "2029년~",
+  "type": "pub"
+ },
+ {
+  "name": "경남 서부의료원",
+  "year": "2030년 상반기 개원 목표 (2027년 7월 착공)",
+  "region": "경남 진주",
+  "size": "300병상 공공",
+  "hire": "12~20명",
+  "when": "2029년 하반기~",
   "type": "pub"
  },
  {
@@ -2703,13 +2811,58 @@ const NEW_TO = [
   "type": "uni"
  },
  {
-  "name": "위례성심병원 (강동성심)",
-  "year": "개원 미정 (2027년 착공 목표)",
-  "region": "서울 송파 위례",
-  "size": "700병상",
-  "hire": "30~45명",
-  "when": "2030년 이후",
+  "name": "전남대학교병원 새병원",
+  "year": "2031년 완공 목표",
+  "region": "광주 학동",
+  "size": "기존 병원 전면 신축 (예타 기준 1,070병상)",
+  "hire": "10~25명 (증원분)",
+  "when": "2030년~",
   "type": "uni"
+ },
+ {
+  "name": "울산의료원",
+  "year": "2031년 개원 목표 (예타 면제 추진)",
+  "region": "울산 북구",
+  "size": "200병상 어린이 특화 공공",
+  "hire": "8~14명",
+  "when": "2030년~",
+  "type": "pub"
+ },
+ {
+  "name": "과천 아주대병원",
+  "year": "2032년 목표",
+  "region": "경기 과천",
+  "size": "262병상 (2026년 8월 병상 승인)",
+  "hire": "10~18명",
+  "when": "2031년~",
+  "type": "uni"
+ },
+ {
+  "name": "국립순천대 대학병원",
+  "year": "2032년 9월 개원 목표",
+  "region": "전남 순천",
+  "size": "500병상",
+  "hire": "25~40명",
+  "when": "2031년~",
+  "type": "uni"
+ },
+ {
+  "name": "목포 전남대병원 분원",
+  "year": "2033년 개원 목표 (2028년 착공)",
+  "region": "전남 목포",
+  "size": "500병상",
+  "hire": "25~40명",
+  "when": "2032년~",
+  "type": "uni"
+ },
+ {
+  "name": "경기 동북부 공공의료원 (양주·남양주)",
+  "year": "2033년 개원 목표 (예타 신청)",
+  "region": "경기 양주·남양주",
+  "size": "각 300병상 이상",
+  "hire": "곳당 12~20명",
+  "when": "2032년~",
+  "type": "pub"
  },
  {
   "name": "고려대 동탄병원",
@@ -2719,9 +2872,63 @@ const NEW_TO = [
   "hire": "30~45명",
   "when": "2033년~",
   "type": "uni"
+ },
+ {
+  "name": "위례성심병원 (강동성심)",
+  "year": "개원 미정 (2027년 착공 목표)",
+  "region": "서울 송파 위례",
+  "size": "700병상",
+  "hire": "30~45명",
+  "when": "2030년 이후",
+  "type": "uni"
+ },
+ {
+  "name": "국립경국대 의대 부속병원 (안동)",
+  "year": "미정 (의대 2030년 개교)",
+  "region": "경북 안동",
+  "size": "500병상 이상",
+  "hire": "25~40명",
+  "when": "2030년대",
+  "type": "uni"
+ },
+ {
+  "name": "영월의료원 이전신축",
+  "year": "미정 (민간사업자 응모 없음)",
+  "region": "강원 영월",
+  "size": "300병상 공공",
+  "hire": "5~10명 (증원분)",
+  "when": "미정",
+  "type": "pub"
+ },
+ {
+  "name": "거창적십자병원 이전신축",
+  "year": "미정 (예타 진행)",
+  "region": "경남 거창",
+  "size": "200~300병상 검토",
+  "hire": "4~8명 (증원분)",
+  "when": "미정",
+  "type": "pub"
+ },
+ {
+  "name": "파주 조선대병원 분원",
+  "year": "미정 (2027년 협약 목표)",
+  "region": "경기 파주 서패동",
+  "size": "500병상",
+  "hire": "25~40명",
+  "when": "미정",
+  "type": "uni"
+ },
+ {
+  "name": "안산 한양대병원",
+  "year": "미정 (재원 협의 중)",
+  "region": "경기 안산 ERICA",
+  "size": "500병상",
+  "hire": "25~40명",
+  "when": "미정",
+  "type": "uni"
  }
 ];
-const TO_PREP = {"uni": "면허 + 토익 700~900점대(병원별 지원요건 확인) + AI역량검사. 개원 공채는 경력자와 함께 뽑으니 CT·MRI 등 임상 1~2년이 유리", "rt": "방사선치료 실무 경력이 사실상 핵심. RI 면허(일반·감독), 종양학과 실습·계약직 경험", "pub": "블라인드 채용 대비: NCS·전공 필기, 면허, 한국사·컴활 등 가점은 공고에서 확인"};
+const TO_PREP = {"gen": "면허 + 실무 경험. 민간 종합병원은 서류·면접 위주로 뽑는 곳이 많아 CT·MRI·초음파 가능 여부와 당직 가능 여부를 준비", "uni": "면허 + 토익 700~900점대(병원별 지원요건 확인) + AI역량검사. 개원 공채는 경력자와 함께 뽑으니 CT·MRI 등 임상 1~2년이 유리", "rt": "방사선치료 실무 경력이 사실상 핵심. RI 면허(일반·감독), 종양학과 실습·계약직 경험", "pub": "블라인드 채용 대비: NCS·전공 필기, 면허, 한국사·컴활 등 가점은 공고에서 확인"};
 const TO_NOTES = ["신규 인원은 병상 수·장비로 어림한 값이며 병원이 발표한 정원이 아니다 (800병상 대학병원의 방사선사 전체를 60~90명으로 가정, 기존 병원 이동분 제외).", "개원 일정은 자주 밀린다. 공개 보도 기준이며 2026년 12월에 정리했다. 양성자·중입자 일정은 가동 목표다."];
 
 function renderIntelTab(){
@@ -2729,20 +2936,18 @@ function renderIntelTab(){
   const totalHosps = Object.keys(hmap).length;
   const showChat = hasChatIntel();
   const hasFuture = NEW_TO.length > 0;
-  const hasGeneral = showChat && (APP.intel?.general || []).length > 0;
   const hasChatCats = showChat && Object.values(hmap).some(h => (h.total_items || 0) > 0);
   if ($("btnIntelFuture")) $("btnIntelFuture").hidden = !hasFuture;
-  if ($("btnIntelGen")) $("btnIntelGen").hidden = !hasGeneral;
-  if ($("intelModeSeg")) $("intelModeSeg").hidden = !hasFuture && !hasGeneral;
+  if ($("intelModeSeg")) $("intelModeSeg").hidden = !hasFuture;
+  $("tPrep").hidden = !(showChat && (APP.intel?.general || []).length);
   if ($("ifCat")) $("ifCat").hidden = !hasChatCats;
-  if ((INTEL_MODE === "future" && !hasFuture) || (INTEL_MODE === "general" && !hasGeneral)) INTEL_MODE = "hosp";
+  if (INTEL_MODE !== "future" || !hasFuture) INTEL_MODE = "hosp";
 
   $("bIntel").textContent = totalHosps;
   if ($("intelTotalCount")) $("intelTotalCount").textContent = totalHosps;
 
   $("intelHospPane").hidden = INTEL_MODE !== "hosp";
   $("intelFuturePane").hidden = INTEL_MODE !== "future";
-  $("intelGenPane").hidden = INTEL_MODE !== "general";
 
   if (INTEL_MODE === "hosp"){
     const q = ($("iq")?.value || "").trim().toLowerCase();
@@ -2791,31 +2996,54 @@ function renderIntelTab(){
     $("futureGrid").innerHTML = `<div class="gcard" style="grid-column:1/-1">
       <h3>숫자는 추정치다</h3>
       <ul>${TO_NOTES.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    </div>` + NEW_TO.map(f => `<div class="gcard">
+    </div>` + NEW_TO.map(f => { const img = (APP.intel?.to_photos || {})[f.name]; return `<div class="gcard${img ? " to-link" : ""}"${img ? ` data-to="${esc(f.name)}" role="button" tabindex="0"` : ""}>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
         <span class="ri-pill opt">${esc(f.year)}</span>
         <span style="font-size:11.5px;color:var(--faint)">${esc(f.region)}</span>
       </div>
       <h3 style="margin-top:6px">${esc(f.name)}</h3>
       <ul style="margin-top:6px">${row("규모", f.size)}${row("방사선사 신규(추정)", f.hire)}${row("채용 예상", f.when)}${row("준비", TO_PREP[f.type])}</ul>
-    </div>`).join("");
-  } else {
-    const gens = APP.intel?.general || [];
-    const cats = [...new Set(gens.map(g => g.category))];
-    $("genCatChips").innerHTML = [["","전체",gens.length], ...cats.map(c => [c, c, gens.filter(g => g.category === c).length])].map(([v,l,n]) =>
-      `<button type="button" class="chip" data-gc="${esc(v)}" aria-pressed="${GEN_CAT===v}">${esc(l)}<span class="n">${n}</span></button>`
-    ).join("");
-    $("genCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { GEN_CAT = b.dataset.gc; renderIntelTab(); }));
-    const shown = GEN_CAT ? gens.filter(g => g.category === GEN_CAT) : gens;
-    $("genGrid").innerHTML = shown.map(g => `<div class="gcard">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-        <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
-        <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
-      </div>
-      <h3>${esc(g.title)}</h3>
-      <ul>${(g.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-    </div>`).join("");
+      ${img ? '<div class="to-more">조감도 보기 ›</div>' : ""}
+    </div>`; }).join("");
+    $("futureGrid").querySelectorAll("[data-to]").forEach(el => {
+      el.addEventListener("click", () => openFutureSheet(el.dataset.to));
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openFutureSheet(el.dataset.to); } });
+    });
   }
+}
+
+function openFutureSheet(name){
+  const f = NEW_TO.find(x => x.name === name), img = (APP.intel?.to_photos || {})[name];
+  if (!f || !img) return;
+  const row = (k,v) => `<li><strong>${k}</strong> ${esc(v)}</li>`;
+  SHEET_HOSP = "";
+  $("sheetTitle").textContent = f.name;
+  setSheetLogo("");
+  $("sheetSub").innerHTML = `<span class="ri-pill opt">${esc(f.year)}</span><span style="font-size:12px;color:var(--faint)">${esc(f.region)}</span>`;
+  $("sheetBody").innerHTML = `<figure class="sheet-photo to-photo"><img src="${esc(img.url)}" alt="${esc(f.name)} 조감도" decoding="async"${img.thumb ? ` style="background-image:url(data:image/webp;base64,${esc(img.thumb)})"` : ""} onerror="this.parentNode.remove()"><figcaption><a href="${esc(img.page)}" target="_blank" rel="noopener">${f.name === "근로복지공단 울산병원" ? "사진" : "조감도"}: ${esc(img.credit)}</a></figcaption></figure>
+    <div class="exam-box"><ul style="margin:0;padding-left:17px;font-size:13px;line-height:1.7">${row("규모", f.size)}${row("방사선사 신규(추정)", f.hire)}${row("채용 예상", f.when)}${row("준비", TO_PREP[f.type])}</ul></div>`;
+  $("sheetBody").scrollTop = 0;
+  $("sheetFootNote").textContent = "조감도는 계획안이라 실제와 다를 수 있음 · 일정은 2026년 12월 보도 기준";
+  $("sheetFootActs").innerHTML = "";
+  $("intelModal").hidden = false;
+}
+
+function renderPrepTab(){
+  const gens = hasChatIntel() ? (APP.intel?.general || []) : [];
+  const cats = [...new Set(gens.map(g => g.category))];
+  $("genCatChips").innerHTML = [["","전체",gens.length], ...cats.map(c => [c, c, gens.filter(g => g.category === c).length])].map(([v,l,n]) =>
+    `<button type="button" class="chip" data-gc="${esc(v)}" aria-pressed="${GEN_CAT===v}">${esc(l)}<span class="n">${n}</span></button>`
+  ).join("");
+  $("genCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { GEN_CAT = b.dataset.gc; renderPrepTab(); }));
+  const shown = GEN_CAT ? gens.filter(g => g.category === GEN_CAT) : gens;
+  $("genGrid").innerHTML = shown.map(g => `<div class="gcard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
+      <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
+    </div>
+    <h3>${esc(g.title)}</h3>
+    <ul>${(g.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+  </div>`).join("");
 }
 
 function getBookmark(id){ return (APP.bookmarks && APP.bookmarks[id]) || {}; }
@@ -2894,7 +3122,7 @@ function drawDeptChips(){
   if (!sel) return;
   const allOpen = (APP.docs.jobs || []).filter(j => dleft(j) >= 0);
   const baseJobs = JOB_TIERS.size > 0
-    ? allOpen.filter(j => JOB_TIERS.has(j.tier))
+    ? allOpen.filter(j => tierOn(j.tier))
     : allOpen.filter(j => j.tier !== "의원·로컬");
   const cnt = {};
   baseJobs.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
@@ -2977,7 +3205,7 @@ function renderJobs(){
     if (hide && j.left < 0) return false;
     if (!STAR_ONLY){
       if (JOB_TIERS.size > 0){
-        if (!JOB_TIERS.has(j.tier)) return false;
+        if (!tierOn(j.tier)) return false;
       } else {
         if (j.tier === "의원·로컬") return false;
       }
@@ -3952,6 +4180,7 @@ function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 // Navigation & Filters
 $("tJobs").addEventListener("click", () => { setTab("jobs"); syncJobTierPills(); renderJobs(); });
 $("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); });
+$("tPrep").addEventListener("click", () => { setTab("prep"); renderPrepTab(); });
 $("tHosp").addEventListener("click", () => setTab("hosp"));
 $("btnHospBack").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });

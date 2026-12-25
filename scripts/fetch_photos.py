@@ -55,7 +55,8 @@ def main():
     OUT.mkdir(exist_ok=True)
     failed, used = [], set()
     for name, s in sources.items():
-        if name not in intel["hospitals"]:
+        future = name.startswith("신설:")   # 신설·TO 카드의 조감도. hospital_intel.json 의 to_photos 에 넣는다
+        if not future and name not in intel["hospitals"]:
             failed.append(f"{name}: 병원 이름 없음"); continue
         err = None
         for c in [s] + [{**s, **x} for x in s.get("alt", [])]:  # 첫 주소가 안 받아지면 alt 를 차례로
@@ -72,13 +73,16 @@ def main():
         if err:
             failed.append(f"{name}: {err}"); continue
         used.add(dest.name)
-        intel["hospitals"][name]["photo"] = {"url": f"photos/{dest.name}", "page": s["page"],
+        holder = intel.setdefault("to_photos", {}).setdefault(name[3:], {}) if future else intel["hospitals"][name].setdefault("photo", {})
+        holder.clear()
+        holder.update({"url": f"photos/{dest.name}", "page": s["page"],
                                              "credit": s["credit"], "license": s["license"],
-                                             "thumb": tiny_preview(dest)}
+                                             "thumb": tiny_preview(dest)})
         if s.get("pos"):
-            intel["hospitals"][name]["photo"]["pos"] = s["pos"]
+            holder["pos"] = s["pos"]
     INTEL.write_text(json.dumps(intel, ensure_ascii=False, indent=2), encoding="utf-8")
-    referenced = {h["photo"]["url"].split("/")[-1] for h in intel["hospitals"].values() if h.get("photo")}
+    photos = [h["photo"] for h in intel["hospitals"].values() if h.get("photo")] + list(intel.get("to_photos", {}).values())
+    referenced = {p["url"].split("/")[-1] for p in photos}
     for f in OUT.glob("*.webp"):
         if f.name not in referenced:
             f.unlink()
