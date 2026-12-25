@@ -43,13 +43,15 @@
   "home": "www.jeah.co.kr"
  },
  "서울대학교병원": {
-  "home": "www.snuh.org"
+  "home": "www.snuh.org",
+  "src": "https://www.snuh.org/asset/img/common/logo.svg"
  },
  "분당서울대학교병원": {
   "home": "www.snubh.org"
  },
  "서울특별시 보라매병원": {
-  "home": "www.brmh.org"
+  "home": "www.brmh.org",
+  "src": "https://www.brmh.org/images_brmh_new/common/logo01.png"
  },
  "이대목동병원": {
   "home": "mokdong.eumc.ac.kr"
@@ -289,17 +291,20 @@
   "home": "www.bohun.or.kr/incheon/main.do"
  },
  "동아대학교병원": {
-  "home": "www.damc.or.kr"
+  "home": "www.damc.or.kr",
+  "src": "https://www.damc.or.kr/images/common/logo.png"
  },
  "국립암센터": {
   "home": "www.ncc.re.kr",
   "src": "https://www.ncc.re.kr/images/common/logo.png"
  },
  "경희대학교병원": {
-  "home": "www.khmc.or.kr"
+  "home": "www.khmc.or.kr",
+  "src": "https://www.khmc.or.kr/resources/KR/medical/images/common/top_logo_tab.png"
  },
  "강동경희대학교병원": {
-  "home": "www.khnmc.or.kr"
+  "home": "www.khnmc.or.kr",
+  "src": "https://www.khnmc.or.kr/resources/KR/medical/images/common/top_logo_tab.png"
  },
  "강동성심병원": {
   "home": "www.kdh.or.kr"
@@ -313,7 +318,8 @@
   "src": "https://www.dkuh.co.kr/html_2016/images/common/logo.png"
  },
  "서울특별시 서울의료원": {
-  "home": "www.seoulmc.or.kr"
+  "home": "www.seoulmc.or.kr",
+  "src": "https://www.seoulmc.or.kr/site/images/common/logo.gif"
  },
  "성남시의료원": {
   "home": "www.scmc.kr"
