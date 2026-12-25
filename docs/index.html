@@ -674,6 +674,10 @@
   .guide-head h3{margin:0;font-size:14.5px;font-weight:700}
   .guide-card p, .guide-card li{font-size:13.5px;color:var(--ink-2);margin:5px 0}
   .guide-card ol, .guide-card ul{margin:6px 0 0;padding-left:18px}
+  .au-sec{border-top:1px solid var(--line,rgba(128,128,128,.25));padding:10px 0}
+  .au-sec>summary{cursor:pointer;font-weight:700}
+  .au-sec ul{margin:8px 0 0}
+  .au-exp p{margin:10px 0 0}
   .guide-note{background:var(--accent-soft);border:1px solid var(--accent-line);border-left:3.5px solid var(--accent);border-radius:var(--r-lg);padding:14px 18px;font-size:13px;color:var(--ink);margin-bottom:14px}
   code{background:var(--surface-2);color:var(--ink);padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 
@@ -1384,40 +1388,42 @@
         <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">토익은 호주 면허 영어로 인정되지 않는다. 수수료·일정·비자는 자주 바뀌니 신청 전에 공식 사이트에서 다시 확인한다.</p>
       </div>
       <div class="guide-card">
-        <div class="guide-head"><span class="step-num">1</span><h3>호주: AHPRA 면허 (Medical Radiation Practice Board)</h3></div>
+        <div class="guide-head"><span class="step-num">1</span><h3>호주: AHPRA 면허부터 취업까지</h3></div>
         <p><b>현실적인 순서: 국시 → 국내 경력 2년 + 영어 → 학력평가·시험 → 비자</b></p>
-        <ul><li>면허: 학위를 포트폴리오로 평가받는다(PNAQ-91, A$660). 판정이 '관련 있음'이면 국가시험을 본다.</li><li>학력: 4년제 학사(AQF 7)가 기준이다. 3년제처럼 한 단계 낮은 과정(AQF 6 상당)도 '관련 있음' 판정을 받을 수 있다.</li><li>시험: 객관식 최대 200문항·180분, A·B 파트 각 65% 이상, 1회 A$787, <b>최대 3번</b>. 시험센터(해외 포함)나 온라인으로 본다. 2027년은 1·4·7·10월이다. 접수하면 연습시험이 열리고, 결과는 시험 기간이 끝난 뒤 4주 안에 합격·불합격만 온다.</li><li>영어(2026-04-23 이후 응시분): IELTS Academic 7.0(쓰기 6.5) 또는 PTE 63(듣기 58·읽기 59·쓰기 60·말하기 76). OET·TOEFL iBT·Cambridge도 된다. 같은 시험끼리는 12개월 안의 2회 성적을 합칠 수 있다.</li><li>신졸에게는 '최근 실무 경력' 요건이 적용되지 않는다. 이후에는 최근 3년 450시간 이상이 필요하다.</li><li>비자: 직업코드 251211은 기술이민 직업 목록에 있다. 경력평가 기관 ASMIRT는 졸업 후 임상 2년(최근 5년 안)을 요구하고 영어는 전 영역 7.0이 기준이다(해외 신청 A$1,074).</li><li>고용주 후원 비자(482)는 관련 경력 1년 이상이 필요하다. 워킹홀리데이(417)는 2026-07-01 접수분부터 만 35세까지 신청할 수 있다.</li></ul>
-        <div class="portal-chips"><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/Internationally-qualified-medical-radiation-practitioners.aspx" target="_blank" rel="noopener">면허위원회 &#8599;</a><a class="portal-link" href="https://asmirt.org/" target="_blank" rel="noopener">ASMIRT 경력평가 &#8599;</a></div>
+        <p style="font-size:12px;color:var(--muted)">졸업 전에 상세 강의계획서와 실습 기록을 받아둔다. 후기는 개인 경험(블로그 「방사선사 짜니의 호주 유학/이민 일지」 2023~2025년 글 등)이라 지금 공식 기준과 다를 수 있다.</p>
+        <details class="au-sec" data-au="license"><summary>면허·시험</summary>
+          <ul><li>면허: 학위를 포트폴리오로 평가받는다(PNAQ-91). 판정이 '관련 있음'이면 국가시험을 본다.</li><li>학력: 4년제 학사(AQF 7)가 기준이다. 3년제처럼 한 단계 낮은 과정(AQF 6 상당)도 '관련 있음' 판정을 받을 수 있다.</li><li>시험: 객관식 최대 200문항·180분, A·B 파트 각 65% 이상, <b>최대 3번</b>. 시험센터(해외 포함)나 온라인으로 본다.</li><li>2027년 시험은 1·4·7·10월이다. 접수하면 연습시험이 열리고, 결과는 시험 기간이 끝난 뒤 4주 안에 합격·불합격만 온다.</li><li>신졸에게는 '최근 실무 경력' 요건이 적용되지 않는다. 이후에는 최근 3년 450시간 이상이 필요하다.</li></ul>
+          <div class="au-exp"><p><b>후기</b></p><ul></ul></div>
+          <div class="portal-chips"><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/Internationally-qualified-medical-radiation-practitioners.aspx" target="_blank" rel="noopener">면허위원회 &#8599;</a><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/Internationally-qualified-medical-radiation-practitioners/Assessment-of-international-qualifications.aspx" target="_blank" rel="noopener">심사 기준 &#8599;</a><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/National-MRP-exam/FAQs-for-exam-candidates.aspx" target="_blank" rel="noopener">시험 FAQ &#8599;</a></div>
+        </details>
+        <details class="au-sec" data-au="english"><summary>영어</summary>
+          <ul><li>2026-04-23 이후 응시분: IELTS Academic 7.0(쓰기 6.5) 또는 PTE 63(듣기 58·읽기 59·쓰기 60·말하기 76). OET·TOEFL iBT·Cambridge도 된다.</li><li>같은 시험끼리는 12개월 안의 2회 성적을 합칠 수 있다. 토익은 인정되지 않는다.</li></ul>
+          <div class="au-exp"><p><b>후기</b></p><ul></ul></div>
+          <div class="portal-chips"><a class="portal-link" href="https://ahpra.gov.au/Registration/Registration-Standards/English-language-skills/Accepted-English-language-tests.aspx" target="_blank" rel="noopener">영어 점수 &#8599;</a></div>
+        </details>
+        <details class="au-sec" data-au="docs"><summary>서류</summary>
+          <ul><li><b>졸업 전 학교에서</b>: 졸업·성적증명서(인증 사본의 컬러 스캔), 커리큘럼(학습성과·평가과제 포함), 강의계획서, 병원 실습 기록.</li><li><b>본인 준비</b>: 면허증 인증 사본, CV(면허 이력·임상 기술·근무지 연락처·주당시간·경력 공백과 사유).</li><li>CV 끝에 "The curriculum vitae is true and correct as at (날짜)"와 서명을 넣는다. CV 공증은 필요 없다.</li><li>한국어 서류는 영문 번역을 붙인다. 호주 밖에서 번역하면 그 나라 당국이 인정한 번역가여야 한다.</li><li>사본 인증은 공증인, 호주 대사관·영사관 직원 등에게 직접 가서 받는다(화상 불가).</li><li><b>마지막에(유효 3개월)</b>: 국제 범죄기록 조회(ICHC, 성인이 된 뒤 6개월 이상 산 나라, Ahpra 승인 업체), Certificate of Good Standing(최근 5년 안에 면허를 등록한 모든 곳).</li></ul>
+          <div class="au-exp"><p><b>후기</b></p><ul><li>강의계획서는 회차별 주제·목표·내용, 수업시간, 평가방식까지 상세하게. 학교 양식이 짧으면 직접 보충해 교수·학과장 확인을 받고, 없는 내용은 넣지 않는다.</li><li>학사일정표(이론·실습 시간)를 함께 챙기고, 학교가 영문으로 발급하면 번역공증을 줄일 수 있다. 학과 외부 인증(한국방사선교육평가원) 여부도 확인한다.</li><li>경력증명서: 부서장급 서명, 근무기간·형태·주당시간, 업무 내용과 모달리티 비율(예: 일반촬영 50%, CT 30%). 기간만 적혔거나 인사팀 서명만 있으면 인정되지 않는다.</li><li>보수교육(CPD) 수료증을 모아둔다. ASMIRT 평가는 최근 3년 60시간을 본다.</li><li>범죄기록은 한국 경찰서 서류가 아니라 ICHC를 쓴다(fit2work).</li></ul></div>
+          <div class="portal-chips"><a class="portal-link" href="https://www.ahpra.gov.au/Registration/Registration-Process/Standard-Format-for-Curriculum-Vitae.aspx" target="_blank" rel="noopener">CV 양식 &#8599;</a><a class="portal-link" href="https://www.ahpra.gov.au/Registration/Registration-Process/Certifying-Documents.aspx" target="_blank" rel="noopener">사본 인증 &#8599;</a><a class="portal-link" href="https://ahpra.gov.au/translate" target="_blank" rel="noopener">번역 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/25" target="_blank" rel="noopener">블로그 #25 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/27" target="_blank" rel="noopener">블로그 #27 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/28" target="_blank" rel="noopener">블로그 #28 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/29" target="_blank" rel="noopener">블로그 #29 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/54" target="_blank" rel="noopener">블로그 #54 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/56" target="_blank" rel="noopener">블로그 #56 &#8599;</a></div>
+        </details>
+        <details class="au-sec" data-au="cost"><summary>비용·기간</summary>
+          <ul><li>평가 A$660 + 신청 A$230 + 시험 A$787 + 등록 A$230(NSW는 180) = <b>약 A$1,907</b>.</li><li>영어시험·범죄기록 조회·번역·공증은 별도다.</li><li>서류가 다 갖춰지면 8~10주 안에 심사하는 것이 목표다. 보완 요청은 30일 안에 내야 한다.</li></ul>
+          <div class="au-exp"><p><b>후기</b></p><ul></ul></div>
+          <div class="portal-chips"><a class="portal-link" href="https://medicalradiationpracticeboard.gov.au/Registration/Fees.aspx" target="_blank" rel="noopener">수수료 &#8599;</a></div>
+        </details>
+        <details class="au-sec" data-au="job"><summary>취업·면접·급여</summary>
+          <div class="au-exp"><p><b>후기</b></p><ul><li>NSW 공공병원 기본급(2024-07 기준, 주 35시간): 4년제 졸업 1년차 주 A$1,457, 5년차 A$2,008. 수당·연금은 별도다.</li><li>공공병원은 경쟁이 높고 서술형 지원서·패널면접을 본다. 사립 클리닉은 시급이 조금 낮고 들어가기 쉽다.</li><li>토익·컴활은 의미가 없고 면허, 영어 대화 능력, CT 경험을 본다. CT·MRI 경험이 특히 크게 작용한다.</li><li>초음파는 바로 가기 어렵다. 일반 방사선사로 자리 잡은 뒤 병원 수련 자리를 노린다.</li></ul></div>
+          <div class="portal-chips"><a class="portal-link" href="https://jjanyinaus.tistory.com/31" target="_blank" rel="noopener">블로그 #31 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/34" target="_blank" rel="noopener">블로그 #34 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/53" target="_blank" rel="noopener">블로그 #53 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/55" target="_blank" rel="noopener">블로그 #55 &#8599;</a></div>
+        </details>
+        <details class="au-sec" data-au="visa"><summary>비자·영주권</summary>
+          <ul><li>직업코드 251211은 기술이민 직업 목록에 있다.</li><li>경력평가 기관 ASMIRT는 졸업 후 임상 2년(최근 5년 안)을 요구하고 영어는 전 영역 7.0이 기준이다(해외 신청 A$1,074).</li><li>면허(Ahpra)와 비자용 경력평가(ASMIRT)는 별개다. 하나가 통과돼도 다른 하나가 보장되지 않는다.</li><li>고용주 후원 비자(482)는 관련 경력 1년 이상이 필요하다.</li><li>워킹홀리데이(417)는 2026-07-01 접수분부터 만 35세까지 신청할 수 있다.</li></ul>
+          <div class="au-exp"><p><b>후기</b></p><ul><li>ASMIRT는 임상 2년을 못 채우고 내면 거절이 아니라 채울 때까지 보류된다. 조건부 결과는 3년 안에 추가 비용 없이 다시 심사받을 수 있다.</li><li>기술이민은 189·190·491이고 지방 비자(491)의 문턱이 낮은 편이다. 초청 커트라인은 회차마다 크게 달라(65~90점) 공식 결과를 확인한다.</li></ul></div>
+          <div class="portal-chips"><a class="portal-link" href="https://asmirt.org/" target="_blank" rel="noopener">ASMIRT 경력평가 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/35" target="_blank" rel="noopener">블로그 #35 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/52" target="_blank" rel="noopener">블로그 #52 &#8599;</a><a class="portal-link" href="https://jjanyinaus.tistory.com/57" target="_blank" rel="noopener">블로그 #57 &#8599;</a></div>
+        </details>
+        <details class="au-sec" data-au="work"><summary>현지 근무·환자 응대</summary>
+          <div class="au-exp"><p><b>후기</b></p><ul></ul></div>
+        </details>
       </div>
-      <div class="guide-card">
-        <div class="guide-head"><span class="step-num">+</span><h3>호주 면허 서류·비용 (공식 기준)</h3></div>
-        <p><b>졸업 전에 학교에서 받을 것</b></p>
-        <ul><li>졸업·성적증명서: 인증받은 사본의 선명한 컬러 스캔.</li><li>커리큘럼(학습성과·평가과제 포함), 강의계획서, 병원 실습 기록.</li></ul>
-        <p style="margin-top:12px"><b>본인이 준비할 것</b></p>
-        <ul><li>면허증 인증 사본.</li><li>CV: 면허 이력, 임상 기술, 근무지별 연락처·주당시간, 경력 공백과 사유를 적는다. 끝에 "The curriculum vitae is true and correct as at (날짜)"와 서명을 넣는다. 공증은 필요 없다.</li><li>한국어 서류는 영문 번역을 붙인다. 호주 밖에서 번역하면 그 나라 당국이 인정한 번역가여야 한다.</li><li>사본 인증은 공증인, 호주 대사관·영사관 직원 등에게 직접 가서 받는다(화상 불가).</li></ul>
-        <p style="margin-top:12px"><b>유효기간 3개월이라 마지막에 받을 것</b></p>
-        <ul><li>국제 범죄기록 조회(ICHC): 성인이 된 뒤 6개월 이상 살았던 나라가 대상이다. Ahpra 승인 업체를 쓴다.</li><li>Certificate of Good Standing: 최근 5년 안에 면허를 등록한 모든 곳의 기관에서 받는다.</li></ul>
-        <p style="margin-top:12px"><b>비용과 기간</b></p>
-        <ul><li>평가 A$660 + 신청 A$230 + 시험 A$787 + 등록 A$230(NSW는 180) = <b>약 A$1,907</b>. 영어시험·범죄기록 조회·번역·공증은 별도다.</li><li>서류가 다 갖춰지면 8~10주 안에 심사하는 것이 목표다. 보완 요청은 30일 안에 내야 한다.</li></ul>
-        <div class="portal-chips"><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/Internationally-qualified-medical-radiation-practitioners/Assessment-of-international-qualifications.aspx" target="_blank" rel="noopener">심사 기준 &#8599;</a><a class="portal-link" href="https://www.ahpra.gov.au/Registration/Registration-Process/Standard-Format-for-Curriculum-Vitae.aspx" target="_blank" rel="noopener">CV 양식 &#8599;</a><a class="portal-link" href="https://www.ahpra.gov.au/Registration/Registration-Process/Certifying-Documents.aspx" target="_blank" rel="noopener">사본 인증 &#8599;</a><a class="portal-link" href="https://ahpra.gov.au/translate" target="_blank" rel="noopener">번역 &#8599;</a><a class="portal-link" href="https://medicalradiationpracticeboard.gov.au/Registration/Fees.aspx" target="_blank" rel="noopener">수수료 &#8599;</a><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/National-MRP-exam/FAQs-for-exam-candidates.aspx" target="_blank" rel="noopener">시험 FAQ &#8599;</a><a class="portal-link" href="https://ahpra.gov.au/Registration/Registration-Standards/English-language-skills/Accepted-English-language-tests.aspx" target="_blank" rel="noopener">영어 점수 &#8599;</a></div>
-      </div>
-<div class="guide-card">
-        <div class="guide-head"><span class="step-num">+</span><h3>호주 실전 준비 메모 (방사선사 블로그 정리)</h3></div>
-        <p>「방사선사 짜니의 호주 유학/이민 일지」를 읽고 요점만 다시 썼다. 필자 개인 경험이고 2023~2025년 글이라, 수수료·점수·양식은 지금과 다를 수 있다.</p>
-        <p style="margin-top:12px"><b>졸업 전에 챙길 것</b></p>
-        <ul><li>전 과목 <b>상세 강의계획서</b>: 회차별 주제·목표·내용, 수업시간, 평가방식. 학교 양식이 짧으면 직접 보충해 교수·학과장 확인을 받는다. 번역본에 없는 내용을 지어 넣으면 안 된다.</li><li>학사일정표(이론·실습 시간), 영문 졸업·성적증명서. 학교가 영문으로 발급하면 번역공증을 줄일 수 있다.</li><li>학과가 외부 인증(한국방사선교육평가원)을 받았는지 확인한다.</li></ul>
-        <div class="portal-chips"><a href="https://jjanyinaus.tistory.com/27" target="_blank" class="portal-link" rel="noopener">원문 #27&#8599;</a> <a href="https://jjanyinaus.tistory.com/28" target="_blank" class="portal-link" rel="noopener">원문 #28&#8599;</a> <a href="https://jjanyinaus.tistory.com/56" target="_blank" class="portal-link" rel="noopener">원문 #56&#8599;</a></div>
-        <p style="margin-top:12px"><b>취업 후 모을 것</b></p>
-        <ul><li><b>경력증명서</b>: 부서장급 서명, 근무기간·형태·주당시간, 업무 내용과 모달리티 비율(예: 일반촬영 50%, CT 30%). 기간만 적혔거나 인사팀 서명만 있으면 인정되지 않는다.</li><li>보수교육(CPD) 수료증. 기술심사(ASMIRT)는 최근 3년 60시간을 본다.</li><li>CT·MRI 경험. 필자는 호주 취업에 가장 크게 작용한다고 본다.</li></ul>
-        <div class="portal-chips"><a href="https://jjanyinaus.tistory.com/28" target="_blank" class="portal-link" rel="noopener">원문 #28&#8599;</a> <a href="https://jjanyinaus.tistory.com/34" target="_blank" class="portal-link" rel="noopener">원문 #34&#8599;</a> <a href="https://jjanyinaus.tistory.com/54" target="_blank" class="portal-link" rel="noopener">원문 #54&#8599;</a></div>
-        <p style="margin-top:12px"><b>심사 신청할 때</b></p>
-        <ul><li>ASMIRT: 임상 2년을 못 채우고 내면 거절이 아니라 <b>채울 때까지 보류</b>된다. 조건부 결과는 3년 안에 추가 비용 없이 다시 심사받을 수 있다.</li><li>범죄기록은 한국 경찰서 서류가 아니라 Ahpra 승인 업체의 국제 범죄기록 조회(ICHC)를 쓴다. 필자는 fit2work를 안내한다.</li><li>면허(Ahpra)와 비자용 경력평가(ASMIRT)는 별개다. 하나가 통과돼도 다른 하나가 보장되지 않는다.</li></ul>
-        <div class="portal-chips"><a href="https://jjanyinaus.tistory.com/25" target="_blank" class="portal-link" rel="noopener">원문 #25&#8599;</a> <a href="https://jjanyinaus.tistory.com/29" target="_blank" class="portal-link" rel="noopener">원문 #29&#8599;</a> <a href="https://jjanyinaus.tistory.com/35" target="_blank" class="portal-link" rel="noopener">원문 #35&#8599;</a> <a href="https://jjanyinaus.tistory.com/52" target="_blank" class="portal-link" rel="noopener">원문 #52&#8599;</a></div>
-        <p style="margin-top:12px"><b>취업·급여·비자</b></p>
-        <ul><li>NSW 공공병원 기본급(2024-07 기준, 주 35시간): 4년제 졸업 1년차 주 A$1,457, 5년차 A$2,008. 수당·연금은 별도다.</li><li>공공병원은 경쟁이 높고 서술형 지원서·패널면접을 본다. 사립 클리닉은 시급이 조금 낮고 들어가기 쉽다.</li><li>채용에서 토익·컴활은 의미가 없고, 면허와 영어 대화 능력, CT 경험을 본다.</li><li>초음파는 바로 가기 어렵다. 일반 방사선사로 자리 잡은 뒤 병원 수련 자리를 노리는 길을 권한다.</li><li>비자는 189·190·491이고 지방 비자(491)의 문턱이 낮은 편이다. 초청 커트라인은 회차마다 크게 달라(65~90점) 공식 결과를 확인한다.</li></ul>
-        <div class="portal-chips"><a href="https://jjanyinaus.tistory.com/31" target="_blank" class="portal-link" rel="noopener">원문 #31&#8599;</a> <a href="https://jjanyinaus.tistory.com/53" target="_blank" class="portal-link" rel="noopener">원문 #53&#8599;</a> <a href="https://jjanyinaus.tistory.com/55" target="_blank" class="portal-link" rel="noopener">원문 #55&#8599;</a> <a href="https://jjanyinaus.tistory.com/57" target="_blank" class="portal-link" rel="noopener">원문 #57&#8599;</a></div>
-      </div>
-      <div id="abroadPrivate" hidden></div>
       <div class="guide-card">
         <div class="guide-head"><span class="step-num">2</span><h3>캐나다: CAMRT 자격 (일부 주는 주 규제기관)</h3></div>
         <p><b>신졸도 면허 평가는 가능하고, 영주권에는 경력이 필요하다</b></p>
@@ -3618,18 +3624,18 @@ function openAltDetail(trackId){
   $("intelModal").hidden = false;
 }
 
-// 맥에만 있는 메모(data/abroad_private.json). 공개 웹에는 데이터가 없어 아무것도 안 보인다
+// 후기 칸에 맥에만 있는 메모(data/abroad_private.json)를 섞는다. 공개 웹에는 데이터가 없어 블로그 후기만 보인다
 function renderAbroadPrivate(){
-  const box = $("abroadPrivate"), d = APP.abroad_private;
-  if (!box) return;
-  const secs = (d && d.sections) || [];
-  box.hidden = !secs.length;
-  if (!secs.length) return;
-  box.innerHTML = `<div class="guide-card">
-    <div class="guide-head"><span class="step-num">+</span><h3>${esc(d.title || "내 메모")}</h3></div>
-    <p>${esc(d.note || "")}</p>` + secs.map(x => `
-    <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">${esc(x.title)}</summary>
-      <ul>${(x.items || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>`).join("") + `</div>`;
+  const au = (APP.abroad_private && APP.abroad_private.au) || {};
+  document.querySelectorAll("#altAbroadPane details[data-au]").forEach(det => {
+    const exp = det.querySelector(".au-exp"), ul = exp.querySelector("ul");
+    ul.querySelectorAll("li[data-priv]").forEach(x => x.remove());
+    (au[det.dataset.au] || []).forEach(t => {
+      const li = document.createElement("li"); li.dataset.priv = "1"; li.textContent = t; ul.appendChild(li);
+    });
+    exp.hidden = !ul.children.length;
+    det.hidden = !det.querySelector("li");
+  });
 }
 
 function renderAltTab(){
