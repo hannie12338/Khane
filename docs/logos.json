@@ -2138,6 +2138,48 @@
    "page": "http://www.mch.co.kr",
    "from": "https://is.kdca.go.kr/mokpo_is/mokpo/jsp/download_image.jsp?physical_name=/2019/11/20191108151736350020_1.gif",
    "algo": 2
+  },
+  "동수원병원": {
+   "url": "logos/705c8a7335b2.svg",
+   "src": "https://www.dswhosp.co.kr/",
+   "page": "https://www.dswhosp.co.kr/",
+   "from": "https://www.dswhosp.co.kr/",
+   "algo": 2
+  },
+  "익산병원": {
+   "url": "logos/f3d513c22f55.png",
+   "src": "http://www.iksanhp.com/images/common/logo.png",
+   "page": "http://www.iksanhp.com/",
+   "from": "http://www.iksanhp.com/images/common/logo.png",
+   "algo": 2
+  },
+  "서울 부민병원": {
+   "url": "logos/343bd1ec721e.png",
+   "src": "https://bumin.co.kr/common/front/seoul/images/logo/logo_seoul.png",
+   "page": "https://bumin.co.kr/seoul/",
+   "from": "https://bumin.co.kr/common/front/seoul/images/logo/logo_seoul.png",
+   "algo": 2
+  },
+  "신천연합병원": {
+   "url": "logos/89cbedc4b831.png",
+   "src": "https://suh.or.kr/images/logo_new.png",
+   "page": "https://suh.or.kr/",
+   "from": "https://suh.or.kr/images/logo_new.png",
+   "algo": 2
+  },
+  "창원파티마병원": {
+   "url": "logos/60706a331573.png",
+   "src": "https://www.fatimahosp.co.kr/css/app.219679ce.css",
+   "page": "https://www.fatimahosp.co.kr/",
+   "from": "https://www.fatimahosp.co.kr/css/app.219679ce.css",
+   "algo": 2
+  },
+  "청주 하나병원": {
+   "url": "logos/fe417c97afbf.svg",
+   "src": "https://www.cjhana.co.kr/skin/basic/css/style.css",
+   "page": "http://www.cjhana.co.kr",
+   "from": "https://www.cjhana.co.kr/skin/basic/css/style.css",
+   "algo": 2
   }
  },
  "failed": {
@@ -2152,18 +2194,14 @@
   "건양대학교 부여병원": "http://www.kyuh.co.kr/buyeo/: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.kyuh.co.kr/buyeo/']' returned non-zero exit status 28.",
   "국립마산병원": "http://www.nmh.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.nmh.go.kr']' returned non-zero exit status 6.",
   "강원특별자치도 삼척의료원": "http://www.ksmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.ksmc.or.kr']' returned non-zero exit status 28.",
-  "경상남도 마산의료원": "http://www.mmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.mmc.or.kr']' returned non-zero exit status 28.",
+  "경상남도 마산의료원": "https://www.mmc.or.kr/homepage/img/cmm/splite_logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.mmc.or.kr/', '",
   "전북특별자치도 군산의료원": "http://www.gunmed.or.kr/: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.gunmed.or.kr/']' returned non-zero exit status 6.",
   "제주특별자치도 서귀포의료원": "로고 후보 없음",
   "평택 굿모닝병원": "https://cdn01.nxcloud.biz/web/298/menu_02/6af3dbc1b9070.jpg: background is not white",
   "청주 효성병원": "로고 후보 없음",
   "봉생기념병원": "http://www.bongseng.co.kr/index.asp: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.bongseng.co.kr/index.asp']' returned non-zero exi",
   "부산성모병원": "로고 후보 없음",
-  "동수원병원": "https://www.dswhosp.co.kr/common/img/layout/header_depth2_031.jpg: background is not white",
-  "익산병원": "http://www.iksanhp.com/: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.iksanhp.com/']' returned non-zero exit status 22.",
-  "서울 부민병원": "http://www.bumin.co.kr/seoul: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://www.bumin.co.kr/seoul']' returned non-zero exit status 22.",
   "정읍한국병원": "https://www.jehk.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.jehk.kr']' returned non-zero exit status 35.",
-  "신천연합병원": "로고 후보 없음",
   "연세대학교치과대학병원": "www.yuhs.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.yuhs.or.kr']' returned non-zero exit status 28.",
   "해남우리종합병원": "http://hnwoori.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://hnwoori.co.kr']' returned non-zero exit status 22."
  }
