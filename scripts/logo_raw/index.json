@@ -370,5 +370,101 @@
     "file": "227559a8fd88.bin"
    }
   ]
+ },
+ "국민건강보험공단": {
+  "from": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png",
+  "page": "https://www.nhis.or.kr",
+  "files": [],
+  "error": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0"
+ },
+ "한국건강관리협회": {
+  "from": "https://www.kahp.or.kr/resources/common/images/ho/header_logo.png",
+  "page": "https://www.kahp.or.kr",
+  "files": [
+   {
+    "url": "https://www.kahp.or.kr/resources/common/images/ho/header_logo.png",
+    "file": "4d23e63ea781.bin"
+   }
+  ]
+ },
+ "근로복지공단": {
+  "from": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg",
+  "page": "https://www.comwel.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg",
+    "file": "2b564ffc202c.bin"
+   }
+  ]
+ },
+ "GE HealthCare": {
+  "from": "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg",
+  "page": "https://www.gehealthcare.co.kr",
+  "files": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg",
+    "file": "c1006c1cb23b.bin"
+   }
+  ]
+ },
+ "바텍": {
+  "from": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg",
+  "page": "https://www.vatech.co.kr",
+  "files": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg",
+    "file": "aa2f4f59f37f.bin"
+   }
+  ]
+ },
+ "IQVIA": {
+  "from": "https://upload.wikimedia.org/wikipedia/commons/3/34/Iqvia-logo-color.svg",
+  "page": "https://www.iqvia.com",
+  "files": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Iqvia-logo-color.svg",
+    "file": "855b0b15ee0b.bin"
+   }
+  ]
+ },
+ "오스템임플란트": {
+  "from": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg",
+  "page": "https://www.osstem.com",
+  "files": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg",
+    "file": "56e49457ba17.bin"
+   }
+  ]
+ },
+ "한국의학물리학회": {
+  "from": "https://www.ksmp.or.kr/include/img/logo.png",
+  "page": "https://www.ksmp.or.kr",
+  "files": [
+   {
+    "url": "https://www.ksmp.or.kr/include/img/logo.png",
+    "file": "c993827c0d27.bin"
+   }
+  ]
+ },
+ "ARDMS": {
+  "from": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg",
+  "page": "https://www.ardms.org",
+  "files": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg",
+    "file": "7f10ddc95c4f.bin"
+   }
+  ]
+ },
+ "서울대학교 동물병원": {
+  "from": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg",
+  "page": "https://vmth.snu.ac.kr",
+  "files": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg",
+    "file": "f7fe25164455.bin"
+   }
+  ]
  }
 }
