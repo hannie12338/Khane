@@ -869,7 +869,8 @@
   "home": "http://www.nmh.go.kr"
  },
  "국립목포병원": {
-  "home": "http://www.tbmokpo.go.kr"
+  "home": "http://www.tbmokpo.go.kr",
+  "src": "https://www.tbmokpo.go.kr/static/image/header/mp.png"
  },
  "목포시의료원": {
   "home": "http://www.mokpomc.or.kr"
@@ -1395,5 +1396,9 @@
    0,
    0.35
   ]
+ },
+ "목포기독병원": {
+  "home": "http://www.mch.co.kr",
+  "src": "https://is.kdca.go.kr/mokpo_is/mokpo/jsp/download_image.jsp?physical_name=/2019/11/20191108151736350020_1.gif"
  }
 }

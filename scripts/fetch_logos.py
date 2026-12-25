@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "logos"
 INDEX = ROOT / "docs" / "logos.json"
 RAW = ROOT / "scripts" / "logo_raw"   # 해외 서버에서 안 열리는 곳은 맥이 원본을 여기에 받아 둔다
+ORIG = RAW / "orig"   # 받은 원본을 보관해 배경 지우는 방식을 바꿔도 다시 받지 않는다
 keyof = lambda s: s.get("src") or s["home"]
 UA = "Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)"
 
@@ -198,8 +199,9 @@ def fetch_one(item):
         last = "로고 후보 없음"
         for u in urls:
             try:
-                ext, data = to_logo(load(u), s.get("holes", False), s.get("keep"), s.get("flat", False))
-                return name, (ext, data, u, page), None
+                raw = load(u)
+                ext, data = to_logo(raw, s.get("holes", False), s.get("keep"), s.get("flat", False))
+                return name, (ext, data, u, page, raw), None
             except Exception as e:
                 last = f"{u}: {e}"
         return name, None, last
@@ -256,13 +258,31 @@ def main():
         saved = tried.get(n)
         usable = saved and saved["from"] == keyof(s) and all((RAW / f["file"]).exists() for f in saved["files"]) and saved["files"]
         todo.append((n, s, saved if usable else None))
+    ORIG.mkdir(parents=True, exist_ok=True)
+    orig = {n: v for n, v in read_json(ORIG / "index.json", {}).items() if n in sources and v["from"] == keyof(sources[n])}
+    def keep_orig(name, raw):
+        fn = hashlib.sha1(raw).hexdigest()[:12] + ".bin"
+        (ORIG / fn).write_bytes(raw)
+        orig[name] = {"from": keyof(sources[name]), "file": fn}
+    def refetch(name):   # 예전에 받은 로고의 원본만 다시 받아 둔다
+        try:
+            return name, get(index["logos"][name]["src"], index["logos"][name]["page"])[0]
+        except Exception as e:
+            print("원본 실패", name, str(e)[:100])
+            return name, None
+    with ThreadPoolExecutor(8) as pool:
+        for name, raw in pool.map(refetch, [n for n, v in index["logos"].items() if n not in orig and not v["url"].endswith(".svg")]):
+            if raw:
+                keep_orig(name, raw)
     failed = {}
     with ThreadPoolExecutor(8) as pool:
         for name, got, err in pool.map(fetch_one, todo):
             if not got:
                 failed[name] = err[:300]
                 continue
-            ext, data, src, page = got
+            ext, data, src, page, raw = got
+            if ext != "svg":
+                keep_orig(name, raw)
             fn = hashlib.sha1(data).hexdigest()[:12] + "." + ext
             (OUT / fn).write_bytes(data)
             index["logos"][name] = {"url": f"logos/{fn}", "src": src, "page": page, "from": keyof(sources[name])}
@@ -270,6 +290,11 @@ def main():
     used = {v["url"].split("/")[-1] for v in index["logos"].values()}
     for f in OUT.iterdir():
         if f.name not in used:
+            f.unlink()
+    (ORIG / "index.json").write_text(json.dumps(orig, ensure_ascii=False, indent=1), encoding="utf-8")
+    kept = {v["file"] for v in orig.values()}
+    for f in ORIG.glob("*.bin"):
+        if f.name not in kept:
             f.unlink()
     for f in RAW.glob("*.bin"):   # 처리한 원본은 지운다(시도 기록은 남긴다)
         f.unlink()

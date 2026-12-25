@@ -740,7 +740,7 @@
         ],
         "RT": [
           "배리안 TrueBeam STx (1대)",
-          "선형가속기 (1대)"
+          "배리안 Novalis Tx (1대)"
         ],
         "NM": [
           "지멘스 Biograph Vision 600 (1대)",
@@ -869,7 +869,7 @@
         "license": "출처 링크 참조",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZACdAB4569ds3axnoAD3H0o7Cfh6w1ofU/MgQZRd939zrj/d38m2nEzzyUYfL43G5L0ilAgZZdbU2Hxu46VbhOzESwpxlQcc+ofeFaWWG7vfP2qKmpgqnCtlvOCggAA="
       },
-      "desc": "서울 성동구의 상급종합병원(802병상). 한양대학교의료원 산하. CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 2대 · 혈관조영 6대. 방사선치료: 배리안 TrueBeam STx, 선형가속기. 최근: 2026년 서울권 상급종합병원 최초 특수병상 제외 전 병상에 AI 기반 실시간 입원환자 모니터링 시스템 '씽크(thynC)' 도입·개소."
+      "desc": "서울 성동구의 상급종합병원(802병상). 한양대학교의료원 산하. CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 2대 · 혈관조영 6대. 방사선치료: 배리안 TrueBeam STx, Novalis Tx. 최근: 2026년 서울권 상급종합병원 최초 특수병상 제외 전 병상에 AI 기반 실시간 입원환자 모니터링 시스템 '씽크(thynC)' 도입·개소."
     },
     "건국대학교병원": {
       "tier": "상급종합",
@@ -1674,7 +1674,7 @@
         ],
         "RT": [
           "배리안 VitalBeam (1대)",
-          "선형가속기 (1대)",
+          "배리안 Novalis Tx (1대)",
           "배리안 Halcyon 4.0 (대수 미확인)",
           "Vision RT AlignRT Advance (대수 미확인)"
         ],
@@ -1833,7 +1833,7 @@
         "license": "출처 링크 참조",
         "thumb": "UklGRoYAAABXRUJQVlA4IHoAAACwBACdASoYABEAPu1qrlCppaQiqAqpMB2JYwDDNBEN5ej7alpyApI+90rNCnQAAP7qqPKQialWB1t/2Rxd6cbHDpST5XboAfNXDe/rSdXtNYXU1ufRdGzapuzD/ZWV0jziDNWb7KSXN84Mfvs3tXBUI9LnDoTU+MTAAA=="
       },
-      "desc": "대구 남구의 상급종합병원(860병상). CT 5대 · MRI 4대 · 방사선치료기 2대 · 핵의학 장비 6대 · 혈관조영 7대. 방사선치료: 배리안 VitalBeam, 선형가속기. 최근: 2026년 AI 기반 저선량 CT(Spectral CT 7500) 도입·임상 적용 확대 및 생성형 AI 의료영상 판독 적용을 위한 임상 AI 워크숍 개최."
+      "desc": "대구 남구의 상급종합병원(860병상). CT 5대 · MRI 4대 · 방사선치료기 2대 · 핵의학 장비 6대 · 혈관조영 7대. 방사선치료: 배리안 VitalBeam, Novalis Tx. 최근: 2026년 AI 기반 저선량 CT(Spectral CT 7500) 도입·임상 적용 확대 및 생성형 AI 의료영상 판독 적용을 위한 임상 AI 워크숍 개최."
     },
     "계명대학교 동산병원": {
       "tier": "상급종합",
@@ -4912,7 +4912,7 @@
           "배리안 Halcyon (1대)",
           "배리안 TrueBeam (1대)",
           "엘렉타 Versa HD (1대)",
-          "선형가속기 (1대)"
+          "배리안 Novalis Tx (1대)"
         ],
         "NM": [
           "GE Discovery MI Gen2 (1대)",
@@ -5278,7 +5278,7 @@
           "Sumitomo Proton Therapy System (1대)",
           "아큐레이 TomoTherapy HD (1대)",
           "배리안 TrueBeam STx (1대)",
-          "선형가속기 (1대)"
+          "배리안 Novalis Tx (1대)"
         ],
         "NM": [
           "GE NM 830 (4대)",
@@ -15440,7 +15440,7 @@
           "Multisource HDR (1대)",
           "아큐레이 TomoTherapy HI-ART (1대)",
           "배리안 VitalBeam (1대)",
-          "선형가속기 (1대)"
+          "배리안 Novalis Tx (1대)"
         ],
         "NM": [
           "GE Discovery IQ (1대)",
@@ -17990,7 +17990,8 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdABTq0ih1lIyRPUYAAPbsyWTV4zWWziYqf1YUsUP3m2yJxLxwmX7W4grL4Ldlzpdq69CJ31tME3SI2BpG5Lu25s49bdkS7Mg6n+qVB7HyXEnBXYNMiZFgjczf9nv01WSq/CDYTA55qkXDaSDYruQA13AK0zEjyJxLywAAAA=="
       },
-      "desc": "경북 경주시의 대학병원. CT 3대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료: 배리안 Clinac 21Ex, 배리안 VitalBeam."
+      "desc": "경북 경주시의 대학병원. CT 3대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료: 배리안 Clinac 21Ex, 배리안 VitalBeam.",
+      "beds": 336
     },
     "노원을지대학교병원": {
       "tier": "2차대학",
@@ -18420,7 +18421,8 @@
         "license": "보도사진",
         "thumb": "UklGRqwAAABXRUJQVlA4IKAAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZgC06B59UCfDNT1A6AD+qVwdG7HgxokzgDaruFpcSBC1WPthjRuffHsK7L0WfobE1KjzGj5Vh+0iU3ARFCEkWOBtotUk1UsMpl3L518hupO1bf7tLQg2lWoVH18rlk4L5szkvI7bBtvxnZF8dL6BzOFBjPidErotLI8Z93i6dC2CSBPwAAAA"
       },
-      "desc": "대구 달서구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진."
+      "desc": "대구 달서구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
+      "beds": 447
     },
     "부산의료원": {
       "tier": "공공·의료원",
@@ -19462,29 +19464,46 @@
       "beds": 262,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (1대)"
+          "지멘스 SOMATOM Definition Edge (1대)"
         ],
         "MRI": [
-          "모델 미공개 (1대)"
+          "필립스 Achieva 1.5T (1대)"
         ],
         "XR": [
-          "모델 미공개 (6대)"
+          "AccuRay 650R (1대)",
+          "Carestream DRX Evolution (1대)",
+          "DRX-Revolution (1대)",
+          "GM85 (1대)",
+          "Mobile X-ray System MobileDaRt Evolution (1대)",
+          "YSIO MAX (1대)"
+        ],
+        "Fluoro": [
+          "Sonialvision G4 (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "Selenia Full Field Digital Mammography System & Accessories (1대)"
+        ],
+        "CArm": [
+          "OEC 9900 Elite (1대)"
         ],
         "US": [
-          "모델 미공개 (5대)"
+          "ALOKA ARIETTA 850SE (1대)",
+          "LOGIQ S7 Expert (1대)",
+          "VOLUSON S6 (1대)",
+          "iE33 Ultrasound System and Transducers (1대)",
+          "iU22 Ultrasound System (1대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "Prodigy Advance (1대)"
         ]
       },
       "equipment_counts": {
         "CT": 1,
         "MRI": 1,
         "XR": 6,
+        "Fluoro": 1,
         "Mammo": 1,
+        "CArm": 1,
         "US": 5,
         "BMD": 1
       },
@@ -19511,35 +19530,82 @@
       "beds": 680,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (3대)"
+          "캐논 Aquilion ONE GENESIS EDITION (2대)",
+          "지멘스 SOMATOM Force (1대)"
         ],
         "MRI": [
-          "모델 미공개 (4대)"
+          "GE Discovery (1대)",
+          "지멘스 MAGNETOM Vida (1대)",
+          "GE SIGNA Architect (1대)",
+          "GE Signa Explorer (1대)"
         ],
         "NM": [
-          "모델 미공개 (1대)"
+          "GE Discovery PET/CT 710 (1대)",
+          "지멘스 Symbia E (1대)"
         ],
-        "US": [
-          "모델 미공개 (16대)"
+        "Angio": [
+          "필립스 Allura Xper FD20/15 model AlluraClarity (1대)",
+          "캐논 INFX-8000C (1대)"
+        ],
+        "XR": [
+          "Carestream DRX Evolution (2대)",
+          "Carestream DRX Evolution plus (2대)",
+          "AccuRay D6 (1대)",
+          "DRX-Revolution (1대)",
+          "GC85A (1대)",
+          "GM85 (1대)",
+          "Mobile X-ray System MobileDaRt Evolution (1대)",
+          "Optima XR240amx (1대)",
+          "YSIO MAX (1대)"
+        ],
+        "Fluoro": [
+          "Sonialvision G4 (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "Selenia Dimensions universal (1대)"
+        ],
+        "CArm": [
+          "Ziehm Vision (2대)",
+          "Ziehm Vision RFD (2대)",
+          "Cios Flow (1대)",
+          "Fluoroscan InSight-FD (1대)",
+          "Ziehm 8000 (1대)",
+          "Ziehm Vision RFD 3D (1대)"
+        ],
+        "US": [
+          "ACUSON Sequoia 512 Ultrasound System (3대)",
+          "ACUSON S1000 Diagnostic Ultrasound System (2대)",
+          "SonoSite Edge II Ultrasound System (2대)",
+          "ACUSON Antares Ultrasound System (1대)",
+          "ACUSON S3000 Diagnostic Ultrasound System (1대)",
+          "EPIQ 5 (1대)",
+          "HDI5000 SonoCT Ultrasound System and probes (1대)",
+          "SA-8800 (1대)",
+          "VIVID i (1대)",
+          "Vivid E9 (1대)",
+          "Vivid S5 (1대)",
+          "Vivid S6 (1대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "Prodigy Advance (1대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "PHT-35LHS (1대)",
+          "VEX-S300C (1대)"
         ]
       },
       "equipment_counts": {
         "CT": 3,
         "MRI": 4,
-        "NM": 1,
-        "US": 16,
+        "NM": 2,
+        "Angio": 2,
+        "XR": 11,
+        "Fluoro": 1,
         "Mammo": 1,
+        "CArm": 8,
+        "US": 16,
         "BMD": 1,
-        "Dental": 1
+        "Dental": 2
       },
       "core_values": {
         "mission": "국군 장병과 국민의 생명 수호",
@@ -19548,7 +19614,7 @@
           "2022년 국군외상센터 개소"
         ]
       },
-      "desc": "경기 성남시 분당구의 군 최상위 병원(680병상). 국군의무사령부 소속이며 국군외상센터를 운영한다. 방사선사는 병원 자체 공고가 아니라 국방부 군무원 채용으로 뽑는 점이 다르다. CT 3대 · MRI 4대 · PET 1대.",
+      "desc": "경기 성남시 분당구의 군 최상위 병원(680병상). 국군의무사령부 소속이며 국군외상센터를 운영한다. 방사선사는 병원 자체 공고가 아니라 국방부 군무원 채용으로 뽑는 점이 다르다. CT 3대 · MRI 4대 · 핵의학 장비 2대 · 혈관조영 2대.",
       "photo": {
         "url": "photos/ef442fedafd0.webp",
         "page": "https://www.kukinews.com/newsView/kuk202307180102",
@@ -19564,31 +19630,52 @@
       "beds": 638,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (2대)"
+          "필립스 BrillianceCT 64-slice (1대)",
+          "필립스 Ingenuity CT (1대)"
         ],
         "MRI": [
-          "모델 미공개 (1대)"
+          "필립스 Ingenia Elition X (1대)"
         ],
-        "US": [
-          "모델 미공개 (9대)"
+        "XR": [
+          "Sirius 130HP (4대)",
+          "CXD-DR80D (3대)",
+          "CXD-RD85DⅡ (2대)",
+          "TITAN2000 (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "M-Ⅳ (1대)"
+        ],
+        "CArm": [
+          "BV Pulsera (1대)",
+          "Siremobil Compact L (1대)"
+        ],
+        "US": [
+          "ACCUVIX V10 (1대)",
+          "LOGIQ P7 (1대)",
+          "V6 (1대)",
+          "Vivid S5 (1대)",
+          "Vivid T9 (1대)",
+          "Vscan Air CL (1대)",
+          "iU22 Ultrasound System (1대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "Discovery Ci (1대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "BIOX (1대)",
+          "ESX (1대)",
+          "PHT-35LHS (1대)"
         ]
       },
       "equipment_counts": {
         "CT": 2,
         "MRI": 1,
-        "US": 9,
+        "XR": 10,
         "Mammo": 1,
+        "CArm": 2,
+        "US": 7,
         "BMD": 1,
-        "Dental": 1
+        "Dental": 3
       },
       "core_values": {
         "mission": "Good Friends — 친구 같은 병원",
@@ -19616,38 +19703,87 @@
       "beds": 619,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (2대)"
+          "캐논 Aquilion PRIME (2대)"
         ],
         "MRI": [
-          "모델 미공개 (2대)"
+          "필립스 Achieva 3.0T (1대)",
+          "필립스 Ingenia Elition X (1대)"
         ],
-        "US": [
-          "모델 미공개 (19대)"
+        "Angio": [
+          "필립스 Allura Xper FD20/20 (2대)"
+        ],
+        "XR": [
+          "ELMO-T6 (3대)",
+          "AccuRay 630R (2대)",
+          "AccuRay 650R (1대)",
+          "CXD-DR80D (1대)",
+          "DigiRAD-PG (1대)",
+          "INNOVISION-LX (1대)"
+        ],
+        "Fluoro": [
+          "XUD150B-30 (1대)",
+          "ezDRF1000 (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (2대)"
+          "Performa mammography X-ray equipment (1대)",
+          "Selenia Dimensions universal (1대)"
+        ],
+        "CArm": [
+          "GE OEC Fluorostar (1대)",
+          "OEC 9900 Elite (1대)",
+          "Ziehm Vision (1대)",
+          "Ziehm Vision FD (1대)"
+        ],
+        "US": [
+          "HS70A (2대)",
+          "ACCUVIX V20 (1대)",
+          "ACUSON S2000 Diagnostic Ultrasound System (1대)",
+          "ACUSON X600 Diagnostic Ultrasound System (1대)",
+          "DIAGNOSTIC ULTRASOUND SYSTEM Aplio i800 MODEL TUS-AI800 (1대)",
+          "DIAGNOSTIC ULTRASOUND SYSTEM Xario 100G MODEL CUS-X100G (1대)",
+          "E-CUBE 9 (1대)",
+          "H60 (1대)",
+          "MySono U6 (1대)",
+          "PT60A (1대)",
+          "ProSound SSD-3500 (1대)",
+          "RS80A (1대)",
+          "VOLUSON S10 (1대)",
+          "Vivid E9 (1대)",
+          "Vivid E95 (1대)",
+          "Vivid S60N (1대)",
+          "iU22 Ultrasound System (1대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "Horizon Ci (1대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "DENTRI (1대)",
+          "ORTHOPHOS 3C (1대)",
+          "STAR-X (1대)"
+        ],
+        "ESWL": [
+          "URO-UEMXD (1대)"
         ]
       },
       "equipment_counts": {
         "CT": 2,
         "MRI": 2,
-        "US": 19,
+        "Angio": 2,
+        "XR": 9,
+        "Fluoro": 2,
         "Mammo": 2,
+        "CArm": 4,
+        "US": 18,
         "BMD": 1,
-        "Dental": 1
+        "Dental": 3,
+        "ESWL": 1
       },
       "core_values": {
         "mission": "믿을 수 있는 병원, 고객감동으로 지역사회와 하나 되는 병원",
         "values": [],
         "issues": []
       },
-      "desc": "경북 안동시의 종합병원(619병상). 1909년 선교사들의 진료에서 시작한 병원이다. 응급의료센터와 건강검진센터를 운영한다. CT 2대 · MRI 2대.",
+      "desc": "경북 안동시의 종합병원(619병상). 1909년 선교사들의 진료에서 시작한 병원이다. 응급의료센터와 건강검진센터를 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "photo": {
         "url": "photos/10c5db9e2d8b.webp",
         "page": "https://www.datanet.co.kr/news/articleView.html?idxno=300817",
@@ -19663,31 +19799,85 @@
       "beds": 577,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (4대)"
+          "캐논 Alexion (1대)",
+          "캐논 Aquilion PRIME (1대)",
+          "필립스 Brilliance iCT (1대)",
+          "필립스 Incisive CT (1대)"
         ],
         "MRI": [
-          "모델 미공개 (2대)"
+          "필립스 Ingenia 3.0T (1대)",
+          "캐논 Vantage Titan 3T (1대)"
         ],
-        "US": [
-          "모델 미공개 (32대)"
+        "Angio": [
+          "캐논 INFX-8000C (2대)",
+          "필립스 Azurion 7B20 (1대)"
+        ],
+        "XR": [
+          "ELMO-T6S (3대)",
+          "ELMO-MX8 (2대)",
+          "INNOVISION-DX (2대)",
+          "AccuRay 630R (1대)",
+          "AccuRay 650R (1대)",
+          "AccuRay 800R (1대)",
+          "MUX-100H (1대)",
+          "REX-650R (1대)"
+        ],
+        "Fluoro": [
+          "Sonialvision G4 (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "Selenia Full Field Digital Mammography System & Accessories (1대)"
+        ],
+        "CArm": [
+          "OEC Elite (2대)",
+          "BV Pulsera (1대)",
+          "OEC 9800 Plus (1대)"
+        ],
+        "US": [
+          "LOGIQ P7 (5대)",
+          "MyLab25 Gold (3대)",
+          "Vivid E90 (3대)",
+          "Affiniti 30 (2대)",
+          "EPIQ 5 (2대)",
+          "LOGIQ P8 (2대)",
+          "530 Compact (1대)",
+          "ACUSON Juniper Diagnostic Ultrasound System (1대)",
+          "AVVIGO+ Multi-Modality Guidance System (1대)",
+          "Doppler-BoxX1 (1대)",
+          "EPIQ (1대)",
+          "H749iLab220CART0 (1대)",
+          "HM70A (1대)",
+          "HS40 (1대)",
+          "HS70A (1대)",
+          "RS80A (1대)",
+          "V6 (1대)",
+          "Vscan Air CL (1대)",
+          "X-CUBE 90 (1대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "DEXXUM T (1대)",
+          "InAlyzer AIRm (1대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "PHT-35LHS (1대)",
+          "VEX-P300 (1대)"
+        ],
+        "ESWL": [
+          "SDS-5000 (1대)"
         ]
       },
       "equipment_counts": {
         "CT": 4,
         "MRI": 2,
-        "US": 32,
+        "Angio": 3,
+        "XR": 12,
+        "Fluoro": 1,
         "Mammo": 1,
-        "BMD": 1,
-        "Dental": 1
+        "CArm": 4,
+        "US": 30,
+        "BMD": 2,
+        "Dental": 2,
+        "ESWL": 1
       },
       "core_values": {
         "mission": "지역의 응급의료를 책임지는 병원",
@@ -19696,7 +19886,7 @@
           "2026년 가천대 길병원과 중증외상 진료 협력"
         ]
       },
-      "desc": "전남 목포시의 종합병원(577병상). 권역응급의료센터와 권역외상센터, 닥터헬기를 운영해 응급·외상 영상검사 비중이 크다. CT 4대 · MRI 2대.",
+      "desc": "전남 목포시의 종합병원(577병상). 권역응급의료센터와 권역외상센터, 닥터헬기를 운영해 응급·외상 영상검사 비중이 크다. CT 4대 · MRI 2대 · 혈관조영 3대.",
       "photo": {
         "url": "photos/e52b5270c4fb.webp",
         "page": "https://namu.wiki/w/%EB%AA%A9%ED%8F%AC%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90",
@@ -19712,35 +19902,110 @@
       "beds": 570,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (5대)"
+          "GE BrightSpeed Elite Select (1대)",
+          "GE Revolution EVO (1대)",
+          "지멘스 SOMATOM Definition AS (1대)",
+          "지멘스 SOMATOM X.cite (1대)"
         ],
         "MRI": [
-          "모델 미공개 (3대)"
+          "지멘스 MAGNETOM Lumina (1대)",
+          "지멘스 MAGNETOM Skyra (1대)",
+          "GE Signa Creator (1대)"
+        ],
+        "RT": [
+          "아큐레이 TomoHD (1대)",
+          "아큐레이 TomoHDA (1대)"
         ],
         "NM": [
-          "모델 미공개 (1대)"
+          "필립스 GEMINI TF (1대)",
+          "GE NM 830 (1대)",
+          "지멘스 Symbia Evo Excel (1대)"
         ],
-        "US": [
-          "모델 미공개 (45대)"
+        "Angio": [
+          "필립스 Allura Xper FD20 model AlluraClarity (1대)",
+          "필립스 Allura Xper FD20/20 (1대)"
+        ],
+        "XR": [
+          "UD150L-30E (3대)",
+          "AccuRay 625R (2대)",
+          "ELMO-MX8 (2대)",
+          "UD150L-40E (2대)",
+          "AccuRay D6 (1대)",
+          "MUX-10 (1대)",
+          "Mobilett Elara Max (1대)",
+          "UD150L-40E, 1/2P13DK-85 (1대)"
+        ],
+        "Fluoro": [
+          "Sonialvision G4 (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (3대)"
+          "Pinkview-DR (2대)",
+          "Selenia Dimensions universal (1대)"
+        ],
+        "CArm": [
+          "Ziehm 8000 (3대)",
+          "BV Pulsera (1대)",
+          "Brivo OEC 785 (1대)",
+          "OEC Elite (1대)",
+          "Ziehm Vision FD (1대)"
+        ],
+        "US": [
+          "Affiniti 70 (3대)",
+          "LOGIQ P10 (3대)",
+          "RS85 (3대)",
+          "V7 (3대)",
+          "HS40 (2대)",
+          "LOGIQ P5 (2대)",
+          "VOLUSON S6 (2대)",
+          "ARIETTA 750VE (1대)",
+          "DIAGNOSTIC ULTRASOUND SYSTEM Xario 200G MODEL CUS-X200G (1대)",
+          "EPIQ 5 (1대)",
+          "F31 (1대)",
+          "HD15 Ultrasound System and Transducers (1대)",
+          "LOGIQ 7 (1대)",
+          "LOGIQ E10 (1대)",
+          "LOGIQ E10s (1대)",
+          "LOGIQ P5 Ob (1대)",
+          "LOGIQ P6 (1대)",
+          "LOGIQ P7 (1대)",
+          "LOGIQ S8 (1대)",
+          "MyLab25 Gold (1대)",
+          "RS80 EVO (1대)",
+          "SP-900 (1대)",
+          "TUS-AI700 (1대)",
+          "VOLUSON P8 (1대)",
+          "Venue Go (1대)",
+          "Vivid S5 (1대)",
+          "Vivid S60N (1대)",
+          "Vivid S70 (1대)",
+          "Vivid iq (1대)",
+          "iE33 Ultrasound System and Transducers (1대)",
+          "iLab Polaris Multi-Modality Guidance System (1대)"
         ],
         "BMD": [
-          "모델 미공개 (3대)"
+          "Aria (1대)",
+          "Horizon W (1대)",
+          "PRODIGY BONE DENSITOMETER (1대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "DENTRI (1대)",
+          "MAX-GLS (1대)",
+          "Xcam (1대)"
         ]
       },
       "equipment_counts": {
-        "CT": 5,
+        "CT": 4,
         "MRI": 3,
-        "NM": 1,
-        "US": 45,
+        "RT": 2,
+        "NM": 3,
+        "Angio": 2,
+        "XR": 13,
+        "Fluoro": 1,
         "Mammo": 3,
+        "CArm": 7,
+        "US": 42,
         "BMD": 3,
-        "Dental": 1
+        "Dental": 3
       },
       "core_values": {
         "mission": "환자가 좋아하고 직원이 좋아하며 사회가 좋아하는 병원",
@@ -19750,7 +20015,7 @@
           "암센터 특성화(2020년부터)"
         ]
       },
-      "desc": "부산 수영구의 종합병원(570병상). 은성의료재단(좋은병원들) 소속이며 암센터·유방센터·응급의료센터를 운영한다. 방사선 치료까지 하는 병원이다. CT 5대 · MRI 3대 · PET 1대.",
+      "desc": "부산 수영구의 종합병원(570병상). 은성의료재단(좋은병원들) 소속이며 암센터·유방센터·응급의료센터를 운영한다. 방사선 치료까지 하는 병원이다. CT 4대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 2대.",
       "photo": {
         "url": "photos/bc6f74ea034f.webp",
         "page": "https://v.daum.net/v/20230417101718244",
@@ -19766,35 +20031,90 @@
       "beds": 552,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (4대)"
+          "캐논 Aquilion PRIME SP (1대)",
+          "필립스 Incisive CT (1대)",
+          "지멘스 SOMATOM Definition AS (1대)",
+          "지멘스 SOMATOM Force (1대)"
         ],
         "MRI": [
-          "모델 미공개 (2대)"
+          "지멘스 MAGNETOM Avanto (1대)",
+          "지멘스 MAGNETOM Skyra (1대)"
         ],
         "NM": [
-          "모델 미공개 (1대)"
+          "필립스 FORTE (1대)",
+          "필립스 GEMINI TF (1대)"
         ],
-        "US": [
-          "모델 미공개 (39대)"
+        "Angio": [
+          "필립스 Allura Xper FD20 (1대)",
+          "지멘스 Artis zee PURE biplane (1대)",
+          "필립스 Azurion 7M12 (1대)"
+        ],
+        "XR": [
+          "AccuRay D6 (4대)",
+          "ELMO-T3 (3대)",
+          "INNOVISION-EXII (2대)",
+          "AccuRay 650R (1대)",
+          "ELMO-MX8 (1대)",
+          "ELMO-T3S (1대)",
+          "INNOVISION-DXII (1대)"
+        ],
+        "Fluoro": [
+          "Flexavision[ZUD-L41D ] (1대)",
+          "Sonialvision G4 (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "Selenia Dimensions System (1대)"
+        ],
+        "CArm": [
+          "Ziehm Vision R (2대)",
+          "Ziehm Vision (1대)"
+        ],
+        "US": [
+          "Affiniti 70 (5대)",
+          "ACUSON Sequoia 512 Ultrasound System (4대)",
+          "VOLUSON S6 (3대)",
+          "EPIQ Elite (2대)",
+          "Olympus EU-ME2 Premier Plus (2대)",
+          "Venue Go (2대)",
+          "iU22 Ultrasound System (2대)",
+          "ACUSON Antares Diagnostic Ultrasound System (1대)",
+          "ACUSON SEQUOIA C256 (1대)",
+          "ACUSON Sequoia C512 Echocardiography System (1대)",
+          "CX50 Ultrasound System and Transducers (1대)",
+          "DIAGNOSTIC ULTRASOUND SYSTEM Aplio a550 MODEL CUS-AA550 (1대)",
+          "DIAGNOSTIC ULTRASOUND SYSTEM Aplio i700 MODEL TUS-AI700 (1대)",
+          "E-CUBE Platinum (1대)",
+          "EPIQ (1대)",
+          "EPIQ 5 (1대)",
+          "H749iLab220CART0 (1대)",
+          "HD15 Ultrasound System and Transducers (1대)",
+          "LOGIQ P6 (1대)",
+          "LOGIQ P7 (1대)",
+          "Vivid E90 (1대)",
+          "Vivid iq (1대)",
+          "Vscan (1대)"
         ],
         "BMD": [
-          "모델 미공개 (2대)"
+          "Explorer (1대)",
+          "Horizon W (1대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "KODAK 2200 Intraoral X-ray System (1대)",
+          "PHT-75CHS (1대)"
         ]
       },
       "equipment_counts": {
         "CT": 4,
         "MRI": 2,
-        "NM": 1,
-        "US": 39,
+        "NM": 2,
+        "Angio": 3,
+        "XR": 13,
+        "Fluoro": 2,
         "Mammo": 1,
+        "CArm": 3,
+        "US": 36,
         "BMD": 2,
-        "Dental": 1
+        "Dental": 2
       },
       "core_values": {
         "mission": "신뢰와 존중의 고객중심병원",
@@ -19805,7 +20125,7 @@
         ],
         "issues": []
       },
-      "desc": "울산 중구의 종합병원(552병상). 1981년 개원했고 지역응급의료센터와 심장·뇌혈관 진료가 강점이다. CT 4대 · MRI 2대 · PET 1대.",
+      "desc": "울산 중구의 종합병원(552병상). 1981년 개원했고 지역응급의료센터와 심장·뇌혈관 진료가 강점이다. CT 4대 · MRI 2대 · 핵의학 장비 2대 · 혈관조영 3대.",
       "photo": {
         "url": "photos/4a37564eb1be.webp",
         "page": "https://www.15774129.go.kr/portal/esky/fnlfac/fac_view.do?menuId=M0001000100000000&facilitycd=7000002757&facilitygroupcd=TBC0700001&loc=price&sanbundiv=N",
@@ -19821,35 +20141,89 @@
       "beds": 525,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (4대)"
+          "지멘스 SOMATOM Definition AS (2대)",
+          "GE Revolution CT ES (1대)",
+          "지멘스 SOMATOM Force (1대)"
         ],
         "MRI": [
-          "모델 미공개 (3대)"
+          "지멘스 MAGNETOM Vida (2대)",
+          "지멘스 MAGNETOM Skyra (1대)"
         ],
         "NM": [
-          "모델 미공개 (1대)"
+          "GE Discovery MI Gen2 (1대)",
+          "GE NM 830 (1대)"
         ],
-        "US": [
-          "모델 미공개 (35대)"
+        "Angio": [
+          "지멘스 Artis zee PURE biplane (1대)",
+          "지멘스 Artis zee multi-purpose (1대)",
+          "필립스 Azurion 7B20 (1대)",
+          "필립스 Azurion 7M20 (1대)"
+        ],
+        "XR": [
+          "GC85A (4대)",
+          "GM85 (4대)",
+          "AccuRay D6 (2대)",
+          "Definium 6000 (1대)",
+          "ELMO-MX8 (1대)",
+          "Optima XR220amx (1대)",
+          "Optima XR240amx (1대)",
+          "YSIO MAX (1대)"
+        ],
+        "Fluoro": [
+          "AXIOM Luminos dRF (1대)",
+          "OEC 9800 Plus (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (2대)"
+          "3Dimensions System (1대)",
+          "Selenia Dimensions System (1대)"
+        ],
+        "CArm": [
+          "OEC Elite (2대)",
+          "OEC 9900 Elite (1대)"
+        ],
+        "US": [
+          "LOGIQ e (4대)",
+          "Vivid E90 (4대)",
+          "LOGIQ E9 (3대)",
+          "V7 (3대)",
+          "HS60 (2대)",
+          "LOGIQ E10s (2대)",
+          "LOGIQ Fortis (2대)",
+          "Vivid iq (2대)",
+          "530 Compact (1대)",
+          "ALOKA ARIETTA 850 (1대)",
+          "CX50 Ultrasound System and Transducers (1대)",
+          "HS50 (1대)",
+          "LOGIQ P8 (1대)",
+          "LOGIQ P9 (1대)",
+          "LOGIQ S7 Expert (1대)",
+          "iE33 Ultrasound System and Transducers (1대)"
         ],
         "BMD": [
-          "모델 미공개 (2대)"
+          "PRODIGY BONE DENSITOMETER (2대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "PHT-75CHS (1대)",
+          "VEX-P300 (1대)",
+          "VEX-S300C (1대)"
+        ],
+        "ESWL": [
+          "ASADAL-M1 (1대)"
         ]
       },
       "equipment_counts": {
         "CT": 4,
         "MRI": 3,
-        "NM": 1,
-        "US": 35,
+        "NM": 2,
+        "Angio": 4,
+        "XR": 15,
+        "Fluoro": 2,
         "Mammo": 2,
+        "CArm": 3,
+        "US": 30,
         "BMD": 2,
-        "Dental": 1
+        "Dental": 3,
+        "ESWL": 1
       },
       "core_values": {
         "mission": "환자에게 신뢰받고 지역사회와 함께 성장하는 병원",
@@ -19861,7 +20235,7 @@
           "2023년 11층 신관 개원, 핵의학과 신설"
         ]
       },
-      "desc": "경기 김포시의 종합병원(525병상). 2002년 개원했고 2023년 신관을 열어 암 진료와 건강증진센터를 키웠다. CT 4대 · MRI 3대 · PET 1대.",
+      "desc": "경기 김포시의 종합병원(525병상). 2002년 개원했고 2023년 신관을 열어 암 진료와 건강증진센터를 키웠다. CT 4대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 4대.",
       "photo": {
         "url": "photos/07b174dbe2c6.webp",
         "page": "https://samgolife.co.kr/funeral/597",
@@ -19877,19 +20251,54 @@
       "beds": 515,
       "key_equipment": {
         "CT": [
-          "모델 미공개 (3대)"
+          "지멘스 SOMATOM Force (2대)",
+          "지멘스 SOMATOM Pro.Pulse (1대)"
         ],
         "MRI": [
-          "모델 미공개 (3대)"
+          "지멘스 MAGNETOM Vida (1대)",
+          "GE SIGNA Pioneer (1대)",
+          "GE Signa Explorer (1대)"
         ],
-        "US": [
-          "모델 미공개 (10대)"
+        "Angio": [
+          "지멘스 Artis Zee Biplane (1대)",
+          "지멘스 Artis Zee Floor (1대)",
+          "필립스 Azurion 7B20 (1대)"
+        ],
+        "XR": [
+          "CXD-RD85DⅡ (4대)",
+          "DRX-Revolution (3대)",
+          "GM85 (2대)",
+          "GXR-C52SD (2대)",
+          "AccuRay D6 (1대)",
+          "CXD-RI 85 (1대)",
+          "JADE-40 (1대)",
+          "Sirius 130HP (1대)"
+        ],
+        "Fluoro": [
+          "Luminos dRF MAX (1대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "Mammomat Fusion (1대)"
+        ],
+        "CArm": [
+          "Cios Select (3대)",
+          "Cios Alpha (1대)",
+          "Fluoroscan InSight-FD (1대)"
+        ],
+        "US": [
+          "LOGIQ E9 (3대)",
+          "LOGIQ e (2대)",
+          "ACCUVIX V10 (1대)",
+          "ARIETTA 750SE (1대)",
+          "HD11 Ultrasound System and Transducers (1대)",
+          "SonoSite M-TurboTM Ultrasound System (1대)",
+          "Vivid E95 (1대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "Discovery Ci (1대)"
+        ],
+        "ESWL": [
+          "MASON-M1 (1대)"
         ],
         "upcoming": [
           "중입자치료센터 (2027년 착공·2030년 완공 목표, 추진 중)"
@@ -19898,9 +20307,14 @@
       "equipment_counts": {
         "CT": 3,
         "MRI": 3,
-        "US": 10,
+        "Angio": 3,
+        "XR": 15,
+        "Fluoro": 1,
         "Mammo": 1,
-        "BMD": 1
+        "CArm": 5,
+        "US": 10,
+        "BMD": 1,
+        "ESWL": 1
       },
       "core_values": {
         "mission": "고객이 신뢰하고 사랑하는 세계 최고의 병원",
@@ -19911,7 +20325,7 @@
           "2025년 중입자치료센터 추진(투자 양해각서 5000억 원)"
         ]
       },
-      "desc": "경기 시흥시의 종합병원(515병상). 2020년 신축 이전했고 심뇌혈관센터와 산업보건센터를 운영한다. CT 3대 · MRI 3대.",
+      "desc": "경기 시흥시의 종합병원(515병상). 2020년 신축 이전했고 심뇌혈관센터와 산업보건센터를 운영한다. CT 3대 · MRI 3대 · 혈관조영 3대.",
       "photo": {
         "url": "photos/049c4ec73655.webp",
         "page": "https://www.hyunshin.com/projects-1/%EC%8B%9C%ED%9D%A5-%EC%8B%9C%ED%99%94%EB%B3%91%EC%9B%90-%EC%8B%A0%EC%B6%95-",
@@ -20091,7 +20505,8 @@
         "ESWL": [
           "SDS-5000 (1대)"
         ]
-      }
+      },
+      "beds": 303
     },
     "대구가톨릭대학교 칠곡가톨릭병원": {
       "tier": "2차대학",
@@ -20161,7 +20576,8 @@
         "credit": "뉴시스",
         "license": "보도사진",
         "thumb": "UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdACHpd7NH7VK2NN5zxgD+0zJ84DnS57A11huRm0uTXIV9Sg+D9vQKb0F6J5GSmioSUQiSSf4JUUX1783+JqX+Ee4GqucupshYXGrBXyMpVkHYQCTnwIlHtEfHMw0Netoj9Hi4EjD6hAA="
-      }
+      },
+      "beds": 161
     },
     "계명대학교 경주동산병원": {
       "tier": "2차대학",
@@ -20229,7 +20645,8 @@
         "credit": "노컷뉴스",
         "license": "보도사진",
         "thumb": "UklGRroAAABXRUJQVlA4IK4AAACQBQCdASoYABIAPu1gq1AppSOisBgIATAdiWgAuzMjL/4BYswYlifSjjlquxbjpB4W+bEXAAD+4GyaOOPytxktkUg1N8n4+mIXqfpZU4uAPcVw61MNyU+LGxV5f5dqKnoEwU80a0W1Q8DbJkHcwmWaGxCm/JJABZ7e3xgCFGhEzFTj04j5AmiQo4HNB953uROlqL43vKHH0XAVkiDAaKcTo1u1xBMy5wJdMgAAAAA="
-      }
+      },
+      "beds": 98
     },
     "건양대학교 부여병원": {
       "tier": "2차대학",
@@ -20286,7 +20703,8 @@
         "credit": "충청탑뉴스",
         "license": "보도사진",
         "thumb": "UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoYABIAPu1sq1EppaOiqAqpMB2JYyzAAvkASeB0GFn+qHGmXlAAAP7wh1hHUBjj6p/Wp2ak63gbQuCx/3z16BNqvlJdylY6ACvzAFY9mxfTz4tKkfV4k4YfS3mVMEbi/KTgQWJEbqwK1p28ENRpi0ouOo6uA5J0MokDvymTpuR+zAv+muMqgJ6oCe+AZ41Xc3P6Ag642lO7DWgA"
-      }
+      },
+      "beds": 74
     },
     "빛고을전남대학교병원": {
       "tier": "2차대학",
@@ -20355,7 +20773,8 @@
         "credit": "전남일보",
         "license": "보도사진",
         "thumb": "UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdL11s/wDoFjXq2A8NJNQAAPbjw+6/Ya4lOSCfskRsbVfeVnw2eXtcgaREqxU160JWTzr/RauqVIwoV1dt/WtFj6NZSV601j4WBhmSLgXLukEHJruLpk0/ZUBxaiajAAAA"
-      }
+      },
+      "beds": 178
     },
     "근로복지공단 인천병원": {
       "tier": "공공·의료원",
@@ -20811,7 +21230,8 @@
         "credit": "뉴시스",
         "license": "보도사진",
         "thumb": "UklGRpIAAABXRUJQVlA4IIYAAACwBACdASoYABEAPu1kq0+ppSOiMBgIATAdiWUAqlwPS8m3zFtCbAEXHE5vZ4/QAP61Pr0OFc1yozz2oVrdZoyucjoiHNJEW6mez0H1lISwM7mUN01QOLfc6u2n/bKE4Ztc99mVI3HZ3r2rT3UShGfqOlaQnz8DZ65nYs4KbxaWhZARGpGAAA=="
-      }
+      },
+      "beds": 233
     },
     "근로복지공단 동해병원": {
       "tier": "공공·의료원",
@@ -20883,7 +21303,8 @@
         "credit": "프레시안",
         "license": "보도사진",
         "thumb": "UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZAC0+f/l2AM2LsMDSN8caDTBDQAA/uDaU5MWhx3v6MBRAzWnVrPJr8FPDyBG9gy12G01i6g5x2D/HGF517dQIiEKsprcSqtSY9VK3+s40oSwQjlEcX31ywWpmjRe5w+jOCVAZO9Fo9c73a7hZSd8+hc43v56m8Uc47DfAAA="
-      }
+      },
+      "beds": 233
     },
     "근로복지공단 정선병원": {
       "tier": "공공·의료원",
@@ -20932,7 +21353,8 @@
         "US": [
           "Affiniti 70 (1대)"
         ]
-      }
+      },
+      "beds": 149
     },
     "근로복지공단 경기요양병원": {
       "tier": "공공·의료원",
@@ -20997,7 +21419,8 @@
         "credit": "중앙일보",
         "license": "보도사진",
         "thumb": "UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQC7Ba0BpjuqUd4Rb8HZ4ADX2zeFL8UQy+dCFYLLv7gJc9DOxKM92SbpylsffMqkmEd3vT9EYu2JvEYjn9ly13x4IUZvPxN09Dfpkz9sfmgqigXOVpSRH4PlCg6trflrlFofsBHXT+gWtXVI95FVYAA="
-      }
+      },
+      "beds": 300
     },
     "거창적십자병원": {
       "tier": "공공·의료원",
@@ -27933,22 +28356,22 @@
       },
       "key_equipment": {
         "CT": [
-          "모델 미공개 (1대)"
+          "모델 자료 아직 없음 (1대)"
         ],
         "MRI": [
-          "모델 미공개 (2대)"
+          "모델 자료 아직 없음 (2대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "모델 자료 아직 없음 (1대)"
         ],
         "US": [
-          "모델 미공개 (6대)"
+          "모델 자료 아직 없음 (6대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "모델 자료 아직 없음 (1대)"
         ],
         "Dental": [
-          "모델 미공개 (1대)"
+          "모델 자료 아직 없음 (1대)"
         ]
       },
       "photo": {
@@ -28835,22 +29258,22 @@
       "desc": "경기 용인시의 종합병원(258병상).",
       "key_equipment": {
         "CT": [
-          "모델 미공개 (2대)"
+          "모델 자료 아직 없음 (2대)"
         ],
         "MRI": [
-          "모델 미공개 (2대)"
+          "모델 자료 아직 없음 (2대)"
         ],
         "Mammo": [
-          "모델 미공개 (1대)"
+          "모델 자료 아직 없음 (1대)"
         ],
         "US": [
-          "모델 미공개 (10대)"
+          "모델 자료 아직 없음 (10대)"
         ],
         "BMD": [
-          "모델 미공개 (1대)"
+          "모델 자료 아직 없음 (1대)"
         ],
         "ESWL": [
-          "모델 미공개 (1대)"
+          "모델 자료 아직 없음 (1대)"
         ]
       },
       "equipment_counts": {
@@ -29103,7 +29526,8 @@
         "MRI": 1,
         "Dental": 3,
         "US": 4,
-        "BMD": 1
+        "BMD": 1,
+        "XR": 3
       },
       "key_equipment": {
         "CT": [
@@ -29120,6 +29544,11 @@
         ],
         "BMD": [
           "골밀도검사기 (1대)"
+        ],
+        "XR": [
+          "MobiX-1000 (1대)",
+          "REX-650R (1대)",
+          "TOPAZ-40D (1대)"
         ]
       },
       "core_values": {
@@ -29138,7 +29567,8 @@
         "credit": "스포츠조선",
         "license": "보도사진",
         "thumb": "UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoYABEAPu1qrVCppaQiqAqpMB2JQBUegXThV0hkSiFKLj1BuOeoAP6S0R2XUN4HsiViOr6oSUy1AEM7JWMZJpcErgAZGmjvwA43eASrNETV1w0h4zGdAobrgi173HqNACCTFM/N7PPkzaeGpgswxi+e/5TOoyFuMWJvxzxOSvR9FGYdMhx4Spcy6b1QSNtDU366s1H+AAA="
-      }
+      },
+      "beds": 40
     },
     "연세대학교치과대학병원": {
       "tier": "2차대학",
@@ -29176,7 +29606,8 @@
       "desc": "경희의료원 산하 치과병원. 채용은 경희의료원 채용 게시판에서 한다.",
       "equipment_counts": {
         "Dental": 2,
-        "US": 2
+        "US": 2,
+        "XR": 1
       },
       "key_equipment": {
         "Dental": [
@@ -29184,6 +29615,9 @@
         ],
         "US": [
           "초음파 (2대)"
+        ],
+        "XR": [
+          "Vertix UM (1대)"
         ]
       }
     },
@@ -29214,11 +29648,15 @@
       "place": "충남 천안시 · 치과병원",
       "desc": "단국대 치과대학 부속 치과병원. 죽전·세종치과병원 분원이 있다.",
       "equipment_counts": {
-        "Dental": 4
+        "Dental": 4,
+        "XR": 1
       },
       "key_equipment": {
         "Dental": [
           "콘빔CT (4대)"
+        ],
+        "XR": [
+          "KXO-12M-CB (1대)"
         ]
       }
     },
@@ -29276,11 +29714,15 @@
       "place": "광주 북구 · 치과병원",
       "desc": "전남대 치과병원. 채용은 전남대병원 채용 사이트에서 한다.",
       "equipment_counts": {
-        "Dental": 5
+        "Dental": 5,
+        "XR": 1
       },
       "key_equipment": {
         "Dental": [
           "콘빔CT (5대)"
+        ],
+        "XR": [
+          "REX-525R (1대)"
         ]
       },
       "core_values": {
@@ -29330,11 +29772,15 @@
       "place": "경남 양산시 · 치과병원",
       "desc": "국립대학치과병원(특수법인). 병원 홈페이지 채용 게시판과 알리오로 뽑는다.",
       "equipment_counts": {
-        "Dental": 2
+        "Dental": 2,
+        "XR": 1
       },
       "key_equipment": {
         "Dental": [
           "콘빔CT (2대)"
+        ],
+        "XR": [
+          "ELMO-T3 (1대)"
         ]
       },
       "photo": {
@@ -29343,7 +29789,8 @@
         "credit": "뉴스1",
         "license": "보도사진",
         "thumb": "UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoYAA4APu1kqU4ppaOiMAgBMB2JaACdLwGT+gZoHUpL1ir0k6sYAP1QiWvHoWQN51G57B45pigjwmIUgruracP//0alaxvlsSEmgNc4Ws/H7OX/8nhxkscyESLHMzTw8nIsk0TrwNzkvwm0vNL40ANjAP6aLjpYjAq830QZqk0qws8AAAA="
-      }
+      },
+      "beds": 36
     },
     "강원대학교치과병원": {
       "tier": "2차대학",
@@ -29353,7 +29800,8 @@
       "equipment_counts": {
         "CT": 1,
         "Dental": 2,
-        "US": 1
+        "US": 1,
+        "XR": 2
       },
       "key_equipment": {
         "CT": [
@@ -29364,6 +29812,10 @@
         ],
         "US": [
           "초음파 (1대)"
+        ],
+        "XR": [
+          "Dr.TMJ (1대)",
+          "INNOVISION-EXII (1대)"
         ]
       },
       "photo": {
