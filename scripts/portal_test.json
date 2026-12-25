@@ -17,23 +17,8 @@
      null,
      "https://kwakh.co.kr/bbs/board.php?bo_table=c05&wr_id=37"
     ]
-   ]
-  }
- ],
- "강남병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.knmc.or.kr/",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "강남병원 채용서류 반환에 관한 고지",
-     null,
-     "https://www.knmc.or.kr/board/read.php?M2_IDX=40719&B_IDX=181703"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "목포시의료원": [
@@ -74,7 +59,8 @@
      null,
      "https://www.mokpomc.or.kr/bbs/board.php?bo_table=5_4"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "포천우리병원": [
@@ -115,46 +101,8 @@
      null,
      "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&wr_id=17"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit",
-   "n": 19,
-   "open": 17,
-   "dated": 0,
-   "samples": [
-    [
-     "2027 신규간호사 채용 최종합격자 발표 및 합격자 연수 일정 안내",
-     null,
-     "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&wr_id=22"
-    ],
-    [
-     "2027 신규간호사 채용 서류합격자 발표 및 면접일정 안내",
-     null,
-     "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&wr_id=21"
-    ],
-    [
-     "2027 신규 간호사 채용 공고",
-     null,
-     "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&wr_id=20"
-    ],
-    [
-     "[치과센터] 치과위생사 모집",
-     null,
-     "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&wr_id=19"
-    ],
-    [
-     "2026 신규간호사 채용 최종합격자 발표 및 합격자 연수 일정 안내",
-     null,
-     "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&wr_id=18"
-    ],
-    [
-     "2026 신규간호사 채용 서류합격자 발표 및 면접일정 안내",
-     null,
-     "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&wr_id=17"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "진주고려병원": [
@@ -190,76 +138,8 @@
      null,
      "https://jinjukoreahospital.co.kr/health-screenings-center/medical-certificate/"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://jinjukoreahospital.co.kr/story/careers/?pg=1&no=281",
-   "n": 3,
-   "open": 3,
-   "dated": 0,
-   "samples": [
-    [
-     "채용/건강진단서",
-     null,
-     "https://jinjukoreahospital.co.kr/health-screenings-center/medical-certificate/"
-    ],
-    [
-     "[서식+3]+채용서류+반환청구서.pdf",
-     null,
-     "https://jinjukoreahospital.co.kr/iez14/lib/ez_downloader.php?seq=2167&seqk=5ccc150b3a13bb1a9e8a144a957879b951b16843ed374d903a70e4ac5c160904"
-    ],
-    [
-     "다음글: 간호사모집 종료",
-     null,
-     "https://jinjukoreahospital.co.kr/story/careers/?pg=1&no=619"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://jinjukoreahospital.co.kr/story/careers/?pg=1&no=651",
-   "n": 3,
-   "open": 3,
-   "dated": 0,
-   "samples": [
-    [
-     "채용/건강진단서",
-     null,
-     "https://jinjukoreahospital.co.kr/health-screenings-center/medical-certificate/"
-    ],
-    [
-     "이전글: 2027년 신규간호사 모집",
-     null,
-     "https://jinjukoreahospital.co.kr/story/careers/?pg=1&no=652"
-    ],
-    [
-     "다음글: 채용서류 반환 관련 고지",
-     null,
-     "https://jinjukoreahospital.co.kr/story/careers/?pg=1&no=281"
-    ]
-   ]
-  }
- ],
- "창원제일종합병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.mjeilh.co.kr/bbs/board.php?bo_table=06_06",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "기타건강검진 (채용검진/공무원검진 사항등)",
-     null,
-     "https://www.mjeilh.co.kr/bbs/content.php?co_id=03_07"
-    ],
-    [
-     "채용정보/지원서 다운로드",
-     null,
-     "https://www.mjeilh.co.kr/bbs/board.php?bo_table=06_06"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "충청북도 충주의료원": [
@@ -300,10 +180,10 @@
      null,
      "http://www.cjmct.or.kr/board/view/syfsx/7203"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
- "미즈메디병원": [],
  "제천서울병원": [
   {
    "adapter": "generic_html",
@@ -317,7 +197,8 @@
      null,
      "http://www.seoulhp.co.kr/news/recruit/index.jsp"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "다보스병원": [
@@ -358,7 +239,8 @@
      "2099-12-31",
      "https://davos.ninehire.site/job_posting/CcZlyd8U"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "효성병원": [
@@ -398,6 +280,14 @@
      "지역뇌혈관질환센터 간호사 모집(마감)",
      null,
      "http://106.248.126.61/hyosung/forum.cfm?forum=66&id=6955&thread=6260&numberi=12&msg=read"
+    ]
+   ],
+   "rad": [
+    [
+     "검진센터 초음파 방사선사(경력직) 구인",
+     null,
+     "http://106.248.126.61/hyosung/forum.cfm?forum=66&id=6552&thread=5901&numberi=6&msg=read",
+     "6 검진센터 초음파 방사선사(경력직) 구인 임재홍 2025.01.10 1,097"
     ]
    ]
   }
@@ -440,48 +330,11 @@
      null,
      "https://www.bjhosp.co.kr/RecruitInfo/RecruitInfoView.asp?Srno=646&Page=1&Gubun=1&Key=&KeyWord=&category="
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.bjhosp.co.kr/RecruitInfo/RecruitinfoView.asp?Srno=651&Page=1&Key=&KeyWord=",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "[진단검사의학과] 임상병리사 채용공고",
-     null,
-     "https://www.bjhosp.co.kr/RecruitInfo/RecruitinfoView.asp?Srno=647&Page=1&Key=&KeyWord="
-    ],
-    [
-     "[안과센터] 검안사 채용공고",
-     null,
-     "https://www.bjhosp.co.kr/RecruitInfo/RecruitinfoView.asp?Srno=652&Page=1&Key=&KeyWord="
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.bjhosp.co.kr/RecruitInfo/RecruitInfoView.asp?Srno=549&Page=1&gubun=1",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "장애인 및 국가유공자 우선채용",
-     null,
-     "https://www.bjhosp.co.kr/RecruitInfo/RecruitinfoView.asp?Srno=76&Page=1&Key=&KeyWord="
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "부민병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://buminhr.recruiter.co.kr/appsite/company/index",
-   "error": "HTTPError: HTTP Error 308: Permanent Redirect"
-  },
   {
    "adapter": "recruiter",
    "url": "https://buminhr.recruiter.co.kr/appsite/company/index",
@@ -518,6 +371,20 @@
      "[해운대] 스포츠재활센터 보건직(물리치료사) 모집",
      "2027-01-17",
      "https://buminhr.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275784"
+    ]
+   ],
+   "rad": [
+    [
+     "[서울] 영상의학실 방사선사 모집-2612",
+     "2099-12-31",
+     "https://buminhr.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275733",
+     "일반채용     "
+    ],
+    [
+     "[부산] 초음파실 초음파 보조(업무지원직) 모집-2611",
+     "2099-12-31",
+     "https://buminhr.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273672",
+     "일반채용     "
     ]
    ]
   }
@@ -560,26 +427,8 @@
      "2024-12-22",
      "https://www.smhospital.kr/front/info/view.php?no=16380"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.smhospital.kr/front/info/view.php?no=13080",
-   "n": 2,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "수술실 경력 간호사 채용 [ 마감 ] 2021-02-03 11:48:50",
-     null,
-     "https://www.smhospital.kr/front/info/view.php?no=13080"
-    ],
-    [
-     "2023년 신규 간호사 모집공고",
-     null,
-     "https://www.smhospital.kr/front/info/view.php?no=14390"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "청구성심병원": [
@@ -595,7 +444,8 @@
      null,
      "https://cgss.co.kr/career/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176255352&t=board"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "한국보훈복지의료공단 대구보훈병원": [
@@ -636,7 +486,8 @@
      null,
      "https://www.bohun.or.kr/daegu/na/ntt/selectNttList.do?mi=33151&bbsId=1158"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "전북특별자치도 남원의료원": [
@@ -677,85 +528,8 @@
      null,
      "http://www.namwonmed.or.kr/duri/syfsx/upload/202612082309475446831226.hwp"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.namwonmed.or.kr/content/hire_notice?idx=504",
-   "n": 37,
-   "open": 22,
-   "dated": 17,
-   "samples": [
-    [
-     "간호조무사(기간제) 채용시험 공고",
-     "2026-12-28",
-     "http://www.namwonmed.or.kr/content/hire_notice?idx=504"
-    ],
-    [
-     "261217_공고문_간호조무사(기간제) 채용시험 공고.hwp",
-     null,
-     "http://www.namwonmed.or.kr/duri/syfsx/upload/202612180743365327690842.hwp"
-    ],
-    [
-     "미화운영(기간제) 채용시험 공고",
-     "2026-12-28",
-     "http://www.namwonmed.or.kr/content/hire_notice?idx=504"
-    ],
-    [
-     "261217_공고문_미화운영(기간제) 채용시험 공고.hwp",
-     null,
-     "http://www.namwonmed.or.kr/duri/syfsx/upload/202612180742555657106750.hwp"
-    ],
-    [
-     "조리운영(시설관리직 8급) 채용시험 공고",
-     "2026-12-18",
-     "http://www.namwonmed.or.kr/content/hire_notice?idx=504"
-    ],
-    [
-     "261208_공고문_조리운영(시설관리직 8급) 채용시험 공고.hwp",
-     null,
-     "http://www.namwonmed.or.kr/duri/syfsx/upload/202612082309475446831226.hwp"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.namwonmed.or.kr/content/hire_notice?idx=503",
-   "n": 37,
-   "open": 22,
-   "dated": 17,
-   "samples": [
-    [
-     "간호조무사(기간제) 채용시험 공고",
-     "2026-12-28",
-     "http://www.namwonmed.or.kr/content/hire_notice?idx=503"
-    ],
-    [
-     "261217_공고문_간호조무사(기간제) 채용시험 공고.hwp",
-     null,
-     "http://www.namwonmed.or.kr/duri/syfsx/upload/202612180743365327690842.hwp"
-    ],
-    [
-     "미화운영(기간제) 채용시험 공고",
-     "2026-12-28",
-     "http://www.namwonmed.or.kr/content/hire_notice?idx=503"
-    ],
-    [
-     "261217_공고문_미화운영(기간제) 채용시험 공고.hwp",
-     null,
-     "http://www.namwonmed.or.kr/duri/syfsx/upload/202612180742555657106750.hwp"
-    ],
-    [
-     "조리운영(시설관리직 8급) 채용시험 공고",
-     "2026-12-18",
-     "http://www.namwonmed.or.kr/content/hire_notice?idx=503"
-    ],
-    [
-     "261208_공고문_조리운영(시설관리직 8급) 채용시험 공고.hwp",
-     null,
-     "http://www.namwonmed.or.kr/duri/syfsx/upload/202612082309475446831226.hwp"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "강원특별자치도강릉의료원": [
@@ -796,76 +570,8 @@
      "2026-12-11",
      "https://www.gnmc.or.kr/recruit/531"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.gnmc.or.kr/recruit/476",
-   "n": 3,
-   "open": 3,
-   "dated": 0,
-   "samples": [
-    [
-     "공고문2026- 호 자원봉사자 모집.hwp",
-     null,
-     "https://www.gnmc.or.kr/bbs/download.php?bo_table=recruit&wr_id=476&no=0&nonce=387f3cb5d61d0b17558a|1798184091|33a63c6b620c7b6a4cd309a4a8488f32393018e2"
-    ],
-    [
-     "[합격자발표]공고2026-17호 신경외과 전문의",
-     null,
-     "https://www.gnmc.or.kr/recruit/477"
-    ],
-    [
-     "공고2026-20호 기간제 간호사(3교대), 공무직 간호사, 기간제 사회복지사, 기간제 사무보조원(보훈), 기간제 요양보호사",
-     null,
-     "https://www.gnmc.or.kr/recruit/474"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.gnmc.or.kr/recruit/35",
-   "n": 2,
-   "open": 2,
-   "dated": 1,
-   "samples": [
-    [
-     "응급실 야간전담의 초빙 공고[2018.03.07 ~ 채용시까지]",
-     "2099-12-31",
-     "https://www.gnmc.or.kr/recruit/36"
-    ],
-    [
-     "소화기내과장 구인 공고[18.02.24 ~ 채용완료]",
-     null,
-     "https://www.gnmc.or.kr/recruit/34"
-    ]
-   ]
-  }
- ],
- "부산광역시의료원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.busanmc.or.kr/busanmc/index.php?pCode=recruit",
-   "n": 3,
-   "open": 3,
-   "dated": 0,
-   "samples": [
-    [
-     "2027년 인턴 모집 공고",
-     null,
-     "https://www.busanmc.or.kr/busanmc/index.php?pCode=recruit&mode=view&idx=113044"
-    ],
-    [
-     "직원 모집 공고(치위생사 - 기간제)",
-     null,
-     "https://www.busanmc.or.kr/busanmc/index.php?pCode=recruit&mode=view&idx=113061"
-    ],
-    [
-     "직원 모집 공고(진료보조원)",
-     null,
-     "https://www.busanmc.or.kr/busanmc/index.php?pCode=recruit&mode=view&idx=113060"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "한국병원": [
@@ -906,40 +612,8 @@
      null,
      "https://www.hankookhospital.co.kr/recruit/%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90-%EA%B0%84%ED%98%B8%EB%B6%80-%EC%9D%B8%EA%B3%B5%EC%8B%A0%EC%9E%A5%EC%84%BC%ED%84%B"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.hankookhospital.co.kr/recruit/%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90-%EA%B0%84%ED%98%B8%EB%B6%80-%ED%99%98%EC%9E%90%EC%9D%B4%EC%86%A1%EC%9B%90-%EC%B1%84%EC%9A%A9-17/",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "keyboard_arrow_up이전글한국병원 영상의학과 방사선사 채용(육아휴직 대체)26.12.10",
-     null,
-     "https://www.hankookhospital.co.kr/recruit/%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90-%EC%98%81%EC%83%81%EC%9D%98%ED%95%99%EA%B3%BC-%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%A"
-    ],
-    [
-     "keyboard_arrow_down다음글한국병원 콜센터 사원 채용26.12.02",
-     null,
-     "https://www.hankookhospital.co.kr/recruit/%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90-%EC%BD%9C%EC%84%BC%ED%84%B0-%EC%82%AC%EC%9B%90-%EC%B1%84%EC%9A%A9-5/"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.hankookhospital.co.kr/recruit/%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90-%EB%B3%B4%ED%97%98%EC%8B%AC%EC%82%AC%ED%8C%80-%EA%B0%84%ED%98%B8%EC%82%AC-%EC%B1%84%EC%9A%A9%EA%B2%BD%EB%A0%A5/",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "keyboard_arrow_down다음글한국병원 영상의학과 방사선사 채용(육아휴직 대체)26.12.10",
-     null,
-     "https://www.hankookhospital.co.kr/recruit/%ED%95%9C%EA%B5%AD%EB%B3%91%EC%9B%90-%EC%98%81%EC%83%81%EC%9D%98%ED%95%99%EA%B3%BC-%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%A"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "성남중앙병원": [
@@ -975,107 +649,8 @@
      null,
      "https://schosp.co.kr/sub/sub0604.php?option=&keyword=&id=309494&page=1&mode=read"
     ]
-   ]
-  }
- ],
- "유성선병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://yuseongsunhospital.com/sub5_6.html",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "공고 '24.12.04(월) 추후 별도 안내",
-     null,
-     "http://yuseongsunhospital.com/sub5_6.html"
-    ]
-   ]
-  }
- ],
- "한림병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://www.hallym.net/news/announcement.php",
-   "n": 8,
-   "open": 0,
-   "dated": 8,
-   "samples": [
-    [
-     "간호사 2023년도 3차 신규간호사 공개채용 최종합격자 발표 지원서 접수기간: 2023-02-13 ~ 2023-02-19",
-     "2023-02-19",
-     "http://www.hallym.net/news/announcement.php"
-    ],
-    [
-     "전공의 2023년도 인턴 후기모집 지원서 접수기간: 2023-01-31 ~ 2023-02-03",
-     "2023-02-03",
-     "http://www.hallym.net/news/announcement.php"
-    ],
-    [
-     "간호사 2023년 3차 신규간호사 공채 모집 지원서 접수기간: 2023-01-16 ~ 2023-02-06",
-     "2023-02-06",
-     "http://www.hallym.net/news/announcement.php"
-    ],
-    [
-     "간호사 2023년도 1차 신규간호사 공개채용 최종합격자 발표 지원서 접수기간: 2022-11-10 ~ 2022-11-16",
-     "2022-11-16",
-     "http://www.hallym.net/news/announcement.php"
-    ],
-    [
-     "간호사 2023년 2차 신규간호사 공개채용 지원서 접수기간: 2022-11-08 ~ 2022-11-29",
-     "2022-11-29",
-     "http://www.hallym.net/news/announcement.php"
-    ],
-    [
-     "간호사 2023년 1차 신규간호사 공개채용 지원서 접수기간: 2022-09-13 ~ 2022-10-19",
-     "2022-10-19",
-     "http://www.hallym.net/news/announcement.php"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://recruit.hallym.net/job_posting/job_posting.php",
-   "n": 4,
-   "open": 1,
-   "dated": 4,
-   "samples": [
-    [
-     "한림병원 진료협력센터 간호사 모집(경력) 2026/12/16~2026/12/27 D-2 신규지원 수정",
-     "2026-12-27",
-     "http://recruit.hallym.net/job_posting/job_posting.php"
-    ],
-    [
-     "한림병원 원무부 콜센터 직원 모집(경력무관) 2026/12/15~2026/12/22 마감 신규지원",
-     "2026-12-22",
-     "http://recruit.hallym.net/job_posting/job_posting.php"
-    ],
-    [
-     "한림병원 응급센터 응급구조사 모집 (경력) 2026/12/16~2026/12/20 마감 신규지원",
-     "2026-12-20",
-     "http://recruit.hallym.net/job_posting/job_posting.php"
-    ],
-    [
-     "한림병원 종합건강증진센터 간호사 모집(경력 무관) 2026/12/14~2026/12/18 마감 신규지원",
-     "2026-12-18",
-     "http://recruit.hallym.net/job_posting/job_posting.php"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://recruit.hallym.net/",
-   "n": 1,
-   "open": 1,
-   "dated": 1,
-   "samples": [
-    [
-     "한림병원 진료협력센터 간호사 모집(경력) 2026/12/16~2026/12/27 D-2 신규지원 수정",
-     "2026-12-27",
-     "http://recruit.hallym.net/"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "강원특별자치도삼척의료원": [
@@ -1116,7 +691,8 @@
      "2026-12-21",
      "https://www.ksmc.or.kr/board/bbs/board.php?bo_table=recruit&wr_id=88"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "광양사랑병원": [
@@ -1156,6 +732,14 @@
      "[마감]2025년 신규 간호사 채용 공고 [전형일정변경]",
      null,
      "http://www.gysarang.com/Module/MBoard/MBoard.asp?Page=1&PageSize=10&Key=&Keyword=&Gubun=21&SearchCategory=&Divide=Normal&Srno=192724&PState=View"
+    ]
+   ],
+   "rad": [
+    [
+     "영상의학과 정규직 방사선사(남) 채용 공고",
+     null,
+     "http://www.gysarang.com/Module/MBoard/MBoard.asp?Page=1&PageSize=10&Key=&Keyword=&Gubun=21&SearchCategory=&Divide=Normal&Srno=197197&PState=View",
+     "13 영상의학과 정규직 방사선사(남) 채용 공고 운영자 2026-03-14 1156"
     ]
    ]
   }
@@ -1198,45 +782,8 @@
      null,
      "https://www.cmhos.co.kr/cmhos/community/employ_bbs_list.asp"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.cmhos.co.kr/cmhos/community/employ_bbs_detail.asp?bbsKey=1411",
-   "n": 2,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "[채용] 2026년도 경력 간호사 모집",
-     null,
-     "https://www.cmhos.co.kr/cmhos/community/employ_bbs_detail.asp?bbsKey=1411"
-    ],
-    [
-     "[채용] 2026년 내시경실 간호사 모집 공고[마감]",
-     null,
-     "https://www.cmhos.co.kr/cmhos/community/employ_bbs_detail.asp?bbsKey=1411"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.cmhos.co.kr/cmhos/community/employ_bbs_detail.asp?bbsKey=1410",
-   "n": 2,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "[채용] 2026년도 치매전담간호사 모집 공고[마감]",
-     null,
-     "https://www.cmhos.co.kr/cmhos/community/employ_bbs_detail.asp?bbsKey=1410"
-    ],
-    [
-     "[채용] 2026년도 경력 간호사 모집",
-     null,
-     "https://www.cmhos.co.kr/cmhos/community/employ_bbs_detail.asp?bbsKey=1410"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "구병원": [
@@ -1252,31 +799,8 @@
      "2026-11-07",
      "https://kooh.co.kr/employ/recruit_notice/view.do?rc_idx=44&prepage=%2Femploy%2Frecruit_notice%2Flist.do"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://kooh.co.kr/main/contents.do?idx=6226",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "채용/운전면허적성검사",
-     null,
-     "https://kooh.co.kr/main/contents.do?idx=6226"
-    ]
-   ]
-  }
- ],
- "현대병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.hdgh.co.kr/intro/recruit.php?m_menu_code=MM0010&s_menu_code=SM1004&m_seq=4&s_seq=78",
-   "n": 0,
-   "open": 0,
-   "dated": 0,
-   "samples": []
+   ],
+   "rad": []
   }
  ],
  "KS병원": [
@@ -1317,7 +841,8 @@
      "2022-04-01",
      "http://www.kshosp.com/Module/Board/Board.asp?ModuleID=2&PageSize=10&Key=&Keyword=&sCategory=&sIsNotice=&Page=1&Mode=V&IDX=9998"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "뉴고려병원": [
@@ -1338,35 +863,8 @@
      null,
      "http://www.nkhospital.net/notice/notice.php?jb_code=100&jb_mode=tdetail&jb_idx=2686&search_key=&search_keyword=&page=&dep1=2&dep2=2-1"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.nkhospital.net/notice/notice.php?jb_code=100&jb_mode=tdetail&jb_idx=top",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "뉴고려병원_재활치료실 채용공고.docx",
-     null,
-     "http://www.nkhospital.net/bbs/download.php?downview=1&file=/nkmed/www/bbs/files/jb_100/2a88253b8731677.docx&name=뉴고려병원_재활치료실 채용공고.docx"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.nkhospital.net/notice/notice.php?jb_code=100&jb_mode=tdetail&jb_idx=2913&search_key=&search_keyword=&page=&dep1=2&dep2=2-1",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "뉴고려병원_재활치료실 채용공고.docx",
-     null,
-     "http://www.nkhospital.net/bbs/download.php?downview=1&file=/nkmed/www/bbs/files/jb_100/2a88253b8731677.docx&name=뉴고려병원_재활치료실 채용공고.docx"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "세란병원": [
@@ -1387,7 +885,8 @@
      null,
      "https://www.seran.co.kr/recruit"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "무안병원": [
@@ -1428,95 +927,21 @@
      null,
      "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=39"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&sop=and&sst=wr_datetime&sod=desc&sfl=&stx=&sca=&page=1",
-   "n": 14,
-   "open": 14,
-   "dated": 0,
-   "samples": [
-    [
-     "[상시 모집중] 간호사 모집",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=36&sst=wr_datetime&sod=desc&sop=and&page=1"
-    ],
-    [
-     "응급구조사 모집(종합병원)",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=43&sst=wr_datetime&sod=desc&sop=and&page=1"
-    ],
-    [
-     "원무 계약직 행정직원 모집(출산육아기 대체인력)",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=42&sst=wr_datetime&sod=desc&sop=and&page=1"
-    ],
-    [
-     "전산실 직원 모집",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=41&sst=wr_datetime&sod=desc&sop=and&page=1"
-    ],
-    [
-     "임상병리사 모집",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=40&sst=wr_datetime&sod=desc&sop=and&page=1"
-    ],
-    [
-     "[종료]전산실 직원 모집",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=39&sst=wr_datetime&sod=desc&sop=and&page=1"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&sop=and&sst=wr_hit&sod=desc&sfl=&stx=&sca=&page=1",
-   "n": 11,
-   "open": 11,
-   "dated": 0,
-   "samples": [
-    [
-     "[상시 모집중] 간호사 모집",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=36&sst=wr_hit&sod=desc&sop=and&page=1"
-    ],
-    [
-     "[종료] 전산직원 모집",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=4&sst=wr_hit&sod=desc&sop=and&page=1"
-    ],
+   ],
+   "rad": [
     [
      "[종료] 방사선사 모집",
      null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=6&sst=wr_hit&sod=desc&sop=and&page=1"
+     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=32",
+     "17 [종료] 방사선사 모집 관리자 2024-04-18 1653"
     ],
     [
-     "<상시> 간호사 모집",
+     "[종료] 방사선사 모집 (2명)",
      null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=37&sst=wr_hit&sod=desc&sop=and&page=1"
-    ],
-    [
-     "[종료] 방사선사(육아휴직 대체 인력) 모집",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=5&sst=wr_hit&sod=desc&sop=and&page=1"
-    ],
-    [
-     "[종료] 내시경실 간호사 모집(주간근무)",
-     null,
-     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=8&sst=wr_hit&sod=desc&sop=and&page=1"
+     "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit&wr_id=30",
+     "16 [종료] 방사선사 모집 (2명) 관리자 2023-05-09 2096"
     ]
    ]
-  }
- ],
- "자인의료재단": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.the-jain.co.kr/bbs/board.php?bo_table=ot",
-   "n": 0,
-   "open": 0,
-   "dated": 0,
-   "samples": []
   }
  ],
  "혜민병원": [
@@ -1557,7 +982,8 @@
      null,
      "https://www.e-hyemin.co.kr/html/?pmode=bbsdat&spag=careers&&pseq=2"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "나사렛국제병원": [
@@ -1598,7 +1024,8 @@
      null,
      "https://www.nasaret.co.kr/sub04/sub04-8-read.php?bkey=443661"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "비에이치에스한서병원": [
@@ -1639,26 +1066,8 @@
      null,
      "http://www.hanseohospital.or.kr/board/BoardView.asp?Srno=2262&Page=1&Gubun=4&Key=&KeyWord=&category="
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.hanseohospital.or.kr/board/BoardView.asp?Srno=2303&Page=1&Gubun=4&Key=&KeyWord=&category=",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "2026년 가정의학과 레지던트 상급년차 모집",
-     null,
-     "http://www.hanseohospital.or.kr/board/BoardView.asp?Srno=2283&Page=1&Gubun=4&Key=&KeyWord="
-    ],
-    [
-     "2027년도 신규간호사 모집공고",
-     null,
-     "http://www.hanseohospital.or.kr/board/BoardView.asp?Srno=2307&Page=1&Gubun=4&Key=&KeyWord="
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "동군산병원": [
@@ -1699,33 +1108,19 @@
      "2026-12-31",
      "https://www.donggunsanhosp.co.kr/kor/recruit.cs?act=view&rcrId=167&pageIndex=1&searchCondition=&searchKeyword="
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.donggunsanhosp.co.kr/kor/recruit.cs?act=view&rcrId=164#content",
-   "n": 1,
-   "open": 1,
-   "dated": 1,
-   "samples": [
+   ],
+   "rad": [
     [
-     "지원접수기간 2026-12-01 ~ 2026-12-31 직종명 초음파사, 방사선사",
+     "2026년 동군산병원 영상의학팀 채용공고",
      "2026-12-31",
-     "https://www.donggunsanhosp.co.kr/kor/recruit.cs?act=view&rcrId=164#content"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.donggunsanhosp.co.kr/kor/recruit.cs?act=view&rcrId=117#content",
-   "n": 1,
-   "open": 1,
-   "dated": 1,
-   "samples": [
+     "https://www.donggunsanhosp.co.kr/kor/recruit.cs?act=view&rcrId=164&pageIndex=1&searchCondition=&searchKeyword=",
+     "2026년 동군산병원 영상의학팀 채용공고 2026-12-01 ~ 2026-12-31 초음파사, 방사선사 지원접수"
+    ],
     [
-     "지원접수기간 2026-12-01 ~ 2026-12-31 직종명 방사선사",
+     "2026년 동군산병원 혈관조영팀 채용공고",
      "2026-12-31",
-     "https://www.donggunsanhosp.co.kr/kor/recruit.cs?act=view&rcrId=117#content"
+     "https://www.donggunsanhosp.co.kr/kor/recruit.cs?act=view&rcrId=117&pageIndex=1&searchCondition=&searchKeyword=",
+     "2026년 동군산병원 혈관조영팀 채용공고 2026-12-01 ~ 2026-12-31 방사선사 지원접수"
     ]
    ]
   }
@@ -1768,21 +1163,8 @@
      null,
      "https://believesewoong.co.kr/board/recruit"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://believesewoong.co.kr/healthexamination/employment",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "채용검진(일반,공무원)",
-     null,
-     "https://believesewoong.co.kr/healthexamination/employment"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "성남정병원": [
@@ -1813,7 +1195,8 @@
      null,
      "https://www.chungsh.com/index.php/board/view/job/35/17246/cpage/1"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "김천제일병원": [
@@ -1854,7 +1237,8 @@
      "2025-11-30",
      "https://www.jeilh.com/employ/recruit_notice/view.do?rc_idx=7&v_rc_type=normal&prepage=%2Femploy%2Frecruit_notice%2Flist.do"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "청아병원": [
@@ -1895,7 +1279,8 @@
      null,
      "http://www.camc.co.kr/ca/recruit100/post/10813"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "동신병원": [
@@ -1911,18 +1296,11 @@
      null,
      "https://www.dshospital.co.kr/index.php/board/view/jab/32/6/cpage/1"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "삼육서울병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://symcs.recruiter.co.kr/appsite/company/index",
-   "n": 0,
-   "open": 0,
-   "dated": 0,
-   "samples": []
-  },
   {
    "adapter": "recruiter",
    "url": "https://symcs.recruiter.co.kr/appsite/company/index",
@@ -1935,23 +1313,8 @@
      "2026-12-29",
      "https://symcs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276025"
     ]
-   ]
-  }
- ],
- "동부제일병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://www.dbjeil.co.kr/bbs/board.php?bo_table=5_5",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "채용서류 반환에 대한 고지",
-     null,
-     "http://www.dbjeil.co.kr/bbs/board.php?bo_table=5_5"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "굿모닝병원": [
@@ -1992,7 +1355,8 @@
      null,
      "https://www.goodmhospital.co.kr/board/read.php?M2_IDX=40661&B_IDX=182998"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "안양샘병원": [
@@ -2033,85 +1397,8 @@
      null,
      "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=134"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://anyang.samhospital.com/bbs/board.php?bo_table=recruit",
-   "n": 11,
-   "open": 9,
-   "dated": 0,
-   "samples": [
-    [
-     "[공지] 2027년 신규 간호사 모집 면접전형 결과 안내",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=312"
-    ],
-    [
-     "[공지] 2027년도 신규 간호사 모집 (9/1(화)~9/11(금))",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=297"
-    ],
-    [
-     "안양샘병원 부문별 경력 간호사 모집(병동, 중환자실, SA, 수술실(스크럽))",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=238&bo_table=news&sca2=&co_id="
-    ],
-    [
-     "2026년 신규 간호사 모집 면접전형 결과 안내",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=227"
-    ],
-    [
-     "[마감] 2026년도 신규/경력 간호사 모집 (7/14(월)~7/25(금))",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=214"
-    ],
-    [
-     "2025 안양샘병원 전공의 레지던트 및 인턴 모집",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=168"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://anyang.samhospital.com/bbs/board.php?bo_table=recruit&sop=and&sst=wr_1&sod=desc&sfl=&stx=&sca=&page=1",
-   "n": 11,
-   "open": 9,
-   "dated": 0,
-   "samples": [
-    [
-     "[공지] 2027년 신규 간호사 모집 면접전형 결과 안내",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=312"
-    ],
-    [
-     "[공지] 2027년도 신규 간호사 모집 (9/1(화)~9/11(금))",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=297"
-    ],
-    [
-     "안양샘병원 부문별 경력 간호사 모집(병동, 중환자실, SA, 수술실(스크럽))",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=238&bo_table=news&sca2=&co_id="
-    ],
-    [
-     "2026년 신규 간호사 모집 면접전형 결과 안내",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=227"
-    ],
-    [
-     "[마감] 2026년도 신규/경력 간호사 모집 (7/14(월)~7/25(금))",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=214"
-    ],
-    [
-     "2025 안양샘병원 전공의 레지던트 및 인턴 모집",
-     null,
-     "https://anyang.samhospital.com/bbs/board.php?bo_table=news&wr_id=168"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "상무병원": [
@@ -2132,36 +1419,8 @@
      null,
      "https://www.sangmoohospital.co.kr/bbs/board.php?bo_table=recruit&wr_id=9"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.sangmoohospital.co.kr/bbs/board.php?bo_table=recruit&sop=and&sst=wr_hit&sod=desc&sfl=&stx=&sca=&page=1",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "상무가족이 되실 간호사를 모집 합니다.",
-     null,
-     "https://www.sangmoohospital.co.kr/bbs/board.php?bo_table=recruit&wr_id=10&sst=wr_hit&sod=desc&sop=and&page=1"
-    ],
-    [
-     "채용서류 반환 청구방법",
-     null,
-     "https://www.sangmoohospital.co.kr/bbs/board.php?bo_table=recruit&wr_id=9&sst=wr_hit&sod=desc&sop=and&page=1"
-    ]
-   ]
-  }
- ],
- "인천사랑병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://www.saranghospital.com/story/recruitment/List.jsp",
-   "n": 0,
-   "open": 0,
-   "dated": 0,
-   "samples": []
+   ],
+   "rad": []
   }
  ],
  "순천한국병원": [
@@ -2202,7 +1461,8 @@
      "2026-09-03",
      "http://www.hankook.or.kr/Module/Board/Board.asp?ModuleID=2&PageSize=10&Key=&Keyword=&sCategory=&sIsNotice=&Page=1&Mode=V&IDX=3135982"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "지샘병원": [
@@ -2243,85 +1503,8 @@
      null,
      "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=196"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://gsamhospital.com/bbs/board.php?bo_table=recruit",
-   "n": 13,
-   "open": 5,
-   "dated": 0,
-   "samples": [
-    [
-     "[공지] 2027년 신규 간호사 모집 면접전형 결과 안내",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=378"
-    ],
-    [
-     "[마감] 2027년도 신규 간호사 모집 (9/1(화)~9/11(금))",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=363"
-    ],
-    [
-     "[마감] 2026 지샘병원 전공의(인턴) 모집",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=355"
-    ],
-    [
-     "[마감] 2026년 신규 간호사 2차 모집 면접전형 결과 안내",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=310"
-    ],
-    [
-     "[마감] 2026년 신규 간호사 2차 모집 서류전형 합격자 및 면접전형 일정안내",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=306"
-    ],
-    [
-     "[마감] 2026년도 신규 간호사 2차 모집 (1/2(금)~1/15(목))",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=303"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://gsamhospital.com/bbs/board.php?bo_table=recruit&sop=and&sst=wr_1&sod=desc&sfl=&stx=&sca=&page=1",
-   "n": 13,
-   "open": 5,
-   "dated": 0,
-   "samples": [
-    [
-     "[공지] 2027년 신규 간호사 모집 면접전형 결과 안내",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=378"
-    ],
-    [
-     "[마감] 2027년도 신규 간호사 모집 (9/1(화)~9/11(금))",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=363"
-    ],
-    [
-     "[마감] 2026 지샘병원 전공의(인턴) 모집",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=355"
-    ],
-    [
-     "[마감] 2026년 신규 간호사 2차 모집 면접전형 결과 안내",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=310"
-    ],
-    [
-     "[마감] 2026년 신규 간호사 2차 모집 서류전형 합격자 및 면접전형 일정안내",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=306"
-    ],
-    [
-     "[마감] 2026년도 신규 간호사 2차 모집 (1/2(금)~1/15(목))",
-     null,
-     "https://gsamhospital.com/bbs/board.php?bo_table=news&wr_id=303"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "양산성모병원": [
@@ -2342,40 +1525,8 @@
      null,
      "https://www.yangsansm.com/recruit/36"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.yangsansm.com/recruit/36",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "양산성모병원 심사팀 채용공고",
-     null,
-     "https://www.yangsansm.com/recruit/37"
-    ],
-    [
-     "양산성모병원 감염관리 경력간호사 채용공고",
-     null,
-     "https://www.yangsansm.com/recruit/35"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.yangsansm.com/recruit/38",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "양산성모병원 심사팀 채용공고",
-     null,
-     "https://www.yangsansm.com/recruit/37"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "인화재단 한국병원": [
@@ -2391,102 +1542,18 @@
      null,
      "https://www.hanhsp.co.kr/Sub05/Sub05_12.asp?PageSize=10&Key=&Keyword=&sCategoryName=&sIsNotice=&Page=1&ModuleID=6&Mode=V&Srno=3568"
     ]
+   ],
+   "rad": [
+    [
+     "[모집]심뇌혈관센터 방사선사",
+     null,
+     "https://www.hanhsp.co.kr/Sub05/Sub05_12.asp?PageSize=10&Key=&Keyword=&sCategoryName=&sIsNotice=&Page=1&ModuleID=6&Mode=V&Srno=3568",
+     "[모집]심뇌혈관센터 방사선사 869 관리자 2026-10-12"
+    ]
    ]
   }
  ],
  "에이치플러스양지병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.newyjh.com/hospital/hospital-100200.html",
-   "n": 9,
-   "open": 9,
-   "dated": 0,
-   "samples": [
-    [
-     "[국제행정팀] 의료통역사(몽골어) 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-100200.html"
-    ],
-    [
-     "[약제팀] 약무보조 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-100200.html"
-    ],
-    [
-     "[병동간호팀] 간호조무사 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-100200.html"
-    ],
-    [
-     "[2027년도 신규간호사] 인재모집 (~12/27까지 접수)",
-     null,
-     "https://www.newyjh.com/hospital/hospital-100200.html"
-    ],
-    [
-     "[내시경팀] 간호사 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-100200.html"
-    ],
-    [
-     "[수술간호팀] 마취간호사 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-100200.html"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.newyjh.com/hospital/hospital-060300.html",
-   "n": 9,
-   "open": 8,
-   "dated": 0,
-   "samples": [
-    [
-     "[국제행정팀] 의료통역사(몽골어) 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-060300.html"
-    ],
-    [
-     "[약제팀] 약무보조 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-060300.html"
-    ],
-    [
-     "[병동간호팀] 간호조무사 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-060300.html"
-    ],
-    [
-     "[2027년도 신규간호사] 인재모집 (~12/27까지 접수)",
-     null,
-     "https://www.newyjh.com/hospital/hospital-060300.html"
-    ],
-    [
-     "[내시경팀] 간호사 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-060300.html"
-    ],
-    [
-     "[수술간호팀] 마취간호사 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-060300.html"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.newyjh.com/hospital/hospital-100200_view.html?Idx=25694&Mode=V&Page=&s_Career_chk=1&s_Job=&SchOpt=&SchTxt=",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "[수련교육실] 2027년도 전공의(인턴) 모집",
-     null,
-     "https://www.newyjh.com/hospital/hospital-100200_view.html?Idx=25694&Mode=V&Page=&s_Career_chk=1&s_Job=&SchOpt=&SchTxt="
-    ]
-   ]
-  },
   {
    "adapter": "ninehire",
    "url": "https://fjvrbitf.ninehire.site/job_posting/Wtj0I5GD",
@@ -2523,6 +1590,14 @@
      "수술간호팀 SA간호사 모집",
      "2099-12-31",
      "https://fjvrbitf.ninehire.site/job_posting/LtTS2cnd"
+    ]
+   ],
+   "rad": [
+    [
+     "영상의학팀 방사선사 모집",
+     "2099-12-31",
+     "https://fjvrbitf.ninehire.site/job_posting/Lteaju1L",
+     "방사선사  정규직 "
     ]
    ]
   }
@@ -2565,55 +1640,8 @@
      null,
      "https://www.cjhana.co.kr/board/board_view.php?view_id=5&board_name=recruit&page=1"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.cjhana.co.kr/board/board_view.php?view_id=14&board_name=recruit&page=",
-   "n": 3,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "2027 신규간호사 모집-모집마감 관리자 2026-09-10 조회 4,548",
-     null,
-     "https://www.cjhana.co.kr/board/board_view.php?view_id=14&board_name=recruit&page="
-    ],
-    [
-     "2026 경력간호사 모집",
-     null,
-     "https://www.cjhana.co.kr/board/board_view.php?board_name=recruit&view_id=17&page=1"
-    ],
-    [
-     "하나병원 보험심사팀 채용공고",
-     null,
-     "https://www.cjhana.co.kr/board/board_view.php?board_name=recruit&view_id=12&page=1"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.cjhana.co.kr/board/board_view.php?view_id=12&board_name=recruit&page=",
-   "n": 3,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "하나병원 보험심사팀 채용공고 관리자 2026-02-25 조회 4,491",
-     null,
-     "https://www.cjhana.co.kr/board/board_view.php?view_id=12&board_name=recruit&page="
-    ],
-    [
-     "2027 신규간호사 모집-모집마감",
-     null,
-     "https://www.cjhana.co.kr/board/board_view.php?board_name=recruit&view_id=14&page=1"
-    ],
-    [
-     "2026 신규간호사 모집-모집마감",
-     null,
-     "https://www.cjhana.co.kr/board/board_view.php?board_name=recruit&view_id=8&page=1"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "여수전남병원": [
@@ -2639,31 +1667,8 @@
      "2025-09-07",
      "https://www.yscnhosp.com/ych_recruit/4"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.yscnhosp.com/ych_recruit?bo_table=ych_recruit&sop=and&sst=wr_datetime&sod=desc&sfl=&stx=&sca=&page=1",
-   "n": 3,
-   "open": 0,
-   "dated": 3,
-   "samples": [
-    [
-     "마감 특수검진센터 행정업무 직원 공고",
-     "2025-10-27",
-     "https://www.yscnhosp.com/ych_recruit/6?sst=wr_datetime&sod=desc&sop=and&page=1"
-    ],
-    [
-     "마감 보건관리대행인력 채용",
-     "2025-10-02",
-     "https://www.yscnhosp.com/ych_recruit/5?sst=wr_datetime&sod=desc&sop=and&page=1"
-    ],
-    [
-     "마감 방사선사(남,여) 채용 공고",
-     "2025-09-07",
-     "https://www.yscnhosp.com/ych_recruit/4?sst=wr_datetime&sod=desc&sop=and&page=1"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "경찰병원": [
@@ -2704,40 +1709,8 @@
      null,
      "https://www.nph.go.kr/nph/bbs/B0000018/view.do?nttId=24108&searchCnd=&searchWrd=&gubun=&delcode=0&useAt=&replyAt=&menuNo=200110&sdate=&edate=&viewType=&type=&si"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.nph.go.kr/nph/bbs/B0000018/view.do?nttId=24141&searchCnd=&searchWrd=&gubun=&delcode=0&useAt=&replyAt=&menuNo=200110&sdate=&edate=&viewType=&type=&siteId=&option1=&option5=&pageIndex=1",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "2026년 제5회 경력경쟁채용 최종합격자 발표 및 임용등록 안내 공고 1부.hwp",
-     null,
-     "https://www.nph.go.kr/nph/cmm/fms/FileDown.do?atchFileId=412e6aee4c544a57ae8e32e145742c88305f7385a136fd8b49207016f61c6b0a&fileSn=1&bbsId="
-    ],
-    [
-     "2026년 제5회 경력경쟁채용 최종합격자 발표 및 임용등록 안내 공고 1부.pdf",
-     null,
-     "https://www.nph.go.kr/nph/cmm/fms/FileDown.do?atchFileId=412e6aee4c544a57ae8e32e145742c88305f7385a136fd8b49207016f61c6b0a&fileSn=2&bbsId="
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.nph.go.kr/nph/bbs/B0000018/view.do?nttId=24143&searchCnd=&searchWrd=&gubun=&delcode=0&useAt=&replyAt=&menuNo=200110&sdate=&edate=&viewType=&type=&siteId=&option1=&option5=&pageIndex=1",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "2026년 제9회 경찰병원 주무관 채용 서류전형 합격자 및 면접시험 일정 공고 1부.hwp",
-     null,
-     "https://www.nph.go.kr/nph/cmm/fms/FileDown.do?atchFileId=412e6aee4c544a57ae8e32e145742c8809540c4456d011a55fc899c43ebdfe92&fileSn=1&bbsId="
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "대구가톨릭대학교 칠곡가톨릭병원": [
@@ -2778,7 +1751,8 @@
      null,
      "http://www.tcmcch.co.kr/content/04client/02_01.php"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "목포기독병원": [
@@ -2819,49 +1793,36 @@
      "2026-12-31",
      "https://www.mch.co.kr/bbs/board.php?bo_table=employ_notice&wr_id=457"
     ]
+   ],
+   "rad": [
+    [
+     "당직전담 방사선사 (나이 무관) 모집 공고",
+     "2026-12-31",
+     "https://www.mch.co.kr/bbs/board.php?bo_table=employ_notice&wr_id=458",
+     "344 2026-12-01 ~ 2026-12-31 당직전담 방사선사 (나이 무관) 모집 공고 225 접수중"
+    ],
+    [
+     "방사선사 모집 공고",
+     "2026-12-31",
+     "https://www.mch.co.kr/bbs/board.php?bo_table=employ_notice&wr_id=457",
+     "343 2026-12-01 ~ 2026-12-31 방사선사 모집 공고 263 접수중"
+    ],
+    [
+     "방사선사 모집 공고 시행 : 2026-12-01 마감 : 2026-12-31 D-6 자세히보기",
+     "2026-12-31",
+     "https://www.mch.co.kr/bbs/board.php?bo_table=employ_notice",
+     "방사선사 모집 공고 시행 : 2026-12-01 마감 : 2026-12-31 D-6 자세히보기"
+    ],
+    [
+     "당직전담 방사선사 (나이 무관) 모집 공고 시행 : 2026-12-01 마감 : 2026-12-31 D-6 자세히보기",
+     "2026-12-31",
+     "https://www.mch.co.kr/bbs/board.php?bo_table=employ_notice",
+     "당직전담 방사선사 (나이 무관) 모집 공고 시행 : 2026-12-01 마감 : 2026-12-31 D-6 자세히보기"
+    ]
    ]
   }
  ],
  "대구의료원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.daegumc.co.kr/main/contents.do?idx=5882",
-   "n": 10,
-   "open": 10,
-   "dated": 1,
-   "samples": [
-    [
-     "경북대학교병원 2026년 대구의료원 파견의사(진료교수) 상시 초빙 공고",
-     "2099-12-31",
-     "https://www.daegumc.co.kr/main/contents.do?proc_type=view&a_num=65192217&b_num=12541&prepage=%2Fmain%2Fcontents.do%3Fidx%3D5882"
-    ],
-    [
-     "대구의료원 신규직원 채용 최종 합격자 발표(약사,임상병리사(육아휴직대체))",
-     null,
-     "https://www.daegumc.co.kr/main/contents.do?proc_type=view&a_num=65192217&b_num=12910&prepage=%2Fmain%2Fcontents.do%3Fidx%3D5882"
-    ],
-    [
-     "대구의료원 제1차 2027년도 간호사 정규 모집 채용 최종 합격자 발표",
-     null,
-     "https://www.daegumc.co.kr/main/contents.do?proc_type=view&a_num=65192217&b_num=12909&prepage=%2Fmain%2Fcontents.do%3Fidx%3D5882"
-    ],
-    [
-     "대구의료원 신규직원 채용 서류심사 합격자발표(간호사,약사,임상병리사(육아휴직대체))",
-     null,
-     "https://www.daegumc.co.kr/main/contents.do?proc_type=view&a_num=65192217&b_num=12901&prepage=%2Fmain%2Fcontents.do%3Fidx%3D5882"
-    ],
-    [
-     "대구의료원 전문의(계약형 지역필수의사제) 공개 초빙 공고(내과,외과,응급의학과)",
-     null,
-     "https://www.daegumc.co.kr/main/contents.do?proc_type=view&a_num=65192217&b_num=12870&prepage=%2Fmain%2Fcontents.do%3Fidx%3D5882"
-    ],
-    [
-     "대구의료원 신규직원 채용공고(약사,임상병리사-육아휴직대체)",
-     null,
-     "https://www.daegumc.co.kr/main/contents.do?proc_type=view&a_num=65192217&b_num=12869&prepage=%2Fmain%2Fcontents.do%3Fidx%3D5882"
-    ]
-   ]
-  },
   {
    "adapter": "generic_html",
    "url": "https://recruit.daegumc.co.kr/employ/",
@@ -2899,7 +1860,8 @@
      null,
      "https://daegumc.co.kr/main/contents.do?idx=5833"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "정읍한국병원": [
@@ -2940,85 +1902,8 @@
      null,
      "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=338"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.jehk.kr/community_05.html?query=view&page=1&bid=797&table=LimBo&botype=LIS_B01_04&page_num=10",
-   "n": 7,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "2026년 정읍한국병원 신규 및 경력직 간호사 채용",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=796"
-    ],
-    [
-     "2026년 부서별신규직원모집",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=797"
-    ],
-    [
-     "[마감]2025년 부서별신규직원모집",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=773"
-    ],
-    [
-     "[마감]2025년 정읍한국병원 신규 및 경력 간호사 채용",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=758"
-    ],
-    [
-     "[마감]2024년 정읍한국병원 신규 간호사 채용",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=685"
-    ],
-    [
-     "[마감]정읍한국병원 부서별 직원 신규 모집",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=338"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.jehk.kr/community_05.html?query=view&page=1&bid=796&table=LimBo&botype=LIS_B01_04&page_num=10",
-   "n": 7,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "2026년 부서별신규직원모집",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=797"
-    ],
-    [
-     "[마감]2025년 부서별신규직원모집",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=773"
-    ],
-    [
-     "2026년 정읍한국병원 신규 및 경력직 간호사 채용",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=796"
-    ],
-    [
-     "[마감]2025년 정읍한국병원 신규 및 경력 간호사 채용",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=758"
-    ],
-    [
-     "[마감]2024년 정읍한국병원 신규 간호사 채용",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=685"
-    ],
-    [
-     "[마감]정읍한국병원 부서별 직원 신규 모집",
-     null,
-     "https://www.jehk.kr/community_05.html?query=view&page=1&table=LimBo&botype=LIS_B01_04&page_num=10&bid=338"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "근로복지공단 대구병원": [
@@ -3059,7 +1944,8 @@
      null,
      "https://www.comwel.or.kr/daegu/info/rcrt.jsp?mode=view&article_no=2267980&board_wrapper=%2Fdaegu%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=164"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "영도병원": [
@@ -3100,85 +1986,8 @@
      null,
      "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=51&listcnt=10"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&sop=and&sst=wr_datetime&sod=desc&sfl=&stx=&page=1",
-   "n": 11,
-   "open": 11,
-   "dated": 0,
-   "samples": [
-    [
-     "[영도병원] 2027년 인턴 모집",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=55&sst=wr_datetime&sod=desc&sop=and&page=1&listcnt=10"
-    ],
-    [
-     "채용절차법에 관한 사항 안내",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=43&sst=wr_datetime&sod=desc&sop=and&page=1&listcnt=10"
-    ],
-    [
-     "경력직 간호사 모집",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=54&sst=wr_datetime&sod=desc&sop=and&page=1&listcnt=10"
-    ],
-    [
-     "[영도병원]2027 영도병원 간호사 모집 안내",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=53&sst=wr_datetime&sod=desc&sop=and&page=1&listcnt=10"
-    ],
-    [
-     "[영도병원] 2026년 상반기 전공의 모집",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=52&sst=wr_datetime&sod=desc&sop=and&page=1&listcnt=10"
-    ],
-    [
-     "[영도병원]2026 영도병원 간호사 모집 안내",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=51&sst=wr_datetime&sod=desc&sop=and&page=1&listcnt=10"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&page=",
-   "n": 11,
-   "open": 11,
-   "dated": 0,
-   "samples": [
-    [
-     "[영도병원] 2027년 인턴 모집",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=55&listcnt=10"
-    ],
-    [
-     "채용절차법에 관한 사항 안내",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=43&listcnt=10"
-    ],
-    [
-     "경력직 간호사 모집",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=54&listcnt=10"
-    ],
-    [
-     "[영도병원]2027 영도병원 간호사 모집 안내",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=53&listcnt=10"
-    ],
-    [
-     "[영도병원] 2026년 상반기 전공의 모집",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=52&listcnt=10"
-    ],
-    [
-     "[영도병원]2026 영도병원 간호사 모집 안내",
-     null,
-     "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit&wr_id=51&listcnt=10"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "제일병원": [
@@ -3219,21 +2028,8 @@
      null,
      "https://chinjujeil.co.kr/information/recurit/?pg=1&no=2652"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://chinjujeil.co.kr/information/recurit/?pg=1&no=2399",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "채용서류 반환청구서.hwp",
-     null,
-     "https://chinjujeil.co.kr/iez14/lib/ez_downloader.php?seq=7270&seqk=9fd36cede0fd9ca17a909d25482a972f"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "근로복지공단 정선병원": [
@@ -3274,48 +2070,8 @@
      null,
      "https://www.comwel.or.kr/jeongseon/info/rcrt.jsp?mode=view&article_no=2264265&board_wrapper=%2Fjeongseon%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=58"
     ]
-   ]
-  }
- ],
- "광주씨티병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://www.ct119.co.kr/index.php?cate=004004",
-   "n": 6,
-   "open": 6,
-   "dated": 0,
-   "samples": [
-    [
-     "2023년도 간호사 모집",
-     null,
-     "http://www.ct119.co.kr/index.php?cate=004004¤tPage=1&type=view&num=3203"
-    ],
-    [
-     "2022년도 간호사 모집",
-     null,
-     "http://www.ct119.co.kr/index.php?cate=004004¤tPage=1&type=view&num=3186"
-    ],
-    [
-     "2021년도 간호사 모집",
-     null,
-     "http://www.ct119.co.kr/index.php?cate=004004¤tPage=1&type=view&num=3175"
-    ],
-    [
-     "2020년 신규 간호사 모집안내",
-     null,
-     "http://www.ct119.co.kr/index.php?cate=004004¤tPage=1&type=view&num=3156"
-    ],
-    [
-     "[물리치료사 충원 공고]",
-     null,
-     "http://www.ct119.co.kr/index.php?cate=004004¤tPage=1&type=view&num=3145"
-    ],
-    [
-     "2017년 신규 간호사 모집",
-     null,
-     "http://www.ct119.co.kr/index.php?cate=004004¤tPage=1&type=view&num=3018"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "강원특별자치도속초의료원": [
@@ -3356,7 +2112,8 @@
      "2026-12-31",
      "https://www.sokchomc.co.kr/board/bbs/board.php?bo_table=bo_03&wr_id=1300"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "대림성모병원": [
@@ -3397,85 +2154,8 @@
      null,
      "https://www.drh.co.kr/ko/board/careers/37370?page=1"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.drh.co.kr/ko/board/careers/37370?page=1",
-   "n": 8,
-   "open": 0,
-   "dated": 0,
-   "samples": [
-    [
-     "간호부] 2024 신규 및 경력 간호사 초빙 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37375?page=1"
-    ],
-    [
-     "간호부] 2022 신규 및 경력 간호사 초빙 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37374?page=1"
-    ],
-    [
-     "간호부] 2021 신규 및 경력 간호사 초빙 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37373?page=1"
-    ],
-    [
-     "대림성모병원 2020 신규 및 경력 간호사 모집 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37372?page=1"
-    ],
-    [
-     "2020 신규 및 경력간호사 모집 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37371?page=1"
-    ],
-    [
-     "간호사 및 간호조무사 채용 (내시경실, 수술실, 응급실) - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37370?page=1"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.drh.co.kr/ko/board/careers/37369?page=1",
-   "n": 8,
-   "open": 0,
-   "dated": 0,
-   "samples": [
-    [
-     "간호부] 2024 신규 및 경력 간호사 초빙 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37375?page=1"
-    ],
-    [
-     "간호부] 2022 신규 및 경력 간호사 초빙 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37374?page=1"
-    ],
-    [
-     "간호부] 2021 신규 및 경력 간호사 초빙 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37373?page=1"
-    ],
-    [
-     "대림성모병원 2020 신규 및 경력 간호사 모집 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37372?page=1"
-    ],
-    [
-     "2020 신규 및 경력간호사 모집 공고 - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37371?page=1"
-    ],
-    [
-     "간호사 및 간호조무사 채용 (내시경실, 수술실, 응급실) - 마감",
-     null,
-     "https://www.drh.co.kr/ko/board/careers/37370?page=1"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "오산한국병원": [
@@ -3501,7 +2181,8 @@
      null,
      "http://www.oshankook.net/bbs/board.php?bo_table=sub08_01&wr_id=9"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "한도병원": [
@@ -3542,62 +2223,8 @@
      null,
      "https://www.handoh.com/sub_board/recruit.php?mode=view&number=2612&page=1&b_name=recruit"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.handoh.com/sub_hospital/news_recruit.php",
-   "n": 9,
-   "open": 9,
-   "dated": 0,
-   "samples": [
-    [
-     "2027년 한도병원 상반기 인턴 모집",
-     null,
-     "https://www.handoh.com/sub_hospital/news_recruit.php?mode=view&number=3038&page=1&b_name=recruit"
-    ],
-    [
-     "2027년 신규간호사 채용공고",
-     null,
-     "https://www.handoh.com/sub_hospital/news_recruit.php?mode=view&number=2982&page=1&b_name=recruit"
-    ],
-    [
-     "2026년 기졸업자 신규간호사 채용공고 1. 모집분야 및 지원자격 (1) 모집인원: OOO (2) 지원자격: 2026년 간호학과 졸업자, 간호사 면허증 소지자2.",
-     null,
-     "https://www.handoh.com/sub_hospital/news_recruit.php?mode=view&number=2897&page=1&b_name=recruit"
-    ],
-    [
-     "2026년 기간제근로자 채용공고",
-     null,
-     "https://www.handoh.com/sub_hospital/news_recruit.php?mode=view&number=2876&page=1&b_name=recruit"
-    ],
-    [
-     "2026년 상반기 간호사 채용공고 1. 모집분야 및 지원자격 (1) 모집인원: OOO (2) 지원자격: 2026년 간호학과 졸업예정자, 간호사 면허증 소지자2. ",
-     null,
-     "https://www.handoh.com/sub_hospital/news_recruit.php?mode=view&number=2674&page=1&b_name=recruit"
-    ],
-    [
-     "2025년 상반기 간호사 공개채용 1. 모집분야 및 지원자격 (1) 모집인원: 00 (2) 지원자격: 간호사 면허증 소지자 2. 제출서류 (1) 이력서 (2) 성",
-     null,
-     "https://www.handoh.com/sub_hospital/news_recruit.php?mode=view&number=2612&page=1&b_name=recruit"
-    ]
-   ]
-  }
- ],
- "광주일곡병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://www.ilgok.co.kr/Module/Board/Board.asp?ModuleID=2",
-   "n": 1,
-   "open": 0,
-   "dated": 1,
-   "samples": [
-    [
-     "2027년 간호사 모집 안내",
-     "2022-10-06",
-     "http://www.ilgok.co.kr/Module/Board/Board.asp?ModuleID=2&PageSize=10&Key=&Keyword=&sCategory=&sIsNotice=&Page=1&Mode=V&IDX=19363"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "대전보훈병원": [
@@ -3633,51 +2260,8 @@
      null,
      "https://www.bohun.or.kr/daejeon/na/ntt/selectNttList.do?mi=33414&bbsId=1158"
     ]
-   ]
-  }
- ],
- "메트로병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://www.metrohospital.co.kr/bbs_list.php?menu_number=505&tb=board_goods_introduce",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "모집공고&지원",
-     null,
-     "http://www.metrohospital.co.kr/bbs_list.php?menu_number=527&tb=board_recruitment"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.metrohospital.co.kr/bbs_list.php?menu_number=527&tb=board_recruitment",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "모집공고&지원",
-     null,
-     "http://www.metrohospital.co.kr/bbs_list.php?menu_number=527&tb=board_recruitment"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.metrohospital.co.kr/bbs_detail.php?bbs_num=72&tb=board_goods_introduce&id=&pg=1&menu_number=505&number=",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "모집공고&지원",
-     null,
-     "http://www.metrohospital.co.kr/bbs_list.php?menu_number=527&tb=board_recruitment"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "대전한국병원": [
@@ -3708,7 +2292,8 @@
      null,
      "https://www.djh.kr/community/recruit/view/21886"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "구미강동병원": [
@@ -3739,58 +2324,13 @@
      null,
      "http://www.gumigd.co.kr/about/jobnotice_announcement.html"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.gumigd.co.kr/about/jobinfo_faq.html",
-   "n": 5,
-   "open": 5,
-   "dated": 0,
-   "samples": [
+   ],
+   "rad": [
     [
-     "현재 채용 중인 부문은 없지만, 미리 입사지원을 하고 싶습니다.",
-     null,
-     "http://www.gumigd.co.kr/about/jobinfo_faq.html?ArticleId=9&PageNum=1"
-    ],
-    [
-     "채용 시기는 언제이며, 어떻게 알 수 있나요?",
-     null,
-     "http://www.gumigd.co.kr/about/jobinfo_faq.html?ArticleId=8&PageNum=1"
-    ],
-    [
-     "여러 개의 채용이 진행되는 경우, 중복지원이 가능한지요?",
-     null,
-     "http://www.gumigd.co.kr/about/jobinfo_faq.html?ArticleId=7&PageNum=1"
-    ],
-    [
-     "채용안내│공고",
-     null,
-     "http://www.gumigd.co.kr/about/jobnotice_announcement.html"
-    ],
-    [
-     "채용안내ㅣ공고",
-     null,
-     "http://www.gumigd.co.kr/about/jobnotice_announcement.html"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.gumigd.co.kr/about/jobinfo_procedure.html",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "채용안내│공고",
-     null,
-     "http://www.gumigd.co.kr/about/jobnotice_announcement.html"
-    ],
-    [
-     "채용안내ㅣ공고",
-     null,
-     "http://www.gumigd.co.kr/about/jobnotice_announcement.html"
+     "1 의료기사 방사선사 모집 [영상의학팀] 2026-10-08 ~ 채용시 까지 - 접수중",
+     "2099-12-31",
+     "http://www.gumigd.co.kr/about/jobnotice_announcement.html",
+     "1 의료기사 방사선사 모집 [영상의학팀] 2026-10-08 ~ 채용시 까지 - 접수중"
     ]
    ]
   }
@@ -3833,17 +2373,8 @@
      null,
      "https://www.cheomdanhosp.co.kr/bbs/board.php?bo_table=505010&wr_id=232"
     ]
-   ]
-  }
- ],
- "대청병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.dchp.or.kr/board/recruit/",
-   "n": 0,
-   "open": 0,
-   "dated": 0,
-   "samples": []
+   ],
+   "rad": []
   }
  ],
  "청주성모병원": [
@@ -3869,26 +2400,8 @@
      null,
      "https://www.ccmc.or.kr/down/[별지 제3호서식] 채용서류 반환청구서.hwp"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.ccmc.or.kr/bbs/board.php?bo_table=commu_02&sca=%EA%B0%84%ED%98%B8%EB%B6%80+%EC%B1%84%EC%9A%A9",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "간호부 채용",
-     null,
-     "https://www.ccmc.or.kr/bbs/board.php?bo_table=commu_02&sca=%EA%B0%84%ED%98%B8%EB%B6%80+%EC%B1%84%EC%9A%A9"
-    ],
-    [
-     "채용서류 반환청구서",
-     null,
-     "https://www.ccmc.or.kr/down/[별지 제3호서식] 채용서류 반환청구서.hwp"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "신천연합병원": [
@@ -3919,29 +2432,13 @@
      "2099-12-31",
      "https://suh.or.kr/service_03.html?query=view&page=1&table=LimBo&botype=LIS_B02_03&page_num=10&bid=2610"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://suh.or.kr/main.html",
-   "n": 3,
-   "open": 3,
-   "dated": 0,
-   "samples": [
+   ],
+   "rad": [
     [
-     "<정규직> 신천연합병원 진료협력센터 간호사 구인 2026-12-24 ◎​ 모집분야 : 신천연합병원 진료협력센터 간호사◎​ 지원자격 : 간호사 면허증 소지자◎​ 담",
-     null,
-     "https://suh.or.kr/service_03.html?query=view&botype=LIS_B02_03&bid=2676"
-    ],
-    [
-     "<정규직> 2027년 신천연합병원 신규/간호사 채용공고 2026-12-23 *복리후생- 본인 및 가족 의료비 감면- 장기근속자 포상- 경조휴가, 경조비 지급- 숙",
-     null,
-     "https://suh.or.kr/service_03.html?query=view&botype=LIS_B02_03&bid=2675"
-    ],
-    [
-     "<정규직> 신천연합병원 방사선사 직원 구인 2026-12-17 ◎​ 모집분야 : 신천연합병원 영상의학과 방사선사◎​ 지원자격 : 방사선사 면허증 소지자◎​ 담당업",
-     null,
-     "https://suh.or.kr/service_03.html?query=view&botype=LIS_B02_03&bid=2665"
+     "<정규직> 신천연합병원 방사선사 직원 구인",
+     "2099-12-31",
+     "https://suh.or.kr/service_03.html?query=view&page=1&table=LimBo&botype=LIS_B02_03&page_num=10&bid=2665",
+     "122 <정규직> 신천연합병원 방사선사 직원 구인 2026.12.17~채용 시 까지 방사선사 지원접수"
     ]
    ]
   }
@@ -3984,7 +2481,8 @@
      null,
      "https://www.comwel.or.kr/suncheon/info/rcrt.jsp?mode=view&article_no=2267847&board_wrapper=%2Fsuncheon%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=128"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "거붕 백병원": [
@@ -4025,80 +2523,8 @@
      "2025-04-30",
      "http://gbh.or.kr/info/info04.html?jb_code=50&jb_idx=1479&search_key=&search_keyword=&page=&dep1=&dep2="
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://gbh.or.kr/info/info04.html?jb_code=50&jb_idx=1640&search_key=&search_keyword=&page=&dep1=&dep2=",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "다음 게시물영상의학팀 방사선사",
-     null,
-     "http://gbh.or.kr/info/info04.html?jb_code=50&jb_idx=1669&jb_group=127&jb_step=0&jb_depth=1270&search_key[jb_name]=&search_key[jb_title]=&search_key[jb_content]="
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://gbh.or.kr/info/info04.html?jb_code=50&jb_idx=1591&search_key=&search_keyword=&page=&dep1=&dep2=",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "이전 게시물병동 3교대 간호사 모집 안내",
-     null,
-     "http://gbh.or.kr/info/info04.html?jb_code=50&jb_idx=1542&jb_group=123&jb_step=0&jb_depth=1230&search_key[jb_name]=&search_key[jb_title]=&search_key[jb_content]="
-    ],
-    [
-     "다음 게시물건강증진팀 간호사&임상병리사(주40 시간)모집 안내",
-     null,
-     "http://gbh.or.kr/info/info04.html?jb_code=50&jb_idx=1640&jb_group=123&jb_step=0&jb_depth=1230&search_key[jb_name]=&search_key[jb_title]=&search_key[jb_content]="
-    ]
-   ]
-  }
- ],
- "더필종합병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://thephilmc.co.kr/sub5-3/?vid=2",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "간호부채용정보 더필병원 조회수2643 2025-05-07 15:19",
-     null,
-     "https://thephilmc.co.kr/sub5-3/?vid=2"
-    ],
-    [
-     "진료부채용정보",
-     null,
-     "https://thephilmc.co.kr/sub5-3/?vid=1"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://thephilmc.co.kr/sub5-3/?vid=1",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "진료부채용정보 더필병원 조회수1475 2025-05-07 15:18",
-     null,
-     "https://thephilmc.co.kr/sub5-3/?vid=1"
-    ],
-    [
-     "간호부채용정보",
-     null,
-     "https://thephilmc.co.kr/sub5-3/?vid=2"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "근로복지공단 창원병원": [
@@ -4139,37 +2565,8 @@
      null,
      "https://www.comwel.or.kr/changwon/info/rcrt.jsp?mode=view&article_no=2268179&board_wrapper=%2Fchangwon%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=152"
     ]
-   ]
-  }
- ],
- "동국대학교의과대학경주병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://gj.dumc.or.kr/main/contents.do?proc_type=view&a_num=44801314&b_num=4773&prepage=%2Fmain%2Fcontents.do%3Fa_num%3D44801314",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "채용정보 귀중한 인재를 모집하고 있습니다.",
-     null,
-     "https://gj.dumc.or.kr/main/contents.do?a_num=44801314"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://gj.dumc.or.kr/main/contents.do?proc_type=view&a_num=44801314&b_num=4772&prepage=%2Fmain%2Fcontents.do%3Fa_num%3D44801314",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "채용정보 귀중한 인재를 모집하고 있습니다.",
-     null,
-     "https://gj.dumc.or.kr/main/contents.do?a_num=44801314"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "광혜병원": [
@@ -4210,7 +2607,8 @@
      null,
      "https://www.gwanghyehospital.com:443/bbs/board.php?bo_table=K050500&wr_id=4"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "충청남도 공주의료원": [
@@ -4251,7 +2649,8 @@
      null,
      "https://gjmc.or.kr/board/view/kwzey/8849"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "동수원병원": [
@@ -4263,17 +2662,17 @@
    "dated": 0,
    "samples": [
     [
-     "번호 공지 제목 [진행] 동수원병원 보험심사실 직원(계약직) 모집 작성자 동수원병원 작성일 2026.12.24 조회수 58",
+     "번호 공지 제목 [진행] 동수원병원 보험심사실 직원(계약직) 모집 작성자 동수원병원 작성일 2026.12.24 조회수 59",
      null,
      "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&idx=152309&page=&code=recruit_board"
     ],
     [
-     "번호 공지 제목 [진행] 동수원병원 원무부 직원(계약직) 모집 작성자 동수원병원 작성일 2026.12.24 조회수 59",
+     "번호 공지 제목 [진행] 동수원병원 원무부 직원(계약직) 모집 작성자 동수원병원 작성일 2026.12.24 조회수 60",
      null,
      "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&idx=152308&page=&code=recruit_board"
     ],
     [
-     "번호 공지 제목 [진행] 동수원병원 2027 신규간호사 모집 작성자 동수원병원 작성일 2026.12.23 조회수 760",
+     "번호 공지 제목 [진행] 동수원병원 2027 신규간호사 모집 작성자 동수원병원 작성일 2026.12.23 조회수 763",
      null,
      "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&idx=151624&page=&code=recruit_board"
     ],
@@ -4292,40 +2691,8 @@
      null,
      "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&idx=144955&page=1&code=recruit_board"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&idx=152308&page=&code=recruit_board",
-   "n": 2,
-   "open": 2,
-   "dated": 0,
-   "samples": [
-    [
-     "[진행] 동수원병원 보험심사실 직원(계약직) 모집",
-     null,
-     "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&code=recruit_board&idx=152309&category="
-    ],
-    [
-     "[진행] 동수원병원 2027 신규간호사 모집",
-     null,
-     "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&code=recruit_board&idx=151624&category="
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&idx=152309&page=&code=recruit_board",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "[진행] 동수원병원 원무부 직원(계약직) 모집",
-     null,
-     "https://www.dswhosp.co.kr/support/recruit.php?ptype=view&code=recruit_board&idx=152308&category="
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "근로복지공단 태백병원": [
@@ -4366,7 +2733,8 @@
      null,
      "https://www.comwel.or.kr/taebaek/info/rcrt.jsp?mode=view&article_no=2268253&board_wrapper=%2Ftaebaek%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=188"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "동래봉생병원": [
@@ -4407,36 +2775,8 @@
      "2099-12-31",
      "http://www.drbs.or.kr/page/board/board.php?tno=1415&bbs=see&data=cGFnZWNudD0wJmlkeD0yMDQ0JmxldHRlcl9ubz00MyZvZmZzZXQ9MCZzZWFyY2g9JnNlYXJjaHN0cmluZz0mQm9hcmRrZXk"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.drbs.or.kr/page/main/",
-   "n": 4,
-   "open": 0,
-   "dated": 0,
-   "samples": [
-    [
-     "마감 2027년도 동래봉생병원 신규간호사 모집 공고 2026.10.06",
-     null,
-     "http://www.drbs.or.kr/page/board/board.php?tno=1415&bbs=see&data=cGFnZWNudD0wJmlkeD0yNzg1JmxldHRlcl9ubz0mb2Zmc2V0PTAmc2VhcmNoPSZzZWFyY2hzdHJpbmc9JkJvYXJka2V5PTE"
-    ],
-    [
-     "마감 동래봉생병원 재활치료팀 물리치료사 모집 공고 2026.03.25",
-     null,
-     "http://www.drbs.or.kr/page/board/board.php?tno=1415&bbs=see&data=cGFnZWNudD0wJmlkeD0yNTk4JmxldHRlcl9ubz0mb2Zmc2V0PTAmc2VhcmNoPSZzZWFyY2hzdHJpbmc9JkJvYXJka2V5PTE"
-    ],
-    [
-     "마감 동래봉생병원 재활치료팀 물리치료사 모집 공고 2026.02.10",
-     null,
-     "http://www.drbs.or.kr/page/board/board.php?tno=1415&bbs=see&data=cGFnZWNudD0wJmlkeD0yNTczJmxldHRlcl9ubz0mb2Zmc2V0PTAmc2VhcmNoPSZzZWFyY2hzdHJpbmc9JkJvYXJka2V5PTE"
-    ],
-    [
-     "마감 2026년도 동래봉생병원 신규간호사 모집 공고 2025.09.26",
-     null,
-     "http://www.drbs.or.kr/page/board/board.php?tno=1415&bbs=see&data=cGFnZWNudD0wJmlkeD0yNTAzJmxldHRlcl9ubz0mb2Zmc2V0PTAmc2VhcmNoPSZzZWFyY2hzdHJpbmc9JkJvYXJka2V5PTE"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "충청남도 서산의료원": [
@@ -4477,85 +2817,8 @@
      null,
      "https://seosanmc.or.kr/board/view/recruit_doc/8274"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.seosanmc.or.kr/board/recruit",
-   "n": 17,
-   "open": 17,
-   "dated": 0,
-   "samples": [
-    [
-     "신규직원(계약직 업무보조-장애인 제한경쟁) 채용 공고",
-     null,
-     "http://www.seosanmc.or.kr/board/view/recruit/8460"
-    ],
-    [
-     "신규직원(정규직 조리원) 채용 공고",
-     null,
-     "http://www.seosanmc.or.kr/board/view/recruit/8459"
-    ],
-    [
-     "신규직원(계약직 사례관리사-응급실 기반 자살시도자 사후관리) 채용 공고",
-     null,
-     "http://www.seosanmc.or.kr/board/view/recruit/8458"
-    ],
-    [
-     "신규직원(계약직 간호사-근로시간면제자대체) 채용공고",
-     null,
-     "http://www.seosanmc.or.kr/board/view/recruit/8457"
-    ],
-    [
-     "신규직원(계약직 간호사-육아휴직대) 채용 공고",
-     null,
-     "http://www.seosanmc.or.kr/board/view/recruit/8456"
-    ],
-    [
-     "신규직원(계약직 간호사-의료취약지 원격협진) 채용 공고",
-     null,
-     "http://www.seosanmc.or.kr/board/view/recruit/8455"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://seosanmc.or.kr/board/recruit",
-   "n": 17,
-   "open": 17,
-   "dated": 0,
-   "samples": [
-    [
-     "신규직원(계약직 업무보조-장애인 제한경쟁) 채용 공고",
-     null,
-     "https://seosanmc.or.kr/board/view/recruit/8460"
-    ],
-    [
-     "신규직원(정규직 조리원) 채용 공고",
-     null,
-     "https://seosanmc.or.kr/board/view/recruit/8459"
-    ],
-    [
-     "신규직원(계약직 사례관리사-응급실 기반 자살시도자 사후관리) 채용 공고",
-     null,
-     "https://seosanmc.or.kr/board/view/recruit/8458"
-    ],
-    [
-     "신규직원(계약직 간호사-근로시간면제자대체) 채용공고",
-     null,
-     "https://seosanmc.or.kr/board/view/recruit/8457"
-    ],
-    [
-     "신규직원(계약직 간호사-육아휴직대) 채용 공고",
-     null,
-     "https://seosanmc.or.kr/board/view/recruit/8456"
-    ],
-    [
-     "신규직원(계약직 간호사-의료취약지 원격협진) 채용 공고",
-     null,
-     "https://seosanmc.or.kr/board/view/recruit/8455"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "근로복지공단안산병원": [
@@ -4596,7 +2859,8 @@
      null,
      "https://www.comwel.or.kr/ansan/info/rcrt.jsp?mode=view&article_no=2268470&board_wrapper=%2Fansan%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=140"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "메디필드한강병원": [
@@ -4617,26 +2881,8 @@
      null,
      "https://www.hanganghospital.com/bbs/board.php?bo_table=recruit&wr_id=3"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://www.hanganghospital.com/bbs/board.php?bo_table=recruit&sca=%EA%B0%84%ED%98%B8%EB%B3%B8%EB%B6%80",
-   "n": 2,
-   "open": 1,
-   "dated": 0,
-   "samples": [
-    [
-     "간호간병통합서비스병동/ICU/ER/주사전담간호사/교육전담간호사 모집",
-     null,
-     "https://www.hanganghospital.com/bbs/board.php?bo_table=recruit&wr_id=3&sca=%EA%B0%84%ED%98%B8%EB%B3%B8%EB%B6%80"
-    ],
-    [
-     "메디필드한강병원 2027년 [신규간호사] 채용공고 [마감]",
-     null,
-     "https://www.hanganghospital.com/bbs/board.php?bo_table=recruit&wr_id=2&sca=%EA%B0%84%ED%98%B8%EB%B3%B8%EB%B6%80"
-    ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "대우병원": [
@@ -4677,19 +2923,13 @@
      "2026-12-20",
      "http://www.dwho.or.kr/bbs/board.php?bo_table=dwhojob&wr_id=657"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "http://www.dwho.or.kr/page/?pid=sub03_04_03",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
+   ],
+   "rad": [
     [
-     "채용/배치전건강진단",
-     null,
-     "http://www.dwho.or.kr/page/?pid=sub03_04_03"
+     "영상의학과 정규직 방사선사 모집",
+     "2099-12-31",
+     "http://www.dwho.or.kr/bbs/board.php?bo_table=dwhojob&wr_id=630",
+     "방사선사 영상의학과 정규직 방사선사 모집 2026-06-15 ~ 채용시마감"
     ]
    ]
   }
@@ -4732,6 +2972,14 @@
      null,
      "https://www.maryknoll.co.kr/05_community/04.php?sort=b_gid&sort_state=option1&bbs_id=jobInfo&mode=view&b_id=641"
     ]
+   ],
+   "rad": [
+    [
+     "심장초음파실 의료기사(방사선사 또는 임상..",
+     null,
+     "https://www.maryknoll.co.kr/05_community/04.php?sort=b_gid&sort_state=option1&bbs_id=jobInfo&mode=view&b_id=642",
+     "심장초음파실 의료기사(방사선사 또는 임상.. 채용중 채용시까지 121"
+    ]
    ]
   }
  ],
@@ -4773,17 +3021,15 @@
      null,
      "http://camc.or.kr/board/view/syfsx/7514"
     ]
+   ],
+   "rad": [
+    [
+     "(채용) 노동조합 전임자 대체 방사선사 채용 공고",
+     null,
+     "http://camc.or.kr/board/view/syfsx/7510",
+     "1713 (채용) 노동조합 전임자 대체 방사선사 채용 공고 총무관리자 2026-12-08 813"
+    ]
    ]
-  }
- ],
- "기쁨병원": [
-  {
-   "adapter": "generic_html",
-   "url": "http://gibbeumhospital.com/JH_hospital/recruit_list.asp",
-   "n": 0,
-   "open": 0,
-   "dated": 0,
-   "samples": []
   }
  ],
  "명지성모병원": [
@@ -4804,7 +3050,8 @@
      null,
      "https://www.myongji-sm.co.kr/index.php/board/view/job/31/1068/cpage/1"
     ]
-   ]
+   ],
+   "rad": []
   }
  ],
  "수원덕산병원": [
@@ -4845,33 +3092,19 @@
      null,
      "https://swdeoksanmc.com/employ/recruit_notice/view.do?rc_idx=277&prepage=%2Femploy%2Frecruit_notice%2Flist.do"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://swdeoksanmc.com/employ/recruit_notice/view.do?rc_idx=285&prepage=%2Fmain%2F",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
+   ],
+   "rad": [
     [
-     "접수기간 2026.12.24(목) 17:00 ~ 상시채용",
+     "2026년 수원덕산병원 혈관조영실 방사선사 채용",
      null,
-     "https://swdeoksanmc.com/employ/recruit_notice/view.do?rc_idx=285&prepage=%2Fmain%2F"
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://swdeoksanmc.com/employ/recruit_notice/view.do?rc_idx=284&prepage=%2Fmain%2F",
-   "n": 1,
-   "open": 1,
-   "dated": 0,
-   "samples": [
+     "https://swdeoksanmc.com/employ/recruit_notice/view.do?rc_idx=281&prepage=%2Femploy%2Frecruit_notice%2Flist.do",
+     "혈관조영실 방사선사 2026년 수원덕산병원 혈관조영실 방사선사 채용 2026.12.02(수) 17:00 ~ 상시채용 상시"
+    ],
     [
-     "접수기간 2026.12.22(화) 09:00 ~ 상시채용",
+     "2026년 수원덕산병원 산부인과 초음파 담당 방사선사 채용",
      null,
-     "https://swdeoksanmc.com/employ/recruit_notice/view.do?rc_idx=284&prepage=%2Fmain%2F"
+     "https://swdeoksanmc.com/employ/recruit_notice/view.do?rc_idx=267&prepage=%2Femploy%2Frecruit_notice%2Flist.do",
+     "방사선사 2026년 수원덕산병원 산부인과 초음파 담당 방사선사 채용 2026.11.12(목) 09:00 ~ 상시채용 상시"
     ]
    ]
   }
@@ -4914,98 +3147,8 @@
      "2022-12-31",
      "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=12"
     ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=18",
-   "n": 3,
-   "open": 2,
-   "dated": 1,
-   "samples": [
-    [
-     "[검단탑병원] 2026 신규간호사 채용공고 관리자 2025-10-20~2025-12-31",
-     "2025-12-31",
-     "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=18"
-    ],
-    [
-     "이전 [검단탑병원] 2025 신규간호사 채용공고",
-     null,
-     "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=17&department_uid="
-    ],
-    [
-     "다음 [검단탑병원] 2027 신규간호사 채용공고",
-     null,
-     "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=19&department_uid="
-    ]
-   ]
-  },
-  {
-   "adapter": "generic_html",
-   "url": "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=17",
-   "n": 3,
-   "open": 2,
-   "dated": 1,
-   "samples": [
-    [
-     "[검단탑병원] 2025 신규간호사 채용공고 관리자 2024-08-26~2024-12-31",
-     "2024-12-31",
-     "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=17"
-    ],
-    [
-     "이전 [치과] 위생사 신규 및 경력 모집 안내 (내일채움공제 가능, 기숙사 제공) - 채용시 마감",
-     null,
-     "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=13&department_uid="
-    ],
-    [
-     "다음 [검단탑병원] 2026 신규간호사 채용공고",
-     null,
-     "https://tophospital.co.kr/about/recruit.html?bmain=view&uid=18&department_uid="
-    ]
-   ]
-  }
- ],
- "국립소방병원": [
-  {
-   "adapter": "generic_html",
-   "url": "https://recruit.incruit.com/fhna/job/",
-   "n": 5,
-   "open": 5,
-   "dated": 5,
-   "samples": [
-    [
-     "모집중2026.12.24 15:00~2027.01.04 11:002026년 국립소방병원 약무직 5차 신규직원 채용 공고 자세히 보기",
-     "2027-01-04",
-     "https://recruit.incruit.com/fhna/job/"
-    ],
-    [
-     "모집중2026.12.24 15:00~2027.01.04 11:002026년 국립소방병원 야간전담 약사 채용 공고 자세히 보기",
-     "2027-01-04",
-     "https://recruit.incruit.com/fhna/job/"
-    ],
-    [
-     "모집중2026.12.17 16:00~2026.12.31 11:002026년 국립소방병원 하반기 4차 신규직원 채용 공고 자세히 보기",
-     "2026-12-31",
-     "https://recruit.incruit.com/fhna/job/"
-    ],
-    [
-     "모집중2026.05.14 00:00~2026.12.31 23:592026년 국립소방병원 당직전담의사 상시채용 자세히 보기",
-     "2026-12-31",
-     "https://recruit.incruit.com/fhna/job/"
-    ],
-    [
-     "모집중2026.04.29 00:00~2026.12.31 23:59국립소방병원 진료전담의사(파트타임) 상시채용 자세히 보기",
-     "2026-12-31",
-     "https://recruit.incruit.com/fhna/job/"
-    ]
-   ]
-  }
- ],
- "대한적십자사": [
-  {
-   "adapter": "generic_html",
-   "url": "https://www.redcross.or.kr/redcross_whatsnew/redcross_whatsnew_notice_recruit.do",
-   "error": "HTTPError: HTTP Error 404: Not Found"
+   ],
+   "rad": []
   }
  ]
 }
