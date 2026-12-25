@@ -1,19 +1,11 @@
 {
  "성균관대학교 삼성창원병원": {
-  "from": "smc.skku.edu",
-  "page": "https://smc.skku.edu/smc/main/main.do?mId=1",
+  "from": "https://smc.skku.edu/smc/img/common/logo02.png",
+  "page": "https://smc.skku.edu",
   "files": [
-   {
-    "url": "https://smc.skku.edu/smc/img/common/logo01.png",
-    "file": "657f43f16e1f.bin"
-   },
    {
     "url": "https://smc.skku.edu/smc/img/common/logo02.png",
     "file": "6dff145de186.bin"
-   },
-   {
-    "url": "https://smc.skku.edu/smc/img/common/logo01.png",
-    "file": "657f43f16e1f.bin"
    }
   ]
  },
@@ -54,12 +46,12 @@
   "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
  },
  "서울대학교병원": {
-  "from": "www.snuh.org",
-  "page": "https://www.snuh.org/intro.do",
+  "from": "https://www.snuh.org/asset/img/common/logo.svg",
+  "page": "https://www.snuh.org",
   "files": [
    {
-    "url": "https://www.snuh.org/asset/img/intro/intro_logoEn.png",
-    "file": "783afd19e0f5.bin"
+    "url": "https://www.snuh.org/asset/img/common/logo.svg",
+    "file": "d03cf17ab0d1.bin"
    }
   ]
  },
@@ -138,10 +130,14 @@
   "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
  },
  "동아대학교병원": {
-  "from": "www.damc.or.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://www.damc.or.kr/images/common/logo.png",
+  "page": "https://www.damc.or.kr",
+  "files": [
+   {
+    "url": "https://www.damc.or.kr/images/common/logo.png",
+    "file": "03127c9828d4.bin"
+   }
+  ]
  },
  "경희대학교병원": {
   "from": "www.khmc.or.kr",
@@ -166,10 +162,14 @@
   ]
  },
  "서울특별시 서울의료원": {
-  "from": "www.seoulmc.or.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://www.seoulmc.or.kr/site/images/common/footer_logo.png",
+  "page": "https://www.seoulmc.or.kr",
+  "files": [
+   {
+    "url": "https://www.seoulmc.or.kr/site/images/common/footer_logo.png",
+    "file": "c4df7af1c55d.bin"
+   }
+  ]
  },
  "대구의료원": {
   "from": "www.dgmc.or.kr",
