@@ -2040,8 +2040,8 @@
       <div class="guide-card">
         <div class="guide-head"><span class="step-num">1</span><h3>관심 공고(★) · 지원 관리 · Apple 캘린더</h3></div>
         <ul>
-          <li>공고 좌측의 <strong>별표(★)</strong>를 누르거나 상태 버튼을 클릭해 <code>관심 → 지원예정 → 지원완료 → 서류합격 → 면접</code> 단계와 메모를 기록할 수 있습니다.</li>
-          <li><strong>★ 관심·지원예정</strong> 공고는 마감 전날(D-1)과 당일 아침 텔레그램으로 한 번 더 리마인드해 드립니다. (GitHub 동기화 시 맥북이 꺼져 있어도 발송)</li>
+          <li>공고 좌측의 <strong>별표(★)</strong>를 누르거나 상태 버튼을 클릭해 <code>지원예정 → 지원완료</code> 단계와 메모를 기록할 수 있습니다.</li>
+          <li><strong>★ 지원예정</strong> 공고는 마감 전날(D-1)과 당일 아침 텔레그램으로 한 번 더 리마인드해 드립니다. (GitHub 동기화 시 맥북이 꺼져 있어도 발송)</li>
           <li>우측의 <strong>캘린더 아이콘</strong>을 누르면 마감일·마감시간과 공고 링크가 Apple 캘린더에 바로 추가됩니다.</li>
         </ul>
       </div>
@@ -2105,7 +2105,9 @@ const $ = id => document.getElementById(id);
 const DAY = 86400000;
 const ALL_REGIONS = ["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"];
 const ALL_DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","방사선종양학과","건강검진","기타"];
-const STAGES = ["", "관심", "지원예정", "지원완료", "서류합격", "면접", "불합격"];
+const STAGES = ["", "지원예정", "지원완료"];
+// 예전에 저장한 단계(관심·서류합격 등)는 세 가지로 맞춰 보여준다. 전형 결과는 지원 현황에서 기록한다
+function stageOf(bm){ const s = (bm && bm.stage) || ""; return !s ? (bm && bm.starred ? "지원예정" : "") : (s === "관심" || s === "지원예정" ? "지원예정" : "지원완료"); }
 const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원","동물병원":"동물병원","의원·로컬":"의원·로컬 (알림없음·시세 참고)"};
 
 let LOCAL_MODE = false;
@@ -3378,8 +3380,8 @@ function renderJobs(){
       displaySpecs(j).forEach(k => {
         if (!metaParts.join(" ").toLowerCase().includes(String(k).toLowerCase())) metaParts.push(k);
       });
-      const stagePill = bm.stage
-        ? `<button type="button" class="stage-pill ${stageClass(bm.stage)}" data-bm-open="${esc(j.id)}">${esc(bm.stage)}</button>`
+      const stagePill = stageOf(bm)
+        ? `<button type="button" class="stage-pill ${stageClass(stageOf(bm))}" data-bm-open="${esc(j.id)}">${esc(stageOf(bm))}</button>`
         : "";
       const intelMatch = findHospitalIntel(j.org);
       const orgNameHtml = intelMatch
@@ -3440,7 +3442,7 @@ function renderJobs(){
       </tr>`);
 
       if (OPEN_DRAWER_ID === j.id){
-        const opts = STAGES.map(s => `<option value="${esc(s)}" ${(bm.stage||"")===s?"selected":""}>${s || "상태 없음"}</option>`).join("");
+        const opts = STAGES.map(s => `<option value="${esc(s)}" ${stageOf(bm)===s?"selected":""}>${s || "상태 없음"}</option>`).join("");
         const dismissBtn = LOCAL_MODE
           ? `<button type="button" class="btn sm danger-ghost" data-bm-dismiss="${esc(j.id)}" title="채용사이트에서 이미 마감·삭제된 공고라면 바로 숨깁니다">이미 마감됨</button>`
           : "";
@@ -3480,10 +3482,10 @@ function renderJobs(){
       const id = btn.dataset.starId;
       const cur = getBookmark(id);
       const nextStar = !cur.starred;
-      const nextStage = nextStar ? (cur.stage || "관심") : (cur.stage === "관심" ? "" : (cur.stage || ""));
+      const nextStage = nextStar ? (stageOf({ stage: cur.stage }) || "지원예정") : (stageOf({ stage: cur.stage }) === "지원완료" ? "지원완료" : "");
       await saveBookmark(id, { starred: nextStar, stage: nextStage });
       apOnStar(id, nextStar);
-      toast(nextStar ? "관심 공고에 추가했습니다." : "관심 공고에서 해제했습니다.");
+      toast(nextStar ? "지원 예정에 추가했습니다." : "별표를 해제했습니다.");
     }));
     container.querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
       const id = btn.dataset.bmOpen;
@@ -3510,8 +3512,8 @@ function renderJobs(){
       const memo = $("bmMemo_" + id)?.value || "";
       const cur = getBookmark(id);
       OPEN_DRAWER_ID = null;
-      await saveBookmark(id, { starred: cur.starred || !!stage, stage, memo });
-      apFromJob(id, stage);
+      await saveBookmark(id, { starred: !!stage, stage, memo });
+      if (stage === "지원완료") apFromJob(id, stage); else apOnStar(id, stage === "지원예정");
       toast("지원 상태와 메모를 저장했습니다.", "ok");
     }));
     container.querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
@@ -5645,11 +5647,11 @@ function apNewRec(j){
   const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
   return { org: j.org, size, role: j.field || "", type: (ELIG[j.id]?.emp) || "", exam: "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "" };
 }
-// 별표 = 지원 예정. 지원일은 비워 두고, 지원 전 기록은 별표를 빼면 같이 지운다
+// 별표 = 지원 예정. 지원일은 비워 두고, 지원 전 기록은 별표를 빼면 같이 지운다 (지원한 기록은 남긴다)
 function apOnStar(jobId, on){
   const key = "j:" + jobId, cur = loadApps()[key], j = apJob(jobId);
   if (on && j && (!cur || cur.del || cur.ts === 1)) apPut(key, apNewRec(j));
-  else if (!on && cur && !cur.del && apBlank(cur) && !cur.memo) apPut(key, { del: true });
+  else if (!on && cur && !cur.del && apBlank(cur)) apPut(key, { del: true });
 }
 // 이미 별표한 공고를 채워 넣고, 공고 마감일이 바뀌면 따라간다.
 // 자동으로 만든 기록은 ts를 1로 둬서 다른 기기에서 직접 고친 내용이 항상 이긴다
