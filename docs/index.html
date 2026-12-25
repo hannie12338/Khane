@@ -5612,6 +5612,7 @@ function apOpen(id){
   AP_FIELDS.forEach((f, i) => { const el = $(f), v = r[AP_KEYS[i]] || ""; if (el.tagName === "SELECT" && v && ![...el.options].some(o => o.value === v)) el.add(new Option(v, v)); el.value = v; });
   [0,1,2,3].forEach(i => { $("apS" + i).value = (r.s || [])[i] || ""; });
   $("apDel").hidden = !id;
+  $("apDel").textContent = "삭제"; delete $("apDel").dataset.sure;
   $("apForm").hidden = false;
   $("apForm").scrollIntoView({ block: "nearest" });
 }
@@ -5709,7 +5710,13 @@ $("apForm").addEventListener("submit", e => {
   $("apForm").hidden = true;
   apPut(AP_EDIT || "a:" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), r);
 });
-$("apDel").addEventListener("click", () => { if (AP_EDIT && confirm("이 지원 기록을 삭제할까요?")){ $("apForm").hidden = true; apPut(AP_EDIT, { del: true }); } });
+// 맥 앱 창에서는 confirm()이 뜨지 않아서, 한 번 더 누르면 삭제한다
+$("apDel").addEventListener("click", () => {
+  if (!AP_EDIT) return;
+  const b = $("apDel");
+  if (b.dataset.sure !== AP_EDIT){ b.dataset.sure = AP_EDIT; b.textContent = "한 번 더 누르면 삭제"; return; }
+  $("apForm").hidden = true; apPut(AP_EDIT, { del: true });
+});
 $("apIoBtn").addEventListener("click", () => { $("apIo").hidden = !$("apIo").hidden; });
 $("apImport").addEventListener("click", () => {
   const n = apImportText($("apIoText").value);
