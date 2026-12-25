@@ -536,6 +536,24 @@ def _same_as_official_title(j: dict, norm_org: str, titles: dict) -> bool:
     )
 
 
+def _drop_portal_copies(jobs: list) -> list:
+    """사람인·잡코리아에만 있는 공고가 병원·다른 게시판 공고와 제목이 같으면 뺀다.
+    이전 수집에서 이어받은 항목은 순서가 달라서, 모은 뒤에 한 번 더 거른다."""
+    def portal_only(j):
+        tags = set(_extract_source_tags(j.get("note", "")))
+        return bool(tags) and tags <= {"사람인", "잡코리아"}
+
+    titles: dict = {}
+    for j in jobs:
+        if not j.get("closed") and not portal_only(j):
+            titles.setdefault(_full_title_key(j.get("field")), set()).add(_norm_org(j.get("org", "")))
+    return [
+        j for j in jobs
+        if not (portal_only(j) and not j.get("closed")
+                and _same_as_official_title(j, _norm_org(j.get("org", "")), titles))
+    ]
+
+
 def _sanitize_cached_job(
     j: Dict[str, Any],
     known_tier_map: Dict[str, str],
@@ -1502,7 +1520,9 @@ def _run_scan_locked(
                     }
                 )
 
-    all_rad_jobs = _merge_duplicate_jobs(all_rad_jobs)
+    all_rad_jobs = _drop_portal_copies(_merge_duplicate_jobs(all_rad_jobs))
+    kept_ids = {j["id"] for j in all_rad_jobs}
+    new_jobs = [j for j in new_jobs if j["id"] in kept_ids]
     for j in all_rad_jobs:
         if j.get("tier") != "의원·로컬" and not j.get("beds"):
             b = lookup_hospital_beds(j.get("org", ""))
