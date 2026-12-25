@@ -58,33 +58,41 @@
     "5bb47f8f339a21b4": {
       "req": "",
       "block": false,
-      "time": "17:00"
+      "time": "17:00",
+      "grad": true,
+      "gv": 1
     },
     "09eb54fd9402f115": {
       "req": "",
       "block": false,
       "emp": "임시직",
-      "time": "10:00"
+      "time": "10:00",
+      "grad": false,
+      "gv": 1
     },
     "244158344c6a6f7a": {
       "req": "",
       "block": false,
       "emp": "정규직",
       "time": "10:00",
-      "tv": 2
+      "tv": 2,
+      "gt_srv": 1
     },
     "8291c28b4a1e5561": {
       "req": "",
       "block": false,
       "emp": "정규직",
       "time": "10:00",
-      "tv": 2
+      "tv": 2,
+      "gt_srv": 1
     },
     "e702f9a7797c9cc5": {
       "req": "",
       "block": false,
       "emp": "계약직",
-      "time": "23:59"
+      "time": "23:59",
+      "grad": true,
+      "gv": 1
     },
     "ab7854aaf48381dd": {
       "req": "",
@@ -136,7 +144,8 @@
       "block": false,
       "time": "",
       "tv": 2,
-      "gt": 1
+      "gt": 1,
+      "gt_srv": 1
     },
     "be4f96461101669f": {
       "req": "",
@@ -157,7 +166,9 @@
       "req": "",
       "block": false,
       "emp": "휴직대체",
-      "time": "17:00"
+      "time": "17:00",
+      "grad": false,
+      "gv": 1
     },
     "9c08fad53e22b95c": {
       "req": "",
@@ -227,7 +238,8 @@
       "block": false,
       "emp": "계약직",
       "time": "",
-      "tv": 2
+      "tv": 2,
+      "gt_srv": 1
     },
     "b3599ea5983b5a96": {
       "req": "",
@@ -1656,7 +1668,8 @@
       "auto": true,
       "rv": 2,
       "tries": 3,
-      "time": "10:00"
+      "time": "10:00",
+      "gt_srv": 1
     },
     "a82ad1cdef2135ea": {
       "req": "",
@@ -1790,7 +1803,8 @@
       "block": false,
       "auto": true,
       "time": "23:59",
-      "tv": 2
+      "tv": 2,
+      "gt_srv": 1
     },
     "9d366e5b2f610c24": {
       "req": "공고 경력란: 신입/경력",
@@ -2086,7 +2100,9 @@
       "auto": true,
       "time": "24:00",
       "tv": 2,
-      "td": "2026-12-27"
+      "td": "2026-12-27",
+      "grad": true,
+      "gv": 1
     },
     "dd52bd07b996e05e": {
       "req": "공고 경력란: 경력무관",
@@ -2094,7 +2110,9 @@
       "auto": true,
       "time": "23:59",
       "tv": 2,
-      "td": "2026-12-27"
+      "td": "2026-12-27",
+      "grad": false,
+      "gv": 1
     },
     "14845ffd2974130e": {
       "req": "공고 경력란: 경력무관",
@@ -2487,7 +2505,8 @@
       "time": "",
       "tv": 2,
       "td": "2026-12-25",
-      "gt": 1
+      "gt": 1,
+      "gt_srv": 1
     },
     "89acc51b1c564b45": {
       "req": "공고 경력란: 경력무관",
