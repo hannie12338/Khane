@@ -5618,7 +5618,7 @@ function apImportText(text){
   };
   const t = text.trim();
   if (t.startsWith("{") || t.startsWith("[")){
-    let j; try { j = JSON.parse(t); } catch (e) { return -1; }
+    let j; try { j = JSON.parse(t); } catch (e) { try { j = JSON.parse(t.replace(/[\u201c\u201d]/g, '"')); } catch (e2) { return -1; } }
     if (Array.isArray(j)) j.forEach(r => add(r)); else Object.entries(j).forEach(([id, r]) => { if (r && !r.del) add(r, id); });
   } else {
     const date = v => { const m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(v || ""); return m ? `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}` : ""; };
