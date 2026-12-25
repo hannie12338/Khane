@@ -417,6 +417,7 @@ class AppHandler(BaseHTTPRequestHandler):
                     "settings": load_settings(),
                     "bookmarks": load_bookmarks(),
                     "intel": load_app_intel(),
+                    "abroad_private": load_json(ROOT / "data" / "abroad_private.json", {}),
                     "telegram": {
                         "configured": bool(tok and secrets.get("telegram_chat_id")),
                         "token_masked": masked,

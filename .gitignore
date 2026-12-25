@@ -27,3 +27,6 @@ _to_delete/
 
 # 병원 사진 후보 (맥에만 둔다)
 data/photo_candidates/
+
+# 회원 전용 글에서 정리한 개인 메모 (맥 앱에만 표시, 커밋 금지)
+data/abroad_private.json
