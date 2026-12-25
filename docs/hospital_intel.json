@@ -21729,6 +21729,779 @@
         "ESWL": 1
       },
       "desc": "전북 익산시의 종합병원(401병상). CT 2대 · MRI 2대 · 혈관조영 1대."
+    },
+    "곽병원": {
+      "tier": "일반종합",
+      "region": "대구",
+      "place": "대구 중구",
+      "beds": 253,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 4,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 7,
+        "BMD": 1,
+        "Dental": 2
+      },
+      "desc": "대구 중구의 종합병원(253병상). CT 1대 · MRI 1대."
+    },
+    "포천우리병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 포천시",
+      "beds": 274,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 1,
+        "XR": 7,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 12,
+        "BMD": 3,
+        "Dental": 6,
+        "ESWL": 1
+      },
+      "desc": "경기 포천시의 종합병원(274병상). CT 2대 · MRI 2대 · 혈관조영 1대."
+    },
+    "진주고려병원": {
+      "tier": "일반종합",
+      "region": "경남",
+      "place": "경남 진주시",
+      "beds": 274,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 2,
+        "XR": 8,
+        "Fluoro": 1,
+        "Mammo": 2,
+        "CArm": 3,
+        "US": 18,
+        "BMD": 1,
+        "Dental": 3,
+        "ESWL": 1
+      },
+      "desc": "경남 진주시의 종합병원(274병상). CT 2대 · MRI 2대 · 혈관조영 2대."
+    },
+    "제천서울병원": {
+      "tier": "일반종합",
+      "region": "충북",
+      "place": "충북 제천시",
+      "beds": 295,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 8,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 8,
+        "BMD": 1,
+        "Dental": 3,
+        "ESWL": 1
+      },
+      "desc": "충북 제천시의 종합병원(295병상). CT 1대 · MRI 1대."
+    },
+    "다보스병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 용인시",
+      "beds": 295,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "XR": 10,
+        "Fluoro": 1,
+        "Mammo": 3,
+        "CArm": 5,
+        "US": 13,
+        "BMD": 2
+      },
+      "desc": "경기 용인시의 종합병원(295병상). CT 2대 · MRI 2대."
+    },
+    "서울 부민병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 강서구",
+      "beds": 355,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 3,
+        "Angio": 1,
+        "XR": 10,
+        "Mammo": 1,
+        "CArm": 7,
+        "US": 16,
+        "BMD": 2,
+        "Dental": 1
+      },
+      "desc": "서울 강서구의 종합병원(355병상). CT 3대 · MRI 3대 · 혈관조영 1대."
+    },
+    "세명종합병원": {
+      "tier": "일반종합",
+      "region": "경북",
+      "place": "경북 경산시",
+      "beds": 344,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 7,
+        "Mammo": 1,
+        "CArm": 4,
+        "US": 6,
+        "BMD": 1,
+        "ESWL": 1
+      },
+      "desc": "경북 경산시의 종합병원(344병상). CT 1대 · MRI 1대."
+    },
+    "청구성심병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 은평구",
+      "beds": 234,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 5,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 7,
+        "BMD": 1,
+        "ESWL": 1
+      },
+      "desc": "서울 은평구의 종합병원(234병상). CT 1대 · MRI 1대."
+    },
+    "제주 한국병원": {
+      "tier": "일반종합",
+      "region": "제주",
+      "place": "제주 제주시",
+      "beds": 246,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 5,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 10,
+        "BMD": 1
+      },
+      "desc": "제주 제주시의 종합병원(246병상). CT 1대 · MRI 1대."
+    },
+    "성남중앙병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 성남시",
+      "beds": 223,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 5,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 10,
+        "BMD": 1,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "경기 성남시의 종합병원(223병상). CT 1대 · MRI 1대."
+    },
+    "광양사랑병원": {
+      "tier": "일반종합",
+      "region": "전남",
+      "place": "전남 광양시",
+      "beds": 202,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 5,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 9,
+        "BMD": 1,
+        "ESWL": 1
+      },
+      "desc": "전남 광양시의 종합병원(202병상). CT 1대 · MRI 1대."
+    },
+    "구병원": {
+      "tier": "일반종합",
+      "region": "대구",
+      "place": "대구 달서구",
+      "beds": 275,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 1,
+        "Angio": 1,
+        "XR": 5,
+        "Mammo": 2,
+        "CArm": 1,
+        "US": 13,
+        "BMD": 1
+      },
+      "desc": "대구 달서구의 종합병원(275병상). CT 3대 · MRI 1대 · 혈관조영 1대."
+    },
+    "KS병원": {
+      "tier": "일반종합",
+      "region": "광주",
+      "place": "광주 광산구",
+      "beds": 342,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 3,
+        "XR": 8,
+        "Mammo": 2,
+        "CArm": 2,
+        "US": 15,
+        "BMD": 1,
+        "Dental": 2
+      },
+      "desc": "광주 광산구의 종합병원(342병상). CT 2대 · MRI 2대 · 혈관조영 3대."
+    },
+    "뉴고려병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 김포시",
+      "beds": 345,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 2,
+        "XR": 7,
+        "Mammo": 2,
+        "CArm": 4,
+        "US": 21,
+        "BMD": 1,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "경기 김포시의 종합병원(345병상). CT 2대 · MRI 2대 · 혈관조영 2대."
+    },
+    "세란병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 종로구",
+      "beds": 238,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 5,
+        "NM": 1,
+        "XR": 7,
+        "Fluoro": 1,
+        "Mammo": 2,
+        "CArm": 6,
+        "US": 21,
+        "BMD": 3,
+        "Dental": 3
+      },
+      "desc": "서울 종로구의 종합병원(238병상). CT 3대 · MRI 5대 · 핵의학 장비 1대."
+    },
+    "무안병원": {
+      "tier": "일반종합",
+      "region": "전남",
+      "place": "전남 무안군",
+      "beds": 308,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 3,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 8,
+        "BMD": 1
+      },
+      "desc": "전남 무안군의 종합병원(308병상). CT 1대 · MRI 1대."
+    },
+    "혜민병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 광진구",
+      "beds": 247,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "XR": 7,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 14,
+        "BMD": 2
+      },
+      "desc": "서울 광진구의 종합병원(247병상). CT 2대 · MRI 2대."
+    },
+    "나사렛국제병원": {
+      "tier": "일반종합",
+      "region": "인천",
+      "place": "인천 연수구",
+      "beds": 348,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "Angio": 1,
+        "XR": 11,
+        "Mammo": 2,
+        "CArm": 5,
+        "US": 23,
+        "BMD": 2,
+        "Dental": 1,
+        "ESWL": 1
+      },
+      "desc": "인천 연수구의 종합병원(348병상). CT 3대 · MRI 2대 · 혈관조영 1대."
+    },
+    "비에이치에스한서병원": {
+      "tier": "일반종합",
+      "region": "부산",
+      "place": "부산 수영구",
+      "beds": 335,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "NM": 1,
+        "Angio": 3,
+        "XR": 6,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 23,
+        "BMD": 1,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "부산 수영구의 종합병원(335병상). CT 1대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 3대."
+    },
+    "동군산병원": {
+      "tier": "일반종합",
+      "region": "전북",
+      "place": "전북 군산시",
+      "beds": 330,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 2,
+        "XR": 9,
+        "Fluoro": 1,
+        "Mammo": 2,
+        "CArm": 4,
+        "US": 30,
+        "BMD": 3,
+        "Dental": 3,
+        "ESWL": 1
+      },
+      "desc": "전북 군산시의 종합병원(330병상). CT 2대 · MRI 2대 · 혈관조영 2대."
+    },
+    "빌리브세웅병원": {
+      "tier": "일반종합",
+      "region": "부산",
+      "place": "부산 동래구",
+      "beds": 272,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1,
+        "XR": 3,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 7,
+        "BMD": 1
+      },
+      "desc": "부산 동래구의 종합병원(272병상). CT 1대 · MRI 1대 · 혈관조영 1대."
+    },
+    "성남정병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 성남시",
+      "beds": 243,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 6,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 9,
+        "BMD": 1
+      },
+      "desc": "경기 성남시의 종합병원(243병상). CT 1대 · MRI 1대."
+    },
+    "김천제일병원": {
+      "tier": "일반종합",
+      "region": "경북",
+      "place": "경북 김천시",
+      "beds": 347,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1,
+        "XR": 7,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 11,
+        "BMD": 1,
+        "ESWL": 1
+      },
+      "desc": "경북 김천시의 종합병원(347병상). CT 1대 · MRI 1대 · 혈관조영 1대."
+    },
+    "청아병원": {
+      "tier": "일반종합",
+      "region": "경남",
+      "place": "경남 창원시",
+      "beds": 325,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "XR": 5,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 6,
+        "BMD": 1
+      },
+      "desc": "경남 창원시의 종합병원(325병상). CT 2대 · MRI 2대."
+    },
+    "동신병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 서대문구",
+      "beds": 235,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 5,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 5,
+        "BMD": 1
+      },
+      "desc": "서울 서대문구의 종합병원(235병상). CT 1대 · MRI 1대."
+    },
+    "상무병원": {
+      "tier": "일반종합",
+      "region": "광주",
+      "place": "광주 서구",
+      "beds": 233,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 4,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 5,
+        "BMD": 1,
+        "ESWL": 1
+      },
+      "desc": "광주 서구의 종합병원(233병상). CT 1대 · MRI 1대."
+    },
+    "순천한국병원": {
+      "tier": "일반종합",
+      "region": "전남",
+      "place": "전남 순천시",
+      "beds": 267,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 8,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 7,
+        "BMD": 1,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "전남 순천시의 종합병원(267병상). CT 1대 · MRI 1대."
+    },
+    "양산성모병원": {
+      "tier": "일반종합",
+      "region": "경남",
+      "place": "경남 양산시",
+      "beds": 267,
+      "desc": "경남 양산시의 종합병원(267병상)."
+    },
+    "에이치플러스양지병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 관악구",
+      "beds": 362,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 3,
+        "Angio": 3,
+        "XR": 10,
+        "Fluoro": 1,
+        "Mammo": 2,
+        "CArm": 3,
+        "US": 31,
+        "BMD": 2,
+        "ESWL": 1
+      },
+      "desc": "서울 관악구의 종합병원(362병상). CT 3대 · MRI 3대 · 혈관조영 3대."
+    },
+    "여수전남병원": {
+      "tier": "일반종합",
+      "region": "전남",
+      "place": "전남 여수시",
+      "beds": 315,
+      "equipment_counts": {
+        "CT": 3,
+        "MRI": 2,
+        "XR": 8,
+        "Fluoro": 1,
+        "Mammo": 2,
+        "CArm": 3,
+        "US": 16,
+        "BMD": 3,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "전남 여수시의 종합병원(315병상). CT 3대 · MRI 2대."
+    },
+    "정읍한국병원": {
+      "tier": "일반종합",
+      "region": "전북",
+      "place": "전북 정읍시",
+      "beds": 324,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "XR": 6,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 10,
+        "BMD": 2,
+        "ESWL": 1
+      },
+      "desc": "전북 정읍시의 종합병원(324병상). CT 2대 · MRI 2대."
+    },
+    "영도병원": {
+      "tier": "일반종합",
+      "region": "부산",
+      "place": "부산 영도구",
+      "beds": 262,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 9,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 9,
+        "BMD": 1,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "부산 영도구의 종합병원(262병상). CT 1대 · MRI 1대."
+    },
+    "진주 제일병원": {
+      "tier": "일반종합",
+      "region": "경남",
+      "place": "경남 진주시",
+      "beds": 323,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 1,
+        "XR": 12,
+        "Fluoro": 1,
+        "Mammo": 3,
+        "CArm": 4,
+        "US": 28,
+        "BMD": 2
+      },
+      "desc": "경남 진주시의 종합병원(323병상). CT 2대 · MRI 2대 · 혈관조영 1대."
+    },
+    "대림성모병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 영등포구",
+      "beds": 232,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 1,
+        "RT": 1,
+        "NM": 1,
+        "XR": 5,
+        "Mammo": 2,
+        "CArm": 2,
+        "US": 20,
+        "BMD": 1
+      },
+      "desc": "서울 영등포구의 종합병원(232병상). CT 2대 · MRI 1대 · 방사선치료기 1대 · 핵의학 장비 1대."
+    },
+    "오산한국병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 오산시",
+      "beds": 345,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 2,
+        "XR": 12,
+        "Mammo": 1,
+        "CArm": 4,
+        "US": 9,
+        "BMD": 3,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "경기 오산시의 종합병원(345병상). CT 2대 · MRI 2대 · 혈관조영 2대."
+    },
+    "대전한국병원": {
+      "tier": "일반종합",
+      "region": "대전",
+      "place": "대전 동구",
+      "beds": 289,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 2,
+        "XR": 8,
+        "Fluoro": 1,
+        "Mammo": 1,
+        "CArm": 4,
+        "US": 15,
+        "BMD": 2,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "대전 동구의 종합병원(289병상). CT 2대 · MRI 2대 · 혈관조영 2대."
+    },
+    "구미강동병원": {
+      "tier": "일반종합",
+      "region": "경북",
+      "place": "경북 구미시",
+      "beds": 236,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "Angio": 1,
+        "XR": 7,
+        "Mammo": 1,
+        "CArm": 3,
+        "US": 8,
+        "BMD": 1,
+        "ESWL": 1
+      },
+      "desc": "경북 구미시의 종합병원(236병상). CT 1대 · MRI 1대 · 혈관조영 1대."
+    },
+    "신천연합병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 시흥시",
+      "beds": 166,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 4,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 8,
+        "BMD": 1,
+        "Dental": 2
+      },
+      "desc": "경기 시흥시의 종합병원(166병상). CT 1대 · MRI 1대."
+    },
+    "광혜병원": {
+      "tier": "일반종합",
+      "region": "부산",
+      "place": "부산 동래구",
+      "beds": 230,
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1,
+        "XR": 4,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 7,
+        "BMD": 1
+      },
+      "desc": "부산 동래구의 종합병원(230병상). CT 1대 · MRI 1대."
+    },
+    "동래봉생병원": {
+      "tier": "일반종합",
+      "region": "부산",
+      "place": "부산 동래구",
+      "beds": 336,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 2,
+        "XR": 7,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 17,
+        "BMD": 2,
+        "ESWL": 1
+      },
+      "desc": "부산 동래구의 종합병원(336병상). CT 2대 · MRI 2대 · 혈관조영 2대."
+    },
+    "메디필드한강병원": {
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 용인시",
+      "beds": 258,
+      "desc": "경기 용인시의 종합병원(258병상)."
+    },
+    "대우병원": {
+      "tier": "일반종합",
+      "region": "경남",
+      "place": "경남 거제시",
+      "beds": 285,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 1,
+        "XR": 9,
+        "Mammo": 1,
+        "CArm": 2,
+        "US": 15,
+        "BMD": 1,
+        "Dental": 2,
+        "ESWL": 1
+      },
+      "desc": "경남 거제시의 종합병원(285병상). CT 2대 · MRI 1대."
+    },
+    "명지성모병원": {
+      "tier": "일반종합",
+      "region": "서울",
+      "place": "서울 영등포구",
+      "beds": 254,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 4,
+        "Angio": 2,
+        "XR": 3,
+        "Fluoro": 2,
+        "Mammo": 2,
+        "CArm": 1,
+        "US": 12,
+        "BMD": 2
+      },
+      "desc": "서울 영등포구의 종합병원(254병상). CT 2대 · MRI 4대 · 혈관조영 2대."
+    },
+    "검단탑병원": {
+      "tier": "일반종합",
+      "region": "인천",
+      "place": "인천 검단구",
+      "beds": 350,
+      "equipment_counts": {
+        "CT": 2,
+        "MRI": 2,
+        "Angio": 1,
+        "XR": 10,
+        "Fluoro": 1,
+        "Mammo": 2,
+        "CArm": 4,
+        "US": 22,
+        "BMD": 2,
+        "Dental": 3,
+        "ESWL": 1
+      },
+      "desc": "인천 검단구의 종합병원(350병상). CT 2대 · MRI 2대 · 혈관조영 1대."
     }
   }
 }

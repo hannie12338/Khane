@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "전국 제6기 상급종합병원(47) + 주요 2차 대학병원(32) + 공공·지방의료원(21) + 전국 종합병원·의원 통합 수집기 (총 133개 대상)",
+    "description": "전국 상급종합병원(47) + 2차 대학병원 + 공공·지방의료원 + 종합병원·의원 통합 수집기 (병원 자체 채용 게시판 211곳)",
     "tertiary_count": 47
   },
   "portals": [
@@ -2051,6 +2051,1561 @@
           "tier": "공공·의료원",
           "region": "충북",
           "place": "충북 음성군",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "kwakh",
+      "adapter": "generic_html",
+      "list_url": "https://kwakh.co.kr/bbs/board.php?bo_table=c05",
+      "site_url": "https://kwakh.co.kr/bbs/board.php?bo_table=c05",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "곽병원",
+      "hospitals": [
+        {
+          "name": "곽병원",
+          "tier": "일반종합",
+          "region": "대구",
+          "place": "대구 중구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "mokpomc",
+      "adapter": "generic_html",
+      "list_url": "https://www.mokpomc.or.kr/bbs/board.php?bo_table=5_4",
+      "site_url": "https://www.mokpomc.or.kr/bbs/board.php?bo_table=5_4",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "목포시의료원",
+      "hospitals": [
+        {
+          "name": "목포시의료원",
+          "tier": "공공·의료원",
+          "region": "전남",
+          "place": "전남 목포시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "swoori",
+      "adapter": "generic_html",
+      "list_url": "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&top=8&sub=3",
+      "site_url": "http://www.swoori.co.kr/bbs/board.php?bo_table=recruit&top=8&sub=3",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "포천우리병원",
+      "hospitals": [
+        {
+          "name": "포천우리병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 포천시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "jinjukoreahospital",
+      "adapter": "generic_html",
+      "list_url": "https://jinjukoreahospital.co.kr/story/careers/",
+      "site_url": "https://jinjukoreahospital.co.kr/story/careers/",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "진주고려병원",
+      "hospitals": [
+        {
+          "name": "진주고려병원",
+          "tier": "일반종합",
+          "region": "경남",
+          "place": "경남 진주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "cjmct",
+      "adapter": "generic_html",
+      "list_url": "http://www.cjmct.or.kr/content/recruitment",
+      "site_url": "http://www.cjmct.or.kr/content/recruitment",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "충청북도 충주의료원",
+      "hospitals": [
+        {
+          "name": "충청북도 충주의료원",
+          "tier": "공공·의료원",
+          "region": "충북",
+          "place": "충북 충주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "seoulhp",
+      "adapter": "generic_html",
+      "list_url": "http://www.seoulhp.co.kr/news/recruit/index.jsp",
+      "site_url": "http://www.seoulhp.co.kr/news/recruit/index.jsp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "제천서울병원",
+      "hospitals": [
+        {
+          "name": "제천서울병원",
+          "tier": "일반종합",
+          "region": "충북",
+          "place": "충북 제천시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "davos",
+      "adapter": "ninehire",
+      "host": "davos.ninehire.site",
+      "site_url": "https://davos.ninehire.site",
+      "list_url": "https://davos.ninehire.site",
+      "geo_restricted_kr": true,
+      "default_hospital": "다보스병원",
+      "hospitals": [
+        {
+          "name": "다보스병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 용인시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "h9e3005",
+      "adapter": "generic_html",
+      "list_url": "http://106.248.126.61/hyosung/forum.cfm?forum=66",
+      "site_url": "http://106.248.126.61/hyosung/forum.cfm?forum=66",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "청주 효성병원",
+      "hospitals": [
+        {
+          "name": "청주 효성병원",
+          "tier": "일반종합",
+          "region": "충북",
+          "place": "충북 청주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "bjhosp",
+      "adapter": "generic_html",
+      "list_url": "https://www.bjhosp.co.kr/RecruitInfo/RecruitinfoList.asp?Key=&KeyWord=",
+      "site_url": "https://www.bjhosp.co.kr/RecruitInfo/RecruitinfoList.asp?Key=&KeyWord=",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "백제병원",
+      "hospitals": [
+        {
+          "name": "백제병원",
+          "tier": "일반종합",
+          "region": "충남",
+          "place": "충남 논산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "buminhr",
+      "adapter": "recruiter",
+      "host": "buminhr.recruiter.co.kr",
+      "site_url": "https://buminhr.recruiter.co.kr/",
+      "list_url": "https://buminhr.recruiter.co.kr/appsite/company/index",
+      "geo_restricted_kr": true,
+      "default_hospital": "서울 부민병원",
+      "hospitals": [
+        {
+          "name": "서울 부민병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 강서구",
+          "match": []
+        },
+        {
+          "name": "부산 부민병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 북구",
+          "match": [
+            "[부산]",
+            "부산"
+          ]
+        },
+        {
+          "name": "해운대부민병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 해운대구",
+          "match": [
+            "[해운대]",
+            "해운대"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smhospital",
+      "adapter": "generic_html",
+      "list_url": "https://www.smhospital.kr/front/info/recruit1.php",
+      "site_url": "https://www.smhospital.kr/front/info/recruit1.php",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "세명종합병원",
+      "hospitals": [
+        {
+          "name": "세명종합병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 경산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "cgss",
+      "adapter": "generic_html",
+      "list_url": "https://cgss.co.kr/career",
+      "site_url": "https://cgss.co.kr/career",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "청구성심병원",
+      "hospitals": [
+        {
+          "name": "청구성심병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 은평구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "bohun_daegu",
+      "adapter": "generic_html",
+      "list_url": "https://www.bohun.or.kr/daegu/na/ntt/selectNttList.do?mi=33151&bbsId=1158",
+      "site_url": "https://www.bohun.or.kr/daegu/na/ntt/selectNttList.do?mi=33151&bbsId=1158",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "대구보훈병원",
+      "hospitals": [
+        {
+          "name": "대구보훈병원",
+          "tier": "공공·의료원",
+          "region": "대구",
+          "place": "대구 달서구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "namwonmed",
+      "adapter": "generic_html",
+      "list_url": "http://www.namwonmed.or.kr/content/hire_notice",
+      "site_url": "http://www.namwonmed.or.kr/content/hire_notice",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "전북특별자치도 남원의료원",
+      "hospitals": [
+        {
+          "name": "전북특별자치도 남원의료원",
+          "tier": "공공·의료원",
+          "region": "전북",
+          "place": "전북 남원시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "gnmc",
+      "adapter": "generic_html",
+      "list_url": "https://www.gnmc.or.kr/recruit",
+      "site_url": "https://www.gnmc.or.kr/recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "강원특별자치도 강릉의료원",
+      "hospitals": [
+        {
+          "name": "강원특별자치도 강릉의료원",
+          "tier": "공공·의료원",
+          "region": "강원",
+          "place": "강원 강릉시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "hankookhospital",
+      "adapter": "generic_html",
+      "list_url": "https://www.hankookhospital.co.kr/recruit",
+      "site_url": "https://www.hankookhospital.co.kr/recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "제주 한국병원",
+      "hospitals": [
+        {
+          "name": "제주 한국병원",
+          "tier": "일반종합",
+          "region": "제주",
+          "place": "제주 제주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "schosp",
+      "adapter": "generic_html",
+      "list_url": "https://schosp.co.kr/sub/sub0604.php",
+      "site_url": "https://schosp.co.kr/sub/sub0604.php",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "성남중앙병원",
+      "hospitals": [
+        {
+          "name": "성남중앙병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 성남시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "ksmc",
+      "adapter": "generic_html",
+      "list_url": "https://www.ksmc.or.kr/board/bbs/board.php?bo_table=recruit",
+      "site_url": "https://www.ksmc.or.kr/board/bbs/board.php?bo_table=recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "강원특별자치도 삼척의료원",
+      "hospitals": [
+        {
+          "name": "강원특별자치도 삼척의료원",
+          "tier": "공공·의료원",
+          "region": "강원",
+          "place": "강원 삼척시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "gysarang",
+      "adapter": "generic_html",
+      "list_url": "http://www.gysarang.com/Module/MBoard/MBoard.asp?Gubun=21&Divide=Normal",
+      "site_url": "http://www.gysarang.com/Module/MBoard/MBoard.asp?Gubun=21&Divide=Normal",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "광양사랑병원",
+      "hospitals": [
+        {
+          "name": "광양사랑병원",
+          "tier": "일반종합",
+          "region": "전남",
+          "place": "전남 광양시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "cmhos",
+      "adapter": "generic_html",
+      "list_url": "https://www.cmhos.co.kr/cmhos/community/employ_bbs_list.asp",
+      "site_url": "https://www.cmhos.co.kr/cmhos/community/employ_bbs_list.asp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "천안충무병원",
+      "hospitals": [
+        {
+          "name": "천안충무병원",
+          "tier": "일반종합",
+          "region": "충남",
+          "place": "충남 천안시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "kooh",
+      "adapter": "generic_html",
+      "list_url": "https://kooh.co.kr/employ/recruit_notice/list.do",
+      "site_url": "https://kooh.co.kr/employ/recruit_notice/list.do",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "구병원",
+      "hospitals": [
+        {
+          "name": "구병원",
+          "tier": "일반종합",
+          "region": "대구",
+          "place": "대구 달서구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "kshosp",
+      "adapter": "generic_html",
+      "list_url": "http://www.kshosp.com/Module/Board/Board.asp?ModuleID=2",
+      "site_url": "http://www.kshosp.com/Module/Board/Board.asp?ModuleID=2",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "KS병원",
+      "hospitals": [
+        {
+          "name": "KS병원",
+          "tier": "일반종합",
+          "region": "광주",
+          "place": "광주 광산구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "nkhospital",
+      "adapter": "generic_html",
+      "list_url": "http://www.nkhospital.net/notice/notice.php?jb_code=100",
+      "site_url": "http://www.nkhospital.net/notice/notice.php?jb_code=100",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "뉴고려병원",
+      "hospitals": [
+        {
+          "name": "뉴고려병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 김포시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "seran",
+      "adapter": "generic_html",
+      "list_url": "https://www.seran.co.kr/recruit",
+      "site_url": "https://www.seran.co.kr/recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "세란병원",
+      "hospitals": [
+        {
+          "name": "세란병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 종로구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "muangh",
+      "adapter": "generic_html",
+      "list_url": "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit",
+      "site_url": "http://www.muangh.co.kr/bbs/board.php?bo_table=recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "무안병원",
+      "hospitals": [
+        {
+          "name": "무안병원",
+          "tier": "일반종합",
+          "region": "전남",
+          "place": "전남 무안군",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "e-hyemin",
+      "adapter": "generic_html",
+      "list_url": "https://www.e-hyemin.co.kr/html/?pmode=bbsdat&spag=careers&&pseq=2",
+      "site_url": "https://www.e-hyemin.co.kr/html/?pmode=bbsdat&spag=careers&&pseq=2",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "혜민병원",
+      "hospitals": [
+        {
+          "name": "혜민병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 광진구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "nasaret",
+      "adapter": "generic_html",
+      "list_url": "https://www.nasaret.co.kr/sub04/sub04-8.php",
+      "site_url": "https://www.nasaret.co.kr/sub04/sub04-8.php",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "나사렛국제병원",
+      "hospitals": [
+        {
+          "name": "나사렛국제병원",
+          "tier": "일반종합",
+          "region": "인천",
+          "place": "인천 연수구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "hanseohospital",
+      "adapter": "generic_html",
+      "list_url": "http://www.hanseohospital.or.kr/board/boardList.asp?Gubun=4&Key=&KeyWord=&page=1&pagesize=10",
+      "site_url": "http://www.hanseohospital.or.kr/board/boardList.asp?Gubun=4&Key=&KeyWord=&page=1&pagesize=10",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "비에이치에스한서병원",
+      "hospitals": [
+        {
+          "name": "비에이치에스한서병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 수영구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "donggunsanhosp",
+      "adapter": "generic_html",
+      "list_url": "https://www.donggunsanhosp.co.kr/kor/recruit.cs",
+      "site_url": "https://www.donggunsanhosp.co.kr/kor/recruit.cs",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "동군산병원",
+      "hospitals": [
+        {
+          "name": "동군산병원",
+          "tier": "일반종합",
+          "region": "전북",
+          "place": "전북 군산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "believesewoong",
+      "adapter": "generic_html",
+      "list_url": "https://believesewoong.co.kr/board/recruit",
+      "site_url": "https://believesewoong.co.kr/board/recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "빌리브세웅병원",
+      "hospitals": [
+        {
+          "name": "빌리브세웅병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 동래구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "chungsh",
+      "adapter": "generic_html",
+      "list_url": "https://www.chungsh.com/index.php/board/list/job/35",
+      "site_url": "https://www.chungsh.com/index.php/board/list/job/35",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "성남정병원",
+      "hospitals": [
+        {
+          "name": "성남정병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 성남시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "jeilh",
+      "adapter": "generic_html",
+      "list_url": "https://www.jeilh.com/employ/recruit_notice/list.do",
+      "site_url": "https://www.jeilh.com/employ/recruit_notice/list.do",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "김천제일병원",
+      "hospitals": [
+        {
+          "name": "김천제일병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 김천시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "camc",
+      "adapter": "generic_html",
+      "list_url": "http://www.camc.co.kr/ca/board/recruit100",
+      "site_url": "http://www.camc.co.kr/ca/board/recruit100",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "청아병원",
+      "hospitals": [
+        {
+          "name": "청아병원",
+          "tier": "일반종합",
+          "region": "경남",
+          "place": "경남 창원시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "dshospital",
+      "adapter": "generic_html",
+      "list_url": "https://www.dshospital.co.kr/index.php/board/list/jab/32",
+      "site_url": "https://www.dshospital.co.kr/index.php/board/list/jab/32",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "동신병원",
+      "hospitals": [
+        {
+          "name": "동신병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 서대문구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "symcs",
+      "adapter": "recruiter",
+      "host": "symcs.recruiter.co.kr",
+      "site_url": "https://symcs.recruiter.co.kr/",
+      "list_url": "https://symcs.recruiter.co.kr/appsite/company/index",
+      "geo_restricted_kr": true,
+      "default_hospital": "삼육서울병원",
+      "hospitals": [
+        {
+          "name": "삼육서울병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 동대문구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "goodmhospital",
+      "adapter": "generic_html",
+      "list_url": "https://www.goodmhospital.co.kr/",
+      "site_url": "https://www.goodmhospital.co.kr/",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "평택 굿모닝병원",
+      "hospitals": [
+        {
+          "name": "평택 굿모닝병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 평택시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "anyang",
+      "adapter": "generic_html",
+      "list_url": "https://anyang.samhospital.com/bbs/board.php?bo_table=recruit&sop=and&sst=wr_hit&sod=desc&sfl=&stx=&sca=&page=1",
+      "site_url": "https://anyang.samhospital.com/bbs/board.php?bo_table=recruit&sop=and&sst=wr_hit&sod=desc&sfl=&stx=&sca=&page=1",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "안양샘병원",
+      "hospitals": [
+        {
+          "name": "안양샘병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 안양시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "sangmoohospital",
+      "adapter": "generic_html",
+      "list_url": "https://www.sangmoohospital.co.kr/bbs/board.php?bo_table=recruit",
+      "site_url": "https://www.sangmoohospital.co.kr/bbs/board.php?bo_table=recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "상무병원",
+      "hospitals": [
+        {
+          "name": "상무병원",
+          "tier": "일반종합",
+          "region": "광주",
+          "place": "광주 서구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "hankook",
+      "adapter": "generic_html",
+      "list_url": "http://www.hankook.or.kr/Module/Board/Board.asp?ModuleID=2",
+      "site_url": "http://www.hankook.or.kr/Module/Board/Board.asp?ModuleID=2",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "순천한국병원",
+      "hospitals": [
+        {
+          "name": "순천한국병원",
+          "tier": "일반종합",
+          "region": "전남",
+          "place": "전남 순천시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "gsamhospital",
+      "adapter": "generic_html",
+      "list_url": "https://gsamhospital.com/bbs/board.php?bo_table=recruit&sop=and&sst=wr_hit&sod=desc&sfl=&stx=&sca=&page=1",
+      "site_url": "https://gsamhospital.com/bbs/board.php?bo_table=recruit&sop=and&sst=wr_hit&sod=desc&sfl=&stx=&sca=&page=1",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "지샘병원",
+      "hospitals": [
+        {
+          "name": "지샘병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 군포시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "yangsansm",
+      "adapter": "generic_html",
+      "list_url": "https://www.yangsansm.com/recruit/37",
+      "site_url": "https://www.yangsansm.com/recruit/37",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "양산성모병원",
+      "hospitals": [
+        {
+          "name": "양산성모병원",
+          "tier": "일반종합",
+          "region": "경남",
+          "place": "경남 양산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "hanhsp",
+      "adapter": "generic_html",
+      "list_url": "https://www.hanhsp.co.kr/Sub05/Sub05_12.asp?ModuleID=6",
+      "site_url": "https://www.hanhsp.co.kr/Sub05/Sub05_12.asp?ModuleID=6",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "청주 한국병원",
+      "hospitals": [
+        {
+          "name": "청주 한국병원",
+          "tier": "일반종합",
+          "region": "충북",
+          "place": "충북 청주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "fjvrbitf",
+      "adapter": "ninehire",
+      "host": "fjvrbitf.ninehire.site",
+      "site_url": "https://fjvrbitf.ninehire.site/job_posting/Wtj0I5GD",
+      "list_url": "https://fjvrbitf.ninehire.site/job_posting/Wtj0I5GD",
+      "geo_restricted_kr": true,
+      "default_hospital": "에이치플러스양지병원",
+      "hospitals": [
+        {
+          "name": "에이치플러스양지병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 관악구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "cjhana",
+      "adapter": "generic_html",
+      "list_url": "https://www.cjhana.co.kr/board/board_list.php?board_name=recruit",
+      "site_url": "https://www.cjhana.co.kr/board/board_list.php?board_name=recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "청주 하나병원",
+      "hospitals": [
+        {
+          "name": "청주 하나병원",
+          "tier": "일반종합",
+          "region": "충북",
+          "place": "충북 청주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "yscnhosp",
+      "adapter": "generic_html",
+      "list_url": "https://www.yscnhosp.com/ych_recruit",
+      "site_url": "https://www.yscnhosp.com/ych_recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "여수전남병원",
+      "hospitals": [
+        {
+          "name": "여수전남병원",
+          "tier": "일반종합",
+          "region": "전남",
+          "place": "전남 여수시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "nph",
+      "adapter": "generic_html",
+      "list_url": "https://www.nph.go.kr/nph/bbs/B0000018/list.do?menuNo=200110",
+      "site_url": "https://www.nph.go.kr/nph/bbs/B0000018/list.do?menuNo=200110",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "경찰병원",
+      "hospitals": [
+        {
+          "name": "경찰병원",
+          "tier": "공공·의료원",
+          "region": "서울",
+          "place": "서울 송파구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "tcmcch",
+      "adapter": "generic_html",
+      "list_url": "http://www.tcmcch.co.kr/content/04client/02_01.php",
+      "site_url": "http://www.tcmcch.co.kr/content/04client/02_01.php",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "대구가톨릭대학교 칠곡가톨릭병원",
+      "hospitals": [
+        {
+          "name": "대구가톨릭대학교 칠곡가톨릭병원",
+          "tier": "2차대학",
+          "region": "대구",
+          "place": "대구 북구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "mch",
+      "adapter": "generic_html",
+      "list_url": "https://www.mch.co.kr/bbs/board.php?bo_table=employ_notice",
+      "site_url": "https://www.mch.co.kr/bbs/board.php?bo_table=employ_notice",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "목포기독병원",
+      "hospitals": [
+        {
+          "name": "목포기독병원",
+          "tier": "일반종합",
+          "region": "전남",
+          "place": "전남 목포시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "daegumc",
+      "adapter": "generic_html",
+      "list_url": "https://recruit.daegumc.co.kr/employ/",
+      "site_url": "https://recruit.daegumc.co.kr/employ/",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "대구의료원",
+      "hospitals": [
+        {
+          "name": "대구의료원",
+          "tier": "공공·의료원",
+          "region": "대구",
+          "place": "대구 서구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "jehk",
+      "adapter": "generic_html",
+      "list_url": "https://www.jehk.kr/community_05.html",
+      "site_url": "https://www.jehk.kr/community_05.html",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "정읍한국병원",
+      "hospitals": [
+        {
+          "name": "정읍한국병원",
+          "tier": "일반종합",
+          "region": "전북",
+          "place": "전북 정읍시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "comwel_daegu",
+      "adapter": "generic_html",
+      "list_url": "https://www.comwel.or.kr/daegu/info/rcrt.jsp",
+      "site_url": "https://www.comwel.or.kr/daegu/info/rcrt.jsp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "근로복지공단 대구병원",
+      "hospitals": [
+        {
+          "name": "근로복지공단 대구병원",
+          "tier": "공공·의료원",
+          "region": "대구",
+          "place": "대구 북구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "ydh",
+      "adapter": "generic_html",
+      "list_url": "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit",
+      "site_url": "https://www.ydh.co.kr/bbs/bbs/board.php?bo_table=recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "영도병원",
+      "hospitals": [
+        {
+          "name": "영도병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 영도구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "chinjujeil",
+      "adapter": "generic_html",
+      "list_url": "https://chinjujeil.co.kr/information/recurit/",
+      "site_url": "https://chinjujeil.co.kr/information/recurit/",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "진주 제일병원",
+      "hospitals": [
+        {
+          "name": "진주 제일병원",
+          "tier": "일반종합",
+          "region": "경남",
+          "place": "경남 진주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "comwel_jeongseon",
+      "adapter": "generic_html",
+      "list_url": "https://www.comwel.or.kr/jeongseon/info/rcrt.jsp",
+      "site_url": "https://www.comwel.or.kr/jeongseon/info/rcrt.jsp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "근로복지공단 정선병원",
+      "hospitals": [
+        {
+          "name": "근로복지공단 정선병원",
+          "tier": "공공·의료원",
+          "region": "강원",
+          "place": "강원 정선군",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "sokchomc",
+      "adapter": "generic_html",
+      "list_url": "https://www.sokchomc.co.kr/board/bbs/board.php?bo_table=bo_03",
+      "site_url": "https://www.sokchomc.co.kr/board/bbs/board.php?bo_table=bo_03",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "강원특별자치도 속초의료원",
+      "hospitals": [
+        {
+          "name": "강원특별자치도 속초의료원",
+          "tier": "공공·의료원",
+          "region": "강원",
+          "place": "강원 속초시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "drh",
+      "adapter": "generic_html",
+      "list_url": "https://www.drh.co.kr/ko/board/careers",
+      "site_url": "https://www.drh.co.kr/ko/board/careers",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "대림성모병원",
+      "hospitals": [
+        {
+          "name": "대림성모병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 영등포구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "oshankook",
+      "adapter": "generic_html",
+      "list_url": "http://www.oshankook.net/bbs/board.php?bo_table=sub08_01",
+      "site_url": "http://www.oshankook.net/bbs/board.php?bo_table=sub08_01",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "오산한국병원",
+      "hospitals": [
+        {
+          "name": "오산한국병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 오산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "handoh",
+      "adapter": "generic_html",
+      "list_url": "https://www.handoh.com/sub_board/recruit.php",
+      "site_url": "https://www.handoh.com/sub_board/recruit.php",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "한도병원",
+      "hospitals": [
+        {
+          "name": "한도병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 안산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "bohun_daejeon",
+      "adapter": "generic_html",
+      "list_url": "https://www.bohun.or.kr/daejeon/na/ntt/selectNttList.do?mi=33414&bbsId=1158",
+      "site_url": "https://www.bohun.or.kr/daejeon/na/ntt/selectNttList.do?mi=33414&bbsId=1158",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "대전보훈병원",
+      "hospitals": [
+        {
+          "name": "대전보훈병원",
+          "tier": "공공·의료원",
+          "region": "대전",
+          "place": "대전 대덕구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "djh",
+      "adapter": "generic_html",
+      "list_url": "https://www.djh.kr/community/recruit",
+      "site_url": "https://www.djh.kr/community/recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "대전한국병원",
+      "hospitals": [
+        {
+          "name": "대전한국병원",
+          "tier": "일반종합",
+          "region": "대전",
+          "place": "대전 동구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "gumigd",
+      "adapter": "generic_html",
+      "list_url": "http://www.gumigd.co.kr/about/jobnotice_announcement.html",
+      "site_url": "http://www.gumigd.co.kr/about/jobnotice_announcement.html",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "구미강동병원",
+      "hospitals": [
+        {
+          "name": "구미강동병원",
+          "tier": "일반종합",
+          "region": "경북",
+          "place": "경북 구미시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "cheomdanhosp",
+      "adapter": "generic_html",
+      "list_url": "https://www.cheomdanhosp.co.kr/bbs/board.php?bo_table=505010",
+      "site_url": "https://www.cheomdanhosp.co.kr/bbs/board.php?bo_table=505010",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "첨단종합병원",
+      "hospitals": [
+        {
+          "name": "첨단종합병원",
+          "tier": "일반종합",
+          "region": "광주",
+          "place": "광주 광산구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "ccmc",
+      "adapter": "generic_html",
+      "list_url": "https://www.ccmc.or.kr/bbs/board.php?bo_table=commu_02",
+      "site_url": "https://www.ccmc.or.kr/bbs/board.php?bo_table=commu_02",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "청주성모병원",
+      "hospitals": [
+        {
+          "name": "청주성모병원",
+          "tier": "일반종합",
+          "region": "충북",
+          "place": "충북 청주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "suh",
+      "adapter": "generic_html",
+      "list_url": "https://suh.or.kr/service_03.html",
+      "site_url": "https://suh.or.kr/service_03.html",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "신천연합병원",
+      "hospitals": [
+        {
+          "name": "신천연합병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 시흥시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "comwel_suncheon",
+      "adapter": "generic_html",
+      "list_url": "https://www.comwel.or.kr/suncheon/info/rcrt.jsp",
+      "site_url": "https://www.comwel.or.kr/suncheon/info/rcrt.jsp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "근로복지공단 순천병원",
+      "hospitals": [
+        {
+          "name": "근로복지공단 순천병원",
+          "tier": "공공·의료원",
+          "region": "전남",
+          "place": "전남 순천시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "gbh",
+      "adapter": "generic_html",
+      "list_url": "http://gbh.or.kr/info/info04.html",
+      "site_url": "http://gbh.or.kr/info/info04.html",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "거붕백병원",
+      "hospitals": [
+        {
+          "name": "거붕백병원",
+          "tier": "일반종합",
+          "region": "경남",
+          "place": "경남 거제시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "comwel_changwon",
+      "adapter": "generic_html",
+      "list_url": "https://www.comwel.or.kr/changwon/info/rcrt.jsp",
+      "site_url": "https://www.comwel.or.kr/changwon/info/rcrt.jsp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "근로복지공단 창원병원",
+      "hospitals": [
+        {
+          "name": "근로복지공단 창원병원",
+          "tier": "공공·의료원",
+          "region": "경남",
+          "place": "경남 창원시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "gwanghyehospital",
+      "adapter": "generic_html",
+      "list_url": "https://www.gwanghyehospital.com:443/bbs/board.php?bo_table=K050500",
+      "site_url": "https://www.gwanghyehospital.com:443/bbs/board.php?bo_table=K050500",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "광혜병원",
+      "hospitals": [
+        {
+          "name": "광혜병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 동래구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "gjmc",
+      "adapter": "generic_html",
+      "list_url": "https://gjmc.or.kr/board/kwzey",
+      "site_url": "https://gjmc.or.kr/board/kwzey",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "충청남도 공주의료원",
+      "hospitals": [
+        {
+          "name": "충청남도 공주의료원",
+          "tier": "공공·의료원",
+          "region": "충남",
+          "place": "충남 공주시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "dswhosp",
+      "adapter": "generic_html",
+      "list_url": "https://www.dswhosp.co.kr/support/recruit.php",
+      "site_url": "https://www.dswhosp.co.kr/support/recruit.php",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "동수원병원",
+      "hospitals": [
+        {
+          "name": "동수원병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 수원시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "comwel_taebaek",
+      "adapter": "generic_html",
+      "list_url": "https://www.comwel.or.kr/taebaek/info/rcrt.jsp",
+      "site_url": "https://www.comwel.or.kr/taebaek/info/rcrt.jsp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "근로복지공단 태백병원",
+      "hospitals": [
+        {
+          "name": "근로복지공단 태백병원",
+          "tier": "공공·의료원",
+          "region": "강원",
+          "place": "강원 태백시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "drbs",
+      "adapter": "generic_html",
+      "list_url": "http://www.drbs.or.kr/page/board/board.php?tno=1415",
+      "site_url": "http://www.drbs.or.kr/page/board/board.php?tno=1415",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "동래봉생병원",
+      "hospitals": [
+        {
+          "name": "동래봉생병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 동래구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "seosanmc",
+      "adapter": "generic_html",
+      "list_url": "https://seosanmc.or.kr/board/recruit_doc",
+      "site_url": "https://seosanmc.or.kr/board/recruit_doc",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "충청남도 서산의료원",
+      "hospitals": [
+        {
+          "name": "충청남도 서산의료원",
+          "tier": "공공·의료원",
+          "region": "충남",
+          "place": "충남 서산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "comwel_ansan",
+      "adapter": "generic_html",
+      "list_url": "https://www.comwel.or.kr/ansan/info/rcrt.jsp",
+      "site_url": "https://www.comwel.or.kr/ansan/info/rcrt.jsp",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "근로복지공단 안산병원",
+      "hospitals": [
+        {
+          "name": "근로복지공단 안산병원",
+          "tier": "공공·의료원",
+          "region": "경기",
+          "place": "경기 안산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "hanganghospital",
+      "adapter": "generic_html",
+      "list_url": "https://www.hanganghospital.com/bbs/board.php?bo_table=recruit",
+      "site_url": "https://www.hanganghospital.com/bbs/board.php?bo_table=recruit",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "메디필드한강병원",
+      "hospitals": [
+        {
+          "name": "메디필드한강병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 용인시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "dwho",
+      "adapter": "generic_html",
+      "list_url": "http://www.dwho.or.kr/bbs/board.php?bo_table=dwhojob",
+      "site_url": "http://www.dwho.or.kr/bbs/board.php?bo_table=dwhojob",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "대우병원",
+      "hospitals": [
+        {
+          "name": "대우병원",
+          "tier": "일반종합",
+          "region": "경남",
+          "place": "경남 거제시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "maryknoll",
+      "adapter": "generic_html",
+      "list_url": "https://www.maryknoll.co.kr/05_community/04.php?sort=b_gid&sort_state=option1",
+      "site_url": "https://www.maryknoll.co.kr/05_community/04.php?sort=b_gid&sort_state=option1",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "메리놀병원",
+      "hospitals": [
+        {
+          "name": "메리놀병원",
+          "tier": "일반종합",
+          "region": "부산",
+          "place": "부산 중구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "camc2",
+      "adapter": "generic_html",
+      "list_url": "http://camc.or.kr/board/syfsx",
+      "site_url": "http://camc.or.kr/board/syfsx",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "충청남도 천안의료원",
+      "hospitals": [
+        {
+          "name": "충청남도 천안의료원",
+          "tier": "공공·의료원",
+          "region": "충남",
+          "place": "충남 천안시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "myongji-sm",
+      "adapter": "generic_html",
+      "list_url": "https://www.myongji-sm.co.kr/index.php/board/list/job/31",
+      "site_url": "https://www.myongji-sm.co.kr/index.php/board/list/job/31",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "명지성모병원",
+      "hospitals": [
+        {
+          "name": "명지성모병원",
+          "tier": "일반종합",
+          "region": "서울",
+          "place": "서울 영등포구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "swdeoksanmc",
+      "adapter": "generic_html",
+      "list_url": "https://swdeoksanmc.com/employ/recruit_notice/list.do",
+      "site_url": "https://swdeoksanmc.com/employ/recruit_notice/list.do",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "수원덕산병원",
+      "hospitals": [
+        {
+          "name": "수원덕산병원",
+          "tier": "일반종합",
+          "region": "경기",
+          "place": "경기 수원시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "tophospital",
+      "adapter": "generic_html",
+      "list_url": "https://tophospital.co.kr/about/recruit.html",
+      "site_url": "https://tophospital.co.kr/about/recruit.html",
+      "strict": true,
+      "max_age_days": 90,
+      "geo_restricted_kr": true,
+      "default_hospital": "검단탑병원",
+      "hospitals": [
+        {
+          "name": "검단탑병원",
+          "tier": "일반종합",
+          "region": "인천",
+          "place": "인천 검단구",
           "match": []
         }
       ]

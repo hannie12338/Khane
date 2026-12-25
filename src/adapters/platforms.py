@@ -1,6 +1,7 @@
 """Reusable recruitment platform adapters: Recruiter.co.kr, Ninehire, and Generic HTML boards."""
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 import re
@@ -10,7 +11,7 @@ import time
 import urllib.parse
 from typing import Any, Dict, List, Optional
 
-from ..classifier import BODY_CONFIRMED, extract_date_range, parse_date_str
+from ..classifier import BODY_CONFIRMED, extract_date_range, kst_today, parse_date_str
 from ..http_client import fetch
 from .common import RawJob, _clean_text, _epoch_ms_to_kst_date, _is_closed_text
 
@@ -358,6 +359,10 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
             else:
                 continue
 
+        max_age = portal.get("max_age_days")
+        if max_age:  # "… 시행 : 2026-12-01 마감 : …" 꼬리표가 붙은 같은 글이 두 번 잡히지 않게
+            title = re.sub(r"\s*(?:시행|접수)\s*:\s*20\d\d.*$", "", title)
+
         if len(title) > 200 or title in seen_titles:
             continue
         # strict: 진료과 메뉴 같은 링크를 공고로 잡지 않는다
@@ -370,6 +375,15 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
         if not deadline and re.search(r"~\s*채용\s*시", text):
             deadline, note = "2099-12-31", "채용시 마감"
 
+        closed = _is_closed_text(text)
+        if max_age and not deadline:  # 마감일 없는 옛날 글이 새 공고 알림으로 나가지 않게
+            posted = re.findall(r"(20\d\d)[.\-/]\s?(\d{1,2})[.\-/]\s?(\d{1,2})", text)
+            newest = max((f"{y}-{int(m):02d}-{int(d):02d}" for y, m, d in posted), default="")
+            if newest and newest < (kst_today() - dt.timedelta(days=max_age)).isoformat():
+                closed = True
+        if max_age and re.search(r"\[\s*(?:종료|완료|채용\s*완료)\s*\]", title):
+            closed = True
+
         seen_titles.add(title)
         jobs.append(
             RawJob(
@@ -378,7 +392,7 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
                 note=note,
                 start=start,
                 deadline=deadline,
-                closed=_is_closed_text(text),
+                closed=closed,
                 extra_text=text,
             )
         )
