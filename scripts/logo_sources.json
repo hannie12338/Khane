@@ -748,14 +748,23 @@
   "home": "http://dudh.dankook.ac.kr"
  },
  "원광대학교치과병원": {
-  "home": "http://www.wkdh.ac.kr"
+  "home": "http://www.wkdh.ac.kr",
+  "holes": [
+   0.2,
+   1
+  ]
  },
  "조선대학교치과병원": {
-  "home": "dent.chosun.ac.kr"
+  "home": "dent.chosun.ac.kr",
+  "src": "https://dent.chosun.ac.kr:1443/groups/www/images/comm/h_logo_01.png"
  },
  "전남대학교치과병원": {
   "home": "www.cnudh.co.kr",
-  "src": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg"
+  "src": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg",
+  "holes": [
+   0.16,
+   1
+  ]
  },
  "전북대학교치과병원": {
   "home": "www.jbudh.co.kr"
@@ -765,10 +774,15 @@
   "src": "https://www.pnudh.co.kr/resources/pnudh/images/layout/logo.png"
  },
  "강원대학교치과병원": {
-  "home": "https://www.knudh.or.kr"
+  "home": "https://www.knudh.or.kr",
+  "holes": true
  },
  "대구가톨릭대학교 칠곡가톨릭병원": {
-  "home": "http://www.tcmcch.co.kr/"
+  "home": "http://www.tcmcch.co.kr/",
+  "holes": [
+   0.26,
+   1
+  ]
  },
  "계명대학교 경주동산병원": {
   "home": "http://kjds.or.kr/new/main/index.php"
@@ -841,10 +855,15 @@
   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Korean_Red_Cross-KO.svg"
  },
  "국립재활원": {
-  "home": "http://www.nrc.go.kr"
+  "home": "http://www.nrc.go.kr",
+  "src": "https://www.nrc.go.kr/static/nrc/image/header/nrc.png"
  },
  "국립교통재활병원": {
-  "home": "http://www.ntrh.or.kr"
+  "home": "http://www.ntrh.or.kr",
+  "holes": [
+   0.12,
+   0.75
+  ]
  },
  "국립마산병원": {
   "home": "http://www.nmh.go.kr"
@@ -856,25 +875,38 @@
   "home": "http://www.mokpomc.or.kr"
  },
  "강원특별자치도 강릉의료원": {
-  "home": "http://www.gnmc.or.kr"
+  "home": "http://www.gnmc.or.kr",
+  "src": "https://www.gnmc.or.kr/images/logo.png"
  },
  "강원특별자치도 삼척의료원": {
   "home": "http://www.ksmc.or.kr"
  },
  "강원특별자치도 속초의료원": {
-  "home": "http://www.sokchomc.co.kr"
+  "home": "http://www.sokchomc.co.kr",
+  "holes": [
+   0.27,
+   1
+  ]
  },
  "경상남도 마산의료원": {
   "home": "http://www.mmc.or.kr"
  },
  "경상북도 포항의료원": {
-  "home": "http://www.pmc.or.kr"
+  "home": "http://www.pmc.or.kr",
+  "holes": [
+   0.25,
+   1
+  ]
  },
  "전북특별자치도 군산의료원": {
   "home": "http://www.gunmed.or.kr/"
  },
  "전북특별자치도 남원의료원": {
-  "home": "http://www.namwonmed.or.kr"
+  "home": "http://www.namwonmed.or.kr",
+  "holes": [
+   0.2,
+   1
+  ]
  },
  "제주특별자치도 서귀포의료원": {
   "home": "http://www.smed.or.kr"
@@ -883,49 +915,73 @@
   "home": "http://www.jejumed.com"
  },
  "충청남도 공주의료원": {
-  "home": "http://www.gjmc.or.kr"
+  "home": "http://www.gjmc.or.kr",
+  "holes": [
+   0.21,
+   1
+  ]
  },
  "충청남도 서산의료원": {
   "home": "http://www.seosanmc.or.kr"
  },
  "충청남도 천안의료원": {
-  "home": "http://camc.or.kr"
+  "home": "http://camc.or.kr",
+  "holes": [
+   0.32,
+   1
+  ]
  },
  "충청남도 홍성의료원": {
-  "home": "http://www.hsmc.or.kr/"
+  "home": "http://www.hsmc.or.kr/",
+  "holes": [
+   0.27,
+   1
+  ]
  },
  "충청북도 충주의료원": {
   "home": "http://www.cjmct.or.kr"
  },
- "창원파티마병원": {
-  "home": "https://www.fatimahosp.co.kr/"
- },
  "동의병원": {
-  "home": "http://www.demc.kr/"
- },
- "청주 하나병원": {
-  "home": "http://www.cjhana.co.kr"
+  "home": "http://www.demc.kr/",
+  "holes": [
+   0.33,
+   1
+  ]
  },
  "첨단종합병원": {
-  "home": "http://www.cheomdanhosp.co.kr"
+  "home": "http://www.cheomdanhosp.co.kr",
+  "holes": [
+   0.21,
+   1
+  ]
  },
  "백제병원": {
-  "home": "http://www.bjhosp.co.kr/index.asp"
+  "home": "http://www.bjhosp.co.kr/index.asp",
+  "holes": [
+   0.27,
+   1
+  ]
  },
  "수원덕산병원": {
   "home": "https://swdeoksanmc.com/main/"
  },
  "청주 한국병원": {
-  "home": "http://www.hanhsp.co.kr"
+  "home": "http://www.hanhsp.co.kr",
+  "holes": [
+   0.21,
+   1
+  ]
  },
  "삼육서울병원": {
-  "home": "http://www.symcs.co.kr"
+  "home": "http://www.symcs.co.kr",
+  "src": "https://www.symcs.co.kr/img/main_logo.svg"
  },
  "조은금강병원": {
   "home": "http://www.ggmc.or.kr/"
  },
  "강릉동인병원": {
-  "home": "http://www.dong-in.or.kr"
+  "home": "http://www.dong-in.or.kr",
+  "src": "http://www.dong-in.or.kr/img/h1_logo.png"
  },
  "평택 굿모닝병원": {
   "home": "http://www.goodmhospital.co.kr"
@@ -934,7 +990,8 @@
   "home": "http://5388hyosunghospital.com"
  },
  "인천 한림병원": {
-  "home": "http://www.hallym.net/"
+  "home": "http://www.hallym.net/",
+  "src": "http://www.hallym.net/pub/images/logo.svg"
  },
  "청주성모병원": {
   "home": "http://www.ccmc.or.kr"
@@ -946,7 +1003,11 @@
   "home": "http://bsm.or.kr"
  },
  "한일병원": {
-  "home": "http://www.kepcomedi.co.kr"
+  "home": "http://www.kepcomedi.co.kr",
+  "holes": [
+   0.2,
+   1
+  ]
  },
  "유성선병원": {
   "home": "http://yuseongsunhospital.com/main/"
@@ -955,64 +1016,90 @@
   "home": "http://www.bumin.co.kr/busan/"
  },
  "메리놀병원": {
-  "home": "http://www.maryknoll.co.kr"
+  "home": "http://www.maryknoll.co.kr",
+  "holes": [
+   0.28,
+   1
+  ]
  },
  "동수원병원": {
   "home": "http://www.dswhosp.co.kr"
  },
  "거붕백병원": {
-  "home": "http://gbh.or.kr/"
+  "home": "http://gbh.or.kr/",
+  "holes": true
  },
  "지샘병원": {
   "home": "http://www.gsamhospital.com"
  },
  "한도병원": {
-  "home": "http://www.handoh.com"
- },
- "목포기독병원": {
-  "home": "http://www.mch.co.kr"
+  "home": "http://www.handoh.com",
+  "holes": true
  },
  "익산병원": {
   "home": "http://www.iksanhp.com/"
  },
  "곽병원": {
-  "home": "http://www.kwakh.co.kr/"
+  "home": "http://www.kwakh.co.kr/",
+  "holes": true
  },
  "포천우리병원": {
   "home": "http://www.swoori.co.kr/"
  },
  "진주고려병원": {
-  "home": "http://jinjukoreahospital.co.kr/"
+  "home": "http://jinjukoreahospital.co.kr/",
+  "holes": [
+   0.23,
+   1
+  ]
  },
  "제천서울병원": {
   "home": "http://www.seoulhp.co.kr/"
  },
  "다보스병원": {
-  "home": "http://www.davoshospital.co.kr"
+  "home": "http://www.davoshospital.co.kr",
+  "holes": true
  },
  "서울 부민병원": {
   "home": "http://www.bumin.co.kr/seoul"
  },
  "세명종합병원": {
-  "home": "http://www.smhospital.kr"
+  "home": "http://www.smhospital.kr",
+  "holes": [
+   0.23,
+   1
+  ]
  },
  "청구성심병원": {
   "home": "http://www.cgss.co.kr/"
  },
  "제주 한국병원": {
-  "home": "http://www.hankookhospital.co.kr"
+  "home": "http://www.hankookhospital.co.kr",
+  "src": "https://www.hankookhospital.co.kr/img/common/logo.png"
  },
  "성남중앙병원": {
-  "home": "http://www.schosp.co.kr"
+  "home": "http://www.schosp.co.kr",
+  "holes": [
+   0.23,
+   1
+  ]
  },
  "광양사랑병원": {
   "home": "http://www.gysarang.com/"
  },
  "구병원": {
-  "home": "http://www.gooh.co.kr"
+  "home": "http://www.gooh.co.kr",
+  "holes": [
+   0.39,
+   1
+  ]
  },
  "KS병원": {
-  "home": "http://www.kshosp.com"
+  "home": "http://www.kshosp.com",
+  "holes": [
+   0.37,
+   1
+  ]
  },
  "뉴고려병원": {
   "home": "http://www.nkhospital.net"
@@ -1021,46 +1108,86 @@
   "home": "http://www.seran.co.kr/"
  },
  "무안병원": {
-  "home": "http://www.muangh.co.kr"
+  "home": "http://www.muangh.co.kr",
+  "holes": [
+   0.26,
+   1
+  ]
  },
  "혜민병원": {
-  "home": "http://www.e-hyemin.co.kr"
+  "home": "http://www.e-hyemin.co.kr",
+  "src": "https://www.e-hyemin.co.kr/site/2/view/lay/inc/images/logo.png"
  },
  "나사렛국제병원": {
-  "home": "http://www.nasaret.co.kr/"
+  "home": "http://www.nasaret.co.kr/",
+  "holes": [
+   0.24,
+   1
+  ]
  },
  "비에이치에스한서병원": {
-  "home": "http://www.hanseohospital.or.kr"
+  "home": "http://www.hanseohospital.or.kr",
+  "holes": [
+   0.28,
+   1
+  ]
  },
  "동군산병원": {
-  "home": "http://www.donggunsanhosp.co.kr"
+  "home": "http://www.donggunsanhosp.co.kr",
+  "holes": true
  },
  "빌리브세웅병원": {
   "home": "https://believesewoong.co.kr/"
  },
  "성남정병원": {
-  "home": "http://www.chungsh.com"
+  "home": "http://www.chungsh.com",
+  "holes": [
+   0.24,
+   0.86
+  ]
  },
  "김천제일병원": {
-  "home": "http://www.jeilh.com"
+  "home": "http://www.jeilh.com",
+  "holes": [
+   0.23,
+   1
+  ]
  },
  "청아병원": {
-  "home": "http://www.camc.co.kr/"
+  "home": "http://www.camc.co.kr/",
+  "src": "http://www.camc.co.kr/assets/images/chunga/logo_re.png"
  },
  "동신병원": {
-  "home": "http://www.dshospital.co.kr"
+  "home": "http://www.dshospital.co.kr",
+  "holes": true
  },
  "상무병원": {
-  "home": "http://www.sangmoohospital.co.kr/"
+  "home": "http://www.sangmoohospital.co.kr/",
+  "holes": [
+   0.14,
+   1
+  ]
  },
  "순천한국병원": {
-  "home": "http://www.hankook.or.kr"
+  "home": "http://www.hankook.or.kr",
+  "holes": [
+   0.38,
+   1
+  ]
  },
  "양산성모병원": {
-  "home": "https://www.yangsansm.com"
+  "home": "https://www.yangsansm.com",
+  "holes": [
+   0.23,
+   1
+  ]
  },
  "에이치플러스양지병원": {
-  "home": "http://www.newyjh.com"
+  "home": "http://www.newyjh.com",
+  "holes": [
+   0.35,
+   1
+  ]
  },
  "여수전남병원": {
   "home": "http://www.yscnhosp.com"
@@ -1069,96 +1196,186 @@
   "home": "https://www.jehk.kr"
  },
  "영도병원": {
-  "home": "http://www.ydh.co.kr"
+  "home": "http://www.ydh.co.kr",
+  "holes": [
+   0.18,
+   1
+  ]
  },
  "진주 제일병원": {
-  "home": "http://www.chinjujeil.co.kr"
+  "home": "http://www.chinjujeil.co.kr",
+  "holes": [
+   0.26,
+   1
+  ]
  },
  "대림성모병원": {
-  "home": "http://www.drh.co.kr"
+  "home": "http://www.drh.co.kr",
+  "holes": true
  },
  "오산한국병원": {
-  "home": "http://www.oshankook.net/"
+  "home": "http://www.oshankook.net/",
+  "holes": [
+   0.22,
+   1
+  ]
  },
  "대전한국병원": {
   "home": "https://www.djh.kr"
  },
  "구미강동병원": {
-  "home": "http://www.gumigd.co.kr"
+  "home": "http://www.gumigd.co.kr",
+  "holes": [
+   0,
+   0.68
+  ]
  },
  "신천연합병원": {
   "home": "http://www.suh.or.kr"
  },
  "광혜병원": {
-  "home": "http://www.gwanghyehospital.com"
+  "home": "http://www.gwanghyehospital.com",
+  "keep": [
+   0,
+   0.35
+  ]
  },
  "동래봉생병원": {
-  "home": "http://www.drbs.or.kr"
+  "home": "http://www.drbs.or.kr",
+  "holes": [
+   0.23,
+   1
+  ]
  },
  "메디필드한강병원": {
-  "home": "https://www.hanganghospital.com/"
+  "home": "https://www.hanganghospital.com/",
+  "holes": [
+   0.3,
+   1
+  ]
  },
  "대우병원": {
-  "home": "http://www.dwho.or.kr"
+  "home": "http://www.dwho.or.kr",
+  "holes": [
+   0.17,
+   1
+  ]
  },
  "명지성모병원": {
-  "home": "http://www.myongji-sm.co.kr/"
+  "home": "http://www.myongji-sm.co.kr/",
+  "holes": [
+   0.2,
+   1
+  ]
  },
  "검단탑병원": {
-  "home": "http://www.tophospital.co.kr/"
+  "home": "http://www.tophospital.co.kr/",
+  "holes": [
+   0.13,
+   1
+  ]
  },
  "연세대학교치과대학병원": {
   "home": "www.yuhs.or.kr"
  },
  "계명대학교 대구동산병원": {
-  "home": "https://daegu.dsmc.or.kr:49880"
+  "home": "https://daegu.dsmc.or.kr:49880",
+  "holes": [
+   0.14,
+   1
+  ]
  },
  "빛고을전남대학교병원": {
-  "home": "https://www.cnubh.com"
+  "home": "https://www.cnubh.com",
+  "holes": [
+   0.17,
+   1
+  ]
  },
  "전라남도 강진의료원": {
-  "home": "http://www.gjmed.or.kr"
+  "home": "http://www.gjmed.or.kr",
+  "holes": [
+   0.21,
+   1
+  ]
  },
  "전라남도 순천의료원": {
-  "home": "https://jsmc.or.kr"
+  "home": "https://jsmc.or.kr",
+  "keep": [
+   0,
+   0.3
+  ]
  },
  "센텀종합병원": {
-  "home": "https://www.centumhospital.com"
+  "home": "https://www.centumhospital.com",
+  "keep": [
+   0,
+   0.3
+  ]
  },
  "아산충무병원": {
   "home": "https://www.asancm.co.kr"
  },
  "더블유병원": {
-  "home": "https://www.w-hospital.co.kr"
+  "home": "https://www.w-hospital.co.kr",
+  "holes": [
+   0,
+   0.72
+  ]
  },
  "경산중앙병원": {
-  "home": "http://www.gsjoongang.com"
+  "home": "http://www.gsjoongang.com",
+  "holes": [
+   0.28,
+   1
+  ]
  },
  "해남우리종합병원": {
   "home": "http://hnwoori.co.kr"
  },
  "나은병원": {
-  "home": "http://www.luga.co.kr"
+  "home": "http://www.luga.co.kr",
+  "holes": [
+   0.24,
+   1
+  ]
  },
  "울산시티병원": {
-  "home": "http://www.cityhospital.co.kr"
+  "home": "http://www.cityhospital.co.kr",
+  "src": "http://www.cityhospital.co.kr/img/logo_black.png"
  },
  "여수제일병원": {
-  "home": "https://jeilhp.com"
+  "home": "https://jeilhp.com",
+  "holes": [
+   0.24,
+   1
+  ]
  },
  "해운대부민병원": {
   "home": "https://bumin.co.kr/haeundae/"
  },
  "울산 중앙병원": {
-  "home": "https://www.ulsanjoongang.co.kr"
+  "home": "https://www.ulsanjoongang.co.kr",
+  "holes": [
+   0.35,
+   1
+  ]
  },
  "단원병원": {
-  "home": "http://www.dwhosp.co.kr"
+  "home": "http://www.dwhosp.co.kr",
+  "holes": [
+   0.35,
+   1
+  ]
  },
  "김해복음병원": {
   "home": "http://www.gimhaebokum.com"
  },
  "평택성모병원": {
-  "home": "http://www.ptsm.co.kr"
+  "home": "http://www.ptsm.co.kr",
+  "keep": [
+   0,
+   0.35
+  ]
  }
 }
