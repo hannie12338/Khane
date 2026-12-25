@@ -372,10 +372,14 @@
   ]
  },
  "국민건강보험공단": {
-  "from": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png",
+  "from": "https://i.namu.wiki/i/Tv8C64yWg0lWG1jAzrcpdqanjtrq_LC6na6uEeuGHkC77UdHBX_91nej3h9KkoiIe8QN94ZhCghjaS28NEmRkwMtFtyOCzzV40aB0fYjd4SuKfb-xbZ0A5su0W5Y2KXB7RgKkhI6ZpdrtMUaX7eR5w.svg",
   "page": "https://www.nhis.or.kr",
-  "files": [],
-  "error": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0"
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/Tv8C64yWg0lWG1jAzrcpdqanjtrq_LC6na6uEeuGHkC77UdHBX_91nej3h9KkoiIe8QN94ZhCghjaS28NEmRkwMtFtyOCzzV40aB0fYjd4SuKfb-xbZ0A5su0W5Y2KXB7RgKkhI6ZpdrtMUaX7eR5w.svg",
+    "file": "237f59ff3a4c.bin"
+   }
+  ]
  },
  "한국건강관리협회": {
   "from": "https://www.kahp.or.kr/resources/common/images/ho/header_logo.png",
@@ -464,6 +468,108 @@
    {
     "url": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg",
     "file": "f7fe25164455.bin"
+   }
+  ]
+ },
+ "대한결핵협회": {
+  "from": "https://i.namu.wiki/i/8h0-QvomnxWB9W30L6lE8lWgXHVm46EGHt6f2_qEaW-PcavqOVZYSax0VMIbJe4g6ws9tqKw-HV4wy2nbpXkPBnxWTHd7gNTQaIQeovgMazIejDItQA6EzVD8SEVTbitSVnm4tw3ni5LwsHfyBf9ug.svg",
+  "page": "https://www.knta.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/8h0-QvomnxWB9W30L6lE8lWgXHVm46EGHt6f2_qEaW-PcavqOVZYSax0VMIbJe4g6ws9tqKw-HV4wy2nbpXkPBnxWTHd7gNTQaIQeovgMazIejDItQA6EzVD8SEVTbitSVnm4tw3ni5LwsHfyBf9ug.svg",
+    "file": "8b5728fec153.bin"
+   }
+  ]
+ },
+ "레이": {
+  "from": "www.raymedical.com",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "테크하임": {
+  "from": "www.techheim.com",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "메디칼스탠다드": {
+  "from": "https://www.medicalstandard.com/imgs/logo.jpg",
+  "page": "https://www.medicalstandard.com",
+  "files": [
+   {
+    "url": "https://www.medicalstandard.com/imgs/logo.jpg",
+    "file": "0fc524089975.bin"
+   }
+  ]
+ },
+ "KTC": {
+  "from": "https://i.namu.wiki/i/BmtRK953baZ6CuGGQfECg75j-oVS4vCgktv_SaRHreZ0zn6BR5IMLZNle2dH9kB7fNdndV0u4D4aoZATabHxhiedmQzptuo8roC26SLelJDFwGGMoLyUStRL4r0H_joo-xKd2patsUx8H3AMi8wLNQ.svg",
+  "page": "https://www.ktc.re.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/BmtRK953baZ6CuGGQfECg75j-oVS4vCgktv_SaRHreZ0zn6BR5IMLZNle2dH9kB7fNdndV0u4D4aoZATabHxhiedmQzptuo8roC26SLelJDFwGGMoLyUStRL4r0H_joo-xKd2patsUx8H3AMi8wLNQ.svg",
+    "file": "bae93826454f.bin"
+   }
+  ]
+ },
+ "KORAD": {
+  "from": "https://i.namu.wiki/i/wSwMj7m5VeqeDglRWOS4vdOeJZBF_O0YQgc6UmlDobzoJcIJG96UWdFOUxFNdFs_XHT7fwl-Pyzvs4Lb6C9JItGU_3beV-BXjsSO2hBP6WKRjf8wue4wt5ji0PXP5rwd-s-Vv893RoW2r2BLh_s7oQ.svg",
+  "page": "https://www.korad.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/wSwMj7m5VeqeDglRWOS4vdOeJZBF_O0YQgc6UmlDobzoJcIJG96UWdFOUxFNdFs_XHT7fwl-Pyzvs4Lb6C9JItGU_3beV-BXjsSO2hBP6WKRjf8wue4wt5ji0PXP5rwd-s-Vv893RoW2r2BLh_s7oQ.svg",
+    "file": "2972f3451524.bin"
+   }
+  ]
+ },
+ "KINS": {
+  "from": "https://i.namu.wiki/i/qb_MUrzBk62KZIHbsvKCKDA5UR34Lgg5-j-Q77EeLy-86bTTy0qBr4ZMXLWhPMh6kyymG2kPCW1T8sM4GA1Ljhz8FMwlPS42OSgj_LPXvL2GLJTQr6GXQPpPM9iMrgoVXMmb7YRq-J8SUURjW3eURA.svg",
+  "page": "https://www.kins.re.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/qb_MUrzBk62KZIHbsvKCKDA5UR34Lgg5-j-Q77EeLy-86bTTy0qBr4ZMXLWhPMh6kyymG2kPCW1T8sM4GA1Ljhz8FMwlPS42OSgj_LPXvL2GLJTQr6GXQPpPM9iMrgoVXMmb7YRq-J8SUURjW3eURA.svg",
+    "file": "90391ce8178e.bin"
+   }
+  ]
+ },
+ "KAERI": {
+  "from": "https://i.namu.wiki/i/bL_SY0_lcuKgKrZOru0-e8-CZryAzlQ458dqbGSey3Nx7yLEAl8CaDrptVId_B5NeRHNywyzi4pnJBjxw2qTLRrUbqN8ShNyTTIJsjiS-YgROPPDraAIB1-5l0b5zcgH2c8kI7jXBjZNhVQ0hFCnpA.svg",
+  "page": "https://www.kaeri.re.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/bL_SY0_lcuKgKrZOru0-e8-CZryAzlQ458dqbGSey3Nx7yLEAl8CaDrptVId_B5NeRHNywyzi4pnJBjxw2qTLRrUbqN8ShNyTTIJsjiS-YgROPPDraAIB1-5l0b5zcgH2c8kI7jXBjZNhVQ0hFCnpA.svg",
+    "file": "9e5507f0ad66.bin"
+   }
+  ]
+ },
+ "원자력안전위원회": {
+  "from": "https://i.namu.wiki/i/jyH7TwjXBbez_P3fDiMOTQvxq1Pi7bHwEJe36l4Vow4YeLt5JOgzCvVz7unHz6_gaN9XcwTUdA848oZrS8hneiEhYOtYDpbN6ojLCMGsL1qbyH-JUHDWgpF7H2k0VCxDssK3dl9RipmANXgbCPVU7g.svg",
+  "page": "https://www.nssc.go.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/jyH7TwjXBbez_P3fDiMOTQvxq1Pi7bHwEJe36l4Vow4YeLt5JOgzCvVz7unHz6_gaN9XcwTUdA848oZrS8hneiEhYOtYDpbN6ojLCMGsL1qbyH-JUHDWgpF7H2k0VCxDssK3dl9RipmANXgbCPVU7g.svg",
+    "file": "e15d9e520c6a.bin"
+   }
+  ]
+ },
+ "한국공항보안": {
+  "from": "https://i.namu.wiki/i/G38QM9rQNnIOap5sD106bwsOyX8SjBYUoNrmXi-fIFsR_gdQot20Ttp9GmxjRY4HDx1M5CPkTEDi0mpKnbrcaZbuNSM2pqRoW_yTn-VF2IJ10hcjlqslmCRgp-9reqFZ0VIK3L6T6g8u4qeIP4XzfQ.svg",
+  "page": "https://www.kasc.co.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/G38QM9rQNnIOap5sD106bwsOyX8SjBYUoNrmXi-fIFsR_gdQot20Ttp9GmxjRY4HDx1M5CPkTEDi0mpKnbrcaZbuNSM2pqRoW_yTn-VF2IJ10hcjlqslmCRgp-9reqFZ0VIK3L6T6g8u4qeIP4XzfQ.svg",
+    "file": "7bd8b5aaf8ed.bin"
+   }
+  ]
+ },
+ "NECA": {
+  "from": "https://i.namu.wiki/i/Wj9z1p9yL8hpA3FDWGdsqj6xi55Y75Y7tB-OA3rGyC8OV2ySWUrhiFqquU4_m9XKT2jOW7WzeluckShBONRUyzxW5wddeGErgc36bicrhugGSKHGky95nWh7ppYrHdSw482hFqn0WBFXwadVA899FQ.svg",
+  "page": "https://www.neca.re.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/Wj9z1p9yL8hpA3FDWGdsqj6xi55Y75Y7tB-OA3rGyC8OV2ySWUrhiFqquU4_m9XKT2jOW7WzeluckShBONRUyzxW5wddeGErgc36bicrhugGSKHGky95nWh7ppYrHdSw482hFqn0WBFXwadVA899FQ.svg",
+    "file": "4cac20af08f9.bin"
    }
   ]
  }
