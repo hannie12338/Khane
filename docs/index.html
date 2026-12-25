@@ -3482,6 +3482,7 @@ function renderJobs(){
       const nextStar = !cur.starred;
       const nextStage = nextStar ? (cur.stage || "관심") : (cur.stage === "관심" ? "" : (cur.stage || ""));
       await saveBookmark(id, { starred: nextStar, stage: nextStage });
+      apOnStar(id, nextStar);
       toast(nextStar ? "관심 공고에 추가했습니다." : "관심 공고에서 해제했습니다.");
     }));
     container.querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
@@ -3710,6 +3711,7 @@ function isStale(h){ return h.status === "kr_only" && !!h.last_ok && h.last_ok.s
 function shortDay(s){ const [, m, d] = String(s).slice(0,10).split("-"); return `${+m}/${+d}`; }
 
 function updateSummaryCards(){
+  apFromStars();
   const s = APP.docs.summary || {};
   const active = s.active_hospitals ?? s.total_hospitals ?? 0;
   const ok = s.ok_hospitals ?? 0;
@@ -5556,6 +5558,7 @@ function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(
 function apTermOf(d){ d = d || apToday(); return d.slice(0,4) + (Number(d.slice(5,7)) <= 6 ? " 상반기" : " 하반기"); }
 function apProgress(r){
   const s = r.s || [];
+  if (apBlank(r)) return "지원 예정";
   if (s[0] === "미응시") return "미응시";
   if (s[0] === "불합격") return "서류 탈락";
   if (s[0] !== "합격") return "서류 결과 대기";
@@ -5578,18 +5581,21 @@ function renderApps(){
   const terms = [...new Set(all.map(([, r]) => r.term).filter(Boolean))].sort().reverse();
   if (AP_TERM && !terms.includes(AP_TERM)) AP_TERM = "";
   $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
-  const rows = all.filter(([, r]) => !AP_TERM || r.term === AP_TERM).sort((a, b) => String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
+  // 지원 예정은 마감 빠른 순으로 위에(지난 것은 뒤), 지원한 것은 최근 순
+  const rank = r => !apBlank(r) ? "2" : (r.due && r.due < apToday() ? "1" : "0" + (r.due || "9999"));
+  const rows = all.filter(([, r]) => !AP_TERM || r.term === AP_TERM).sort((a, b) => rank(a[1]).localeCompare(rank(b[1])) || String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
+  const planned = rows.filter(([, r]) => apBlank(r)).length;
   const c = loadSyncConfig();
   $("apCode").textContent = c ? `내 코드 ${c.gist_id.slice(0,6)} 에 저장` : "이 기기에만 저장 (위 '동기화'에서 내 코드 연결)";
   const cnt = (i, v) => rows.filter(([, r]) => (r.s || [])[i] === v).length;
   const rate = i => { const p = cnt(i,"합격"), t = p + cnt(i,"불합격"); return t ? `${Math.round(p / t * 100)}%` : "-"; };
-  $("apStats").innerHTML = `<div><b>${rows.length}</b>지원</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
+  $("apStats").innerHTML = `<div><b>${rows.length - planned}</b>지원${planned ? ` · 예정 ${planned}` : ""}</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
   $("apOrgs").innerHTML = Object.keys(APP.intel?.hospitals || {}).map(n => `<option value="${esc(n)}">`).join("");
   const cls = v => v === "합격" ? "ok" : v === "불합격" ? "no" : v === "대기" ? "wait" : "";
   $("apList").innerHTML = rows.map(([id, r]) => {
     const days = r.applied ? Math.round((Date.parse(apToday()) - Date.parse(r.applied)) / 86400000) : null;
     return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span>${esc(apProgress(r))}</span></div>
-      <div class="ap-sub">${[r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "필기 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="ap-sub">${[r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "필기 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (d => d > 0 ? ` (D-${d})` : d === 0 ? " (오늘)" : " (지남)")(Math.round((Date.parse(r.due) - Date.parse(apToday())) / 86400000)) : "") : ""].filter(Boolean).map(esc).join(" · ")}</div>
       <div class="ap-steps">${AP_STAGES.map((n, i) => `<span class="ap-step ${cls((r.s||[])[i])}">${n} ${esc((r.s||[])[i] || "-")}</span>`).join("")}</div>
       ${r.memo ? `<div class="ap-memo">${esc(r.memo)}</div>` : ""}</div>`;
   }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원완료"로 저장하면 여기에 생깁니다.</div>`;
@@ -5632,12 +5638,47 @@ function apImportText(text){
   if (n){ storeApps(all); scheduleSyncPush(); renderApps(); }
   return n;
 }
+function apJob(jobId){ return (APP.docs.jobs || []).find(x => x.id === jobId) || (APP.docs.alt_jobs || []).find(x => x.id === jobId); }
+function apDue(j){ return j && j.deadline && j.deadline < "2090" ? j.deadline.slice(0,10) : ""; }
+function apBlank(r){ return !r.applied && !(r.s || []).some(Boolean); }
+function apNewRec(j){
+  const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
+  return { org: j.org, size, role: j.field || "", type: (ELIG[j.id]?.emp) || "", exam: "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "" };
+}
+// 별표 = 지원 예정. 지원일은 비워 두고, 지원 전 기록은 별표를 빼면 같이 지운다
+function apOnStar(jobId, on){
+  const key = "j:" + jobId, cur = loadApps()[key], j = apJob(jobId);
+  if (on && j && (!cur || cur.del || cur.ts === 1)) apPut(key, apNewRec(j));
+  else if (!on && cur && !cur.del && apBlank(cur) && !cur.memo) apPut(key, { del: true });
+}
+// 이미 별표한 공고를 채워 넣고, 공고 마감일이 바뀌면 따라간다.
+// 자동으로 만든 기록은 ts를 1로 둬서 다른 기기에서 직접 고친 내용이 항상 이긴다
+function apFromStars(){
+  const all = loadApps(); let changed = false;
+  const live = Object.values(all).filter(r => r && !r.del);
+  Object.entries(APP.bookmarks || {}).forEach(([id, b]) => {
+    const j = apJob(id), key = "j:" + id;
+    if (!b || !b.starred || !j || all[key] || dleft(j) < 0) return;
+    if (live.some(r => r.org === j.org && apDue(j) && r.due === apDue(j))) return;
+    all[key] = { ...apNewRec(j), ts: 1 }; changed = true;
+  });
+  Object.entries(all).forEach(([id, r]) => {
+    if (!id.startsWith("j:") || r.del) return;
+    const due = apDue(apJob(id.slice(2)));
+    if (due && r.due !== due){ r.due = due; changed = true; }
+  });
+  if (changed){ storeApps(all); scheduleSyncPush(); renderApps(); }
+}
 function apFromJob(jobId, stage){
   if (!["지원완료","서류합격","면접"].includes(stage)) return;
-  const j = (APP.docs.jobs || []).find(x => x.id === jobId); if (!j || loadApps()["j:" + jobId]) return;
-  const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
-  apPut("j:" + jobId, { org: j.org, size, role: j.field || "", type: (ELIG[jobId]?.emp) || "", exam: "", s: [stage === "지원완료" ? "대기" : "합격", "", "", ""], applied: apToday(), due: j.deadline && j.deadline < "2090" ? j.deadline : "", term: apTermOf(), memo: "" });
-  toast("지원 현황에도 추가했습니다.", "ok");
+  const j = apJob(jobId); if (!j) return;
+  const key = "j:" + jobId, old = loadApps()[key];
+  const r = old && !old.del ? { ...old } : apNewRec(j);
+  if (r.applied) return;
+  r.applied = apToday(); r.term = apTermOf(r.applied);
+  r.s = [...(r.s || [])]; if (!r.s[0]) r.s[0] = stage === "지원완료" ? "대기" : "합격";
+  apPut(key, r);
+  toast("지원 현황에도 반영했습니다.", "ok");
 }
 function apMerge(remote){
   const all = loadApps(); let changed = false, newer = false;
@@ -5646,7 +5687,14 @@ function apMerge(remote){
   if (changed){ storeApps(all); renderApps(); }
   return newer;
 }
-$("tApps").addEventListener("click", () => { setTab("apps"); renderApps(); });
+$("tApps").addEventListener("click", () => { setTab("apps"); apFromStars(); renderApps(); });
+// 직접 추가할 때 병원을 고르면 열려 있는 공고의 마감일을 채운다
+$("apOrg").addEventListener("change", () => {
+  if ($("apDue").value) return;
+  const k = normOrgKey($("apOrg").value);
+  const due = (APP.docs.jobs || []).filter(j => k && normOrgKey(j.org) === k && dleft(j) >= 0).map(apDue).filter(Boolean).sort()[0];
+  if (due) $("apDue").value = due;
+});
 $("apTerm").addEventListener("change", () => { AP_TERM = $("apTerm").value; renderApps(); });
 $("apAdd").addEventListener("click", () => apOpen(null));
 $("apCancel").addEventListener("click", () => { $("apForm").hidden = true; });
