@@ -900,41 +900,17 @@
    "page": "https://www.hibrain.net/",
    "from": "www.hibrain.net"
   },
-  "바텍": {
-   "url": "logos/979bab89314a.png",
-   "src": "https://static.wixstatic.com/media/aa931b_c7ed7a0e41ff4b389bc6f68eab0ca59d~mv2.png/v1/fill/w_79,h_26,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/CI_vatech_primary_PNG_191114-03.png",
-   "page": "https://www.vatechnetworks.com/vatech",
-   "from": "www.vatech.co.kr"
-  },
   "루닛": {
    "url": "logos/a6d75f7dcf9f.svg",
    "src": "https://lunit.io/en/wp-content/uploads/2025/08/Lunit_Logo.svg",
    "page": "https://www.lunit.io/en/",
    "from": "lunit.io"
   },
-  "IQVIA": {
-   "url": "logos/789c34f61d46.png",
-   "src": "https://www.iqvia.com/-/media/iqvia/aiassistanticon15x20.png?h=63&w=84&hash=9C461219C96A8D91F27F2B5C17723FD3",
-   "page": "https://www.iqvia.com",
-   "from": "www.iqvia.com"
-  },
-  "인피니트헬스케어": {
-   "url": "logos/4d4383c314eb.svg",
-   "src": "https://www.infinittna.com/wp-content/uploads/infinitt-logo-white.svg",
-   "page": "https://www.infinittna.com/",
-   "from": "www.infinitt.com"
-  },
   "인천국제공항보안": {
    "url": "logos/0f5f4b125608.png",
    "src": "https://www.airportsc.kr/img/logo_on.png",
    "page": "https://www.airportsc.kr",
    "from": "www.airportsc.kr"
-  },
-  "국민연금공단": {
-   "url": "logos/d69faa0de649.png",
-   "src": "https://www.nps.or.kr/images/gate/copy4.png",
-   "page": "https://www.nps.or.kr/gate.do",
-   "from": "www.nps.or.kr"
   },
   "한국비파괴검사협회": {
    "url": "logos/638cab7a5084.png",
@@ -971,28 +947,92 @@
    "src": "https://isomer-user-content.by.gov.sg/81/ea921669-dc1c-4caa-94b3-eeba099756ca/AHPC-logo.png",
    "page": "https://www.ahpc.gov.sg",
    "from": "www.ahpc.gov.sg"
+  },
+  "관세청": {
+   "url": "logos/2d8d6bf3cc1c.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Korea_Customs_Service_Logo_%28horizontal%29.svg",
+   "page": "https://www.customs.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Korea_Customs_Service_Logo_%28horizontal%29.svg"
+  },
+  "국방부": {
+   "url": "logos/b94a7f5b4f18.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/da/Ministry_of_National_Defense_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg",
+   "page": "https://www.mnd.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/d/da/Ministry_of_National_Defense_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+  },
+  "행정안전부": {
+   "url": "logos/3a5548fa6902.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Ministry_of_the_Interior_and_Safety_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg",
+   "page": "https://www.mois.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Ministry_of_the_Interior_and_Safety_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+  },
+  "식품의약품안전처": {
+   "url": "logos/451db8d125cd.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ministry_of_Food_and_Drug_Safety_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg",
+   "page": "https://www.mfds.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ministry_of_Food_and_Drug_Safety_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+  },
+  "질병관리청": {
+   "url": "logos/acc4642d35a4.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/07/Korea_Disease_Control_and_Prevention_Agency_Logo_%28horizontal%29.svg",
+   "page": "https://www.kdca.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/0/07/Korea_Disease_Control_and_Prevention_Agency_Logo_%28horizontal%29.svg"
+  },
+  "법무부": {
+   "url": "logos/7f357e5286a8.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Ministry_of_Justice_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg",
+   "page": "https://www.moj.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Ministry_of_Justice_of_the_Republic_of_Korea_Logo_%28horizontal%29.svg"
+  },
+  "국립과학수사연구원": {
+   "url": "logos/f0bbc205e6d1.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/5f/ROK_National_Forensic_Service_logo.svg",
+   "page": "https://www.nfs.go.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/5/5f/ROK_National_Forensic_Service_logo.svg"
+  },
+  "대한항공": {
+   "url": "logos/56f54af6e3ef.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Korean_Air_logo_%28Hangul%29.svg",
+   "page": "https://www.koreanair.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Korean_Air_logo_%28Hangul%29.svg"
+  },
+  "삼성화재": {
+   "url": "logos/f004fcf9f93f.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/db/Samsung_Fire_%26_Marine_Insurance_logo.svg",
+   "page": "https://www.samsungfire.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/d/db/Samsung_Fire_%26_Marine_Insurance_logo.svg"
+  },
+  "한국산업기술시험원": {
+   "url": "logos/8f60926ac9a6.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/52/KTL_ci_logo.png",
+   "page": "https://www.ktl.re.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/5/52/KTL_ci_logo.png"
+  },
+  "인피니트헬스케어": {
+   "url": "logos/e5b697f5904e.png",
+   "src": "https://www.infinitt.com/pub/uploads/top_menu/768b7e302113ea7c636a8356d1e20d6c.png",
+   "page": "https://www.infinitt.com",
+   "from": "https://www.infinitt.com/pub/uploads/top_menu/768b7e302113ea7c636a8356d1e20d6c.png"
+  },
+  "국민연금공단": {
+   "url": "logos/67259fc10478.svg",
+   "src": "https://www.nps.or.kr/images/common/top_logo.svg",
+   "page": "https://www.nps.or.kr",
+   "from": "https://www.nps.or.kr/images/common/top_logo.svg"
   }
  },
  "failed": {
   "서울특별시 북부병원": "www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
   "국군수도병원": "www.afmc.mil.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.afmc.mil.kr']' returned non-zero exit status 6.",
-  "관세청": "www.customs.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.customs.go.kr']' returned non-zero exit status 28.",
-  "국방부": "www.mnd.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.mnd.go.kr']' returned non-zero exit status 28.",
-  "행정안전부": "www.mois.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.mois.go.kr']' returned non-zero exit status 28.",
-  "식품의약품안전처": "www.mfds.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.mfds.go.kr']' returned non-zero exit status 28.",
-  "질병관리청": "www.kdca.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.kdca.go.kr']' returned non-zero exit status 28.",
-  "법무부": "www.moj.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.moj.go.kr']' returned non-zero exit status 28.",
-  "국립과학수사연구원": "www.nfs.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.nfs.go.kr']' returned non-zero exit status 28.",
-  "국민건강보험공단": "www.nhis.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.nhis.or.kr']' returned non-zero exit status 56.",
-  "한국건강관리협회": "www.kahp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.kahp.or.kr']' returned non-zero exit status 56.",
-  "근로복지공단": "www.comwel.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.comwel.or.kr']' returned non-zero exit status 22.",
-  "대한항공": "www.koreanair.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.koreanair.com']' returned non-zero exit status 22.",
-  "삼성화재": "로고 후보 없음",
-  "한국산업기술시험원": "www.ktl.re.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.ktl.re.kr']' returned non-zero exit status 28.",
-  "GE HealthCare": "www.gehealthcare.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.gehealthcare.co.kr']' returned non-zero exit status 22.",
-  "오스템임플란트": "로고 후보 없음",
-  "한국의학물리학회": "https://www.ksmp.or.kr/include/img/intro/logo_w.png: white logo",
-  "ARDMS": "로고 후보 없음",
-  "서울대학교 동물병원": "https://vmth.snu.ac.kr/images/front/img_logo_foot.png: white logo"
+  "국민건강보험공단": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.nhis",
+  "한국건강관리협회": "https://www.kahp.or.kr/resources/common/images/ho/header_logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.kah",
+  "근로복지공단": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
+  "GE HealthCare": "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: h",
+  "바텍": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.vat",
+  "IQVIA": "https://upload.wikimedia.org/wikipedia/commons/3/34/Iqvia-logo-color.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://",
+  "오스템임플란트": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https:/",
+  "한국의학물리학회": "https://www.ksmp.or.kr/include/img/logo.png: cannot identify image file <_io.BytesIO object at 0x7f8af154b740>",
+  "ARDMS": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.",
+  "서울대학교 동물병원": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/ha"
  }
 }
