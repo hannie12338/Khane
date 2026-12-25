@@ -34,16 +34,24 @@
   ]
  },
  "보령아산병원": {
-  "from": "www.brah.co.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/I9S-gu5JGNxpW4cQv6cipehX0VgVcYalA7JFe4lK_pou3-sjiTYC9xcRrDhZouoxwl-g4JyHaQKIrnNiJXGVqXSmnAfsGfnE9Enstmh1jVK8MZql-kHLgOptyokQFIyYYCcT-_ojlC79zINuhz_QRA.svg",
+  "page": "https://www.brah.co.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/I9S-gu5JGNxpW4cQv6cipehX0VgVcYalA7JFe4lK_pou3-sjiTYC9xcRrDhZouoxwl-g4JyHaQKIrnNiJXGVqXSmnAfsGfnE9Enstmh1jVK8MZql-kHLgOptyokQFIyYYCcT-_ojlC79zINuhz_QRA.svg",
+    "file": "55d637204c47.bin"
+   }
+  ]
  },
  "정읍아산병원": {
-  "from": "www.jeah.co.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/I9S-gu5JGNxpW4cQv6cipehX0VgVcYalA7JFe4lK_pou3-sjiTYC9xcRrDhZouoxwl-g4JyHaQKIrnNiJXGVqXSmnAfsGfnE9Enstmh1jVK8MZql-kHLgOptyokQFIyYYCcT-_ojlC79zINuhz_QRA.svg",
+  "page": "https://www.jeah.co.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/I9S-gu5JGNxpW4cQv6cipehX0VgVcYalA7JFe4lK_pou3-sjiTYC9xcRrDhZouoxwl-g4JyHaQKIrnNiJXGVqXSmnAfsGfnE9Enstmh1jVK8MZql-kHLgOptyokQFIyYYCcT-_ojlC79zINuhz_QRA.svg",
+    "file": "55d637204c47.bin"
+   }
+  ]
  },
  "서울대학교병원": {
   "from": "https://www.snuh.org/asset/img/common/logo.svg",
@@ -106,28 +114,24 @@
   ]
  },
  "경북대학교치과병원": {
-  "from": "knudh.kr",
+  "from": "https://i.namu.wiki/i/eJ1jY_kIxc3nEn-85oQAoi0DziMQy8vlu2um8gzbnQ5a_fhFCNchHbYVm_XgAMin9BsGRes7yeDWF-z3_7lYJnFd1D-47l6482DA6-9uvFjX2lwp7MBoLJ1MGvo81uez0Mmr1jMeAppblyJ91_s3SQ.svg",
   "page": "https://knudh.kr",
   "files": [
    {
-    "url": "https://knudh.kr/nanum/site/builder/skin/knudh/img/intro/logo4.png",
-    "file": "94c8b45b9b7e.bin"
-   },
-   {
-    "url": "https://knudh.kr/nanum/site/builder/skin/knudh/img/intro/logo1.png",
-    "file": "c197e18ae919.bin"
-   },
-   {
-    "url": "https://knudh.kr/nanum/site/builder/skin/knudh/img/intro/logo2.png",
-    "file": "465ce2c0e874.bin"
+    "url": "https://i.namu.wiki/i/eJ1jY_kIxc3nEn-85oQAoi0DziMQy8vlu2um8gzbnQ5a_fhFCNchHbYVm_XgAMin9BsGRes7yeDWF-z3_7lYJnFd1D-47l6482DA6-9uvFjX2lwp7MBoLJ1MGvo81uez0Mmr1jMeAppblyJ91_s3SQ.svg",
+    "file": "667aea2e5f60.bin"
    }
   ]
  },
  "중앙대학교광명병원": {
-  "from": "gm.cauhs.or.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/cpiIqQz4qdqfPVa5hd4NTycA4Xq4leVj69i7iCfYRmEimPwaVLwDVswYTKkGIf3xbPtstHjBghzFE728iSsLRNbBdHvzB34-EhAR1WYMg9CGlIaaaHAGyT2Zo-MecRH3e7KpoPtKX4J9e6Sk91fIIA.svg",
+  "page": "https://gm.cauhs.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/cpiIqQz4qdqfPVa5hd4NTycA4Xq4leVj69i7iCfYRmEimPwaVLwDVswYTKkGIf3xbPtstHjBghzFE728iSsLRNbBdHvzB34-EhAR1WYMg9CGlIaaaHAGyT2Zo-MecRH3e7KpoPtKX4J9e6Sk91fIIA.svg",
+    "file": "2a0cbb933baf.bin"
+   }
+  ]
  },
  "동아대학교병원": {
   "from": "https://www.damc.or.kr/images/common/logo.png",
@@ -162,20 +166,24 @@
   ]
  },
  "서울특별시 서울의료원": {
-  "from": "https://www.seoulmc.or.kr/site/images/common/footer_logo.png",
+  "from": "https://i.namu.wiki/i/jZ5rE2gswrMplPttgpNrvOE-yMgVqV8Sv9YEddueImmlOBldou__5egP2LeRffydIMQSvvrNW_B4XUKD8QULWtd9QEqVuwaWq13LBjGduOC1LtZ5tcX_m_GBOogrsgd2uaqw0uJgKo3oQovjZHM55A.svg",
   "page": "https://www.seoulmc.or.kr",
   "files": [
    {
-    "url": "https://www.seoulmc.or.kr/site/images/common/footer_logo.png",
-    "file": "c4df7af1c55d.bin"
+    "url": "https://i.namu.wiki/i/jZ5rE2gswrMplPttgpNrvOE-yMgVqV8Sv9YEddueImmlOBldou__5egP2LeRffydIMQSvvrNW_B4XUKD8QULWtd9QEqVuwaWq13LBjGduOC1LtZ5tcX_m_GBOogrsgd2uaqw0uJgKo3oQovjZHM55A.svg",
+    "file": "f8248cf17003.bin"
    }
   ]
  },
  "대구의료원": {
-  "from": "www.dgmc.or.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/e1sP5-6ewc8f1HVQGiBQZlbZS0rK4coxFxpwVE3Pt138-Ck2F6MCCfB2wDWQbw99UXb2--JbwuzV8TonHZ53HDZmeZ9foJuKMVSEWsOK5Ai_KbixgR-D72Lj1uuveRPY0FeuGPMDOvD4JcZVyvXkHg.svg",
+  "page": "https://www.dgmc.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/e1sP5-6ewc8f1HVQGiBQZlbZS0rK4coxFxpwVE3Pt138-Ck2F6MCCfB2wDWQbw99UXb2--JbwuzV8TonHZ53HDZmeZ9foJuKMVSEWsOK5Ai_KbixgR-D72Lj1uuveRPY0FeuGPMDOvD4JcZVyvXkHg.svg",
+    "file": "baf4e1e690ba.bin"
+   }
+  ]
  },
  "서울특별시 북부병원": {
   "from": "www.sbhosp.or.kr",
@@ -184,20 +192,34 @@
   "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
  },
  "국립소방병원": {
-  "from": "www.nfhh.go.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/YmEVDoT94-P0WsUejprDDzsPESTJcOKy1HmW82t_F0UADX4XdEiY-3POstkJhf2ahCxSv4JB1RXcRAcLiZUVZw.svg",
+  "page": "https://www.nfhh.go.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/YmEVDoT94-P0WsUejprDDzsPESTJcOKy1HmW82t_F0UADX4XdEiY-3POstkJhf2ahCxSv4JB1RXcRAcLiZUVZw.svg",
+    "file": "8c09c5283f53.bin"
+   }
+  ]
  },
  "근로복지공단 대전병원": {
-  "from": "www.comwel.or.kr",
-  "page": "https://www.comwel.or.kr/comwel/landing.jsp",
-  "files": []
+  "from": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg",
+  "page": "https://www.comwel.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg",
+    "file": "2b564ffc202c.bin"
+   }
+  ]
  },
  "근로복지공단 산재병원": {
-  "from": "www.comwel.or.kr",
-  "page": "https://www.comwel.or.kr/comwel/landing.jsp",
-  "files": []
+  "from": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg",
+  "page": "https://www.comwel.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg",
+    "file": "2b564ffc202c.bin"
+   }
+  ]
  },
  "청주의료원": {
   "from": "https://www.cjmc.or.kr/new/img/logo.png",
@@ -220,10 +242,14 @@
   ]
  },
  "에스포항병원": {
-  "from": "www.pohangsh.co.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/OGlAKIbGn6E-qpceb3JnWGbZQCtwMiF86YO9yMc1SU9tq_VDnRG4GyDbxiQjwf_4ilyzg3FsSqcEp6DJi18DtVYbITDCUdLIC3OP9GzsfOr2NuDwecYWYkV8RSuXXKnAYeQXrJ6Qbq938YkEzQ15Ww.svg",
+  "page": "https://www.pohangsh.co.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/OGlAKIbGn6E-qpceb3JnWGbZQCtwMiF86YO9yMc1SU9tq_VDnRG4GyDbxiQjwf_4ilyzg3FsSqcEp6DJi18DtVYbITDCUdLIC3OP9GzsfOr2NuDwecYWYkV8RSuXXKnAYeQXrJ6Qbq938YkEzQ15Ww.svg",
+    "file": "080668dc5391.bin"
+   }
+  ]
  },
  "안양샘병원": {
   "from": "www.samhospital.com",
@@ -240,15 +266,24 @@
   ]
  },
  "부산 온종합병원": {
-  "from": "onhospital.org",
+  "from": "https://i.namu.wiki/i/klLqt9Y2YdsoJp_RPlLhwyBOPbEkxecUi9gvalSac-Om3FO8CqxxwRa6vF1BP7_yw4Agx2P5b2DZMCU7y1B5fOSIKt6EjqXVm1JyR1ET-i9Avjf3bIUvIu2Oa8cAA84X63VlPHDBq4RMPvJQAOFDDA.webp",
   "page": "https://onhospital.org",
-  "files": []
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/klLqt9Y2YdsoJp_RPlLhwyBOPbEkxecUi9gvalSac-Om3FO8CqxxwRa6vF1BP7_yw4Agx2P5b2DZMCU7y1B5fOSIKt6EjqXVm1JyR1ET-i9Avjf3bIUvIu2Oa8cAA84X63VlPHDBq4RMPvJQAOFDDA.webp",
+    "file": "2f95a9d1f416.bin"
+   }
+  ]
  },
  "천안충무병원": {
-  "from": "www.choongmoo.co.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/NS1lT0Fm-rh7ozVrY300vFKeN8da5rQez1GaLKftaZOEzzpDa8uJZTRH_8Gk3rn6lxb-UEHQFRVY6f1LzQ2HAmCZIoRHFoF-RaBlnA1f6WwyFvABeVUVI2E3epXsunUB4_xv3Yh29WwZd_bFNkyU6g.webp",
+  "page": "https://www.choongmoo.co.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/NS1lT0Fm-rh7ozVrY300vFKeN8da5rQez1GaLKftaZOEzzpDa8uJZTRH_8Gk3rn6lxb-UEHQFRVY6f1LzQ2HAmCZIoRHFoF-RaBlnA1f6WwyFvABeVUVI2E3epXsunUB4_xv3Yh29WwZd_bFNkyU6g.webp",
+    "file": "52a4fbba70b5.bin"
+   }
+  ]
  },
  "조선대학교병원": {
   "from": "hosp.chosun.ac.kr",
@@ -265,15 +300,24 @@
   ]
  },
  "경상북도 안동의료원": {
-  "from": "www.andongmc.or.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/4OxT48S_Xy9YR6-UiCjCBN2NCa-spEnLMYXt54byUnakUwUjiSyG17y-0w6SPYCl9cvidfKtACKlwHJoq2NCH78ALazTN5-vsdp0ZL5dbANEtjUsLYfGfofZEVKQ1nFAQ6ingGmH92eWFSLOVXepWw.svg",
+  "page": "https://www.andongmc.or.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/4OxT48S_Xy9YR6-UiCjCBN2NCa-spEnLMYXt54byUnakUwUjiSyG17y-0w6SPYCl9cvidfKtACKlwHJoq2NCH78ALazTN5-vsdp0ZL5dbANEtjUsLYfGfofZEVKQ1nFAQ6ingGmH92eWFSLOVXepWw.svg",
+    "file": "e23a15ef8925.bin"
+   }
+  ]
  },
  "광주기독병원": {
-  "from": "www.kch.or.kr",
+  "from": "https://i.namu.wiki/i/VNu5Tnjkw22CiP38GC7y2Kp9T9wsxfOZLLPA-oFb6u1KSphe1_iVykyjTnlYVYBrE4jp_SpgttLF8aS39o6BiP2hatCmG2OGoigquYAa0zNUjzoMfNUqxex7QaDNU3IoLPGITMuggA_Q-qwYqUcH7Q.svg",
   "page": "https://www.kch.or.kr",
-  "files": []
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/VNu5Tnjkw22CiP38GC7y2Kp9T9wsxfOZLLPA-oFb6u1KSphe1_iVykyjTnlYVYBrE4jp_SpgttLF8aS39o6BiP2hatCmG2OGoigquYAa0zNUjzoMfNUqxex7QaDNU3IoLPGITMuggA_Q-qwYqUcH7Q.svg",
+    "file": "66af3382479d.bin"
+   }
+  ]
  },
  "국군수도병원": {
   "from": "www.afmc.mil.kr",
