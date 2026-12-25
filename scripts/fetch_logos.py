@@ -82,6 +82,26 @@ def candidates(html, base, name):
             scored.append((-s, order, urllib.parse.urljoin(base, src)))
     return [u for _, _, u in sorted(scored)][:6]
 
+def defringe(im):
+    """투명 영역에 닿은 밝은 가장자리(흰 배경 찌꺼기)를 흰색을 걷어 낸 반투명으로 바꾼다."""
+    from PIL import Image, ImageFilter
+    a=im.getchannel('A'); w,h=im.size
+    near=a.point(lambda v:255 if v<40 else 0).filter(ImageFilter.MaxFilter(5))
+    soft=a.filter(ImageFilter.GaussianBlur(0.6))
+    px=im.load(); n=near.load(); s=soft.load(); changed=0
+    for y in range(h):
+        for x in range(w):
+            r,g,b,al=px[x,y]
+            if al<8 or not n[x,y]: continue
+            m=min(r,g,b)
+            if m>150:
+                k=max(0.0,min(1.0,(255-m)/105))
+                if k<0.06: px[x,y]=(r,g,b,0); changed+=1; continue
+                r,g,b=[max(0,min(255,round((c-255*(1-k))/k))) for c in (r,g,b)]
+                al=round(al*k); changed+=1
+            if al==255: al=min(255,max(150,s[x,y]))   # 계단 현상 완화
+            px[x,y]=(r,g,b,al)
+    return changed
 def to_logo(raw):
     """(확장자, 바이트). 쓸 수 없으면 ValueError."""
     from PIL import Image, ImageChops, ImageDraw  # --raw(맥)에서는 필요 없다
@@ -106,7 +126,7 @@ def to_logo(raw):
         corners = [rgb.getpixel(c) for c in ((0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1))]
         if not all(min(c) >= 238 for c in corners):
             raise ValueError("background is not white")
-        ImageDraw.floodfill(padded, (0, 0), (255, 0, 255), thresh=36)
+        ImageDraw.floodfill(padded, (0, 0), (255, 0, 255), thresh=max(36, 3 * (255 - min(corners[0])) + 24))
         flood = padded.crop((1, 1, im.width + 1, im.height + 1))
         diff = ImageChops.difference(flood, Image.new("RGB", flood.size, (255, 0, 255))).convert("L")
         im.putalpha(diff.point(lambda v: 0 if v == 0 else 255))
@@ -120,6 +140,8 @@ def to_logo(raw):
     if sum(1 for p in px if min(p[:3]) > 225) > len(px) * 0.85:
         raise ValueError("white logo")
     im.thumbnail((420, 96), Image.LANCZOS)
+    if im.getchannel("A").getextrema()[0] <= 40:
+        defringe(im)
     buf = io.BytesIO(); im.save(buf, "PNG")
     return "png", buf.getvalue()
 
