@@ -362,6 +362,9 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
         max_age = portal.get("max_age_days")
         if max_age:  # "… 시행 : 2026-12-01 마감 : …" 꼬리표가 붙은 같은 글이 두 번 잡히지 않게
             title = re.sub(r"\s*(?:시행|접수)\s*:\s*20\d\d.*$", "", title)
+            # "1 의료기사 … 2026-10-08 ~ 채용시 까지 - 접수중" 처럼 붙은 글 번호·접수 기간 제거
+            title = re.sub(r"\s*20\d\d-\d\d-\d\d\s*~.*$", "", title)
+            title = re.sub(r"^\d{1,4}\s+(?=\D)", "", title).strip()
 
         if len(title) > 200 or title in seen_titles:
             continue
