@@ -1176,6 +1176,15 @@
     .alt-tt-list .alt-tt-sched{display:none}
     .alt-tt-list .alt-tt-m{height:15px;line-height:15px;font-size:9px}
   }
+  #jobViewSeg{margin:0 0 10px}
+  #jobMap{height:min(68vh,640px);min-height:360px;border-radius:var(--r-lg);border:1px solid var(--line);z-index:0;isolation:isolate}
+  :root[data-theme="dark"] #jobMap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}
+  .map-note{font-size:12px;color:var(--faint);margin-top:8px}
+  .map-org+.map-org{border-top:1px solid #ddd;margin-top:8px;padding-top:8px}
+  .map-org ul{margin:4px 0;padding-left:16px}
+  .map-org b{font-weight:600;white-space:nowrap}
+  .map-org b.soon{color:#d92d20}
+  .map-approx{font-size:11.5px;color:#667;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -1345,7 +1354,16 @@
 
     <div class="clinic-banner" id="clinicBanner" hidden></div>
 
-    <div class="table-shell">
+    <div class="seg" role="group" aria-label="공고 보기 방식" id="jobViewSeg">
+      <button type="button" data-jview="list" aria-pressed="true">목록</button>
+      <button type="button" data-jview="map" aria-pressed="false">지도</button>
+    </div>
+    <div id="jobMapWrap" hidden>
+      <div id="jobMap"></div>
+      <div class="map-note" id="jobMapNote"></div>
+    </div>
+
+    <div class="table-shell" id="jobListShell">
       <table class="job-table">
         <colgroup>
           <col style="width:22%">
@@ -3248,6 +3266,90 @@ function renderClinicBanner(show){
   if (btnRef) btnRef.addEventListener("click", runClinicRefreshNow);
 }
 
+// ── 공고 지도 (OpenStreetMap, 키·결제 없음) ──
+let JOB_VIEW = "list", JOB_MAP_LIST = [], JOB_MAP = null, JOB_MAP_LAYER = null, JOB_GEO = null, JOB_MAP_LOADING = null, JOB_MAP_FIT = "";
+
+function loadMapAssets(){
+  if (!JOB_MAP_LOADING){
+    JOB_MAP_LOADING = new Promise((ok, no) => {
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "./vendor/leaflet.css"; document.head.appendChild(css);
+      const js = document.createElement("script"); js.src = "./vendor/leaflet.js"; js.onload = ok; js.onerror = no; document.head.appendChild(js);
+    }).then(() => fetch("./geo.json", { cache: "no-cache" })).then(r => { if (!r.ok) throw new Error("geo"); return r.json(); })
+      .then(g => { JOB_GEO = g; }).catch(e => { JOB_MAP_LOADING = null; throw e; });
+  }
+  return JOB_MAP_LOADING;
+}
+
+// 병원 좌표가 있으면 그 자리, 없으면 시·군·구 중심에 그 지역 병원을 한 핀으로 묶는다
+function mapPins(list, geo){
+  const pins = new Map(); let missing = 0;
+  list.filter(j => j.left >= 0).forEach(j => {
+    const exact = geo.o?.[j.org], area = geo.p?.[j.place];
+    const at = exact || area;
+    if (!at){ missing++; return; }
+    const key = exact ? "o:" + j.org : "p:" + j.place;
+    if (!pins.has(key)) pins.set(key, { at, exact: !!exact, place: j.place || j.region || "", orgs: new Map(), left: 999 });
+    const pin = pins.get(key);
+    if (!pin.orgs.has(j.org)) pin.orgs.set(j.org, []);
+    pin.orgs.get(j.org).push(j);
+    pin.left = Math.min(pin.left, j.left);
+  });
+  return { pins: [...pins.values()], missing };
+}
+
+function mapPopupHtml(pin){
+  const orgs = [...pin.orgs].map(([org, jobs]) => {
+    const rows = jobs.slice(0, 4).map(j => {
+      const d = j.left >= 998 ? (j.left === 998 ? "상시" : "") : j.left === 0 ? "오늘 마감" : "D-" + j.left;
+      return `<li><a href="${esc(j.url || j.site)}" target="_blank" rel="noopener">${esc(shortTitle(j))}</a>${d ? ` <b class="${j.left <= 3 ? "soon" : ""}">${d}</b>` : ""}</li>`;
+    }).join("");
+    const more = jobs.length > 4 ? `<li>외 ${jobs.length - 4}건</li>` : "";
+    return `<div class="map-org"><strong>${esc(org)}</strong><ul>${rows}${more}</ul>
+      <a class="map-naver" href="https://map.naver.com/p/search/${encodeURIComponent(org + (pin.exact ? "" : " " + pin.place))}" target="_blank" rel="noopener">네이버 지도에서 보기 &#8599;</a></div>`;
+  }).join("");
+  return (pin.exact ? "" : `<div class="map-approx">${esc(pin.place)} 일대 (정확한 위치 아님)</div>`) + orgs;
+}
+
+function drawJobMap(){
+  if (JOB_VIEW !== "map" || !window.L || !JOB_GEO) return;
+  if (!JOB_MAP){
+    JOB_MAP = L.map("jobMap", { preferCanvas: false }).setView([36.4, 127.8], 7);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(JOB_MAP);
+    JOB_MAP_LAYER = L.layerGroup().addTo(JOB_MAP);
+  }
+  JOB_MAP.invalidateSize();
+  JOB_MAP_LAYER.clearLayers();
+  const { pins, missing } = mapPins(JOB_MAP_LIST, JOB_GEO);
+  pins.sort((a, b) => b.left - a.left).forEach(pin => {
+    const color = pin.left <= 3 ? "#d92d20" : "#2563eb";
+    L.circleMarker(pin.at, { radius: Math.min(7 + pin.orgs.size, 14), color: pin.exact ? "#fff" : color, weight: 2, dashArray: pin.exact ? null : "3 3", fillColor: color, fillOpacity: pin.exact ? 0.9 : 0.35 })
+      .bindPopup(mapPopupHtml(pin), { maxWidth: 300, maxHeight: 280 })
+      .bindTooltip([...pin.orgs.keys()].slice(0, 3).map(esc).join(", ") + (pin.orgs.size > 3 ? ` 외 ${pin.orgs.size - 3}곳` : ""))
+      .addTo(JOB_MAP_LAYER);
+  });
+  $("jobMapNote").textContent = `빨강 = 3일 내 마감 · 진한 핀 = 병원 위치 · 점선 핀 = 지역만 표시${missing ? ` · 위치를 몰라 빠진 공고 ${missing}건` : ""}`;
+  // 필터를 바꿨을 때만 화면을 다시 맞춘다
+  const sig = pins.map(p => p.at.join()).sort().join("|");
+  if (sig !== JOB_MAP_FIT && pins.length){ JOB_MAP_FIT = sig; JOB_MAP.fitBounds(pins.map(p => p.at), { padding: [24, 24], maxZoom: 13 }); }
+}
+
+function applyJobView(){
+  const map = JOB_VIEW === "map";
+  $("jobMapWrap").hidden = !map;
+  $("jobListShell").hidden = map;
+  if (map){ $("ongoingFold").hidden = true; drawJobMap(); }
+}
+
+document.querySelectorAll("#jobViewSeg [data-jview]").forEach(btn => btn.addEventListener("click", async () => {
+  JOB_VIEW = btn.dataset.jview;
+  document.querySelectorAll("#jobViewSeg [data-jview]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  renderJobs();
+  if (JOB_VIEW !== "map") return;
+  $("jobMapNote").textContent = "지도를 불러오는 중…";
+  try { await loadMapAssets(); drawJobMap(); }
+  catch (e) { $("jobMapNote").textContent = "지도를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 '지도'를 다시 눌러 주세요."; }
+}));
+
 function renderJobs(){
   const q = $("q").value.trim().toLowerCase();
   const reg = $("fRegion").value;
@@ -3475,6 +3577,7 @@ function renderJobs(){
     return rows.join("");
   }
 
+  JOB_MAP_LIST = list;
   $("rows").innerHTML = buildJobRowsHtml(mainList, grouped);
   $("emptyJobs").textContent = STAR_ONLY
     ? "별표(★)하거나 상태를 기록한 관심 공고가 없습니다."
@@ -3490,6 +3593,8 @@ function renderJobs(){
     fold.hidden = true;
     $("ongoingRows").innerHTML = "";
   }
+
+  applyJobView();
 
   function bindJobRowActions(container){
     if (!container) return;
