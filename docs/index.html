@@ -5755,9 +5755,10 @@ function xlsxSet(xml, ref, value){
   });
 }
 async function apXlsxExport(){
-  // 지원 예정은 지원 수에 섞이지 않게 뺀다
-  const rows = Object.values(loadApps()).filter(r => r && !r.del && !apBlank(r) && (!AP_TERM || r.term === AP_TERM))
-    .sort((a, b) => String(a.applied || "9999").localeCompare(String(b.applied || "9999")));
+  // 지원한 것은 지원일 순, 그 뒤에 지원 예정(마감 순). 예정은 틀의 수식이 지원 수에서 뺀다
+  const key = r => apBlank(r) ? "1" + (r.due || "9999") : "0" + (r.applied || "9999");
+  const rows = Object.values(loadApps()).filter(r => r && !r.del && (!AP_TERM || r.term === AP_TERM))
+    .sort((a, b) => key(a).localeCompare(key(b)));
   if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }
   const res = await fetch("./apps_template.xlsx", { cache: "no-store" }); if (!res.ok) throw new Error("template");
   const files = zipRead(await res.arrayBuffer());
