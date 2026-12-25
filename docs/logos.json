@@ -797,6 +797,12 @@
    "src": "https://www.damc.or.kr/images/common/logo.png",
    "page": "https://www.damc.or.kr",
    "from": "https://www.damc.or.kr/images/common/logo.png"
+  },
+  "강원특별자치도 영월의료원": {
+   "url": "logos/2fed0620215a.png",
+   "src": "https://www.youngwol.org/img/common/logo.png",
+   "page": "https://www.youngwol.org",
+   "from": "https://www.youngwol.org/img/common/logo.png"
   }
  },
  "failed": {
@@ -808,8 +814,8 @@
   "대구의료원": "www.dgmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.dgmc.or.kr']' returned non-zero exit status 6.",
   "서울특별시 북부병원": "www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
   "국립소방병원": "www.nfhh.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.nfhh.go.kr']' returned non-zero exit status 6.",
-  "근로복지공단 대전병원": "www.comwel.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.comwel.or.kr']' returned non-zero exit status 22.",
-  "근로복지공단 산재병원": "www.comwel.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.comwel.or.kr']' returned non-zero exit status 22.",
+  "근로복지공단 대전병원": "로고 후보 없음",
+  "근로복지공단 산재병원": "로고 후보 없음",
   "에스포항병원": "www.pohangsh.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.pohangsh.co.kr']' returned non-zero exit status 6.",
   "부산 온종합병원": "로고 후보 없음",
   "천안충무병원": "www.choongmoo.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.choongmoo.co.kr']' returned non-zero exit status 6.",
