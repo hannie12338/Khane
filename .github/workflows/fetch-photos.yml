@@ -3,7 +3,7 @@ name: Fetch Hospital Photos
 on:
   push:
     branches: [main]
-    paths: ['scripts/photo_sources.json', 'scripts/fetch_photos.py']
+    paths: ['scripts/photo_sources.json', 'scripts/fetch_photos.py', 'scripts/make_photo_variants.py']
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,8 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow
       - run: python scripts/fetch_photos.py
+      # 휴대폰용 가벼운 사진(docs/photos/m/*.avif)도 같이 만든다
+      - run: python scripts/make_photo_variants.py
       - name: Commit photos
         run: |
           git config user.name "github-actions[bot]"

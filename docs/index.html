@@ -124,6 +124,7 @@
   html{font-size:15.5px}
   html.font-small body{zoom:.9}
   .sheet-photo{margin:0 0 14px}
+  .sheet-photo picture{display:block}
   .sheet-photo img{display:block;width:100%;aspect-ratio:16/9;height:auto;max-height:320px;object-fit:cover;object-position:center 35%;border-radius:12px;background:var(--line) center 35%/cover no-repeat}
   .sheet-photo figcaption{margin-top:4px;text-align:right;font-size:10.5px}
   .sheet-photo figcaption a{color:var(--faint);text-decoration:none}
@@ -2448,7 +2449,7 @@ function renderIntelSheet(){
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
   let html = (mission && !SHEET_CAT) ? `<div class="sheet-mission"><span>미션</span>${esc(mission)}</div>` : "";
-  html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo"><img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="this.parentNode.remove()"><figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
+  html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo">${photoPicture(h.photo.url)}<img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="photoErr(this)">${photoPicture(h.photo.url) ? "</picture>" : ""}<figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   else if (h.desc) html += `<div class="sheet-sum">${esc(h.desc)}</div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
@@ -2985,7 +2986,7 @@ function openFutureSheet(name){
   $("sheetTitle").textContent = f.name;
   setSheetLogo("");
   $("sheetSub").innerHTML = `<span class="ri-pill opt">${esc(f.year)}</span><span style="font-size:12px;color:var(--faint)">${esc(f.region)}</span>`;
-  $("sheetBody").innerHTML = `<figure class="sheet-photo to-photo"><img src="${esc(img.url)}" alt="${esc(f.name)} 조감도" decoding="async"${img.thumb ? ` style="background-image:url(data:image/webp;base64,${esc(img.thumb)})"` : ""} onerror="this.parentNode.remove()"><figcaption><a href="${esc(img.page)}" target="_blank" rel="noopener">${f.name === "근로복지공단 울산병원" ? "사진" : "조감도"}: ${esc(img.credit)}</a></figcaption></figure>
+  $("sheetBody").innerHTML = `<figure class="sheet-photo to-photo">${photoPicture(img.url)}<img src="${esc(img.url)}" alt="${esc(f.name)} 조감도" decoding="async"${img.thumb ? ` style="background-image:url(data:image/webp;base64,${esc(img.thumb)})"` : ""} onerror="photoErr(this)">${photoPicture(img.url) ? "</picture>" : ""}<figcaption><a href="${esc(img.page)}" target="_blank" rel="noopener">${f.name === "근로복지공단 울산병원" ? "사진" : "조감도"}: ${esc(img.credit)}</a></figcaption></figure>
     <div class="exam-box"><ul style="margin:0;padding-left:17px;font-size:13px;line-height:1.7">${row("규모", f.size)}${row("방사선사 신규(추정)", f.hire)}${row("채용 예상", f.when)}${row("준비", TO_PREP[f.type])}</ul></div>`;
   $("sheetBody").scrollTop = 0;
   $("sheetFootNote").textContent = "조감도는 계획안이라 실제와 다를 수 있음 · 일정은 2026년 12월 보도 기준";
@@ -3753,16 +3754,30 @@ async function refresh(updateForm=false){
 
 // 앱 안에 저장한 병원 사진을 미리 받아둬서 상세를 열자마자 보이게 한다
 let photosPrefetched = false;
+// 병원 사진: 휴대폰·보통 화면은 가벼운 AVIF(가로 960, 원본의 절반 크기), 고해상도 큰 화면(맥·아이패드)은 원본 webp
+function photoNeedsFull(){ return (window.devicePixelRatio || 1) >= 2 && window.innerWidth > 520; }
+function photoSmallUrl(url){ const m = /^photos\/([0-9a-f]{12})\.webp$/.exec(url || ""); return m ? `photos/m/${m[1]}.avif` : ""; }
+// 여는 태그만 돌려준다. 빈 문자열이면 원본만 쓴다
+function photoPicture(url){ const s = photoNeedsFull() ? "" : photoSmallUrl(url); return s ? `<picture><source type="image/avif" srcset="${esc(s)}">` : ""; }
+// 가벼운 사진을 못 받으면 원본으로 다시, 원본도 없으면 사진 칸을 지운다
+function photoErr(img){
+  const pic = img.parentNode;
+  if (pic && pic.tagName === "PICTURE" && /\.avif/.test(img.currentSrc || "")){ pic.querySelector("source")?.remove(); img.src = img.getAttribute("src"); return; }
+  img.closest("figure")?.remove();
+}
+const AVIF_OK = new Promise(r => { const i = new Image(); i.onload = () => r(i.width > 0); i.onerror = () => r(false); i.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A="; });
 function prefetchPhotos(){
   if (photosPrefetched) return;
   // 전부(약 26MB) 받지 않고, 별표 공고와 2주 안에 마감하는 공고의 병원 사진만 미리 받는다. 나머지는 상세를 열 때 받는다
   if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""))) return;
   const bms = APP.bookmarks || {};
   const soon = (APP.docs?.jobs || []).filter(j => { const d = dleft(j); return bms[j.id]?.starred || (d >= 0 && d <= 14); });
-  const urls = [...new Set(soon.map(j => findHospitalIntel(j.org)?.data?.photo?.url).filter(u => u && u.startsWith("photos/")))].slice(0, 24);
+  let urls = [...new Set(soon.map(j => findHospitalIntel(j.org)?.data?.photo?.url).filter(u => u && u.startsWith("photos/")))].slice(0, 24);
   if (!urls.length) return;
+  // 상세창이 실제로 쓸 파일을 받는다
   photosPrefetched = true;
   setTimeout(async () => {
+    if (!photoNeedsFull() && await AVIF_OK) urls = urls.map(u => photoSmallUrl(u) || u);
     // 서비스워커가 아직 안 붙은 첫 방문에도 남도록 캐시에 직접 넣는다
     let cache = null;
     try { if (!LOCAL_MODE && window.caches) cache = await caches.open("rad-photos-v1"); } catch(e){}
