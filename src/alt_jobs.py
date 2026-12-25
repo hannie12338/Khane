@@ -636,15 +636,17 @@ def _dedup_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             if not prev.get("salary") and j.get("salary"):
                 prev["salary"] = j["salary"]
                 prev["salary_est"] = j.get("salary_est", 0)
+    return list(by_key.values())
+
+
+def _sort_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """마감일이 빠른 순, 상시(마감일 없음)는 뒤. 상세 페이지에서 마감일을 채운 다음에 정렬해야 한다."""
     cat_order = {"공무원·국가기관": 0, "공기업·공공기관": 1, "기업 사내·부속의원": 2, "의료기기·CAS/FSE": 3, "의료AI·CRO": 4, "검사·비파괴·안전": 5}
-    res = list(by_key.values())
-    res.sort(key=lambda x: (
-        cat_order.get(x.get("category", ""), 9),
-        0 if x.get("deadline") else 1,
+    return sorted(jobs, key=lambda x: (
         x.get("deadline") or "9999-12-31",
+        cat_order.get(x.get("category", ""), 9),
         x.get("org", ""),
     ))
-    return res
 
 
 def _enrich_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -689,7 +691,7 @@ def scrape_all_alt_jobs() -> List[Dict[str, Any]]:
             except Exception:
                 continue
     deduped = _dedup_alt_jobs(all_jobs)
-    return _enrich_alt_jobs(deduped)
+    return _sort_alt_jobs(_enrich_alt_jobs(deduped))
 
 
 if __name__ == "__main__":

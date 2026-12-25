@@ -102,7 +102,22 @@ def defringe(im):
             if al==255: al=min(255,max(150,s[x,y]))   # 계단 현상 완화
             px[x,y]=(r,g,b,al)
     return changed
-def to_logo(raw):
+def punch_holes(im):
+    """글자·테두리 안쪽에 갇힌 흰색(O, A, ㅇ 의 구멍)을 투명하게. 바깥에서 이어 칠하는 방식은 여기에 닿지 못한다.
+    흰 글씨가 디자인인 로고가 있어 logo_sources.json 에 "holes": true 로 표시한 곳만 적용한다."""
+    from PIL import Image, ImageChops, ImageFilter
+    r, g, b, a = im.split()
+    white = ImageChops.darker(ImageChops.darker(r, g), b).point(lambda v: 255 if v >= 226 else 0)
+    hole = ImageChops.darker(white, a.point(lambda v: 255 if v > 0 else 0))
+    if not hole.getbbox():
+        return im
+    out = im.copy()
+    out.putalpha(ImageChops.subtract(a, hole))
+    smooth = out.copy()
+    defringe(smooth)
+    out.paste(smooth, (0, 0), hole.filter(ImageFilter.MaxFilter(5)))   # 구멍 둘레만 다듬는다
+    return out
+def to_logo(raw, holes=False):
     """(확장자, 바이트). 쓸 수 없으면 ValueError."""
     from PIL import Image, ImageChops, ImageDraw  # --raw(맥)에서는 필요 없다
     head = raw[:600].lstrip().lower()
@@ -142,6 +157,8 @@ def to_logo(raw):
     im.thumbnail((420, 96), Image.LANCZOS)
     if im.getchannel("A").getextrema()[0] <= 40:
         defringe(im)
+    if holes:
+        im = punch_holes(im)
     buf = io.BytesIO(); im.save(buf, "PNG")
     return "png", buf.getvalue()
 
@@ -171,7 +188,7 @@ def fetch_one(item):
         last = "로고 후보 없음"
         for u in urls:
             try:
-                ext, data = to_logo(load(u))
+                ext, data = to_logo(load(u), s.get("holes", False))
                 return name, (ext, data, u, page), None
             except Exception as e:
                 last = f"{u}: {e}"

@@ -3609,6 +3609,60 @@
           "match": []
         }
       ]
+    },
+    {
+      "id": "snudh",
+      "adapter": "recruiter",
+      "host": "snudh.recruiter.co.kr",
+      "site_url": "https://snudh.recruiter.co.kr/",
+      "default_hospital": "서울대학교치과병원",
+      "hospitals": [
+        {
+          "name": "서울대학교치과병원",
+          "tier": "2차대학",
+          "region": "서울",
+          "place": "서울 종로구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "pnudh",
+      "adapter": "generic_html",
+      "geo_restricted_kr": true,
+      "list_url": "https://www.pnudh.co.kr/pnudh/board/list.do?cmnx=29",
+      "strict": true,
+      "max_age_days": 60,
+      "site_url": "https://www.pnudh.co.kr/pnudh/board/list.do?cmnx=29",
+      "default_hospital": "부산대학교치과병원",
+      "hospitals": [
+        {
+          "name": "부산대학교치과병원",
+          "tier": "2차대학",
+          "region": "경남",
+          "place": "경남 양산시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "chosundent",
+      "adapter": "generic_html",
+      "geo_restricted_kr": true,
+      "list_url": "https://dent.chosun.ac.kr:1443/index.9is?contentUid=8a8a8abd6aedd231016dd31ccb435909",
+      "strict": true,
+      "max_age_days": 45,
+      "site_url": "https://dent.chosun.ac.kr:1443/index.9is?contentUid=8a8a8abd6aedd231016dd31ccb435909",
+      "default_hospital": "조선대학교치과병원",
+      "hospitals": [
+        {
+          "name": "조선대학교치과병원",
+          "tier": "2차대학",
+          "region": "광주",
+          "place": "광주 동구",
+          "match": []
+        }
+      ]
     }
   ]
 }

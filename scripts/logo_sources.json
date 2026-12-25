@@ -180,10 +180,12 @@
   "home": "www.ish.or.kr"
  },
  "전남대학교병원": {
-  "home": "www.cnuh.com"
+  "home": "www.cnuh.com",
+  "holes": true
  },
  "화순전남대학교병원": {
-  "home": "www.cnuhh.com"
+  "home": "www.cnuhh.com",
+  "holes": true
  },
  "대구가톨릭대학교병원": {
   "home": "www.dcmc.co.kr"
@@ -468,19 +470,23 @@
   "home": "www.hank.co.kr"
  },
  "동강병원": {
-  "home": "www.dkmc.or.kr"
+  "home": "www.dkmc.or.kr",
+  "holes": true
  },
  "김포우리병원": {
   "home": "www.gwhospital.co.kr"
  },
  "시화병원": {
-  "home": "www.shhosp.co.kr"
+  "home": "www.shhosp.co.kr",
+  "holes": true
  },
  "예수병원": {
-  "home": "www.jesushospital.com"
+  "home": "www.jesushospital.com",
+  "src": "https://www.jesushospital.com/images/common/header__logo-on.svg"
  },
  "대구파티마병원": {
-  "home": "www.fatima.or.kr"
+  "home": "www.fatima.or.kr",
+  "holes": true
  },
  "분당제생병원": {
   "home": "www.dmc.or.kr"
@@ -493,7 +499,8 @@
  },
  "강원특별자치도 영월의료원": {
   "home": "www.youngwol.org",
-  "src": "https://www.youngwol.org/img/common/logo.png"
+  "src": "https://www.youngwol.org/img/common/logo.png",
+  "holes": true
  },
  "관세청": {
   "home": "www.customs.go.kr",
@@ -559,7 +566,8 @@
  },
  "바텍": {
   "home": "www.vatech.co.kr",
-  "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg"
+  "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg",
+  "holes": true
  },
  "루닛": {
   "home": "lunit.io"
@@ -574,7 +582,8 @@
  },
  "오스템임플란트": {
   "home": "www.osstem.com",
-  "src": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg"
+  "src": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg",
+  "holes": true
  },
  "한국의학물리학회": {
   "home": "www.ksmp.or.kr",
@@ -582,7 +591,8 @@
  },
  "ARDMS": {
   "home": "www.ardms.org",
-  "src": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg"
+  "src": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg",
+  "holes": true
  },
  "인천국제공항보안": {
   "home": "www.airportsc.kr"
@@ -683,7 +693,8 @@
  },
  "메디칼스탠다드": {
   "home": "www.medicalstandard.com",
-  "src": "https://www.medicalstandard.com/imgs/logo.jpg"
+  "src": "https://www.medicalstandard.com/imgs/logo.jpg",
+  "holes": true
  },
  "KTC": {
   "home": "www.ktc.re.kr",
@@ -720,6 +731,40 @@
   "src": "https://i.namu.wiki/i/Wj9z1p9yL8hpA3FDWGdsqj6xi55Y75Y7tB-OA3rGyC8OV2ySWUrhiFqquU4_m9XKT2jOW7WzeluckShBONRUyzxW5wddeGErgc36bicrhugGSKHGky95nWh7ppYrHdSw482hFqn0WBFXwadVA899FQ.svg"
  },
  "한국비파괴검사학회": {
-  "home": "www.ksnt.or.kr"
+  "home": "www.ksnt.or.kr",
+  "holes": true
+ },
+ "서울대학교치과병원": {
+  "home": "www.snudh.org",
+  "src": "https://www.snudh.org/static/img/gw/intro/logo.png"
+ },
+ "경희대학교치과병원": {
+  "home": "www.khudh.or.kr"
+ },
+ "강동경희대학교치과병원": {
+  "home": "www.khnmc.or.kr"
+ },
+ "단국대학교치과대학병원": {
+  "home": "www.dkudh.co.kr"
+ },
+ "원광대학교치과병원": {
+  "home": "www.wkudh.ac.kr"
+ },
+ "조선대학교치과병원": {
+  "home": "dent.chosun.ac.kr"
+ },
+ "전남대학교치과병원": {
+  "home": "www.cnudh.co.kr",
+  "src": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg"
+ },
+ "전북대학교치과병원": {
+  "home": "www.jbudh.co.kr"
+ },
+ "부산대학교치과병원": {
+  "home": "www.pnudh.co.kr",
+  "src": "https://www.pnudh.co.kr/resources/pnudh/images/layout/logo.png"
+ },
+ "강원대학교치과병원": {
+  "home": "www.gwnudh.or.kr"
  }
 }

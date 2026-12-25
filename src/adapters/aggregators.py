@@ -426,6 +426,9 @@ def _extract_salary_from_jsonld(raw_html: str) -> Tuple[str, int]:
 
 
 # 동물병원·수의대 병원은 방사선사를 직접 뽑는 공고만 받는다(수의테크니션 공고 제외)
+_UNIV_DENTAL_RE = re.compile(
+    r"(?:서울|연세|경희|단국|원광|조선|부산|전남|전북|경북|강원|강릉원주)대(?:학교)?\s*(?:치과대학\s*)?(?:대전|산본|죽전|세종)?\s*치과(?:대학)?(?:치과)?병원"
+)
 _VET_RE = re.compile(r"동물병원|동물의료센터|동물의료원|동물메디컬|동물암센터|수의과대학")
 
 
@@ -445,6 +448,10 @@ def _classify_aggregator_org(
     stripped_org = _strip_corp_prefix(org_clean)
     compact_full = _norm_match_key(combined_raw)
     compact_extra = _norm_match_key(extra)
+
+    # 대학 치과병원은 영상치의학과 방사선사를 뽑는다. 일반 치과병원·치과의원 제외 규칙보다 먼저 본다.
+    if _UNIV_DENTAL_RE.search(org_clean):
+        return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "2차대학"
 
     if _VET_RE.search(combined_raw):
         return "동물병원" if "방사선사" in title and not any(s in title for s in _EXCLUDE_SALES_TITLE) else None
@@ -562,7 +569,7 @@ def scrape_alio(portal: Dict[str, Any]) -> List[RawJob]:
                     break
 
             # Filter out dental hospitals (e.g. 서울대학교치과병원) & non-medical agencies
-            if any(b in org for b in ex_list):
+            if any(b in org for b in ex_list) and not _UNIV_DENTAL_RE.search(org):
                 continue
 
             m_br = re.match(r"^\[([^\]]+병원[^\]]*)\]", title)
@@ -571,7 +578,7 @@ def scrape_alio(portal: Dict[str, Any]) -> List[RawJob]:
 
             region, place = _extract_region(org, prefer_text=region_raw)
             start, deadline = extract_date_range(row_text)
-            tier = "2차대학" if "대학교병원" in org else "공공·의료원"
+            tier = "2차대학" if "대학교병원" in org or _UNIV_DENTAL_RE.search(org) else "공공·의료원"
             jobs.append(
                 RawJob(
                     title=title,

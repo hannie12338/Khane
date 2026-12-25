@@ -766,6 +766,16 @@
   .alt-tt-head h3{margin:0;font-size:14px;font-weight:750;color:var(--ink)}
   .alt-tt-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
   .alt-tt-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .alt-tt-soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .alt-tt-next{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font:inherit;color:var(--ink)}
+  .alt-tt-next:hover{border-color:var(--accent)}
+  .alt-tt-next b{font-size:12px;color:var(--accent)}
+  .alt-tt-next.st-announced b{color:var(--ok)}
+  .alt-tt-next span{font-size:13px;font-weight:700;line-height:1.35}
+  .alt-tt-next small{font-size:11px;color:var(--faint);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .alt-tt-all{margin-top:8px}
+  .alt-tt-all>summary{cursor:pointer;font-size:12px;color:var(--muted);padding:4px 0}
+  .alt-tt-all .alt-tt-legend{margin:6px 0}
   .alt-tt-list{display:flex;flex-direction:column}
   .alt-tt-row{
     display:grid;grid-template-columns:minmax(220px,1.35fr) minmax(240px,1fr);gap:10px 14px;align-items:center;
@@ -1069,6 +1079,10 @@
     .alt-dir-row{flex-direction:column;gap:5px}
     .alt-dir-cat{flex:none;padding-top:0}
     .alt-tt{padding:12px}
+    .alt-tt-soon{gap:6px}
+    .alt-tt-next{padding:8px}
+    .alt-tt-next span{font-size:12px}
+    .alt-tt-next small{display:none}
     .alt-tt-row{grid-template-columns:1fr;gap:7px;padding:9px 2px}
     .alt-tt-m{font-size:9.5px;padding:3px 0}
     .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
@@ -1339,8 +1353,6 @@
     <!-- SUB-PANE A: CAREER ENCYCLOPEDIA -->
     <div id="altGuidePane">
       <div class="alt-tt" id="altTimetable"></div>
-      <div class="alt-dir" id="altDirMap"></div>
-      <div class="alt-strat-grid" id="altStratGrid"></div>
       <div class="chips" id="altCatChips"></div>
       <div class="controls">
         <div class="search-wrap">
@@ -3747,16 +3759,34 @@ function renderAltTab(){
         <div class="alt-tt-months" aria-label="월별 공채·시험 시기">${cells}</div>
       </div>`;
     }).join("");
+    // 지금 달에서 가장 가까운 공고 달 순서로 3개만 먼저 보여 준다
+    const nowM = new Date(Date.now() + 9 * 3600000).getUTCMonth() + 1;
+    const nextOf = item => (item.months || []).reduce((best, m) => {
+      const d = (m - nowM + 12) % 12;
+      return !best || d < best.d ? { d, m } : best;
+    }, null);
+    const soon = ttList.filter(i => i.status !== "always" && nextOf(i))
+      .map(i => ({ i, n: nextOf(i) }))
+      .sort((a, b) => a.n.d - b.n.d || (a.i.status === "announced" ? 0 : 1) - (b.i.status === "announced" ? 0 : 1))
+      .slice(0, 3);
+    const soonHtml = soon.map(({ i, n }) => `<button type="button" class="alt-tt-next st-${esc(i.status || "expected")}" data-alt-track="${esc(i.track_id || "")}">
+        <b>${n.d === 0 ? "이번 달" : n.m + "월"}</b>
+        <span>${esc(i.name)}</span>
+        <small>${esc(i.schedule || "")}</small>
+      </button>`).join("");
+    const wasOpen = !!ttEl.querySelector("details[open]");
     ttEl.innerHTML = `
-      <div class="alt-tt-head">
-        <h3>2027 공공·타직종 공채 예상 타임테이블</h3>
+      <div class="alt-tt-head"><h3>다가오는 공채 (2027 예상)</h3></div>
+      <div class="alt-tt-soon">${soonHtml}</div>
+      <details class="alt-tt-all"${wasOpen ? " open" : ""}>
+        <summary>전체 ${ttList.length}개 보기</summary>
         <div class="alt-tt-legend">
           <span><i style="background:var(--ok)"></i>2027 일정 공개</span>
           <span><i style="background:var(--accent)"></i>2026 기준 예상 (진한 칸: 필기)</span>
           <span><i style="background:var(--muted)"></i>연중 수시</span>
         </div>
-      </div>
-      <div class="alt-tt-list">${rowsHtml}</div>
+        <div class="alt-tt-list">${rowsHtml}</div>
+      </details>
     `;
     ttEl.hidden = false;
     ttEl.querySelectorAll("[data-alt-track]").forEach(el => {
@@ -3766,42 +3796,10 @@ function renderAltTab(){
     ttEl.hidden = true;
   }
 
-  // 0. Full At-a-Glance Directory Map (no searching needed!)
-  const cats = ALT_DATA.categories || [];
-  const dirRows = cats.filter(c => c.id !== "all").map(c => {
-    const items = tracks.filter(t => t.category === c.id);
-    if (!items.length) return "";
-    const pills = items.map(t => {
-      const dc = t.ri_status === "none" ? "" : "req";
-      const shortName = t.name.split("(")[0].trim();
-      return `<button type="button" class="alt-dir-pill ${dc === "req" ? "ri-req" : ""}" data-alt-track="${esc(t.id)}" title="${esc(t.name)}">${dc ? '<span class="d req"></span>' : ""}${esc(shortName)}</button>`;
-    }).join("");
-    return `<div class="alt-dir-row"><div class="alt-dir-cat">${esc(c.label)} (${items.length})</div><div class="alt-dir-pills">${pills}</div></div>`;
-  }).join("");
-  const abroadRow = `<div class="alt-dir-row"><div class="alt-dir-cat">해외 이민 (${abroad.length})</div><div class="alt-dir-pills">${abroad.map(c => `<button type="button" class="alt-dir-pill" data-abroad="${c.id}">${esc(c.name.split(":")[0])}</button>`).join("")}</div></div>`;
-  $("altDirMap").innerHTML = `
-    <div class="alt-dir-head">
-      <h3>방사선사가 갈 수 있는 모든 비병원·타직종 한눈에 보기 (${tracks.length}개 분야)</h3>
-      <span style="font-size:11.5px;color:var(--faint)">● 빨강: RI 우대·필수 (누르면 상세보기)</span>
-    </div>
-    <div class="alt-dir-rows">${dirRows}${abroadRow}</div>
-  `;
-  $("altDirMap").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
-  $("altDirMap").querySelectorAll("[data-abroad]").forEach(el => el.addEventListener("click", () => openAbroadDetail(el.dataset.abroad)));
 
-  // 1. Strategy cards
-  const strats = ALT_DATA.strategy_cards || [];
-  $("altStratGrid").innerHTML = strats.map(s => `
-    <div class="alt-strat">
-      <div class="alt-strat-top">
-        <h4>${esc(s.title)}</h4>
-        <span class="ri-pill none">${esc(s.badge)}</span>
-      </div>
-      <p>${esc(s.desc)}</p>
-    </div>
-  `).join("");
 
   // 2. Category chips & grouped track cards
+  const cats = ALT_DATA.categories || [];
   $("altCatChips").innerHTML = cats.concat([{ id: "abroad", label: "해외 이민" }]).map(c => {
     const cnt = c.id === "all" ? tracks.length + abroad.length : c.id === "abroad" ? abroad.length : tracks.filter(t => t.category === c.id).length;
     return `<button type="button" class="chip" data-acat="${esc(c.id)}" aria-pressed="${ALT_CAT === c.id}">${esc(c.label)}<span class="n">${cnt}</span></button>`;
@@ -3888,7 +3886,7 @@ function renderAltTab(){
     if (noRi && j.ri_hint) return false;
     if (jq && !`${j.org} ${j.title} ${j.category} ${j.region} ${j.source}`.toLowerCase().includes(jq)) return false;
     return true;
-  });
+  }).sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
 
   $("altJobList").innerHTML = shownJobs.map(j => {
     const lf = j.deadline ? Math.round((dayMs(j.deadline) - kstTodayMs()) / DAY) : null;
