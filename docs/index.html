@@ -1327,6 +1327,7 @@
         <button type="button" data-amode="guide" aria-pressed="true">진출 백과 <span id="altGuideCnt"></span></button>
         <button type="button" data-amode="jobs" aria-pressed="false">타직종 공고 <span id="altJobsCnt"></span></button>
         <button type="button" data-amode="portals" aria-pressed="false">공식 사이트</button>
+        <button type="button" data-amode="abroad" aria-pressed="false">해외 이민</button>
       </div>
       <span style="font-size:12px;color:var(--faint)" id="altMetaNote">RI 미취득 상태에서도 바로 도전 가능한 비병원·공공·기업 16대 트랙</span>
     </div>
@@ -1369,6 +1370,43 @@
         <div class="guide-head"><span class="step-num">&#8599;</span><h3>공무원 · 공기업 · 글로벌 의료기기 · AI 공식 채용 사이트</h3></div>
         <p style="font-size:12.8px;color:var(--muted);margin:0 0 10px">나라일터·잡알리오·잡코리아·사람인에서 자동 수집되지 않는 원서접수 전용 포털 및 외국계 본사 커리어 페이지 바로가기입니다.</p>
         <div class="portal-chips" id="altPortalChips"></div>
+      </div>
+    </div>
+    <!-- SUB-PANE D: 해외 이민 (면허·영어·비자, 2026-12-25 확인) -->
+    <div id="altAbroadPane" hidden>
+      <div class="guide-note">
+        <b>한눈에 보기 (국내 대학 졸업·신졸 기준)</b>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li><b>호주</b>: 면허는 신졸도 도전할 수 있다. 기술이민용 경력평가는 졸업 후 임상 2년이 필요하다.</li>
+          <li><b>캐나다</b>: 면허 평가는 신졸도 가능하다. 영주권(Express Entry 보건 분야)은 경력 1년 이상이 필요하다.</li>
+          <li><b>미국</b>: 국내 학력만으로는 ARRT가 어렵다. 현지 방사선 학과를 다시 다녀야 한다.</li>
+          <li><b>싱가포르</b>: 인정 학과에 한국 대학이 없다. 채용 제안을 받고 자격시험(QE)을 봐야 한다.</li>
+        </ul>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">토익은 호주 면허 영어로 인정되지 않는다. 수수료·일정·비자는 자주 바뀌니 신청 전에 공식 사이트에서 다시 확인한다.</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">1</span><h3>호주: AHPRA 면허 (Medical Radiation Practice Board)</h3></div>
+        <p><b>현실적인 순서: 국시 → 국내 경력 2년 + 영어 → 학력평가·시험 → 비자</b></p>
+        <ul><li>면허: 학위를 포트폴리오로 평가받고(PNAQ-91, 평가비 약 A$660), 국가시험을 본다(대부분 대상).</li><li>시험: 컴퓨터 객관식 최대 200문항·180분, A·B 파트 각 65% 이상, 1회 A$787. 2027년은 1·4·7·10월에 있다.</li><li>영어: IELTS Academic 7.0(쓰기 6.5, 2026-04-23 이후 응시분) 또는 OET·PTE·TOEFL iBT·Cambridge.</li><li>신졸에게는 '최근 실무 경력' 요건이 적용되지 않는다.</li><li>비자: 직업코드 251211은 기술이민 직업 목록에 있다. 경력평가 기관 ASMIRT는 졸업 후 임상 2년(최근 5년 안)을 요구하고 영어는 전 영역 7.0이 기준이다(해외 신청 A$1,074).</li><li>고용주 후원 비자(482)는 관련 경력 1년 이상이 필요하다.</li></ul>
+        <div class="portal-chips"><a class="portal-link" href="https://www.medicalradiationpracticeboard.gov.au/Registration/Internationally-qualified-medical-radiation-practitioners.aspx" target="_blank" rel="noopener">면허위원회 &#8599;</a><a class="portal-link" href="https://asmirt.org/" target="_blank" rel="noopener">ASMIRT 경력평가 &#8599;</a></div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">2</span><h3>캐나다: CAMRT 자격 (일부 주는 주 규제기관)</h3></div>
+        <p><b>신졸도 면허 평가는 가능하고, 영주권에는 경력이 필요하다</b></p>
+        <ul><li>서류: WES 학력평가, 학위·성적증명서, 과목별 강의계획서, 영어 또는 불어 능력 증빙.</li><li>최근 졸업해 방사선사 경력이 없으면 임상역량 평가서와 재직증명은 면제된다.</li><li>수수료: 신청 C$150 + 심사 C$300. 통과하면 CAMRT 시험을 본다.</li><li>온타리오·앨버타·퀘벡은 CAMRT가 아니라 주 규제기관에 먼저 신청한다.</li><li>원하는 시험의 접수가 열리기 3개월 전까지 서류를 모두 내야 한다.</li><li>이민: Express Entry 보건 분야 대상 직종(NOC 32121)이다. 해당 직종 경력 1년 이상이 필요하다.</li></ul>
+        <div class="portal-chips"><a class="portal-link" href="https://camrt.ca/certification-4/internationally-educated-medical-radiation-technologists-iemrts/" target="_blank" rel="noopener">CAMRT 해외 졸업자 &#8599;</a></div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">3</span><h3>미국: ARRT</h3></div>
+        <p><b>사실상 미국에서 방사선 학과를 다시 다니는 길이다</b></p>
+        <ul><li>ARRT는 국내외 지원자에게 같은 학력 요건을 적용한다.</li><li>해외에서 교육받았고 학교가 ARRT 확인 교육과정 목록에 없으면 학력 요건을 채우지 못한다.</li><li>그래서 학력평가만으로는 부족하고, 인정되는 방사선 교육과정을 마쳐야 한다.</li><li>그다음에 주 면허와 취업비자·영주권을 따로 준비한다.</li></ul>
+        <div class="portal-chips"><a class="portal-link" href="https://www.arrt.org/pages/contact/frequent-questions/international" target="_blank" rel="noopener">ARRT 국제 FAQ &#8599;</a></div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head"><span class="step-num">4</span><h3>싱가포르: AHPC 등록</h3></div>
+        <p><b>채용 제안을 먼저 받고 자격시험(QE)을 보는 길이다</b></p>
+        <ul><li>인정 학과 목록에는 싱가포르·호주·아일랜드·말레이시아·뉴질랜드·영국 대학만 있다. 한국 대학은 없다.</li><li>목록에 없으면 자격시험(QE)을 본다. 2027년 방사선 QE: 2월 18~19일, 4월 26~27일, 8월 23~24일.</li><li>현지 채용 제안서와 지도 감독자 확약서가 있어야 신청할 수 있다. 고용주도 기관 요건을 갖춰야 한다.</li><li>신청비는 S$200이다. 등록 후 업무증(Practising Certificate)과 취업 비자가 필요하다.</li></ul>
+        <div class="portal-chips"><a class="portal-link" href="https://www.ahpc.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/foreign-trained-allied-health-professionals/" target="_blank" rel="noopener">AHPC 해외 졸업자 &#8599;</a><a class="portal-link" href="https://file.go.gov.sg/dr-list-of-recognised-qualifications.pdf" target="_blank" rel="noopener">인정 학과 목록 &#8599;</a><a class="portal-link" href="https://www.ahpc.gov.sg/for-professionals/apply-for-registration/qualifying-examinations/" target="_blank" rel="noopener">QE 일정 &#8599;</a></div>
       </div>
     </div>
   </section>
@@ -3562,6 +3600,7 @@ function renderAltTab(){
   $("altGuidePane").hidden = ALT_MODE !== "guide";
   $("altJobsPane").hidden = ALT_MODE !== "jobs";
   $("altPortalsPane").hidden = ALT_MODE !== "portals";
+  $("altAbroadPane").hidden = ALT_MODE !== "abroad";
 
   // -1. 2027 Public & Alt-Career Expected Timetable
   const ttEl = $("altTimetable");
