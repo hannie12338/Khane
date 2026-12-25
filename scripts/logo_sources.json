@@ -18,7 +18,8 @@
   "home": "www.uemc.ac.kr"
  },
  "성균관대학교 삼성창원병원": {
-  "home": "smc.skku.edu"
+  "home": "smc.skku.edu",
+  "src": "https://smc.skku.edu/smc/img/common/logo02.png"
  },
  "삼성서울병원": {
   "home": "www.samsunghospital.com"
@@ -300,11 +301,11 @@
  },
  "경희대학교병원": {
   "home": "www.khmc.or.kr",
-  "src": "https://www.khmc.or.kr/resources/KR/medical/images/common/top_logo_tab.png"
+  "src": "https://www.khmc.or.kr/resources/KR/medical/images/common/footer_logo.png"
  },
  "강동경희대학교병원": {
   "home": "www.khnmc.or.kr",
-  "src": "https://www.khnmc.or.kr/resources/KR/medical/images/common/top_logo_tab.png"
+  "src": "https://www.khnmc.or.kr/resources/KR/medical/images/common/footer_logo.png"
  },
  "강동성심병원": {
   "home": "www.kdh.or.kr"
@@ -319,7 +320,7 @@
  },
  "서울특별시 서울의료원": {
   "home": "www.seoulmc.or.kr",
-  "src": "https://www.seoulmc.or.kr/site/images/common/logo.gif"
+  "src": "https://www.seoulmc.or.kr/site/images/common/footer_logo.png"
  },
  "성남시의료원": {
   "home": "www.scmc.kr"
