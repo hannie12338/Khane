@@ -4077,22 +4077,6 @@
       "auto": true,
       "dl_tries_srv": 3
     },
-    "914486baab23d45d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "time_site": true
-    },
-    "334f80c2479afafe": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21"
-    },
     "5e3d3c03d0f42e34": {
       "req": "공고 경력란: 경력 3년↑",
       "block": true,
@@ -4106,6 +4090,15 @@
       "auto": true,
       "time": "",
       "tv": 2
+    },
+    "e32d9f90bc403aba": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 2,
+      "td": "2026-12-31",
+      "time_site": true
     }
   }
 }
