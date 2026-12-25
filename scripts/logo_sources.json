@@ -876,7 +876,12 @@
  },
  "강원특별자치도 강릉의료원": {
   "home": "http://www.gnmc.or.kr",
-  "src": "https://www.gnmc.or.kr/images/logo.png"
+  "src": "https://www.gnmc.or.kr/images/logo.png",
+  "flat": true,
+  "holes": [
+   0.22,
+   1
+  ]
  },
  "강원특별자치도 삼척의료원": {
   "home": "http://www.ksmc.or.kr"
@@ -981,7 +986,11 @@
  },
  "강릉동인병원": {
   "home": "http://www.dong-in.or.kr",
-  "src": "http://www.dong-in.or.kr/img/h1_logo.png"
+  "src": "http://www.dong-in.or.kr/img/h1_logo.png",
+  "keep": [
+   0,
+   0.19
+  ]
  },
  "평택 굿모닝병원": {
   "home": "http://www.goodmhospital.co.kr"
@@ -1075,7 +1084,12 @@
  },
  "제주 한국병원": {
   "home": "http://www.hankookhospital.co.kr",
-  "src": "https://www.hankookhospital.co.kr/img/common/logo.png"
+  "src": "https://www.hankookhospital.co.kr/img/common/logo.png",
+  "flat": true,
+  "holes": [
+   0.25,
+   1
+  ]
  },
  "성남중앙병원": {
   "home": "http://www.schosp.co.kr",
@@ -1155,7 +1169,11 @@
  },
  "청아병원": {
   "home": "http://www.camc.co.kr/",
-  "src": "http://www.camc.co.kr/assets/images/chunga/logo_re.png"
+  "src": "http://www.camc.co.kr/assets/images/chunga/logo_re.png",
+  "holes": [
+   0.24,
+   1
+  ]
  },
  "동신병원": {
   "home": "http://www.dshospital.co.kr",

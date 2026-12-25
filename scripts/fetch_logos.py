@@ -122,7 +122,7 @@ def punch_holes(im, span=True):
     defringe(smooth)
     out.paste(smooth, (0, 0), hole.filter(ImageFilter.MaxFilter(5)))   # 구멍 둘레만 다듬는다
     return out
-def to_logo(raw, holes=False, keep=None):
+def to_logo(raw, holes=False, keep=None, flat=False):
     """(확장자, 바이트). 쓸 수 없으면 ValueError."""
     from PIL import Image, ImageChops, ImageDraw  # --raw(맥)에서는 필요 없다
     head = raw[:600].lstrip().lower()
@@ -139,6 +139,8 @@ def to_logo(raw, holes=False, keep=None):
     im = im.convert("RGBA")
     if im.width > 2400 or im.height > 1200:
         raise ValueError("not a logo (too large)")
+    if flat:   # 모서리만 투명하고 안쪽에 흰 바탕이 깔린 로고
+        im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)
     if im.getchannel("A").getextrema()[0] > 250:  # 투명한 곳이 없으면 가장자리와 이어진 흰 배경을 지운다
         rgb = im.convert("RGB")
         padded = Image.new("RGB", (im.width + 2, im.height + 2), "white")
@@ -196,7 +198,7 @@ def fetch_one(item):
         last = "로고 후보 없음"
         for u in urls:
             try:
-                ext, data = to_logo(load(u), s.get("holes", False), s.get("keep"))
+                ext, data = to_logo(load(u), s.get("holes", False), s.get("keep"), s.get("flat", False))
                 return name, (ext, data, u, page), None
             except Exception as e:
                 last = f"{u}: {e}"
