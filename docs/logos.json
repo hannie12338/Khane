@@ -1253,6 +1253,12 @@
    "src": "https://www.jesushospital.com/images/common/header__logo.svg",
    "page": "https://www.jesushospital.com",
    "from": "https://www.jesushospital.com/images/common/header__logo.svg"
+  },
+  "전남대학교치과병원": {
+   "url": "logos/958fd44a7a0a.png",
+   "src": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg",
+   "page": "https://www.cnudh.co.kr",
+   "from": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg"
   }
  },
  "failed": {
@@ -1265,7 +1271,6 @@
   "단국대학교치과대학병원": "www.dkudh.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.dkudh.co.kr']' returned non-zero exit status 6.",
   "원광대학교치과병원": "www.wkudh.ac.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.wkudh.ac.kr']' returned non-zero exit status 28.",
   "조선대학교치과병원": "로고 후보 없음",
-  "전남대학교치과병원": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.c",
   "전북대학교치과병원": "www.jbudh.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.jbudh.co.kr']' returned non-zero exit status 6.",
   "강원대학교치과병원": "www.gwnudh.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.gwnudh.or.kr']' returned non-zero exit status 60."
  }
