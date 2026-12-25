@@ -33,9 +33,9 @@ MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리�
 REQ_VER = 2  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고를 다시 읽는다.
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
-GRAD_VER = 1  # 졸업예정자 판별 방식이 바뀌면 올린다
+GRAD_VER = 2  # 졸업예정자 판별 방식이 바뀌면 올린다
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
-GRAD_LIMIT = 12  # 한 번 실행에서 새로 판별하는 공고 수
+GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
 _GRAD_NO = re.compile(r"(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?[^.■○●▪※]{0,15}?(?:불가|제외|지원\s*할\s*수\s*없)")
 _GRAD_YES = re.compile(
@@ -554,7 +554,7 @@ def update_eligibility(
         finish()
     # 졸업예정자 지원 가능 여부: 본문 글 → 없으면 그림을 읽는다. 조금씩 나눠서 하고 결과는 다시 안 읽는다.
     checked = 0
-    for j in sorted(jobs, key=lambda x: (x.get("deadline") or "9999")):
+    for j in sorted(jobs, key=lambda x: (x.get("tier") == "일반종합", x.get("deadline") or "9999")):
         if checked >= GRAD_LIMIT or time.monotonic() - started > budget_sec + 10:
             break
         url, jid = j.get("url") or "", j.get("id")
@@ -572,8 +572,8 @@ def update_eligibility(
                 info = agg_detail(url, getter)
                 raw = info["raw"] if info else getter(url)
                 body = info["body"] if info else page_text(raw)
-                if not grad_ok(body) and "면허" not in body:  # 그림 공고
-                    body = ocr_images(image_urls(raw, url), image_getter)
+                if not grad_ok(body):  # 글에 없으면 본문 그림도 읽는다
+                    body = f"{body} {ocr_images(image_urls(raw, url), image_getter)}"
             except Exception as e:
                 print(f"[eligibility 졸예] {j.get('org')}: {e}")
                 body = ""
