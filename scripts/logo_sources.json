@@ -1424,7 +1424,7 @@
  },
  "청주 하나병원": {
   "home": "http://www.cjhana.co.kr",
-  "src": "https://www.cjhana.co.kr/skin/basic/css/style.css",
-  "inline": "data:image/svg\\+xml,([^\\\"]*?width='489.895' height='139.872'[^\\\"]*)"
+  "src": "https://www.cjhana.co.kr/skin/basic/css/style.css?ver=2023092112",
+  "inline": "data:image/svg\\+xml,([^\\\"]*?width='489.895' height='139.872' xml:space='preserve'%3E%3Cpath fill='%23002D73'[^\\\"]*)"
  }
 }
