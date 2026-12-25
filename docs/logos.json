@@ -1247,12 +1247,17 @@
    "src": "https://www.pnudh.co.kr/resources/pnudh/images/layout/logo.png",
    "page": "https://www.pnudh.co.kr",
    "from": "https://www.pnudh.co.kr/resources/pnudh/images/layout/logo.png"
+  },
+  "예수병원": {
+   "url": "logos/8ef3729726be.svg",
+   "src": "https://www.jesushospital.com/images/common/header__logo.svg",
+   "page": "https://www.jesushospital.com",
+   "from": "https://www.jesushospital.com/images/common/header__logo.svg"
   }
  },
  "failed": {
   "서울특별시 북부병원": "www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
   "국군수도병원": "www.afmc.mil.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.afmc.mil.kr']' returned non-zero exit status 6.",
-  "예수병원": "https://www.jesushospital.com/images/common/header__logo-on.svg: white logo",
   "레이": "www.raymedical.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.raymedical.com']' returned non-zero exit status 22.",
   "테크하임": "www.techheim.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.techheim.com']' returned non-zero exit status 60.",
   "경희대학교치과병원": "www.khudh.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.khudh.or.kr']' returned non-zero exit status 6.",
