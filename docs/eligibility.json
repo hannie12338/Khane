@@ -1782,14 +1782,6 @@
       "time": "",
       "tv": 2
     },
-    "12728c98d9d0e5a8": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "time_site": true
-    },
     "7bdaaf6278fd89f5": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -1821,14 +1813,6 @@
       "time_site": true
     },
     "dcb6786bf5b8826d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "time_site": true
-    },
-    "691d51fe78cf4bb4": {
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
@@ -1898,14 +1882,6 @@
       "auto": true,
       "time": "24:00",
       "tv": 2
-    },
-    "507540edf51230bf": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "time_site": true
     },
     "be17c660a2c0a6ef": {
       "req": "공고 경력란: 경력무관",
@@ -2442,22 +2418,6 @@
       "tv": 2,
       "td": "2099-12-31"
     },
-    "17b185b03931a5b5": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "a987a5feae26e13f": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
     "a5153b83cc27c410": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -2537,14 +2497,6 @@
       "time": "",
       "tv": 2,
       "td": "2026-12-25"
-    },
-    "70342379bbcc0ba3": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-28"
     },
     "89acc51b1c564b45": {
       "req": "공고 경력란: 경력무관",
@@ -4132,13 +4084,13 @@
       "tv": 2,
       "td": "2027-01-21"
     },
-    "8092a7bfbe92ad47": {
-      "req": "공고 경력란: 경력 1년 이상",
+    "91e297301e97c5d7": {
+      "req": "공고 경력란: 경력",
       "block": true,
       "auto": true,
-      "time": "23:59",
+      "time": "",
       "tv": 2,
-      "td": "2027-01-23"
+      "td": "2099-12-31"
     }
   }
 }
