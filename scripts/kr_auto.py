@@ -164,7 +164,8 @@ def run_once(script, source, result, label):
     work = tmp / "repo"
     try:
         git("worktree", "add", "-q", "--detach", str(work), "origin/main")
-        subprocess.run([sys.executable, script], cwd=work, check=True, timeout=900)
+        subprocess.run([sys.executable, script], cwd=work, check=True, timeout=900,
+                       env={**os.environ, "RAD_MAIN": str(ROOT)})
         git("add", result, cwd=work)
         git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
             "commit", "-q", "-m", f"chore: {label}", cwd=work)
@@ -217,6 +218,7 @@ def main():
     for script, source, result, label in (
         ("scripts/discover_careers.py", "scripts/career_targets.json", "scripts/career_found.json", "병원 채용 게시판 찾기"),
         ("scripts/test_portals.py", "scripts/portal_candidates.json", "scripts/portal_test.json", "채용 게시판 수집 시험"),
+        ("scripts/photo_candidates.py", "scripts/photo_targets.json", "scripts/photo_found.json", "병원 사진 후보 모으기"),
     ):
         try:
             run_once(script, source, result, label)
