@@ -1320,12 +1320,6 @@
    "page": "http://www.ntrh.or.kr",
    "from": "http://www.ntrh.or.kr"
   },
-  "국립목포병원": {
-   "url": "logos/b4b5da10140b.png",
-   "src": "https://www.tbmokpo.go.kr/static/image/main/mv/mv03_txt_01.png",
-   "page": "https://www.tbmokpo.go.kr/main.do",
-   "from": "http://www.tbmokpo.go.kr"
-  },
   "목포시의료원": {
    "url": "logos/f9987e3bc276.png",
    "src": "https://www.mokpomc.or.kr/theme/basic/img/logo.png",
@@ -1913,6 +1907,18 @@
    "src": "http://www.cityhospital.co.kr/img/logo_black.png",
    "page": "http://www.cityhospital.co.kr",
    "from": "http://www.cityhospital.co.kr/img/logo_black.png"
+  },
+  "국립목포병원": {
+   "url": "logos/f7c3fda2f817.png",
+   "src": "https://www.tbmokpo.go.kr/static/image/header/mp.png",
+   "page": "http://www.tbmokpo.go.kr",
+   "from": "https://www.tbmokpo.go.kr/static/image/header/mp.png"
+  },
+  "목포기독병원": {
+   "url": "logos/abd4e094f1ab.png",
+   "src": "https://is.kdca.go.kr/mokpo_is/mokpo/jsp/download_image.jsp?physical_name=/2019/11/20191108151736350020_1.gif",
+   "page": "http://www.mch.co.kr",
+   "from": "https://is.kdca.go.kr/mokpo_is/mokpo/jsp/download_image.jsp?physical_name=/2019/11/20191108151736350020_1.gif"
   }
  },
  "failed": {
