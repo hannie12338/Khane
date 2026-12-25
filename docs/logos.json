@@ -1019,20 +1019,65 @@
    "src": "https://www.nps.or.kr/images/common/top_logo.svg",
    "page": "https://www.nps.or.kr",
    "from": "https://www.nps.or.kr/images/common/top_logo.svg"
+  },
+  "한국건강관리협회": {
+   "url": "logos/23dc74155c67.png",
+   "src": "https://www.kahp.or.kr/resources/common/images/ho/header_logo.png",
+   "page": "https://www.kahp.or.kr",
+   "from": "https://www.kahp.or.kr/resources/common/images/ho/header_logo.png"
+  },
+  "근로복지공단": {
+   "url": "logos/2b564ffc202c.svg",
+   "src": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg",
+   "page": "https://www.comwel.or.kr",
+   "from": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg"
+  },
+  "GE HealthCare": {
+   "url": "logos/c1006c1cb23b.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg",
+   "page": "https://www.gehealthcare.co.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg"
+  },
+  "바텍": {
+   "url": "logos/c3de83a41de9.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg",
+   "page": "https://www.vatech.co.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg"
+  },
+  "IQVIA": {
+   "url": "logos/855b0b15ee0b.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/34/Iqvia-logo-color.svg",
+   "page": "https://www.iqvia.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/3/34/Iqvia-logo-color.svg"
+  },
+  "오스템임플란트": {
+   "url": "logos/1e286bc91d64.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg",
+   "page": "https://www.osstem.com",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg"
+  },
+  "한국의학물리학회": {
+   "url": "logos/c78c471287bd.png",
+   "src": "https://www.ksmp.or.kr/include/img/logo.png",
+   "page": "https://www.ksmp.or.kr",
+   "from": "https://www.ksmp.or.kr/include/img/logo.png"
+  },
+  "ARDMS": {
+   "url": "logos/05a02fd9c650.png",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg",
+   "page": "https://www.ardms.org",
+   "from": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg"
+  },
+  "서울대학교 동물병원": {
+   "url": "logos/f7fe25164455.svg",
+   "src": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg",
+   "page": "https://vmth.snu.ac.kr",
+   "from": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg"
   }
  },
  "failed": {
   "서울특별시 북부병원": "www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
   "국군수도병원": "www.afmc.mil.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.afmc.mil.kr']' returned non-zero exit status 6.",
-  "국민건강보험공단": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.nhis",
-  "한국건강관리협회": "https://www.kahp.or.kr/resources/common/images/ho/header_logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.kah",
-  "근로복지공단": "https://i.namu.wiki/i/V-dZif2kLAQNmJ9Emd427iuIfuFCezv-Z4ePoXXLzYC_FxGHaxXTrlEWb38iB_iyMp7DWJ24h2ufJcrQCZRugi4ok0Sc5eH2aF-7snnOKeQZzHG08LrrNwxKKILaxB1ZGUpazJ4JeBVIrGRjCo_DAw.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent:",
-  "GE HealthCare": "https://upload.wikimedia.org/wikipedia/commons/b/bc/GE_HealthCare_logo_2023.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: h",
-  "바텍": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vatech_CI.jpg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.vat",
-  "IQVIA": "https://upload.wikimedia.org/wikipedia/commons/3/34/Iqvia-logo-color.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://",
-  "오스템임플란트": "https://upload.wikimedia.org/wikipedia/commons/6/67/Osstemci%28New%29.jpg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https:/",
-  "한국의학물리학회": "https://www.ksmp.or.kr/include/img/logo.png: cannot identify image file <_io.BytesIO object at 0x7f8af154b740>",
-  "ARDMS": "https://upload.wikimedia.org/wikipedia/commons/0/01/ARDMS_emblem.jpg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.",
-  "서울대학교 동물병원": "https://upload.wikimedia.org/wikipedia/ko/d/dc/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%A1%9C%EA%B3%A0.svg: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/ha"
+  "국민건강보험공단": "https://www.nhis.or.kr/_res/nhis/nhis/img/newimg/common/logo.png: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', '-H', 'Referer: https://www.nhis"
  }
 }
