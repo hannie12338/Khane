@@ -28,24 +28,32 @@
       "req": "",
       "block": false,
       "emp": "휴직대체",
-      "time": "23:59"
+      "time": "23:59",
+      "grad": false,
+      "gv": 1
     },
     "a1e4d39876dfc468": {
       "req": "",
       "block": false,
       "emp": "휴직대체",
-      "time": "23:59"
+      "time": "23:59",
+      "grad": false,
+      "gv": 1
     },
     "10f6a244925af2bd": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
-      "time": "23:59"
+      "time": "23:59",
+      "grad": false,
+      "gv": 1
     },
     "42dc7eebfa471948": {
       "req": "",
       "block": false,
       "emp": "정규직",
-      "time": "23:00"
+      "time": "23:00",
+      "grad": false,
+      "gv": 1
     },
     "5bb47f8f339a21b4": {
       "req": "",
@@ -113,7 +121,9 @@
       "block": false,
       "emp": "계약직",
       "time": "",
-      "tv": 2
+      "tv": 2,
+      "grad": false,
+      "gv": 1
     },
     "289dabdd430288b8": {
       "req": "",
@@ -125,18 +135,23 @@
       "req": "",
       "block": false,
       "time": "",
-      "tv": 2
+      "tv": 2,
+      "gt": 1
     },
     "be4f96461101669f": {
       "req": "",
       "block": false,
-      "time": "24:00"
+      "time": "24:00",
+      "grad": false,
+      "gv": 1
     },
     "c60030f0eef89182": {
       "req": "종합병원 1년 이상 경력 필수",
       "block": true,
       "time": "",
-      "tv": 2
+      "tv": 2,
+      "grad": false,
+      "gv": 1
     },
     "ee3f9447c4c651ae": {
       "req": "",
@@ -176,7 +191,9 @@
     "915bc6936b1da767": {
       "req": "",
       "block": false,
-      "time": "23:59"
+      "time": "23:59",
+      "grad": false,
+      "gv": 1
     },
     "5627f4fc44dac4f5": {
       "req": "",
@@ -2280,7 +2297,9 @@
       "deadline": "2026-12-27",
       "dl_ocr": true,
       "time": "17:00",
-      "tv": 2
+      "tv": 2,
+      "grad": false,
+      "gv": 1
     },
     "d41a76b7f93d160e": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -2467,7 +2486,8 @@
       "auto": true,
       "time": "",
       "tv": 2,
-      "td": "2026-12-25"
+      "td": "2026-12-25",
+      "gt": 1
     },
     "89acc51b1c564b45": {
       "req": "공고 경력란: 경력무관",
@@ -4068,7 +4088,8 @@
       "req": "",
       "block": false,
       "auto": true,
-      "dl_tries_srv": 3
+      "dl_tries_srv": 3,
+      "dl_tries": 1
     },
     "5e3d3c03d0f42e34": {
       "req": "공고 경력란: 경력 3년↑",
@@ -4092,7 +4113,7 @@
       "tv": 2,
       "td": "2027-01-21"
     },
-    "e32d9f90bc403aba": {
+    "914486baab23d45d": {
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
@@ -4101,13 +4122,20 @@
       "td": "2026-12-31",
       "time_site": true
     },
-    "538556d026dd0d03": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
+    "6a11f72f563b4757": {
+      "req": "공고 경력란: 경력 1년이상",
+      "block": true,
       "auto": true,
-      "time": "23:59",
+      "time": "",
       "tv": 2,
       "td": "2027-01-23"
+    },
+    "5baae5f6d36d8689": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "grad": false,
+      "gv": 1
     }
   }
 }
