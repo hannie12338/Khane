@@ -429,6 +429,7 @@ def _extract_salary_from_jsonld(raw_html: str) -> Tuple[str, int]:
 _UNIV_DENTAL_RE = re.compile(
     r"(?:서울|연세|경희|단국|원광|조선|부산|전남|전북|경북|강원|강릉원주)대(?:학교)?\s*(?:치과대학\s*)?(?:대전|산본|죽전|세종)?\s*치과(?:대학)?(?:치과)?병원"
 )
+_ORIENTAL_RE = re.compile(r"한방\s*(?:병원|의료원|메디컬)|한방\S{0,8}병원")
 _VET_RE = re.compile(r"동물병원|동물의료센터|동물의료원|동물메디컬|동물암센터|수의과대학")
 
 
@@ -455,6 +456,10 @@ def _classify_aggregator_org(
 
     if _VET_RE.search(combined_raw):
         return "동물병원" if "방사선사" in title and not any(s in title for s in _EXCLUDE_SALES_TITLE) else None
+
+    # 한방병원은 양방 협진으로 방사선사를 뽑는다(사람인·잡코리아 등). 대학 한방병원도 의원·로컬에 모은다.
+    if _ORIENTAL_RE.search(org_clean) or ("한방병원" in title and "방사선사" in title):
+        return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "의원·로컬"
 
     # 1. Exclude non-radiographer / sales / agency / nursing / dental / oriental facilities
     ex_list = rules.get("exclude_facility_keywords") or []
@@ -604,6 +609,7 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
         [
             ("종합병원 방사선사", (1, 2, 3)),
             ("동물병원 방사선사", (1, 2)),
+            ("한방병원 방사선사", (1, 2, 3)),
             ("의료원 방사선사", (1,)),
             ("병원 방사선사", (1, 2)),
             ("방사선사 의원", (1, 2, 3)),
@@ -698,7 +704,7 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
     """인크루트 통합 수집기 (고속 모드: 종합병원/의료원, 일일 딥 모드: 의원·로컬 확장)."""
     deep = bool(portal.get("_deep"))
     qpages = (
-        [("종합병원 방사선사", (1, 2)), ("의료원 방사선사", (1,)), ("의원 방사선사", (1, 2)), ("방사선사", (1, 2, 3, 4))]
+        [("종합병원 방사선사", (1, 2)), ("의료원 방사선사", (1,)), ("의원 방사선사", (1, 2)), ("한방병원 방사선사", (1, 2)), ("동물병원 방사선사", (1,)), ("방사선사", (1, 2, 3, 4))]
         if deep
         else [("종합병원 방사선사", (1,)), ("의료원 방사선사", (1,))]
     )
