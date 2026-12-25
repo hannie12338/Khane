@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "jobs": {
     "96e2fe646f060786": {
       "req": "",
@@ -919,34 +919,6 @@
       "auto": true,
       "time": "23:59",
       "time_site": true,
-      "tv": 2
-    },
-    "fb3bc0e2a2233a49": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "b7991dd3c930ed1a": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "40148619f9782254": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
-    "aaa1d6b5a676a7a0": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
       "tv": 2
     },
     "4e864aeac96ededb": {
@@ -2140,17 +2112,6 @@
       "grad": true,
       "gv": 3
     },
-    "ed3c0dce7964875b": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 2,
-      "tries": 3,
-      "time": "",
-      "tv": 2,
-      "grad": false,
-      "gv": 3
-    },
     "3a400974fa5599cb": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -2175,7 +2136,7 @@
       "auto": true,
       "time": "",
       "tv": 2,
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "fb901630c9599a2a": {
@@ -2193,7 +2154,7 @@
       "auto": true,
       "time": "",
       "tv": 2,
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "7ee59e44f05717ec": {
@@ -2212,7 +2173,7 @@
       "time": "",
       "tv": 2,
       "gt_srv": 2,
-      "gt": 1
+      "gt": 2
     },
     "a5098912c814cca3": {
       "req": "원문에서 확인 필요",
@@ -2722,16 +2683,6 @@
       "grad": false,
       "gv": 3
     },
-    "5d2fec8508dd9077": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-25",
-      "gt": 3,
-      "gt_srv": 3
-    },
     "89acc51b1c564b45": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -2947,7 +2898,7 @@
       "tv": 2,
       "td": "2099-12-31",
       "gt_srv": 3,
-      "gt": 2
+      "gt": 3
     },
     "ea501e5ca786a090": {
       "req": "공고 경력란: 경력무관",
@@ -2956,7 +2907,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "cdc524dc0ed555b6": {
@@ -2976,7 +2927,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "ded0481d66898543": {
@@ -2996,7 +2947,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "94804004516f5c23": {
@@ -3016,7 +2967,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "bd21d439eb0fbefd": {
@@ -4300,7 +4251,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "9ab931797ed475eb": {
@@ -4362,7 +4313,7 @@
       "tv": 2,
       "td": "2099-12-31",
       "gt_srv": 2,
-      "gt": 1
+      "gt": 2
     },
     "2d2cbef299e6c484": {
       "req": "",
@@ -4411,7 +4362,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 2
     },
     "edd10cd850dafc12": {
@@ -4468,14 +4419,6 @@
       "auto": true,
       "grad": false,
       "gv": 3
-    },
-    "e45801c1c8af886b": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "grad": false,
-      "gv": 3,
-      "gt_srv": 1
     },
     "05f6e6c252cf9af4": {
       "req": "",
@@ -4598,9 +4541,27 @@
       "block": false,
       "auto": true,
       "gt_srv": 2,
-      "gt": 1
+      "gt": 2
     },
     "bb767c65249d0b0a": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "grad": false,
+      "gv": 3
+    },
+    "bfebc9d20ed180b1": {
+      "req": "이미지 공고 — 원문에서 확인 필요",
+      "block": false,
+      "auto": true,
+      "rv": 2,
+      "time": "",
+      "tv": 2,
+      "td": "2026-12-29",
+      "grad": false,
+      "gv": 3
+    },
+    "e9696b87f160140b": {
       "req": "",
       "block": false,
       "auto": true,

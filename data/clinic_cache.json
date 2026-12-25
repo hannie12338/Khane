@@ -26250,7 +26250,7 @@
       "title": "국립재활원 한시임기제 공무원(방사선사) 경력경쟁채용시험 재공고",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402976&wdcode=020&menuNo=401&mngrMenuYn=N&selMenuNo=400",
       "deadline": "2027-01-06",
-      "days_left": 12,
+      "days_left": 11,
       "region": [
         "전국",
         "전국"
@@ -26267,7 +26267,7 @@
       "title": "2027년 항공우주인턴 모집",
       "url": "https://koreanair.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276105",
       "deadline": "2027-01-13",
-      "days_left": 19,
+      "days_left": 18,
       "region": [
         "부산",
         "부산"
@@ -26390,23 +26390,6 @@
       "region": [
         "서울",
         "서울 송파구"
-      ],
-      "category": "의료기기·CAS/FSE",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "5256764d9e606853",
-      "org": "(주)하모니메디케어",
-      "title": "[GE HealthCare] 하모니메디케어 초음파 임상 어플리케이터 모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55396465",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "강원",
-        "강원 원주시"
       ],
       "category": "의료기기·CAS/FSE",
       "source": "사람인",
@@ -26755,6 +26738,23 @@
       "ri_hint": "RI 필요/우대"
     },
     {
+      "id": "65eedbe31a63d587",
+      "org": "고려공업검사(주)",
+      "title": "비파괴검사원(신입/경력) 고려공업검사(주) 여수사업소",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55587688",
+      "deadline": "",
+      "days_left": null,
+      "region": [
+        "전남",
+        "전남 여수시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
       "id": "bdf6d44540b9edc8",
       "org": "세안기술㈜",
       "title": "[비파괴검사원] 산업시설에서 근무할 이공계 전공자 모집",
@@ -26857,5 +26857,5 @@
       "ri_hint": ""
     }
   ],
-  "alt_synced_ts": 1798199796
+  "alt_synced_ts": 1798211325
 }
