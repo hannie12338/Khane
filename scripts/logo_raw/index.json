@@ -763,10 +763,14 @@
   ]
  },
  "국립마산병원": {
-  "from": "http://www.nmh.go.kr",
-  "page": "",
-  "files": [],
-  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+  "from": "https://i.namu.wiki/i/hUngjD521aA10s9pP8xUaVUHPsBioqoYJyjUSxWfOuIvg8oG2rQ5Qu7SeruvuHW7h7Nk8QQKq3me10l_o2MUgiTPDcE507ASmH2hAEKhfDxd1fLZrYlli07tF0wxyci8zx7vD7cj2sdJIapT8Tdc4w.svg",
+  "page": "http://www.nmh.go.kr",
+  "files": [
+   {
+    "url": "https://i.namu.wiki/i/hUngjD521aA10s9pP8xUaVUHPsBioqoYJyjUSxWfOuIvg8oG2rQ5Qu7SeruvuHW7h7Nk8QQKq3me10l_o2MUgiTPDcE507ASmH2hAEKhfDxd1fLZrYlli07tF0wxyci8zx7vD7cj2sdJIapT8Tdc4w.svg",
+    "file": "241ba537bf76.bin"
+   }
+  ]
  },
  "강원특별자치도 강릉의료원": {
   "from": "http://www.gnmc.or.kr",
