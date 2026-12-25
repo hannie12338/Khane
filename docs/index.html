@@ -3330,7 +3330,7 @@ function drawJobMap(){
   $("jobMapNote").textContent = `빨강 = 3일 내 마감 · 진한 핀 = 병원 위치 · 점선 핀 = 지역만 표시${missing ? ` · 위치를 몰라 빠진 공고 ${missing}건` : ""}`;
   // 필터를 바꿨을 때만 화면을 다시 맞춘다
   const sig = pins.map(p => p.at.join()).sort().join("|");
-  if (sig !== JOB_MAP_FIT && pins.length){ JOB_MAP_FIT = sig; JOB_MAP.fitBounds(pins.map(p => p.at), { padding: [24, 24], maxZoom: 13 }); }
+  if (sig !== JOB_MAP_FIT && pins.length){ JOB_MAP_FIT = sig; JOB_MAP.fitBounds(pins.map(p => p.at), { padding: [24, 24], maxZoom: 13, animate: false }); }
 }
 
 function applyJobView(){
