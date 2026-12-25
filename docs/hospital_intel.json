@@ -12749,7 +12749,7 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAACQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZQAAS/B2OTVc4VcAAPtyI+/2/eHHnYoBe9axuuuCXzb0Z71NzGDFRL8xtrG+Bm9sdVjLNlbrm7HYU7QP9qF7+NX5O241u0XZNMULOJftPe/zNfS30lyjYJakh98s9PzinJTpq6IOUFKZpgV6AAAA"
       },
-      "desc": "충북 음성군의 공공병원(302병상). CT 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "충북 음성군의 공공병원(302병상). 중환자실을 운영한다. CT 1대."
     },
     "경찰병원": {
       "tier": "공공·의료원",
@@ -17861,7 +17861,7 @@
         "license": "보도사진",
         "thumb": "UklGRsAAAABXRUJQVlA4ILQAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoAlvhf26jMdrvlMgAD+w7q6jOzzi6Jw+DSxmuQlgxnyKeZc3gMRx76b0aLmegpg8N/sPKJ/rDAR+BWItGs0MJN2m1f1s3T8VBfdq1QaA8olEgRNA8bOIDo0bsjaa/enfhmrOu0DFCtsDn4G+feYV1jENf9pS98mjW98QGmgxDaHpceWl8byZn4S5Jm4Lzdz15F3dxGIuAA="
       },
-      "desc": "서울 중랑구의 공공병원(200병상). CT 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "서울 중랑구의 공공병원(200병상). 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대."
     },
     "동국대학교 경주병원": {
       "tier": "2차대학",
@@ -20439,7 +20439,7 @@
         ],
         "issues": []
       },
-      "desc": "대구 중구의 대학병원(종합병원). 계명대학교 동산의료원 계열. CT 1대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "대구 중구의 대학병원(종합병원). 계명대학교 동산의료원 계열. 응급실 · 중환자실 · 호스피스 병동을 운영한다. CT 1대 · MRI 1대 · 혈관조영 1대.",
       "photo": {
         "url": "photos/5f9224fd9b4b.webp",
         "page": "https://daegu.dsmc.or.kr:49880/",
@@ -20531,7 +20531,7 @@
         ],
         "issues": []
       },
-      "desc": "대구 북구의 대학병원(종합병원). 대구가톨릭대학교 의료원 계열. CT 2대 · MRI 1대.",
+      "desc": "대구 북구의 대학병원(종합병원). 대구가톨릭대학교 의료원 계열. 응급실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (1대)",
@@ -20603,7 +20603,7 @@
         ],
         "issues": []
       },
-      "desc": "경북 경주시의 계명대학교 동산의료원 분원(병원급). CT 1대 · MRI 1대.",
+      "desc": "경북 경주시의 계명대학교 동산의료원 분원(병원급). 응급실 · 호스피스 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM X.cite (1대)"
@@ -20671,7 +20671,7 @@
         ],
         "issues": []
       },
-      "desc": "충남 부여군의 건양대학교 분원(병원급). CT 1대.",
+      "desc": "충남 부여군의 건양대학교 분원(병원급). 응급실을 운영한다. CT 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion Lightning (1대)"
@@ -20731,7 +20731,7 @@
         ],
         "issues": []
       },
-      "desc": "광주 남구의 전남대학교병원 분원(병원급). 류마티스·퇴행성관절염 중심이다. CT 1대 · MRI 1대.",
+      "desc": "광주 남구의 전남대학교병원 분원(병원급). 류마티스·퇴행성관절염 중심이다. 중환자실을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Discovery CT750 HD (1대)"
@@ -20806,7 +20806,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "인천 부평구의 근로복지공단 직영 종합병원. CT 1대 · MRI 1대.",
+      "desc": "인천 부평구의 근로복지공단 직영 종합병원. 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Frontier (1대)"
@@ -20882,7 +20882,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "경기 안산시의 근로복지공단 직영 종합병원. CT 1대 · MRI 1대.",
+      "desc": "경기 안산시의 근로복지공단 직영 종합병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "photo": {
         "url": "photos/dad534ba4882.webp",
         "page": "https://www.comwel.or.kr/ansan/index.jsp",
@@ -20969,7 +20969,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "경남 창원시의 근로복지공단 직영 종합병원. CT 1대 · MRI 1대.",
+      "desc": "경남 창원시의 근로복지공단 직영 종합병원. 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "photo": {
         "url": "photos/10ccfa141b52.webp",
         "page": "https://www.comwel.or.kr/changwon/index.jsp",
@@ -21049,7 +21049,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "대구 북구의 근로복지공단 직영 병원. CT 1대 · MRI 1대.",
+      "desc": "대구 북구의 근로복지공단 직영 병원. 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "photo": {
         "url": "photos/83876c55c718.webp",
         "page": "https://www.comwel.or.kr/daegu/index.jsp",
@@ -21113,7 +21113,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "전남 순천시의 근로복지공단 직영 종합병원. CT 1대 · MRI 1대.",
+      "desc": "전남 순천시의 근로복지공단 직영 종합병원. 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Brilliance iCT SP (1대)"
@@ -21187,7 +21187,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "강원 태백시의 근로복지공단 직영 종합병원. CT 1대 · MRI 1대.",
+      "desc": "강원 태백시의 근로복지공단 직영 종합병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Brilliance iCT SP (1대)"
@@ -21262,7 +21262,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "강원 동해시의 근로복지공단 직영 종합병원. CT 1대 · MRI 1대.",
+      "desc": "강원 동해시의 근로복지공단 직영 종합병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -21331,7 +21331,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "강원 정선군의 근로복지공단 직영 병원. CT 1대.",
+      "desc": "강원 정선군의 근로복지공단 직영 병원. 응급실 · 중환자실을 운영한다. CT 1대.",
       "photo": {
         "url": "photos/7c76c42bed32.webp",
         "page": "https://www.comwel.or.kr/jeongseon/index.jsp",
@@ -21412,7 +21412,7 @@
         "src": "근로복지공단 의료직(방사선사) 채용 공고(2025.07)"
       },
       "group_policy": "근로복지공단 통합 채용 공고로 선발",
-      "desc": "울산 울주군의 근로복지공단 11번째 직영병원. 18개 진료과·300병상 규모로 2026년 개원을 추진했다.",
+      "desc": "울산 울주군의 근로복지공단 11번째 직영병원. 18개 진료과·300병상 규모로 2027년 1월 8일 정식 개원한다.",
       "photo": {
         "url": "photos/ac79156cd92f.webp",
         "page": "https://v.daum.net/v/20260824050305987",
@@ -21436,7 +21436,7 @@
         "US": 5,
         "BMD": 1
       },
-      "desc": "경남 거창군의 공공병원(113병상). CT 1대 · MRI 1대.",
+      "desc": "경남 거창군의 공공병원(113병상). 응급실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -21488,7 +21488,7 @@
         "BMD": 2,
         "ESWL": 1
       },
-      "desc": "경북 상주시의 공공병원(231병상). CT 1대 · MRI 1대.",
+      "desc": "경북 상주시의 공공병원(231병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion (1대)"
@@ -21556,7 +21556,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "서울 종로구의 공공병원(321병상). CT 1대 · MRI 1대.",
+      "desc": "서울 종로구의 공공병원(321병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM X.cite (1대)"
@@ -21630,7 +21630,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "경북 영주시의 공공병원(171병상). CT 1대 · MRI 1대.",
+      "desc": "경북 영주시의 공공병원(171병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Perspective (1대)"
@@ -21693,7 +21693,7 @@
         "BMD": 1,
         "Dental": 3
       },
-      "desc": "인천 연수구의 공공병원(146병상). CT 1대 · MRI 1대.",
+      "desc": "인천 연수구의 공공병원(146병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 TSX-303B (1대)"
@@ -21755,7 +21755,7 @@
         "US": 8,
         "BMD": 1
       },
-      "desc": "경남 통영시의 공공병원(115병상). CT 1대 · MRI 1대.",
+      "desc": "경남 통영시의 공공병원(115병상). 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Ascend Elite (1대)"
@@ -21811,7 +21811,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "서울 강북구의 공공병원(333병상). CT 1대.",
+      "desc": "서울 강북구의 공공병원(333병상). 회복기 재활병동 · 간호·간병통합 병동을 운영한다. CT 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition Edge (1대)"
@@ -21870,7 +21870,7 @@
         "US": 5,
         "BMD": 1
       },
-      "desc": "경기 양평군의 공공병원(306병상). CT 1대 · MRI 1대.",
+      "desc": "경기 양평군의 공공병원(306병상). 회복기 재활병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -21915,7 +21915,7 @@
         "XR": 2,
         "US": 1
       },
-      "desc": "경남 창원시의 공공병원(310병상). CT 1대.",
+      "desc": "경남 창원시의 결핵 전문 국립병원(310병상). 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Emotion 16-slice Configuration (1대)"
@@ -21946,7 +21946,7 @@
         "XR": 3,
         "US": 2
       },
-      "desc": "전남 목포시의 공공병원(212병상). CT 1대.",
+      "desc": "전남 목포시의 결핵 전문 국립병원(212병상). 간호·간병통합 병동을 운영한다. CT 1대.",
       "photo": {
         "url": "photos/f00164b14e62.webp",
         "page": "https://www.tbmokpo.go.kr/board/boardList.do?ctx=history&ctx_type=1&bn=photoList&menu_cd=07_09_01_01",
@@ -21967,6 +21967,14 @@
           "LOGIQ e (1대)",
           "RS80A (1대)"
         ]
+      },
+      "core_values": {
+        "mission": "결핵의 최종적인 공공의료 안전망 구현 (비전: 소통에 존중을 더한 환자 중심의 맞춤형 국립목포병원)",
+        "values": [
+          "전문성",
+          "ESG경영",
+          "서비스 혁신"
+        ]
       }
     },
     "목포시의료원": {
@@ -21985,7 +21993,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "전남 목포시의 공공병원(332병상). CT 1대 · MRI 1대.",
+      "desc": "전남 목포시의 공공병원(332병상). 응급실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Ingenuity CT (1대)"
@@ -22055,7 +22063,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "강원 강릉시의 공공병원(171병상). CT 1대 · MRI 1대.",
+      "desc": "강원 강릉시의 공공병원(171병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "Whole Body X-ray CT System SCENARIA (1대)"
@@ -22124,7 +22132,7 @@
         "US": 12,
         "BMD": 1
       },
-      "desc": "강원 삼척시의 공공병원(227병상). CT 1대 · MRI 1대.",
+      "desc": "강원 삼척시의 공공병원(227병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -22186,7 +22194,7 @@
         "BMD": 2,
         "Dental": 2
       },
-      "desc": "강원 속초시의 공공병원(253병상). CT 1대 · MRI 1대.",
+      "desc": "강원 속초시의 공공병원(253병상). 응급실 · 중환자실을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM go.Top (1대)"
@@ -22256,7 +22264,7 @@
         "US": 13,
         "BMD": 1
       },
-      "desc": "경남 창원시의 공공병원(337병상). CT 1대 · MRI 1대.",
+      "desc": "경남 창원시의 공공병원(337병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution EVO (1대)"
@@ -22304,6 +22312,14 @@
         "credit": "경남신문",
         "license": "보도사진",
         "thumb": "UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYAA0APu1kqU2ppaQiMAgBMB2JZQCdACHZiDQ3DetHutwAAP7ekzMYV1Fgy+JjC+dx01ygYAGXxYawZ/uOcRHNpnQBhSPNm6FrrSdquCLb67FC2kVD0WlSkexxCvPWFWhQAAAA"
+      },
+      "core_values": {
+        "mission": "지역 주민에게 최고의 보건 의료 복지 서비스 제공 (비전: 고객중심 신뢰받는 스마트 공공병원)",
+        "values": [
+          "고객만족",
+          "혁신",
+          "공공의료"
+        ]
       }
     },
     "경상북도 포항의료원": {
@@ -22322,7 +22338,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "경북 포항시의 공공병원(284병상). CT 1대 · MRI 1대.",
+      "desc": "경북 포항시의 공공병원(284병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -22402,7 +22418,7 @@
         "BMD": 1,
         "Dental": 1
       },
-      "desc": "전남 강진군의 공공병원(195병상). CT 1대 · MRI 1대.",
+      "desc": "전남 강진군의 공공병원(195병상). 응급실을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)"
@@ -22469,7 +22485,7 @@
         "Dental": 1,
         "ESWL": 1
       },
-      "desc": "전남 순천시의 공공병원(307병상). CT 1대 · MRI 1대.",
+      "desc": "전남 순천시의 공공병원(307병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME SP (1대)"
@@ -22542,7 +22558,7 @@
         "BMD": 1,
         "Dental": 3
       },
-      "desc": "전북 군산시의 공공병원(370병상). CT 2대 · MRI 1대 · 혈관조영 3대.",
+      "desc": "전북 군산시의 공공병원(370병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "필립스 Ingenuity CT (1대)",
@@ -22630,7 +22646,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "전북 남원시의 공공병원(256병상). CT 2대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "전북 남원시의 공공병원(256병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)",
@@ -22717,7 +22733,7 @@
         "BMD": 2,
         "Dental": 2
       },
-      "desc": "제주 서귀포시의 공공병원(422병상). CT 3대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "제주 서귀포시의 공공병원(422병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)",
@@ -22794,7 +22810,7 @@
         "BMD": 1,
         "Dental": 1
       },
-      "desc": "제주 제주시의 공공병원(213병상). CT 1대.",
+      "desc": "제주 제주시의 공공병원(213병상). 간호·간병통합 병동을 운영한다. CT 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution EVO (1대)"
@@ -22851,7 +22867,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "충남 공주시의 공공병원(315병상). CT 2대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "충남 공주시의 공공병원(315병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME SP (1대)",
@@ -22933,7 +22949,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "충남 서산시의 공공병원(318병상). CT 2대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "충남 서산시의 공공병원(318병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME (1대)",
@@ -23005,7 +23021,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "충남 천안시의 공공병원(293병상). CT 1대 · MRI 1대.",
+      "desc": "충남 천안시의 공공병원(293병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM go.Top (1대)"
@@ -23090,7 +23106,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "충남 홍성군의 공공병원(394병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "충남 홍성군의 공공병원(394병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "photo": {
         "url": "photos/8bbfc6f85277.webp",
         "page": "http://www.hsmc.or.kr/index",
@@ -23183,7 +23199,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "충북 충주시의 공공병원(335병상). CT 1대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "충북 충주시의 공공병원(335병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 2대 · 혈관조영 1대.",
       "photo": {
         "url": "photos/cc55a9269972.webp",
         "page": "http://www.cjmct.or.kr/content/introduction",
@@ -23271,7 +23287,7 @@
         "Dental": 4,
         "ESWL": 1
       },
-      "desc": "경남 창원시의 종합병원(542병상). CT 4대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대.",
+      "desc": "경남 창원시의 종합병원(542병상). 응급실 · 중환자실 · 신생아 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 4대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion ONE Nature Edition (1대)",
@@ -23367,6 +23383,15 @@
         "credit": "경남도민일보",
         "license": "보도사진",
         "thumb": "UklGRq4AAABXRUJQVlA4IKIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbAC2ydwA9BlEtF8dRvUnHHdagAD9467r7xLUhhvHPnlZmu4wO14obbaXGhcFQb922DHfW8mJ9VVqTYjYo6wnr7nxLA5QAA/r1u4LAZ5C2vsMPMYiIHMbB1gKkSi2AckZ7TKlAuMlV3yDO9TM2dC3SEsLUXp72mbuWs/9Ml27wb7ndYAObmXAAAA="
+      },
+      "core_values": {
+        "mission": "사랑의 돌봄으로 생명존중의 전인치유를 수행한다",
+        "values": [
+          "양질의 진료·업무",
+          "책임있는 관리",
+          "생명 존중",
+          "그리스도교적 공동체"
+        ]
       }
     },
     "센텀종합병원": {
@@ -23386,7 +23411,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "부산 수영구의 종합병원(558병상). CT 2대 · MRI 2대 · 핵의학 장비 2대 · 혈관조영 2대.",
+      "desc": "부산 수영구의 종합병원(558병상). 보건복지부 지정 관절 전문병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 핵의학 장비 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (1대)",
@@ -23475,7 +23500,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "충남 아산시의 종합병원(542병상). CT 2대 · MRI 2대 · 혈관조영 3대.",
+      "desc": "충남 아산시의 종합병원(542병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "필립스 Brilliance iCT (1대)",
@@ -23562,7 +23587,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "부산 부산진구의 종합병원(537병상). CT 2대 · MRI 2대 · 혈관조영 4대.",
+      "desc": "부산 부산진구의 종합병원(537병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 4대.",
       "key_equipment": {
         "CT": [
           "필립스 Brilliance CT 64-slice (1대)",
@@ -23644,7 +23669,7 @@
         "BMD": 2,
         "Dental": 3
       },
-      "desc": "충북 청주시의 종합병원(537병상). CT 3대 · MRI 3대 · 혈관조영 2대.",
+      "desc": "충북 청주시의 종합병원(537병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 3대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion (1대)",
@@ -23743,7 +23768,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "광주 광산구의 종합병원(536병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "광주 광산구의 종합병원(536병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME (1대)",
@@ -23831,7 +23856,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "충남 논산시의 종합병원(531병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "충남 논산시의 종합병원(531병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 CT 5300 (1대)",
@@ -23913,7 +23938,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경기 수원시의 종합병원(496병상). CT 3대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "경기 수원시의 종합병원(496병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "캐논 TSX-303B (2대)",
@@ -23996,7 +24021,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "대구 달서구의 종합병원(495병상). CT 1대 · MRI 3대.",
+      "desc": "대구 달서구의 종합병원(495병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 3대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion Lightning 160 (1대)"
@@ -24059,7 +24084,7 @@
         "BMD": 1,
         "Dental": 10
       },
-      "desc": "충북 청주시의 종합병원(488병상). CT 3대 · MRI 3대 · 혈관조영 2대.",
+      "desc": "충북 청주시의 종합병원(488병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 3대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (1대)",
@@ -24155,7 +24180,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경북 경산시의 종합병원(486병상). CT 1대 · MRI 1대.",
+      "desc": "경북 경산시의 종합병원(486병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion (1대)"
@@ -24201,6 +24226,10 @@
         "credit": "경북일보",
         "license": "보도사진",
         "thumb": "UklGRqIAAABXRUJQVlA4IJYAAAAQBQCdASoYABYAPulep02pJSOiN/VYASAdCWgAuzNkBr6rMi8UrxWIj4VFpLzYZuhAAP6ucK1oONqfEjSQgdBJ7DNJ/vFyfzsEJ6JS6h54MnjktTeKcR53+8DdCBGOP6hWwm9riyaeOvjl5uEAAeL6CTQYYJlBZP5Go4DlpVuPM8q2kYEVTEeWE+QJ1MqKxeiGr7YAAAA="
+      },
+      "core_values": {
+        "mission": "질병의 치유와 예방을 통하여 국민에게 안심과 행복을 찾아준다",
+        "values": []
       }
     },
     "삼육서울병원": {
@@ -24221,7 +24250,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "서울 동대문구의 종합병원(484병상). CT 1대 · MRI 1대 · 핵의학 장비 2대 · 혈관조영 3대.",
+      "desc": "서울 동대문구의 종합병원(484병상). 응급실 · 중환자실 · 신생아 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대 · 핵의학 장비 2대 · 혈관조영 3대.",
       "photo": {
         "url": "photos/67790c91fa9c.webp",
         "page": "https://www.symcs.co.kr/",
@@ -24301,6 +24330,10 @@
         "ESWL": [
           "URO-EMX_D (1대)"
         ]
+      },
+      "core_values": {
+        "mission": "의료선교 사업을 통하여 참된 건강과 생명의 법칙을 가르치고, 질병의 치료와 예방으로 지역사회의 건강에 이바지한다",
+        "values": []
       }
     },
     "조은금강병원": {
@@ -24321,7 +24354,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경남 김해시의 종합병원(483병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "경남 김해시의 종합병원(483병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)",
@@ -24406,7 +24439,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "강원 강릉시의 종합병원(482병상). CT 2대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 1대.",
+      "desc": "강원 강릉시의 종합병원(482병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Ingenuity CT (1대)",
@@ -24489,7 +24522,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "전남 해남군의 종합병원(479병상). CT 2대 · MRI 1대.",
+      "desc": "전남 해남군의 종합병원(479병상). 응급실 · 중환자실을 운영한다. CT 2대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution CT (1대)",
@@ -24671,7 +24704,7 @@
         "BMD": 3,
         "Dental": 4
       },
-      "desc": "충북 청주시의 종합병원(464병상). CT 3대 · MRI 4대 · 혈관조영 1대.",
+      "desc": "충북 청주시의 종합병원(464병상). 보건복지부 지정 뇌혈관 전문병원. 응급실 · 중환자실을 운영한다. CT 3대 · MRI 4대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Brilliance CT 40-slice,Brilliance CT 64-slice (1대)",
@@ -24863,7 +24896,7 @@
         "BMD": 2,
         "Dental": 2
       },
-      "desc": "충북 청주시의 종합병원(463병상). CT 3대 · MRI 2대 · 핵의학 장비 2대 · 혈관조영 3대.",
+      "desc": "충북 청주시의 종합병원(463병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 2대 · 핵의학 장비 2대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "GE Optima CT 660 (1대)",
@@ -24937,6 +24970,14 @@
         "credit": "뉴시스",
         "license": "보도사진",
         "thumb": "UklGRowAAABXRUJQVlA4IIAAAACwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZQDCgB1sqqCoKwFt4AD+sfb70tNGewmTYvUzwAVGDl9+GkelkrPKzh4xWNsqUUsEtldpIemnRT7tNMT3FQMc/VJoIXK2JsK20iU+U3qZnd1c+OWZ+Hp4c/3piRbITkrQ05jNTpaAAA=="
+      },
+      "core_values": {
+        "mission": "환자에 대한 사랑과 생명을 존중하는 의료로 예수 그리스도의 사랑을 실천한다",
+        "values": [
+          "공동체성",
+          "생명존중",
+          "최고지향"
+        ]
       }
     },
     "봉생기념병원": {
@@ -24958,7 +24999,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "부산 동구의 종합병원(463병상). CT 1대 · MRI 2대 · 핵의학 장비 1대 · 혈관조영 2대.",
+      "desc": "부산 동구의 종합병원(463병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 2대 · 핵의학 장비 1대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Force (1대)"
@@ -25045,7 +25086,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "부산 남구의 종합병원(462병상). CT 1대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 1대.",
+      "desc": "부산 남구의 종합병원(462병상). 응급실 · 중환자실 · 신생아 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME (1대)"
@@ -25135,7 +25176,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "인천 서해구의 종합병원(460병상). CT 5대 · MRI 3대 · 혈관조영 3대.",
+      "desc": "인천 서해구의 종합병원(460병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 5대 · MRI 3대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "필립스 Ingenuity CT (2대)",
@@ -25219,6 +25260,15 @@
         "credit": "의학신문",
         "license": "보도사진",
         "thumb": "UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYgCdMoADTpzC7WOHyGmZAWAA/rFzc12qhBxYYpTVNwryzyEGSAmCx/Gl8wybE2XrIi6ReX1aK1lpnLQU/uLgb84WGt2oa3hVzutf4aCXmCZbddDEAl1tCuBTVcUS6ieRnA1AAAA="
+      },
+      "core_values": {
+        "mission": "다 나은 진료로 더 나은 세상을 구현한다 (비전: 고객감동을 실현하는 병원 · 직원모두가 행복하고 긍지를 느끼는 병원 · 창의적 인재를 육성하는 병원 · 인천 최고의 특성화, 전문화 병원)",
+        "values": [
+          "책임",
+          "친절",
+          "사랑",
+          "혁신"
+        ]
       }
     },
     "한일병원": {
@@ -25239,7 +25289,7 @@
         "BMD": 1,
         "Dental": 3
       },
-      "desc": "서울 도봉구의 종합병원(457병상). CT 2대 · MRI 1대 · 핵의학 장비 3대 · 혈관조영 3대.",
+      "desc": "서울 도봉구의 종합병원(457병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대 · 핵의학 장비 3대 · 혈관조영 3대.",
       "photo": {
         "url": "photos/82778a8f3ef6.webp",
         "page": "http://www.kepcomedi.co.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000022&menuNo=20205000",
@@ -25334,7 +25384,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "울산 북구의 종합병원(453병상). CT 2대 · MRI 2대 · 혈관조영 3대.",
+      "desc": "울산 북구의 종합병원(453병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion ONE GENESIS EDITION (1대)",
@@ -25416,7 +25466,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "전남 여수시의 종합병원(444병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "전남 여수시의 종합병원(444병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "캐논 TSX-036A (1대)",
@@ -25611,7 +25661,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "부산 북구의 종합병원(436병상). CT 2대 · MRI 3대 · 혈관조영 3대.",
+      "desc": "부산 북구의 종합병원(436병상). 보건복지부 지정 관절 전문병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 3대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "GE Optima CT 660 (1대)",
@@ -25699,7 +25749,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "부산 중구의 종합병원(434병상). CT 1대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 1대.",
+      "desc": "부산 중구의 종합병원(434병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 1대.",
       "photo": {
         "url": "photos/4d4740aec2d7.webp",
         "page": "https://www.maryknoll.co.kr/00main/main.php",
@@ -25786,7 +25836,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경기 수원시의 종합병원(434병상). CT 2대 · MRI 2대.",
+      "desc": "경기 수원시의 종합병원(434병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "GE LightSpeed VCT (1대)",
@@ -25878,7 +25928,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경남 거제시의 종합병원(431병상). CT 2대 · MRI 2대.",
+      "desc": "경남 거제시의 종합병원(431병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "GE LightSpeed VCT (1대)",
@@ -25957,7 +26007,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "부산 해운대구의 종합병원(430병상). CT 2대 · MRI 2대 · 혈관조영 3대.",
+      "desc": "부산 해운대구의 종합병원(430병상). 보건복지부 지정 관절 전문병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME SP (1대)",
@@ -26144,7 +26194,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "경기 안산시의 종합병원(425병상). CT 3대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "경기 안산시의 종합병원(425병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 2대 · 혈관조영 2대.",
       "photo": {
         "url": "photos/3c6e10b4a605.webp",
         "page": "https://www.handoh.com/sub_education/intro.php",
@@ -26234,7 +26284,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "울산 남구의 종합병원(424병상). CT 3대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "울산 남구의 종합병원(424병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion ONE (1대)",
@@ -26311,7 +26361,7 @@
         "US": 14,
         "BMD": 2
       },
-      "desc": "경기 안산시의 종합병원(420병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "경기 안산시의 종합병원(420병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion Lightning 160 (1대)",
@@ -26386,7 +26436,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "경남 김해시의 종합병원(413병상). CT 2대 · MRI 3대 · 혈관조영 1대.",
+      "desc": "경남 김해시의 종합병원(413병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 3대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Ingenuity CT (2대)"
@@ -26453,7 +26503,7 @@
         "US": 12,
         "BMD": 1
       },
-      "desc": "전남 목포시의 종합병원(413병상). CT 1대 · MRI 2대.",
+      "desc": "전남 목포시의 종합병원(413병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion ONE GENESIS EDITION (1대)"
@@ -26521,7 +26571,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경기 평택시의 종합병원(412병상). CT 3대 · MRI 3대 · 혈관조영 3대.",
+      "desc": "경기 평택시의 종합병원(412병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 3대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)",
@@ -26622,7 +26672,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "전북 익산시의 종합병원(401병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "전북 익산시의 종합병원(401병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 CT 5300 (1대)",
@@ -26705,7 +26755,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "대구 중구의 종합병원(253병상). CT 1대 · MRI 1대.",
+      "desc": "대구 중구의 종합병원(253병상). 응급실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM go.Top (1대)"
@@ -26769,7 +26819,7 @@
         "Dental": 6,
         "ESWL": 1
       },
-      "desc": "경기 포천시의 종합병원(274병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "경기 포천시의 종합병원(274병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)",
@@ -26832,6 +26882,10 @@
         "credit": "경기일보",
         "license": "보도사진",
         "thumb": "UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYABAAPu1kqU2ppaQiMAgBMB2JagCdACHEQ4dzLcexayG5DiAA95mLxKGniurDdCWPN2P2hJE3UESbB4NceUdvxO0NUXZy2O91uoI9611P/DQDexO8wL8snIATnNpSkypKqqa6MobcM9qMlb6ICeH9wFTrVGW6AAA="
+      },
+      "core_values": {
+        "mission": "최상의 진료를 위한 끊임없는 성장으로 숭고한 가치가 있는 의료문화를 만들어간다",
+        "values": []
       }
     },
     "진주고려병원": {
@@ -26852,7 +26906,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "경남 진주시의 종합병원(274병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "경남 진주시의 종합병원(274병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME (2대)"
@@ -26950,7 +27004,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "충북 제천시의 종합병원(295병상). CT 1대 · MRI 1대.",
+      "desc": "충북 제천시의 종합병원(295병상). 응급실 · 중환자실을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)"
@@ -27001,6 +27055,10 @@
         "credit": "코메디닷컴",
         "license": "보도사진",
         "thumb": "UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZACdABehmnz2ENn2+uippRgA/rAJLLKzfcA9D5zkiPDnQlYMlxuHLKZKYvNOoGf7ivozpAujwqesqZcJWv++wYrj8+moub8d0mef+2ROGwXCvA4fjDMSCDu9W1USsnm9DCeK5d93jFHOAAA="
+      },
+      "core_values": {
+        "mission": "고객중심의 의료서비스와 사랑의 실천으로 지역사회와 더불어 발전하는 병원을 만들자 (비전: 고객중심의 열린병원 · 의료의 질이 한차원 높은 병원 · 고객을 사랑하는 친절한 병원 · 전직원이 행복하게 일하는 병원)",
+        "values": []
       }
     },
     "다보스병원": {
@@ -27018,7 +27076,7 @@
         "US": 13,
         "BMD": 2
       },
-      "desc": "경기 용인시의 종합병원(295병상). CT 2대 · MRI 2대.",
+      "desc": "경기 용인시의 종합병원(295병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (2대)"
@@ -27072,6 +27130,10 @@
         "credit": "인천일보",
         "license": "보도사진",
         "thumb": "UklGRtIAAABXRUJQVlA4IMYAAABwBQCdASoYABIAPu1sq1EppaOiqAqpMB2JQBOgMaBN20Y98utOLb1caqt/suS3/b5daGgAAPkIEyMY6GuP7yeaObLlYsMuhq8U1TRYrXpCLoCbuZtBDOjri8iKyzWTq5hx8Nnb3XgrF9obYv+bgmPpr8ih8leGcnanOfJrdfV9a9USjZTwjjUuGPIo8kuRmb0hCkFzz7zHZirJT79/AHj5ZN5xMwmQeBHyiq2l3VIJInRGXlnVROoYlQ1tzWLjzqhxbK9AAAA="
+      },
+      "core_values": {
+        "mission": "생명존중과 사랑나눔으로 건강한 공동체를 실현한다 (비전: 끊임없는 도전과 열정으로 환자가 만족하는 맞춤 치료를 제공하는 모범적인 병원)",
+        "values": []
       }
     },
     "서울 부민병원": {
@@ -27090,7 +27152,7 @@
         "BMD": 2,
         "Dental": 1
       },
-      "desc": "서울 강서구의 종합병원(355병상). CT 3대 · MRI 3대 · 혈관조영 1대.",
+      "desc": "서울 강서구의 종합병원(355병상). 보건복지부 지정 관절 전문병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 3대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (2대)",
@@ -27170,7 +27232,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "경북 경산시의 종합병원(344병상). CT 1대 · MRI 1대.",
+      "desc": "경북 경산시의 종합병원(344병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)"
@@ -27236,7 +27298,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "서울 은평구의 종합병원(234병상). CT 1대 · MRI 1대.",
+      "desc": "서울 은평구의 종합병원(234병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME (1대)"
@@ -27282,6 +27344,15 @@
         "credit": "청년의사",
         "license": "보도사진",
         "thumb": "UklGRrAAAABXRUJQVlA4IKQAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBfnjlcZe8EWJbktx3uk+hiaAAD+ypM6l6SZbr91mtRENf6SCRUKPfxGBOnLUMtvbGOmqWP+xBdbnH4O4j1f4sHJrMyurp3ZgYbQRiwnf7ijGlldwbz03x38/KMCtuJ5bV9dy13ZdfQX5PVwUJIrV+mIwN/zsgzNJMseTyybmhjMxVoXoeAvExAAAA=="
+      },
+      "core_values": {
+        "mission": "",
+        "values": [
+          "고객만족",
+          "인재존중",
+          "실행중시",
+          "변화선도"
+        ]
       }
     },
     "제주 한국병원": {
@@ -27299,7 +27370,7 @@
         "US": 10,
         "BMD": 1
       },
-      "desc": "제주 제주시의 종합병원(246병상). CT 1대 · MRI 1대.",
+      "desc": "제주 제주시의 종합병원(246병상). 응급실 · 중환자실을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion (1대)"
@@ -27341,6 +27412,10 @@
         "credit": "제주매일",
         "license": "보도사진",
         "thumb": "UklGRpoAAABXRUJQVlA4II4AAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAAUq8caG9bFx5flwAA/gt3XZycsNH8ci1xrRac23F/5ai9D5IJjteGo6lVo5WjofhjF3xGbK+WxhDamG+xs7qfXMDD8b7xbAAwyTe08jZorWDPF8YubbUZ1tksX44yZp8vfso9PAdkdZBsZ8X8QTcFwAAA"
+      },
+      "core_values": {
+        "mission": "제주도민이 건강한 삶을 통해 행복과 기쁨을 누릴 수 있도록 끊임없이 노력한다 (비전: 제주도민이 가장 믿고 먼저 선택하는 병원)",
+        "values": []
       }
     },
     "성남중앙병원": {
@@ -27360,7 +27435,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경기 성남시의 종합병원(223병상). CT 1대 · MRI 1대.",
+      "desc": "경기 성남시의 종합병원(223병상). 응급실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (1대)"
@@ -27432,7 +27507,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "전남 광양시의 종합병원(202병상). CT 1대 · MRI 1대.",
+      "desc": "전남 광양시의 종합병원(202병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME (1대)"
@@ -27471,6 +27546,16 @@
         "ESWL": [
           "SDS-5000 (1대)"
         ]
+      },
+      "core_values": {
+        "mission": "최상의 진료환경과 환자중심의 의료서비스 (비전: 친절한 병원 · 고객이 믿고 찾는 병원 · 환자 중심의 안전한 병원)",
+        "values": [
+          "친절한 서비스",
+          "고객의 믿음",
+          "고객만족",
+          "친절·봉사·실력",
+          "귀 기울이는 자세"
+        ]
       }
     },
     "구병원": {
@@ -27488,7 +27573,7 @@
         "US": 13,
         "BMD": 1
       },
-      "desc": "대구 달서구의 종합병원(275병상). CT 3대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "대구 달서구의 종합병원(275병상). 보건복지부 지정 대장항문 전문병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)",
@@ -27561,7 +27646,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "광주 광산구의 종합병원(342병상). CT 2대 · MRI 2대 · 혈관조영 3대.",
+      "desc": "광주 광산구의 종합병원(342병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion ONE GENESIS EDITION (1대)",
@@ -27644,7 +27729,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경기 김포시의 종합병원(345병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "경기 김포시의 종합병원(345병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "GE LightSpeed VCT (1대)",
@@ -27722,7 +27807,7 @@
         "BMD": 3,
         "Dental": 3
       },
-      "desc": "서울 종로구의 종합병원(238병상). CT 3대 · MRI 5대 · 핵의학 장비 1대.",
+      "desc": "서울 종로구의 종합병원(238병상). 응급실을 운영한다. CT 3대 · MRI 5대 · 핵의학 장비 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Ingenuity CT (1대)",
@@ -27811,7 +27896,7 @@
         "US": 8,
         "BMD": 1
       },
-      "desc": "전남 무안군의 종합병원(308병상). CT 1대 · MRI 1대.",
+      "desc": "전남 무안군의 종합병원(308병상). 응급실 · 중환자실을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Scope (1대)"
@@ -27867,7 +27952,7 @@
         "US": 14,
         "BMD": 2
       },
-      "desc": "서울 광진구의 종합병원(247병상). CT 2대 · MRI 2대.",
+      "desc": "서울 광진구의 종합병원(247병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)",
@@ -27941,7 +28026,7 @@
         "Dental": 1,
         "ESWL": 1
       },
-      "desc": "인천 연수구의 종합병원(348병상). CT 3대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "인천 연수구의 종합병원(348병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion Lightning 160 (1대)",
@@ -28038,7 +28123,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "부산 수영구의 종합병원(335병상). CT 1대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 3대.",
+      "desc": "부산 수영구의 종합병원(335병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대 · 핵의학 장비 1대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "GE LightSpeed VCT (1대)"
@@ -28127,7 +28212,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "전북 군산시의 종합병원(330병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "전북 군산시의 종합병원(330병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (1대)",
@@ -28230,7 +28315,7 @@
         "US": 7,
         "BMD": 1
       },
-      "desc": "부산 동래구의 종합병원(272병상). CT 1대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "부산 동래구의 종합병원(272병상). 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)"
@@ -28296,7 +28381,7 @@
         "US": 9,
         "BMD": 1
       },
-      "desc": "경기 성남시의 종합병원(243병상). CT 1대 · MRI 1대.",
+      "desc": "경기 성남시의 종합병원(243병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "Sensation64 (1대)"
@@ -28357,7 +28442,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "경북 김천시의 종합병원(347병상). CT 1대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "경북 김천시의 종합병원(347병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME SP (1대)"
@@ -28437,7 +28522,7 @@
         "US": 6,
         "BMD": 1
       },
-      "desc": "경남 창원시의 종합병원(325병상). CT 2대 · MRI 2대.",
+      "desc": "경남 창원시의 종합병원(325병상). 응급실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "GE Optima CT 660 (1대)",
@@ -28506,7 +28591,7 @@
         "US": 5,
         "BMD": 1
       },
-      "desc": "서울 서대문구의 종합병원(235병상). CT 1대 · MRI 1대.",
+      "desc": "서울 서대문구의 종합병원(235병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (1대)"
@@ -28546,6 +28631,10 @@
         "credit": "티스토리",
         "license": "출처 링크 참조",
         "thumb": "UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYwC06Btn2PdLruMY7ZP+AAD+yFSwToyEwVyQsh0WAQ3c1rUSm1ZdiU7cIwpxmHUbl246Nqn7PASx+trFP32uiB0IjJ6/rkT75xOqf/mJt0zHMZj8A6ANrXUk5CsAAAA="
+      },
+      "core_values": {
+        "mission": "최선의 진료로 환자 중심 의료를 선도하는 병원",
+        "values": []
       }
     },
     "상무병원": {
@@ -28563,7 +28652,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "광주 서구의 종합병원(233병상). CT 1대 · MRI 1대.",
+      "desc": "광주 서구의 종합병원(233병상). 응급실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)"
@@ -28615,7 +28704,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "전남 순천시의 종합병원(267병상). CT 1대 · MRI 1대.",
+      "desc": "전남 순천시의 종합병원(267병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)"
@@ -28676,7 +28765,7 @@
       "region": "경남",
       "place": "경남 양산시",
       "beds": 267,
-      "desc": "경남 양산시의 종합병원(267병상).",
+      "desc": "경남 양산시의 종합병원(267병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다.",
       "equipment_counts": {
         "CT": 1,
         "MRI": 2,
@@ -28734,7 +28823,7 @@
         "BMD": 2,
         "ESWL": 1
       },
-      "desc": "서울 관악구의 종합병원(362병상). CT 3대 · MRI 3대 · 혈관조영 3대.",
+      "desc": "서울 관악구의 종합병원(362병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 3대 · 혈관조영 3대.",
       "key_equipment": {
         "CT": [
           "필립스 Brilliance iCT (1대)",
@@ -28825,7 +28914,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "전남 여수시의 종합병원(315병상). CT 3대 · MRI 2대.",
+      "desc": "전남 여수시의 종합병원(315병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 3대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion Lightning (1대)",
@@ -28912,7 +29001,7 @@
         "BMD": 2,
         "ESWL": 1
       },
-      "desc": "전북 정읍시의 종합병원(324병상). CT 2대 · MRI 2대.",
+      "desc": "전북 정읍시의 종합병원(324병상). 중환자실을 운영한다. CT 2대 · MRI 2대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM go.All (1대)",
@@ -28978,7 +29067,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "부산 영도구의 종합병원(262병상). CT 1대 · MRI 1대.",
+      "desc": "부산 영도구의 종합병원(262병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 TSX-307B (1대)"
@@ -29058,7 +29147,7 @@
         "US": 28,
         "BMD": 2
       },
-      "desc": "경남 진주시의 종합병원(323병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "경남 진주시의 종합병원(323병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Ingenuity CT (1대)",
@@ -29124,6 +29213,15 @@
         "credit": "메디게이트뉴스",
         "license": "보도사진",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYwC7ACPMsFFT92ZhQOXoAP5+Pe9MruHlmUgbvM1nKKpKMZZgNOBZQUEyphwTq5UTg8zPPDtFQJDpdeDWW9UuJeoQVTK121S1Dq0l7TTN1FFvbxIf2OmsCCAtleIwOKzR6ObtN+h4gAAA"
+      },
+      "core_values": {
+        "mission": "수준 높은 진료, 안전한 진료환경, 최상의 진료시스템으로 환자의 건강한 삶에 기여한다 (비전: 서부 경남 가장 으뜸가는 필수 의료병원)",
+        "values": [
+          "진료중심",
+          "소통과 화합",
+          "공감과 배려",
+          "변화와 미래"
+        ]
       }
     },
     "대림성모병원": {
@@ -29142,7 +29240,7 @@
         "US": 20,
         "BMD": 1
       },
-      "desc": "서울 영등포구의 종합병원(232병상). CT 2대 · MRI 1대 · 방사선치료기 1대 · 핵의학 장비 1대.",
+      "desc": "서울 영등포구의 종합병원(232병상). 보건복지부 지정 유방 전문병원. 응급실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대 · 방사선치료기 1대 · 핵의학 장비 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME SP (1대)",
@@ -29222,7 +29320,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경기 오산시의 종합병원(345병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "경기 오산시의 종합병원(345병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition Edge (1대)",
@@ -29300,7 +29398,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "대전 동구의 종합병원(289병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "대전 동구의 종합병원(289병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "필립스 Brilliance CT 64-slice (1대)",
@@ -29379,7 +29477,7 @@
         "BMD": 1,
         "ESWL": 1
       },
-      "desc": "경북 구미시의 종합병원(236병상). CT 1대 · MRI 1대 · 혈관조영 1대.",
+      "desc": "경북 구미시의 종합병원(236병상). 응급실 · 중환자실 · 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -29453,7 +29551,7 @@
         "BMD": 1,
         "Dental": 2
       },
-      "desc": "경기 시흥시의 종합병원(166병상). CT 1대 · MRI 1대.",
+      "desc": "경기 시흥시의 종합병원(166병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -29506,7 +29604,7 @@
         "US": 7,
         "BMD": 1
       },
-      "desc": "부산 동래구의 종합병원(230병상). CT 1대 · MRI 1대.",
+      "desc": "부산 동래구의 종합병원(230병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 1대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "지멘스 SOMATOM Definition AS (1대)"
@@ -29559,7 +29657,7 @@
         "BMD": 2,
         "ESWL": 1
       },
-      "desc": "부산 동래구의 종합병원(336병상). CT 2대 · MRI 2대 · 혈관조영 2대.",
+      "desc": "부산 동래구의 종합병원(336병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "GE Revolution Maxima (1대)",
@@ -29638,7 +29736,7 @@
       "region": "경기",
       "place": "경기 용인시",
       "beds": 258,
-      "desc": "경기 용인시의 종합병원(258병상).",
+      "desc": "경기 용인시의 종합병원(258병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다.",
       "key_equipment": {
         "CT": [
           "모델 자료 아직 없음 (2대)"
@@ -29700,7 +29798,7 @@
         "Dental": 2,
         "ESWL": 1
       },
-      "desc": "경남 거제시의 종합병원(285병상). CT 2대 · MRI 1대.",
+      "desc": "경남 거제시의 종합병원(285병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 1대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion (1대)",
@@ -29782,7 +29880,7 @@
         "US": 12,
         "BMD": 2
       },
-      "desc": "서울 영등포구의 종합병원(254병상). CT 2대 · MRI 4대 · 혈관조영 2대.",
+      "desc": "서울 영등포구의 종합병원(254병상). 보건복지부 지정 뇌혈관 전문병원. 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 4대 · 혈관조영 2대.",
       "key_equipment": {
         "CT": [
           "캐논 Aquilion PRIME (1대)",
@@ -29857,7 +29955,7 @@
         "Dental": 3,
         "ESWL": 1
       },
-      "desc": "인천 검단구의 종합병원(350병상). CT 2대 · MRI 2대 · 혈관조영 1대.",
+      "desc": "인천 검단구의 종합병원(350병상). 응급실 · 중환자실 · 간호·간병통합 병동을 운영한다. CT 2대 · MRI 2대 · 혈관조영 1대.",
       "key_equipment": {
         "CT": [
           "필립스 Incisive CT (1대)",
@@ -30203,7 +30301,17 @@
         "license": "보도사진",
         "thumb": "UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoYAA4APu1kqU4ppaOiMAgBMB2JaACdLwGT+gZoHUpL1ir0k6sYAP1QiWvHoWQN51G57B45pigjwmIUgruracP//0alaxvlsSEmgNc4Ws/H7OX/8nhxkscyESLHMzTw8nIsk0TrwNzkvwm0vNL40ANjAP6aLjpYjAq830QZqk0qws8AAAA="
       },
-      "beds": 36
+      "beds": 36,
+      "core_values": {
+        "mission": "생명을 존중하며, 최상의 교육·연구·진료로 국민의 구강보건 향상과 행복에 기여한다 (비전: 최상의 진료로 앞서가는 스마트 치과병원)",
+        "values": [
+          "전문성",
+          "혁신성장",
+          "환자중심",
+          "사회공헌",
+          "상호신뢰"
+        ]
+      }
     },
     "강원대학교치과병원": {
       "tier": "2차대학",
@@ -30237,6 +30345,14 @@
         "credit": "덴틴",
         "license": "보도사진",
         "thumb": "UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoYAAoAPu1iqk2ppaQiMAgBMB2JZQAAUoHoriQw7wgAAP7D/bKW627PiCaFH2fjeVN+V75Yos6gJhvjZtB5jSLmB1DhWY02nc4U9Tky6v9iKHD1BYCXax9d1JlW6gAA"
+      },
+      "core_values": {
+        "mission": "바른 마음과 생각으로 모든 이에게 믿음을 주며 건강한 사회와 행복한 개인의 삶의 질 향상에 기여한다 (비전: 환자 중심의 전문성 높은 진료와 공익적 보건의료서비스를 제공하는 지역거점 치과병원)",
+        "values": [
+          "존중",
+          "배려",
+          "나눔"
+        ]
       }
     }
   },
