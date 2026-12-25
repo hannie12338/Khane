@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
 from typing import Any, Dict
 
 from .storage import ROOT, load_json, save_json

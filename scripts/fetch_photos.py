@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scripts/photo_sources.json 의 병원 사진을 받아 docs/photos/*.webp 로 압축 저장하고
 docs/hospital_intel.json 의 photo 를 그 파일로 바꾼다. 실패한 곳은 기존 값을 그대로 둔다."""
-import base64, hashlib, io, json, subprocess, sys, time, urllib.parse, urllib.request
+import base64, hashlib, io, json, subprocess, time, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageOps, ImageEnhance
 

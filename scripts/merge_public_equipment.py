@@ -13,7 +13,7 @@ import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 ROOT = Path(__file__).resolve().parent.parent
 HIRA_CSV_PATH = ROOT / "data" / "hira_equipment.csv"

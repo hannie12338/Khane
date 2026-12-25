@@ -892,11 +892,25 @@ def _run_scan_locked(
     results: Dict[str, Tuple[List[RawJob], str, float]] = {}
     started = time.monotonic()
     start_body_window()
+    # 해외 서버(GitHub)에서 막혀 맥이 대신 수집하는 병원은 빠른 점검 때 접속을 건너뛴다.
+    # 한 곳마다 시간 초과까지 47초씩 걸려 전체 실행 시간의 대부분을 차지했다. 하루 한 번 깊은 점검 때는 다시 시도한다.
+    prev_health_all: Dict[str, Any] = state.get("portal_health", {}) or {}
+    kr_skip_ids = set()
+    if os.environ.get("GITHUB_ACTIONS") and not do_deep:
+        for p in active_portals:
+            ph = prev_health_all.get(p["id"]) or {}
+            if (not p.get("is_aggregator") and ph.get("status") == "kr_only"
+                    and (p.get("geo_restricted_kr") or p.get("cadence") == "daily" or ph.get("last_ok"))):
+                kr_skip_ids.add(p["id"])
     finished = _run_bounded(
-        {p["id"]: functools.partial(run_portal, p, deep=do_deep) for p in active_portals},
+        {p["id"]: functools.partial(run_portal, p, deep=do_deep) for p in active_portals if p["id"] not in kr_skip_ids},
         MAX_WORKERS,
         PORTAL_BUDGET_SEC,
     )
+    for pid in kr_skip_ids:
+        finished[pid] = (pid, [], "timeout: 해외 IP 차단 병원이라 이번 빠른 점검은 건너뜀", 0.0)
+    if kr_skip_ids:
+        print(f"  국내 전용 병원 {len(kr_skip_ids)}곳은 맥 수집분 유지 (접속 건너뜀)")
     for p in active_portals:
         if p["id"] in finished:
             _, items, err, elapsed = finished[p["id"]]
