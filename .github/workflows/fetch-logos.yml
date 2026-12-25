@@ -1,0 +1,33 @@
+name: Fetch Hospital Logos
+
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/logo_sources.json', 'scripts/fetch_logos.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python scripts/fetch_logos.py
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/logos docs/logos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "병원 로고 저장"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
