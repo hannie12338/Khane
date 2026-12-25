@@ -173,6 +173,9 @@
   .ap-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
   .ap-top select{width:auto}
   .ap-code{font-size:12px;color:var(--faint);margin-right:auto}
+  .ap-code.fail{color:var(--warn);font-weight:650}
+  .ap-safe h4{font-size:12px;margin:14px 0 4px}
+  .ap-row{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;padding:3px 0}
   .ap-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
   .ap-stats div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:12px;color:var(--muted)}
   .ap-stats b{display:block;font-size:20px;color:var(--ink)}
@@ -1222,7 +1225,7 @@
       <select class="input" id="apTerm" aria-label="시기"></select>
       <span class="ap-code" id="apCode"></span>
       <button type="button" class="btn sm primary" id="apAdd">+ 지원 추가</button>
-      <button type="button" class="btn sm" id="apXlsx">엑셀로 내보내기</button><button type="button" class="btn sm" id="apIoBtn">가져오기·내보내기</button>
+      <button type="button" class="btn sm" id="apXlsx">엑셀로 내보내기</button><button type="button" class="btn sm" id="apIoBtn">백업·휴지통</button>
     </div>
     <div class="ap-stats" id="apStats"></div>
     <form class="ap-form" id="apForm" hidden>
@@ -1241,6 +1244,7 @@
       <p>엑셀에서 지원 행을 복사해 붙여넣거나(순번·기업명·규모·직무·고용형태·필기유형·서류·필기·1차·최종·지원일·마감일·…·비고), 내보낸 백업 글을 붙여넣으세요.</p>
       <textarea class="input" id="apIoText" rows="5" aria-label="가져올 내용"></textarea>
       <div class="ap-acts"><button type="button" class="btn sm primary" id="apImport">가져오기</button><button type="button" class="btn sm" id="apExport">백업 복사</button></div>
+      <div class="ap-safe" id="apSafe"></div>
     </div>
     <div id="apList"></div>
     <p class="ap-note">지원 기록은 공개 사이트에 올라가지 않습니다. 이 기기와 내 페어링 코드(비공개 Gist)에만 저장되며, 코드가 다르면 서로 볼 수 없습니다.</p>
@@ -2101,6 +2105,17 @@
 <div class="toast" id="toast"><span class="dot" id="toastDot"></span><span id="toastMsg"></span></div>
 
 <script>
+// 오류 기록: 이 기기에만 남기고 어디에도 보내지 않는다. 토큰·페어링 코드는 지운다
+function errList(){ try { return JSON.parse(localStorage.getItem("radErrors") || "[]") || []; } catch (e) { return []; } }
+function errLog(where, msg){
+  try {
+    const clean = String(msg || "").replace(/(gh[a-z]_|github_pat_)[A-Za-z0-9_]+/g, "***").replace(/RADSYNC1:\S+/g, "***").slice(0, 300);
+    const all = errList(); all.unshift({ at: Date.now(), where, msg: clean });
+    localStorage.setItem("radErrors", JSON.stringify(all.slice(0, 30)));
+  } catch (e) {}
+}
+window.addEventListener("error", e => errLog("화면", `${e.message} (${e.lineno || 0}행)`));
+window.addEventListener("unhandledrejection", e => errLog("비동기", e.reason?.message || e.reason));
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
 const ALL_REGIONS = ["서울","경기","인천","부산","대구","대전","광주","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"];
@@ -5184,7 +5199,15 @@ function updateSyncIndicator(){
   const dot = $("dSync");
   if (!dot) return;
   const cfg = loadSyncConfig();
-  dot.className = "dot " + (cfg ? "ok" : "muted");
+  dot.className = "dot " + (cfg ? (cfg.err ? "err" : "ok") : "muted");
+}
+// 동기화가 실패하면 화면에 남기고, 올리기는 1분 뒤 다시 시도한다
+function syncFailed(what, e){
+  const cfg = loadSyncConfig(); if (!cfg) return;
+  errLog("동기화 " + what, e?.message || e);
+  cfg.err = { at: Date.now(), what };
+  saveSyncConfig(cfg); renderApps();
+  if (what === "올리기"){ clearTimeout(SYNC_PUSH_TIMER); SYNC_PUSH_TIMER = setTimeout(() => { syncPushNow(true); }, 60000); }
 }
 function buildSyncPayload(){
   const meta = loadSyncMeta();
@@ -5220,13 +5243,14 @@ async function syncPushNow(silent=true){
   SYNC_BUSY = true;
   try {
     // 다른 기기가 먼저 올린 지원 기록을 덮어쓰지 않게, 올리기 직전에 서버 것과 합친다
-    try {
+    {
       const cur = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`, {
         cache: "no-store", headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json" },
       });
-      const raw = cur.ok ? (await cur.json())?.files?.[SYNC_GIST_FILE]?.content : "";
+      if (!cur.ok) throw new Error(`HTTP ${cur.status}`);
+      const raw = (await cur.json())?.files?.[SYNC_GIST_FILE]?.content;
       if (raw) apMerge(JSON.parse(raw).apps || {});
-    } catch (e) {}
+    }
     const payload = buildSyncPayload();
     const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}`, {
       method: "PATCH",
@@ -5240,11 +5264,12 @@ async function syncPushNow(silent=true){
       }),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    cfg.last_sync = Date.now();
-    saveSyncConfig(cfg);
+    cfg.last_sync = Date.now(); delete cfg.err;
+    saveSyncConfig(cfg); renderApps();
     if (!silent) toast("비공개 Gist에 저장했습니다.", "ok");
     return true;
   } catch (e) {
+    syncFailed("올리기", e);
     if (!silent) toast("동기화 업로드 실패: 토큰·네트워크를 확인하세요.", "err");
     return false;
   } finally {
@@ -5355,7 +5380,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     if (apMerge(remoteApps)) needPush = true;
 
     try { await syncIntel(cfg, g); } catch (e) { console.warn("병원 후기 동기화 실패", e); }
-    cfg.last_sync = Date.now();
+    cfg.last_sync = Date.now(); delete cfg.err;
     saveSyncConfig(cfg);
     renderApps();
     if (uiChanged){
@@ -5371,6 +5396,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     return true;
   } catch (e) {
     SYNC_BUSY = false;
+    syncFailed("받기", e);
     if (!silent) toast("동기화 불러오기 실패: 코드·토큰을 확인하세요.", "err");
     return false;
   }
@@ -5565,7 +5591,46 @@ function apAdopt(){
   if (k === "radApps" || !localStorage.getItem("radApps")) return;
   try { localStorage.setItem(k, JSON.stringify({ ...apRead("radApps"), ...apRead(k) })); localStorage.removeItem("radApps"); } catch (e) {}
 }
-function storeApps(all){ try { localStorage.setItem(apKey(), JSON.stringify(all)); } catch (e) { toast("저장 공간에 쓰지 못했습니다.", "err"); } }
+const apLive = all => JSON.stringify(Object.entries(all).filter(([, r]) => r && !r.del).map(([id, r]) => { const { ts, delAt, ...rest } = r; return [id, rest]; }).sort((a, b) => a[0].localeCompare(b[0])));
+function apBackups(){ try { return JSON.parse(localStorage.getItem(apKey() + ":bak") || "[]") || []; } catch (e) { return []; } }
+// 내용이 바뀌기 직전 상태를 최근 30개까지 남긴다
+function apSnapshot(next){
+  try {
+    const prev = loadApps(), before = apLive(prev);
+    if (before === "[]" || before === apLive(next)) return;
+    const list = apBackups(); list.unshift({ at: Date.now(), data: prev });
+    localStorage.setItem(apKey() + ":bak", JSON.stringify(list.slice(0, 30)));
+  } catch (e) { errLog("백업", e.message); }
+}
+const apWhen = t => new Date(t + 9*3600000).toISOString().slice(5,16).replace("-",".").replace("T"," ");
+function apUndelete(id){
+  const r = { ...loadApps()[id] }; delete r.del; delete r.delAt;
+  apPut(id, r); toast("되살렸습니다.", "ok");
+}
+function apRestore(at){
+  const b = apBackups().find(x => x.at === at); if (!b) return;
+  const all = loadApps(); let n = 0;
+  Object.entries(b.data).forEach(([id, r]) => {
+    if (!r || r.del || (all[id] && !all[id].del && apLive({ [id]: all[id] }) === apLive({ [id]: r }))) return;
+    all[id] = { ...r, ts: Date.now() }; n++;
+  });
+  if (n){ storeApps(all); scheduleSyncPush(); renderApps(); }
+  toast(n ? `${n}건을 그때 내용으로 되살렸습니다.` : "지금과 다른 내용이 없습니다.", "ok");
+}
+function renderSafety(){
+  const box = $("apSafe"); if (!box) return;
+  const gone = Object.entries(loadApps()).filter(([, r]) => r && r.del && r.org && !apBlank(r)).sort((a, b) => (b[1].delAt || 0) - (a[1].delAt || 0));
+  const row = (text, attr) => `<div class="ap-row"><span>${esc(text)}</span><button type="button" class="btn sm" ${attr}>되살리기</button></div>`;
+  const errs = errList();
+  box.innerHTML = `<h4>휴지통</h4>` + (gone.map(([id, r]) => row([r.org, r.role, r.delAt ? `${apWhen(r.delAt)} 삭제` : ""].filter(Boolean).join(" · "), `data-undel="${esc(id)}"`)).join("") || `<p>비어 있습니다.</p>`)
+    + `<h4>자동 백업 (이 기기, 최근 ${apBackups().length}개)</h4>` + (apBackups().slice(0, 8).map(b => { const live = Object.values(b.data).filter(r => r && !r.del); return row(`${apWhen(b.at)} 이전 · ${live.length}건 (${live.slice(0, 3).map(r => r.org).join(", ")}${live.length > 3 ? " 외" : ""})`, `data-bak="${b.at}"`); }).join("") || `<p>아직 없습니다. 기록을 고치면 생깁니다.</p>`)
+    + `<h4>오류 기록 ${errs.length}건 (이 기기에만)</h4>` + (errs.length ? errs.slice(0, 5).map(x => `<div class="ap-row"><span>${esc(`${apWhen(x.at)} ${x.where}: ${x.msg}`)}</span></div>`).join("") + `<div class="ap-acts"><button type="button" class="btn sm" id="errCopy">모두 복사</button><button type="button" class="btn sm" id="errClear">지우기</button></div>` : `<p>없습니다.</p>`);
+  box.querySelectorAll("[data-undel]").forEach(el => el.addEventListener("click", () => apUndelete(el.dataset.undel)));
+  box.querySelectorAll("[data-bak]").forEach(el => el.addEventListener("click", () => apRestore(Number(el.dataset.bak))));
+  $("errCopy")?.addEventListener("click", async () => { try { await navigator.clipboard.writeText(errList().map(x => `${apWhen(x.at)} ${x.where}: ${x.msg}`).join("\n")); toast("복사했습니다.", "ok"); } catch (e) { toast("복사하지 못했습니다.", "err"); } });
+  $("errClear")?.addEventListener("click", () => { localStorage.removeItem("radErrors"); renderSafety(); });
+}
+function storeApps(all){ apSnapshot(all); try { localStorage.setItem(apKey(), JSON.stringify(all)); } catch (e) { toast("저장 공간에 쓰지 못했습니다.", "err"); } }
 function apPut(id, rec){ const all = loadApps(); all[id] = { ...rec, ts: Date.now() }; storeApps(all); scheduleSyncPush(); renderApps(); }
 function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
 function apTermOf(d){ d = d || apToday(); return d.slice(0,4) + (Number(d.slice(5,7)) <= 6 ? " 상반기" : " 하반기"); }
@@ -5605,6 +5670,9 @@ function renderApps(){
   const c = loadSyncConfig();
   const synced = c && c.last_sync ? ` · ${new Date(c.last_sync + 9*3600000).toISOString().slice(5,16).replace("-",".").replace("T"," ")} 동기화` : "";
   $("apCode").textContent = c ? `내 코드 ${c.gist_id.slice(0,6)} 에 저장${synced}` : "이 기기에만 저장돼 다른 기기와 안 맞춰져요 (위 '동기화'에서 내 코드 연결)";
+  if (c?.err) $("apCode").textContent = `⚠ 마지막 ${c.err.what} 실패 (${apWhen(c.err.at)}) · 위 '동기화' → '지금 동기화'`;
+  $("apCode").classList.toggle("fail", !!c?.err);
+  if (!$("apIo").hidden) renderSafety();
   const cnt = (i, v) => rows.filter(([, r]) => (r.s || [])[i] === v).length;
   const rate = i => { const p = cnt(i,"합격"), t = p + cnt(i,"불합격"); return t ? `${Math.round(p / t * 100)}%` : "-"; };
   $("apStats").innerHTML = `<div><b>${rows.length - planned}</b>지원${planned ? ` · 예정 ${planned}` : ""}</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
@@ -5635,7 +5703,7 @@ function apOpen(id){
 function apImportText(text){
   const all = loadApps(); let n = 0;
   const add = (r, id) => {
-    if (!r.org) return;
+    if (!r.org || r.del) return;
     r.term = r.term || apTermOf(r.applied);
     id = id || "i:" + [r.term, r.org, r.role || "", r.applied || ""].join("|");
     if (all[id] && !all[id].del && Number(all[id].ts || 0) >= Number(r.ts || Infinity)) return;
@@ -5682,7 +5750,7 @@ function apNewRec(j){
 function apOnStar(jobId, on){
   const key = "j:" + jobId, cur = loadApps()[key], j = apJob(jobId);
   if (on && j && (!cur || cur.del || cur.ts === 1)) apPut(key, apNewRec(j));
-  else if (!on && cur && !cur.del && apBlank(cur)) apPut(key, { del: true });
+  else if (!on && cur && !cur.del && apBlank(cur)) apPut(key, { ...cur, del: true, delAt: Date.now() });
 }
 // 이미 별표한 공고를 채워 넣고, 공고 마감일이 바뀌면 따라간다.
 // 자동으로 만든 기록은 ts를 1로 둬서 다른 기기에서 직접 고친 내용이 항상 이긴다
@@ -5753,7 +5821,7 @@ $("apDel").addEventListener("click", () => {
   if (!AP_EDIT) return;
   const b = $("apDel");
   if (b.dataset.sure !== AP_EDIT){ b.dataset.sure = AP_EDIT; b.textContent = "한 번 더 누르면 삭제"; return; }
-  $("apForm").hidden = true; apPut(AP_EDIT, { del: true });
+  $("apForm").hidden = true; apPut(AP_EDIT, { ...loadApps()[AP_EDIT], del: true, delAt: Date.now() });
 });
 // 원래 쓰던 엑셀 양식(빈 틀: apps_template.xlsx)에 기록을 채워 내려받는다. 틀은 압축하지 않은 zip이라 라이브러리 없이 고친다
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
@@ -5828,7 +5896,7 @@ async function apXlsxExport(){
   }
 }
 $("apXlsx").addEventListener("click", () => apXlsxExport().catch(() => toast("엑셀 내보내기에 실패했습니다. 앱을 다시 켜고 시도해 주세요.", "err")));
-$("apIoBtn").addEventListener("click", () => { $("apIo").hidden = !$("apIo").hidden; });
+$("apIoBtn").addEventListener("click", () => { $("apIo").hidden = !$("apIo").hidden; if (!$("apIo").hidden) renderSafety(); });
 $("apImport").addEventListener("click", () => {
   const n = apImportText($("apIoText").value);
   if (n > 0){ $("apIoText").value = ""; $("apIo").hidden = true; }

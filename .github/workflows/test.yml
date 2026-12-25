@@ -1,0 +1,23 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+    paths: [docs/index.html, docs/sw.js, docs/apps_template.xlsx, tests/**, .github/workflows/test.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright openpyxl
+      - run: playwright install --with-deps chromium
+      - run: python tests/test_apps.py
