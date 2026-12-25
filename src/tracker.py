@@ -505,6 +505,37 @@ def _dedup_prefer_salary(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return _merge_duplicate_jobs(jobs)
 
 
+def _official_closed_key(j: dict, norm_org: str) -> tuple:
+    return (norm_org, j.get("dept", ""), j.get("type", ""))
+
+
+def _copy_of_closed_official(j: dict, norm_org: str, closed: dict) -> bool:
+    """병원 공식 공고가 최근 마감됐는데 채용사이트에 더 늦은 마감일로 남아 있는 사본인지."""
+    official_dl = closed.get(_official_closed_key(j, norm_org))
+    if not official_dl:
+        return False
+    try:
+        age = (kst_today() - dt.date.fromisoformat(official_dl)).days
+    except ValueError:
+        return False
+    return 0 <= age <= 45 and str(j.get("deadline") or "") >= official_dl
+
+
+def _full_title_key(title: str) -> str:
+    return re.sub(r"[^가-힣a-zA-Z0-9]", "", str(title or "")).lower()
+
+
+def _same_as_official_title(j: dict, norm_org: str, titles: dict) -> bool:
+    """병원 표기가 달라도(지역명·괄호 차이) 공식 공고와 제목이 똑같은 채용사이트 사본인지."""
+    key = _full_title_key(j.get("field"))
+    if len(key) < 15 or key not in titles:
+        return False
+    return any(
+        o and (o in norm_org or norm_org in o or norm_org == "종합병원" or o.lower() in key)
+        for o in titles[key]
+    )
+
+
 def _sanitize_cached_job(
     j: Dict[str, Any],
     known_tier_map: Dict[str, str],
@@ -1137,6 +1168,8 @@ def _run_scan_locked(
     portal_rad_by_hosp: Dict[str, int] = {}
     agg_seen_sigs: set = set()
     direct_cores: set = set()  # (병원, 괄호 뺀 제목 핵심, 마감일)
+    closed_official: dict = {}
+    direct_titles: dict = {}  # 공식 공고 제목 → 병원 표기
     today_iso = kst_today().isoformat()
     sound_tiers_cfg = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
 
@@ -1150,6 +1183,8 @@ def _run_scan_locked(
             j["deadline"] = m["deadline"]
             if m.get("dl_ocr") and "그림 판독" not in (j.get("note") or ""):
                 j["note"] = f"{j.get('note') or ''} · 마감일 그림 판독(원문 확인)".strip(" ·")
+
+    candidates.sort(key=lambda j: bool(j["_is_agg"]))  # 병원 공식 공고를 먼저 등록
 
     for j in candidates:
         dl_left = days_left(j["deadline"])
@@ -1177,10 +1212,16 @@ def _run_scan_locked(
                 if j["deadline"]:
                     direct_job_sigs.add(sig_dept_dl)
                 direct_job_sigs.add((norm_org, j["dept"], "*"))
+                direct_titles.setdefault(_full_title_key(j["field"]), set()).add(norm_org)
                 core = _core_title_key(j["field"], j["org"])
                 if len(core) >= 4 and j["deadline"]:
                     direct_cores.add((norm_org, core, j["deadline"]))
+            elif j["deadline"]:
+                key = _official_closed_key(j, norm_org)
+                closed_official[key] = max(j["deadline"], closed_official.get(key, ""))
         else:
+            if _copy_of_closed_official(j, norm_org, closed_official) or _same_as_official_title(j, norm_org, direct_titles):
+                continue
             if (norm_org, _core_title_key(j["field"], j["org"]), j["deadline"]) in direct_cores:
                 continue
             if (
@@ -1364,6 +1405,8 @@ def _run_scan_locked(
             if sig in direct_job_sigs or dsig in direct_job_sigs or sig in agg_seen_sigs:
                 continue
             if (_norm_org(clean_dh["org"]), _core_title_key(clean_dh["field"], clean_dh["org"]), clean_dh.get("deadline")) in direct_cores:
+                continue
+            if _copy_of_closed_official(clean_dh, _norm_org(clean_dh["org"]), closed_official) or _same_as_official_title(clean_dh, _norm_org(clean_dh["org"]), direct_titles):
                 continue
             agg_seen_sigs.add(sig)
             all_rad_jobs.append(clean_dh)
