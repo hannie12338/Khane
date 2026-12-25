@@ -33,6 +33,21 @@ MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리�
 REQ_VER = 2  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고를 다시 읽는다.
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
+GRAD_VER = 1  # 졸업예정자 판별 방식이 바뀌면 올린다
+GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
+GRAD_LIMIT = 12  # 한 번 실행에서 새로 판별하는 공고 수
+
+_GRAD_NO = re.compile(r"(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?[^.■○●▪※]{0,15}?(?:불가|제외|지원\s*할\s*수\s*없)")
+_GRAD_YES = re.compile(
+    r"졸업\s*\(\s*예정\s*\)|졸업\s*예정\s*(?:인\s*)?자|졸업\s*(?:및|또는|/|·)\s*(?:졸업\s*)?예정"
+    r"|취득\s*\(\s*예정\s*\)|취득\s*예정\s*(?:인\s*)?자|(?:졸업|취득)\s*자?\s*(?:및|또는|/|·)\s*(?:취득\s*)?예정자"
+)
+
+
+def grad_ok(text: str) -> bool:
+    """졸업(예정)자·면허 취득예정자도 지원할 수 있다고 적혀 있는가. 안 적혀 있으면 False."""
+    text = re.sub(r"\s+", " ", (text or "").replace("（", "(").replace("）", ")"))
+    return bool(_GRAD_YES.search(text)) and not _GRAD_NO.search(text)
 
 _SECTION = re.compile(r"응시\s*자격|지원\s*자격|자격\s*요건|자격\s*조건|필수\s*(?:사항|조건)|\[필수\]")
 _EXP = re.compile(
@@ -537,6 +552,44 @@ def update_eligibility(
         entries[jid] = entry
         done += 1
         finish()
+    # 졸업예정자 지원 가능 여부: 본문 글 → 없으면 그림을 읽는다. 조금씩 나눠서 하고 결과는 다시 안 읽는다.
+    checked = 0
+    for j in sorted(jobs, key=lambda x: (x.get("deadline") or "9999")):
+        if checked >= GRAD_LIMIT or time.monotonic() - started > budget_sec + 10:
+            break
+        url, jid = j.get("url") or "", j.get("id")
+        if j.get("closed") or j.get("tier") not in TIERS or not url.startswith("http") \
+                or url == j.get("site") or stuck.get(jid, 0) >= MAX_STUCK:
+            continue
+        entry = dict(entries.get(jid) or {"req": "", "block": False, "auto": True})
+        if entry.get("gv", 0) >= GRAD_VER or entry.get(GRAD_TRIES_KEY, 0) >= MAX_TRIES:
+            continue
+        title = j.get("field") or ""
+        found = grad_ok(title)
+        if not found:
+            begin(jid)
+            try:
+                info = agg_detail(url, getter)
+                raw = info["raw"] if info else getter(url)
+                body = info["body"] if info else page_text(raw)
+                if not grad_ok(body) and "면허" not in body:  # 그림 공고
+                    body = ocr_images(image_urls(raw, url), image_getter)
+            except Exception as e:
+                print(f"[eligibility 졸예] {j.get('org')}: {e}")
+                body = ""
+            found = grad_ok(body)
+            checked += 1
+            if not found and "면허" not in body:  # 못 읽었으면 '없음'으로 단정하지 않는다
+                entry[GRAD_TRIES_KEY] = entry.get(GRAD_TRIES_KEY, 0) + 1
+                entries[jid] = entry
+                done += 1
+                finish()
+                continue
+        entry.update({"grad": found, "gv": GRAD_VER})
+        entries[jid] = entry
+        done += 1
+        finish()
+
     # 마감일이 비어 있는 그림 공고는 그림을 읽어 마감일을 채운다(성공하면 다시 안 읽는다)
     for j in jobs:
         url, jid = j.get("url") or "", j.get("id")
