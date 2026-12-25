@@ -39,8 +39,8 @@ def to_webp(raw, dest, crop=None, bright=None):
     im = im.convert("RGB")
     if bright:  # 원본에 어두운 막이 씌워진 배너는 밝기를 되살린다
         im = ImageEnhance.Brightness(im).enhance(bright)
-    im.thumbnail((720, 560), Image.LANCZOS)
-    im.save(dest, "WEBP", quality=72, method=6)
+    im.thumbnail((1280, 960), Image.LANCZOS)
+    im.save(dest, "WEBP", quality=78, method=6)
 
 def tiny_preview(path):
     im = Image.open(path).convert("RGB")
@@ -59,7 +59,7 @@ def main():
             failed.append(f"{name}: 병원 이름 없음"); continue
         err = None
         for c in [s] + [{**s, **x} for x in s.get("alt", [])]:  # 첫 주소가 안 받아지면 alt 를 차례로
-            key = c["src"] + (json.dumps(c["crop"]) if c.get("crop") else "") + (f"b{c['bright']}" if c.get("bright") else "")
+            key = c["src"] + (json.dumps(c["crop"]) if c.get("crop") else "") + (f"b{c['bright']}" if c.get("bright") else "") + "|1280"
             dest = OUT / (hashlib.sha1(key.encode()).hexdigest()[:12] + ".webp")
             try:
                 if not dest.exists():
