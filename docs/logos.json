@@ -1,0 +1,635 @@
+{
+ "logos": {
+  "세브란스병원": {
+   "url": "logos/76f932483446.png",
+   "src": "https://sev.severance.healthcare/_res/yuhs/sev/img/common/sev_logo@2x.png",
+   "page": "https://sev.severance.healthcare/sev/index.do",
+   "from": "sev.severance.healthcare"
+  },
+  "강남세브란스병원": {
+   "url": "logos/de8c0df8b97f.png",
+   "src": "https://gs.severance.healthcare/_res/yuhs/gs/img/common/gs_logo@2x.png",
+   "page": "https://gs.severance.healthcare/gs/index.do",
+   "from": "gs.severance.healthcare"
+  },
+  "용인세브란스병원": {
+   "url": "logos/a178a78f885d.png",
+   "src": "https://yi.severance.healthcare/_res/yuhs/yi/img/common/yi_logo@2x.png",
+   "page": "https://yi.severance.healthcare/yi/index.do",
+   "from": "yi.severance.healthcare"
+  },
+  "대전을지대학교병원": {
+   "url": "logos/4deed31fc740.png",
+   "src": "https://www.emc.ac.kr/images/intro/h1_logo.jpg",
+   "page": "https://www.emc.ac.kr",
+   "from": "www.emc.ac.kr"
+  },
+  "노원을지대학교병원": {
+   "url": "logos/4deed31fc740.png",
+   "src": "https://www.eulji.or.kr/images/intro/h1_logo.jpg",
+   "page": "https://www.eulji.or.kr",
+   "from": "www.eulji.or.kr"
+  },
+  "의정부을지대학교병원": {
+   "url": "logos/4deed31fc740.png",
+   "src": "https://www.uemc.ac.kr/images/intro/h1_logo.jpg",
+   "page": "https://www.uemc.ac.kr",
+   "from": "www.uemc.ac.kr"
+  },
+  "삼성서울병원": {
+   "url": "logos/8821b95c63ce.png",
+   "src": "https://www.samsunghospital.com/_newhome/ui/_component/static/img/smc_logo_new.png?ver='2'",
+   "page": "https://www.samsunghospital.com/home/main/index.do",
+   "from": "www.samsunghospital.com"
+  },
+  "서울아산병원": {
+   "url": "logos/ba0db61fd138.png",
+   "src": "https://www.amc.seoul.kr/asan/images/common/logo.png",
+   "page": "https://www.amc.seoul.kr/asan/main.do",
+   "from": "www.amc.seoul.kr"
+  },
+  "분당서울대학교병원": {
+   "url": "logos/3a264afda2e0.png",
+   "src": "https://www.snubh.org/front/images/header/tit_logo.png",
+   "page": "https://www.snubh.org/index.do",
+   "from": "www.snubh.org"
+  },
+  "이대목동병원": {
+   "url": "logos/f451a41e0fa2.svg",
+   "src": "https://mokdong.eumc.ac.kr/asset/img/common/img_logo_md.svg",
+   "page": "https://mokdong.eumc.ac.kr/main.do",
+   "from": "mokdong.eumc.ac.kr"
+  },
+  "이대서울병원": {
+   "url": "logos/513af5dc835e.svg",
+   "src": "https://seoul.eumc.ac.kr/asset/img/common/img_logo_seoul.svg",
+   "page": "https://seoul.eumc.ac.kr/main.do",
+   "from": "seoul.eumc.ac.kr"
+  },
+  "한양대학교병원": {
+   "url": "logos/36aac520c9fd.png",
+   "src": "https://seoul.hyumc.com/common/front/kor/images/layout/hd_logo.png",
+   "page": "https://seoul.hyumc.com",
+   "from": "seoul.hyumc.com"
+  },
+  "한양대학교구리병원": {
+   "url": "logos/83e7005ccaae.png",
+   "src": "https://guri.hyumc.com/common/front/kor/images/layout/hd_logo.png",
+   "page": "https://guri.hyumc.com",
+   "from": "guri.hyumc.com"
+  },
+  "건국대학교병원": {
+   "url": "logos/9c366e751dac.png",
+   "src": "https://www.kuh.ac.kr/asset/img/common/logo.png",
+   "page": "https://www.kuh.ac.kr/main.do",
+   "from": "www.kuh.ac.kr"
+  },
+  "가톨릭대학교 서울성모병원": {
+   "url": "logos/0d2027b63bdd.svg",
+   "src": "https://www.cmcseoul.or.kr/images/common/top_logo.svg",
+   "page": "https://www.cmcseoul.or.kr/page/main",
+   "from": "www.cmcseoul.or.kr"
+  },
+  "가톨릭대학교 여의도성모병원": {
+   "url": "logos/bc18e5bda6f3.svg",
+   "src": "https://www.cmcsungmo.or.kr/images/common/top_logo.svg",
+   "page": "https://www.cmcsungmo.or.kr/page/main",
+   "from": "www.cmcsungmo.or.kr"
+  },
+  "가톨릭대학교 의정부성모병원": {
+   "url": "logos/fb617870f6b2.svg",
+   "src": "https://www.cmcujb.or.kr/images/common/top_logo.svg",
+   "page": "https://www.cmcujb.or.kr/page/main",
+   "from": "www.cmcujb.or.kr"
+  },
+  "가톨릭대학교 은평성모병원": {
+   "url": "logos/8a49a07ba979.svg",
+   "src": "https://www.cmcep.or.kr/images/common/top_logo.svg",
+   "page": "https://www.cmcep.or.kr/page/main",
+   "from": "www.cmcep.or.kr"
+  },
+  "가톨릭대학교 부천성모병원": {
+   "url": "logos/fe28117ad679.svg",
+   "src": "https://www.cmcbucheon.or.kr/images/common/top_logo.svg",
+   "page": "https://www.cmcbucheon.or.kr/page/main",
+   "from": "www.cmcbucheon.or.kr"
+  },
+  "가톨릭대학교 성빈센트병원": {
+   "url": "logos/749e73d56cea.svg",
+   "src": "https://www.cmcvincent.or.kr/images/common/top_logo.svg",
+   "page": "https://www.cmcvincent.or.kr/page/main",
+   "from": "www.cmcvincent.or.kr"
+  },
+  "가톨릭대학교 인천성모병원": {
+   "url": "logos/34a14e39d871.png",
+   "src": "https://www.cmcism.or.kr/images/common/logo_02.png",
+   "page": "https://www.cmcism.or.kr",
+   "from": "www.cmcism.or.kr"
+  },
+  "가톨릭대학교 대전성모병원": {
+   "url": "logos/29ce35eaa794.png",
+   "src": "https://www.cmcdj.or.kr/newimg/logo.png",
+   "page": "https://www.cmcdj.or.kr",
+   "from": "www.cmcdj.or.kr"
+  },
+  "명지병원": {
+   "url": "logos/d99072ab6ce3.png",
+   "src": "https://mjh.or.kr/data/builder/logo.png",
+   "page": "https://mjh.or.kr/main/main.do",
+   "from": "www.mjh.or.kr"
+  },
+  "양산부산대학교병원": {
+   "url": "logos/c9f48f0e42ed.png",
+   "src": "https://www.pnuyh.or.kr/_res/pnuyh/_share/img/intro/intro_logo.png",
+   "page": "https://www.pnuyh.or.kr/pnuyh/intro.do",
+   "from": "www.pnuyh.or.kr"
+  },
+  "국립중앙의료원": {
+   "url": "logos/79cd1ee7d4d5.svg",
+   "src": "https://www.nmc.or.kr/styles/assets/logo.svg",
+   "page": "https://www.nmc.or.kr/nmc/main",
+   "from": "www.nmc.or.kr"
+  },
+  "계명대학교 동산병원": {
+   "url": "logos/d4785fe91da8.png",
+   "src": "https://dongsan.dsmc.or.kr:49870/img/common/logo.png",
+   "page": "https://dongsan.dsmc.or.kr:49870//",
+   "from": "dongsan.dsmc.or.kr"
+  },
+  "경상국립대학교병원": {
+   "url": "logos/3fc494b86680.png",
+   "src": "https://www.gnuh.co.kr/images/main/logo1.png",
+   "page": "https://www.gnuh.co.kr",
+   "from": "www.gnuh.co.kr"
+  },
+  "창원경상국립대학교병원": {
+   "url": "logos/e5f4b01f3e8d.png",
+   "src": "https://www.gnuch.co.kr/gnuh/images/layout/mobile_logo.png",
+   "page": "https://www.gnuch.co.kr/gnuh/main/main.do?rbsIdx=1",
+   "from": "www.gnuch.co.kr"
+  },
+  "충북대학교병원": {
+   "url": "logos/bf6096b73d94.png",
+   "src": "https://www.cbnuh.or.kr/images/common/intro_logo.png",
+   "page": "https://www.cbnuh.or.kr",
+   "from": "www.cbnuh.or.kr"
+  },
+  "한림대학교성심병원": {
+   "url": "logos/40fd905be681.png",
+   "src": "https://hallym.hallym.or.kr/img/img_logo.png",
+   "page": "https://hallym.hallym.or.kr",
+   "from": "hallym.hallym.or.kr"
+  },
+  "한림대학교강남성심병원": {
+   "url": "logos/0c61b062de4b.png",
+   "src": "https://kangnam.hallym.or.kr/img/img_logo.png",
+   "page": "https://kangnam.hallym.or.kr",
+   "from": "kangnam.hallym.or.kr"
+  },
+  "한림대학교동탄성심병원": {
+   "url": "logos/84a0a1542d26.png",
+   "src": "https://dongtan.hallym.or.kr/img/img_logo.png",
+   "page": "https://dongtan.hallym.or.kr",
+   "from": "dongtan.hallym.or.kr"
+  },
+  "한림대학교한강성심병원": {
+   "url": "logos/6598dd459e13.png",
+   "src": "https://hangang.hallym.or.kr/img/img_logo.png",
+   "page": "https://hangang.hallym.or.kr",
+   "from": "hangang.hallym.or.kr"
+  },
+  "한림대학교춘천성심병원": {
+   "url": "logos/5baac010335c.png",
+   "src": "https://chuncheon.hallym.or.kr/img/img_logo.png",
+   "page": "https://chuncheon.hallym.or.kr",
+   "from": "chuncheon.hallym.or.kr"
+  },
+  "분당차병원": {
+   "url": "logos/d193b23999b1.svg",
+   "src": "https://bundang.chamc.co.kr/asset/img/bundang_logo.svg",
+   "page": "https://bundang.chamc.co.kr",
+   "from": "bundang.chamc.co.kr"
+  },
+  "강남차병원": {
+   "url": "logos/1adb335fd070.png",
+   "src": "https://gangnam.chamc.co.kr/asset/img/header_logo.png",
+   "page": "https://gangnam.chamc.co.kr",
+   "from": "gangnam.chamc.co.kr"
+  },
+  "일산차병원": {
+   "url": "logos/80c30d773209.svg",
+   "src": "https://ilsan.chamc.co.kr/asset/img/ilsan_CI.svg",
+   "page": "https://ilsan.chamc.co.kr",
+   "from": "ilsan.chamc.co.kr"
+  },
+  "구미차병원": {
+   "url": "logos/38bd821507d0.svg",
+   "src": "https://gumi.chamc.co.kr/asset/img/gumi_CI.svg",
+   "page": "https://gumi.chamc.co.kr",
+   "from": "gumi.chamc.co.kr"
+  },
+  "국민건강보험 일산병원": {
+   "url": "logos/fc5e8036fcf3.png",
+   "src": "https://www.nhimc.or.kr/common/front/kor/images/comm/logo_hd.png",
+   "page": "https://www.nhimc.or.kr",
+   "from": "www.nhimc.or.kr"
+  },
+  "가톨릭관동대학교 국제성모병원": {
+   "url": "logos/64487fb80398.png",
+   "src": "https://www.ish.or.kr/data/builder/logo.png",
+   "page": "https://www.ish.or.kr/main/main.do",
+   "from": "www.ish.or.kr"
+  },
+  "대구가톨릭대학교병원": {
+   "url": "logos/4f1886a7b8eb.png",
+   "src": "https://www.dcmc.co.kr/img/common/logo.gif",
+   "page": "https://www.dcmc.co.kr",
+   "from": "www.dcmc.co.kr"
+  },
+  "순천향대학교 서울병원": {
+   "url": "logos/88564ef79a1f.png",
+   "src": "https://www.schmc.ac.kr/common/images/common/logo_seoul02.png",
+   "page": "https://www.schmc.ac.kr/seoul/index.do",
+   "from": "www.schmc.ac.kr/seoul/index.do"
+  },
+  "순천향대학교 부천병원": {
+   "url": "logos/b6629ca69f6a.png",
+   "src": "https://www.schmc.ac.kr/common/images/bucheon/logo.png",
+   "page": "https://www.schmc.ac.kr/bucheon/index.do",
+   "from": "www.schmc.ac.kr/bucheon/index.do"
+  },
+  "순천향대학교 천안병원": {
+   "url": "logos/e80c7ca21e72.png",
+   "src": "https://www.schmc.ac.kr/common/images/cheonan/logo.png",
+   "page": "https://www.schmc.ac.kr/cheonan/index.do",
+   "from": "www.schmc.ac.kr/cheonan/index.do"
+  },
+  "순천향대학교 구미병원": {
+   "url": "logos/c359555e14d6.png",
+   "src": "https://www.schmc.ac.kr/common/images/gumi/logo.png",
+   "page": "https://www.schmc.ac.kr/gumi/index.do",
+   "from": "www.schmc.ac.kr/gumi/index.do"
+  },
+  "아주대학교병원": {
+   "url": "logos/1ca0e957529a.png",
+   "src": "https://hosp.ajoumc.or.kr/common/front/kor/images/layout/logo_hd.png",
+   "page": "https://hosp.ajoumc.or.kr",
+   "from": "hosp.ajoumc.or.kr"
+  },
+  "중앙대학교병원": {
+   "url": "logos/09648750745c.png",
+   "src": "https://ch.cauhs.or.kr/common/front/health/images/common/logo.png",
+   "page": "https://ch.cauhs.or.kr",
+   "from": "ch.cauhs.or.kr"
+  },
+  "원광대학교병원": {
+   "url": "logos/688ed950d34d.png",
+   "src": "https://www.wkuh.org/data/builder/logo.png",
+   "page": "https://www.wkuh.org/main/main.do",
+   "from": "www.wkuh.org"
+  },
+  "원광대학교 산본병원": {
+   "url": "logos/0112ce244597.png",
+   "src": "https://www.wmcsb.co.kr/theme/sanbon_t/img/logo_2.png",
+   "page": "https://www.wmcsb.co.kr",
+   "from": "www.wmcsb.co.kr"
+  },
+  "인제대학교 부산백병원": {
+   "url": "logos/eaed83653777.png",
+   "src": "https://www.paik.ac.kr/cmmn/file/imageSrc.do?atchFileId=acdccd7b565c46b594a5dfe12b898960&fileSn=1",
+   "page": "https://www.paik.ac.kr/busan/user/main/view.do",
+   "from": "www.paik.ac.kr/busan"
+  },
+  "인제대학교 상계백병원": {
+   "url": "logos/70be51540234.png",
+   "src": "https://www.paik.ac.kr/cmmn/file/imageSrc.do?atchFileId=17f243020a2f4a138a981fc09a861442&fileSn=1",
+   "page": "https://www.paik.ac.kr/sanggye/user/main/view.do",
+   "from": "www.paik.ac.kr/sanggye"
+  },
+  "인제대학교 일산백병원": {
+   "url": "logos/76329ecf0884.png",
+   "src": "https://www.paik.ac.kr/cmmn/file/imageSrc.do?atchFileId=36a4cb0dbb034e459ab56cbf9d11a580&fileSn=1",
+   "page": "https://www.paik.ac.kr/ilsan/user/main/view.do",
+   "from": "www.paik.ac.kr/ilsan"
+  },
+  "인제대학교 해운대백병원": {
+   "url": "logos/c7492d7f21d1.png",
+   "src": "https://www.paik.ac.kr/cmmn/file/imageSrc.do?atchFileId=5f7226d742164d6aa6ab2b173cc54a42&fileSn=1",
+   "page": "https://www.paik.ac.kr/haeundae/user/main/view.do",
+   "from": "www.paik.ac.kr/haeundae"
+  },
+  "건양대학교병원": {
+   "url": "logos/f7fe4cdce09c.png",
+   "src": "https://www.kyuh.ac.kr/template/main/images/gnb_imb01.jpg",
+   "page": "https://www.kyuh.ac.kr",
+   "from": "www.kyuh.ac.kr"
+  },
+  "강원대학교병원": {
+   "url": "logos/d96f5dc62796.png",
+   "src": "https://www.knuh.or.kr/images/logo2.png",
+   "page": "https://www.knuh.or.kr/main/main.asp",
+   "from": "www.knuh.or.kr"
+  },
+  "충남대학교병원": {
+   "url": "logos/bcf2f8d506b0.png",
+   "src": "https://www.cnuh.co.kr/intro/images/logo3.png",
+   "page": "https://www.cnuh.co.kr/intro/",
+   "from": "www.cnuh.co.kr"
+  },
+  "세종충남대학교병원": {
+   "url": "logos/bcf2f8d506b0.png",
+   "src": "https://www.cnush.co.kr/intro/images/logo3.png",
+   "page": "https://www.cnush.co.kr/intro/",
+   "from": "www.cnush.co.kr"
+  },
+  "인천세종병원": {
+   "url": "logos/0b61524d89b4.svg",
+   "src": "https://incheon.sejongh.co.kr/data/file/siteinfo/6a9691311cca9_logo_incheon.svg",
+   "page": "https://incheon.sejongh.co.kr",
+   "from": "incheon.sejongh.co.kr"
+  },
+  "한국원자력의학원 원자력병원": {
+   "url": "logos/65d02fefce5a.png",
+   "src": "https://www.kirams.re.kr/common/front/kor/images/comm/logo_hd.png",
+   "page": "https://www.kirams.re.kr",
+   "from": "www.kirams.re.kr"
+  },
+  "고신대학교복음병원": {
+   "url": "logos/a1663f934070.png",
+   "src": "https://www.kosinmed.or.kr/pub/images/main/top_slogan.jpg",
+   "page": "https://www.kosinmed.or.kr",
+   "from": "www.kosinmed.or.kr"
+  },
+  "중앙보훈병원": {
+   "url": "logos/1305856445c3.png",
+   "src": "https://www.bohun.or.kr/images/web/seoul/common/logo.png",
+   "page": "https://www.bohun.or.kr/seoul/main.do",
+   "from": "www.bohun.or.kr/seoul/main.do"
+  },
+  "광주보훈병원": {
+   "url": "logos/afe26111404a.png",
+   "src": "https://www.bohun.or.kr/images/web/gwangju/common/logo.png",
+   "page": "https://www.bohun.or.kr/gwangju/main.do",
+   "from": "www.bohun.or.kr/gwangju/main.do"
+  },
+  "대구보훈병원": {
+   "url": "logos/3e0422466c0f.png",
+   "src": "https://www.bohun.or.kr/images/web/daegu/common/logo.png",
+   "page": "https://www.bohun.or.kr/daegu/main.do",
+   "from": "www.bohun.or.kr/daegu/main.do"
+  },
+  "대전보훈병원": {
+   "url": "logos/40d08254d267.png",
+   "src": "https://www.bohun.or.kr/images/web/daejeon/common/logo.png",
+   "page": "https://www.bohun.or.kr/daejeon/main.do",
+   "from": "www.bohun.or.kr/daejeon/main.do"
+  },
+  "부산보훈병원": {
+   "url": "logos/45fc1232c64b.png",
+   "src": "https://www.bohun.or.kr/images/web/busan/common/logo.png",
+   "page": "https://www.bohun.or.kr/busan/main.do",
+   "from": "www.bohun.or.kr/busan/main.do"
+  },
+  "인천보훈병원": {
+   "url": "logos/d7698dba4545.png",
+   "src": "https://www.bohun.or.kr/images/web/incheon/common/logo.png",
+   "page": "https://www.bohun.or.kr/incheon/main.do",
+   "from": "www.bohun.or.kr/incheon/main.do"
+  },
+  "국립암센터": {
+   "url": "logos/4b47deb63103.png",
+   "src": "https://www.ncc.re.kr/images/main/intro_logo_2026.png",
+   "page": "https://www.ncc.re.kr",
+   "from": "www.ncc.re.kr"
+  },
+  "강동성심병원": {
+   "url": "logos/b8932e634fb5.svg",
+   "src": "https://www.kdh.or.kr/images/logo/kangdong_logo.svg",
+   "page": "https://www.kdh.or.kr",
+   "from": "www.kdh.or.kr"
+  },
+  "성남시의료원": {
+   "url": "logos/b93ab6590634.png",
+   "src": "https://www.scmc.kr/img/layout/top_logo.png",
+   "page": "https://www.scmc.kr/",
+   "from": "www.scmc.kr"
+  },
+  "인천광역시의료원": {
+   "url": "logos/535147f87b3e.png",
+   "src": "https://www.icmc.or.kr/images/common/head_logo2.png",
+   "page": "https://www.icmc.or.kr",
+   "from": "www.icmc.or.kr"
+  },
+  "강원특별자치도 원주의료원": {
+   "url": "logos/9e32d77d1753.png",
+   "src": "https://www.kwmc.or.kr/images/t_logo.png?v=1.03",
+   "page": "https://www.kwmc.or.kr",
+   "from": "www.kwmc.or.kr"
+  },
+  "서울특별시 서남병원": {
+   "url": "logos/f2c38c66beca.png",
+   "src": "https://www.seoulsnh.or.kr/images/common/top_logo.jpg",
+   "page": "https://www.seoulsnh.or.kr",
+   "from": "www.seoulsnh.or.kr"
+  },
+  "서울특별시 동부병원": {
+   "url": "logos/6fb06373f5f2.png",
+   "src": "https://www.dbhosp.go.kr/images/common/logo.gif",
+   "page": "https://www.dbhosp.go.kr",
+   "from": "www.dbhosp.go.kr"
+  },
+  "경찰병원": {
+   "url": "logos/3faabf9c615f.png",
+   "src": "https://www.nph.go.kr/static/img/nph/common/headerCopy.png",
+   "page": "https://www.nph.go.kr/nph/main/main.do",
+   "from": "www.nph.go.kr"
+  },
+  "창원한마음병원": {
+   "url": "logos/a64161c4ab8c.png",
+   "src": "https://www.hanheart.co.kr/img/logo.png",
+   "page": "https://www.hanheart.co.kr/main/main.php",
+   "from": "www.hanheart.co.kr"
+  },
+  "포항성모병원": {
+   "url": "logos/a898494e4d1f.png",
+   "src": "https://www.pohangsmh.co.kr/img/common/logo_renewal.png",
+   "page": "https://www.pohangsmh.co.kr",
+   "from": "www.pohangsmh.co.kr"
+  },
+  "동국대학교 일산병원": {
+   "url": "logos/4eeb31a21bf7.png",
+   "src": "https://www.dumc.or.kr/common/front/intro/images/intro_logo.png",
+   "page": "https://www.dumc.or.kr",
+   "from": "www.dumc.or.kr"
+  },
+  "동국대학교 경주병원": {
+   "url": "logos/06846e415409.png",
+   "src": "https://gj.dumc.or.kr/data/builder/logo.png",
+   "page": "https://gj.dumc.or.kr/main/main.do",
+   "from": "www.dumc.or.kr/gj"
+  },
+  "좋은삼선병원": {
+   "url": "logos/cc55f8146fd7.png",
+   "src": "https://www.samsun.or.kr/icons/logo-default.png",
+   "page": "https://www.samsun.or.kr",
+   "from": "www.samsun.or.kr"
+  },
+  "좋은강안병원": {
+   "url": "logos/1738caaaff2d.png",
+   "src": "https://www.gang-an.or.kr/icons/logo-default.png",
+   "page": "https://www.gang-an.or.kr",
+   "from": "www.gang-an.or.kr"
+  },
+  "대자인병원": {
+   "url": "logos/abe41baa0337.png",
+   "src": "https://www.designhospital.co.kr/images/common/header-logo-on.png",
+   "page": "https://www.designhospital.co.kr",
+   "from": "www.designhospital.co.kr"
+  },
+  "경기도의료원 수원병원": {
+   "url": "logos/14a3c93eec56.png",
+   "src": "https://www.medical.or.kr/images/mainN/mainci.png",
+   "page": "https://www.medical.or.kr",
+   "from": "www.medical.or.kr"
+  },
+  "경기도의료원 의정부병원": {
+   "url": "logos/14a3c93eec56.png",
+   "src": "https://www.medical.or.kr/images/mainN/mainci.png",
+   "page": "https://www.medical.or.kr",
+   "from": "www.medical.or.kr"
+  },
+  "경기도의료원 파주병원": {
+   "url": "logos/14a3c93eec56.png",
+   "src": "https://www.medical.or.kr/images/mainN/mainci.png",
+   "page": "https://www.medical.or.kr",
+   "from": "www.medical.or.kr"
+  },
+  "경기도의료원 이천병원": {
+   "url": "logos/14a3c93eec56.png",
+   "src": "https://www.medical.or.kr/images/mainN/mainci.png",
+   "page": "https://www.medical.or.kr",
+   "from": "www.medical.or.kr"
+  },
+  "경기도의료원 안성병원": {
+   "url": "logos/14a3c93eec56.png",
+   "src": "https://www.medical.or.kr/images/mainN/mainci.png",
+   "page": "https://www.medical.or.kr",
+   "from": "www.medical.or.kr"
+  },
+  "경기도의료원 포천병원": {
+   "url": "logos/14a3c93eec56.png",
+   "src": "https://www.medical.or.kr/images/mainN/mainci.png",
+   "page": "https://www.medical.or.kr",
+   "from": "www.medical.or.kr"
+  },
+  "성가롤로병원": {
+   "url": "logos/50c3f0faffd4.png",
+   "src": "https://www.stcarollo.or.kr/img/layout/logo.png",
+   "page": "https://www.stcarollo.or.kr",
+   "from": "www.stcarollo.or.kr"
+  },
+  "제주한라병원": {
+   "url": "logos/c54e4b4255c9.png",
+   "src": "https://www.hallahosp.co.kr/images/top/logo.png",
+   "page": "https://www.hallahosp.co.kr",
+   "from": "www.hallahosp.co.kr"
+  },
+  "안동성소병원": {
+   "url": "logos/9ad0b3813b83.png",
+   "src": "https://sungso.com/main_images/logo2.gif",
+   "page": "https://sungso.com/index_main.html",
+   "from": "sungso.com"
+  },
+  "김포우리병원": {
+   "url": "logos/2c3bd38fbad7.png",
+   "src": "https://www.gwhospital.co.kr/images/common/logo_new2.png",
+   "page": "https://www.gwhospital.co.kr/main/",
+   "from": "www.gwhospital.co.kr"
+  },
+  "시화병원": {
+   "url": "logos/c5e7ca7b9045.png",
+   "src": "https://www.shhosp.co.kr/common/front/group/images/layout_n/hd_logo_main.png",
+   "page": "https://www.shhosp.co.kr",
+   "from": "www.shhosp.co.kr"
+  },
+  "예수병원": {
+   "url": "logos/47b2d3ad376e.svg",
+   "src": "https://www.jesushospital.com/images/common/footer__logo.svg",
+   "page": "https://www.jesushospital.com",
+   "from": "www.jesushospital.com"
+  },
+  "대구파티마병원": {
+   "url": "logos/9c3a60e07e03.png",
+   "src": "https://www.fatima.or.kr/data/builder/logo_3.jpg",
+   "page": "https://www.fatima.or.kr/main/main.do",
+   "from": "www.fatima.or.kr"
+  },
+  "안동병원": {
+   "url": "logos/dc872656cdba.png",
+   "src": "https://www.andonghospital.co.kr/common/front/kor/images/layout/logo_hd.png",
+   "page": "https://www.andonghospital.co.kr",
+   "from": "www.andonghospital.co.kr"
+  },
+  "부산의료원": {
+   "url": "logos/af564ff69614.png",
+   "src": "https://www.busanmc.or.kr/_Template/Layout/busanmc/_Img/logo.png",
+   "page": "https://www.busanmc.or.kr/busanmc/",
+   "from": "www.busanmc.or.kr"
+  }
+ },
+ "failed": {
+  "성균관대학교 삼성창원병원": "https://smc.skku.edu: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://smc.skku.edu']' returned non-zero exit status 28.",
+  "강북삼성병원": "로고 후보 없음",
+  "강릉아산병원": "https://www.gnah.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.gnah.co.kr']' returned non-zero exit status 28.",
+  "울산대학교병원": "https://www.uuh.ulsan.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.uuh.ulsan.kr']' returned non-zero exit status 28.",
+  "보령아산병원": "https://www.brah.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.brah.co.kr']' returned non-zero exit status 6.",
+  "정읍아산병원": "https://www.jeah.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.jeah.co.kr']' returned non-zero exit status 6.",
+  "서울대학교병원": "https://www.snuh.org: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.snuh.org']' returned non-zero exit status 28.",
+  "서울특별시 보라매병원": "https://www.brmh.org: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.brmh.org']' returned non-zero exit status 56.",
+  "건국대학교 충주병원": "로고 후보 없음",
+  "부산대학교병원": "https://www.pnuh.or.kr/_res/pnuh/pnuh/img/main/20260706004.png: not a logo (too large)",
+  "영남대학교병원": "https://yumc.ac.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://yumc.ac.kr']' returned non-zero exit status 28.",
+  "영남대학교 영천병원": "https://yumc.ac.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://yumc.ac.kr']' returned non-zero exit status 28.",
+  "가천대 길병원": "로고 후보 없음",
+  "고려대학교 안암병원": "로고 후보 없음",
+  "고려대학교 구로병원": "로고 후보 없음",
+  "고려대학교 안산병원": "로고 후보 없음",
+  "전남대학교병원": "https://www.cnuh.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.cnuh.com']' returned non-zero exit status 60.",
+  "화순전남대학교병원": "https://www.cnuhh.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.cnuhh.com']' returned non-zero exit status 60.",
+  "칠곡경북대학교병원": "https://www.knuch.kr/img/intro/logo4.png: white logo",
+  "경북대학교병원": "https://www.knuh.kr/img/intro/logo4.png: white logo",
+  "경북대학교치과병원": "https://www.knudh.org: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.knudh.org']' returned non-zero exit status 6.",
+  "중앙대학교광명병원": "https://gm.cauhs.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://gm.cauhs.or.kr']' returned non-zero exit status 6.",
+  "인하대학교병원": "https://www.inha.com/assets/attach/view/board_post/167261/01: not a logo (too large)",
+  "전북대학교병원": "로고 후보 없음",
+  "부천세종병원": "로고 후보 없음",
+  "동아대학교병원": "https://www.damc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.damc.or.kr']' returned non-zero exit status 28.",
+  "경희대학교병원": "https://www.khmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.khmc.or.kr/kr/main.do']' returned non-zero exit status 47.",
+  "강동경희대학교병원": "https://www.khnmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.khnmc.or.kr/kr/main.do']' returned non-zero exit status 47.",
+  "동남권원자력의학원": "로고 후보 없음",
+  "단국대학교병원": "로고 후보 없음",
+  "서울특별시 서울의료원": "https://www.seoulmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'http://hudc.seoulmc.or.kr:8989']' returned non-zero exit status 6.",
+  "대구의료원": "https://www.dgmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.dgmc.or.kr']' returned non-zero exit status 6.",
+  "서울특별시 북부병원": "https://www.sbhosp.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.sbhosp.or.kr']' returned non-zero exit status 6.",
+  "국립소방병원": "https://www.nfhh.go.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.nfhh.go.kr']' returned non-zero exit status 6.",
+  "근로복지공단 대전병원": "https://www.comwel.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.comwel.or.kr']' returned non-zero exit status 22.",
+  "근로복지공단 산재병원": "https://www.comwel.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.comwel.or.kr']' returned non-zero exit status 22.",
+  "청주의료원": "로고 후보 없음",
+  "포항세명기독병원": "https://www.phgidok.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.phgidok.com']' returned non-zero exit status 28.",
+  "에스포항병원": "https://www.pohangsh.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.pohangsh.co.kr']' returned non-zero exit status 6.",
+  "안양샘병원": "https://www.samhospital.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.samhospital.com']' returned non-zero exit status 35.",
+  "부산 온종합병원": "로고 후보 없음",
+  "천안충무병원": "https://www.choongmoo.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.choongmoo.co.kr']' returned non-zero exit status 6.",
+  "연세대학교 원주세브란스기독병원": "로고 후보 없음",
+  "조선대학교병원": "https://hosp.chosun.ac.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://hosp.chosun.ac.kr']' returned non-zero exit status 28.",
+  "경상북도 안동의료원": "https://www.andongmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.andongmc.or.kr']' returned non-zero exit status 6.",
+  "경상북도 김천의료원": "로고 후보 없음",
+  "제주대학교병원": "로고 후보 없음",
+  "광주기독병원": "https://www.kch.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.kch.or.kr']' returned non-zero exit status 28.",
+  "국군수도병원": "https://www.afmc.mil.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.afmc.mil.kr']' returned non-zero exit status 6.",
+  "문경제일병원": "https://www.mgjh.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.mgjh.co.kr']' returned non-zero exit status 22.",
+  "목포한국병원": "https://www.hank.co.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.hank.co.kr']' returned non-zero exit status 22.",
+  "동강병원": "https://www.dkmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.dkmc.or.kr']' returned non-zero exit status 28.",
+  "분당제생병원": "https://www.dmc.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.dmc.or.kr']' returned non-zero exit status 28."
+ }
+}
