@@ -699,14 +699,6 @@
   .toast.show{opacity:1;transform:translateY(0)}
 
   /* Alt Careers Tab */
-  .alt-strat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
-  .alt-strat{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:13px 15px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:5px;
-  }
-  .alt-strat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .alt-strat h4{margin:0;font-size:13.5px;font-weight:700;color:var(--ink)}
-  .alt-strat p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
   .acard{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -759,10 +751,6 @@
   .alt-job-main{flex:1 1 320px;min-width:0}
   .alt-job-org{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
   .alt-job-title{font-size:14px;font-weight:650;color:var(--ink);line-height:1.38}
-  .alt-dir{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow-card);
-  }
   .alt-tt{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow-card);
@@ -806,24 +794,6 @@
   .alt-tt-m.on.st-always{background:var(--surface-subtle);color:var(--muted);border:1px solid var(--line)}
   .alt-tt-m.exam{background:var(--accent);color:#fff;font-weight:800}
   .alt-tt-m.exam.st-announced{background:var(--ok);color:#fff}
-  .alt-dir-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-  .alt-dir-head h3{margin:0;font-size:14px;font-weight:750;color:var(--ink)}
-  .alt-dir-rows{display:flex;flex-direction:column;gap:8px}
-  .alt-dir-row{display:flex;align-items:flex-start;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
-  .alt-dir-row:first-child{border-top:none;padding-top:0}
-  .alt-dir-cat{flex:0 0 132px;font-size:12px;font-weight:750;color:var(--muted);padding-top:4px}
-  .alt-dir-pills{display:flex;flex-wrap:wrap;gap:6px;flex:1}
-  .alt-dir-pill{
-    display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
-    border:1px solid var(--line-strong);background:var(--surface-subtle);color:var(--ink);
-    font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .12s;
-  }
-  .alt-dir-pill:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-  .alt-dir-pill.ri-req{border-style:dashed;color:var(--muted)}
-  .alt-dir-pill .d{width:6px;height:6px;border-radius:50%;flex:none}
-  .alt-dir-pill .d.none{background:var(--ok)}
-  .alt-dir-pill .d.opt{background:var(--amber)}
-  .alt-dir-pill .d.req{background:var(--warn)}
   .alt-sec-head{
     display:flex;align-items:center;gap:8px;margin:18px 0 10px;padding-bottom:6px;
     border-bottom:1.5px solid var(--line-strong);
@@ -1053,7 +1023,6 @@
   @media (max-width:780px){
     .wrap{padding:0 14px}
     .brand h1{font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
-    .hide-sm{display:none}
     .head-actions{gap:5px}
     .head-actions .btn{height:30px;padding:0 9px;font-size:12px}
     .sim-field input:not([type="range"]):not([type="checkbox"]),.sim-field select{font-size:16px;height:38px}
@@ -1081,8 +1050,6 @@
     .intel-banner{padding:10px 12px;gap:8px}
     .intel-banner .seg,#altModeSeg{display:flex;width:100%}
     .intel-banner .seg button,#altModeSeg button{flex:1 0 auto;justify-content:center;padding:0 7px;height:30px;font-size:11.5px;gap:3px;white-space:nowrap}
-    .alt-dir-row{flex-direction:column;gap:5px}
-    .alt-dir-cat{flex:none;padding-top:0}
     .alt-tt{padding:12px}
     .alt-tt-soon{gap:6px}
     .alt-tt-next{padding:8px}
@@ -1090,7 +1057,7 @@
     .alt-tt-next small{display:none}
     .alt-tt-row{grid-template-columns:1fr;gap:7px;padding:9px 2px}
     .alt-tt-m{font-size:9.5px;padding:3px 0}
-    .alt-strat-grid,.pros-cons{grid-template-columns:1fr}
+    .pros-cons{grid-template-columns:1fr}
     .alt-grid{grid-template-columns:1fr}
     .brand-sub,.tg-desc{display:none}
     #kpiStrip{display:none}
@@ -2943,7 +2910,6 @@ function renderIntelTab(){
   if (INTEL_MODE !== "future" || !hasFuture) INTEL_MODE = "hosp";
 
   $("bIntel").textContent = totalHosps;
-  if ($("intelTotalCount")) $("intelTotalCount").textContent = totalHosps;
 
   $("intelHospPane").hidden = INTEL_MODE !== "hosp";
   $("intelFuturePane").hidden = INTEL_MODE !== "future";
@@ -3500,7 +3466,6 @@ function renderHospitals(){
     const isManuallyOff = disabledSet.has(h.name);
     const tm = tierMeta(h.tier);
     const cls = isErr ? "is-err" : (isWarn || isKr) ? "is-warn" : isPaused ? "is-paused" : hasJobs ? "has-jobs" : "";
-    const dotCls = isErr ? "err" : (isWarn || isKr) ? "amber" : isPaused ? "muted" : "ok";
     const statusText = isErr ? `오류 (연속 ${h.consecutive_failures}회)`
       : isKr ? "국내 전용 · Mac 앱에서 직접 수집"
       : isWarn ? "목록 미수집 (직접 확인)"
@@ -3516,7 +3481,6 @@ function renderHospitals(){
       ? `<button type="button" class="btn sm" data-toggle-hosp="${esc(h.name)}">${isManuallyOff ? "감시 재개" : "제외"}</button>`
       : "";
     const hIntel = findHospitalIntel(h.name);
-    const hBeds = h.beds || hIntel?.data?.beds || 0;
     const hIntelBtn = hIntel
       ? `<button type="button" class="btn sm intel-btn" data-intel-hosp="${esc(hIntel.name)}">상세</button>`
       : "";
@@ -3791,7 +3755,11 @@ async function refresh(updateForm=false){
 let photosPrefetched = false;
 function prefetchPhotos(){
   if (photosPrefetched) return;
-  const urls = Object.values((APP.intel || {}).hospitals || {}).map(h => h.photo && h.photo.url).filter(u => u && u.startsWith("photos/"));
+  // 전부(약 26MB) 받지 않고, 별표 공고와 2주 안에 마감하는 공고의 병원 사진만 미리 받는다. 나머지는 상세를 열 때 받는다
+  if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""))) return;
+  const bms = APP.bookmarks || {};
+  const soon = (APP.docs?.jobs || []).filter(j => { const d = dleft(j); return bms[j.id]?.starred || (d >= 0 && d <= 14); });
+  const urls = [...new Set(soon.map(j => findHospitalIntel(j.org)?.data?.photo?.url).filter(u => u && u.startsWith("photos/")))].slice(0, 24);
   if (!urls.length) return;
   photosPrefetched = true;
   setTimeout(async () => {
@@ -4362,12 +4330,7 @@ document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("cl
 const SIM_STORAGE_KEY = "radSimProfile";
 const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", has_ri:false };
 let SIM_PARAMS = null;
-let SIM_WORKER = null;
-let SIM_WORKER_READY = false;
-let SIM_WORKER_FAILED = false;
-let SIM_PENDING_SCROLL = false;
 let SIM_RESULTS = [];
-let SIM_REQ_ID = 0;
 let SIM_BAND = "";
 let SIM_OPEN_HOSP = "";
 let SIM_FOCUS_HOSP = "서울아산병원";
@@ -4376,8 +4339,6 @@ let SIM_ACTIVE_WIF_IDS = new Set();
 let SIM_LAST_PROF = null;
 let SIM_ROI_CACHE = {};
 let SIM_DEBOUNCE = null;
-let SIM_RAF = 0;
-let SIM_ANIM_STATE = null;
 function validateAndReadSimForm(){
   const gpaRaw = ($("simGpa").value ?? "").trim();
   const toeicRaw = ($("simToeic").value ?? "").trim();
