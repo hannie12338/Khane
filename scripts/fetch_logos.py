@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scripts/logo_sources.json 의 병원 홈페이지에서 로고를 찾아 배경을 투명하게 만들고
 docs/logos/ 와 docs/logos.json 에 저장한다. 이미 받은 곳은 다시 받지 않는다(home/src 가 바뀌면 다시 받음)."""
-import hashlib, io, json, re, subprocess, sys, urllib.parse, urllib.request
+import base64, hashlib, io, json, re, subprocess, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -11,6 +11,7 @@ OUT = ROOT / "docs" / "logos"
 INDEX = ROOT / "docs" / "logos.json"
 RAW = ROOT / "scripts" / "logo_raw"   # 해외 서버에서 안 열리는 곳은 맥이 원본을 여기에 받아 둔다
 ORIG = RAW / "orig"   # 받은 원본을 보관해 배경 지우는 방식을 바꿔도 다시 받지 않는다
+ALGO = 2   # 배경 지우는 방식을 바꾸면 올린다 → 보관한 원본으로 전부 다시 만든다
 keyof = lambda s: s.get("src") or s["home"]
 UA = "Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)"
 
@@ -83,47 +84,81 @@ def candidates(html, base, name):
             scored.append((-s, order, urllib.parse.urljoin(base, src)))
     return [u for _, _, u in sorted(scored)][:6]
 
-def defringe(im):
-    """투명 영역에 닿은 밝은 가장자리(흰 배경 찌꺼기)를 흰색을 걷어 낸 반투명으로 바꾼다."""
-    from PIL import Image, ImageFilter
-    a=im.getchannel('A'); w,h=im.size
-    near=a.point(lambda v:255 if v<40 else 0).filter(ImageFilter.MaxFilter(5))
-    soft=a.filter(ImageFilter.GaussianBlur(0.6))
-    px=im.load(); n=near.load(); s=soft.load(); changed=0
-    for y in range(h):
-        for x in range(w):
-            r,g,b,al=px[x,y]
-            if al<8 or not n[x,y]: continue
-            m=min(r,g,b)
-            if m>150:
-                k=max(0.0,min(1.0,(255-m)/105))
-                if k<0.06: px[x,y]=(r,g,b,0); changed+=1; continue
-                r,g,b=[max(0,min(255,round((c-255*(1-k))/k))) for c in (r,g,b)]
-                al=round(al*k); changed+=1
-            if al==255: al=min(255,max(150,s[x,y]))   # 계단 현상 완화
-            px[x,y]=(r,g,b,al)
-    return changed
-def punch_holes(im, span=True):
-    """글자·테두리 안쪽에 갇힌 흰색(O, A, ㅇ 의 구멍)을 투명하게. 바깥에서 이어 칠하는 방식은 여기에 닿지 못한다.
-    흰 글씨가 디자인인 로고가 있어 logo_sources.json 에 "holes": true(전체) 나 [왼, 오른](가로 비율)로
-    표시한 곳만 적용한다."""
-    from PIL import Image, ImageChops, ImageFilter
-    r, g, b, a = im.split()
-    white = ImageChops.darker(ImageChops.darker(r, g), b).point(lambda v: 255 if v >= 226 else 0)
-    hole = ImageChops.darker(white, a.point(lambda v: 255 if v > 0 else 0))
-    if span is not True:   # 마크(흰색이 디자인)는 두고 글자 부분만
-        keep = Image.new("L", im.size, 0)
-        keep.paste(255, (int(im.width * span[0]), 0, int(im.width * span[1]), im.height))
-        hole = ImageChops.darker(hole, keep)
-    if not hole.getbbox():
-        return im
-    out = im.copy()
-    out.putalpha(ImageChops.subtract(a, hole))
-    smooth = out.copy()
-    defringe(smooth)
-    out.paste(smooth, (0, 0), hole.filter(ImageFilter.MaxFilter(5)))   # 구멍 둘레만 다듬는다
-    return out
-def to_logo(raw, holes=False, keep=None, flat=False):
+def _emblem_right(ink, w, h):
+    """글자 왼쪽에 따로 떨어진 마크가 있으면 마크가 끝나는 x, 없으면 0."""
+    cols = [any(ink[y * w + x] for y in range(h)) for x in range(w)]
+    x = next((i for i, c in enumerate(cols) if c), w)
+    start, gap, end = x, max(3, h // 14), x
+    while x < w:
+        if cols[x]:
+            end = x
+        elif x - end >= gap:
+            break
+        x += 1
+    width = end - start + 1
+    ys = [y for y in range(h) if any(ink[y * w + i] for i in range(start, end + 1))]
+    tall = ys and (ys[-1] - ys[0] + 1) >= h * 0.7
+    return end + 1 if tall and h * 0.5 <= width <= h * 2.2 and end < w * 0.75 else 0
+
+def unwhite(im, holes=None, seeds=None):
+    """흰 바탕 로고 → 투명 로고. 바깥 흰색과 글자 안쪽(ㅇ·ㅁ)에 갇힌 흰색을 지우고, 글자색과 흰색이 섞인
+    가장자리 픽셀은 바로 옆의 진한 색을 기준으로 흰색 몫만 빼서 어두운 화면에서도 흰 테두리가 남지 않게 한다.
+    holes: 갇힌 흰색을 지울 가로 구간. None 이면 왼쪽 마크를 뺀 글자 전체, True 면 전체, [왼, 오른] 은 비율,
+    False 면 바깥만."""
+    from PIL import Image
+    w, h = im.size
+    px = list(im.convert("RGB").getdata())
+    dist = [255 - min(p) for p in px]                       # 흰색에서 떨어진 정도
+    outside = bytearray(w * h)
+    todo = list(seeds) if seeds else [i for i in range(w * h) if (i < w or i >= w * (h - 1) or i % w in (0, w - 1)) and dist[i] <= 24]
+    for i in todo:
+        outside[i] = 1
+    def spread(todo, limit):
+        while todo:
+            i = todo.pop(); x = i % w
+            for j in ((i - 1) if x else -1, (i + 1) if x < w - 1 else -1, i - w, i + w):
+                if 0 <= j < w * h and not outside[j] and dist[j] <= limit:
+                    outside[j] = 1; todo.append(j)
+    spread(todo, 24)
+    if holes is not False:
+        if holes is None:
+            lo, hi = _emblem_right([0 if outside[i] or dist[i] <= 24 else 1 for i in range(w * h)], w, h), w
+        else:
+            lo, hi = (0, w) if holes is True else (int(w * holes[0]), int(w * holes[1]))
+        todo = [i for i in range(w * h) if lo <= i % w < hi and not outside[i] and dist[i] <= 24]
+        for i in todo:
+            outside[i] = 1
+    # 가장자리: 5x5 안에서 가장 진한 색을 글자 본래 색으로 본다
+    def core(i):
+        x, y = i % w, i // w
+        return max(dist[b * w + a] for b in range(max(0, y - 2), min(h, y + 3)) for a in range(max(0, x - 2), min(w, x + 3)))
+    out = [(p[0], p[1], p[2], 0 if outside[i] else 255) for i, p in enumerate(px)]
+    def soften(j):   # 섞인 흰색만큼 투명하게. 섞이지 않은 픽셀이면 False
+        k = dist[j] / max(60, core(j))
+        if k >= 0.93:
+            return False
+        k = max(k, 0.004)
+        out[j] = tuple(max(0, min(255, round(255 - (255 - c) / k))) for c in px[j]) + (round(255 * k),)
+        return True
+    ring, done = {i for i in range(w * h) if outside[i]}, set()
+    if holes is not False:   # 글자 구간은 좁은 틈(ㄹ·ㅂ 사이)까지 전부 본다
+        for j in range(w * h):
+            if lo <= j % w < hi and not outside[j]:
+                done.add(j); soften(j)
+    for _ in range(3):
+        nxt = set()
+        for i in ring:
+            x = i % w
+            for j in (i - 1, i + 1, i - w, i + w, i - w - 1, i - w + 1, i + w - 1, i + w + 1):
+                if 0 <= j < w * h and abs(j % w - x) <= 1 and not outside[j] and j not in done:
+                    done.add(j)
+                    if soften(j):
+                        nxt.add(j)
+        ring = nxt
+    res = Image.new("RGBA", (w, h)); res.putdata([p if p[3] >= 14 else (p[0], p[1], p[2], 0) for p in out])
+    return res
+
+def to_logo(raw, holes=None, keep=None, flat=False):
     """(확장자, 바이트). 쓸 수 없으면 ValueError."""
     from PIL import Image, ImageChops, ImageDraw  # --raw(맥)에서는 필요 없다
     head = raw[:600].lstrip().lower()
@@ -140,19 +175,26 @@ def to_logo(raw, holes=False, keep=None, flat=False):
     im = im.convert("RGBA")
     if im.width > 2400 or im.height > 1200:
         raise ValueError("not a logo (too large)")
-    if flat:   # 모서리만 투명하고 안쪽에 흰 바탕이 깔린 로고
-        im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im)
-    if im.getchannel("A").getextrema()[0] > 250:  # 투명한 곳이 없으면 가장자리와 이어진 흰 배경을 지운다
-        rgb = im.convert("RGB")
-        padded = Image.new("RGB", (im.width + 2, im.height + 2), "white")
-        padded.paste(rgb, (1, 1))
-        corners = [rgb.getpixel(c) for c in ((0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1))]
-        if not all(min(c) >= 238 for c in corners):
-            raise ValueError("background is not white")
-        ImageDraw.floodfill(padded, (0, 0), (255, 0, 255), thresh=max(36, 3 * (255 - min(corners[0])) + 24))
-        flood = padded.crop((1, 1, im.width + 1, im.height + 1))
-        diff = ImageChops.difference(flood, Image.new("RGB", flood.size, (255, 0, 255))).convert("L")
-        im.putalpha(diff.point(lambda v: 0 if v == 0 else 255))
+    alpha = im.getchannel("A")
+    opaque = alpha.getextrema()[0] > 250
+    hist = alpha.histogram()
+    smooth = not opaque and not flat and sum(hist[8:248]) > 0.004 * sum(hist[1:])   # 투명 처리가 잘 된 원본은 그대로 쓴다
+    if not smooth:
+        sheet = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")
+        k = min(1, 840 / im.width, 192 / im.height)
+        if k < 1:
+            size = (round(im.width * k), round(im.height * k))
+            sheet, alpha = sheet.resize(size, Image.LANCZOS), alpha.resize(size)
+        seeds = None
+        if opaque or flat:
+            corners = [sheet.getpixel(c) for c in ((0, 0), (sheet.width - 1, 0), (0, sheet.height - 1), (sheet.width - 1, sheet.height - 1))]
+            if not all(min(c) >= 238 for c in corners):
+                raise ValueError("background is not white")
+            padded = Image.new("RGB", (sheet.width + 4, sheet.height + 4), "white")
+            padded.paste(sheet, (2, 2)); sheet = padded
+        else:
+            seeds = [i for i, v in enumerate(alpha.getdata()) if v < 40]
+        im = unwhite(sheet, holes, seeds)
     box = im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
     if not box:
         raise ValueError("empty")
@@ -162,14 +204,10 @@ def to_logo(raw, holes=False, keep=None, flat=False):
     px = [p for p in im.getdata() if p[3] > 128]
     if sum(1 for p in px if min(p[:3]) > 225) > len(px) * 0.85:
         raise ValueError("white logo")
-    im.thumbnail((420, 96), Image.LANCZOS)
-    if im.getchannel("A").getextrema()[0] <= 40:
-        defringe(im)
+    im = im.convert("RGBa"); im.thumbnail((420, 96), Image.LANCZOS); im = im.convert("RGBA")
     if keep:   # [왼, 오른] 가로 비율만 남긴다(흰 글씨가 날아간 로고는 마크만 쓴다)
         im = im.crop((int(im.width * keep[0]), 0, int(im.width * keep[1]), im.height))
         im = im.crop(im.getchannel("A").getbbox())
-    if holes:
-        im = punch_holes(im, holes)
     buf = io.BytesIO(); im.save(buf, "PNG")
     return "png", buf.getvalue()
 
@@ -199,14 +237,30 @@ def fetch_one(item):
         last = "로고 후보 없음"
         for u in urls:
             try:
-                raw = load(u)
-                ext, data = to_logo(raw, s.get("holes", False), s.get("keep"), s.get("flat", False))
+                raw = load(u) if saved else inline(load(u), s.get("inline"))
+                ext, data = to_logo(raw, s.get("holes"), s.get("keep"), s.get("flat", False))
                 return name, (ext, data, u, page, raw), None
             except Exception as e:
                 last = f"{u}: {e}"
         return name, None, last
     except Exception as e:
         return name, None, f"{s['home']}: {e}"
+
+def inline(raw, pattern):
+    """CSS·HTML 안에 글자로 들어 있는 로고(data: 주소, <svg>)를 꺼낸다."""
+    if not pattern:
+        return raw
+    m = re.search(pattern, decode(raw), re.S)
+    if not m:
+        raise ValueError("페이지 안에서 로고를 못 찾음")
+    body = m.group(1)
+    if body.lstrip().startswith("<svg"):
+        if "xmlns=" not in body[:400]:
+            body = body.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+        return body.encode()
+    if "%3C" in body[:200]:
+        return urllib.parse.unquote(body).strip().encode()
+    return base64.b64decode(body)
 
 def raw_one(item):
     """맥에서 원본만 받는다(PIL 필요 없음)."""
@@ -216,7 +270,7 @@ def raw_one(item):
         urls, entry["page"] = find_urls(name, s)
         for u in urls[:3]:
             try:
-                data = get(u, entry["page"])[0]
+                data = inline(get(u, entry["page"])[0], s.get("inline"))
             except Exception as e:
                 entry["error"] = f"{u}: {e}"[:200]
                 continue
@@ -236,9 +290,24 @@ def collect_raw():
     failed = read_json(INDEX, {}).get("failed", {})
     tried = read_json(RAW / "index.json", {})
     todo = [(n, sources[n]) for n in failed if n in sources and tried.get(n, {}).get("from") != keyof(sources[n])]
+    RAW.mkdir(exist_ok=True)
+    orig, logos = read_json(ORIG / "index.json", {}), read_json(INDEX, {}).get("logos", {})
+    for n, v in logos.items():   # 해외 서버(Actions)가 원본을 못 받은 기존 로고
+        if n in sources and n not in orig and not v["url"].endswith(".svg"):
+            try:
+                data = inline(get(v["src"], v["page"])[0], sources[n].get("inline"))
+                if b"<html" in data[:2000].lower() or len(data) > 600_000:
+                    raise ValueError("그림이 아님")
+                ORIG.mkdir(parents=True, exist_ok=True)
+                fn = hashlib.sha1(data).hexdigest()[:12] + ".bin"
+                (ORIG / fn).write_bytes(data)
+                orig[n] = {"from": keyof(sources[n]), "file": fn}
+            except Exception as e:
+                orig[n] = {"from": keyof(sources[n]), "file": None}; print("원본 실패", n, str(e)[:80])
+    if orig:
+        (ORIG / "index.json").write_text(json.dumps(orig, ensure_ascii=False, indent=1), encoding="utf-8")
     if not todo:
         return
-    RAW.mkdir(exist_ok=True)
     with ThreadPoolExecutor(6) as pool:
         tried.update(pool.map(raw_one, todo))
     (RAW / "index.json").write_text(json.dumps(tried, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -261,12 +330,14 @@ def main():
     ORIG.mkdir(parents=True, exist_ok=True)
     orig = {n: v for n, v in read_json(ORIG / "index.json", {}).items() if n in sources and v["from"] == keyof(sources[n])}
     def keep_orig(name, raw):
+        if b"<html" in raw[:2000].lower() or b"<!doctype" in raw[:200].lower():
+            return   # 그림 대신 오류 페이지가 온 경우
         fn = hashlib.sha1(raw).hexdigest()[:12] + ".bin"
         (ORIG / fn).write_bytes(raw)
         orig[name] = {"from": keyof(sources[name]), "file": fn}
     def refetch(name):   # 예전에 받은 로고의 원본만 다시 받아 둔다
         try:
-            return name, get(index["logos"][name]["src"], index["logos"][name]["page"])[0]
+            return name, inline(get(index["logos"][name]["src"], index["logos"][name]["page"])[0], sources[name].get("inline"))
         except Exception as e:
             print("원본 실패", name, str(e)[:100])
             return name, None
@@ -285,7 +356,19 @@ def main():
                 keep_orig(name, raw)
             fn = hashlib.sha1(data).hexdigest()[:12] + "." + ext
             (OUT / fn).write_bytes(data)
-            index["logos"][name] = {"url": f"logos/{fn}", "src": src, "page": page, "from": keyof(sources[name])}
+            index["logos"][name] = {"url": f"logos/{fn}", "src": src, "page": page, "from": keyof(sources[name]), "algo": ALGO}
+    for name, v in index["logos"].items():
+        if v.get("algo") == ALGO or not (orig.get(name) or {}).get("file") or v["url"].endswith(".svg"):
+            continue
+        s = sources[name]
+        try:
+            ext, data = to_logo((ORIG / orig[name]["file"]).read_bytes(), s.get("holes"), s.get("keep"), s.get("flat", False))
+        except Exception as e:
+            print("다시 만들기 실패", name, str(e)[:100])
+            continue
+        fn = hashlib.sha1(data).hexdigest()[:12] + "." + ext
+        (OUT / fn).write_bytes(data)
+        v.update(url=f"logos/{fn}", algo=ALGO)
     index["failed"] = failed
     used = {v["url"].split("/")[-1] for v in index["logos"].values()}
     for f in OUT.iterdir():

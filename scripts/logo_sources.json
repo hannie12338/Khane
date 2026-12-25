@@ -335,7 +335,8 @@
   "home": "www.icmc.or.kr"
  },
  "강원특별자치도 원주의료원": {
-  "home": "www.kwmc.or.kr"
+  "home": "www.kwmc.or.kr",
+  "flat": true
  },
  "대구의료원": {
   "home": "www.dgmc.or.kr",
@@ -345,7 +346,11 @@
   "home": "www.seoulsnh.or.kr"
  },
  "서울특별시 동부병원": {
-  "home": "www.dbhosp.go.kr"
+  "home": "www.dbhosp.go.kr",
+  "holes": [
+   0.35,
+   1
+  ]
  },
  "서울특별시 북부병원": {
   "home": "http://www.bbhosp.go.kr"
@@ -391,7 +396,8 @@
   "src": "https://www.dumc.or.kr/common/front/kor/images/layout/hd_logo.png"
  },
  "동국대학교 경주병원": {
-  "home": "www.dumc.or.kr/gj"
+  "home": "www.dumc.or.kr/gj",
+  "flat": true
  },
  "부산 온종합병원": {
   "home": "onhospital.org",
@@ -408,7 +414,8 @@
  },
  "천안충무병원": {
   "home": "www.choongmoo.co.kr",
-  "src": "https://i.namu.wiki/i/NS1lT0Fm-rh7ozVrY300vFKeN8da5rQez1GaLKftaZOEzzpDa8uJZTRH_8Gk3rn6lxb-UEHQFRVY6f1LzQ2HAmCZIoRHFoF-RaBlnA1f6WwyFvABeVUVI2E3epXsunUB4_xv3Yh29WwZd_bFNkyU6g.webp"
+  "src": "https://i.namu.wiki/i/NS1lT0Fm-rh7ozVrY300vFKeN8da5rQez1GaLKftaZOEzzpDa8uJZTRH_8Gk3rn6lxb-UEHQFRVY6f1LzQ2HAmCZIoRHFoF-RaBlnA1f6WwyFvABeVUVI2E3epXsunUB4_xv3Yh29WwZd_bFNkyU6g.webp",
+  "holes": false
  },
  "연세대학교 원주세브란스기독병원": {
   "home": "www.ywmc.or.kr",
@@ -500,7 +507,8 @@
  "강원특별자치도 영월의료원": {
   "home": "www.youngwol.org",
   "src": "https://www.youngwol.org/img/common/logo.png",
-  "holes": true
+  "holes": true,
+  "flat": true
  },
  "관세청": {
   "home": "www.customs.go.kr",
@@ -895,7 +903,8 @@
   ]
  },
  "경상남도 마산의료원": {
-  "home": "http://www.mmc.or.kr"
+  "home": "https://www.mmc.or.kr/",
+  "src": "https://www.mmc.or.kr/homepage/img/cmm/splite_logo.png"
  },
  "경상북도 포항의료원": {
   "home": "http://www.pmc.or.kr",
@@ -1033,7 +1042,9 @@
   ]
  },
  "동수원병원": {
-  "home": "http://www.dswhosp.co.kr"
+  "home": "https://www.dswhosp.co.kr/",
+  "src": "https://www.dswhosp.co.kr/",
+  "inline": "(<svg[^>]*viewBox=\"0 0 437 110\".*?</svg>)"
  },
  "거붕백병원": {
   "home": "http://gbh.or.kr/",
@@ -1047,14 +1058,16 @@
   "holes": true
  },
  "익산병원": {
-  "home": "http://www.iksanhp.com/"
+  "home": "http://www.iksanhp.com/",
+  "src": "http://www.iksanhp.com/images/common/logo.png"
  },
  "곽병원": {
   "home": "http://www.kwakh.co.kr/",
   "holes": true
  },
  "포천우리병원": {
-  "home": "http://www.swoori.co.kr/"
+  "home": "http://www.swoori.co.kr/",
+  "holes": false
  },
  "진주고려병원": {
   "home": "http://jinjukoreahospital.co.kr/",
@@ -1071,7 +1084,8 @@
   "holes": true
  },
  "서울 부민병원": {
-  "home": "http://www.bumin.co.kr/seoul"
+  "home": "https://bumin.co.kr/seoul/",
+  "src": "https://bumin.co.kr/common/front/seoul/images/logo/logo_seoul.png"
  },
  "세명종합병원": {
   "home": "http://www.smhospital.kr",
@@ -1250,14 +1264,16 @@
   ]
  },
  "신천연합병원": {
-  "home": "http://www.suh.or.kr"
+  "home": "https://suh.or.kr/",
+  "src": "https://suh.or.kr/images/logo_new.png"
  },
  "광혜병원": {
   "home": "http://www.gwanghyehospital.com",
   "keep": [
    0,
    0.35
-  ]
+  ],
+  "holes": false
  },
  "동래봉생병원": {
   "home": "http://www.drbs.or.kr",
@@ -1329,7 +1345,7 @@
   "home": "https://www.centumhospital.com",
   "keep": [
    0,
-   0.3
+   0.19
   ]
  },
  "아산충무병원": {
@@ -1339,7 +1355,7 @@
   "home": "https://www.w-hospital.co.kr",
   "holes": [
    0,
-   0.72
+   0.7
   ]
  },
  "경산중앙병원": {
@@ -1400,5 +1416,15 @@
  "목포기독병원": {
   "home": "http://www.mch.co.kr",
   "src": "https://is.kdca.go.kr/mokpo_is/mokpo/jsp/download_image.jsp?physical_name=/2019/11/20191108151736350020_1.gif"
+ },
+ "창원파티마병원": {
+  "home": "https://www.fatimahosp.co.kr/",
+  "src": "https://www.fatimahosp.co.kr/css/app.219679ce.css",
+  "inline": "data:image/png;base64,(iVBORw0KGgoAAAANSUhEUgAAARoAAAAoCAYAAAAhdjWoAAAACXBIWXMAAAsT[A-Za-z0-9+/=]+)"
+ },
+ "청주 하나병원": {
+  "home": "http://www.cjhana.co.kr",
+  "src": "https://www.cjhana.co.kr/skin/basic/css/style.css",
+  "inline": "data:image/svg\\+xml,([^\\\"]*?width='489.895' height='139.872'[^\\\"]*)"
  }
 }

@@ -1190,11 +1190,10 @@
         <circle cx="49" cy="15" r="5.5" fill="#f5c542"/>
       </svg>
       <h1>방사선사 채용 트래커</h1>
-      <span class="brand-sub" id="topMeta">전국 병원 채용 모니터링</span>
+      <span class="brand-sub">전국 병원 채용 모니터링</span>
     </div>
     <div class="head-actions">
       <button type="button" class="btn subtle" id="btnSyncModal" title="Mac ↔ 폰 동기화"><span class="dot muted" id="dSync"></span>동기화</button>
-      <button type="button" class="btn subtle" id="btnInstallGuide" title="Mac/모바일 앱으로 설치 안내"><span class="hide-sm">Mac </span>앱 설치</button>
       <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="다크/라이트 모드 전환">테마</button>
       <button type="button" class="btn subtle" id="btnStaticFont" hidden title="글자 크기: 작게·보통·크게" aria-label="글자 크기 바꾸기">가±</button>
       <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
@@ -1735,7 +1734,7 @@
               <div class="pref-label">수집 상태 확인</div>
               <div class="pref-desc">병원별 감시 상태와 수집 오류를 봅니다.</div>
             </div>
-            <button type="button" class="btn subtle" id="tHosp">열기 <span class="badge" id="bHosp">0</span></button>
+            <div class="pref-actions" style="align-items:center"><span id="setLastCheck" style="font-size:12.5px;color:var(--muted);white-space:nowrap">최근 확인 대기</span><button type="button" class="btn subtle" id="tHosp">열기 <span class="badge" id="bHosp">0</span></button></div>
           </div>
         </div>
       </div>
@@ -3665,7 +3664,7 @@ function updateSummaryCards(){
   const updShort = (APP.docs.updated || "").slice(5, 16);
 
   const intelCnt = Object.keys(APP.intel?.hospitals || {}).length;
-  $("topMeta").textContent = updShort ? `최근 확인 ${updShort}` : "전국 병원 채용 모니터링";
+  $("setLastCheck").textContent = updShort ? `최근 확인 ${updShort}` : "최근 확인 대기";
   $("sHealth").textContent = `${ok} / ${active}`;
   const stale = (APP.docs.hospitals || []).filter(isStale);
   $("sHealthSub").textContent = err > 0 ? `오류 ${err}곳` : stale.length ? `${stale.length}곳은 ${shortDay(stale[0].last_ok)} 기준` : `인텔 ${intelCnt}곳`;
@@ -4379,58 +4378,6 @@ let SIM_ROI_CACHE = {};
 let SIM_DEBOUNCE = null;
 let SIM_RAF = 0;
 let SIM_ANIM_STATE = null;
-let DEFERRED_INSTALL_PROMPT = null;
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  DEFERRED_INSTALL_PROMPT = e;
-});
-
-function openInstallGuide(){
-  $("sheetTitle").textContent = "Mac · 모바일 앱으로 설치하기";
-  $("sheetLogo").hidden = true;
-  $("sheetSub").innerHTML = `<span class="tier-micro t3">PWA Standalone</span><span style="font-size:12px;color:var(--faint)">브라우저 없이 독립 앱 창으로 실행</span>`;
-  const hasNativePrompt = !!DEFERRED_INSTALL_PROMPT;
-  $("sheetBody").innerHTML = `
-    <div class="sheet-sum">홈 화면이나 Mac Dock에 추가하면 주소창 없는 <strong>독립 앱(Standalone)</strong> 형태로 빠르게 실행하고 오프라인에서도 최근 데이터를 볼 수 있습니다.</div>
-    <div class="sheet-sec">
-      <h3 class="sheet-sec-title">1. Mac Safari (macOS Sonoma 이상 권장)</h3>
-      <div class="sheet-item">
-        1) Safari에서 이 페이지를 연 상태로 상단 메뉴바의 <strong>파일(File)</strong> 클릭<br>
-        2) <strong>Dock에 추가… (Add to Dock…)</strong> 선택<br>
-        3) 앱 이름(방사선사 채용 트래커) 확인 후 <strong>추가</strong> 클릭 → Dock에서 바로 실행
-      </div>
-    </div>
-    <div class="sheet-sec">
-      <h3 class="sheet-sec-title">2. Mac Chrome · Edge</h3>
-      <div class="sheet-item">
-        1) 주소창 오른쪽 끝의 <strong>앱 설치 아이콘</strong> 클릭 (또는 우측 상단 <strong>⋮</strong> 메뉴 → <strong>저장 및 공유</strong> → <strong>페이지를 앱으로 설치…</strong>)<br>
-        2) <strong>설치</strong> 클릭 → Applications / Launchpad 및 Dock에 앱 등록
-      </div>
-    </div>
-    <div class="sheet-sec">
-      <h3 class="sheet-sec-title">3. iPhone · iPad (Safari)</h3>
-      <div class="sheet-item">
-        하단 <strong>공유 버튼(□↑)</strong> → <strong>홈 화면에 추가</strong> → 우측 상단 <strong>추가</strong>
-      </div>
-    </div>`;
-  $("sheetFootNote").textContent = "Network-First 서비스워커 적용 · 온라인 시 항상 최신 공고·병원 정보 자동 로드";
-  $("sheetFootActs").innerHTML = hasNativePrompt
-    ? `<button type="button" class="btn sm primary" id="btnPwaInstallNow">바로 앱 설치</button>`
-    : `<button type="button" class="btn sm" id="btnCloseInstallGuide">닫기</button>`;
-  const btnInst = $("btnPwaInstallNow");
-  if (btnInst) btnInst.addEventListener("click", async () => {
-    if (!DEFERRED_INSTALL_PROMPT) return;
-    DEFERRED_INSTALL_PROMPT.prompt();
-    await DEFERRED_INSTALL_PROMPT.userChoice;
-    DEFERRED_INSTALL_PROMPT = null;
-    $("intelModal").hidden = true;
-  });
-  const btnCls = $("btnCloseInstallGuide");
-  if (btnCls) btnCls.addEventListener("click", () => { $("intelModal").hidden = true; });
-  $("intelModal").hidden = false;
-}
-
 function validateAndReadSimForm(){
   const gpaRaw = ($("simGpa").value ?? "").trim();
   const toeicRaw = ($("simToeic").value ?? "").trim();
@@ -5490,7 +5437,6 @@ function openSyncModal(){
 }
 
 $("btnSyncModal").addEventListener("click", openSyncModal);
-$("btnInstallGuide").addEventListener("click", openInstallGuide);
 $("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(); });
 $("simFocusSel").addEventListener("change", () => focusSimHospital($("simFocusSel").value));
 $("simExpTier").addEventListener("change", () => {
@@ -5537,8 +5483,6 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
     LOCAL_MODE = h.ok;
   } catch (e) { LOCAL_MODE = false; }
 
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (isIOS && $("btnInstallGuide")) $("btnInstallGuide").hidden = true;
   if (!LOCAL_MODE){
     document.querySelectorAll(".local-only").forEach(el => el.hidden = true);
     $("kpiStrip").classList.add("static-mode");
