@@ -2038,6 +2038,22 @@
           "match": []
         }
       ]
+    },
+    {
+      "id": "fhna",
+      "adapter": "generic_html",
+      "list_url": "https://recruit.incruit.com/fhna/job/",
+      "site_url": "https://recruit.incruit.com/fhna/job/",
+      "default_hospital": "국립소방병원",
+      "hospitals": [
+        {
+          "name": "국립소방병원",
+          "tier": "공공·의료원",
+          "region": "충북",
+          "place": "충북 음성군",
+          "match": []
+        }
+      ]
     }
   ]
 }

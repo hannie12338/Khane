@@ -154,25 +154,25 @@ def collect_logos():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def discover_careers():
-    """채용 게시판 찾기. 대상 목록(scripts/career_targets.json)이 바뀌었을 때 한 번만 돈다."""
+def run_once(script, source, result, label):
+    """한 번만 하는 작업. 입력 파일(source)이 결과 파일(result)보다 새로울 때만 돈다."""
     git("fetch", "-q", "origin", "main")
     rev = lambda p: git("log", "-1", "--format=%ct", "origin/main", "--", p).stdout.strip() or "0"
-    if int(rev("scripts/career_targets.json")) <= int(rev("scripts/career_found.json")):
+    if int(rev(source)) <= int(rev(result)):
         return
     tmp = Path(tempfile.mkdtemp(prefix="rad-find-"))
     work = tmp / "repo"
     try:
         git("worktree", "add", "-q", "--detach", str(work), "origin/main")
-        subprocess.run([sys.executable, "scripts/discover_careers.py"], cwd=work, check=True, timeout=900)
-        git("add", "scripts/career_found.json", cwd=work)
+        subprocess.run([sys.executable, script], cwd=work, check=True, timeout=900)
+        git("add", result, cwd=work)
         git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
-            "commit", "-q", "-m", "chore: 병원 채용 게시판 찾기", cwd=work)
+            "commit", "-q", "-m", f"chore: {label}", cwd=work)
         git("fetch", "-q", "origin", "main", cwd=work)
         git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
             "rebase", "-q", "origin/main", cwd=work)  # 새 파일 하나뿐이라 겹치지 않는다
         git("push", "-q", "origin", "HEAD:main", cwd=work)
-        log("채용 게시판 찾기 결과 올림")
+        log(f"{label} 결과 올림")
     finally:
         git("worktree", "remove", "--force", str(work), check=False)
         shutil.rmtree(tmp, ignore_errors=True)
@@ -214,10 +214,14 @@ def main():
         collect_logos()
     except Exception as e:  # 로고는 부가 작업. 실패해도 수집에는 영향이 없어야 한다
         log(f"로고 받기 실패: {e}")
-    try:
-        discover_careers()
-    except Exception as e:  # 마찬가지로 부가 작업
-        log(f"채용 게시판 찾기 실패: {e}")
+    for script, source, result, label in (
+        ("scripts/discover_careers.py", "scripts/career_targets.json", "scripts/career_found.json", "병원 채용 게시판 찾기"),
+        ("scripts/test_portals.py", "scripts/portal_candidates.json", "scripts/portal_test.json", "채용 게시판 수집 시험"),
+    ):
+        try:
+            run_once(script, source, result, label)
+        except Exception as e:  # 마찬가지로 부가 작업
+            log(f"{label} 실패: {e}")
     update_app_folder()
 
 
