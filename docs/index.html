@@ -170,6 +170,33 @@
   }
   .head-actions{display:flex;align-items:center;gap:8px;flex:none}
 
+  .ap-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+  .ap-top select{width:auto}
+  .ap-code{font-size:12px;color:var(--faint);margin-right:auto}
+  .ap-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+  .ap-stats div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:12px;color:var(--muted)}
+  .ap-stats b{display:block;font-size:20px;color:var(--ink)}
+  .ap-form,.ap-io,.ap-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-bottom:8px}
+  .ap-form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .ap-form[hidden]{display:none}
+  .ap-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}
+  .ap-form .input,.ap-io .input{width:100%;min-height:33px}
+  .ap-form .wide{grid-column:1/-1}
+  .ap-acts{display:flex;gap:8px;margin-top:4px}
+  .ap-io p,.ap-note{font-size:12px;color:var(--faint);margin:0 0 8px}
+  .ap-note{margin-top:14px}
+  .ap-item{cursor:pointer}
+  .ap-item:hover{background:var(--row-hover)}
+  .ap-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .ap-sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .ap-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ap-step{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--faint)}
+  .ap-step.ok{color:#15803d;border-color:#15803d}
+  .ap-step.no{color:var(--warn);border-color:var(--warn-line)}
+  .ap-step.wait{color:var(--ink);border-color:var(--ink-2)}
+  .ap-memo{font-size:12px;color:var(--muted);margin-top:8px;white-space:pre-wrap}
+  @media (max-width:700px){ .ap-stats{grid-template-columns:repeat(3,1fr)} .ap-form{grid-template-columns:repeat(2,1fr)} .ap-form .input{font-size:16px} }
+
   /* Tactile Buttons */
   .btn{
     height:33px;padding:0 13px;border-radius:var(--r-md);
@@ -1177,6 +1204,7 @@
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tJobs" aria-selected="true"><span class="tab-full">채용 공고</span><span class="tab-short">공고</span> <span class="badge" id="bJobs">0</span></button>
+      <button type="button" role="tab" id="tApps" aria-selected="false"><span class="tab-full">지원 현황</span><span class="tab-short">지원</span> <span class="badge" id="bApps">0</span></button>
       <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 정보</span><span class="tab-short">병원정보</span> <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSim" aria-selected="false"><span class="tab-full">서류 통과 추정</span><span class="tab-short">추정</span> <span class="badge" id="bSim">0</span></button>
       <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt">0</span></button>
@@ -1189,6 +1217,35 @@
 
 <main class="wrap">
   <!-- TAB 1: JOBS -->
+  <section id="pApps" hidden>
+    <div class="ap-top">
+      <select class="input" id="apTerm" aria-label="시기"></select>
+      <span class="ap-code" id="apCode"></span>
+      <button type="button" class="btn sm primary" id="apAdd">+ 지원 추가</button>
+      <button type="button" class="btn sm" id="apIoBtn">가져오기·내보내기</button>
+    </div>
+    <div class="ap-stats" id="apStats"></div>
+    <form class="ap-form" id="apForm" hidden>
+      <label>기업명<input class="input" id="apOrg" type="text" required list="apOrgs"></label><datalist id="apOrgs"></datalist>
+      <label>시기<input class="input" id="apTermIn" type="text" placeholder="2026 하반기"></label>
+      <label>기업 규모<select class="input" id="apSize"><option value="">선택</option><option>상급종합병원</option><option>대학병원</option><option>종합병원</option><option>병원·전문병원</option><option>의원·검진센터</option><option>공공의료기관</option><option>의료기기·기업</option><option>연구·유관기관</option></select></label>
+      <label>직무<input class="input" id="apRole" type="text" list="apRoles"></label><datalist id="apRoles"><option value="방사선사(통합/영상의학)"><option value="방사선사(핵의학)"><option value="방사선사(방사선종양)"><option value="방사선사(초음파)"><option value="방사선사(건강검진)"><option value="보건직·공무직"><option value="의료기기·기업"><option value="연구·안전관리"></datalist>
+      <label>고용형태<select class="input" id="apType"><option value="">선택</option><option>정규직</option><option>계약직</option><option>인턴</option><option>채용연계형 인턴</option><option>채용전환형 인턴</option><option>체험형 인턴</option><option>휴직대체</option></select></label>
+      <label>필기 유형<select class="input" id="apExam"><option value="">선택</option><option>인적성</option><option>NCS</option><option>전공필기</option><option>논술</option><option>AI역량검사</option><option>인성</option><option>직무적성</option><option>없음</option></select></label>
+      <label>서류<select class="input" id="apS0"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label><label>필기<select class="input" id="apS1"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label>1차 면접<select class="input" id="apS2"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label>최종 면접<select class="input" id="apS3"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label>
+      <label>지원일<input class="input" id="apApplied" type="date" ></label><label>마감일<input class="input" id="apDue" type="date" ></label>
+      <label class="wide">비고<textarea class="input" id="apMemo" rows="3"></textarea></label>
+      <div class="wide ap-acts"><button type="submit" class="btn sm primary">저장</button><button type="button" class="btn sm" id="apCancel">취소</button><button type="button" class="btn sm danger-ghost" id="apDel">삭제</button></div>
+    </form>
+    <div class="ap-io" id="apIo" hidden>
+      <p>엑셀에서 지원 행을 복사해 붙여넣거나(순번·기업명·규모·직무·고용형태·필기유형·서류·필기·1차·최종·지원일·마감일·…·비고), 내보낸 백업 글을 붙여넣으세요.</p>
+      <textarea class="input" id="apIoText" rows="5" aria-label="가져올 내용"></textarea>
+      <div class="ap-acts"><button type="button" class="btn sm primary" id="apImport">가져오기</button><button type="button" class="btn sm" id="apExport">백업 복사</button></div>
+    </div>
+    <div id="apList"></div>
+    <p class="ap-note">지원 기록은 공개 사이트에 올라가지 않습니다. 이 기기와 내 페어링 코드(비공개 Gist)에만 저장되며, 코드가 다르면 서로 볼 수 없습니다.</p>
+  </section>
+
   <section id="pJobs">
     <div class="strip" id="kpiStrip">
       <div class="strip-cell primary">
@@ -2369,7 +2426,7 @@ function setStatusBox(id, msg, kind=""){
 }
 
 function setTab(name){
-  const map = {jobs:["tJobs","pJobs"], alt:["tAlt","pAlt"], prep:["tPrep","pPrep"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], sim:["tSim","pSim"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  const map = {jobs:["tJobs","pJobs"], apps:["tApps","pApps"], alt:["tAlt","pAlt"], prep:["tPrep","pPrep"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], sim:["tSim","pSim"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
   Object.entries(map).forEach(([k,[t,p]]) => {
     if (!$(t) || !$(p)) return;
     $(t).setAttribute("aria-selected", String(k===name));
@@ -3453,6 +3510,7 @@ function renderJobs(){
       const cur = getBookmark(id);
       OPEN_DRAWER_ID = null;
       await saveBookmark(id, { starred: cur.starred || !!stage, stage, memo });
+      apFromJob(id, stage);
       toast("지원 상태와 메모를 저장했습니다.", "ok");
     }));
     container.querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
@@ -5147,6 +5205,7 @@ function buildSyncPayload(){
     sim_ts: meta.sim_ts || 0,
     job_tiers: [...JOB_TIERS],
     tiers_ts: meta.tiers_ts || 0,
+    apps: loadApps(),
   };
 }
 async function syncPushNow(silent=true){
@@ -5190,6 +5249,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
   SYNC_LAST_PULL_MS = Date.now();
   let needPush = false;
   let uiChanged = false;
+  let rawContent = "";
   try {
     const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`, {
       cache: "no-store",
@@ -5200,7 +5260,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const g = await res.json();
-    const rawContent = g?.files?.[SYNC_GIST_FILE]?.content;
+    rawContent = g?.files?.[SYNC_GIST_FILE]?.content;
     if (!rawContent){
       needPush = true;
     } else {
@@ -5275,9 +5335,15 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
       saveSyncMeta(meta);
     }
 
+    apAdopt();
+    let remoteApps = {};
+    try { remoteApps = JSON.parse(rawContent || "{}").apps || {}; } catch (e) {}
+    if (apMerge(remoteApps)) needPush = true;
+
     try { await syncIntel(cfg, g); } catch (e) { console.warn("병원 후기 동기화 실패", e); }
     cfg.last_sync = Date.now();
     saveSyncConfig(cfg);
+    renderApps();
     if (uiChanged){
       updateSummaryCards();
       drawDeptChips();
@@ -5317,6 +5383,7 @@ async function createSecretGistAndConnect(token){
     const data = await res.json();
     if (!data?.id) throw new Error("No gist id");
     saveSyncConfig({ token: tok, gist_id: data.id, last_sync: Date.now() });
+    apAdopt(); renderApps(); scheduleSyncPush();
     toast("비공개 Gist 생성 및 연결 완료! 페어링 코드를 폰에 입력하세요.", "ok");
     openSyncModal();
   } catch (e) {
@@ -5398,6 +5465,7 @@ function openSyncModal(){
     });
     $("btnDisconnectSync").addEventListener("click", () => {
       saveSyncConfig(null);
+      renderApps();
       if (!LOCAL_MODE && PRIV_INTEL){ setPrivIntel(null); location.reload(); return; }
       toast("이 기기의 동기화 연결을 해제했습니다.", "ok");
       openSyncModal();
@@ -5467,6 +5535,143 @@ document.querySelectorAll("#simKpiGrid [data-sband]").forEach(btn => btn.addEven
   document.querySelectorAll("#simKpiGrid [data-sband]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.sband === SIM_BAND)));
   renderSimResults();
 }));
+
+// ===== 지원 현황: 페어링 코드별로 따로 저장 =====
+const AP_STAGES = ["서류","필기","1차 면접","최종 면접"];
+const AP_FIELDS = ["apOrg","apTermIn","apSize","apRole","apType","apExam","apApplied","apDue","apMemo"];
+const AP_KEYS = ["org","term","size","role","type","exam","applied","due","memo"];
+let AP_EDIT = null, AP_TERM = "";
+function apKey(){ const c = loadSyncConfig(); return c ? "radApps:" + c.gist_id : "radApps"; }
+function apRead(k){ try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
+function loadApps(){ return apRead(apKey()); }
+// 코드 연결 전에 이 기기에 적은 기록은, 연결에 성공한 첫 코드로 옮긴다
+function apAdopt(){
+  const k = apKey();
+  if (k === "radApps" || !localStorage.getItem("radApps")) return;
+  try { localStorage.setItem(k, JSON.stringify({ ...apRead("radApps"), ...apRead(k) })); localStorage.removeItem("radApps"); } catch (e) {}
+}
+function storeApps(all){ try { localStorage.setItem(apKey(), JSON.stringify(all)); } catch (e) { toast("저장 공간에 쓰지 못했습니다.", "err"); } }
+function apPut(id, rec){ const all = loadApps(); all[id] = { ...rec, ts: Date.now() }; storeApps(all); scheduleSyncPush(); renderApps(); }
+function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
+function apTermOf(d){ d = d || apToday(); return d.slice(0,4) + (Number(d.slice(5,7)) <= 6 ? " 상반기" : " 하반기"); }
+function apProgress(r){
+  const s = r.s || [];
+  if (s[0] === "미응시") return "미응시";
+  if (s[0] === "불합격") return "서류 탈락";
+  if (s[0] !== "합격") return "서류 결과 대기";
+  let last = "서류";
+  for (let i = 1; i < 4; i++){
+    const v = s[i] || "", n = AP_STAGES[i];
+    if (v === "없음") continue;
+    if (v === "불합격") return n + " 탈락";
+    if (v === "대기") return n + " 대기";
+    if (v === "미응시") return n + " 미응시";
+    if (v !== "합격") return last + " 합격";
+    last = n;
+  }
+  return last === "최종 면접" ? "최종 합격" : last + " 합격";
+}
+function renderApps(){
+  if (!$("apList")) return;
+  const all = Object.entries(loadApps()).filter(([, r]) => r && !r.del);
+  $("bApps").textContent = all.length;
+  const terms = [...new Set(all.map(([, r]) => r.term).filter(Boolean))].sort().reverse();
+  if (AP_TERM && !terms.includes(AP_TERM)) AP_TERM = "";
+  $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
+  const rows = all.filter(([, r]) => !AP_TERM || r.term === AP_TERM).sort((a, b) => String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
+  const c = loadSyncConfig();
+  $("apCode").textContent = c ? `내 코드 ${c.gist_id.slice(0,6)} 에 저장` : "이 기기에만 저장 (위 '동기화'에서 내 코드 연결)";
+  const cnt = (i, v) => rows.filter(([, r]) => (r.s || [])[i] === v).length;
+  const rate = i => { const p = cnt(i,"합격"), t = p + cnt(i,"불합격"); return t ? `${Math.round(p / t * 100)}%` : "-"; };
+  $("apStats").innerHTML = `<div><b>${rows.length}</b>지원</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
+  $("apOrgs").innerHTML = Object.keys(APP.intel?.hospitals || {}).map(n => `<option value="${esc(n)}">`).join("");
+  const cls = v => v === "합격" ? "ok" : v === "불합격" ? "no" : v === "대기" ? "wait" : "";
+  $("apList").innerHTML = rows.map(([id, r]) => {
+    const days = r.applied ? Math.round((Date.parse(apToday()) - Date.parse(r.applied)) / 86400000) : null;
+    return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span>${esc(apProgress(r))}</span></div>
+      <div class="ap-sub">${[r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "필기 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="ap-steps">${AP_STAGES.map((n, i) => `<span class="ap-step ${cls((r.s||[])[i])}">${n} ${esc((r.s||[])[i] || "-")}</span>`).join("")}</div>
+      ${r.memo ? `<div class="ap-memo">${esc(r.memo)}</div>` : ""}</div>`;
+  }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원완료"로 저장하면 여기에 생깁니다.</div>`;
+  $("apList").querySelectorAll("[data-ap]").forEach(el => {
+    el.addEventListener("click", () => apOpen(el.dataset.ap));
+    el.addEventListener("keydown", e => { if (e.key === "Enter") apOpen(el.dataset.ap); });
+  });
+}
+function apOpen(id){
+  AP_EDIT = id || null;
+  const r = id ? loadApps()[id] : { term: AP_TERM || apTermOf(), applied: apToday(), s: [] };
+  AP_FIELDS.forEach((f, i) => { const el = $(f), v = r[AP_KEYS[i]] || ""; if (el.tagName === "SELECT" && v && ![...el.options].some(o => o.value === v)) el.add(new Option(v, v)); el.value = v; });
+  [0,1,2,3].forEach(i => { $("apS" + i).value = (r.s || [])[i] || ""; });
+  $("apDel").hidden = !id;
+  $("apForm").hidden = false;
+  $("apForm").scrollIntoView({ block: "nearest" });
+}
+function apImportText(text){
+  const all = loadApps(); let n = 0;
+  const add = (r, id) => {
+    if (!r.org) return;
+    r.term = r.term || apTermOf(r.applied);
+    id = id || "i:" + [r.term, r.org, r.role || "", r.applied || ""].join("|");
+    if (all[id] && !all[id].del && Number(all[id].ts || 0) >= Number(r.ts || Infinity)) return;
+    all[id] = { ...r, ts: r.ts || Date.now() }; n++;
+  };
+  const t = text.trim();
+  if (t.startsWith("{") || t.startsWith("[")){
+    let j; try { j = JSON.parse(t); } catch (e) { return -1; }
+    if (Array.isArray(j)) j.forEach(r => add(r)); else Object.entries(j).forEach(([id, r]) => { if (r && !r.del) add(r, id); });
+  } else {
+    const date = v => { const m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(v || ""); return m ? `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}` : ""; };
+    t.split(/\n/).forEach(line => {
+      const c = line.split("\t").map(x => x.trim());
+      if (/^\d+$/.test(c[0])) c.shift();
+      if (c.length < 2 || c[0] === "기업명") return;
+      add({ org:c[0], size:c[1]||"", role:c[2]||"", type:c[3]||"", exam:c[4]||"", s:[c[5]||"",c[6]||"",c[7]||"",c[8]||""], applied:date(c[9]), due:date(c[10]), memo: c.length > 11 ? c[c.length-1] : "" });
+    });
+  }
+  if (n){ storeApps(all); scheduleSyncPush(); renderApps(); }
+  return n;
+}
+function apFromJob(jobId, stage){
+  if (!["지원완료","서류합격","면접"].includes(stage)) return;
+  const j = (APP.docs.jobs || []).find(x => x.id === jobId); if (!j || loadApps()["j:" + jobId]) return;
+  const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
+  apPut("j:" + jobId, { org: j.org, size, role: j.field || "", type: (ELIG[jobId]?.emp) || "", exam: "", s: [stage === "지원완료" ? "대기" : "합격", "", "", ""], applied: apToday(), due: j.deadline && j.deadline < "2090" ? j.deadline : "", term: apTermOf(), memo: "" });
+  toast("지원 현황에도 추가했습니다.", "ok");
+}
+function apMerge(remote){
+  const all = loadApps(); let changed = false, newer = false;
+  Object.entries(remote || {}).forEach(([id, r]) => { if (r && Number(r.ts || 0) > Number(all[id]?.ts || 0)){ all[id] = r; changed = true; } });
+  Object.entries(all).forEach(([id, r]) => { if (Number(r.ts || 0) > Number(remote?.[id]?.ts || 0)) newer = true; });
+  if (changed){ storeApps(all); renderApps(); }
+  return newer;
+}
+$("tApps").addEventListener("click", () => { setTab("apps"); renderApps(); });
+$("apTerm").addEventListener("change", () => { AP_TERM = $("apTerm").value; renderApps(); });
+$("apAdd").addEventListener("click", () => apOpen(null));
+$("apCancel").addEventListener("click", () => { $("apForm").hidden = true; });
+$("apForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const r = {}; AP_FIELDS.forEach((f, i) => { r[AP_KEYS[i]] = $(f).value.trim(); });
+  if (!r.org) return;
+  r.term = r.term || apTermOf(r.applied);
+  r.s = [0,1,2,3].map(i => $("apS" + i).value);
+  $("apForm").hidden = true;
+  apPut(AP_EDIT || "a:" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), r);
+});
+$("apDel").addEventListener("click", () => { if (AP_EDIT && confirm("이 지원 기록을 삭제할까요?")){ $("apForm").hidden = true; apPut(AP_EDIT, { del: true }); } });
+$("apIoBtn").addEventListener("click", () => { $("apIo").hidden = !$("apIo").hidden; });
+$("apImport").addEventListener("click", () => {
+  const n = apImportText($("apIoText").value);
+  if (n > 0){ $("apIoText").value = ""; $("apIo").hidden = true; }
+  toast(n > 0 ? `${n}건을 가져왔습니다.` : "가져올 새 기록이 없습니다. 형식을 확인하세요.", n > 0 ? "ok" : "err");
+});
+$("apExport").addEventListener("click", async () => {
+  const txt = JSON.stringify(loadApps());
+  $("apIoText").value = txt;
+  try { await navigator.clipboard.writeText(txt); toast("백업 글을 복사했습니다.", "ok"); } catch (e) { $("apIoText").select(); }
+});
+renderApps();
 
 // Boot: detect Local Control-Center mode vs Static GitHub Pages mode
 // 주소 끝에 ?perf 를 붙이면 화면 그리는 데 걸린 시간을 알림으로 보여준다 (평소엔 꺼짐)
