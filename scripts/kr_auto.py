@@ -154,6 +154,30 @@ def collect_logos():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def discover_careers():
+    """채용 게시판 찾기. 대상 목록(scripts/career_targets.json)이 바뀌었을 때 한 번만 돈다."""
+    git("fetch", "-q", "origin", "main")
+    rev = lambda p: git("log", "-1", "--format=%ct", "origin/main", "--", p).stdout.strip() or "0"
+    if int(rev("scripts/career_targets.json")) <= int(rev("scripts/career_found.json")):
+        return
+    tmp = Path(tempfile.mkdtemp(prefix="rad-find-"))
+    work = tmp / "repo"
+    try:
+        git("worktree", "add", "-q", "--detach", str(work), "origin/main")
+        subprocess.run([sys.executable, "scripts/discover_careers.py"], cwd=work, check=True, timeout=900)
+        git("add", "scripts/career_found.json", cwd=work)
+        git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
+            "commit", "-q", "-m", "chore: 병원 채용 게시판 찾기", cwd=work)
+        git("fetch", "-q", "origin", "main", cwd=work)
+        git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
+            "rebase", "-q", "origin/main", cwd=work)  # 새 파일 하나뿐이라 겹치지 않는다
+        git("push", "-q", "origin", "HEAD:main", cwd=work)
+        log("채용 게시판 찾기 결과 올림")
+    finally:
+        git("worktree", "remove", "--force", str(work), check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def update_app_folder():
     """맥 앱이 최신 목록을 보여 주도록 작업 폴더를 앞으로만 당긴다. 내가 고친 파일과 겹치면 건드리지 않는다."""
     git("fetch", "-q", "origin", "main")
@@ -190,6 +214,10 @@ def main():
         collect_logos()
     except Exception as e:  # 로고는 부가 작업. 실패해도 수집에는 영향이 없어야 한다
         log(f"로고 받기 실패: {e}")
+    try:
+        discover_careers()
+    except Exception as e:  # 마찬가지로 부가 작업
+        log(f"채용 게시판 찾기 실패: {e}")
     update_app_folder()
 
 
