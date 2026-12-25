@@ -3483,6 +3483,7 @@ function openAltDetail(trackId){
   if (!t) return;
   const riCls = t.ri_status === "none" ? "none" : t.ri_status === "optional" ? "opt" : "req";
   $("sheetTitle").textContent = t.name;
+  $("sheetLogo").hidden = true;
   $("sheetSub").innerHTML =
     `<span class="ri-pill ${riCls}">${esc(t.ri_label)}</span>` +
     `<span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>` +
@@ -3996,6 +3997,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
 
 function openInstallGuide(){
   $("sheetTitle").textContent = "Mac · 모바일 앱으로 설치하기";
+  $("sheetLogo").hidden = true;
   $("sheetSub").innerHTML = `<span class="tier-micro t3">PWA Standalone</span><span style="font-size:12px;color:var(--faint)">브라우저 없이 독립 앱 창으로 실행</span>`;
   const hasNativePrompt = !!DEFERRED_INSTALL_PROMPT;
   $("sheetBody").innerHTML = `
@@ -4923,6 +4925,7 @@ async function createSecretGistAndConnect(token){
 function openSyncModal(){
   const cfg = loadSyncConfig();
   $("sheetTitle").textContent = "Mac ↔ 폰 동기화 (비공개 Gist)";
+  $("sheetLogo").hidden = true;
   $("sheetSub").innerHTML = cfg
     ? `<span class="tier-micro t2">연결됨</span><span style="font-size:12px;color:var(--faint)">관심 공고(★)·지원 단계·메모·내 스펙·고정 필터 자동 동기화</span>`
     : `<span class="tier-micro t3">미연결</span><span style="font-size:12px;color:var(--faint)">비공개 GitHub Gist에 개인 데이터만 안전하게 동기화</span>`;
