@@ -1,0 +1,330 @@
+{
+ "성균관대학교 삼성창원병원": {
+  "from": "smc.skku.edu",
+  "page": "https://smc.skku.edu/smc/main/main.do?mId=1",
+  "files": [
+   {
+    "url": "https://smc.skku.edu/smc/img/common/logo01.png",
+    "file": "657f43f16e1f.bin"
+   },
+   {
+    "url": "https://smc.skku.edu/smc/img/common/logo02.png",
+    "file": "6dff145de186.bin"
+   },
+   {
+    "url": "https://smc.skku.edu/smc/img/common/logo01.png",
+    "file": "657f43f16e1f.bin"
+   }
+  ]
+ },
+ "강릉아산병원": {
+  "from": "www.gnah.co.kr",
+  "page": "https://www.gnah.co.kr/kor/Main.do",
+  "files": [
+   {
+    "url": "https://www.gnah.co.kr/attach/IMAGE/TopDesignMgr/LogoImgUpload/2020/8/kUi2WpIG8c7jcOn9.PNG",
+    "file": "dfa54dd62f87.bin"
+   }
+  ]
+ },
+ "울산대학교병원": {
+  "from": "www.uuh.ulsan.kr",
+  "page": "https://www.uuh.ulsan.kr/intro/",
+  "files": [
+   {
+    "url": "https://www.uuh.ulsan.kr/intro/_Img/cLogo.png",
+    "file": "da276940d00f.bin"
+   },
+   {
+    "url": "https://www.uuh.ulsan.kr/intro/_Img/mLogo.png",
+    "file": "59c7cfde823b.bin"
+   }
+  ]
+ },
+ "보령아산병원": {
+  "from": "www.brah.co.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "정읍아산병원": {
+  "from": "www.jeah.co.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "서울대학교병원": {
+  "from": "www.snuh.org",
+  "page": "https://www.snuh.org/intro.do",
+  "files": [
+   {
+    "url": "https://www.snuh.org/asset/img/intro/intro_logoEn.png",
+    "file": "783afd19e0f5.bin"
+   }
+  ]
+ },
+ "서울특별시 보라매병원": {
+  "from": "www.brmh.org",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "영남대학교병원": {
+  "from": "yumc.ac.kr",
+  "page": "https://yumc.ac.kr",
+  "files": [
+   {
+    "url": "https://yumc.ac.kr/images/2019/common/yumc_logo.gif",
+    "file": "66a093521983.bin"
+   }
+  ]
+ },
+ "영남대학교 영천병원": {
+  "from": "yumc.ac.kr",
+  "page": "https://yumc.ac.kr",
+  "files": [
+   {
+    "url": "https://yumc.ac.kr/images/2019/common/yumc_logo.gif",
+    "file": "66a093521983.bin"
+   }
+  ]
+ },
+ "전남대학교병원": {
+  "from": "www.cnuh.com",
+  "page": "https://www.cnuh.com/cnuh/intro.do",
+  "files": [
+   {
+    "url": "https://www.cnuh.com/resources/user/cnuh/images/intro/logo.jpg",
+    "file": "0434ff034ec0.bin"
+   },
+   {
+    "url": "https://www.cnuh.com/resources/user/cnuh/images/intro/txt_intro.gif",
+    "file": "f3089f73449d.bin"
+   }
+  ]
+ },
+ "화순전남대학교병원": {
+  "from": "www.cnuhh.com",
+  "page": "https://www.cnuhh.com/cnuhh/index.do",
+  "files": [
+   {
+    "url": "https://www.cnuhh.com/resources/user/cnuhh/images/common/logo.jpg",
+    "file": "377bc956b43c.bin"
+   }
+  ]
+ },
+ "경북대학교치과병원": {
+  "from": "knudh.kr",
+  "page": "https://knudh.kr",
+  "files": [
+   {
+    "url": "https://knudh.kr/nanum/site/builder/skin/knudh/img/intro/logo4.png",
+    "file": "94c8b45b9b7e.bin"
+   },
+   {
+    "url": "https://knudh.kr/nanum/site/builder/skin/knudh/img/intro/logo1.png",
+    "file": "c197e18ae919.bin"
+   },
+   {
+    "url": "https://knudh.kr/nanum/site/builder/skin/knudh/img/intro/logo2.png",
+    "file": "465ce2c0e874.bin"
+   }
+  ]
+ },
+ "중앙대학교광명병원": {
+  "from": "gm.cauhs.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "동아대학교병원": {
+  "from": "www.damc.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "경희대학교병원": {
+  "from": "www.khmc.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "강동경희대학교병원": {
+  "from": "www.khnmc.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "단국대학교병원": {
+  "from": "https://www.dkuh.co.kr/html_2016/images/common/logo.png",
+  "page": "https://www.dkuh.co.kr",
+  "files": [
+   {
+    "url": "https://www.dkuh.co.kr/html_2016/images/common/logo.png",
+    "file": "1aa78c28e438.bin"
+   }
+  ]
+ },
+ "서울특별시 서울의료원": {
+  "from": "www.seoulmc.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "대구의료원": {
+  "from": "www.dgmc.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "서울특별시 북부병원": {
+  "from": "www.sbhosp.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "국립소방병원": {
+  "from": "www.nfhh.go.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "근로복지공단 대전병원": {
+  "from": "www.comwel.or.kr",
+  "page": "https://www.comwel.or.kr/comwel/landing.jsp",
+  "files": []
+ },
+ "근로복지공단 산재병원": {
+  "from": "www.comwel.or.kr",
+  "page": "https://www.comwel.or.kr/comwel/landing.jsp",
+  "files": []
+ },
+ "청주의료원": {
+  "from": "https://www.cjmc.or.kr/new/img/logo.png",
+  "page": "https://www.cjmc.or.kr",
+  "files": [
+   {
+    "url": "https://www.cjmc.or.kr/new/img/logo.png",
+    "file": "f111ab85bb66.bin"
+   }
+  ]
+ },
+ "포항세명기독병원": {
+  "from": "www.phgidok.com",
+  "page": "https://www.phgidok.com/main",
+  "files": [
+   {
+    "url": "https://www.phgidok.com/Ivyimages/site/open_content/main/logo.png",
+    "file": "0ba568fe89a8.bin"
+   }
+  ]
+ },
+ "에스포항병원": {
+  "from": "www.pohangsh.co.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "안양샘병원": {
+  "from": "www.samhospital.com",
+  "page": "https://www.samhospital.com",
+  "files": [
+   {
+    "url": "https://www.samhospital.com/image/sam_intro_logo.png",
+    "file": "05417087bcf4.bin"
+   },
+   {
+    "url": "https://www.samhospital.com/image/flogo.gif",
+    "file": "03e62ccf3e0c.bin"
+   }
+  ]
+ },
+ "부산 온종합병원": {
+  "from": "onhospital.org",
+  "page": "https://onhospital.org",
+  "files": []
+ },
+ "천안충무병원": {
+  "from": "www.choongmoo.co.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "조선대학교병원": {
+  "from": "hosp.chosun.ac.kr",
+  "page": "https://hosp.chosun.ac.kr",
+  "files": [
+   {
+    "url": "https://hosp.chosun.ac.kr/intro/img/intro_logo.png",
+    "file": "b0f72643b00c.bin"
+   },
+   {
+    "url": "https://hosp.chosun.ac.kr/pages/hospital/img/main/footer_logo.gif",
+    "file": "60b453cc8289.bin"
+   }
+  ]
+ },
+ "경상북도 안동의료원": {
+  "from": "www.andongmc.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "광주기독병원": {
+  "from": "www.kch.or.kr",
+  "page": "https://www.kch.or.kr",
+  "files": []
+ },
+ "국군수도병원": {
+  "from": "www.afmc.mil.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "문경제일병원": {
+  "from": "www.mgjh.co.kr",
+  "page": "https://www.mgjh.co.kr/mungyeong/mg_main.php",
+  "files": [
+   {
+    "url": "https://www.mgjh.co.kr/mungyeong/images/main/top_logo.jpg",
+    "file": "375b9b325327.bin"
+   }
+  ]
+ },
+ "목포한국병원": {
+  "from": "www.hank.co.kr",
+  "page": "https://www.hank.co.kr",
+  "files": [
+   {
+    "url": "https://www.hank.co.kr/theme/basic/img/logo.svg",
+    "file": "c0cf7f0cead7.bin"
+   },
+   {
+    "url": "https://www.hank.co.kr/theme/basic/img/s_logo00.png",
+    "file": "e9c0bf65f84d.bin"
+   },
+   {
+    "url": "https://www.hank.co.kr/theme/basic/img/s_logo01.png",
+    "file": "cd0c9b22bcb9.bin"
+   }
+  ]
+ },
+ "분당제생병원": {
+  "from": "www.dmc.or.kr",
+  "page": "https://www.dmc.or.kr",
+  "files": [
+   {
+    "url": "https://www.dmc.or.kr/common/front/kor/images/common/logo_top.png",
+    "file": "35f277824f2d.bin"
+   },
+   {
+    "url": "https://www.dmc.or.kr/common/front/kor/images/common/img_sitemap_logo02.png",
+    "file": "abedff1aa657.bin"
+   },
+   {
+    "url": "https://www.dmc.or.kr/common/front/kor/images/sub/img_logo.png",
+    "file": "227559a8fd88.bin"
+   }
+  ]
+ }
+}
