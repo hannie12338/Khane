@@ -30,6 +30,7 @@ OFFICIAL_HOSPITAL_KEYS = (
     "public_stats",
     "core_values",
     "apply_meta",
+    "blind",
     "group_policy",
     "photo",
     "desc",

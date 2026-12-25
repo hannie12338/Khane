@@ -1264,14 +1264,19 @@
           <option value="계약직">계약직</option>
           <option value="대체">휴직대체</option>
         </select>
+        <select id="fBlind" aria-label="블라인드 채용 필터">
+          <option value="">블라인드 여부 전체</option>
+          <option value="any">블라인드 채용만</option>
+          <option value="grade">블라인드 · 성적·학점 반영</option>
+          <option value="nograde">블라인드 · 학점 안 봄</option>
+        </select>
         <select id="sort">
           <option value="deadline" selected>마감 임박순 (기본)</option>
           <option value="tier">병원 등급순</option>
-          <option value="salary">예상 연봉순</option>
+          <option value="salary">급여순 (의원·로컬)</option>
           <option value="seen">최근 발견순</option>
           <option value="org">병원명순</option>
         </select>
-        <label class="chk-inline"><input type="checkbox" id="hideClosed" checked> 마감 제외</label>
         <label class="chk-inline"><input type="checkbox" id="hideCond"> 경력 필수 공고 제외</label>
       </div>
     </div>
@@ -1493,6 +1498,12 @@
           <option value="2차대학">2차 대학병원</option>
           <option value="공공·의료원">공공·의료원·보훈</option>
           <option value="일반종합">일반 종합병원</option>
+        </select>
+        <select id="ifBlind" aria-label="블라인드 채용 필터">
+          <option value="">블라인드 여부 전체</option>
+          <option value="any">블라인드 채용만</option>
+          <option value="grade">블라인드 · 성적·학점 반영</option>
+          <option value="nograde">블라인드 · 학점 안 봄</option>
         </select>
         <select id="ifCat">
           <option value="">전체 항목</option>
@@ -2046,7 +2057,7 @@ let ALT_MODE = "guide";
 let ALT_CAT = "all";
 let ALT_JOB_CAT = "all";
 let DEPT = "";
-const JOB_TIERS_STORAGE_KEY = "radJobTiers";
+const JOB_TIERS_STORAGE_KEY = "radJobTiers2";
 function loadSavedJobTiers(){
   try {
     const raw = localStorage.getItem(JOB_TIERS_STORAGE_KEY);
@@ -2055,7 +2066,7 @@ function loadSavedJobTiers(){
       if (Array.isArray(arr)) return new Set(arr.filter(x => typeof x === "string" && x));
     }
   } catch (e) {}
-  return new Set();
+  return new Set(["상급종합","2차대학","공공·의료원"]);
 }
 function saveJobTiers(fromSync=false){
   try { localStorage.setItem(JOB_TIERS_STORAGE_KEY, JSON.stringify([...JOB_TIERS])); } catch (e) {}
@@ -2402,6 +2413,14 @@ async function loadLogos(){
   logosLoading = false;
 }
 
+const BLIND_LABEL = {grade:"블라인드 · 과목 성적 기재", gpa:"블라인드 · 학점 점수 반영", nograde:"블라인드 · 학점 안 봄", unknown:"블라인드 · 학점 반영 미확인"};
+function blindMatch(h, mode){
+  const t = h?.blind?.type;
+  if (!mode) return true;
+  if (!t) return false;
+  if (mode === "grade") return t === "grade" || t === "gpa";
+  return mode === "any" || t === mode;
+}
 function renderIntelSheet(){
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
@@ -2452,6 +2471,9 @@ function renderIntelSheet(){
   html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo">${photoPicture(h.photo.url)}<img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="photoErr(this)">${photoPicture(h.photo.url) ? "</picture>" : ""}<figcaption><a href="${esc(h.photo.page)}" target="_blank" rel="noopener">사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   else if (h.desc) html += `<div class="sheet-sum">${esc(h.desc)}</div>`;
+  const bl = h.blind;
+  if (bl && (!SHEET_CAT || SHEET_CAT === "_am")) html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${BLIND_LABEL[bl.type]||"블라인드 채용"}</h3>
+    <div class="exam-box"><div class="exam-box-det">${esc(bl.note||"")}</div>${bl.src ? `<div class="exam-box-det" style="margin-top:6px;color:var(--faint)">출처: ${bl.url ? `<a href="${esc(bl.url)}" target="_blank" rel="noopener">${esc(bl.src)}</a>` : esc(bl.src)}</div>` : ""}</div></div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
@@ -2526,7 +2548,7 @@ function renderIntelSheet(){
     $("intelModal").hidden = true;
     setTab("jobs");
     STAR_ONLY = false; DEPT = "";
-    $("fRegion").value = ""; $("fType").value = "";
+    $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = "";
     $("q").value = hospMeta?.name || found.name;
     drawDeptChips();
     renderJobs();
@@ -2922,11 +2944,12 @@ function renderIntelTab(){
     let list = Object.entries(hmap).map(([name, d]) => ({ name, ...d }));
     list = list.filter(h => {
       if (tier && h.tier !== tier) return false;
+      if (!blindMatch(h, $("ifBlind")?.value)) return false;
       if (cat && !(h[cat] && h[cat].length)) return false;
       if (q){
         const eqTxt = h.key_equipment ? Object.values(h.key_equipment).flat().join(" ") : "";
         const cvTxt = h.core_values ? `${h.core_values.mission||""} ${(h.core_values.values||[]).join(" ")} ${(h.core_values.issues||[]).join(" ")}` : "";
-        const amTxt = `${h.group_policy||""} ${Object.values(h.apply_meta||{}).join(" ")} ${Object.values(h.infra||{}).join(" ")}`;
+        const amTxt = `${h.blind ? BLIND_LABEL[h.blind.type] : ""} ${h.group_policy||""} ${Object.values(h.apply_meta||{}).join(" ")} ${Object.values(h.infra||{}).join(" ")}`;
         const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + (h.desc||"") + " " + eqTxt + " " + cvTxt + " " + amTxt + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -2938,6 +2961,7 @@ function renderIntelTab(){
       const extraBadges = [];
       if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) extraBadges.push('<span class="icat-tag" style="color:var(--accent);border-color:var(--accent-line)">장비</span>');
       if (h.core_values?.mission) extraBadges.push('<span class="icat-tag" style="color:var(--ok);border-color:var(--ok-line)">핵심가치</span>');
+      if (h.blind) extraBadges.push(`<span class="icat-tag">${BLIND_LABEL[h.blind.type]||"블라인드"}</span>`);
       if (h.apply_meta) extraBadges.push('<span class="icat-tag">지원요건</span>');
       if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
       if (showChat && (h.infra?.dorm || h.infra?.pension)) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
@@ -3148,7 +3172,7 @@ function renderJobs(){
   const q = $("q").value.trim().toLowerCase();
   const reg = $("fRegion").value;
   const typ = $("fType").value;
-  const hide = $("hideClosed").checked;
+  const hide = !STAR_ONLY;
   const sort = $("sort").value;
 
   let list = (APP.docs.jobs || []).map(j => ({...j, left: dleft(j)}));
@@ -3179,6 +3203,7 @@ function renderJobs(){
     if (reg && j.region !== reg) return false;
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
     if (typ && typeGroup(j) !== typ) return false;
+    if ($("fBlind").value && !blindMatch(findHospitalIntel(j.org)?.data, $("fBlind").value)) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
     if (q){
       const hay = `${j.org} ${j.field} ${j.place} ${deptLabel(j.dept)} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${ELIG[j.id]?.info||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
@@ -3281,9 +3306,8 @@ function renderJobs(){
       if (j.dupCount > 1) metaParts.push(`동일 공고 ${j.dupCount}건 통합`);
       const ek = empKind(j);
       const regChip = ek ? `<span class="emp-chip ${ek[1]}">${ek[0]}</span>` : "";
-      const salBadge = j.salary
-        ? `<span class="sal-badge">${esc(j.salary)}</span>`
-        : (j.tier === "의원·로컬" ? '<span class="sal-badge muted">급여 협의</span>' : "");
+      const salBadge = j.tier !== "의원·로컬" ? ""
+        : j.salary ? `<span class="sal-badge">${esc(j.salary)}</span>` : '<span class="sal-badge muted">급여 협의</span>';
       const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
       const nameTier = `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
       // 키워드는 박스 대신 점 나열에 합침 (부서명 등과 겹치면 생략)
@@ -3332,7 +3356,6 @@ function renderJobs(){
           <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}</div>
           <div class="job-meta">${regChip}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
-          ${ELIG[j.id]?.info ? `<div style="font-size:12px;color:var(--faint);margin-top:4px">${esc(ELIG[j.id].info)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
         </td>
@@ -4186,14 +4209,14 @@ document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListene
   document.querySelectorAll("#intelModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.imode === INTEL_MODE)));
   renderIntelTab();
 }));
-["ifTier","ifCat"].forEach(id => $(id).addEventListener("input", () => renderIntelTab()));
+["ifTier","ifCat","ifBlind"].forEach(id => $(id).addEventListener("input", () => renderIntelTab()));
 $("iq").addEventListener("input", debounced(() => renderIntelTab()));
 $("btnQuickGuide").addEventListener("click", () => setTab("guide"));
 function toggleStarOnly(){
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
   if (STAR_ONLY){
-    DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = "";
+    DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = "";
     if ($("sort").value === "salary") $("sort").value = "deadline";
   }
   drawDeptChips(); renderJobs();
@@ -4206,7 +4229,7 @@ function updateMobFilterCount(){
   if ($("fRegion")?.value) cnt++;
   if ($("fType")?.value) cnt++;
   if (($("sort")?.value || "deadline") !== "deadline") cnt++;
-  if ($("hideClosed") && !$("hideClosed").checked) cnt++;
+  if ($("fBlind")?.value) cnt++;
   if ($("hideCond") && $("hideCond").checked) cnt++;
   badge.textContent = cnt;
   badge.hidden = cnt === 0;
@@ -4235,7 +4258,7 @@ $("btnStaticTheme").addEventListener("click", () => {
 
 try { $("hideCond").checked = localStorage.getItem("radHideCond") === "1"; } catch(e){}
 $("hideCond").addEventListener("change", () => { try { localStorage.setItem("radHideCond", $("hideCond").checked ? "1" : "0"); } catch(e){} });
-["fRegion","fType","sort","hideClosed","hideCond"].forEach(id => $(id).addEventListener("input", () => renderJobs()));
+["fRegion","fType","fBlind","sort","hideCond"].forEach(id => $(id).addEventListener("input", () => renderJobs()));
 $("q").addEventListener("input", debounced(() => renderJobs()));
 $("fDept").addEventListener("input", () => {
   STAR_ONLY = false;

@@ -5,7 +5,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     private var window: NSWindow?
     private var webView: WKWebView?
     private var serverProcess: Process?
-    private let projectDir = "/Users/kimhani/.gemini/antigravity/scratch/rad-job-tracker"
+    private let projectDir = NSHomeDirectory() + "/.gemini/antigravity/scratch/rad-job-tracker"
+    // 프로젝트 폴더가 없는 맥(맥북 등)에서는 공개 웹 트래커를 연다
+    private var isLocal: Bool { FileManager.default.fileExists(atPath: projectDir + "/src/app_server.py") }
+    private let webURL = URL(string: "https://hannie12338.github.io/Khane/")!
     private let port: UInt16 = 8765
     private var appURL: URL { URL(string: "http://127.0.0.1:\(port)/")! }
 
@@ -119,7 +122,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     }
 
     @objc private func reloadPage() {
-        webView?.load(URLRequest(url: appURL, cachePolicy: .reloadIgnoringLocalCacheData))
+        webView?.load(URLRequest(url: isLocal ? appURL : webURL, cachePolicy: .reloadIgnoringLocalCacheData))
     }
 
     private func isServerUp() -> Bool {
@@ -146,6 +149,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     }
 
     private func startServerAndLoad() {
+        if !isLocal {
+            reloadPage()
+            return
+        }
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             guard let self = self else { return }
             if !self.isServerUp() {
@@ -233,7 +240,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     ) {
         if let url = navigationAction.request.url,
            let host = url.host,
-           host != "127.0.0.1" && host != "localhost" {
+           host != "127.0.0.1" && host != "localhost" && !(!isLocal && host == webURL.host) {
             NSWorkspace.shared.open(url)
             decisionHandler(.cancel)
             return
