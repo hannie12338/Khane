@@ -12366,7 +12366,13 @@
         "license": "원출처 미확인",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUABp08qso+8daTAA/pfHJmu8TvHO6QZpPvfN1WR5lVpkMSQToJ6m+afJ+KpdLHTFLMWGCbkYcDf0pEWtFmZhTUAjmIn/kM77KZoXu9hhB88PcM4UY8/4ShxdG5WICCxFjRj03Db5il8ofgQA"
       },
-      "desc": "서울 중랑구의 공공병원(655병상). 지역 공공의료를 맡는 병원. CT 4대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "서울 중랑구의 공공병원(655병상). 지역 공공의료를 맡는 병원. CT 4대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "성남시의료원": {
       "tier": "공공·의료원",
@@ -12462,7 +12468,13 @@
         "license": "CC BY-SA 4.0",
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdACP/hbjNmZAX0oh94oAA/pAWIy9gPSi8fs6D/IKGU0oIMK/BWyUwY41U6uUxnpafd5Ck1zsVXmQZr+Fi6+sa7anfjOo6eq5xuuIAnbWRopDfC578P+dAHcAA"
       },
-      "desc": "경기 성남시의 공공병원(299병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "경기 성남시의 공공병원(299병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "인천광역시의료원": {
       "tier": "공공·의료원",
@@ -12661,7 +12673,13 @@
         "license": "CC0",
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdABxH5xsjUXGSbyPigAD+kr7jtrZg3TU5GtogjVcOi//rUWU7KY5CBYmuVLV2ZZiXMgWHr7qXr8wpnxje6cMXA9HbshU7bsnmSC3W8ELpQLFcbwy1Bo7jAAAA"
       },
-      "desc": "강원 원주시의 공공병원(279병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "강원 원주시의 공공병원(279병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "대구의료원": {
       "tier": "공공·의료원",
@@ -12761,7 +12779,13 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQC7BagBmcuOrrRPvXXroADLTvB4WFWppipRBMIlLkbndUdrXP05lx3tddfEtshMsWmUtLN5YEITcN+wq16OgEiZiePbLjdNRwkNLlWrdn/XYqBthTHRlnX/Z4XY4u6Z/ebFwNuSJhKTrzaeisIrfit6Cbn2VMZoDAAA"
       },
-      "desc": "대구 서구의 공공병원(433병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "대구 서구의 공공병원(433병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "서울특별시 서남병원": {
       "tier": "공공·의료원",
@@ -13415,7 +13439,13 @@
         "license": "보도사진",
         "thumb": "UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdLwAB0OzQAyzM7SYFgAD+nK9llRkGtc7zLoByqj0CaOjhdW40B0hpE/Sd5JMmypPQlkuOp5s6v2GnBl4z/GGZlzfQI4hM5Q7uAjof1aWbPPJJCAKqwxr6B9XflTbGdtN/dzIxdYLbVJfi4O0y1FZNV1tHI0AAAA=="
       },
-      "desc": "충북 청주시의 공공병원(583병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "충북 청주시의 공공병원(583병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "지방의료원(공통)": {
       "tier": "공공·의료원",
@@ -13428,7 +13458,13 @@
         "license": "CC0",
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdABxH5xsjUXGSbyPigAD+kr7jtrZg3TU5GtogjVcOi//rUWU7KY5CBYmuVLV2ZZiXMgWHr7qXr8wpnxje6cMXA9HbshU7bsnmSC3W8ELpQLFcbwy1Bo7jAAAA"
       },
-      "desc": "전국 지방의료원 공통 안내. 지역 공공의료를 맡는 병원들로, 의료원마다 따로 채용하므로 각 의료원 공고를 확인해야 한다."
+      "desc": "전국 지방의료원 공통 안내. 지역 공공의료를 맡는 병원들로, 의료원마다 따로 채용하므로 각 의료원 공고를 확인해야 한다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "창원한마음병원": {
       "tier": "일반종합",
@@ -17290,7 +17326,13 @@
         "license": "원출처 미확인",
         "thumb": "UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYAAkAPu1mqk4ppaOiMAgBMB2JYwCdIIjDA3SFHsiVjxPAAMtJ2V2jw4DwR/TC+l391BDdL950JBBQJesCS20WgnNT4ARX0msZtnFPOamdrQjmfWnFF3CjTWg3AHI+umFKfxQt+K0dAAAA"
       },
-      "desc": "경북 안동시의 공공병원(246병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "경북 안동시의 공공병원(246병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "경상북도 김천의료원": {
       "tier": "공공·의료원",
@@ -17392,7 +17434,13 @@
         "license": "원출처 미확인",
         "thumb": "UklGRswAAABXRUJQVlA4IMAAAABQBQCdASoYABIAPu1qrFCppaQiqAqpMB2JbACdMwz3WCUPvb6mNr061c65dYwQXbGESDAA/p5MC2VRbuakwNtZlReHdp+H/VVof4xrboecz2+jQTNk/1Mpf4W2Qj19Y4YQKrkgJhN/xuH7Ua56jCxgVvMFNA+7fQqdWjhjbbhLU77BOa58+tKLliFbVpce6YADvNgcCzfugJqlN4W0JiNKJf/Otk6R/1g3g/bnsh0Jjbfus3hAbOIwiv7JqDoy8AA="
       },
-      "desc": "경북 김천시의 공공병원(296병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "경북 김천시의 공공병원(296병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "경기도의료원 수원병원": {
       "tier": "공공·의료원",
@@ -18739,7 +18787,13 @@
         "thumb": "UklGRqAAAABXRUJQVlA4IJQAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JQBUehClTExLxz76xAAD9UeybgUROM2ov4AymjCrJ5UxMjikH6+rHc47EHg+TqWl7bEpUVE/dgZXlPIpqv0jjpNk1kr6GmoYWLNPhInqiu8RlKVZZ7IwEdTGDrKv7S8Ss6h/lQtXIRkbEC2ligowgyXs8N9Ro2vr5CQoA"
       },
       "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포.",
-      "beds": 539
+      "beds": 539,
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+      }
     },
     "대구파티마병원": {
       "tier": "일반종합",
@@ -20640,6 +20694,12 @@
         "credit": "직접 저장",
         "license": "원출처 미확인",
         "thumb": "UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYAAwAPu1iqU2ppaQiMAgBMB2JQBibBA/+AXXEgr4SlI3FAAD+woNSPud3jwuqnq8ltTigkQ0jsv3OVd/qq8STQuc7gVWsompLImOoH6/H3HYSR8upZbnhPwd6YydeA0Vn91EkXvXgnx6DtUmV3EELXb4Dxq7nMTY5k+wlZUAAAA=="
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "계명대학교 대구동산병원": {
@@ -22335,6 +22395,12 @@
           "전문성",
           "역량강화"
         ]
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "강원특별자치도 강릉의료원": {
@@ -22405,6 +22471,12 @@
           "생산성과 직원 복리후생",
           "공공성과 수익성의 조화"
         ]
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "강원특별자치도 삼척의료원": {
@@ -22466,6 +22538,12 @@
         "credit": "뉴시스",
         "license": "보도사진",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwAAN5YZ/xxNVRjNMC6AAP6RLkLqz//W49HJlZqakVsANA4uxkHWExRalHG4+Es2EetYbS6MPmWI8XWNZcd/9Lw4GvwatNevweZW2nxOrG8PykgSvGRnZz3Uhbsnq6ghYARCo4h1AAAA"
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "강원특별자치도 속초의료원": {
@@ -22536,6 +22614,12 @@
       "core_values": {
         "mission": "지역사회건강 증진을 위해 최선의 공공의료서비스를 제공한다 (비전: 영동북부지역의 중추적 거점병원)",
         "values": []
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "경상남도 마산의료원": {
@@ -22609,6 +22693,12 @@
           "혁신",
           "공공의료"
         ]
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "경상북도 포항의료원": {
@@ -22689,6 +22779,12 @@
           "소통과 존중",
           "상생과 협력"
         ]
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "전라남도 강진의료원": {
@@ -22755,6 +22851,12 @@
       "core_values": {
         "mission": "지역주민과 함께하는 공공보건의료 환경조성 (비전: 양질의 진료 제공, 사회안전망 역할과 자립기반 구축)",
         "values": []
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "전라남도 순천의료원": {
@@ -22829,6 +22931,12 @@
       "core_values": {
         "mission": "최고 수준의 진료로 신뢰 받는 지역거점 공공병원",
         "values": []
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "전북특별자치도 군산의료원": {
@@ -22915,6 +23023,12 @@
         "credit": "파이낸셜뉴스",
         "license": "보도사진",
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoRwACnAptNy9zfDr1NOhAD93Koij0AVQTI2f45UOf9R6dDYoxXolpDFFOS7mLLsJT44C7IQkBaApWKvUkbkTBwcUVCGz2UoIScFFt2B7oHynlc0sSL7wAAA"
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "전북특별자치도 남원의료원": {
@@ -23003,6 +23117,12 @@
           "같이하는 공유",
           "체감하는 혁신"
         ]
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "제주특별자치도 서귀포의료원": {
@@ -23084,6 +23204,12 @@
         "credit": "파이낸셜뉴스",
         "license": "보도사진",
         "thumb": "UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQBOmXGBqV/gWzhCUMVKUf3g313h4vkUzk/xyAAD+VFD5oPAB02jfM/SDlCEdpN3dwo7aAWQsH4zPCycZ7F/KuEtS2DfBUn2ugnRRcHJUwASBijAXLRDHivDLU2qyNonMU+whil0d+JtuoLF/JXwMujgCcJXraSjtyWlsJsb0sYWG39aF/s4FmQ7Bg6BJcAA="
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "제주특별자치도 제주의료원": {
@@ -23137,6 +23263,12 @@
           "소통과 화합",
           "헌신과 봉사"
         ]
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "충청남도 공주의료원": {
@@ -23219,6 +23351,12 @@
       "core_values": {
         "mission": "공공의료를 선도하고 사랑과 감동을 주는 병원 (비전: 고객이 인정하고 사랑받는 병원 · 지역사회에 봉사하는 따뜻한 병원 · 직원이 자부심을 갖고 일할 수 있는 병원)",
         "values": []
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "충청남도 서산의료원": {
@@ -23292,6 +23430,12 @@
       "core_values": {
         "mission": "지역 주민으로부터 신뢰 받는 공공의료기관 (비전: 건강한 지역사회 행복한 서산의료원)",
         "values": []
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "충청남도 천안의료원": {
@@ -23375,6 +23519,12 @@
           "안전",
           "혁신"
         ]
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "충청남도 홍성의료원": {
@@ -23469,6 +23619,12 @@
       "core_values": {
         "mission": "직원이 행복한 병원, 환자가 더 행복한 병원 (비전: 적정진료와 공공의료를 선도하는 책임의료기관)",
         "values": []
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "충청북도 충주의료원": {
@@ -23555,6 +23711,12 @@
       "core_values": {
         "mission": "건강한 삶과 행복을 실현하는 공공병원",
         "values": []
+      },
+      "blind": {
+        "type": "unknown",
+        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
+        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
+        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
       }
     },
     "창원파티마병원": {

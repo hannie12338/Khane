@@ -33,21 +33,28 @@ MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리�
 REQ_VER = 2  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고를 다시 읽는다.
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
-GRAD_VER = 2  # 졸업예정자 판별 방식이 바뀌면 올린다
+GRAD_VER = 3  # 졸업예정자 판별 방식이 바뀌면 올린다
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
 _GRAD_NO = re.compile(r"(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?[^.■○●▪※]{0,15}?(?:불가|제외|지원\s*할\s*수\s*없)")
 _GRAD_YES = re.compile(
-    r"졸업\s*\(\s*예정\s*\)|졸업\s*예정\s*(?:인\s*)?자|졸업\s*(?:및|또는|/|·)\s*(?:졸업\s*)?예정"
+    r"졸\s*업\s*\(\s*예\s*정\s*\)|졸업\s*예정\s*(?:인\s*)?자|졸업\s*(?:및|또는|/|·)\s*(?:졸업\s*)?예정"
     r"|취득\s*\(\s*예정\s*\)|취득\s*예정\s*(?:인\s*)?자|(?:졸업|취득)\s*자?\s*(?:및|또는|/|·)\s*(?:취득\s*)?예정자"
 )
+
+
+# 제출서류의 '졸업(예정)증명서'는 지원자격이 아니다
+_GRAD_DOC = re.compile(r"(?:졸업|취득)\s*\(?\s*예\s*정\s*\)?\s*(?:증\s*명|확\s*인|일)")
+# '졸업자(필수)'면 면허 취득예정이 가능해도 재학생은 못 낸다
+_GRAD_MUST = re.compile(r"졸업\s*자\s*\(\s*필\s*수\s*\)|\[\s*필수\s*\][^\[■○●▪※]{0,30}?졸업\s*자(?!\s*(?:및|또는|/|·))")
 
 
 def grad_ok(text: str) -> bool:
     """졸업(예정)자·면허 취득예정자도 지원할 수 있다고 적혀 있는가. 안 적혀 있으면 False."""
     text = re.sub(r"\s+", " ", (text or "").replace("（", "(").replace("）", ")"))
-    return bool(_GRAD_YES.search(text)) and not _GRAD_NO.search(text)
+    text = _GRAD_DOC.sub(" ", text)
+    return bool(_GRAD_YES.search(text)) and not _GRAD_NO.search(text) and not _GRAD_MUST.search(text)
 
 _SECTION = re.compile(r"응시\s*자격|지원\s*자격|자격\s*요건|자격\s*조건|필수\s*(?:사항|조건)|\[필수\]")
 _EXP = re.compile(
