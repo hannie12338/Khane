@@ -5644,9 +5644,23 @@ function apImportText(text){
 function apJob(jobId){ return (APP.docs.jobs || []).find(x => x.id === jobId) || (APP.docs.alt_jobs || []).find(x => x.id === jobId); }
 function apDue(j){ return j && j.deadline && j.deadline < "2090" ? j.deadline.slice(0,10) : ""; }
 function apBlank(r){ return !r.applied && !(r.s || []).some(Boolean); }
+// 공고 제목을 그대로 넣지 않고 엑셀 양식의 직무·고용형태 값으로 맞춘다
+function apRoleOf(j){
+  const t = `${j.field || ""} ${j.dept || ""}`;
+  return "방사선사(" + (/핵의학/.test(t) ? "핵의학" : /방사선종양|방종|치료방사선/.test(t) ? "방사선종양" : /초음파/.test(t) ? "초음파" : /검진/.test(t) ? "건강검진" : "통합/영상의학") + ")";
+}
+function apTypeOf(j){
+  const t = `${j.field || ""} ${ELIG[j.id]?.emp || ""} ${j.type || ""}`;
+  if (/채용연계/.test(t)) return "채용연계형 인턴";
+  if (/채용전환|전환형/.test(t)) return "채용전환형 인턴";
+  if (/체험형/.test(t)) return "체험형 인턴";
+  if (/인턴/.test(t)) return "인턴";
+  if (/계약|휴직|대체|기간제|임시/.test(t)) return "계약직";
+  return /정규|일반직/.test(t) ? "정규직" : "";
+}
 function apNewRec(j){
   const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
-  return { org: j.org, size, role: j.field || "", type: (ELIG[j.id]?.emp) || "", exam: "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "" };
+  return { org: j.org, size, role: apRoleOf(j), type: apTypeOf(j), exam: "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "" };
 }
 // 별표 = 지원 예정. 지원일은 비워 두고, 지원 전 기록은 별표를 빼면 같이 지운다 (지원한 기록은 남긴다)
 function apOnStar(jobId, on){
@@ -5667,8 +5681,10 @@ function apFromStars(){
   });
   Object.entries(all).forEach(([id, r]) => {
     if (!id.startsWith("j:") || r.del) return;
-    const due = apDue(apJob(id.slice(2)));
+    const j = apJob(id.slice(2)), due = apDue(j);
     if (due && r.due !== due){ r.due = due; changed = true; }
+    // 예전에 공고 제목이 그대로 들어간 기록은 양식 값으로 고친다
+    if (j && r.role === j.field){ r.role = apRoleOf(j); r.type = apTypeOf(j) || r.type; changed = true; }
   });
   if (changed){ storeApps(all); scheduleSyncPush(); renderApps(); }
 }
@@ -5755,8 +5771,8 @@ function xlsxSet(xml, ref, value){
   });
 }
 async function apXlsxExport(){
-  // 지원한 것은 지원일 순, 그 뒤에 지원 예정(마감 순). 예정은 틀의 수식이 지원 수에서 뺀다
-  const key = r => apBlank(r) ? "1" + (r.due || "9999") : "0" + (r.applied || "9999");
+  // 순번은 기입한 순서 그대로, 지원 예정은 그 뒤에. 예정은 틀의 수식이 지원 수에서 뺀다
+  const key = r => apBlank(r) ? "1" : "0";
   const rows = Object.values(loadApps()).filter(r => r && !r.del && (!AP_TERM || r.term === AP_TERM))
     .sort((a, b) => key(a).localeCompare(key(b)));
   if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }
