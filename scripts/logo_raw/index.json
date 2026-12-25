@@ -572,5 +572,56 @@
     "file": "4cac20af08f9.bin"
    }
   ]
+ },
+ "경희대학교치과병원": {
+  "from": "www.khudh.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "강동경희대학교치과병원": {
+  "from": "www.khnmc.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "단국대학교치과대학병원": {
+  "from": "www.dkudh.co.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "원광대학교치과병원": {
+  "from": "www.wkudh.ac.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "조선대학교치과병원": {
+  "from": "dent.chosun.ac.kr",
+  "page": "https://dent.chosun.ac.kr:1443/index.9is",
+  "files": []
+ },
+ "전남대학교치과병원": {
+  "from": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg",
+  "page": "https://www.cnudh.co.kr",
+  "files": [
+   {
+    "url": "https://www.cnudh.co.kr/resources/user/cnudh/images/common/logo.jpg",
+    "file": "b50fddee57b6.bin"
+   }
+  ]
+ },
+ "전북대학교치과병원": {
+  "from": "www.jbudh.co.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
+ },
+ "강원대학교치과병원": {
+  "from": "www.gwnudh.or.kr",
+  "page": "",
+  "files": [],
+  "error": "Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)'"
  }
 }
