@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from src.adapters import scrape_portal  # noqa: E402
+from src.classifier import is_radiographer_job  # noqa: E402
 
 TODAY = (dt.datetime.utcnow() + dt.timedelta(hours=9)).strftime("%Y-%m-%d")
 
@@ -28,6 +29,9 @@ def run(portal):
         "open": len(live),
         "dated": sum(1 for j in jobs if j.deadline),
         "samples": [[j.title[:90], j.deadline, j.url[:160]] for j in jobs[:6]],
+        # 등록하면 새 공고 알림이 나갈 것들. 옛날 글이 섞이는지 보고 등록한다
+        "rad": [[j.title[:90], j.deadline, j.url[:160], (j.extra_text or "")[:220]]
+                for j in live if is_radiographer_job(j.title, "")],
     }
 
 
