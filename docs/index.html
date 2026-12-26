@@ -1240,14 +1240,29 @@
   /* South Korea-locked Map Layout */
   /* Alt Careers: Spec match banner, Live job badge, Compare table */
   .alt-spec-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    display:flex;flex-direction:column;gap:10px;
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:12px 15px;margin:0 0 12px;box-shadow:var(--shadow-sm);
   }
+  .alt-spec-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .alt-spec-left{display:flex;flex-direction:column;gap:3px;min-width:0}
   .alt-spec-title{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .alt-spec-meta{font-size:12px;color:var(--muted)}
   .alt-spec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .alt-cert-row{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    padding-top:10px;border-top:1px solid var(--line);
+  }
+  .alt-cert-lbl{font-size:11.5px;font-weight:700;color:var(--muted);margin-right:2px;white-space:nowrap}
+  .alt-cert-chip{
+    height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line-strong);
+    background:var(--surface-subtle);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:600;
+    cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .12s;white-space:nowrap;
+  }
+  .alt-cert-chip:hover{border-color:var(--accent-line);color:var(--ink)}
+  .alt-cert-chip[aria-pressed="true"]{
+    background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700;
+  }
   .alt-fit-pill{font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);white-space:nowrap}
   .alt-fit-pill.extra{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
   .alt-fit-pill.miss{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
@@ -5018,11 +5033,27 @@ function renderAltTab(){
 
 
 
-  // 1.5. Spec-Matched Recommendation Banner + Compare Table (strict cutoff-based evaluation)
-  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, has_ri:false };
+  // 1.5. Spec-Matched Recommendation Banner + Interactive Cert Checklist (strict cutoff-based evaluation)
+  const ALT_CERTS = [
+    { key: "hist",  label: "한능검 1~3급",       short: "한능검" },
+    { key: "com",   label: "컴활 1급",           short: "컴활 1급" },
+    { key: "drive", label: "운전면허",            short: "운전면허" },
+    { key: "speak", label: "오픽 IH·토스",        short: "영어회화" },
+    { key: "ri",    label: "RI 일반면허",         short: "RI 면허", isRi: true },
+    { key: "nuc",   label: "원자력기사",          short: "원자력기사" },
+    { key: "ndt",   label: "비파괴 기사·산업기사", short: "비파괴 기사" },
+    { key: "ra",    label: "의료기기 RA·의공기사", short: "RA·의공기사" },
+    { key: "us",    label: "초음파 KSUM·ARDMS",  short: "초음파 자격" },
+    { key: "uw",    label: "손해사정사·CKLU",     short: "손해사정·CKLU" },
+    { key: "cro",   label: "KoNECT 수료",        short: "KoNECT" },
+    { key: "grad",  label: "석·박사 학위",        short: "석·박사" },
+  ];
+  const certShort = k => (ALT_CERTS.find(c => c.key === k) || {}).short || k;
+  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, has_ri:false, certs:{} };
   const userExpMonths = prof.exp_tier === "무경력" ? 0 : Math.max(0, Number(prof.exp_months || 0));
   const userIsFresh = userExpMonths < 6;
   const userHasRi = !!prof.has_ri;
+  const userCerts = { ...(prof.certs || {}), ri: userHasRi };
   const userToeic = Number(prof.toeic || 0);
   const userGpa = Number(prof.gpa || 0);
   const userIs3Yr = String(prof.degree || "").startsWith("3년");
@@ -5035,43 +5066,76 @@ function renderAltTab(){
     if (r.min_degree === "4년제" && userIs3Yr){
       return { status: "miss", code: "deg", label: "4년제 학사 필요" };
     }
-    if ((r.ri_req || t.ri_status === "required") && !userHasRi){
-      return { status: "miss", code: "ri", label: "RI 면허 필요" };
-    }
     if (r.min_toeic > 0 && (!userToeic || userToeic < r.min_toeic)){
       return { status: "miss", code: "toeic", label: `토익 ${r.min_toeic}+ 필요` };
     }
     if (r.min_gpa > 0 && userGpa > 0 && userGpa < r.min_gpa){
       return { status: "miss", code: "gpa", label: `학점 ${r.min_gpa}+ 권장` };
     }
-    if (r.extra_req){
-      return { status: "extra", code: "extra", label: r.extra_req };
+    const reqList = r.req_certs || [];
+    const missingReq = reqList.filter(k => !userCerts[k]);
+    if (missingReq.length){
+      const lbl = missingReq.slice(0, 2).map(certShort).join("·") + " 필요";
+      const code = missingReq.includes("ri") ? "ri" : "cert";
+      return { status: "extra", code, label: lbl };
+    }
+    const anyList = r.any_certs || [];
+    if (anyList.length && !anyList.some(k => !!userCerts[k])){
+      const lbl = r.any_label || (anyList.map(certShort).join("·") + " 필요");
+      const code = anyList.includes("ri") ? "ri" : "cert";
+      return { status: "extra", code, label: lbl };
     }
     if (r.exam_gate){
-      return { status: "fit", code: "exam", label: `지원 가능 · ${r.exam_gate}` };
+      return { status: "fit", code: "exam", label: `서류컷 충족 · ${r.exam_gate}` };
     }
     return { status: "fit", code: "fit", label: "서류컷 충족" };
   };
   const fitNowCnt = tracks.filter(t => evalTrackFit(t).status === "fit").length;
   const extraReqCnt = tracks.filter(t => evalTrackFit(t).status === "extra").length;
-  const needRiCnt = tracks.filter(t => evalTrackFit(t).code === "ri").length;
+  const missCnt = tracks.filter(t => evalTrackFit(t).status === "miss").length;
   const specBar = $("altSpecBar");
   if (specBar){
+    const certHtml = ALT_CERTS.map(c => {
+      const on = !!userCerts[c.key];
+      return `<button type="button" class="alt-cert-chip" data-acert="${esc(c.key)}" aria-pressed="${on}">${on ? "✓ " : ""}${esc(c.label)}</button>`;
+    }).join("");
     specBar.innerHTML = `
-      <div class="alt-spec-left">
-        <div class="alt-spec-title">
-          <span>내 스펙 서류컷 충족 <b>${fitNowCnt}개</b></span>
-          ${extraReqCnt ? `<span class="ri-pill opt">별도 자격·스킬 ${extraReqCnt}개</span>` : ""}
-          ${needRiCnt ? `<span class="ri-pill req">RI 필요 ${needRiCnt}개</span>` : ""}
+      <div class="alt-spec-top">
+        <div class="alt-spec-left">
+          <div class="alt-spec-title">
+            <span>내 스펙 서류컷 충족 <b>${fitNowCnt}개</b></span>
+            ${extraReqCnt ? `<span class="ri-pill opt">자격·면허 보완 ${extraReqCnt}개</span>` : ""}
+            ${missCnt ? `<span class="alt-fit-pill miss">경력·토익·학제 ${missCnt}개</span>` : ""}
+          </div>
+          <div class="alt-spec-meta">${esc(prof.degree || "4년제")} · 학점 ${userGpa ? userGpa.toFixed(2) : "미입력"} · 토익 ${userToeic || "미입력"} · ${userIsFresh ? "무경력" : `${esc(prof.exp_tier)} ${userExpMonths}개월`} (자격증 체크 시 실시간 반영 · 자동 동기화)</div>
         </div>
-        <div class="alt-spec-meta">${esc(prof.degree || "4년제")} · 학점 ${userGpa ? userGpa.toFixed(2) : "미입력"} · 토익 ${userToeic || "미입력"} · ${userHasRi ? "RI 보유" : "RI 미보유"} · ${userIsFresh ? "무경력" : `${esc(prof.exp_tier)} ${userExpMonths}개월`}</div>
+        <div class="alt-spec-acts">
+          <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">서류컷 충족만</button>
+          <button type="button" class="btn sm" id="btnAltGoSim">학점·토익·경력 수정 &#8594;</button>
+        </div>
       </div>
-      <div class="alt-spec-acts">
-        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">서류컷 충족만</button>
-        <button type="button" class="btn sm" id="btnAltGoSim">스펙 수정 &#8594;</button>
+      <div class="alt-cert-row" role="group" aria-label="보유 자격증 선택">
+        <span class="alt-cert-lbl">보유 자격</span>
+        ${certHtml}
       </div>`;
     $("btnAltFitOnly").addEventListener("click", () => { ALT_FIT_ONLY = !ALT_FIT_ONLY; renderAltTab(); });
     $("btnAltGoSim").addEventListener("click", () => { setTab("sim"); ensureSimLoaded(); });
+    specBar.querySelectorAll("[data-acert]").forEach(btn => btn.addEventListener("click", () => {
+      const k = btn.dataset.acert;
+      const cur = loadSimProfile();
+      const nextCerts = { ...(cur.certs || {}) };
+      if (k === "ri"){
+        const nv = !cur.has_ri;
+        cur.has_ri = nv;
+        nextCerts.ri = nv;
+        if ($("simRi")) $("simRi").checked = nv;
+      } else {
+        nextCerts[k] = !nextCerts[k];
+      }
+      cur.certs = nextCerts;
+      saveSimProfile(cur);
+      renderAltTab();
+    }));
   }
 
   // Track -> live alt_jobs matcher
@@ -5548,7 +5612,7 @@ document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("cl
 
 // === Pass Probability Simulator (Web Worker 10,000-iter Monte Carlo) ===
 const SIM_STORAGE_KEY = "radSimProfile";
-const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", has_ri:false };
+const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", has_ri:false, certs:{} };
 let SIM_PARAMS = null;
 let SIM_RESULTS = [];
 let SIM_BAND = "";
@@ -5611,6 +5675,7 @@ function validateAndReadSimForm(){
       track: $("simTrack").value || "정규직",
       kuksi,
       has_ri: $("simRi").checked,
+      certs: { ...(loadSimProfile().certs || {}), ri: $("simRi").checked },
     },
   };
 }

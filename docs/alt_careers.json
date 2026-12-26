@@ -225,8 +225,7 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": "필기 별도"
       }
     },
@@ -308,10 +307,11 @@
       "cutoff_short": "2026 육군 9급 컷 68점 (지방직 85~90 대비 낮음) · 한국사·영어 대체",
       "fit_rule": {
         "min_exp": 0,
-        "min_toeic": 0,
+        "min_toeic": 470,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [
+          "hist"
+        ],
         "exam_gate": "필기 별도"
       }
     },
@@ -386,8 +386,7 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": "필기 별도"
       }
     },
@@ -458,10 +457,11 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "4년제",
-        "ri_req": false,
-        "extra_req": "RA 1·2급·장비경력 필요",
-        "exam_gate": "",
-        "min_gpa": 3.5
+        "min_gpa": 3.5,
+        "req_certs": [
+          "ra"
+        ],
+        "exam_gate": ""
       }
     },
     {
@@ -538,8 +538,7 @@
         "min_exp": 12,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": ""
       }
     },
@@ -606,8 +605,7 @@
         "min_exp": 24,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": ""
       }
     },
@@ -683,8 +681,10 @@
         "min_exp": 24,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": true,
-        "extra_req": "",
+        "req_certs": [
+          "ri",
+          "hist"
+        ],
         "exam_gate": ""
       }
     },
@@ -760,9 +760,11 @@
         "min_exp": 0,
         "min_toeic": 800,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
-        "exam_gate": "NCS·가점 별도"
+        "req_certs": [
+          "com",
+          "hist"
+        ],
+        "exam_gate": "NCS 별도"
       }
     },
     {
@@ -839,8 +841,7 @@
         "min_exp": 12,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": "NCS·전공 별도"
       }
     },
@@ -923,8 +924,7 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": ""
       }
     },
@@ -997,8 +997,10 @@
         "min_exp": 0,
         "min_toeic": 750,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [
+          "com",
+          "hist"
+        ],
         "exam_gate": "NCS 별도"
       }
     },
@@ -1080,8 +1082,7 @@
         "min_exp": 12,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": "초음파 우대"
       }
     },
@@ -1142,8 +1143,9 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "손해사정사·CKLU 필요",
+        "req_certs": [
+          "uw"
+        ],
         "exam_gate": ""
       }
     },
@@ -1207,9 +1209,10 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
-        "exam_gate": "운전면허 필수"
+        "req_certs": [
+          "drive"
+        ],
+        "exam_gate": ""
       }
     },
     {
@@ -1284,8 +1287,9 @@
         "min_exp": 0,
         "min_toeic": 800,
         "min_degree": "4년제",
-        "ri_req": false,
-        "extra_req": "의공기사·RA 2급 필요",
+        "req_certs": [
+          "ra"
+        ],
         "exam_gate": ""
       }
     },
@@ -1352,9 +1356,10 @@
         "min_exp": 0,
         "min_toeic": 850,
         "min_degree": "4년제",
-        "ri_req": false,
-        "extra_req": "",
-        "exam_gate": "정규 교직원 기준"
+        "req_certs": [
+          "com"
+        ],
+        "exam_gate": "정규 교직원"
       }
     },
     {
@@ -1439,10 +1444,12 @@
       "cutoff_short": "모달리티 2년+ 경력 + 오픽 IH + 영문 CV + 운전면허",
       "fit_rule": {
         "min_exp": 24,
-        "min_toeic": 800,
+        "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "오픽 IH·운전 필요",
+        "req_certs": [
+          "speak",
+          "drive"
+        ],
         "exam_gate": ""
       }
     },
@@ -1518,8 +1525,9 @@
         "min_exp": 0,
         "min_toeic": 800,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "RA 2급·의공기사 필요",
+        "req_certs": [
+          "ra"
+        ],
         "exam_gate": ""
       }
     },
@@ -1600,9 +1608,8 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
-        "exam_gate": "포트폴리오 우대"
+        "req_certs": [],
+        "exam_gate": "포트폴리오 권장"
       }
     },
     {
@@ -1664,8 +1671,10 @@
         "min_exp": 0,
         "min_toeic": 850,
         "min_degree": "4년제",
-        "ri_req": false,
-        "extra_req": "KoNECT·영어회화 필요",
+        "req_certs": [
+          "cro",
+          "speak"
+        ],
         "exam_gate": ""
       }
     },
@@ -1732,8 +1741,9 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [
+          "drive"
+        ],
         "exam_gate": ""
       }
     },
@@ -1804,8 +1814,9 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [
+          "drive"
+        ],
         "exam_gate": ""
       }
     },
@@ -1867,8 +1878,12 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "4년제",
-        "ri_req": false,
-        "extra_req": "의학물리 석·박사 / RI",
+        "req_certs": [],
+        "any_certs": [
+          "grad",
+          "ri"
+        ],
+        "any_label": "석·박사 / RI 필요",
         "exam_gate": ""
       }
     },
@@ -1939,8 +1954,9 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "초음파 스캔·자격 필요",
+        "req_certs": [
+          "us"
+        ],
         "exam_gate": ""
       }
     },
@@ -2008,8 +2024,9 @@
         "min_exp": 0,
         "min_toeic": 700,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [
+          "com"
+        ],
         "exam_gate": ""
       }
     },
@@ -2088,9 +2105,11 @@
         "min_exp": 0,
         "min_toeic": 800,
         "min_degree": "4년제",
-        "ri_req": false,
-        "extra_req": "",
-        "exam_gate": "NCS·경력/석사"
+        "req_certs": [
+          "com",
+          "hist"
+        ],
+        "exam_gate": "NCS 별도"
       }
     },
     {
@@ -2150,8 +2169,10 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "비파괴 기사·운전 필요",
+        "req_certs": [
+          "ndt",
+          "drive"
+        ],
         "exam_gate": ""
       }
     },
@@ -2239,8 +2260,12 @@
         "min_exp": 0,
         "min_toeic": 800,
         "min_degree": "",
-        "ri_req": true,
-        "extra_req": "",
+        "req_certs": [],
+        "any_certs": [
+          "ri",
+          "nuc"
+        ],
+        "any_label": "RI · 원자력기사 필요",
         "exam_gate": "NCS·전공 별도"
       }
     },
@@ -2310,8 +2335,7 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": ""
       }
     },
@@ -2385,8 +2409,7 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": "필기·체력 별도"
       }
     },
@@ -2455,8 +2478,7 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": "KIHA 기준"
       }
     },
@@ -2526,8 +2548,7 @@
         "min_exp": 24,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": false,
-        "extra_req": "",
+        "req_certs": [],
         "exam_gate": ""
       }
     },
@@ -2597,9 +2618,11 @@
         "min_exp": 0,
         "min_toeic": 0,
         "min_degree": "",
-        "ri_req": true,
-        "extra_req": "",
-        "exam_gate": "운전면허 필수"
+        "req_certs": [
+          "ri",
+          "drive"
+        ],
+        "exam_gate": ""
       }
     },
     {
@@ -2672,9 +2695,14 @@
         "min_exp": 0,
         "min_toeic": 800,
         "min_degree": "4년제",
-        "ri_req": false,
-        "extra_req": "",
-        "exam_gate": "NCS·RI 우대"
+        "req_certs": [],
+        "any_certs": [
+          "ri",
+          "nuc",
+          "grad"
+        ],
+        "any_label": "RI · 원자력기사 · 석사",
+        "exam_gate": "NCS 별도"
       }
     }
   ],
