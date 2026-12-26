@@ -921,20 +921,37 @@
     box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .12s;
   }
   .sim-item:hover,.sim-item.is-open{border-color:var(--accent-line)}
+  .sim-tier-head{
+    display:flex;align-items:center;gap:8px;margin:16px 2px 6px;padding-bottom:6px;
+    border-bottom:1px solid var(--line);font-size:13px;font-weight:750;color:var(--ink);
+  }
+  .sim-tier-head:first-child{margin-top:4px}
+  .sim-tier-head .n{
+    font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;
+    background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+  }
   .sim-row{
     width:100%;border:none;background:transparent;color:inherit;font:inherit;text-align:left;
     padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
   }
   .sim-left{min-width:0;flex:1}
-  .sim-name-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sim-name-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
   .sim-name{font-size:14px;font-weight:700;color:var(--ink)}
-  .sim-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted)}
-  .sim-grade{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid transparent}
-  .sim-grade.g-anchor{background:var(--ok-soft,rgba(16,185,129,0.12));color:var(--ok);border-color:rgba(16,185,129,0.3)}
-  .sim-grade.g-sample{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
-  .sim-grade.g-tier{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
-  .sim-pf{font-size:11px;font-weight:650;padding:1px 6px;border-radius:5px;background:rgba(99,102,241,0.1);color:#6366f1}
-  .sim-cut{font-size:11px;font-weight:650;padding:1px 6px;border-radius:5px;background:var(--warn-soft);color:var(--warn)}
+  .sim-reg{font-size:12px;color:var(--faint);font-weight:500}
+  .sim-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted);line-height:1.4}
+  .sim-meta-sep{color:var(--line-strong)}
+  .sim-tag{
+    font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;
+    background:var(--surface-subtle);color:var(--muted);border:1px solid var(--line);
+  }
+  .sim-tag.is-strong{color:var(--ink-2);border-color:var(--line-strong);font-weight:650}
+  .sim-tag.is-fail{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line);font-weight:700}
+  .sim-tag.is-blind{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line);font-weight:650}
+  .sim-age-note{
+    margin-top:8px;padding:7px 10px;border-radius:var(--r-sm);
+    background:var(--surface-subtle);border:1px solid var(--line);
+    font-size:11.5px;color:var(--muted);line-height:1.45;
+  }
   .sim-right{flex:none;text-align:right;min-width:118px}
   .sim-prob{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
   .sim-prob.p-ok{color:var(--ok)}
@@ -2063,6 +2080,10 @@
           <input type="number" id="simKuksi" inputmode="numeric" min="0" max="250" step="1" placeholder="미입력 (예: 225)">
         </div>
         <div class="sim-field">
+          <label for="simAge">만 나이 (선택)</label>
+          <input type="number" id="simAge" inputmode="numeric" min="18" max="60" step="1" placeholder="미입력 (예: 27)">
+        </div>
+        <div class="sim-field">
           <label for="simRiLevel">방사선 안전면허 (RI·SRI)</label>
           <select id="simRiLevel">
             <option value="">미보유</option>
@@ -2284,7 +2305,8 @@
         <option value="티어추정">티어추정</option>
       </select>
       <select id="simSort">
-        <option value="grade_prob">실측·표본 우선 (기본)</option>
+        <option value="tier_group">상종 · 2차 · 공공 순 (기본)</option>
+        <option value="grade_prob">실측 · 표본 우선</option>
         <option value="prob_desc">통과 추정 높은순</option>
         <option value="prob_asc">통과 추정 낮은순</option>
         <option value="beds_desc">병상수 많은순</option>
@@ -5075,6 +5097,7 @@ function getAltUserCtx(){
     isFresh: expMonths < 6,
     toeic: Number(prof.toeic || 0),
     gpa: Number(prof.gpa || 0),
+    age: Number(prof.age || 0) || 0,
     is3Yr: String(prof.degree || "").startsWith("3년"),
   };
 }
@@ -5082,6 +5105,14 @@ function getAltUserCtx(){
 function evalSingleCond(cond, ctx){
   const c = ctx.certs;
   if (!cond || cond.always) return { ok: true, missType: "", shortMiss: "", curNote: "" };
+  if (cond.max_age > 0){
+    if (!ctx.age) return { ok: true, missType: "", shortMiss: "", curNote: "만 나이 미입력" };
+    const ok = ctx.age <= cond.max_age;
+    return {
+      ok, missType: "miss", shortMiss: `만 ${cond.max_age}세 이하`,
+      curNote: !ok ? `현재 만 ${ctx.age}세 · 상한 초과` : (ctx.age >= 28 ? `현재 만 ${ctx.age}세 · 제대군인 연장 확인` : `현재 만 ${ctx.age}세`)
+    };
+  }
   if (cond.exp > 0){
     const gradOk = cond.or_grad && GRAD_RANK[c.grad] >= GRAD_RANK[cond.or_grad];
     const ok = ctx.expMonths >= cond.exp || !!gradOk;
@@ -5916,7 +5947,7 @@ document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("cl
 
 // === Pass Probability Simulator (Web Worker 10,000-iter Monte Carlo) ===
 const SIM_STORAGE_KEY = "radSimProfile";
-const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", has_ri:false, certs:{} };
+const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", age:"", has_ri:false, certs:{} };
 let SIM_PARAMS = null;
 let SIM_RESULTS = [];
 let SIM_BAND = "";
@@ -5957,6 +5988,7 @@ function validateAndReadSimForm(){
   const exp_tier = $("simExpTier").value || "무경력";
   const expRaw = ($("simExpMonths").value ?? "").trim();
   const kuksiRaw = ($("simKuksi").value ?? "").trim();
+  const ageRaw = ($("simAge")?.value ?? "").trim();
 
   if (gpaRaw === ""){
     return { ok:false, error:"학점을 입력해 주세요 (2.0 ~ 4.5)." };
@@ -5991,6 +6023,15 @@ function validateAndReadSimForm(){
     kuksi = Math.round(kv);
   }
 
+  let age = "";
+  if (ageRaw !== ""){
+    const av = Number(ageRaw);
+    if (!Number.isFinite(av) || av < 18 || av > 60){
+      return { ok:false, error:"만 나이는 18 ~ 60 사이로 입력해 주세요." };
+    }
+    age = Math.round(av);
+  }
+
   const certs = readSimCertsFromDom();
   const riLevel = certs.ri_level;
   return {
@@ -6004,6 +6045,7 @@ function validateAndReadSimForm(){
       dept: $("simDept").value || "영상",
       track: $("simTrack").value || "정규직",
       kuksi,
+      age,
       has_ri: riLevel === "ri" || riLevel === "sri",
       certs,
     },
@@ -6029,6 +6071,7 @@ function writeSimForm(p){
   $("simDept").value = v.dept;
   $("simTrack").value = v.track;
   $("simKuksi").value = v.kuksi === "" || v.kuksi == null ? "" : v.kuksi;
+  if ($("simAge")) $("simAge").value = v.age === "" || v.age == null ? "" : v.age;
   if ($("simRiLevel")) $("simRiLevel").value = nc.ri_level;
   if ($("simHist")) $("simHist").value = nc.hist ? String(nc.hist) : "";
   if ($("simCom")) $("simCom").value = nc.com ? String(nc.com) : "";
@@ -6388,9 +6431,15 @@ function renderScoreVsCutBar(detail, combinedDetail){
   }
 
   const warnEl = $("simCutWarn");
+  const curProf = SIM_LAST_PROF || loadSimProfile();
+  const isFreshOlder = Number(curProf.age || 0) >= 28 && (curProf.exp_tier === "무경력" || Number(curProf.exp_months || 0) < 6);
+  const isBlindHosp = detail.regime === "pass_fail_screen" || detail.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[detail.name]?.blind_type);
   if (active.cut_failed){
     warnEl.hidden = false;
     warnEl.textContent = `공식 어학 기준(토익 ${detail.official_toeic_cut}점${detail.toeic_alt_speak ? ` 또는 스피킹 ${detail.toeic_alt_speak}+` : ""}) 미달로 서류 자동 탈락입니다.`;
+  } else if (isFreshOlder && !isBlindHosp && curProf.track === "정규직"){
+    warnEl.hidden = false;
+    warnEl.textContent = `참고 (만 ${curProf.age}세·무경력): 비블라인드 사립 정규직은 신졸 연령이 불리할 수 있어 블라인드 국립대·공공병원·계약직 경력 병행을 권장합니다. (임의 감점 미적용)`;
   } else {
     warnEl.hidden = true;
   }
@@ -6503,7 +6552,9 @@ function renderSimResults(){
   const tier = $("simTier").value || "";
   const reg = $("simRegion").value || "";
   const grade = $("simGrade").value || "";
-  const sortBy = $("simSort").value || "grade_prob";
+  const sortBy = $("simSort").value || "tier_group";
+  const tierRank = t => ({ "상급종합": 0, "2차대학": 1, "공공·의료원": 2, "검진·기관": 3 }[t] ?? 9);
+  const tierTitle = t => ({ "상급종합": "상급종합병원", "2차대학": "2차 대학병원", "공공·의료원": "공공·의료원·보훈", "검진·기관": "검진·유관기관" }[t] || t);
 
   let list = SIM_RESULTS.filter(r => {
     if (SIM_BAND && simBandOf(r) !== SIM_BAND) return false;
@@ -6515,6 +6566,7 @@ function renderSimResults(){
   });
 
   list.sort((a, b) => {
+    if (sortBy === "tier_group") return (tierRank(a.tier) - tierRank(b.tier)) || (dataGradeOrder(a.data_grade) - dataGradeOrder(b.data_grade)) || (b.prob - a.prob) || ((b.beds||0) - (a.beds||0));
     if (sortBy === "grade_prob") return (dataGradeOrder(a.data_grade) - dataGradeOrder(b.data_grade)) || (b.prob - a.prob) || ((b.beds||0) - (a.beds||0));
     if (sortBy === "prob_asc") return (a.prob - b.prob) || a.name.localeCompare(b.name, "ko");
     if (sortBy === "beds_desc") return ((b.beds||0) - (a.beds||0)) || (b.prob - a.prob);
@@ -6523,6 +6575,9 @@ function renderSimResults(){
   });
 
   $("emptySim").hidden = list.length > 0;
+  const curProf = SIM_LAST_PROF || loadSimProfile();
+  const isFreshOlder = Number(curProf.age || 0) >= 28 && (curProf.exp_tier === "무경력" || Number(curProf.exp_months || 0) < 6);
+  const grouped = sortBy === "tier_group" && !tier;
   const renderChangeCards = (items, cutFailed) => items.map(item => {
     const fromL = simLevelLabel(item.from, cutFailed);
     const toL = simLevelLabel(item.to, false);
@@ -6537,13 +6592,12 @@ function renderSimResults(){
     </div>`;
   }).join("");
 
-  $("simList").innerHTML = list.map(r => {
+  const renderSimRow = r => {
     const band = simBandOf(r);
-    const tm = tierMeta(r.tier);
-    const gCls = r.data_grade === "실측앵커" ? "g-anchor" : (r.data_grade === "표본보정" ? "g-sample" : "g-tier");
     const barColor = band === "ok" ? "var(--ok)" : band === "mid" ? "var(--accent)" : band === "amb" ? "var(--amber)" : "var(--warn)";
     const isOpen = SIM_OPEN_HOSP === r.name;
     const ch = SIM_ROI_CACHE[r.name];
+    const isBlindHosp = r.regime === "pass_fail_screen" || r.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[r.name]?.blind_type);
     let roiHtml = "";
     if (isOpen && ch){
       const hasScore = ch.scoreItems.length > 0;
@@ -6557,6 +6611,9 @@ function renderSimResults(){
         ${r.has_next_exam ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>` : ""}
         ${r.stage_note ? `<span>· ${esc(r.stage_note)}</span>` : ""}
       </div>`;
+      const ageHintHtml = (isFreshOlder && !isBlindHosp && curProf.track === "정규직")
+        ? `<div class="sim-age-note">참고(만 ${curProf.age}세·무경력): 비블라인드 사립 정규직은 신졸 연령이 불리할 수 있어 블라인드 국립대·계약직 경력 병행을 권장합니다.</div>`
+        : "";
       roiHtml = `
         <div class="sim-roi-box">
           ${stageInfoHtml}
@@ -6565,6 +6622,7 @@ function renderSimResults(){
             <button type="button" class="btn sm" data-sim-intel="${esc(r.name)}">병원 상세 보기</button>
           </div>
           ${groupsHtml}
+          ${ageHintHtml}
         </div>`;
     }
     const probText = r.pf_pass ? "적부 통과" : simLevelLabel(r.prob, r.cut_failed);
@@ -6577,22 +6635,24 @@ function renderSimResults(){
         ? `자격 충족 · ${nextLbl}`
         : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
     const stageStr = (r.stages || ["서류", "면접"]).join("→");
+    const gradeTxt = r.regime === "pass_fail_screen"
+      ? "서류 적부"
+      : `${r.data_grade}${r.sample_n ? ` n=${r.sample_n}` : ""}`;
+    const gradeStrong = r.regime === "pass_fail_screen" || r.data_grade === "실측앵커";
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
         <div class="sim-left">
           <div class="sim-name-row">
             <span class="sim-name">${esc(r.name)}</span>
-            <span class="tier-micro ${tm.cls}">${esc(r.tier)}</span>
+            ${r.region ? `<span class="sim-reg">${esc(r.region)}</span>` : ""}
+            ${!grouped ? `<span class="sim-tag">${esc(r.tier)}</span>` : ""}
           </div>
           <div class="sim-sub">
-            <span>${esc(r.region || "")}</span>
-            ${r.regime === "pass_fail_screen"
-              ? `<span class="sim-grade g-anchor">서류 적부</span>`
-              : `<span class="sim-grade ${gCls}">${esc(r.data_grade)}${r.sample_n ? ` (n=${r.sample_n})` : ""}</span>`}
-            <span class="sim-row-flow">${esc(stageStr)}</span>
-            ${r.regime === "pass_fail_screen" ? `<span class="sim-pf">${esc(nextLbl)}</span>` : ""}
-            ${r.official_toeic_cut > 0 ? `<span class="sim-cut">공식 토익 ${r.official_toeic_cut}+</span>` : ""}
-            ${r.kuksi_weight > 0 ? `<span class="icat-tag">국시반영</span>` : ""}
+            <span class="sim-tag${gradeStrong ? " is-strong" : ""}">${esc(gradeTxt)}</span>
+            <span>${esc(stageStr)}</span>
+            ${r.official_toeic_cut > 0 ? `<span class="sim-tag${r.cut_failed ? " is-fail" : ""}">토익 ${r.official_toeic_cut}+</span>` : ""}
+            ${r.kuksi_weight > 0 ? `<span class="sim-tag">국시반영</span>` : ""}
+            ${isFreshOlder && isBlindHosp ? `<span class="sim-tag is-blind">연령 블라인드</span>` : ""}
           </div>
         </div>
         <div class="sim-right">
@@ -6603,7 +6663,21 @@ function renderSimResults(){
       </button>
       ${roiHtml}
     </div>`;
-  }).join("");
+  };
+
+  if (grouped){
+    const tiers = ["상급종합", "2차대학", "공공·의료원", "검진·기관"];
+    const knownSet = new Set(tiers);
+    const extraTiers = [...new Set(list.map(r => r.tier).filter(t => !knownSet.has(t)))];
+    $("simList").innerHTML = [...tiers, ...extraTiers].map(tk => {
+      const grp = list.filter(r => r.tier === tk);
+      if (!grp.length) return "";
+      return `<div class="sim-tier-head"><span>${esc(tierTitle(tk))}</span><span class="n">${grp.length}</span></div>` +
+        grp.map(renderSimRow).join("");
+    }).join("");
+  } else {
+    $("simList").innerHTML = list.map(renderSimRow).join("");
+  }
 
   $("simList").querySelectorAll("[data-sim-hosp]").forEach(btn => btn.addEventListener("click", () => {
     const hname = btn.dataset.simHosp;
@@ -7108,7 +7182,7 @@ $("simExpTier").addEventListener("change", () => {
   if (isNone) $("simExpMonths").value = 0;
   else if (Number($("simExpMonths").value || 0) === 0) $("simExpMonths").value = 12;
 });
-["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simRiLevel"].forEach(id => {
+["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simAge","simRiLevel"].forEach(id => {
   $(id).addEventListener("input", () => {
     clearTimeout(SIM_DEBOUNCE);
     SIM_DEBOUNCE = setTimeout(runSimAll, 120);
