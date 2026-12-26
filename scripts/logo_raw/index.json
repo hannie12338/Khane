@@ -1217,8 +1217,13 @@
   ]
  },
  "KARA": {
-  "from": "kara-campus.or.kr",
-  "page": "https://kara-campus.or.kr/main/main.do",
-  "files": []
+  "from": "https://kara-campus.or.kr/common/image/ci.svg",
+  "page": "https://kara-campus.or.kr",
+  "files": [
+   {
+    "url": "https://kara-campus.or.kr/common/image/ci.svg",
+    "file": "53b6a0d1fca0.bin"
+   }
+  ]
  }
 }
