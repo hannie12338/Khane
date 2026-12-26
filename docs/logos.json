@@ -2313,10 +2313,33 @@
    "page": "http://www.nmh.go.kr",
    "from": "https://i.namu.wiki/i/hUngjD521aA10s9pP8xUaVUHPsBioqoYJyjUSxWfOuIvg8oG2rQ5Qu7SeruvuHW7h7Nk8QQKq3me10l_o2MUgiTPDcE507ASmH2hAEKhfDxd1fLZrYlli07tF0wxyci8zx7vD7cj2sdJIapT8Tdc4w.svg",
    "algo": 2
+  },
+  "KMI": {
+   "url": "logos/0a7e3bfa2021.png",
+   "src": "https://www.kmi.or.kr/images/common/logo/img-kmi-logotype.webp",
+   "page": "https://www.kmi.or.kr",
+   "from": "www.kmi.or.kr",
+   "algo": 2
+  },
+  "K-MEDI": {
+   "url": "logos/67ad7c19bc44.png",
+   "src": "https://www.k-medi.or.kr/images/header/logo.png",
+   "page": "https://www.k-medi.or.kr/web/index.do;jsessionid=55226E3FDC11460DBAEA68EF69788032",
+   "from": "www.k-medi.or.kr",
+   "algo": 2
+  },
+  "KoFONS": {
+   "url": "logos/7259699d8050.png",
+   "src": "https://www.kofons.or.kr/publish/image/common/topLogo.png",
+   "page": "https://www.kofons.or.kr/web/main/mainPage.do",
+   "from": "www.kofons.or.kr",
+   "algo": 2
   }
  },
  "failed": {
   "레이": "www.raymedical.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.raymedical.com']' returned non-zero exit status 22.",
-  "테크하임": "www.techheim.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.techheim.com']' returned non-zero exit status 60."
+  "테크하임": "www.techheim.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.techheim.com']' returned non-zero exit status 60.",
+  "KOSHA": "로고 후보 없음",
+  "KARA": "www.ri.or.kr: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.ri.or.kr']' returned non-zero exit status 60."
  }
 }
