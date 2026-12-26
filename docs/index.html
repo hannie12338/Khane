@@ -1176,15 +1176,115 @@
     .alt-tt-list .alt-tt-sched{display:none}
     .alt-tt-list .alt-tt-m{height:15px;line-height:15px;font-size:9px}
   }
-  #jobViewSeg{margin:0 0 10px}
-  #jobMap{height:min(68vh,640px);min-height:360px;border-radius:var(--r-lg);border:1px solid var(--line);z-index:0;isolation:isolate}
-  :root[data-theme="dark"] #jobMap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}
-  .map-note{font-size:12px;color:var(--faint);margin-top:8px}
+  /* Subbar: View switch + Unified checkbox toggles */
+  .jobs-subbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin:0 0 11px;
+  }
+  .jobs-subbar #jobViewSeg{margin:0}
+  .jobs-toggles{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .toggle-chip{
+    display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 11px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    font-size:12.5px;font-weight:500;cursor:pointer;user-select:none;
+    box-shadow:var(--shadow-sm);transition:all .12s ease;white-space:nowrap;
+  }
+  .toggle-chip:hover{border-color:var(--line-strong);color:var(--ink)}
+  .toggle-chip input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+  .toggle-chip:has(input:checked){
+    border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent);font-weight:650;
+  }
+
+  /* South Korea-locked Map Layout */
+  .map-bar{
+    display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 9px;
+  }
+  .map-rbtn{
+    height:27px;padding:0 10px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;
+    cursor:pointer;transition:all .12s;white-space:nowrap;
+  }
+  .map-rbtn:hover{border-color:var(--line-strong);color:var(--ink)}
+  .map-rbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+  .map-layout{
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:12px;align-items:stretch;
+  }
+  #jobMap{
+    height:min(70vh,650px);min-height:460px;border-radius:var(--r-lg);
+    border:1px solid var(--line);z-index:0;isolation:isolate;
+    background:linear-gradient(180deg,#eaf2fb 0%,#dde9f8 100%);
+  }
+  :root[data-theme="dark"] #jobMap{
+    background:linear-gradient(180deg,#0b1322 0%,#0f192d 100%);
+  }
+  .kr-prov-lbl{
+    background:transparent;border:none;box-shadow:none;pointer-events:none;
+    font-size:11px;font-weight:700;color:#475569;letter-spacing:-0.02em;
+    text-shadow:0 1px 2px rgba(255,255,255,0.9),0 0 4px rgba(255,255,255,0.85);
+    white-space:nowrap;
+  }
+  :root[data-theme="dark"] .kr-prov-lbl{
+    color:#94a3b8;text-shadow:0 1px 3px rgba(0,0,0,0.9);
+  }
+  .leaflet-container .leaflet-control-attribution{
+    background:rgba(255,255,255,0.72);font-size:10px;color:#64748b;
+  }
+  :root[data-theme="dark"] .leaflet-container .leaflet-control-attribution{
+    background:rgba(15,23,42,0.75);color:#94a3b8;
+  }
+  .map-side{
+    display:flex;flex-direction:column;height:min(70vh,650px);min-height:460px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-card);overflow:hidden;
+  }
+  .map-side-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface-subtle);
+    font-size:12.5px;font-weight:700;color:var(--ink);
+  }
+  .map-side-sub{font-size:11.5px;font-weight:500;color:var(--faint)}
+  .map-side-body{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+  .map-card{
+    border:1px solid var(--line);border-radius:var(--r-md);padding:9px 11px;
+    background:var(--card);transition:border-color .12s,background .12s;cursor:pointer;
+  }
+  .map-card:hover,.map-card.is-sel{border-color:var(--accent-line);background:var(--row-hover)}
+  .map-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .map-card-org{font-size:13px;font-weight:700;color:var(--ink)}
+  .map-card-place{font-size:11px;color:var(--faint)}
+  .map-card-jobs{margin:5px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  .map-card-jobs li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+  .map-card-jobs a{color:var(--ink-2);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .map-card-jobs a:hover{color:var(--accent);text-decoration:underline}
+  .map-card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;padding-top:5px;border-top:1px dashed var(--line)}
+  .map-naver{font-size:11.5px;font-weight:600;color:var(--accent);text-decoration:none}
+  .map-naver:hover{text-decoration:underline}
+  .kr-pin{
+    display:flex;align-items:center;justify-content:center;border-radius:999px;
+    color:#fff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;
+    box-shadow:0 2px 7px rgba(15,23,42,0.32),0 0 0 2px #fff;
+    transition:transform .12s ease;
+  }
+  .kr-pin:hover{transform:scale(1.16)}
+  .kr-pin.is-soon{background:#d92d20}
+  .kr-pin.is-norm{background:#2563eb}
+  .kr-pin.is-approx{background:rgba(37,99,235,0.72);box-shadow:0 1px 4px rgba(15,23,42,0.22),0 0 0 2px rgba(255,255,255,0.85);border:1.5px dashed #fff}
+  .kr-pin.is-approx.is-soon{background:rgba(217,45,32,0.78)}
+  .map-note{font-size:11.5px;color:var(--faint);margin-top:8px}
   .map-org+.map-org{border-top:1px solid #ddd;margin-top:8px;padding-top:8px}
   .map-org ul{margin:4px 0;padding-left:16px}
   .map-org b{font-weight:600;white-space:nowrap}
   .map-org b.soon{color:#d92d20}
   .map-approx{font-size:11.5px;color:#667;margin-bottom:6px}
+  @media (max-width:900px){
+    .map-layout{grid-template-columns:1fr}
+    #jobMap{height:min(54vh,440px);min-height:320px}
+    .map-side{height:auto;min-height:0;max-height:340px}
+    .jobs-subbar{gap:7px}
+    .toggle-chip{height:29px;padding:0 9px;font-size:11.5px}
+    .map-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+    .map-bar::-webkit-scrollbar{display:none}
+  }
 </style>
 </head>
 <body>
@@ -1192,10 +1292,30 @@
   <div class="wrap topbar-inner">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#112b5e"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+        <defs>
+          <linearGradient id="bm" x1="0" y1="0" x2="0.85" y2="1">
+            <stop offset="0" stop-color="#0b1e4b"/>
+            <stop offset="0.55" stop-color="#173a8c"/>
+            <stop offset="1" stop-color="#2563eb"/>
+          </linearGradient>
+          <radialGradient id="bmGlow" cx="50%" cy="50%" r="48%">
+            <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.34"/>
+            <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
         <rect width="64" height="64" rx="15" fill="url(#bm)"/>
-        <path d="M28 16h8v12h12v8H36v12h-8V36H16v-8h12z" fill="#eef6ff"/>
-        <circle cx="49" cy="15" r="5.5" fill="#f5c542"/>
+        <rect width="64" height="64" rx="15" fill="url(#bmGlow)"/>
+        <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="1.5"/>
+        <g fill="none" stroke="#e8f3ff" stroke-width="2.15" stroke-opacity="0.92">
+          <ellipse cx="32" cy="32" rx="20.5" ry="8.2"/>
+          <ellipse cx="32" cy="32" rx="20.5" ry="8.2" transform="rotate(60 32 32)"/>
+          <ellipse cx="32" cy="32" rx="20.5" ry="8.2" transform="rotate(-60 32 32)"/>
+        </g>
+        <circle cx="32" cy="32" r="7" fill="#60a5fa" fill-opacity="0.26"/>
+        <circle cx="32" cy="32" r="4.1" fill="#ffffff"/>
+        <circle cx="52.5" cy="32" r="2.6" fill="#7dd3fc"/>
+        <circle cx="21.75" cy="14.25" r="2.6" fill="#ffffff"/>
+        <circle cx="21.75" cy="49.75" r="2.6" fill="#ffffff"/>
       </svg>
       <h1>방사선사 채용 트래커</h1>
     </div>
@@ -1347,19 +1467,42 @@
           <option value="seen">최근 발견순</option>
           <option value="org">병원명순</option>
         </select>
-        <label class="chk-inline"><input type="checkbox" id="hideCond"> 경력 필수 공고 제외</label>
-        <label class="chk-inline"><input type="checkbox" id="onlyGrad"> 졸업예정자 가능만</label>
       </div>
     </div>
 
     <div class="clinic-banner" id="clinicBanner" hidden></div>
 
-    <div class="seg" role="group" aria-label="공고 보기 방식" id="jobViewSeg">
-      <button type="button" data-jview="list" aria-pressed="true">목록</button>
-      <button type="button" data-jview="map" aria-pressed="false">지도</button>
+    <div class="jobs-subbar">
+      <div class="seg" role="group" aria-label="공고 보기 방식" id="jobViewSeg">
+        <button type="button" data-jview="list" aria-pressed="true">목록</button>
+        <button type="button" data-jview="map" aria-pressed="false">지도</button>
+      </div>
+      <div class="jobs-toggles">
+        <label class="toggle-chip"><input type="checkbox" id="hideCond"><span>경력 필수 공고 제외</span></label>
+        <label class="toggle-chip"><input type="checkbox" id="onlyGrad"><span>졸업예정자 가능만</span></label>
+      </div>
     </div>
     <div id="jobMapWrap" hidden>
-      <div id="jobMap"></div>
+      <div class="map-bar" id="jobMapRegions" role="group" aria-label="대한민국 권역 바로가기">
+        <button type="button" class="map-rbtn" data-mreg="all" aria-pressed="true">대한민국 전체</button>
+        <button type="button" class="map-rbtn" data-mreg="capital" aria-pressed="false">수도권</button>
+        <button type="button" class="map-rbtn" data-mreg="chungcheong" aria-pressed="false">충청·대전</button>
+        <button type="button" class="map-rbtn" data-mreg="daegu" aria-pressed="false">대구·경북</button>
+        <button type="button" class="map-rbtn" data-mreg="busan" aria-pressed="false">부산·울산·경남</button>
+        <button type="button" class="map-rbtn" data-mreg="honam" aria-pressed="false">광주·호남</button>
+        <button type="button" class="map-rbtn" data-mreg="gangwon" aria-pressed="false">강원</button>
+        <button type="button" class="map-rbtn" data-mreg="jeju" aria-pressed="false">제주</button>
+      </div>
+      <div class="map-layout">
+        <div id="jobMap"></div>
+        <aside class="map-side" aria-label="지도 공고 목록">
+          <div class="map-side-head">
+            <span id="mapSideTitle">대한민국 접수 중 공고</span>
+            <span class="map-side-sub" id="mapSideCount">0곳</span>
+          </div>
+          <div class="map-side-body" id="mapSideList"></div>
+        </aside>
+      </div>
       <div class="map-note" id="jobMapNote"></div>
     </div>
 
@@ -2197,6 +2340,7 @@ function applyTheme(mode){
   const eff = currentTheme === "system" ? (darkMql.matches ? "dark" : "light") : currentTheme;
   document.documentElement.setAttribute("data-theme", eff);
   document.querySelectorAll("#themeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeVal === currentTheme)));
+  if (typeof updateJobMapTheme === "function") updateJobMapTheme();
 }
 darkMql.addEventListener("change", () => { if (currentTheme === "system") applyTheme("system"); });
 applyTheme(currentTheme);
@@ -3266,16 +3410,60 @@ function renderClinicBanner(show){
   if (btnRef) btnRef.addEventListener("click", runClinicRefreshNow);
 }
 
-// ── 공고 지도 (OpenStreetMap, 키·결제 없음) ──
-let JOB_VIEW = "list", JOB_MAP_LIST = [], JOB_MAP = null, JOB_MAP_LAYER = null, JOB_GEO = null, JOB_MAP_LOADING = null, JOB_MAP_FIT = "";
+// ── 공고 지도 (대한민국 17개 시·도 벡터 지도 고정 + 우측 공고 패널) ──
+var JOB_VIEW = "list", JOB_MAP_LIST = [], JOB_MAP = null, JOB_MAP_POLY = null, JOB_MAP_LAYER = null, JOB_GEO = null, JOB_KR_GEO = null, JOB_MAP_LOADING = null, JOB_MAP_FIT = "", JOB_MAP_REGION = "all", JOB_MAP_SEL_KEY = "";
+
+const KR_MAX_BOUNDS = [[32.85, 124.55], [38.75, 131.05]];
+const KR_REGION_VIEWS = {
+  all:         { bounds: [[33.15, 125.75], [38.45, 129.65]], label: "대한민국 전체" },
+  capital:     { bounds: [[37.12, 126.55], [37.82, 127.45]], label: "수도권" },
+  chungcheong: { bounds: [[36.05, 126.45], [37.08, 127.95]], label: "충청·대전" },
+  daegu:       { bounds: [[35.60, 128.15], [36.85, 129.55]], label: "대구·경북" },
+  busan:       { bounds: [[34.95, 128.35], [35.72, 129.45]], label: "부산·울산·경남" },
+  honam:       { bounds: [[34.65, 126.35], [36.00, 127.65]], label: "광주·호남" },
+  gangwon:     { bounds: [[37.10, 127.65], [38.30, 129.25]], label: "강원" },
+  jeju:        { bounds: [[33.15, 126.15], [33.58, 126.98]], label: "제주" },
+};
+const KR_LABEL_POS = {
+  "서울":[37.56,126.98],"인천":[37.45,126.62],"경기":[37.33,127.35],"강원":[37.75,128.38],
+  "충북":[36.82,127.78],"충남":[36.52,126.82],"대전":[36.35,127.38],"세종":[36.56,127.27],
+  "전북":[35.72,127.15],"전남":[34.92,126.92],"광주":[35.16,126.85],"경북":[36.45,128.78],
+  "대구":[35.87,128.60],"경남":[35.34,128.28],"부산":[35.18,129.08],"울산":[35.54,129.31],"제주":[33.37,126.54]
+};
+
+function krProvStyle(hover=false){
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (dark){
+    return {
+      fillColor: hover ? "#24344f" : "#182336",
+      fillOpacity: 1,
+      color: hover ? "#60a5fa" : "#2d3f5e",
+      weight: hover ? 1.6 : 1.1,
+    };
+  }
+  return {
+    fillColor: hover ? "#eff6ff" : "#ffffff",
+    fillOpacity: 1,
+    color: hover ? "#3b82f6" : "#b8c7dc",
+    weight: hover ? 1.6 : 1.1,
+  };
+}
+
+function updateJobMapTheme(){
+  if (typeof JOB_MAP_POLY !== "undefined" && JOB_MAP_POLY){
+    JOB_MAP_POLY.setStyle(krProvStyle(false));
+  }
+}
 
 function loadMapAssets(){
   if (!JOB_MAP_LOADING){
     JOB_MAP_LOADING = new Promise((ok, no) => {
       const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "./vendor/leaflet.css"; document.head.appendChild(css);
       const js = document.createElement("script"); js.src = "./vendor/leaflet.js"; js.onload = ok; js.onerror = no; document.head.appendChild(js);
-    }).then(() => fetch("./geo.json", { cache: "no-cache" })).then(r => { if (!r.ok) throw new Error("geo"); return r.json(); })
-      .then(g => { JOB_GEO = g; }).catch(e => { JOB_MAP_LOADING = null; throw e; });
+    }).then(() => Promise.all([
+      fetch("./geo.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("geo"); return r.json(); }),
+      fetch("./kr_provinces.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("kr"); return r.json(); }),
+    ])).then(([g, kr]) => { JOB_GEO = g; JOB_KR_GEO = kr; }).catch(e => { JOB_MAP_LOADING = null; throw e; });
   }
   return JOB_MAP_LOADING;
 }
@@ -3286,12 +3474,13 @@ function mapPins(list, geo){
   list.filter(j => j.left >= 0).forEach(j => {
     const exact = geo.o?.[j.org], area = geo.p?.[j.place];
     const at = exact || area;
-    if (!at){ missing++; return; }
+    if (!at || at[0] < 32.9 || at[0] > 38.75 || at[1] < 124.5 || at[1] > 131.05){ missing++; return; }
     const key = exact ? "o:" + j.org : "p:" + j.place;
-    if (!pins.has(key)) pins.set(key, { at, exact: !!exact, place: j.place || j.region || "", orgs: new Map(), left: 999 });
+    if (!pins.has(key)) pins.set(key, { key, at, exact: !!exact, place: j.place || j.region || "", orgs: new Map(), left: 999, totalJobs: 0 });
     const pin = pins.get(key);
     if (!pin.orgs.has(j.org)) pin.orgs.set(j.org, []);
     pin.orgs.get(j.org).push(j);
+    pin.totalJobs++;
     pin.left = Math.min(pin.left, j.left);
   });
   return { pins: [...pins.values()], missing };
@@ -3310,28 +3499,133 @@ function mapPopupHtml(pin){
   return (pin.exact ? "" : `<div class="map-approx">${esc(pin.place)} 일대 (정확한 위치 아님)</div>`) + orgs;
 }
 
+function renderMapSidebar(pins){
+  const body = $("mapSideList"), title = $("mapSideTitle"), cnt = $("mapSideCount");
+  if (!body) return;
+  const regLabel = (KR_REGION_VIEWS[JOB_MAP_REGION] || KR_REGION_VIEWS.all).label;
+  const sorted = [...pins].sort((a, b) => {
+    if (a.key === JOB_MAP_SEL_KEY) return -1;
+    if (b.key === JOB_MAP_SEL_KEY) return 1;
+    return (a.left - b.left) || (b.totalJobs - a.totalJobs);
+  });
+  if (title) title.textContent = `${regLabel} 접수 중 공고`;
+  if (cnt) cnt.textContent = `${pins.length}개 위치 · ${pins.reduce((s, p) => s + p.totalJobs, 0)}건`;
+  if (!sorted.length){
+    body.innerHTML = `<div class="empty" style="padding:28px 10px">현재 조건에 맞는 지도 공고가 없습니다.</div>`;
+    return;
+  }
+  body.innerHTML = sorted.map(pin => {
+    const orgEntries = [...pin.orgs.entries()];
+    const mainOrg = orgEntries.length === 1 ? orgEntries[0][0] : `${pin.place || orgEntries[0][0]} (${orgEntries.length}개 병원)`;
+    const dBadge = pin.left >= 998 ? (pin.left === 998 ? '<span class="dday muted">상시</span>' : "")
+      : pin.left === 0 ? '<span class="dday today">오늘 마감</span>'
+      : `<span class="dday ${pin.left <= 3 ? "soon" : ""}">D-${pin.left}</span>`;
+    const jobItems = orgEntries.flatMap(([org, jobs]) => jobs.map(j => ({ org, j }))).slice(0, 4).map(({ org, j }) => {
+      const lbl = orgEntries.length > 1 ? `[${org}] ${shortTitle(j)}` : shortTitle(j);
+      const d = j.left >= 998 ? (j.left === 998 ? "상시" : "") : j.left === 0 ? "오늘" : "D-" + j.left;
+      return `<li><a href="${esc(j.url || j.site)}" target="_blank" rel="noopener">${esc(lbl)}</a>${d ? `<span class="dday ${j.left <= 3 ? "soon" : ""}" style="font-size:10px;padding:0 5px">${d}</span>` : ""}</li>`;
+    }).join("");
+    const extraCnt = Math.max(0, pin.totalJobs - 4);
+    const naverQ = orgEntries.length === 1 ? (orgEntries[0][0] + (pin.exact ? "" : " " + pin.place)) : (pin.place + " 병원");
+    return `<div class="map-card ${pin.key === JOB_MAP_SEL_KEY ? "is-sel" : ""}" data-mkey="${esc(pin.key)}" data-lat="${pin.at[0]}" data-lng="${pin.at[1]}">
+      <div class="map-card-top">
+        <span class="map-card-org">${esc(mainOrg)}</span>
+        ${dBadge}
+      </div>
+      <ul class="map-card-jobs">${jobItems}${extraCnt ? `<li style="color:var(--faint);font-size:11px">외 ${extraCnt}건 더 있음</li>` : ""}</ul>
+      <div class="map-card-foot">
+        <span class="map-card-place">${esc(pin.place)}${pin.exact ? "" : " · 대략 위치"}</span>
+        <a class="map-naver" href="https://map.naver.com/p/search/${encodeURIComponent(naverQ)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">네이버 지도 &#8599;</a>
+      </div>
+    </div>`;
+  }).join("");
+  body.querySelectorAll("[data-mkey]").forEach(el => el.addEventListener("click", () => {
+    JOB_MAP_SEL_KEY = el.dataset.mkey;
+    const lat = Number(el.dataset.lat), lng = Number(el.dataset.lng);
+    if (JOB_MAP && isFinite(lat) && isFinite(lng)){
+      JOB_MAP.setView([lat, lng], Math.max(JOB_MAP.getZoom(), 12), { animate: true });
+    }
+    body.querySelectorAll(".map-card").forEach(c => c.classList.toggle("is-sel", c.dataset.mkey === JOB_MAP_SEL_KEY));
+  }));
+}
+
 function drawJobMap(){
-  if (JOB_VIEW !== "map" || !window.L || !JOB_GEO) return;
+  if (JOB_VIEW !== "map" || !window.L || !JOB_GEO || !JOB_KR_GEO) return;
   if (!JOB_MAP){
-    JOB_MAP = L.map("jobMap", { preferCanvas: false }).setView([36.4, 127.8], 7);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(JOB_MAP);
+    JOB_MAP = L.map("jobMap", {
+      preferCanvas: false,
+      maxBounds: KR_MAX_BOUNDS,
+      maxBoundsViscosity: 1.0,
+      minZoom: 6.5,
+      maxZoom: 13,
+      zoomSnap: 0.5,
+      attributionControl: true,
+    });
+    JOB_MAP.attributionControl.setPrefix("대한민국 시·도 행정경계");
+    JOB_MAP_POLY = L.geoJSON(JOB_KR_GEO, {
+      style: () => krProvStyle(false),
+      onEachFeature: (feat, layer) => {
+        layer.on("mouseover", () => layer.setStyle(krProvStyle(true)));
+        layer.on("mouseout", () => layer.setStyle(krProvStyle(false)));
+        layer.on("click", () => {
+          JOB_MAP.fitBounds(layer.getBounds(), { padding: [24, 24], maxZoom: 10, animate: true });
+        });
+      },
+    }).addTo(JOB_MAP);
+    Object.entries(KR_LABEL_POS).forEach(([short, pos]) => {
+      L.marker(pos, {
+        interactive: false,
+        icon: L.divIcon({ className: "kr-prov-lbl", html: esc(short), iconSize: [32, 16], iconAnchor: [16, 8] }),
+      }).addTo(JOB_MAP);
+    });
     JOB_MAP_LAYER = L.layerGroup().addTo(JOB_MAP);
+    JOB_MAP.fitBounds(KR_REGION_VIEWS.all.bounds, { padding: [14, 14], animate: false });
   }
   JOB_MAP.invalidateSize();
   JOB_MAP_LAYER.clearLayers();
   const { pins, missing } = mapPins(JOB_MAP_LIST, JOB_GEO);
   pins.sort((a, b) => b.left - a.left).forEach(pin => {
-    const color = pin.left <= 3 ? "#d92d20" : "#2563eb";
-    L.circleMarker(pin.at, { radius: Math.min(7 + pin.orgs.size, 14), color: pin.exact ? "#fff" : color, weight: 2, dashArray: pin.exact ? null : "3 3", fillColor: color, fillOpacity: pin.exact ? 0.9 : 0.35 })
+    const isSoon = pin.left <= 3;
+    const sz = pin.totalJobs > 1 ? Math.min(22 + pin.totalJobs * 1.5, 30) : 16;
+    const cls = `kr-pin ${isSoon ? "is-soon" : "is-norm"}${pin.exact ? "" : " is-approx"}`;
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="${cls}" style="width:${sz}px;height:${sz}px">${pin.totalJobs > 1 ? pin.totalJobs : ""}</div>`,
+      iconSize: [sz, sz],
+      iconAnchor: [sz / 2, sz / 2],
+    });
+    const mk = L.marker(pin.at, { icon })
       .bindPopup(mapPopupHtml(pin), { maxWidth: 300, maxHeight: 280 })
-      .bindTooltip([...pin.orgs.keys()].slice(0, 3).map(esc).join(", ") + (pin.orgs.size > 3 ? ` 외 ${pin.orgs.size - 3}곳` : ""))
+      .bindTooltip([...pin.orgs.keys()].slice(0, 3).map(esc).join(", ") + (pin.orgs.size > 3 ? ` 외 ${pin.orgs.size - 3}곳` : ""), { direction: "top", offset: [0, -sz / 2] })
       .addTo(JOB_MAP_LAYER);
+    mk.on("click", () => {
+      JOB_MAP_SEL_KEY = pin.key;
+      renderMapSidebar(pins);
+    });
   });
-  $("jobMapNote").textContent = `빨강 = 3일 내 마감 · 진한 핀 = 병원 위치 · 점선 핀 = 지역만 표시${missing ? ` · 위치를 몰라 빠진 공고 ${missing}건` : ""}`;
-  // 필터를 바꿨을 때만 화면을 다시 맞춘다
-  const sig = pins.map(p => p.at.join()).sort().join("|");
-  if (sig !== JOB_MAP_FIT && pins.length){ JOB_MAP_FIT = sig; JOB_MAP.fitBounds(pins.map(p => p.at), { padding: [24, 24], maxZoom: 13, animate: false }); }
+  renderMapSidebar(pins);
+  $("jobMapNote").textContent = `대한민국 지도 고정 · 빨강 = 3일 내 마감 · 숫자 = 공고 수 · 점선 = 지역 중심 표시${missing ? ` · 좌표 미확인 ${missing}건 제외` : ""}`;
+  // 기본은 대한민국 전체 고정, 권역 선택 시 해당 권역으로 이동
+  const sig = JOB_MAP_REGION + "|" + pins.length;
+  if (sig !== JOB_MAP_FIT){
+    JOB_MAP_FIT = sig;
+    const rv = KR_REGION_VIEWS[JOB_MAP_REGION] || KR_REGION_VIEWS.all;
+    JOB_MAP.fitBounds(rv.bounds, { padding: [14, 14], maxZoom: 12, animate: false });
+  }
 }
+
+document.querySelectorAll("#jobMapRegions [data-mreg]").forEach(btn => btn.addEventListener("click", () => {
+  JOB_MAP_REGION = btn.dataset.mreg || "all";
+  JOB_MAP_SEL_KEY = "";
+  document.querySelectorAll("#jobMapRegions [data-mreg]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  if (JOB_MAP){
+    const rv = KR_REGION_VIEWS[JOB_MAP_REGION] || KR_REGION_VIEWS.all;
+    JOB_MAP.fitBounds(rv.bounds, { padding: [14, 14], maxZoom: 12, animate: true });
+    JOB_MAP_FIT = JOB_MAP_REGION + "|" + JOB_MAP_LIST.length;
+    const { pins } = mapPins(JOB_MAP_LIST, JOB_GEO || {});
+    renderMapSidebar(pins);
+  }
+}));
 
 function applyJobView(){
   const map = JOB_VIEW === "map";
@@ -4419,8 +4713,6 @@ function updateMobFilterCount(){
   if ($("fType")?.value) cnt++;
   if (($("sort")?.value || "deadline") !== "deadline") cnt++;
   if ($("fBlind")?.value) cnt++;
-  if ($("hideCond") && $("hideCond").checked) cnt++;
-  if ($("onlyGrad")?.checked) cnt++;
   badge.textContent = cnt;
   badge.hidden = cnt === 0;
 }

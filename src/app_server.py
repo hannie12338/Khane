@@ -377,6 +377,7 @@ class AppHandler(BaseHTTPRequestHandler):
             "/sim_worker.js": "application/javascript; charset=utf-8",
             "/sw.js": "application/javascript; charset=utf-8",
             "/geo.json": "application/json; charset=utf-8",
+            "/kr_provinces.json": "application/json; charset=utf-8",
             "/vendor/leaflet.js": "application/javascript; charset=utf-8",
             "/vendor/leaflet.css": "text/css; charset=utf-8",
             "/sim-hud-bg.jpg": "image/jpeg",
