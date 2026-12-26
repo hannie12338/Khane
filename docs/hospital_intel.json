@@ -30721,7 +30721,8 @@
         "credit": "엠디",
         "license": "보도사진",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwDG9CHdUrvWdzN3UhwFKAD+8ECptVQoMoTpXJYriifudAi3XdnQispJdKdAXiHoJYBA5q9HVKmPSI52zy3rWhPNFuQKGIkvX5WErtXdon+w3XqB+8RXjDElPd3bbRJrftFbfHtEgjenvVGRvsAA"
-      }
+      },
+      "beds": 7
     },
     "경희대학교치과병원": {
       "tier": "2차대학",
@@ -30750,7 +30751,8 @@
         "credit": "직접 저장",
         "license": "원출처 미확인",
         "thumb": "UklGRrYAAABXRUJQVlA4IKoAAADwBACdASoYABEAPu1ur1IppiQiqAgBMB2JZQDE2BIvgFDaCZAxPCxuF+DZOMoDqwAA/rYOS7AYfpajrdPDrIOPaIN7F5XrbNZw3lvK/uqJSu/mFZLbkOkWY3yZFOhceg5nAHIolFarnVvETTiFV6BERGhzi7wRyRX2rTzQgGJ4JgLJpDlpSQTbJ88MHxAvTe9Y3tpOwVS/1lGneLGymZaYoQNdngVEZqKAAA=="
-      }
+      },
+      "beds": 12
     },
     "강동경희대학교치과병원": {
       "tier": "2차대학",
@@ -30817,7 +30819,8 @@
         "credit": "직접 저장",
         "license": "원출처 미확인",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdEf/gI8icHd01os1AQWgAwGGEmb7rGIy8qOahMHnib93K7dCCcpFlCMpK8nW3HvDrW+lU910ouZGU60axioH2Z0Hbk504kud6O3Vew/SmSeq150odPvIkDAWwIiig0KvkDTojA1OEwctIA23joaOh4F4qM2gtQOD4Xd1YAA=="
-      }
+      },
+      "beds": 7
     },
     "조선대학교치과병원": {
       "tier": "2차대학",
@@ -30851,7 +30854,8 @@
         "credit": "전자신문",
         "license": "보도사진",
         "thumb": "UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JZgCdL1ABpP93j67e0NtEuAD8tCPdSEtfvew/D/l5fvd78Yh/8BFEHkaaZ8qw7hCqnxrCLRlnLO2+3srTUB8iqJ5cd7IHeL/KFqFZY0fkq+W97srWJPTRx6D8R6YgkWtynhDVmIgQ7gCAAAA="
-      }
+      },
+      "beds": 5
     },
     "전남대학교치과병원": {
       "tier": "2차대학",
@@ -31003,7 +31007,8 @@
       "blind": {
         "type": "nograde",
         "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
-      }
+      },
+      "beds": 15
     }
   },
   "to_photos": {
