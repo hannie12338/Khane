@@ -1196,6 +1196,85 @@
   }
 
   /* South Korea-locked Map Layout */
+  /* Alt Careers: Spec match banner, Live job badge, Compare table */
+  .alt-spec-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:12px 15px;margin:0 0 12px;box-shadow:var(--shadow-sm);
+  }
+  .alt-spec-left{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .alt-spec-title{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .alt-spec-meta{font-size:12px;color:var(--muted)}
+  .alt-spec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .alt-fit-pill{font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
+  .alt-live-btn{
+    border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);
+    font:inherit;font-size:11px;font-weight:700;padding:1.5px 8px;border-radius:999px;cursor:pointer;
+    transition:all .12s;
+  }
+  .alt-live-btn:hover{background:var(--accent);color:#fff}
+  .alt-cmp-btn{
+    flex:none;border:1px solid var(--line-strong);background:var(--surface-subtle);color:var(--muted);
+    font:inherit;font-size:11px;font-weight:650;padding:2px 8px;border-radius:6px;cursor:pointer;transition:all .12s;
+  }
+  .alt-cmp-btn:hover{border-color:var(--accent-line);color:var(--accent)}
+  .alt-cmp-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .alt-cmp-box{
+    background:var(--card);border:1px solid var(--accent-line);border-radius:var(--r-lg);
+    padding:13px 15px;margin:0 0 14px;box-shadow:var(--shadow-card);
+  }
+  .alt-cmp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .alt-cmp-head h3{margin:0;font-size:13.5px;font-weight:750;color:var(--ink)}
+  .alt-cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .alt-cmp-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
+  .alt-cmp-tbl th,.alt-cmp-tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .alt-cmp-tbl th{width:92px;color:var(--muted);font-weight:700;background:var(--surface-subtle);white-space:nowrap}
+  .alt-cmp-tbl thead th{background:transparent;border-top:none;color:var(--ink);font-size:13px;width:auto}
+  .alt-cmp-rm{border:none;background:transparent;color:var(--faint);cursor:pointer;font-size:13px;margin-left:4px;padding:0 3px}
+  .alt-cmp-rm:hover{color:var(--warn)}
+
+  /* Prep Guide Dashboard */
+  .prep-sec{margin-bottom:18px}
+  .prep-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+  .prep-head h2{margin:0;font-size:15px;font-weight:750;color:var(--ink);letter-spacing:-0.015em}
+  .prep-conflict{
+    border-radius:var(--r-lg);padding:12px 15px;margin-bottom:14px;font-size:12.5px;line-height:1.5;
+    border:1px solid var(--ok-line);background:var(--ok-soft);color:var(--ok);
+  }
+  .prep-conflict.has-warn{border-color:var(--warn-line);background:var(--warn-soft);color:var(--warn)}
+  .prep-conflict ul{margin:6px 0 0;padding-left:18px;color:var(--ink)}
+  .prep-conflict li{margin:3px 0}
+  .prep-add-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .prep-add-bar select{height:32px;font-size:12.5px;max-width:230px}
+  .prep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+  .prep-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:15px 16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:9px;
+  }
+  .prep-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .prep-card-top h3{margin:0;font-size:15px;font-weight:750;color:var(--ink)}
+  .prep-kv{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .prep-kv b{display:inline-block;color:var(--ink);font-weight:700;margin-right:4px}
+  .prep-kv-box{
+    background:var(--surface-subtle);border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;display:flex;flex-direction:column;gap:5px;
+  }
+  .prep-chk-wrap{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:14px 16px;box-shadow:var(--shadow-card);
+  }
+  .prep-prog{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:8px 0 12px}
+  .prep-prog > i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .25s ease}
+  .prep-chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .prep-chk-col{background:var(--surface-subtle);border:1px solid var(--line);border-radius:9px;padding:10px 11px}
+  .prep-chk-col h4{margin:0 0 7px;font-size:12.5px;font-weight:750;color:var(--ink)}
+  .prep-chk-item{display:flex;align-items:flex-start;gap:7px;font-size:12.2px;color:var(--ink-2);margin:5px 0;cursor:pointer;line-height:1.4}
+  .prep-chk-item input{margin:2px 0 0;accent-color:var(--ok);cursor:pointer;flex:none}
+  .prep-chk-item.done span{text-decoration:line-through;color:var(--faint)}
+  @media (max-width:780px){
+    .prep-grid,.prep-chk-grid{grid-template-columns:1fr}
+  }
+
   .map-bar-wrap{
     display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px;
   }
@@ -1372,7 +1451,7 @@
       <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 정보</span><span class="tab-short">병원정보</span> <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSim" aria-selected="false"><span class="tab-full">서류 통과 추정</span><span class="tab-short">추정</span> <span class="badge" id="bSim">0</span></button>
       <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt">0</span></button>
-      <button type="button" role="tab" id="tPrep" aria-selected="false" hidden><span class="tab-full">취준 가이드</span><span class="tab-short">취준</span></button>
+      <button type="button" role="tab" id="tPrep" aria-selected="false"><span class="tab-full">취준 가이드</span><span class="tab-short">취준</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
     </div>
@@ -1591,7 +1670,9 @@
 
     <!-- SUB-PANE A: CAREER ENCYCLOPEDIA -->
     <div id="altGuidePane">
+      <div class="alt-spec-bar" id="altSpecBar"></div>
       <div class="alt-tt" id="altTimetable"></div>
+      <div class="alt-cmp-box" id="altCmpBox" hidden></div>
       <div class="chips" id="altCatChips"></div>
       <div class="controls">
         <div class="search-wrap">
@@ -1788,8 +1869,39 @@
 
   <!-- TAB 2.7: PREP GUIDE (Mac app only: general notes live in local intel) -->
   <section id="pPrep" hidden>
-    <div class="chips" id="genCatChips"></div>
-    <div class="intel-grid" id="genGrid"></div>
+    <div class="prep-conflict" id="prepConflictBox"></div>
+
+    <div class="prep-sec">
+      <div class="prep-head">
+        <h2>내 지원 병원 자소서·면접 치트시트</h2>
+        <div class="prep-add-bar">
+          <select id="prepAddHospSel" aria-label="치트시트에 병원 추가">
+            <option value="">+ 병원 추가해서 치트시트 보기</option>
+          </select>
+          <button type="button" class="btn sm" id="btnPrepAddHosp">추가</button>
+        </div>
+      </div>
+      <div class="prep-grid" id="prepCheatGrid"></div>
+    </div>
+
+    <div class="prep-sec">
+      <div class="prep-head">
+        <h2>전형별 준비 체크리스트</h2>
+        <span style="font-size:12px;color:var(--muted)" id="prepChkSummary">0 / 12 완료</span>
+      </div>
+      <div class="prep-chk-wrap">
+        <div class="prep-prog"><i id="prepProgBar" style="width:0%"></i></div>
+        <div class="prep-chk-grid" id="prepChkGrid"></div>
+      </div>
+    </div>
+
+    <div class="prep-sec" id="prepLocalSec" hidden>
+      <div class="prep-head">
+        <h2>로컬 참고 취준 노트</h2>
+      </div>
+      <div class="chips" id="genCatChips"></div>
+      <div class="intel-grid" id="genGrid"></div>
+    </div>
   </section>
 
   <!-- TAB 2.8: PASS PROBABILITY SIMULATOR -->
@@ -2330,6 +2442,8 @@ let ALT_DATA = { categories:[], strategy_cards:[], quick_portals:[], tracks:[] }
 let ALT_MODE = "guide";
 let ALT_CAT = "all";
 let ALT_JOB_CAT = "all";
+let ALT_FIT_ONLY = false;
+let ALT_CMP_IDS = [];
 let DEPT = "";
 const JOB_TIERS_STORAGE_KEY = "radJobTiers2";
 function loadSavedJobTiers(){
@@ -3208,7 +3322,6 @@ function renderIntelTab(){
   const hasChatCats = showChat && Object.values(hmap).some(h => (h.total_items || 0) > 0);
   if ($("btnIntelFuture")) $("btnIntelFuture").hidden = !hasFuture;
   if ($("intelModeSeg")) $("intelModeSeg").hidden = !hasFuture;
-  $("tPrep").hidden = !(showChat && (APP.intel?.general || []).length);
   if ($("ifCat")) $("ifCat").hidden = !hasChatCats;
   if (INTEL_MODE !== "future" || !hasFuture) INTEL_MODE = "hosp";
 
@@ -3298,22 +3411,204 @@ function openFutureSheet(name){
   $("intelModal").hidden = false;
 }
 
+const PREP_CONFLICT_GROUPS = [
+  { group: "고려대학교의료원", rule: "안암·구로·안산 동일 기간 신규 공채 중복지원 엄격 금지", members: ["고려대학교 안암병원","고려대학교 구로병원","고려대학교 안산병원"] },
+  { group: "한림대학교의료원", rule: "산하 5개 병원 통합 공고 — 1개 병원만 선택 지원 가능", members: ["한림대학교성심병원","한림대학교강남성심병원","한림대학교동탄성심병원","한림대학교한강성심병원","한림대학교춘천성심병원"] },
+  { group: "순천향대학교 중앙의료원", rule: "서울·부천·천안·구미 동일 시즌 중복지원 엄격 금지", members: ["순천향대학교 서울병원","순천향대학교 부천병원","순천향대학교 천안병원","순천향대학교 구미병원"] },
+  { group: "인제대학교 백중앙의료원", rule: "산하 병원 간 중복지원 금지 (1개 병원만 지원)", members: ["인제대학교 부산백병원","인제대학교 해운대백병원","인제대학교 상계백병원","인제대학교 일산백병원"] },
+  { group: "차병원그룹", rule: "동일 시즌 내 복수 병원 중복지원 원칙적 불가", members: ["분당차병원","강남차병원","일산차병원","구미차병원"] },
+  { group: "이화의료원", rule: "이대목동·이대서울 통합 공채 중복지원 불가", members: ["이대목동병원","이대서울병원"] },
+  { group: "중앙대학교의료원", rule: "서울·광명 동일 기간 타 공고 중복지원 엄격 불가", members: ["중앙대학교병원","중앙대학교광명병원"] },
+  { group: "부산대학교병원 계열", rule: "본원·양산부산대병원 간 중복지원 엄격 금지", members: ["부산대학교병원","양산부산대학교병원"] },
+  { group: "충남대학교병원 계열", rule: "대전 본원·세종충남대병원 동시 채용 중복지원 불가", members: ["충남대학교병원","세종충남대학교병원"] },
+  { group: "경북대학교병원 계열", rule: "본원·칠곡경북대병원 동일 직종 중복지원 금지", members: ["경북대학교병원","칠곡경북대학교병원"] },
+  { group: "전남대학교병원 계열", rule: "본원·화순·빛고을 통합 공고 동시 복수지원 제한", members: ["전남대학교병원","화순전남대학교병원","빛고을전남대학교병원"] },
+  { group: "연세의료원", rule: "신촌·강남·용인 정규직 합격자·대기자 중복지원 원칙적 제한", members: ["세브란스병원","강남세브란스병원","용인세브란스병원"] },
+];
+
+const PREP_CHECKLIST_DEF = [
+  { group: "서류 준비", items: [
+    { id: "doc_toeic", text: "토익·공인어학 유효기간(2년) 확인 및 700~850+ 확보" },
+    { id: "doc_cert", text: "방사선사 면허증·성적증명서·졸업(예정)증명서 PDF 스캔" },
+    { id: "doc_blind", text: "블라인드 병원 지원 시 학교명·지역·가족관계 기재 금지 점검" },
+  ]},
+  { group: "AI역검 · 인성", items: [
+    { id: "ai_env", text: "잡다(JOBDA)·신역검 웹캠·마이크·조명 환경 사전 점검" },
+    { id: "ai_game", text: "전략게임(N-back·도형·공무게 등) 튜토리얼 1회 이상 숙지" },
+    { id: "ai_intro", text: "1분 자기소개·지원동기·장단점 일관된 키워드 정리" },
+  ]},
+  { group: "필기 · 전공", items: [
+    { id: "ex_kuksi", text: "국시 핵심(영상해부·CT/MRI/초음파·방사선관리학) 오답 정리" },
+    { id: "ex_ncs", text: "국공립·공공병원 지원 시 NCS(의사소통·문제해결·수리) 기출 점검" },
+    { id: "ex_gsat", text: "삼성서울 지원 시 GSAT(수리·추리) 시간 배분 모의풀이" },
+  ]},
+  { group: "면접 대비", items: [
+    { id: "iv_val", text: "지원 병원 핵심가치·미션·최근 이슈(신축·장비 도입) 1줄 요약" },
+    { id: "iv_eq", text: "지원 병원 보유 주력 장비(3T MRI·Force CT·LINAC 등) 파악" },
+    { id: "iv_case", text: "임상실습/업무 중 협업·환자 안전·돌발상황 해결 사례 2개 준비" },
+  ]},
+];
+
+const PREP_HOSPS_KEY = "radPrepHosps";
+const PREP_CHKS_KEY = "radPrepChecks";
+function loadPrepHosps(){
+  try { const a = JSON.parse(localStorage.getItem(PREP_HOSPS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; }
+}
+function savePrepHosps(arr){
+  try { localStorage.setItem(PREP_HOSPS_KEY, JSON.stringify(arr)); } catch(e){}
+}
+function loadPrepChecks(){
+  try { const o = JSON.parse(localStorage.getItem(PREP_CHKS_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch(e){ return {}; }
+}
+function savePrepChecks(obj){
+  try { localStorage.setItem(PREP_CHKS_KEY, JSON.stringify(obj)); } catch(e){}
+}
+
+function getStarredHospitalNames(){
+  const jobs = APP.docs?.jobs || [];
+  const byId = new Map(jobs.map(j => [j.id, j]));
+  const names = new Set();
+  Object.entries(APP.bookmarks || {}).forEach(([id, bm]) => {
+    if (!isBookmarked(bm)) return;
+    const j = byId.get(id);
+    if (!j) return;
+    const m = findHospitalIntel(j.org);
+    names.add(m ? m.name : j.org);
+  });
+  return [...names];
+}
+
 function renderPrepTab(){
+  const hmap = APP.intel?.hospitals || {};
+  const starredHosps = getStarredHospitalNames();
+  const pinnedHosps = loadPrepHosps().filter(n => hmap[n]);
+  const allTargets = [...new Set([...starredHosps, ...pinnedHosps])];
+
+  const sel = $("prepAddHospSel");
+  if (sel && sel.options.length <= 1){
+    const ordered = Object.entries(hmap)
+      .filter(([, h]) => h.tier !== "일반종합")
+      .sort((a, b) => (tierOrder(a[1].tier) - tierOrder(b[1].tier)) || ((b[1].beds||0) - (a[1].beds||0)) || a[0].localeCompare(b[0], "ko"));
+    sel.innerHTML = `<option value="">+ 병원 추가해서 치트시트 보기</option>` +
+      ordered.map(([n, h]) => `<option value="${esc(n)}">${esc(n)} (${esc(h.tier)})</option>`).join("");
+  }
+
+  // 1. Duplicate Application Conflict Checker
+  const cfBox = $("prepConflictBox");
+  if (cfBox){
+    const targetSet = new Set(allTargets);
+    const conflicts = PREP_CONFLICT_GROUPS
+      .map(g => ({ ...g, hits: g.members.filter(m => targetSet.has(m)) }))
+      .filter(g => g.hits.length >= 2);
+    if (conflicts.length){
+      cfBox.className = "prep-conflict has-warn";
+      cfBox.innerHTML = `<strong>중복지원 충돌 경고 (${conflicts.length}건)</strong> — 관심·준비 병원 중 같은 의료원 중복지원 제한이 겹칩니다.
+        <ul>${conflicts.map(c => `<li><b>${esc(c.group)}</b>: ${c.hits.map(esc).join(" + ")} → ${esc(c.rule)}</li>`).join("")}</ul>`;
+    } else if (allTargets.length){
+      cfBox.className = "prep-conflict";
+      cfBox.innerHTML = `<strong>중복지원 충돌 없음</strong> · 현재 관심·준비 병원 <b>${allTargets.length}곳</b>을 의료원별 중복지원 규정 12개 기준으로 점검했습니다.`;
+    } else {
+      cfBox.className = "prep-conflict";
+      cfBox.innerHTML = `<strong>중복지원 충돌 검사기 대기 중</strong> · 채용 공고에 별표(★)를 누르거나 아래에서 목표 병원을 추가하면 같은 의료원 중복지원 제한을 자동 점검합니다.`;
+    }
+  }
+
+  // 2. Auto-generated Interview & Essay Cheat-Sheet Cards
+  const grid = $("prepCheatGrid");
+  if (grid){
+    const displayList = allTargets.length ? allTargets : ["서울아산병원", "삼성서울병원", "세브란스병원"].filter(n => hmap[n]);
+    const isSample = allTargets.length === 0;
+    const pinnedSet = new Set(pinnedHosps);
+    const starSet = new Set(starredHosps);
+    grid.innerHTML = (isSample ? `<div style="grid-column:1/-1;font-size:12px;color:var(--faint)">관심(★) 또는 추가한 병원이 없어 대표 병원 3곳 예시를 표시합니다. 상단에서 목표 병원을 추가하거나 공고에 ★을 눌러보세요.</div>` : "") +
+      displayList.map(name => {
+        const h = hmap[name] || {};
+        const tm = tierMeta(h.tier || "상급종합");
+        const eqCnt = h.equipment_counts ? Object.entries(h.equipment_counts).filter(([,v]) => v > 0).map(([k,v]) => `${k} ${v}`).join(" · ") : "";
+        const eqMod = h.key_equipment ? Object.values(h.key_equipment).flat().slice(0, 4).join(", ") : "";
+        const cvVals = (h.core_values?.values || []).slice(0, 5).join(" · ");
+        const blTxt = h.blind ? `${BLIND_LABEL[h.blind.type] || "블라인드"} — ${h.blind.note || ""}` : "일반 채용 (학교·학점 기재)";
+        const am = h.apply_meta || {};
+        const canRm = pinnedSet.has(name) && !starSet.has(name);
+        return `<div class="prep-card">
+          <div class="prep-card-top">
+            <div>
+              <h3>${esc(name)}</h3>
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px">
+                <span class="tier-micro ${tm.cls}">${esc(h.tier || "")}</span>
+                ${starSet.has(name) ? `<span class="stage-pill s-plan">★ 관심공고</span>` : ""}
+                ${h.beds ? `<span style="font-size:11px;color:var(--faint)">${h.beds}병상</span>` : ""}
+              </div>
+            </div>
+            <div style="display:flex;gap:4px">
+              <button type="button" class="btn sm" data-prep-intel="${esc(name)}">상세</button>
+              ${canRm ? `<button type="button" class="btn sm" data-prep-rm="${esc(name)}" title="치트시트에서 제거">×</button>` : ""}
+            </div>
+          </div>
+          <div class="prep-kv-box">
+            ${h.core_values?.mission ? `<div class="prep-kv"><b>미션</b>${esc(h.core_values.mission)}</div>` : ""}
+            ${cvVals ? `<div class="prep-kv"><b>핵심가치</b>${esc(cvVals)}</div>` : ""}
+            ${(eqCnt || eqMod) ? `<div class="prep-kv"><b>주요장비</b>${esc(eqCnt)}${eqMod ? ` (${esc(eqMod)})` : ""}</div>` : ""}
+          </div>
+          <div class="prep-kv"><b>블라인드</b>${esc(blTxt)}</div>
+          ${am.toeic ? `<div class="prep-kv"><b>어학</b>${esc(am.toeic)}</div>` : ""}
+          ${am.test ? `<div class="prep-kv"><b>전형·시험</b>${esc(am.test)}</div>` : ""}
+          ${am.essay ? `<div class="prep-kv"><b>자소서</b>${esc(am.essay)}</div>` : ""}
+          ${h.group_policy ? `<div class="prep-kv" style="color:var(--muted)"><b>중복규정</b>${esc(h.group_policy)}</div>` : ""}
+        </div>`;
+      }).join("");
+    grid.querySelectorAll("[data-prep-intel]").forEach(b => b.addEventListener("click", () => openIntelSheet(b.dataset.prepIntel)));
+    grid.querySelectorAll("[data-prep-rm]").forEach(b => b.addEventListener("click", () => {
+      savePrepHosps(loadPrepHosps().filter(x => x !== b.dataset.prepRm));
+      renderPrepTab();
+    }));
+  }
+
+  // 3. Stage-by-Stage Prep Checklist
+  const chkGrid = $("prepChkGrid");
+  if (chkGrid){
+    const st = loadPrepChecks();
+    const allItems = PREP_CHECKLIST_DEF.flatMap(g => g.items);
+    const doneCnt = allItems.filter(it => st[it.id]).length;
+    if ($("prepChkSummary")) $("prepChkSummary").textContent = `${doneCnt} / ${allItems.length} 완료`;
+    if ($("prepProgBar")) $("prepProgBar").style.width = `${Math.round((doneCnt / allItems.length) * 100)}%`;
+    chkGrid.innerHTML = PREP_CHECKLIST_DEF.map(col => `
+      <div class="prep-chk-col">
+        <h4>${esc(col.group)}</h4>
+        ${col.items.map(it => `
+          <label class="prep-chk-item ${st[it.id] ? "done" : ""}">
+            <input type="checkbox" data-pchk="${esc(it.id)}" ${st[it.id] ? "checked" : ""}>
+            <span>${esc(it.text)}</span>
+          </label>`).join("")}
+      </div>`).join("");
+    chkGrid.querySelectorAll("[data-pchk]").forEach(inp => inp.addEventListener("change", () => {
+      const next = loadPrepChecks();
+      next[inp.dataset.pchk] = inp.checked;
+      savePrepChecks(next);
+      renderPrepTab();
+    }));
+  }
+
+  // 4. Local-only general chat notes (Mac app only)
   const gens = hasChatIntel() ? (APP.intel?.general || []) : [];
-  const cats = [...new Set(gens.map(g => g.category))];
-  $("genCatChips").innerHTML = [["","전체",gens.length], ...cats.map(c => [c, c, gens.filter(g => g.category === c).length])].map(([v,l,n]) =>
-    `<button type="button" class="chip" data-gc="${esc(v)}" aria-pressed="${GEN_CAT===v}">${esc(l)}<span class="n">${n}</span></button>`
-  ).join("");
-  $("genCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { GEN_CAT = b.dataset.gc; renderPrepTab(); }));
-  const shown = GEN_CAT ? gens.filter(g => g.category === GEN_CAT) : gens;
-  $("genGrid").innerHTML = shown.map(g => `<div class="gcard">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-      <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
-      <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
-    </div>
-    <h3>${esc(g.title)}</h3>
-    <ul>${(g.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-  </div>`).join("");
+  const locSec = $("prepLocalSec");
+  if (locSec) locSec.hidden = gens.length === 0;
+  if (gens.length){
+    const cats = [...new Set(gens.map(g => g.category))];
+    $("genCatChips").innerHTML = [["","전체",gens.length], ...cats.map(c => [c, c, gens.filter(g => g.category === c).length])].map(([v,l,n]) =>
+      `<button type="button" class="chip" data-gc="${esc(v)}" aria-pressed="${GEN_CAT===v}">${esc(l)}<span class="n">${n}</span></button>`
+    ).join("");
+    $("genCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { GEN_CAT = b.dataset.gc; renderPrepTab(); }));
+    const shown = GEN_CAT ? gens.filter(g => g.category === GEN_CAT) : gens;
+    $("genGrid").innerHTML = shown.map(g => `<div class="gcard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
+        <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
+      </div>
+      <h3>${esc(g.title)}</h3>
+      <ul>${(g.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    </div>`).join("");
+  }
 }
 
 function getBookmark(id){ return (APP.bookmarks && APP.bookmarks[id]) || {}; }
@@ -4654,6 +4949,121 @@ function renderAltTab(){
 
 
 
+  // 1.5. Spec-Matched Recommendation Banner + Compare Table
+  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { degree:"4년제", toeic:800, exp_tier:"무경력", exp_months:0, has_ri:false };
+  const userIsFresh = prof.exp_tier === "무경력" || Number(prof.exp_months || 0) < 6;
+  const userHasRi = !!prof.has_ri;
+  const trackFitStatus = t => {
+    if (userIsFresh && !t.fresh_ok) return "exp";
+    if (!userHasRi && t.ri_status === "required") return "ri";
+    return "fit";
+  };
+  const fitNowCnt = tracks.filter(t => trackFitStatus(t) === "fit").length;
+  const needRiCnt = tracks.filter(t => trackFitStatus(t) === "ri").length;
+  const specBar = $("altSpecBar");
+  if (specBar){
+    specBar.innerHTML = `
+      <div class="alt-spec-left">
+        <div class="alt-spec-title">
+          <span>내 스펙 기준 바로 지원 가능 <b>${fitNowCnt}개</b> 분야</span>
+          ${needRiCnt ? `<span class="ri-pill opt">RI 취득 시 +${needRiCnt}개</span>` : ""}
+        </div>
+        <div class="alt-spec-meta">${esc(prof.degree || "4년제")} · 토익 ${prof.toeic ? esc(prof.toeic) : "미입력"} · ${userHasRi ? "RI 보유" : "RI 미보유"} · ${userIsFresh ? "신졸(무경력)" : `${esc(prof.exp_tier)} ${prof.exp_months||0}개월`}</div>
+      </div>
+      <div class="alt-spec-acts">
+        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">내 스펙 적합만</button>
+        <button type="button" class="btn sm" id="btnAltGoSim">스펙 수정 &#8594;</button>
+      </div>`;
+    $("btnAltFitOnly").addEventListener("click", () => { ALT_FIT_ONLY = !ALT_FIT_ONLY; renderAltTab(); });
+    $("btnAltGoSim").addEventListener("click", () => { setTab("sim"); ensureSimLoaded(); });
+  }
+
+  // Track -> live alt_jobs matcher
+  const trackLiveInfo = t => {
+    const id = t.id || "";
+    const catMap = {
+      customs_xray: "공무원·국가기관", military_civil_rad: "공무원·국가기관", local_medtech_9: "공무원·국가기관",
+      mfds_reviewer: "공무원·국가기관", national_hosp_kdca: "공무원·국가기관", corrections_mma: "공무원·국가기관", nfs_nssc: "공무원·국가기관",
+      nhis_health: "공기업·공공기관", hira_review: "공기업·공공기관", comwel: "공기업·공공기관", bohun_hq: "공기업·공공기관",
+      corp_inhouse_clinic: "기업 사내·부속의원",
+      medtech_cas: "의료기기·CAS/FSE", medtech_fse_ra: "의료기기·CAS/FSE", dental_cbct: "의료기기·CAS/FSE", pacs_hit: "의료기기·CAS/FSE",
+      medical_ai: "의료AI·CRO", cro_imaging: "의료AI·CRO",
+      kdca_inspector: "검사·비파괴·안전", ndt_inspection: "검사·비파괴·안전", nuclear_big4: "검사·비파괴·안전", ktl_ktc_nids: "검사·비파괴·안전",
+    };
+    const kwMap = {
+      customs_xray: /관세|x-?ray|판독/i,
+      military_civil_rad: /군무원|국방부|육군|해군|공군/i,
+      local_medtech_9: /지방직|시청|도청|군청|구청|보건소/i,
+      mfds_reviewer: /식약|식품의약품|의료기기.*심사/i,
+      national_hosp_kdca: /국립|질병|보건복지|재활원/i,
+      corrections_mma: /교정|법무부|병무청/i,
+      nfs_nssc: /국과수|과학수사|원자력안전/i,
+      nhis_health: /국민건강보험/i,
+      hira_review: /심사평가원/i,
+      comwel: /근로복지/i,
+      bohun_hq: /보훈/i,
+      medtech_cas: /어플리케이터|application|\bcas\b|임상|소노그래퍼|초음파/i,
+      medtech_fse_ra: /\bfse\b|엔지니어|인허가|\bra\b|\bqa\b|기술지원|영업|연구원/i,
+      dental_cbct: /치과|cbct|오스템|바텍|덴티움/i,
+      pacs_hit: /pacs|의료정보|인피니트|테크하임/i,
+      medical_ai: /ai|인공지능|영상|루닛|뷰노|딥노이드|코어라인|뉴큐어/i,
+      cro_imaging: /cro|임상시험|cra|cta/i,
+      ndt_inspection: /비파괴|ndt|안전|검사원/i,
+      kdca_inspector: /검사원|방사선.*검사|진단용/i,
+      nuclear_big4: /원자력|한수원|korad|kins|kaeri/i,
+      ktl_ktc_nids: /시험연구원|안전정보원|ktl|ktc|ktr|nids/i,
+      corp_inhouse_clinic: /사내|부속의원|건강관리실|삼성전자|현대차|대한항공|포스코/i,
+    };
+    const targetCat = catMap[id] || "";
+    if (!targetCat) return { count: 0, cat: "" };
+    const inCat = altJobs.filter(j => j.category === targetCat);
+    const re = kwMap[id];
+    const matched = re ? inCat.filter(j => re.test(`${j.org} ${j.title}`)) : inCat;
+    return { count: matched.length, cat: targetCat };
+  };
+
+  // Compare Box (up to 3 tracks side-by-side)
+  const cmpBox = $("altCmpBox");
+  const cmpTracks = ALT_CMP_IDS.map(id => tracks.find(t => t.id === id)).filter(Boolean);
+  if (cmpBox){
+    if (!cmpTracks.length){
+      cmpBox.hidden = true;
+    } else if (cmpTracks.length === 1){
+      cmpBox.hidden = false;
+      cmpBox.innerHTML = `<div class="alt-cmp-head" style="margin:0">
+        <h3>트랙 비교 (${esc(cmpTracks[0].name)} 선택됨 · 1~2개 더 선택하면 표로 비교)</h3>
+        <button type="button" class="btn sm" id="btnAltCmpClear">선택 해제</button>
+      </div>`;
+      $("btnAltCmpClear").addEventListener("click", () => { ALT_CMP_IDS = []; renderAltTab(); });
+    } else {
+      cmpBox.hidden = false;
+      const rows = [
+        ["연봉", t => t.salary || "-"],
+        ["RI 요건", t => t.ri_label || "-"],
+        ["신입 가능", t => t.fresh_label || "-"],
+        ["채용 시기", t => t.hiring_season || "-"],
+        ["핵심 전형", t => (t.exam_subjects || []).map(s => s.name).slice(0, 3).join(" · ") || (t.process || []).slice(0, 3).join(" → ") || "-"],
+        ["근무 형태", t => t.work_style || "-"],
+      ];
+      cmpBox.innerHTML = `
+        <div class="alt-cmp-head">
+          <h3>선택 트랙 비교 (${cmpTracks.length}/3)</h3>
+          <button type="button" class="btn sm" id="btnAltCmpClear">비교 초기화</button>
+        </div>
+        <div class="alt-cmp-scroll">
+          <table class="alt-cmp-tbl">
+            <thead><tr><th>항목</th>${cmpTracks.map(t => `<th>${esc(t.name)}<button type="button" class="alt-cmp-rm" data-cmp-rm="${esc(t.id)}" title="제거">×</button></th>`).join("")}</tr></thead>
+            <tbody>${rows.map(([lbl, fn]) => `<tr><th>${lbl}</th>${cmpTracks.map(t => `<td>${esc(fn(t))}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table>
+        </div>`;
+      $("btnAltCmpClear").addEventListener("click", () => { ALT_CMP_IDS = []; renderAltTab(); });
+      cmpBox.querySelectorAll("[data-cmp-rm]").forEach(b => b.addEventListener("click", () => {
+        ALT_CMP_IDS = ALT_CMP_IDS.filter(x => x !== b.dataset.cmpRm);
+        renderAltTab();
+      }));
+    }
+  }
+
   // 2. Category chips & grouped track cards
   const cats = ALT_DATA.categories || [];
   $("altCatChips").innerHTML = cats.concat([{ id: "abroad", label: "해외 이민" }]).map(c => {
@@ -4670,6 +5080,7 @@ function renderAltTab(){
 
   const shownTracks = tracks.filter(t => {
     if (ALT_CAT !== "all" && t.category !== ALT_CAT) return false;
+    if (ALT_FIT_ONLY && trackFitStatus(t) !== "fit") return false;
     if (riOnly && t.ri_status !== "none") return false;
     if (freshOnly && !t.fresh_ok) return false;
     if (q){
@@ -4686,11 +5097,19 @@ function renderAltTab(){
 
   const renderCard = t => {
     const insCnt = LOCAL_MODE ? (t.insider_notes || []).length : 0;
+    const fit = trackFitStatus(t) === "fit";
+    const live = trackLiveInfo(t);
+    const inCmp = ALT_CMP_IDS.includes(t.id);
     return `<div class="acard" data-alt-track="${esc(t.id)}">
-      <div class="acard-top"><h3>${esc(t.name)}</h3></div>
+      <div class="acard-top">
+        <h3>${esc(t.name)}</h3>
+        <button type="button" class="alt-cmp-btn" data-alt-cmp="${esc(t.id)}" aria-pressed="${inCmp}">${inCmp ? "비교중" : "+ 비교"}</button>
+      </div>
       <div class="acard-badges">
+        ${fit ? `<span class="alt-fit-pill">내 스펙 적합</span>` : ""}
         ${riPill(t)}
         <span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>
+        ${live.count > 0 ? `<button type="button" class="alt-live-btn" data-alt-live="${esc(live.cat)}">공고 ${live.count}건 &#8599;</button>` : ""}
         ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}
       </div>
       <p class="acard-tag">${esc(t.tagline)}</p>
@@ -4721,6 +5140,21 @@ function renderAltTab(){
     $("altTrackGrid").innerHTML = `<div class="alt-grid">${shownTracks.map(renderCard).join("")}</div>` + abroadHtml;
   }
   $("altTrackGrid").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
+  $("altTrackGrid").querySelectorAll("[data-alt-cmp]").forEach(btn => btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const id = btn.dataset.altCmp;
+    if (ALT_CMP_IDS.includes(id)) ALT_CMP_IDS = ALT_CMP_IDS.filter(x => x !== id);
+    else if (ALT_CMP_IDS.length >= 3) { toast("최대 3개 트랙까지 비교할 수 있습니다.", "err"); return; }
+    else ALT_CMP_IDS = [...ALT_CMP_IDS, id];
+    renderAltTab();
+  }));
+  $("altTrackGrid").querySelectorAll("[data-alt-live]").forEach(btn => btn.addEventListener("click", e => {
+    e.stopPropagation();
+    ALT_MODE = "jobs";
+    ALT_JOB_CAT = btn.dataset.altLive || "all";
+    document.querySelectorAll("#altModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.amode === ALT_MODE)));
+    renderAltTab();
+  }));
   $("altTrackGrid").querySelectorAll("[data-abroad]").forEach(el => el.addEventListener("click", () => openAbroadDetail(el.dataset.abroad)));
   $("emptyAltTracks").hidden = shownTracks.length + shownAbroad.length > 0;
 
@@ -4809,6 +5243,14 @@ function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 $("tJobs").addEventListener("click", () => { setTab("jobs"); syncJobTierPills(); renderJobs(); });
 $("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); });
 $("tPrep").addEventListener("click", () => { setTab("prep"); renderPrepTab(); });
+if ($("btnPrepAddHosp")) $("btnPrepAddHosp").addEventListener("click", () => {
+  const val = $("prepAddHospSel")?.value;
+  if (!val) return;
+  const cur = loadPrepHosps();
+  if (!cur.includes(val)) savePrepHosps([...cur, val]);
+  $("prepAddHospSel").value = "";
+  renderPrepTab();
+});
 $("tHosp").addEventListener("click", () => setTab("hosp"));
 $("btnHospBack").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });
