@@ -619,10 +619,11 @@
   }
   .sheet-head{
     padding:calc(18px + env(safe-area-inset-top, 0px)) 20px 14px;border-bottom:1px solid var(--line);
-    display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+    display:flex;flex-direction:column;
     background:var(--surface-subtle);
   }
-  .sheet-head > div:first-child{flex:1;min-width:0}
+  .sheet-head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;width:100%}
+  .sheet-head-title{flex:1;min-width:0}
   .sheet-head h2{margin:0;font-size:17px;font-weight:750;letter-spacing:-0.02em}
   .sheet-close{
     width:30px;height:30px;border-radius:8px;border:1px solid var(--line-strong);
@@ -633,8 +634,13 @@
   .sheet-head-right{display:flex;align-items:center;gap:10px;flex:none}
   .sheet-logo{display:block;flex:none;box-sizing:border-box;width:112px;height:30px;object-fit:contain;object-position:right center}
   .sheet-logo[hidden]{display:none}
-  .sheet-logos{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 16px;margin:0 0 12px}
-  .sheet-logos img{display:block;max-width:104px;height:26px;object-fit:contain}
+  .sheet-logos{
+    display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:16px;
+    margin-top:11px;padding-top:10px;border-top:1px solid var(--line);
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .sheet-logos::-webkit-scrollbar{display:none}
+  .sheet-logos img{display:block;flex:none;max-width:86px;height:19px;object-fit:contain;object-position:left center}
   .cv-vision{font-size:12.5px;line-height:1.55;color:var(--ink);margin-bottom:8px}
   .cv-vision b{display:block;font-size:11px;font-weight:750;color:var(--accent)}
   .sheet-body{flex:1;overflow-y:auto;padding:16px 20px 28px}
@@ -2446,14 +2452,17 @@
 <div class="sheet-backdrop" id="intelModal" hidden>
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
-      <div>
-        <h2 id="sheetTitle">-</h2>
-        <div style="display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap" id="sheetSub"></div>
+      <div class="sheet-head-top">
+        <div class="sheet-head-title">
+          <h2 id="sheetTitle">-</h2>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap" id="sheetSub"></div>
+        </div>
+        <div class="sheet-head-right">
+          <img id="sheetLogo" class="sheet-logo" alt="" hidden>
+          <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="닫기">&times;</button>
+        </div>
       </div>
-      <div class="sheet-head-right">
-        <img id="sheetLogo" class="sheet-logo" alt="" hidden>
-        <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="닫기">&times;</button>
-      </div>
+      <div class="sheet-logos" id="sheetLogos" hidden></div>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot">
@@ -2873,14 +2882,7 @@ function renderIntelSheet(){
   const showChat = hasChatIntel();
   const chatCnt = showChat ? (h.total_items || 0) : 0;
   $("sheetTitle").textContent = found.name;
-  const logoEl = $("sheetLogo");
-  const logo = (LOGOS || {})[found.name];
-  logoEl.hidden = !logo;
-  if (logo){
-    logoEl.onerror = () => { logoEl.hidden = true; };
-    logoEl.src = logo.url;
-    logoEl.alt = found.name + " 로고";
-  } else logoEl.removeAttribute("src");
+  setSheetLogo(found.name);
   if (!LOGOS) loadLogos();
   $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
     (h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : "") +
@@ -4796,15 +4798,24 @@ function riPill(t){
   return `<span class="ri-pill req">${esc(t.ri_short || (t.ri_status === "optional" ? "RI 우대" : "RI 필수"))}</span>`;
 }
 function setSheetLogo(key){
-  const el = $("sheetLogo"), logo = (LOGOS || {})[key];
+  const el = $("sheetLogo"), bar = $("sheetLogos"), logo = (LOGOS || {})[key];
+  if (bar){ bar.innerHTML = ""; bar.hidden = true; }
   el.hidden = !logo;
   if (logo){ el.onerror = () => { el.hidden = true; }; el.src = logo.url; el.alt = key + " 로고"; }
   else el.removeAttribute("src");
 }
-// 여러 회사가 함께 있는 칸은 상세창 윗부분 오른쪽에 로고를 나란히 둔다
-function sheetLogoRow(keys){
-  const imgs = (keys || []).map(k => (LOGOS || {})[k] ? `<img src="${esc(LOGOS[k].url)}" alt="${esc(k)} 로고" onerror="this.remove()">` : "").join("");
-  return imgs ? `<div class="sheet-logos">${imgs}</div>` : "";
+// 1개 로고는 헤더 우측 상단, 2개 이상은 헤더 하단 1줄 로고 바로 통일
+function setSheetLogos(keys, fallbackKey){
+  const resolved = (keys || []).filter(k => (LOGOS || {})[k]);
+  if (resolved.length <= 1){
+    setSheetLogo(resolved[0] || fallbackKey || "");
+    return;
+  }
+  setSheetLogo("");
+  const bar = $("sheetLogos");
+  if (!bar) return;
+  bar.innerHTML = resolved.map(k => `<img src="${esc(LOGOS[k].url)}" alt="${esc(k)} 로고" onerror="this.remove()">`).join("");
+  bar.hidden = false;
 }
 // 해외 이민 6개국: 본문은 index.html의 #altAbroadSrc, 카드는 거기서 읽어 만든다
 function abroadCards(){
@@ -4844,7 +4855,7 @@ function openAltDetail(trackId){
   if (!t) return;
   SHEET_HOSP = "";
   $("sheetTitle").textContent = t.name;
-  setSheetLogo(t.logos ? "" : t.logo);
+  setSheetLogos(t.logos, t.logo);
   $("sheetSub").innerHTML =
     riPill(t) +
     `<span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>` +
@@ -4855,7 +4866,6 @@ function openAltDetail(trackId){
   ).join("");
 
   $("sheetBody").innerHTML = `
-    ${sheetLogoRow(t.logos)}
     <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5">${esc(t.tagline)}</p>
 
     <div class="alt-hero-req">
@@ -6491,7 +6501,7 @@ async function createSecretGistAndConnect(token){
 function openSyncModal(){
   const cfg = loadSyncConfig();
   $("sheetTitle").textContent = "Mac ↔ 폰 동기화 (비공개 Gist)";
-  $("sheetLogo").hidden = true;
+  setSheetLogo("");
   $("sheetSub").innerHTML = cfg
     ? `<span class="tier-micro t2">연결됨</span><span style="font-size:12px;color:var(--faint)">관심 공고(★)·지원 단계·메모·내 스펙·고정 필터 자동 동기화</span>`
     : `<span class="tier-micro t3">미연결</span><span style="font-size:12px;color:var(--faint)">비공개 GitHub Gist에 개인 데이터만 안전하게 동기화</span>`;
