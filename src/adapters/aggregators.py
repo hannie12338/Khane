@@ -461,6 +461,10 @@ def _classify_aggregator_org(
     if _ORIENTAL_RE.search(org_clean) or ("한방병원" in title and "방사선사" in title):
         return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "의원·로컬"
 
+    # 알바는 요양·정신병원 것도 모은다(주말 일자리가 많다). 종합병원 목록에는 섞이지 않게 의원·로컬로 둔다.
+    if re.search(r"요양병원|노인병원|정신병원", combined_raw) and re.search(r"알바|아르바이트|파트\s*타임|시간제|단시간|대진|주말|토요", title):
+        return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "의원·로컬"
+
     # 1. Exclude non-radiographer / sales / agency / nursing / dental / oriental facilities
     ex_list = rules.get("exclude_facility_keywords") or []
     if any(b in org_clean for b in ex_list) or any(s in title for s in _EXCLUDE_SALES_TITLE):
@@ -936,7 +940,7 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
     first_resp = _fetch_page(1)
     responses: List[HttpResponse] = [first_resp]
     m_tot = re.search(r'data-tot-pages="(\d+)"', first_resp.text)
-    tot_pages = min(int(m_tot.group(1)), 22) if m_tot else 10
+    tot_pages = min(int(m_tot.group(1)), 40) if m_tot else 10
     if tot_pages > 1:
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
             futs = [pool.submit(_fetch_page, pg) for pg in range(2, tot_pages + 1)]
@@ -983,6 +987,9 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
 
             # Extract salary directly from list card (`방사선사 연봉 4,200 ~ 4,500만원`, `방사선사 월급 360 ~ 360만원`)
             sal_lbl, sal_est = _extract_salary_from_text(row_clean)
+            # 목록의 고용형태 칸(파트타임·임시직)은 제목에 안 적힌 경우가 많아 note 에 남긴다
+            if re.search(r"파트타임\(시간제\)|\s임시직[\s,]", row_clean):
+                note += " · 파트타임"
             jobs.append(
                 RawJob(
                     title=title,

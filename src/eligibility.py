@@ -637,6 +637,60 @@ def update_eligibility(
     return done
 
 
+_PART = re.compile(r"알바|아르바이트|파트\s*타임|시간제|단시간|대진|주말\s*(?:근무|알바|만)|토요일?\s*(?:만|알바|근무자)")
+
+
+def weekend_days(title: str, body: str) -> str:
+    """알바 공고의 근무 요일 중 토·일. '토요일 휴무' 처럼 쉰다는 말은 뺀다."""
+    found = set()
+    for text in (title, body):
+        for m in re.finditer(r"주말|토요일|일요일|격주\s*토|\(토\)|\(일\)", text or ""):
+            if re.search(r"휴무|휴진|휴일|휴원|off|OFF|제외|쉽니다|없", text[m.end():m.end() + 14]):
+                continue
+            w = m.group(0)
+            found.add("주말" if w == "주말" else "일" if "일요" in w or w == "(일)" else "토")
+    if "주말" in found:
+        return "주말"
+    return "·".join(d for d in ("토", "일") if d in found)
+
+
+def update_weekend(
+    jobs: List[Dict[str, Any]],
+    *,
+    limit: int = 20,
+    path: Path = PATH,
+    getter: Optional[Callable[[str], str]] = None,
+    budget_sec: float = 30,
+) -> int:
+    """알바 공고 본문을 읽어 토·일 근무를 eligibility.json 의 wk 에 적는다. 못 읽은 공고는 다음에 다시."""
+    getter = getter or _get_page
+    data = load_json(path, {"jobs": {}})
+    wk: Dict[str, str] = data.setdefault("wk", {})
+    done, fails, started = 0, {}, time.monotonic()
+    for j in jobs:
+        url, jid, title = j.get("url") or "", j.get("id"), j.get("field") or ""
+        if done >= limit or time.monotonic() - started > budget_sec:
+            break
+        if jid in wk or j.get("closed") or not url.startswith("http"):
+            continue
+        if not (j.get("type") == "파트타임" or _PART.search(title)):
+            continue
+        host = urllib.parse.urlsplit(url).netloc
+        if fails.get(host, 0) >= 2:
+            continue
+        try:
+            info = agg_detail(url, getter)
+            body = info["body"] if info else page_text(getter(url))
+        except Exception as e:
+            print(f"[weekend] {j.get('org')}: {e}")
+            fails[host] = fails.get(host, 0) + 1
+            continue
+        wk[jid] = weekend_days(title, body)
+        done += 1
+        save_json(path, data)
+    return done
+
+
 if __name__ == "__main__":
     # tracker.py 가 따로 띄우는 응시 조건 읽기. 사용법: python -m src.eligibility 공고목록.json 오늘날짜
     import faulthandler
@@ -644,10 +698,11 @@ if __name__ == "__main__":
     import sys
 
     # 멈추면 어디서 멈췄는지 로그에 남긴다 (부모가 150초에 강제 종료하기 전에)
-    faulthandler.dump_traceback_later(120, exit=False)
+    faulthandler.dump_traceback_later(130, exit=False)
     with open(sys.argv[1], encoding="utf-8") as f:
         _jobs = json.load(f)
     _n = update_eligibility(_jobs, limit=30, budget_sec=90, today=sys.argv[2] if len(sys.argv) > 2 else "")
     print(f"[eligibility] 응시 조건 {_n}건 확인", flush=True)
+    print(f"[weekend] 알바 근무 요일 {update_weekend(_jobs)}건 확인", flush=True)
     sys.stdout.flush()
     os._exit(0)

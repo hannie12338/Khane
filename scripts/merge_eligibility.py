@@ -13,7 +13,7 @@ def merge(mine, theirs):
             jobs[jid] = old
         elif old.get("gv", 0) > new.get("gv", 0):  # 한쪽이 읽어낸 졸업예정자 판별은 남긴다
             jobs[jid] = {**new, "grad": old.get("grad"), "gv": old["gv"]}
-    return {**mine, "jobs": jobs}
+    return {**mine, "jobs": jobs, "wk": {**(theirs.get("wk") or {}), **(mine.get("wk") or {})}}
 
 
 if __name__ == "__main__":

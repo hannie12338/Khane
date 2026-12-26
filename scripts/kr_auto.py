@@ -23,6 +23,8 @@ GENERATED = ["docs/jobs.json", "docs/eligibility.json", "data/history.json", "da
 PING = "data/kr_ping.json"
 PING_AFTER_SEC = 10 * 60      # 마지막 자동 수집이 이보다 오래됐으면 Actions 를 깨운다
 REFRESH_AFTER_SEC = 6 * 3600  # 변화가 없어도 이 간격으로는 수집 결과를 올린다
+DEEP_EVERY_SEC = 3 * 3600     # 메디잡·고용24 등 채용사이트 전체(알바 포함) 수집 간격. 해외 서버에선 막혀 여기서만 된다
+DEEP_MARK = Path(tempfile.gettempdir()) / "rad-tracker-kr.deep"
 
 
 def log(msg):
@@ -80,7 +82,9 @@ def cycle(work):
     before_grads = grads()
 
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "TELEGRAM_"))}
-    subprocess.run([sys.executable, "src/tracker.py", "--dry-run", "--write-docs"], cwd=work, env=env, check=True, timeout=900)
+    deep = not DEEP_MARK.exists() or time.time() - DEEP_MARK.stat().st_mtime > DEEP_EVERY_SEC
+    cmd = [sys.executable, "src/tracker.py", "--dry-run", "--write-docs"] + (["--deep-clinics"] if deep else [])
+    subprocess.run(cmd, cwd=work, env=env, check=True, timeout=1500 if deep else 900)
     new = read(work / "docs/jobs.json")
 
     open_count = lambda d: sum(not j.get("closed") for j in d.get("jobs") or [])
@@ -101,7 +105,7 @@ def cycle(work):
 
     key = lambda jobs: {i: j.get("deadline") for i, j in jobs.items()}
     changed = key(before) != key(after) or before_images != image_deadlines() or before_grads != grads()
-    send_data = changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
+    send_data = deep or changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
     starred_changed = sync_reminders(work)
     if starred_changed:
         git("add", "data/reminders.json", cwd=work)
@@ -126,6 +130,8 @@ def cycle(work):
     if pushed.returncode != 0:
         log(f"올리기 실패: {pushed.stderr.strip()[:200]}")
         return False
+    if deep:
+        DEEP_MARK.touch()
     waiting = sum(bool(j.get("unalerted")) for j in new.get("jobs") or [])
     log(f"{message} (국내 전용 {len(after)}건, 알림 대기 {waiting}건)")
     return True

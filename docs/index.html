@@ -1240,7 +1240,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
     margin:0 0 11px;
   }
-  .jobs-subbar #jobViewSeg{margin:0}
+  .jobs-subbar #jobViewSeg,.jobs-subbar #jobKindSeg{margin:0}
   .jobs-toggles{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .toggle-chip{
     display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 11px;border-radius:999px;
@@ -1691,7 +1691,12 @@
         <button type="button" data-jview="list" aria-pressed="true">목록</button>
         <button type="button" data-jview="map" aria-pressed="false">지도</button>
       </div>
+      <div class="seg" role="group" aria-label="채용 또는 알바" id="jobKindSeg">
+        <button type="button" data-jkind="job" aria-pressed="true">채용</button>
+        <button type="button" data-jkind="alba" aria-pressed="false">알바 <span id="albaCnt"></span></button>
+      </div>
       <div class="jobs-toggles">
+        <label class="toggle-chip" id="onlyWkWrap" hidden><input type="checkbox" id="onlyWk"><span>토·일 근무만</span></label>
         <label class="toggle-chip"><input type="checkbox" id="hideCond"><span>경력 필수 공고 제외</span></label>
         <label class="toggle-chip"><input type="checkbox" id="onlyGrad"><span>졸업예정자 가능만</span></label>
       </div>
@@ -2858,9 +2863,18 @@ function empKind(j){
   return null;
 }
 // 응시조건: 원문에서 확인한 것(eligibility.json) + 제목이 경력직인 공고
-let ELIG = {};
+let ELIG = {}, WK = {}, JOB_KIND = "job";
+// 알바(파트타임·주말·대진) 판별과 토·일 근무 표시 (본문에서 읽은 값은 eligibility.json 의 wk)
+const isAlba = j => j.type === "파트타임" || /알바|아르바이트|파트\s*타임|시간제|단시간|대진|주말\s*(?:근무|알바|만)|토요일?\s*(?:만|알바|근무자)/.test(j.field || "");
+function weekendDays(j){
+  if (WK[j.id]) return WK[j.id];
+  const t = `${j.field || ""} ${j.note || ""}`;
+  if (/주말/.test(t)) return "주말";
+  const sat = /토요|\(토\)|토\s*[,·/]\s*일/.test(t), sun = /일요|\(일\)|토\s*[,·/]\s*일/.test(t);
+  return [sat && "토", sun && "일"].filter(Boolean).join("·");
+}
 async function loadEligibility(){
-  try { const r = await fetch("eligibility.json", {cache:"no-store"}); if (r.ok) ELIG = (await r.json()).jobs || {}; } catch (e) {}
+  try { const r = await fetch("eligibility.json", {cache:"no-store"}); if (r.ok){ const d = await r.json(); ELIG = d.jobs || {}; WK = d.wk || {}; } } catch (e) {}
 }
 // 제목에 방사선사가 없는 통합 공고는 원문에서 읽은 방사선사 칸 설명(info)으로 분야를 정한다
 function deptFromInfo(info){
@@ -4322,6 +4336,12 @@ function applyJobView(){
   if (map){ $("ongoingFold").hidden = true; drawJobMap(); }
 }
 
+document.querySelectorAll("#jobKindSeg [data-jkind]").forEach(btn => btn.addEventListener("click", () => {
+  JOB_KIND = btn.dataset.jkind;
+  document.querySelectorAll("#jobKindSeg [data-jkind]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  renderJobs();
+}));
+
 document.querySelectorAll("#jobViewSeg [data-jview]").forEach(btn => btn.addEventListener("click", async () => {
   JOB_VIEW = btn.dataset.jview;
   document.querySelectorAll("#jobViewSeg [data-jview]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
@@ -4340,7 +4360,10 @@ function renderJobs(){
   const sort = $("sort").value;
 
   let list = (APP.docs.jobs || []).map(j => ({...j, left: dleft(j)}));
-  const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬");
+  const alba = JOB_KIND === "alba";
+  $("albaCnt").textContent = list.filter(j => j.left >= 0 && isAlba(j)).length;
+  $("onlyWkWrap").hidden = !alba;
+  const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬" && !isAlba(j));
   const soonCount = openHospList.filter(j => j.left <= 3).length;
   $("sOpen").textContent = openHospList.length + "건";
   $("sOpenSub").textContent = soonCount > 0 ? `3일내 마감 ${soonCount}건` : "접수 중";
@@ -4357,7 +4380,9 @@ function renderJobs(){
     const bm = getBookmark(j.id);
     if (STAR_ONLY && !isBookmarked(bm)) return false;
     if (hide && j.left < 0) return false;
-    if (!STAR_ONLY){
+    if (!STAR_ONLY && isAlba(j) !== alba) return false;
+    if (alba && $("onlyWk").checked && !weekendDays(j)) return false;
+    if (!STAR_ONLY && !alba){   // 알바는 의원이 대부분이라 병원 종류 선택과 상관없이 모두 보인다
       if (JOB_TIERS.size > 0){
         if (!tierOn(j.tier)) return false;
       } else {
@@ -4366,7 +4391,7 @@ function renderJobs(){
     }
     if (reg && j.region !== reg) return false;
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
-    if (typ && typeGroup(j) !== typ) return false;
+    if (!alba && typ && typeGroup(j) !== typ) return false;
     if ($("fBlind").value && !blindMatch(findHospitalIntel(j.org)?.data, $("fBlind").value)) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
     if ($("onlyGrad").checked && !gradOk(j)) return false;
@@ -4890,7 +4915,7 @@ async function primeFromCache(){
   if (!docs || !Array.isArray(docs.jobs)) return false;
   let localBms = {};
   try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
-  if (elig) ELIG = elig.jobs || {};
+  if (elig){ ELIG = elig.jobs || {}; WK = elig.wk || {}; }
   APP = { docs, settings:{}, bookmarks: localBms, intel: withPrivIntel(intel || { hospitals:{}, general:[], stats:{} }), all_hospitals: docs.hospitals || [] };
   cleanDocTitles(); applyEligDeadlines(); dedupeJobs();
   fillRegionSelects(); syncJobTierPills(); updateSummaryCards(); drawDeptChips(); renderJobs();
@@ -5853,7 +5878,7 @@ $("btnStaticTheme").addEventListener("click", () => {
 
 try { $("hideCond").checked = localStorage.getItem("radHideCond") === "1"; } catch(e){}
 $("hideCond").addEventListener("change", () => { try { localStorage.setItem("radHideCond", $("hideCond").checked ? "1" : "0"); } catch(e){} });
-["fRegion","fType","fBlind","sort","hideCond","onlyGrad"].forEach(id => $(id).addEventListener("input", () => renderJobs()));
+["fRegion","fType","fBlind","sort","hideCond","onlyGrad","onlyWk"].forEach(id => $(id).addEventListener("input", () => renderJobs()));
 $("q").addEventListener("input", debounced(() => renderJobs()));
 $("fDept").addEventListener("input", () => {
   STAR_ONLY = false;

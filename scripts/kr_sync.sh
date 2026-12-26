@@ -22,9 +22,10 @@ if [ $((after * 10)) -lt $((before * 7)) ]; then
 fi
 python3 -c "
 import json
-from src.eligibility import update_eligibility
+from src.eligibility import update_eligibility, update_weekend
 jobs = json.load(open('docs/jobs.json', encoding='utf-8'))['jobs']
 print('응시 조건·마감 시각 확인', update_eligibility(jobs, limit=200, budget_sec=600), '건')
+print('알바 근무 요일 확인', update_weekend(jobs, limit=200, budget_sec=300), '건')
 "
 for f in docs/jobs.json docs/eligibility.json data/history.json data/clinic_cache.json; do
   [ -f "$f" ] && git add "$f"
