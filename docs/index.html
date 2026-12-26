@@ -1239,28 +1239,37 @@
 
   /* South Korea-locked Map Layout */
   /* Alt Careers: Spec match banner, Live job badge, Compare table */
+  .sim-ext-box{
+    margin-top:12px;border:1px solid var(--line);border-radius:var(--r-md);
+    background:var(--surface-subtle);padding:0;overflow:hidden;
+  }
+  .sim-ext-box > summary{
+    list-style:none;cursor:pointer;padding:10px 13px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:12.5px;font-weight:750;color:var(--ink);user-select:none;
+  }
+  .sim-ext-box > summary::-webkit-details-marker{display:none}
+  .sim-ext-box > summary::after{content:"펼치기 ▾";font-size:11.5px;font-weight:600;color:var(--accent)}
+  .sim-ext-box[open] > summary{border-bottom:1px solid var(--line)}
+  .sim-ext-box[open] > summary::after{content:"접기 ▴"}
+  .sim-ext-inner{padding:12px 13px 13px;display:flex;flex-direction:column;gap:11px;background:var(--card)}
+  .sim-ext-flags{display:flex;flex-wrap:wrap;gap:6px;padding-top:9px;border-top:1px dashed var(--line)}
+  .sim-ext-flag{
+    display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 10px;
+    border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-subtle);
+    font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer;user-select:none;transition:all .12s;
+  }
+  .sim-ext-flag input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
+  .sim-ext-flag:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
   .alt-spec-bar{
-    display:flex;flex-direction:column;gap:10px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:12px 15px;margin:0 0 12px;box-shadow:var(--shadow-sm);
   }
-  .alt-spec-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .alt-spec-left{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .alt-spec-left{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
   .alt-spec-title{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .alt-spec-meta{font-size:12px;color:var(--muted)}
-  .alt-spec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .alt-cert-groups{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
-  .alt-cert-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  .alt-cert-lbl{font-size:11px;font-weight:750;color:var(--muted);min-width:68px;white-space:nowrap}
-  .alt-cert-chip{
-    height:25px;padding:0 9px;border-radius:999px;border:1px solid var(--line-strong);
-    background:var(--surface-subtle);color:var(--ink-2);font:inherit;font-size:11.5px;font-weight:600;
-    cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:all .12s;white-space:nowrap;
-  }
-  .alt-cert-chip:hover{border-color:var(--accent-line);color:var(--ink)}
-  .alt-cert-chip[aria-pressed="true"]{
-    background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700;
-  }
+  .alt-spec-meta{font-size:12px;color:var(--muted);line-height:1.45}
+  .alt-spec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
   .alt-fit-pill{font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);white-space:nowrap}
   .alt-fit-pill.part{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
   .alt-fit-pill.extra{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
@@ -2054,10 +2063,131 @@
           <input type="number" id="simKuksi" inputmode="numeric" min="0" max="250" step="1" placeholder="미입력 (예: 225)">
         </div>
         <div class="sim-field">
-          <label>추가 면허</label>
-          <label class="sim-check-wrap"><input type="checkbox" id="simRi"> RI 일반면허 보유</label>
+          <label for="simRiLevel">방사선 안전면허 (RI·SRI)</label>
+          <select id="simRiLevel">
+            <option value="">미보유</option>
+            <option value="ri">RI 일반면허</option>
+            <option value="sri">SRI 감독자면허</option>
+          </select>
         </div>
       </div>
+
+      <details class="sim-ext-box" id="simExtDetails">
+        <summary>
+          <span>공공·타직종 상세 자격 · 어학 스펙 <span class="badge" id="simExtCnt" style="margin-left:5px">0개 입력</span></span>
+        </summary>
+        <div class="sim-ext-inner">
+          <div class="sim-form">
+            <div class="sim-field">
+              <label for="simHist">한국사능력검정 (한능검)</label>
+              <select id="simHist">
+                <option value="">미보유</option>
+                <option value="4">4급 (군무원 9급 대체)</option>
+                <option value="3">3급 (건보·군무원 7급)</option>
+                <option value="2">2급</option>
+                <option value="1">1급</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simCom">컴퓨터활용능력 (컴활)</label>
+              <select id="simCom">
+                <option value="">미보유</option>
+                <option value="2">2급</option>
+                <option value="1">1급 (공기업 만점)</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simSpeak">영어 스피킹 (오픽·토스)</label>
+              <select id="simSpeak">
+                <option value="">미보유</option>
+                <option value="IM1">IM1 ~ IM2</option>
+                <option value="IM3">IM3 (건보·CBCT)</option>
+                <option value="IH">IH (CAS·CRO·한수원)</option>
+                <option value="AL">AL (최상위)</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simGtelp">지텔프 (Level 2)</label>
+              <select id="simGtelp">
+                <option value="">미보유</option>
+                <option value="32">32점+ (군무원 9급)</option>
+                <option value="43">43점+ (군무원 7급)</option>
+                <option value="65">65점+</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simGrad">대학원 학위</label>
+              <select id="simGrad">
+                <option value="">해당 없음 (학사 이하)</option>
+                <option value="master">석사 (방사선·보건·의학물리)</option>
+                <option value="phd">박사</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simNcsEdu">NCS 직업교육 이수</label>
+              <select id="simNcsEdu">
+                <option value="">미이수</option>
+                <option value="1">1 ~ 4개</option>
+                <option value="5">5개 이상 (건보 만점)</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simDataCert">데이터 · IT 자격</label>
+              <select id="simDataCert">
+                <option value="">미보유</option>
+                <option value="sajo">사회조사분석사 2급</option>
+                <option value="adsp">ADsP (데이터분석 준전문가)</option>
+                <option value="sqld">SQLD</option>
+                <option value="eip">정보처리기사 · 네트워크관리사</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simNdt">비파괴검사 (NDT)</label>
+              <select id="simNdt">
+                <option value="">미보유</option>
+                <option value="ind">비파괴검사 산업기사</option>
+                <option value="eng">비파괴검사 기사</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simRa">의료기기 RA전문가</label>
+              <select id="simRa">
+                <option value="">미보유</option>
+                <option value="2">RA전문가 2급</option>
+                <option value="1">RA전문가 1급</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simUs">초음파 자격</label>
+              <select id="simUs">
+                <option value="">미보유</option>
+                <option value="ksum">KSUM · KUST (국내)</option>
+                <option value="ardms1">ARDMS 1과목</option>
+                <option value="ardms2">ARDMS 2과목+ (해외)</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simUw">보험심사 · 손해사정</label>
+              <select id="simUw">
+                <option value="">미보유</option>
+                <option value="cklu">CKLU (보험심사역)</option>
+                <option value="adj1">신체손해사정사 1차</option>
+                <option value="adj2">신체손해사정사 최종</option>
+              </select>
+            </div>
+          </div>
+          <div class="sim-ext-flags" role="group" aria-label="추가 보유 자격">
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagDrive"> 운전면허 (실운전)</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagNuc"> 원자력기사</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagRpe"> 방사선관리기술사</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagBme"> 의공기사</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagCro"> KoNECT 교육 수료</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagKor"> KBS 한국어·실용글쓰기</label>
+          </div>
+          <div style="font-size:11.5px;color:var(--faint)">병원 시뮬레이터에는 RI/SRI만 반영되며, 위 상세 자격은 「공공·타직종」 서류컷·항목별 진단에 실시간 반영되고 기기 간 자동 동기화됩니다.</div>
+        </div>
+      </details>
+
       <div class="sim-valid-warn" id="simValidWarn" hidden></div>
       <div class="sim-actions">
         <button type="button" class="btn sm" id="btnResetSim">기본값 초기화</button>
@@ -4885,52 +5015,63 @@ function openAbroadDetail(id){
   $("intelModal").hidden = false;
 }
 
-const ALT_CERT_GROUPS = [
-  {
-    label: "공통·공기업",
-    items: [
-      { key: "hist3",   label: "한능검 3급+",        short: "한능검 3급+" },
-      { key: "gtelp",   label: "지텔프 32+",         short: "지텔프 32+" },
-      { key: "com1",    label: "컴활 1급",           short: "컴활 1급" },
-      { key: "data",    label: "사조사2·ADsP·SQLD",  short: "사조사·ADsP·SQLD" },
-      { key: "ncs_edu", label: "NCS 직업교육 5+",    short: "NCS 직업교육" },
-      { key: "speak",   label: "오픽 IH·토스",       short: "오픽·토스" },
-      { key: "drive",   label: "운전면허(실운전)",    short: "운전면허" },
-    ]
-  },
-  {
-    label: "전문·학위",
-    items: [
-      { key: "ri",   label: "RI 일반면허",         short: "RI 면허" },
-      { key: "sri",  label: "SRI 감독자면허",       short: "SRI 면허" },
-      { key: "nuc",  label: "원자력기사",           short: "원자력기사" },
-      { key: "ndt",  label: "비파괴 기사·산업기사",  short: "비파괴 기사" },
-      { key: "ra",   label: "의료기기 RA 1·2급",    short: "RA 1·2급" },
-      { key: "bme",  label: "의공기사",            short: "의공기사" },
-      { key: "us",   label: "초음파 KSUM·ARDMS",   short: "초음파 자격" },
-      { key: "uw",   label: "손해사정사·CKLU",      short: "손해사정·CKLU" },
-      { key: "cro",  label: "KoNECT 수료",         short: "KoNECT" },
-      { key: "grad", label: "석·박사 학위",         short: "석·박사" },
-    ]
-  }
-];
-const ALT_CERT_SHORT = Object.fromEntries(ALT_CERT_GROUPS.flatMap(g => g.items).map(c => [c.key, c.short]));
+const SPEAK_RANK = { "": 0, IM1: 1, IM3: 2, IH: 3, AL: 4 };
+const GRAD_RANK  = { "": 0, master: 1, phd: 2 };
+const RI_RANK    = { "": 0, ri: 1, sri: 2 };
+const NDT_RANK   = { "": 0, ind: 1, eng: 2 };
+const US_RANK    = { "": 0, ksum: 1, ardms1: 2, ardms2: 3 };
+const UW_RANK    = { "": 0, cklu: 1, adj1: 2, adj2: 3 };
+const DATA_LABEL = { sajo: "사조사 2급", adsp: "ADsP", sqld: "SQLD", eip: "정처기·네트워크" };
+const US_LABEL   = { ksum: "KSUM·KUST", ardms1: "ARDMS 1과목", ardms2: "ARDMS 2과목+" };
+const UW_LABEL   = { cklu: "CKLU", adj1: "손해사정 1차", adj2: "손해사정 최종" };
+const NDT_LABEL  = { ind: "비파괴 산업기사", eng: "비파괴 기사" };
+const FLAG_LABEL = { drive: "운전면허", nuc: "원자력기사", rpe: "방사선관리기술사", bme: "의공기사", cro: "KoNECT", kor: "한국어·글쓰기" };
+
+function normalizeAltCerts(prof){
+  const c = (prof && prof.certs) || {};
+  const riLevel = c.ri_level || (c.sri ? "sri" : (prof?.has_ri || c.ri) ? "ri" : "");
+  const hist = Number(c.hist || (c.hist3 || c.hist === true ? 3 : 0)) || 0;
+  const com  = Number(c.com  || (c.com1  || c.com === true  ? 1 : 0)) || 0;
+  const speak = typeof c.speak === "string" ? c.speak : (c.speak ? "IH" : "");
+  const gtelp = Number(c.gtelp === true ? 32 : (c.gtelp || 0)) || 0;
+  const grad = typeof c.grad === "string" ? c.grad : (c.grad ? "master" : "");
+  const ncs  = Number(c.ncs || (c.ncs_edu ? 5 : 0)) || 0;
+  const data = typeof c.data === "string" ? c.data : (c.data ? "sajo" : "");
+  const ndt  = typeof c.ndt === "string" ? c.ndt : (c.ndt ? "ind" : "");
+  const ra   = Number(c.ra === true ? 2 : (c.ra || 0)) || 0;
+  const us   = typeof c.us === "string" ? c.us : (c.us ? "ksum" : "");
+  const uw   = typeof c.uw === "string" ? c.uw : (c.uw ? "cklu" : "");
+  return {
+    ri_level: riLevel, hist, com, speak, gtelp, grad, ncs, data, ndt, ra, us, uw,
+    drive: !!c.drive, nuc: !!c.nuc, rpe: !!c.rpe, bme: !!c.bme, cro: !!c.cro, kor: !!c.kor,
+  };
+}
+
+function summarizeHeldCerts(nc){
+  const out = [];
+  if (nc.ri_level === "sri") out.push("SRI 감독자");
+  else if (nc.ri_level === "ri") out.push("RI 일반면허");
+  if (nc.hist) out.push(`한능검 ${nc.hist}급`);
+  if (nc.com) out.push(`컴활 ${nc.com}급`);
+  if (nc.speak) out.push(`오픽·토스 ${nc.speak}`);
+  if (nc.gtelp) out.push(`지텔프 ${nc.gtelp}+`);
+  if (nc.grad) out.push(nc.grad === "phd" ? "박사" : "석사");
+  if (nc.ncs) out.push(nc.ncs >= 5 ? "NCS교육 5+" : "NCS교육 1~4");
+  if (nc.data) out.push(DATA_LABEL[nc.data] || nc.data);
+  if (nc.ndt) out.push(NDT_LABEL[nc.ndt] || nc.ndt);
+  if (nc.ra) out.push(`RA ${nc.ra}급`);
+  if (nc.us) out.push(US_LABEL[nc.us] || nc.us);
+  if (nc.uw) out.push(UW_LABEL[nc.uw] || nc.uw);
+  ["drive","nuc","rpe","bme","cro","kor"].forEach(k => { if (nc[k]) out.push(FLAG_LABEL[k]); });
+  return out;
+}
 
 function getAltUserCtx(){
-  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, has_ri:false, certs:{} };
-  const rawC = prof.certs || {};
-  const certs = {
-    ...rawC,
-    hist3: !!(rawC.hist3 || rawC.hist),
-    com1: !!(rawC.com1 || rawC.com),
-    ri: !!(prof.has_ri || rawC.ri || rawC.sri),
-    sri: !!rawC.sri,
-  };
+  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { ...SIM_DEFAULTS };
+  const certs = normalizeAltCerts(prof);
   const expMonths = prof.exp_tier === "무경력" ? 0 : Math.max(0, Number(prof.exp_months || 0));
   return {
-    prof,
-    certs,
-    expMonths,
+    prof, certs, expMonths,
     isFresh: expMonths < 6,
     toeic: Number(prof.toeic || 0),
     gpa: Number(prof.gpa || 0),
@@ -4939,42 +5080,90 @@ function getAltUserCtx(){
 }
 
 function evalSingleCond(cond, ctx){
-  if (!cond || cond.always) return { ok: true, missType: "", shortMiss: "" };
-  const orOk = (cond.or_certs || []).some(k => !!ctx.certs[k]);
+  const c = ctx.certs;
+  if (!cond || cond.always) return { ok: true, missType: "", shortMiss: "", curNote: "" };
   if (cond.exp > 0){
-    const ok = ctx.expMonths >= cond.exp || orOk;
+    const gradOk = cond.or_grad && GRAD_RANK[c.grad] >= GRAD_RANK[cond.or_grad];
+    const ok = ctx.expMonths >= cond.exp || !!gradOk;
     const yrs = cond.exp >= 96 ? "8년+" : cond.exp >= 24 ? "2년+" : "1년+";
-    return { ok, missType: "miss", shortMiss: `경력 ${yrs}` };
+    return { ok, missType: "miss", shortMiss: `경력 ${yrs}`, curNote: !ok && ctx.expMonths > 0 ? `현재 ${ctx.expMonths}개월` : "" };
   }
   if (cond.deg === "4년제"){
     const ok = !ctx.is3Yr;
-    return { ok, missType: "miss", shortMiss: "4년제 학사" };
+    return { ok, missType: "miss", shortMiss: "4년제 학사", curNote: !ok ? `현재 ${ctx.prof.degree}` : "" };
   }
   if (cond.toeic > 0){
-    const ok = ctx.toeic >= cond.toeic || orOk;
-    const altLbl = (cond.or_certs || []).includes("gtelp") ? "/지텔프" : (cond.or_certs || []).includes("speak") ? "/스피킹" : "";
-    return { ok, missType: "miss", shortMiss: `토익 ${cond.toeic}+${altLbl}` };
+    const speakOk = cond.or_speak && SPEAK_RANK[c.speak] >= SPEAK_RANK[cond.or_speak];
+    const gtelpOk = cond.or_gtelp && c.gtelp >= cond.or_gtelp;
+    const ok = ctx.toeic >= cond.toeic || !!speakOk || !!gtelpOk;
+    const altLbl = cond.or_gtelp ? `/지텔프${cond.or_gtelp}+` : cond.or_speak ? `/${cond.or_speak}+` : "";
+    const curParts = [];
+    if (ctx.toeic) curParts.push(`토익 ${ctx.toeic}`);
+    if (c.speak) curParts.push(c.speak);
+    if (c.gtelp) curParts.push(`지텔프 ${c.gtelp}+`);
+    return { ok, missType: "miss", shortMiss: `토익 ${cond.toeic}+${altLbl}`, curNote: !ok && curParts.length ? `현재 ${curParts.join("·")}` : "" };
   }
   if (cond.gpa > 0){
     const ok = ctx.gpa >= cond.gpa;
-    return { ok, missType: "miss", shortMiss: `학점 ${cond.gpa}+` };
+    return { ok, missType: "miss", shortMiss: `학점 ${cond.gpa}+`, curNote: !ok && ctx.gpa ? `현재 ${ctx.gpa.toFixed(2)}` : "" };
   }
-  if (cond.cert){
-    const ok = !!ctx.certs[cond.cert];
-    return { ok, missType: "extra", shortMiss: ALT_CERT_SHORT[cond.cert] || cond.cert };
+  if (cond.hist > 0){
+    const ok = c.hist > 0 && c.hist <= cond.hist;
+    return { ok, missType: "extra", shortMiss: `한능검 ${cond.hist}급+`, curNote: !ok && c.hist ? `현재 ${c.hist}급` : "" };
   }
-  if (cond.any_certs && cond.any_certs.length){
-    const ok = cond.any_certs.some(k => !!ctx.certs[k]);
-    const uniq = [...new Set(cond.any_certs.filter(k => !(k === "sri" && cond.any_certs.includes("ri"))))];
-    return { ok, missType: "extra", shortMiss: uniq.slice(0, 2).map(k => ALT_CERT_SHORT[k] || k).join("·") };
+  if (cond.com > 0){
+    const ok = c.com > 0 && c.com <= cond.com;
+    return { ok, missType: "extra", shortMiss: `컴활 ${cond.com}급${cond.com===2?"+":""}`, curNote: !ok && c.com ? `현재 ${c.com}급` : "" };
   }
-  return { ok: true, missType: "", shortMiss: "" };
+  if (cond.speak){
+    const ok = SPEAK_RANK[c.speak] >= SPEAK_RANK[cond.speak];
+    return { ok, missType: "extra", shortMiss: `오픽 ${cond.speak}+`, curNote: !ok && c.speak ? `현재 ${c.speak}` : "" };
+  }
+  if (cond.grad){
+    const ok = GRAD_RANK[c.grad] >= GRAD_RANK[cond.grad];
+    return { ok, missType: "extra", shortMiss: cond.grad === "phd" ? "박사" : "석·박사", curNote: "" };
+  }
+  if (cond.ri){
+    const flagOk = (cond.or_flags || []).some(k => !!c[k]);
+    const ok = RI_RANK[c.ri_level] >= RI_RANK[cond.ri] || flagOk;
+    const reqLbl = cond.ri === "sri" ? "SRI 면허" : ((cond.or_flags || []).includes("nuc") ? "RI·원자력기사" : "RI 면허");
+    return { ok, missType: "extra", shortMiss: reqLbl, curNote: !ok && c.ri_level ? `현재 ${c.ri_level.toUpperCase()}` : "" };
+  }
+  if (cond.ncs > 0){
+    const ok = c.ncs >= cond.ncs;
+    return { ok, missType: "extra", shortMiss: `NCS교육 ${cond.ncs}+`, curNote: !ok && c.ncs ? `현재 1~4개` : "" };
+  }
+  if (cond.data && cond.data.length){
+    const ok = !!c.data && cond.data.includes(c.data);
+    return { ok, missType: "extra", shortMiss: cond.data.includes("sajo") ? "사조사·ADsP·SQLD" : "IT·데이터 자격", curNote: !ok && c.data ? `현재 ${DATA_LABEL[c.data]}` : "" };
+  }
+  if (cond.ndt){
+    const ok = NDT_RANK[c.ndt] >= NDT_RANK[cond.ndt];
+    return { ok, missType: "extra", shortMiss: cond.ndt === "eng" ? "비파괴 기사" : "비파괴 산업기사+", curNote: !ok && c.ndt ? `현재 ${NDT_LABEL[c.ndt]}` : "" };
+  }
+  if (cond.ra > 0){
+    const ok = c.ra > 0 && c.ra <= cond.ra;
+    return { ok, missType: "extra", shortMiss: `RA ${cond.ra}급+`, curNote: !ok && c.ra ? `현재 RA ${c.ra}급` : "" };
+  }
+  if (cond.us){
+    const ok = US_RANK[c.us] >= US_RANK[cond.us];
+    return { ok, missType: "extra", shortMiss: cond.us === "ardms2" ? "ARDMS 2과목+" : "초음파 자격", curNote: !ok && c.us ? `현재 ${US_LABEL[c.us]}` : "" };
+  }
+  if (cond.uw){
+    const ok = UW_RANK[c.uw] >= UW_RANK[cond.uw];
+    return { ok, missType: "extra", shortMiss: "손해사정·CKLU", curNote: "" };
+  }
+  if (cond.flag){
+    const ok = !!c[cond.flag];
+    return { ok, missType: "extra", shortMiss: FLAG_LABEL[cond.flag] || cond.flag, curNote: "" };
+  }
+  return { ok: true, missType: "", shortMiss: "", curNote: "" };
 }
 
 function evalCheckList(checks, exam, ctx){
   const items = (checks || []).map(ch => {
     const r = evalSingleCond(ch.cond, ctx);
-    return { ...ch, ok: r.ok, missType: r.missType, shortMiss: r.shortMiss };
+    return { ...ch, ok: r.ok, missType: r.missType, shortMiss: r.shortMiss, curNote: r.curNote };
   });
   const missReq = items.filter(x => x.kind === "req" && !x.ok);
   const missCut = items.filter(x => x.kind === "cut" && !x.ok);
@@ -5009,7 +5198,9 @@ function evaluateAltTrack(t, ctx){
       label = best.exam ? `${best.name} 충족 · ${best.exam}` : `${best.name} 충족`;
     } else if (best.status === "part"){
       status = "part";
-      label = `${best.name} 도전 · ${best.missCut.length}개 보완`;
+      label = best.missCut.length === 1
+        ? `${best.name} 도전 · ${best.missCut[0].shortMiss} 보완`
+        : `${best.name} 도전 · 가점 ${best.missCut.length}개 보완`;
     } else {
       status = best.status;
       label = `${best.name}: ${best.label}`;
@@ -5029,7 +5220,8 @@ function renderAltDiagHtml(t){
     const tag = it.ok ? "" : it.kind === "req"
       ? `<span class="alt-diag-tag req">필수</span>`
       : `<span class="alt-diag-tag cut">안정권 가점</span>`;
-    return `<li class="alt-diag-item ${cls}"><span class="alt-diag-ic">${ic}</span><span>${esc(it.label)}${tag}</span></li>`;
+    const cur = it.curNote ? ` <span style="color:var(--faint);font-size:11.5px">(${esc(it.curNote)})</span>` : "";
+    return `<li class="alt-diag-item ${cls}"><span class="alt-diag-ic">${ic}</span><span>${esc(it.label)}${cur}${tag}</span></li>`;
   }).join("")}</ul>`;
   const body = ev.branches
     ? ev.branches.map(b => {
@@ -5217,7 +5409,7 @@ function renderAltTab(){
 
 
 
-  // 1.5. Spec-Matched Recommendation Banner + 17-Cert Granular Checklist
+  // 1.5. Clean Summary Banner (spec & graded certs are unified inside '서류 통과 추정')
   const userCtx = getAltUserCtx();
   const evalCache = new Map(tracks.map(t => [t.id, evaluateAltTrack(t, userCtx)]));
   const evalTrackFit = t => evalCache.get(t.id) || evaluateAltTrack(t, userCtx);
@@ -5226,52 +5418,28 @@ function renderAltTab(){
   const needMoreCnt = tracks.length - fitNowCnt - partCnt;
   const specBar = $("altSpecBar");
   if (specBar){
-    const certGroupsHtml = ALT_CERT_GROUPS.map(g => {
-      const chips = g.items.map(c => {
-        const on = !!userCtx.certs[c.key];
-        return `<button type="button" class="alt-cert-chip" data-acert="${esc(c.key)}" aria-pressed="${on}">${on ? "✓ " : ""}${esc(c.label)}</button>`;
-      }).join("");
-      return `<div class="alt-cert-row"><span class="alt-cert-lbl">${esc(g.label)}</span>${chips}</div>`;
-    }).join("");
+    const heldList = summarizeHeldCerts(userCtx.certs);
+    const certSummary = heldList.length ? ` · ${heldList.join(" · ")}` : " · 추가 자격 미입력";
     specBar.innerHTML = `
-      <div class="alt-spec-top">
-        <div class="alt-spec-left">
-          <div class="alt-spec-title">
-            <span>서류 안정권 <b>${fitNowCnt}개</b></span>
-            ${partCnt ? `<span class="alt-fit-pill part">도전·가점 보완 ${partCnt}개</span>` : ""}
-            ${needMoreCnt ? `<span class="alt-fit-pill extra">필수 요건 미충족 ${needMoreCnt}개</span>` : ""}
-          </div>
-          <div class="alt-spec-meta">${esc(userCtx.prof.degree || "4년제")} · 학점 ${userCtx.gpa ? userCtx.gpa.toFixed(2) : "미입력"} · 토익 ${userCtx.toeic || "미입력"} · ${userCtx.isFresh ? "무경력" : `${esc(userCtx.prof.exp_tier)} ${userCtx.expMonths}개월`} (체크 시 실시간 판정 · 카드 클릭하면 항목별 ✓/✗ 확인)</div>
+      <div class="alt-spec-left">
+        <div class="alt-spec-title">
+          <span>서류 안정권 <b>${fitNowCnt}개</b></span>
+          ${partCnt ? `<span class="alt-fit-pill part">도전·가점 보완 ${partCnt}개</span>` : ""}
+          ${needMoreCnt ? `<span class="alt-fit-pill extra">필수 요건 미충족 ${needMoreCnt}개</span>` : ""}
         </div>
-        <div class="alt-spec-acts">
-          <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">지원 가능만 (${fitNowCnt + partCnt})</button>
-          <button type="button" class="btn sm" id="btnAltGoSim">학점·토익·경력 수정 &#8594;</button>
-        </div>
+        <div class="alt-spec-meta">${esc(userCtx.prof.degree || "4년제")} · 학점 ${userCtx.gpa ? userCtx.gpa.toFixed(2) : "미입력"} · 토익 ${userCtx.toeic || "미입력"} · ${userCtx.isFresh ? "무경력" : `${esc(userCtx.prof.exp_tier)} ${userCtx.expMonths}개월`}${esc(certSummary)}</div>
       </div>
-      <div class="alt-cert-groups" role="group" aria-label="보유 자격증 선택">${certGroupsHtml}</div>`;
+      <div class="alt-spec-acts">
+        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">지원 가능만 (${fitNowCnt + partCnt})</button>
+        <button type="button" class="btn sm primary" id="btnAltGoSim">내 스펙·자격 수정 &#8594;</button>
+      </div>`;
     $("btnAltFitOnly").addEventListener("click", () => { ALT_FIT_ONLY = !ALT_FIT_ONLY; renderAltTab(); });
-    $("btnAltGoSim").addEventListener("click", () => { setTab("sim"); ensureSimLoaded(); });
-    specBar.querySelectorAll("[data-acert]").forEach(btn => btn.addEventListener("click", () => {
-      const k = btn.dataset.acert;
-      const cur = loadSimProfile();
-      const nextCerts = { ...(cur.certs || {}) };
-      if (k === "ri"){
-        const nv = !cur.has_ri;
-        cur.has_ri = nv;
-        nextCerts.ri = nv;
-        if ($("simRi")) $("simRi").checked = nv;
-      } else {
-        nextCerts[k] = !nextCerts[k];
-        if (k === "sri" && nextCerts.sri){
-          cur.has_ri = true;
-          nextCerts.ri = true;
-          if ($("simRi")) $("simRi").checked = true;
-        }
-      }
-      cur.certs = nextCerts;
-      saveSimProfile(cur);
-      renderAltTab();
-    }));
+    $("btnAltGoSim").addEventListener("click", () => {
+      setTab("sim");
+      ensureSimLoaded();
+      const det = $("simExtDetails");
+      if (det){ det.open = true; setTimeout(() => det.scrollIntoView({ behavior: "smooth", block: "center" }), 80); }
+    });
   }
 
   // Track -> live alt_jobs matcher
@@ -5759,6 +5927,30 @@ let SIM_ACTIVE_WIF_IDS = new Set();
 let SIM_LAST_PROF = null;
 let SIM_ROI_CACHE = {};
 let SIM_DEBOUNCE = null;
+function readSimCertsFromDom(){
+  const riLevel = $("simRiLevel")?.value || "";
+  return {
+    ri_level: riLevel,
+    hist: Number($("simHist")?.value || 0) || 0,
+    com: Number($("simCom")?.value || 0) || 0,
+    speak: $("simSpeak")?.value || "",
+    gtelp: Number($("simGtelp")?.value || 0) || 0,
+    grad: $("simGrad")?.value || "",
+    ncs: Number($("simNcsEdu")?.value || 0) || 0,
+    data: $("simDataCert")?.value || "",
+    ndt: $("simNdt")?.value || "",
+    ra: Number($("simRa")?.value || 0) || 0,
+    us: $("simUs")?.value || "",
+    uw: $("simUw")?.value || "",
+    drive: !!$("simFlagDrive")?.checked,
+    nuc: !!$("simFlagNuc")?.checked,
+    rpe: !!$("simFlagRpe")?.checked,
+    bme: !!$("simFlagBme")?.checked,
+    cro: !!$("simFlagCro")?.checked,
+    kor: !!$("simFlagKor")?.checked,
+  };
+}
+
 function validateAndReadSimForm(){
   const gpaRaw = ($("simGpa").value ?? "").trim();
   const toeicRaw = ($("simToeic").value ?? "").trim();
@@ -5799,6 +5991,8 @@ function validateAndReadSimForm(){
     kuksi = Math.round(kv);
   }
 
+  const certs = readSimCertsFromDom();
+  const riLevel = certs.ri_level;
   return {
     ok: true,
     profile: {
@@ -5810,14 +6004,22 @@ function validateAndReadSimForm(){
       dept: $("simDept").value || "영상",
       track: $("simTrack").value || "정규직",
       kuksi,
-      has_ri: $("simRi").checked,
-      certs: { ...(loadSimProfile().certs || {}), ri: $("simRi").checked },
+      has_ri: riLevel === "ri" || riLevel === "sri",
+      certs,
     },
   };
 }
 
+function updateSimExtBadge(nc){
+  const el = $("simExtCnt");
+  if (!el) return;
+  const cnt = summarizeHeldCerts(nc).filter(x => !x.startsWith("RI ") && !x.startsWith("SRI ")).length;
+  el.textContent = cnt ? `${cnt}개 보유` : "미입력";
+}
+
 function writeSimForm(p){
   const v = { ...SIM_DEFAULTS, ...(p || {}) };
+  const nc = normalizeAltCerts(v);
   $("simDegree").value = v.degree;
   $("simGpa").value = v.gpa;
   $("simToeic").value = v.toeic;
@@ -5827,7 +6029,25 @@ function writeSimForm(p){
   $("simDept").value = v.dept;
   $("simTrack").value = v.track;
   $("simKuksi").value = v.kuksi === "" || v.kuksi == null ? "" : v.kuksi;
-  $("simRi").checked = !!v.has_ri;
+  if ($("simRiLevel")) $("simRiLevel").value = nc.ri_level;
+  if ($("simHist")) $("simHist").value = nc.hist ? String(nc.hist) : "";
+  if ($("simCom")) $("simCom").value = nc.com ? String(nc.com) : "";
+  if ($("simSpeak")) $("simSpeak").value = nc.speak || "";
+  if ($("simGtelp")) $("simGtelp").value = nc.gtelp ? String(nc.gtelp) : "";
+  if ($("simGrad")) $("simGrad").value = nc.grad || "";
+  if ($("simNcsEdu")) $("simNcsEdu").value = nc.ncs ? String(nc.ncs) : "";
+  if ($("simDataCert")) $("simDataCert").value = nc.data || "";
+  if ($("simNdt")) $("simNdt").value = nc.ndt || "";
+  if ($("simRa")) $("simRa").value = nc.ra ? String(nc.ra) : "";
+  if ($("simUs")) $("simUs").value = nc.us || "";
+  if ($("simUw")) $("simUw").value = nc.uw || "";
+  if ($("simFlagDrive")) $("simFlagDrive").checked = nc.drive;
+  if ($("simFlagNuc")) $("simFlagNuc").checked = nc.nuc;
+  if ($("simFlagRpe")) $("simFlagRpe").checked = nc.rpe;
+  if ($("simFlagBme")) $("simFlagBme").checked = nc.bme;
+  if ($("simFlagCro")) $("simFlagCro").checked = nc.cro;
+  if ($("simFlagKor")) $("simFlagKor").checked = nc.kor;
+  updateSimExtBadge(nc);
 }
 
 function saveSimProfile(p, fromSync=false){
@@ -6858,12 +7078,23 @@ $("simExpTier").addEventListener("change", () => {
   if (isNone) $("simExpMonths").value = 0;
   else if (Number($("simExpMonths").value || 0) === 0) $("simExpMonths").value = 12;
 });
-["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simRi"].forEach(id => {
+["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simRiLevel"].forEach(id => {
   $(id).addEventListener("input", () => {
     clearTimeout(SIM_DEBOUNCE);
     SIM_DEBOUNCE = setTimeout(runSimAll, 120);
   });
   $(id).addEventListener("change", runSimAll);
+});
+["simHist","simCom","simSpeak","simGtelp","simGrad","simNcsEdu","simDataCert","simNdt","simRa","simUs","simUw","simFlagDrive","simFlagNuc","simFlagRpe","simFlagBme","simFlagCro","simFlagKor"].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener("change", () => {
+    const check = validateAndReadSimForm();
+    const prof = check.ok ? check.profile : { ...loadSimProfile(), certs: readSimCertsFromDom() };
+    saveSimProfile(prof);
+    updateSimExtBadge(normalizeAltCerts(prof));
+    if (ALT_DATA && ALT_DATA.tracks) renderAltTab();
+  });
 });
 ["simTier","simRegion","simGrade","simSort"].forEach(id => $(id).addEventListener("input", () => renderSimResults()));
 $("simQ").addEventListener("input", debounced(() => renderSimResults()));

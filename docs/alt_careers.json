@@ -226,7 +226,7 @@
         "checks": [
           {
             "kind": "req",
-            "label": "방사선(학) 전공·면허·경력 중 1개",
+            "label": "방사선(학) 전공·면허·경력 중 1개 (학력·어학 제한 없음)",
             "cond": {
               "always": true
             }
@@ -312,24 +312,50 @@
       "cutoff_short": "2026 육군 9급 컷 68점 (지방직 85~90 대비 낮음) · 한국사·영어 대체",
       "eval_spec": {
         "exam": "전공 2과목+국어 필기",
-        "checks": [
+        "branches": [
           {
-            "kind": "req",
-            "label": "영어 대체 (토익 470+ · 지텔프 32+)",
-            "cond": {
-              "toeic": 470,
-              "or_certs": [
-                "gtelp",
-                "speak"
-              ]
-            }
+            "name": "군무원 9급",
+            "exam": "전공2+국어",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "영어 대체 (토익 470+ · 지텔프 32+ · 오픽 IM1+)",
+                "cond": {
+                  "toeic": 470,
+                  "or_gtelp": 32,
+                  "or_speak": "IM1"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "한국사 대체 (한능검 4급 이상)",
+                "cond": {
+                  "hist": 4
+                }
+              }
+            ]
           },
           {
-            "kind": "req",
-            "label": "한국사 대체 (한능검 3급+, 9급은 4급+)",
-            "cond": {
-              "cert": "hist3"
-            }
+            "name": "군무원 7급",
+            "exam": "전공3+국어",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "영어 대체 (토익 700+ · 지텔프 43+ · 오픽 IM3+)",
+                "cond": {
+                  "toeic": 700,
+                  "or_gtelp": 43,
+                  "or_speak": "IM3"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "한국사 대체 (한능검 3급 이상)",
+                "cond": {
+                  "hist": 3
+                }
+              }
+            ]
           }
         ]
       }
@@ -489,9 +515,9 @@
           },
           {
             "kind": "req",
-            "label": "의료기기 RA전문가 1·2급",
+            "label": "의료기기 RA전문가 2급 이상 (1급 최상위 우대)",
             "cond": {
-              "cert": "ra"
+              "ra": 2
             }
           },
           {
@@ -586,9 +612,9 @@
           },
           {
             "kind": "cut",
-            "label": "한능검 3급+ (서류 우대)",
+            "label": "한능검 2급 이상 (서류 우대)",
             "cond": {
-              "cert": "hist3"
+              "hist": 2
             }
           },
           {
@@ -773,19 +799,16 @@
               },
               {
                 "kind": "req",
-                "label": "RI 일반면허 (공고별 필수/핵심)",
+                "label": "RI 일반면허 이상 (공고별 필수/핵심)",
                 "cond": {
-                  "any_certs": [
-                    "ri",
-                    "sri"
-                  ]
+                  "ri": "ri"
                 }
               },
               {
                 "kind": "cut",
-                "label": "한능검 3급+",
+                "label": "한능검 2급 이상",
                 "cond": {
-                  "cert": "hist3"
+                  "hist": 2
                 }
               },
               {
@@ -803,16 +826,16 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "SRI 방사선취급감독자면허",
+                "label": "SRI 방사선취급감독자면허 (일반 RI 불가)",
                 "cond": {
-                  "cert": "sri"
+                  "ri": "sri"
                 }
               },
               {
                 "kind": "req",
                 "label": "원자력·방사선 석·박사 학위",
                 "cond": {
-                  "cert": "grad"
+                  "grad": "master"
                 }
               }
             ]
@@ -893,40 +916,42 @@
         "checks": [
           {
             "kind": "req",
-            "label": "토익 800+ 또는 오픽·토스 대체 (2024 하반기 재도입)",
+            "label": "토익 800+ 또는 오픽·토스 IM3 이상 (2024 하반기 재도입)",
             "cond": {
               "toeic": 800,
-              "or_certs": [
-                "speak"
-              ]
+              "or_speak": "IM3"
             }
           },
           {
             "kind": "cut",
-            "label": "컴활 1급 (서류 정량 핵심)",
+            "label": "컴활 1급 (2급은 감점 · 서류 정량 핵심)",
             "cond": {
-              "cert": "com1"
+              "com": 1
             }
           },
           {
             "kind": "cut",
-            "label": "한능검 3급+ (서류 정량 가점)",
+            "label": "한능검 3급 이상 (1~3급 동일 인정)",
             "cond": {
-              "cert": "hist3"
+              "hist": 3
             }
           },
           {
             "kind": "cut",
             "label": "사조사 2급 · ADsP · SQLD 중 1개 (63점+ 안정권)",
             "cond": {
-              "cert": "data"
+              "data": [
+                "sajo",
+                "adsp",
+                "sqld"
+              ]
             }
           },
           {
             "kind": "cut",
-            "label": "NCS 직업교육 5~10개 이수",
+            "label": "NCS 직업교육 5개 이상 이수 (만점 기준)",
             "cond": {
-              "cert": "ncs_edu"
+              "ncs": 5
             }
           }
         ]
@@ -1018,9 +1043,16 @@
               },
               {
                 "kind": "cut",
-                "label": "한능검 3급+ (공통 우대)",
+                "label": "한능검 3급 이상 (공통 우대)",
                 "cond": {
-                  "cert": "hist3"
+                  "hist": 3
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "KBS 한국어·실용글쓰기 (공통 우대)",
+                "cond": {
+                  "flag": "kor"
                 }
               }
             ]
@@ -1031,26 +1063,31 @@
             "checks": [
               {
                 "kind": "cut",
-                "label": "토익 800+ 또는 영어회화",
+                "label": "토익 800+ 또는 오픽 IM3+",
                 "cond": {
                   "toeic": 800,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IM3"
                 }
               },
               {
                 "kind": "cut",
                 "label": "컴활 1급",
                 "cond": {
-                  "cert": "com1"
+                  "com": 1
                 }
               },
               {
                 "kind": "cut",
-                "label": "한능검 3급+",
+                "label": "한능검 3급 이상",
                 "cond": {
-                  "cert": "hist3"
+                  "hist": 3
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "KBS 한국어·실용글쓰기",
+                "cond": {
+                  "flag": "kor"
                 }
               }
             ]
@@ -1145,16 +1182,16 @@
           },
           {
             "kind": "cut",
-            "label": "초음파 자격·스캔 경험 (메디체크·KMI 우대)",
+            "label": "초음파 자격·스캔 (KSUM/ARDMS · 메디체크·KMI 우대)",
             "cond": {
-              "cert": "us"
+              "us": "ksum"
             }
           },
           {
             "kind": "cut",
             "label": "운전면허 (대한결핵협회 이동검진 우대)",
             "cond": {
-              "cert": "drive"
+              "flag": "drive"
             }
           }
         ]
@@ -1230,33 +1267,31 @@
         "checks": [
           {
             "kind": "req",
-            "label": "토익 750+ 또는 영어회화",
+            "label": "토익 750+ 또는 오픽 IM3+",
             "cond": {
               "toeic": 750,
-              "or_certs": [
-                "speak"
-              ]
+              "or_speak": "IM3"
             }
           },
           {
             "kind": "cut",
             "label": "컴활 1급",
             "cond": {
-              "cert": "com1"
+              "com": 1
             }
           },
           {
             "kind": "cut",
-            "label": "한능검 3급+",
+            "label": "한능검 2급 이상",
             "cond": {
-              "cert": "hist3"
+              "hist": 2
             }
           },
           {
             "kind": "cut",
-            "label": "NCS 직업교육 이수",
+            "label": "NCS 직업교육 5개 이상",
             "cond": {
-              "cert": "ncs_edu"
+              "ncs": 5
             }
           }
         ]
@@ -1348,16 +1383,16 @@
           },
           {
             "kind": "cut",
-            "label": "초음파 스캔·자격 (사내의원 강력 우대)",
+            "label": "초음파 스캔·자격 (KSUM/ARDMS · 사내의원 강력 우대)",
             "cond": {
-              "cert": "us"
+              "us": "ksum"
             }
           },
           {
             "kind": "cut",
-            "label": "오픽 IH·토스 (대한항공·NAVER 우대)",
+            "label": "오픽 IM3+ · 토스 (대한항공·NAVER 우대)",
             "cond": {
-              "cert": "speak"
+              "speak": "IM3"
             }
           }
         ]
@@ -1421,9 +1456,9 @@
         "checks": [
           {
             "kind": "req",
-            "label": "신체손해사정사(1차/최종) 또는 CKLU",
+            "label": "CKLU 또는 신체손해사정사(1차/최종)",
             "cond": {
-              "cert": "uw"
+              "uw": "cklu"
             }
           },
           {
@@ -1499,7 +1534,7 @@
             "kind": "req",
             "label": "1·2종 운전면허 (실운전 출장 필수)",
             "cond": {
-              "cert": "drive"
+              "flag": "drive"
             }
           }
         ]
@@ -1590,17 +1625,15 @@
                 "kind": "req",
                 "label": "의공기사 (장비 전기안전·시험)",
                 "cond": {
-                  "cert": "bme"
+                  "flag": "bme"
                 }
               },
               {
                 "kind": "cut",
-                "label": "토익 800+",
+                "label": "토익 800+ 또는 오픽 IM3+",
                 "cond": {
                   "toeic": 800,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IM3"
                 }
               }
             ]
@@ -1617,19 +1650,17 @@
               },
               {
                 "kind": "req",
-                "label": "의료기기 RA전문가 1·2급",
+                "label": "의료기기 RA전문가 2급 이상",
                 "cond": {
-                  "cert": "ra"
+                  "ra": 2
                 }
               },
               {
                 "kind": "cut",
-                "label": "토익 800+",
+                "label": "토익 800+ 또는 오픽 IM3+",
                 "cond": {
                   "toeic": 800,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IM3"
                 }
               }
             ]
@@ -1711,19 +1742,17 @@
               },
               {
                 "kind": "req",
-                "label": "토익 850+ (주요 대학 안정권)",
+                "label": "토익 850+ 또는 오픽 IH+ (주요 대학 안정권)",
                 "cond": {
                   "toeic": 850,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IH"
                 }
               },
               {
                 "kind": "cut",
                 "label": "컴활 1급",
                 "cond": {
-                  "cert": "com1"
+                  "com": 1
                 }
               }
             ]
@@ -1835,16 +1864,16 @@
           },
           {
             "kind": "req",
-            "label": "영어 회화 (오픽 IH · 토스)",
+            "label": "영어 회화 오픽 IH 이상 (AL 최상위)",
             "cond": {
-              "cert": "speak"
+              "speak": "IH"
             }
           },
           {
             "kind": "req",
             "label": "운전면허 (병원 출장 시연)",
             "cond": {
-              "cert": "drive"
+              "flag": "drive"
             }
           }
         ]
@@ -1926,19 +1955,17 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "의료기기 RA전문가 1·2급",
+                "label": "의료기기 RA전문가 2급 이상 (1급 우대)",
                 "cond": {
-                  "cert": "ra"
+                  "ra": 2
                 }
               },
               {
                 "kind": "cut",
-                "label": "토익 800+ 또는 영어회화",
+                "label": "토익 800+ 또는 오픽 IM3+",
                 "cond": {
                   "toeic": 800,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IM3"
                 }
               }
             ]
@@ -1950,14 +1977,14 @@
                 "kind": "req",
                 "label": "의공기사",
                 "cond": {
-                  "cert": "bme"
+                  "flag": "bme"
                 }
               },
               {
                 "kind": "req",
                 "label": "운전면허 (장비 현장 정비)",
                 "cond": {
-                  "cert": "drive"
+                  "flag": "drive"
                 }
               }
             ]
@@ -2050,16 +2077,21 @@
           },
           {
             "kind": "cut",
-            "label": "데이터·SQL 자격 (사조사2/ADsP/SQLD)",
+            "label": "데이터·IT 자격 (ADsP·SQLD·정처기)",
             "cond": {
-              "cert": "data"
+              "data": [
+                "adsp",
+                "sqld",
+                "eip",
+                "sajo"
+              ]
             }
           },
           {
             "kind": "cut",
-            "label": "영어 회화 (오픽 IH·토스 우대)",
+            "label": "영어 회화 (오픽 IM3 이상 우대)",
             "cond": {
-              "cert": "speak"
+              "speak": "IM3"
             }
           }
         ]
@@ -2134,17 +2166,15 @@
             "kind": "req",
             "label": "KoNECT 임상시험 신규 교육 수료",
             "cond": {
-              "cert": "cro"
+              "flag": "cro"
             }
           },
           {
             "kind": "req",
-            "label": "비즈니스 영어 (오픽 IH·토스 또는 토익 850+)",
+            "label": "비즈니스 영어 (오픽 IH+ 또는 토익 850+)",
             "cond": {
               "toeic": 850,
-              "or_certs": [
-                "speak"
-              ]
+              "or_speak": "IH"
             }
           }
         ]
@@ -2216,14 +2246,18 @@
             "kind": "req",
             "label": "운전면허 (병원 현장 구축·유지보수)",
             "cond": {
-              "cert": "drive"
+              "flag": "drive"
             }
           },
           {
             "kind": "cut",
-            "label": "IT·데이터 자격 (SQLD·ADsP·정처기 우대)",
+            "label": "IT·데이터 자격 (정보처리기사·네트워크·SQLD)",
             "cond": {
-              "cert": "data"
+              "data": [
+                "eip",
+                "sqld",
+                "adsp"
+              ]
             }
           }
         ]
@@ -2299,14 +2333,14 @@
             "kind": "req",
             "label": "운전면허 (치과 현장 데모·영업지원)",
             "cond": {
-              "cert": "drive"
+              "flag": "drive"
             }
           },
           {
             "kind": "cut",
-            "label": "영어 회화 (오픽 IM3~IH 우대)",
+            "label": "영어 회화 오픽 IM3 이상 (IH 우대)",
             "cond": {
-              "cert": "speak"
+              "speak": "IM3"
             }
           }
         ]
@@ -2374,12 +2408,9 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "RI 일반면허 (방사성의약품 생산 핵심)",
+                "label": "RI 일반면허 이상 (방사성의약품 생산 핵심)",
                 "cond": {
-                  "any_certs": [
-                    "ri",
-                    "sri"
-                  ]
+                  "ri": "ri"
                 }
               }
             ]
@@ -2391,7 +2422,7 @@
                 "kind": "req",
                 "label": "의학물리·방사선학 석·박사 학위",
                 "cond": {
-                  "cert": "grad"
+                  "grad": "master"
                 }
               }
             ]
@@ -2470,9 +2501,9 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "초음파 자격 (KSUM·ARDMS) + 스캔 포트폴리오",
+                "label": "초음파 자격 (KSUM·KUST 또는 ARDMS 1+)",
                 "cond": {
-                  "cert": "us"
+                  "us": "ksum"
                 }
               }
             ]
@@ -2489,16 +2520,16 @@
               },
               {
                 "kind": "req",
-                "label": "ARDMS 2과목+ 취득",
+                "label": "ARDMS 2과목 이상 취득",
                 "cond": {
-                  "cert": "us"
+                  "us": "ardms2"
                 }
               },
               {
                 "kind": "req",
-                "label": "영어 회화 (IELTS/OET)",
+                "label": "영어 회화 오픽 IH 이상 (IELTS/OET 준비)",
                 "cond": {
-                  "cert": "speak"
+                  "speak": "IH"
                 }
               }
             ]
@@ -2571,19 +2602,17 @@
         "checks": [
           {
             "kind": "req",
-            "label": "토익 700+ (서류 가산점 안정권)",
+            "label": "토익 700+ 또는 오픽 IM3+",
             "cond": {
               "toeic": 700,
-              "or_certs": [
-                "speak"
-              ]
+              "or_speak": "IM3"
             }
           },
           {
             "kind": "cut",
-            "label": "컴활 1급 (서류 가산점 극대화)",
+            "label": "컴활 2급 이상 (1급 만점 · 2급 가점 인정)",
             "cond": {
-              "cert": "com1"
+              "com": 2
             }
           }
         ]
@@ -2676,26 +2705,24 @@
               },
               {
                 "kind": "cut",
-                "label": "토익 800+",
+                "label": "토익 800+ 또는 오픽 IM3+",
                 "cond": {
                   "toeic": 800,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IM3"
                 }
               },
               {
                 "kind": "cut",
                 "label": "컴활 1급",
                 "cond": {
-                  "cert": "com1"
+                  "com": 1
                 }
               },
               {
                 "kind": "cut",
-                "label": "한능검 3급+",
+                "label": "한능검 2급 이상",
                 "cond": {
-                  "cert": "hist3"
+                  "hist": 2
                 }
               }
             ]
@@ -2706,33 +2733,31 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "4년제 학사 (연구직은 석·박사)",
+                "label": "4년제 학사 이상 (연구직은 석·박사)",
                 "cond": {
                   "deg": "4년제"
                 }
               },
               {
                 "kind": "req",
-                "label": "토익 800+ 또는 영어회화",
+                "label": "토익 800+ 또는 오픽 IM3+",
                 "cond": {
                   "toeic": 800,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IM3"
                 }
               },
               {
                 "kind": "cut",
                 "label": "석·박사 학위 (연구직 우대)",
                 "cond": {
-                  "cert": "grad"
+                  "grad": "master"
                 }
               },
               {
                 "kind": "cut",
-                "label": "컴활 1급 · 한능검 3급+",
+                "label": "컴활 1급",
                 "cond": {
-                  "cert": "com1"
+                  "com": 1
                 }
               }
             ]
@@ -2801,16 +2826,16 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "비파괴검사 기사·산업기사",
+                "label": "비파괴검사 산업기사 이상 (기사 우대)",
                 "cond": {
-                  "cert": "ndt"
+                  "ndt": "ind"
                 }
               },
               {
                 "kind": "req",
                 "label": "운전면허 (전국 현장 출장)",
                 "cond": {
-                  "cert": "drive"
+                  "flag": "drive"
                 }
               }
             ]
@@ -2820,26 +2845,23 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "비파괴검사 기사·산업기사",
+                "label": "비파괴검사 산업기사 이상",
                 "cond": {
-                  "cert": "ndt"
+                  "ndt": "ind"
                 }
               },
               {
                 "kind": "req",
-                "label": "RI 일반면허 (RT 필수)",
+                "label": "RI 일반면허 이상 (RT 필수)",
                 "cond": {
-                  "any_certs": [
-                    "ri",
-                    "sri"
-                  ]
+                  "ri": "ri"
                 }
               },
               {
                 "kind": "req",
                 "label": "운전면허",
                 "cond": {
-                  "cert": "drive"
+                  "flag": "drive"
                 }
               }
             ]
@@ -2943,12 +2965,12 @@
               },
               {
                 "kind": "cut",
-                "label": "RI 일반면허(5점) 또는 원자력기사",
+                "label": "RI(5점)·SRI(10점)·원자력기사·방사선관리기술사",
                 "cond": {
-                  "any_certs": [
-                    "ri",
-                    "sri",
-                    "nuc"
+                  "ri": "ri",
+                  "or_flags": [
+                    "nuc",
+                    "rpe"
                   ]
                 }
               },
@@ -2956,14 +2978,14 @@
                 "kind": "cut",
                 "label": "컴활 1급",
                 "cond": {
-                  "cert": "com1"
+                  "com": 1
                 }
               },
               {
                 "kind": "cut",
-                "label": "영어스피킹 (오픽 IH 우대)",
+                "label": "영어스피킹 오픽 IH 이상 (AL 우대)",
                 "cond": {
-                  "cert": "speak"
+                  "speak": "IH"
                 }
               }
             ]
@@ -2976,28 +2998,26 @@
                 "kind": "req",
                 "label": "원자력·방사선 석·박사 학위",
                 "cond": {
-                  "cert": "grad"
+                  "grad": "master"
                 }
               },
               {
                 "kind": "req",
-                "label": "RI/SRI 면허 또는 원자력기사",
+                "label": "RI/SRI 면허 또는 원자력기사·기술사",
                 "cond": {
-                  "any_certs": [
-                    "ri",
-                    "sri",
-                    "nuc"
+                  "ri": "ri",
+                  "or_flags": [
+                    "nuc",
+                    "rpe"
                   ]
                 }
               },
               {
                 "kind": "cut",
-                "label": "토익 800+",
+                "label": "토익 800+ 또는 오픽 IH+",
                 "cond": {
                   "toeic": 800,
-                  "or_certs": [
-                    "speak"
-                  ]
+                  "or_speak": "IH"
                 }
               }
             ]
@@ -3151,16 +3171,23 @@
         "checks": [
           {
             "kind": "req",
-            "label": "방사선사 면허 (제대군인 연령 연장 확인)",
+            "label": "방사선사 면허 (제대군인 복무기간별 연령 연장)",
             "cond": {
               "always": true
             }
           },
           {
             "kind": "cut",
-            "label": "한능검 3급+ (가산점)",
+            "label": "한능검 3급 이상 (가산점)",
             "cond": {
-              "cert": "hist3"
+              "hist": 3
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "토익 700+ (어학 가점)",
+            "cond": {
+              "toeic": 700
             }
           }
         ]
@@ -3244,7 +3271,7 @@
                 "kind": "cut",
                 "label": "운전면허 (출장검진 우대)",
                 "cond": {
-                  "cert": "drive"
+                  "flag": "drive"
                 }
               }
             ]
@@ -3255,22 +3282,17 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "방사선·건강진단 실무 경력 2년+ 또는 석·박사",
+                "label": "방사선·건강진단 경력 2년+ 또는 석·박사",
                 "cond": {
                   "exp": 24,
-                  "or_certs": [
-                    "grad"
-                  ]
+                  "or_grad": "master"
                 }
               },
               {
                 "kind": "cut",
-                "label": "RI 일반면허 (유해성 평가 우대)",
+                "label": "RI 일반면허 이상 (유해성 평가 우대)",
                 "cond": {
-                  "any_certs": [
-                    "ri",
-                    "sri"
-                  ]
+                  "ri": "ri"
                 }
               }
             ]
@@ -3352,9 +3374,9 @@
           },
           {
             "kind": "cut",
-            "label": "석·박사 학위 또는 QI·인증 경험 우대",
+            "label": "석·박사 학위 우대",
             "cond": {
-              "cert": "grad"
+              "grad": "master"
             }
           }
         ]
@@ -3427,19 +3449,16 @@
         "checks": [
           {
             "kind": "req",
-            "label": "RI 일반면허 (법정 선임 필수 · 원자력기사 불가)",
+            "label": "RI 일반면허 이상 (법정 선임 필수 · 원자력기사 불가)",
             "cond": {
-              "any_certs": [
-                "ri",
-                "sri"
-              ]
+              "ri": "ri"
             }
           },
           {
             "kind": "req",
             "label": "운전면허 (현장 방문 출장)",
             "cond": {
-              "cert": "drive"
+              "flag": "drive"
             }
           }
         ]
@@ -3526,27 +3545,25 @@
             "label": "토익 800+ (공인영어 필수 다수)",
             "cond": {
               "toeic": 800,
-              "or_certs": [
-                "speak"
+              "or_speak": "IM3"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "RI/SRI 면허 또는 원자력기사·기술사 (강력 우대)",
+            "cond": {
+              "ri": "ri",
+              "or_flags": [
+                "nuc",
+                "rpe"
               ]
             }
           },
           {
             "kind": "cut",
-            "label": "RI/SRI 면허 또는 원자력기사 (강력 우대)",
+            "label": "한능검 2급 이상",
             "cond": {
-              "any_certs": [
-                "ri",
-                "sri",
-                "nuc"
-              ]
-            }
-          },
-          {
-            "kind": "cut",
-            "label": "컴활 1급 · 한능검 3급+",
-            "cond": {
-              "cert": "hist3"
+              "hist": 2
             }
           }
         ]
