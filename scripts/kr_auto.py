@@ -23,7 +23,7 @@ GENERATED = ["docs/jobs.json", "docs/eligibility.json", "data/history.json", "da
 PING = "data/kr_ping.json"
 PING_AFTER_SEC = 10 * 60      # 마지막 자동 수집이 이보다 오래됐으면 Actions 를 깨운다
 REFRESH_AFTER_SEC = 6 * 3600  # 변화가 없어도 이 간격으로는 수집 결과를 올린다
-DEEP_EVERY_SEC = 3 * 3600     # 메디잡·고용24 등 채용사이트 전체(알바 포함) 수집 간격. 해외 서버에선 막혀 여기서만 된다
+DEEP_EVERY_SEC = 12 * 3600   # 의원·채용사이트(메디잡·고용24 등, 알바 포함)는 하루 2번. 해외 서버에선 막혀 여기서만 된다
 DEEP_MARK = Path(tempfile.gettempdir()) / "rad-tracker-kr.deep"
 
 

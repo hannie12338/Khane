@@ -56,7 +56,19 @@ LOCK_PATH = ROOT / "data" / ".tracker.lock"
 DOCS_JOBS_PATH = ROOT / "docs" / "jobs.json"
 
 MAX_WORKERS = int(os.environ.get("TRACKER_WORKERS", "12"))
-CLINIC_TTL_SECONDS = 24 * 3600
+CLINIC_TTL_SECONDS = 12 * 3600  # 채용사이트 전체(일반종합·동물·의원) 수집은 하루 2번
+# 대학병원·공공의료원은 15분마다, 아래 종류만 있는 병원 홈페이지는 하루 2번 확인한다
+SLOW_TIERS = {"일반종합", "동물병원", "의원·로컬"}
+SLOW_EVERY_HOURS = 11.5
+
+
+def _checked_recently(health: Dict[str, Any], now_str: str) -> bool:
+    try:
+        last = dt.datetime.strptime(str(health.get("last_checked"))[:16], "%Y-%m-%d %H:%M")
+        now = dt.datetime.strptime(now_str[:16], "%Y-%m-%d %H:%M")
+    except ValueError:
+        return False
+    return health.get("status") in ("ok", "kr_only") and 0 <= (now - last).total_seconds() < SLOW_EVERY_HOURS * 3600
 
 # 단계별 시간 상한(초). 합쳐서 워크플로 제한(15분)보다 짧아야 결과가 항상 저장된다
 PORTAL_BUDGET_SEC = 420
@@ -874,8 +886,14 @@ def _run_scan_locked(
     ordered_portals = sorted(portals, key=lambda p: 1 if p.get("is_aggregator") else 0)
 
     active_portals = []
+    slow_skip = {
+        p["id"] for p in ordered_portals
+        if not p.get("is_aggregator") and p.get("cadence") != "daily"
+        and all(h.get("tier") in SLOW_TIERS for h in p["hospitals"])
+        and _checked_recently((state.get("portal_health") or {}).get(p["id"]) or {}, now_str)
+    }
     for p in ordered_portals:
-        if p.get("cadence") == "daily" and not do_deep:
+        if (p.get("cadence") == "daily" and not do_deep) or p["id"] in slow_skip:
             continue
         if any(is_hospital_active(h, settings, bool(p.get("is_aggregator"))) for h in p["hospitals"]):
             active_portals.append(p)
@@ -962,10 +980,33 @@ def _run_scan_locked(
     dismissed_map = {k: v for k, v in dismissed_map.items() if str(v)[:10] >= dismiss_cutoff}
     dismissed_ids = set(dismissed_map.keys())
 
+    def carry_previous(portal: Dict[str, Any]) -> None:
+        """이번에 접속하지 않은(못 한) 병원은 지난 공고를 그대로 둔다."""
+        pid = portal["id"]
+        for h in portal["hospitals"]:
+            if not is_hospital_active(h, settings, False):
+                continue
+            for pj in prev_jobs_by_org.get(h["name"], []):
+                if pj.get("site") != portal["site_url"] or not job_matches_settings(pj, settings):
+                    continue
+                dl = str(pj.get("deadline") or "")
+                lf = days_left(dl)
+                mac_checked = str(kr_ok.get(pid, ""))[:10] >= (kst_today() - dt.timedelta(days=2)).isoformat()
+                if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff and not mac_checked and pid not in slow_skip:
+                    continue
+                if lf is None or lf >= 0:
+                    cj = dict(pj)
+                    geo_carried_jobs.append(cj)
+                    c_org = _norm_org(cj["org"])
+                    direct_job_sigs.add((c_org, _norm_title_key(cj["field"])))
+                    direct_job_sigs.add((c_org, cj.get("dept", "기타"), "*"))
+
     # Phase 1: Collect portal health & candidate radiographer jobs
     for portal in ordered_portals:
         pid = portal["id"]
         is_agg = bool(portal.get("is_aggregator"))
+        if pid in slow_skip:
+            carry_previous(portal)
         if pid not in results:
             continue
 
@@ -998,23 +1039,7 @@ def _run_scan_locked(
                     "elapsed_sec": elapsed,
                 }
                 if not is_agg:
-                    for h in portal["hospitals"]:
-                        if not is_hospital_active(h, settings, False):
-                            continue
-                        for pj in prev_jobs_by_org.get(h["name"], []):
-                            if pj.get("site") != portal["site_url"] or not job_matches_settings(pj, settings):
-                                continue
-                            dl = str(pj.get("deadline") or "")
-                            lf = days_left(dl)
-                            mac_checked = str(kr_ok.get(pid, ""))[:10] >= (kst_today() - dt.timedelta(days=2)).isoformat()
-                            if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff and not mac_checked:
-                                continue
-                            if lf is None or lf >= 0:
-                                cj = dict(pj)
-                                geo_carried_jobs.append(cj)
-                                c_org = _norm_org(cj["org"])
-                                direct_job_sigs.add((c_org, _norm_title_key(cj["field"])))
-                                direct_job_sigs.add((c_org, cj.get("dept", "기타"), "*"))
+                    carry_previous(portal)
                 continue
 
             fails = int(prev_h.get("consecutive_failures", 0)) + 1
@@ -1469,7 +1494,7 @@ def _run_scan_locked(
         ph = portal_health.get(pid) or (cache_ph.get(pid) if is_daily_only else None)
         for h in portal["hospitals"]:
             active = is_hospital_active(h, settings, is_agg)
-            if is_daily_only and active and pid not in results and ph:
+            if (is_daily_only or pid in slow_skip) and active and pid not in results and ph:
                 # Daily-cadence portal served from 24h cache during fast 15-min run
                 hospital_statuses.append(
                     {
