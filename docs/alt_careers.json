@@ -221,12 +221,17 @@
       "logo": "관세청",
       "elig_short": "방사선(학) 전공·면허·경력 중 1개 (신졸·RI 불필요)",
       "cutoff_short": "영어·사회 85+ · 관세법 90+ 안정권 (학과 제한으로 경쟁률↓)",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": "필기 별도"
+      "eval_spec": {
+        "exam": "영어·사회·관세법 필기",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "방사선(학) 전공·면허·경력 중 1개",
+            "cond": {
+              "always": true
+            }
+          }
+        ]
       }
     },
     {
@@ -305,14 +310,28 @@
       "logo": "국방부",
       "elig_short": "방사선사 면허 필수 · 임상경력 무관 (7·9급 동일)",
       "cutoff_short": "2026 육군 9급 컷 68점 (지방직 85~90 대비 낮음) · 한국사·영어 대체",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 470,
-        "min_degree": "",
-        "req_certs": [
-          "hist"
-        ],
-        "exam_gate": "필기 별도"
+      "eval_spec": {
+        "exam": "전공 2과목+국어 필기",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "영어 대체 (토익 470+ · 지텔프 32+)",
+            "cond": {
+              "toeic": 470,
+              "or_certs": [
+                "gtelp",
+                "speak"
+              ]
+            }
+          },
+          {
+            "kind": "req",
+            "label": "한국사 대체 (한능검 3급+, 9급은 4급+)",
+            "cond": {
+              "cert": "hist3"
+            }
+          }
+        ]
       }
     },
     {
@@ -382,12 +401,17 @@
       "logo": "행정안전부",
       "elig_short": "방사선사 면허 필수 · 거주지 제한 충족 (경력 무관)",
       "cutoff_short": "경채 3과목 평균 80~90점대 (지역·TO별 편차 큼, 15~30:1)",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": "필기 별도"
+      "eval_spec": {
+        "exam": "지방직 3과목 필기",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "방사선사 면허 · 지자체 거주지 충족",
+            "cond": {
+              "always": true
+            }
+          }
+        ]
       }
     },
     {
@@ -453,15 +477,31 @@
       "logo": "식품의약품안전처",
       "elig_short": "방사선사 면허·관련 학사/석사 (RI 불필요 · RA 우대)",
       "cutoff_short": "면허 + RA전문가 1·2급 + 학점 3.5+ 또는 장비 실무 경험",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "4년제",
-        "min_gpa": 3.5,
-        "req_certs": [
-          "ra"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "4년제 학사 이상 (방사선·보건계열)",
+            "cond": {
+              "deg": "4년제"
+            }
+          },
+          {
+            "kind": "req",
+            "label": "의료기기 RA전문가 1·2급",
+            "cond": {
+              "cert": "ra"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "학부 성적 3.5+ 권장",
+            "cond": {
+              "gpa": 3.5
+            }
+          }
+        ]
       }
     },
     {
@@ -534,12 +574,31 @@
       "logo": "질병관리청",
       "elig_short": "방사선사 면허 필수 + 직급별 임상 1~3년 경력 다수",
       "cutoff_short": "종합병원 CT/MRI 1~3년 경력 + 한능검 2급·토익 서류 우대",
-      "fit_rule": {
-        "min_exp": 12,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "종합병원 임상 경력 1년+",
+            "cond": {
+              "exp": 12
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "한능검 3급+ (서류 우대)",
+            "cond": {
+              "cert": "hist3"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "토익 700+ (서류 우대)",
+            "cond": {
+              "toeic": 700
+            }
+          }
+        ]
       }
     },
     {
@@ -601,12 +660,34 @@
       ],
       "elig_short": "면허 필수 · 법무부 6급(경력 8년+) / 병무청 9급(경채)",
       "cutoff_short": "필기 없는 경채 다수 · 종합병원 임상 경력 연수 + 공직관 면접",
-      "fit_rule": {
-        "min_exp": 24,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "병무청 9급 경채",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "종합병원 임상 경력 2년+",
+                "cond": {
+                  "exp": 24
+                }
+              }
+            ]
+          },
+          {
+            "name": "법무부 6급 경채",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "관련 임상 경력 8년+ (96개월)",
+                "cond": {
+                  "exp": 96
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -677,15 +758,66 @@
       ],
       "elig_short": "국과수 7급: 면허+CT경력(+RI) / 원안위 5급: SRI+석·박사",
       "cutoff_short": "국과수: CT경력+RI+어학 / 원안위: PSAT + SRI·석박사 경력",
-      "fit_rule": {
-        "min_exp": 24,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "ri",
-          "hist"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "국과수 7급",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "CT 등 임상 경력 2년+",
+                "cond": {
+                  "exp": 24
+                }
+              },
+              {
+                "kind": "req",
+                "label": "RI 일반면허 (공고별 필수/핵심)",
+                "cond": {
+                  "any_certs": [
+                    "ri",
+                    "sri"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "한능검 3급+",
+                "cond": {
+                  "cert": "hist3"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 700+",
+                "cond": {
+                  "toeic": 700
+                }
+              }
+            ]
+          },
+          {
+            "name": "원안위 5급 민경채",
+            "exam": "PSAT·면접",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "SRI 방사선취급감독자면허",
+                "cond": {
+                  "cert": "sri"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "원자력·방사선 석·박사 학위",
+                "cond": {
+                  "cert": "grad"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -756,15 +888,48 @@
       "logo": "국민건강보험공단",
       "elig_short": "방사선사 면허 필수 (건강직 6급가 · 신졸 가능 · RI 불필요)",
       "cutoff_short": "서류 안정권 63점+(면허+컴활1+한능검1+토익800+) + NCS·건보법",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 800,
-        "min_degree": "",
-        "req_certs": [
-          "com",
-          "hist"
-        ],
-        "exam_gate": "NCS 별도"
+      "eval_spec": {
+        "exam": "NCS·건보법 필기",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "토익 800+ 또는 오픽·토스 대체 (2024 하반기 재도입)",
+            "cond": {
+              "toeic": 800,
+              "or_certs": [
+                "speak"
+              ]
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "컴활 1급 (서류 정량 핵심)",
+            "cond": {
+              "cert": "com1"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "한능검 3급+ (서류 정량 가점)",
+            "cond": {
+              "cert": "hist3"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "사조사 2급 · ADsP · SQLD 중 1개 (63점+ 안정권)",
+            "cond": {
+              "cert": "data"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "NCS 직업교육 5~10개 이수",
+            "cond": {
+              "cert": "ncs_edu"
+            }
+          }
+        ]
       }
     },
     {
@@ -837,12 +1002,60 @@
       "logo": "건강보험심사평가원",
       "elig_short": "심사직 5급: 면허 + 종합병원급 이상 경력 만 1년+ (행정직은 무관)",
       "cutoff_short": "심사직: 경력 1년+·우대자격(국어·한능검 등) + NCS·전공 필기",
-      "fit_rule": {
-        "min_exp": 12,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": "NCS·전공 별도"
+      "eval_spec": {
+        "exam": "NCS·전공 필기",
+        "branches": [
+          {
+            "name": "심사직 5급",
+            "exam": "NCS·전공",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "종합병원급 이상 임상·심사 경력 만 1년+",
+                "cond": {
+                  "exp": 12
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "한능검 3급+ (공통 우대)",
+                "cond": {
+                  "cert": "hist3"
+                }
+              }
+            ]
+          },
+          {
+            "name": "행정직 6급가",
+            "exam": "NCS",
+            "checks": [
+              {
+                "kind": "cut",
+                "label": "토익 800+ 또는 영어회화",
+                "cond": {
+                  "toeic": 800,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "컴활 1급",
+                "cond": {
+                  "cert": "com1"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "한능검 3급+",
+                "cond": {
+                  "cert": "hist3"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -920,12 +1133,31 @@
         "대한결핵협회",
         "인구보건복지협회"
       ],
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "방사선사 면허 (신입·경력 지부 수시)",
+            "cond": {
+              "always": true
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "초음파 자격·스캔 경험 (메디체크·KMI 우대)",
+            "cond": {
+              "cert": "us"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "운전면허 (대한결핵협회 이동검진 우대)",
+            "cond": {
+              "cert": "drive"
+            }
+          }
+        ]
       }
     },
     {
@@ -993,15 +1225,41 @@
         "근로복지공단",
         "한국보훈복지의료공단"
       ],
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 750,
-        "min_degree": "",
-        "req_certs": [
-          "com",
-          "hist"
-        ],
-        "exam_gate": "NCS 별도"
+      "eval_spec": {
+        "exam": "NCS 필기",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "토익 750+ 또는 영어회화",
+            "cond": {
+              "toeic": 750,
+              "or_certs": [
+                "speak"
+              ]
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "컴활 1급",
+            "cond": {
+              "cert": "com1"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "한능검 3급+",
+            "cond": {
+              "cert": "hist3"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "NCS 직업교육 이수",
+            "cond": {
+              "cert": "ncs_edu"
+            }
+          }
+        ]
       }
     },
     {
@@ -1078,12 +1336,31 @@
         "SK하이닉스",
         "NAVER"
       ],
-      "fit_rule": {
-        "min_exp": 12,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": "초음파 우대"
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "종합병원·검진센터 임상 경력 1~2년+",
+            "cond": {
+              "exp": 12
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "초음파 스캔·자격 (사내의원 강력 우대)",
+            "cond": {
+              "cert": "us"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "오픽 IH·토스 (대한항공·NAVER 우대)",
+            "cond": {
+              "cert": "speak"
+            }
+          }
+        ]
       }
     },
     {
@@ -1139,14 +1416,24 @@
       "logo": "삼성화재",
       "elig_short": "방사선사 면허 우대 · RI 불필요 (신입·경력 가능)",
       "cutoff_short": "면허 + CT/MRI 판독 이해 + 신체손해사정사(1차/최종) 또는 CKLU",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "uw"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "신체손해사정사(1차/최종) 또는 CKLU",
+            "cond": {
+              "cert": "uw"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "토익 750+ (대형 손보·생보사 공채)",
+            "cond": {
+              "toeic": 750
+            }
+          }
+        ]
       }
     },
     {
@@ -1205,14 +1492,17 @@
       "logo": "질병관리청",
       "elig_short": "방사선사 면허 + 운전면허(실운전 필수) · 신입 가능",
       "cutoff_short": "면허 + 운전 숙련 + 외근 적성 (장비 정도관리 이해 우대)",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "drive"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "1·2종 운전면허 (실운전 출장 필수)",
+            "cond": {
+              "cert": "drive"
+            }
+          }
+        ]
       }
     },
     {
@@ -1283,14 +1573,68 @@
       ],
       "elig_short": "방사선학 학사·석사 (RI 불필요 · 의공기사/RA 우대)",
       "cutoff_short": "학사/석사 + 의공기사 또는 RA 2급 + 토익 800+ + 시험·인허가 교육",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 800,
-        "min_degree": "4년제",
-        "req_certs": [
-          "ra"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "KTL·KTC·KTR 시험인증",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "4년제 학사 이상",
+                "cond": {
+                  "deg": "4년제"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "의공기사 (장비 전기안전·시험)",
+                "cond": {
+                  "cert": "bme"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 800+",
+                "cond": {
+                  "toeic": 800,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "NIDS 의료기기안전정보원",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "4년제 학사 이상",
+                "cond": {
+                  "deg": "4년제"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "의료기기 RA전문가 1·2급",
+                "cond": {
+                  "cert": "ra"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 800+",
+                "cond": {
+                  "toeic": 800,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1352,14 +1696,51 @@
       "logo": "하이브레인넷",
       "elig_short": "일반행정: 전공·면허 무관 / 실습조교: 방사선사 면허 우대",
       "cutoff_short": "정규 교직원: 토익 850+ · 컴활 1급 / 조교: 면허·연고 대학",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 850,
-        "min_degree": "4년제",
-        "req_certs": [
-          "com"
-        ],
-        "exam_gate": "정규 교직원"
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "정규 교직원",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "4년제 학사 이상",
+                "cond": {
+                  "deg": "4년제"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "토익 850+ (주요 대학 안정권)",
+                "cond": {
+                  "toeic": 850,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "컴활 1급",
+                "cond": {
+                  "cert": "com1"
+                }
+              }
+            ]
+          },
+          {
+            "name": "학과 실습조교",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "방사선사 면허 (신입 가능)",
+                "cond": {
+                  "always": true
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1442,15 +1823,31 @@
       ],
       "elig_short": "방사선사 면허 필수/우대 + CT·MRI·초음파 임상 2년+ 권장",
       "cutoff_short": "모달리티 2년+ 경력 + 오픽 IH + 영문 CV + 운전면허",
-      "fit_rule": {
-        "min_exp": 24,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "speak",
-          "drive"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "CT·MRI·초음파 임상 경력 2년+",
+            "cond": {
+              "exp": 24
+            }
+          },
+          {
+            "kind": "req",
+            "label": "영어 회화 (오픽 IH · 토스)",
+            "cond": {
+              "cert": "speak"
+            }
+          },
+          {
+            "kind": "req",
+            "label": "운전면허 (병원 출장 시연)",
+            "cond": {
+              "cert": "drive"
+            }
+          }
+        ]
       }
     },
     {
@@ -1521,14 +1918,51 @@
       "logo": "바텍",
       "elig_short": "방사선학 졸업·면허로 신입 지원 가능 (RI 불필요)",
       "cutoff_short": "RA: RA 2급+GMP교육+토익 800+ / FSE: 의공기사+운전면허",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 800,
-        "min_degree": "",
-        "req_certs": [
-          "ra"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "의료기기 RA (인허가)",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "의료기기 RA전문가 1·2급",
+                "cond": {
+                  "cert": "ra"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 800+ 또는 영어회화",
+                "cond": {
+                  "toeic": 800,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "의료기기 FSE (엔지니어)",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "의공기사",
+                "cond": {
+                  "cert": "bme"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "운전면허 (장비 현장 정비)",
+                "cond": {
+                  "cert": "drive"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1604,12 +2038,31 @@
       ],
       "elig_short": "방사선사 면허 강력 우대 · 신입/경력 가능 (RI 불필요)",
       "cutoff_short": "면허 + 자사 AI 제품 분석 포트폴리오 + PACS/DICOM + 영어 우대",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": "포트폴리오 권장"
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "방사선사 면허 (신입 가능 · AI 제품 분석 포트폴리오 권장)",
+            "cond": {
+              "always": true
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "데이터·SQL 자격 (사조사2/ADsP/SQLD)",
+            "cond": {
+              "cert": "data"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "영어 회화 (오픽 IH·토스 우대)",
+            "cond": {
+              "cert": "speak"
+            }
+          }
+        ]
       }
     },
     {
@@ -1667,15 +2120,34 @@
       "logo": "IQVIA",
       "elig_short": "보건계열 학사·방사선사 면허 우대 (신입 CTA 가능)",
       "cutoff_short": "KoNECT 교육 수료 + 영문 CV + 오픽 IH/토익 850+ + DICOM",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 850,
-        "min_degree": "4년제",
-        "req_certs": [
-          "cro",
-          "speak"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "4년제 학사 이상",
+            "cond": {
+              "deg": "4년제"
+            }
+          },
+          {
+            "kind": "req",
+            "label": "KoNECT 임상시험 신규 교육 수료",
+            "cond": {
+              "cert": "cro"
+            }
+          },
+          {
+            "kind": "req",
+            "label": "비즈니스 영어 (오픽 IH·토스 또는 토익 850+)",
+            "cond": {
+              "toeic": 850,
+              "or_certs": [
+                "speak"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1737,14 +2209,24 @@
       ],
       "elig_short": "방사선사 면허·영상의학과 경험 우대 (신입 가능)",
       "cutoff_short": "면허 + 정보처리기사/네트워크관리사/SQLD(우대) + 운전면허",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "drive"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "운전면허 (병원 현장 구축·유지보수)",
+            "cond": {
+              "cert": "drive"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "IT·데이터 자격 (SQLD·ADsP·정처기 우대)",
+            "cond": {
+              "cert": "data"
+            }
+          }
+        ]
       }
     },
     {
@@ -1810,14 +2292,24 @@
       ],
       "elig_short": "방사선학과 졸업·면허 (임상 경력 없는 신입 지원 가능)",
       "cutoff_short": "면허 + 운전면허 + 영어 회화(오픽 IM3~IH 우대)",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "drive"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "운전면허 (치과 현장 데모·영업지원)",
+            "cond": {
+              "cert": "drive"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "영어 회화 (오픽 IM3~IH 우대)",
+            "cond": {
+              "cert": "speak"
+            }
+          }
+        ]
       }
     },
     {
@@ -1874,17 +2366,37 @@
       "logo": "한국의학물리학회",
       "elig_short": "사이클로트론: 방사선학 신입 가능(RI 우대) / 의학물리: 석·박사",
       "cutoff_short": "사이클로트론: 전공·RI / 의학물리: 석·박사+Python/MATLAB+논문",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "4년제",
-        "req_certs": [],
-        "any_certs": [
-          "grad",
-          "ri"
-        ],
-        "any_label": "석·박사 / RI 필요",
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "사이클로트론 생산",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "RI 일반면허 (방사성의약품 생산 핵심)",
+                "cond": {
+                  "any_certs": [
+                    "ri",
+                    "sri"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "의학물리사",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "의학물리·방사선학 석·박사 학위",
+                "cond": {
+                  "cert": "grad"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1950,14 +2462,48 @@
       "logo": "ARDMS",
       "elig_short": "방사선사 면허 필수 (RI 불필요 · 초음파 비전리)",
       "cutoff_short": "국내: 복부·갑상선·심장 스캔+KSUM/ARDMS / 해외: 경력2~3년+ARDMS 2+",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "us"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "국내 소노그래퍼",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "초음파 자격 (KSUM·ARDMS) + 스캔 포트폴리오",
+                "cond": {
+                  "cert": "us"
+                }
+              }
+            ]
+          },
+          {
+            "name": "해외 ARDMS",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "임상 경력 2년+",
+                "cond": {
+                  "exp": 24
+                }
+              },
+              {
+                "kind": "req",
+                "label": "ARDMS 2과목+ 취득",
+                "cond": {
+                  "cert": "us"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "영어 회화 (IELTS/OET)",
+                "cond": {
+                  "cert": "speak"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -2020,14 +2566,27 @@
       ],
       "elig_short": "학력·경력·RI 모두 무관 (방사선사 면허 가점 활용)",
       "cutoff_short": "면허 + 토익 700+ + 컴활 1·2급 서류 가산점 조합",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 700,
-        "min_degree": "",
-        "req_certs": [
-          "com"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "토익 700+ (서류 가산점 안정권)",
+            "cond": {
+              "toeic": 700,
+              "or_certs": [
+                "speak"
+              ]
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "컴활 1급 (서류 가산점 극대화)",
+            "cond": {
+              "cert": "com1"
+            }
+          }
+        ]
       }
     },
     {
@@ -2101,15 +2660,84 @@
       ],
       "elig_short": "국민연금 장애심사: 면허+임상경력 / KHIDI·NECA: 보건학사·석사",
       "cutoff_short": "토익 800+ · 컴활1·한능검1 · 장애심사는 임상경력 / 연구직은 석사 우대",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 800,
-        "min_degree": "4년제",
-        "req_certs": [
-          "com",
-          "hist"
-        ],
-        "exam_gate": "NCS 별도"
+      "eval_spec": {
+        "exam": "NCS 필기",
+        "branches": [
+          {
+            "name": "국민연금 장애심사",
+            "exam": "NCS",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "보건의료기관 임상 경력 1년+",
+                "cond": {
+                  "exp": 12
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 800+",
+                "cond": {
+                  "toeic": 800,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "컴활 1급",
+                "cond": {
+                  "cert": "com1"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "한능검 3급+",
+                "cond": {
+                  "cert": "hist3"
+                }
+              }
+            ]
+          },
+          {
+            "name": "KHIDI · NECA",
+            "exam": "NCS·연구",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "4년제 학사 (연구직은 석·박사)",
+                "cond": {
+                  "deg": "4년제"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "토익 800+ 또는 영어회화",
+                "cond": {
+                  "toeic": 800,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "석·박사 학위 (연구직 우대)",
+                "cond": {
+                  "cert": "grad"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "컴활 1급 · 한능검 3급+",
+                "cond": {
+                  "cert": "com1"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -2165,15 +2793,58 @@
       "logo": "한국비파괴검사학회",
       "elig_short": "UT·MT·PT: RI 불필요 / RT(방사선비파괴): RI 필수",
       "cutoff_short": "비파괴검사 산업기사/기사 + 운전면허 + 출장 가능",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "ndt",
-          "drive"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "UT·MT·PT (비방사선)",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "비파괴검사 기사·산업기사",
+                "cond": {
+                  "cert": "ndt"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "운전면허 (전국 현장 출장)",
+                "cond": {
+                  "cert": "drive"
+                }
+              }
+            ]
+          },
+          {
+            "name": "RT (방사선비파괴)",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "비파괴검사 기사·산업기사",
+                "cond": {
+                  "cert": "ndt"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "RI 일반면허 (RT 필수)",
+                "cond": {
+                  "any_certs": [
+                    "ri",
+                    "sri"
+                  ]
+                }
+              },
+              {
+                "kind": "req",
+                "label": "운전면허",
+                "cond": {
+                  "cert": "drive"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -2256,17 +2927,82 @@
       ],
       "elig_short": "한수원: 관련학과(2년+ 이수) 지원 가능(RI 5점 가점) / KINS·KAERI: 석사+RI",
       "cutoff_short": "한수원: 토익 800+(만점)+RI(5점)+컴활1+NCS·전공 / KINS·KAERI: 석박사+RI",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 800,
-        "min_degree": "",
-        "req_certs": [],
-        "any_certs": [
-          "ri",
-          "nuc"
-        ],
-        "any_label": "RI · 원자력기사 필요",
-        "exam_gate": "NCS·전공 별도"
+      "eval_spec": {
+        "exam": "NCS·전공 필기",
+        "branches": [
+          {
+            "name": "한수원 기술직",
+            "exam": "NCS·전공",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "토익 800+ (기술 외국어 만점 기준)",
+                "cond": {
+                  "toeic": 800
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "RI 일반면허(5점) 또는 원자력기사",
+                "cond": {
+                  "any_certs": [
+                    "ri",
+                    "sri",
+                    "nuc"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "컴활 1급",
+                "cond": {
+                  "cert": "com1"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "영어스피킹 (오픽 IH 우대)",
+                "cond": {
+                  "cert": "speak"
+                }
+              }
+            ]
+          },
+          {
+            "name": "KINS·KAERI 연구직",
+            "exam": "전공·발표",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "원자력·방사선 석·박사 학위",
+                "cond": {
+                  "cert": "grad"
+                }
+              },
+              {
+                "kind": "req",
+                "label": "RI/SRI 면허 또는 원자력기사",
+                "cond": {
+                  "any_certs": [
+                    "ri",
+                    "sri",
+                    "nuc"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 800+",
+                "cond": {
+                  "toeic": 800,
+                  "or_certs": [
+                    "speak"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -2331,12 +3067,17 @@
         }
       ],
       "logo": "보건소",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "방사선사 면허 (필기 없음 · 지자체 거주지 확인)",
+            "cond": {
+              "always": true
+            }
+          }
+        ]
       }
     },
     {
@@ -2405,12 +3146,24 @@
         }
       ],
       "logo": "국방부",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": "필기·체력 별도"
+      "eval_spec": {
+        "exam": "간부선발도구·체력",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "방사선사 면허 (제대군인 연령 연장 확인)",
+            "cond": {
+              "always": true
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "한능검 3급+ (가산점)",
+            "cond": {
+              "cert": "hist3"
+            }
+          }
+        ]
       }
     },
     {
@@ -2474,12 +3227,55 @@
         }
       ],
       "logo": "KOSHA",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": "KIHA 기준"
+      "eval_spec": {
+        "exam": "",
+        "branches": [
+          {
+            "name": "대한산업보건협회(KIHA)",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "방사선사 면허 (신입 가능)",
+                "cond": {
+                  "always": true
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "운전면허 (출장검진 우대)",
+                "cond": {
+                  "cert": "drive"
+                }
+              }
+            ]
+          },
+          {
+            "name": "안전보건공단(KOSHA)",
+            "exam": "경력·연구",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "방사선·건강진단 실무 경력 2년+ 또는 석·박사",
+                "cond": {
+                  "exp": 24,
+                  "or_certs": [
+                    "grad"
+                  ]
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "RI 일반면허 (유해성 평가 우대)",
+                "cond": {
+                  "any_certs": [
+                    "ri",
+                    "sri"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -2544,12 +3340,24 @@
         }
       ],
       "logo": "K-MEDI",
-      "fit_rule": {
-        "min_exp": 24,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "보건의료기관 임상 경력 2~3년+ (K-MEDI 보통 3년+)",
+            "cond": {
+              "exp": 24
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "석·박사 학위 또는 QI·인증 경험 우대",
+            "cond": {
+              "cert": "grad"
+            }
+          }
+        ]
       }
     },
     {
@@ -2614,15 +3422,27 @@
         }
       ],
       "logo": "KARA",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 0,
-        "min_degree": "",
-        "req_certs": [
-          "ri",
-          "drive"
-        ],
-        "exam_gate": ""
+      "eval_spec": {
+        "exam": "",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "RI 일반면허 (법정 선임 필수 · 원자력기사 불가)",
+            "cond": {
+              "any_certs": [
+                "ri",
+                "sri"
+              ]
+            }
+          },
+          {
+            "kind": "req",
+            "label": "운전면허 (현장 방문 출장)",
+            "cond": {
+              "cert": "drive"
+            }
+          }
+        ]
       }
     },
     {
@@ -2691,18 +3511,45 @@
         }
       ],
       "logo": "KoFONS",
-      "fit_rule": {
-        "min_exp": 0,
-        "min_toeic": 800,
-        "min_degree": "4년제",
-        "req_certs": [],
-        "any_certs": [
-          "ri",
-          "nuc",
-          "grad"
-        ],
-        "any_label": "RI · 원자력기사 · 석사",
-        "exam_gate": "NCS 별도"
+      "eval_spec": {
+        "exam": "NCS·전공 필기",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "4년제 학사 (KINAC 연구직은 석·박사)",
+            "cond": {
+              "deg": "4년제"
+            }
+          },
+          {
+            "kind": "req",
+            "label": "토익 800+ (공인영어 필수 다수)",
+            "cond": {
+              "toeic": 800,
+              "or_certs": [
+                "speak"
+              ]
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "RI/SRI 면허 또는 원자력기사 (강력 우대)",
+            "cond": {
+              "any_certs": [
+                "ri",
+                "sri",
+                "nuc"
+              ]
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "컴활 1급 · 한능검 3급+",
+            "cond": {
+              "cert": "hist3"
+            }
+          }
+        ]
       }
     }
   ],
