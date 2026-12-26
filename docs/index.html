@@ -3133,6 +3133,7 @@ function renderIntelSheet(){
     const am = h.apply_meta || {};
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">지원 요건 · 자소서 · 중복지원 규정</h3>
       <div class="exam-box">
+        ${am.official_eval ? `<div class="exam-box-det" style="margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed var(--line)"><b>서류 정량·전형 (2025~2026 공고):</b> ${esc(am.official_eval)}</div>` : ""}
         ${am.kuksi ? `<div class="exam-box-det"><b>국시 반영:</b> ${esc(am.kuksi)}</div>` : ""}
         ${am.toeic ? `<div class="exam-box-det" style="margin-top:3px"><b>공인영어:</b> ${esc(am.toeic)}</div>` : ""}
         ${am.test ? `<div class="exam-box-det" style="margin-top:3px"><b>필기·역검:</b> ${esc(am.test)}</div>` : ""}
@@ -6162,6 +6163,10 @@ function predictHospital(name, model, hp, profile){
   if (profile.has_ri && hp.ri_weights){
     score += hp.ri_weights[profile.dept] ?? 0.10;
   }
+  const nc = normalizeAltCerts(profile);
+  if (hp.com_weight > 0 && (nc.com > 0 || nc.data === "eip")){
+    score += hp.com_weight * (nc.com === 1 || nc.data === "eip" ? 1.0 : 0.7);
+  }
   score += (model.dept_offset || {})[profile.dept] ?? 0;
 
   const cutoff = hp.cutoff + (profile.track === "계약직" ? hp.contract_offset : 0);
@@ -6174,29 +6179,41 @@ function predictHospital(name, model, hp, profile){
   const stages = Array.isArray(hp.stages) && hp.stages.length ? hp.stages : ["서류", "면접"];
   const hasNextExam = Boolean(hp.has_next_exam);
   const stageNote = hp.stage_note || "";
-  const nc = normalizeAltCerts(profile);
-  const altSpeakOk = hp.toeic_alt_speak && SPEAK_RANK[nc.speak] >= SPEAK_RANK[hp.toeic_alt_speak];
+  const scoringFormula = hp.scoring_formula || "";
+  const altSpeakOk = hp.toeic_alt_speak && !hp.toeic_no_speak_alt && SPEAK_RANK[nc.speak] >= SPEAK_RANK[hp.toeic_alt_speak];
+  const reqExpMonths = (hp.official_min_exp_dept && hp.official_min_exp_dept[profile.dept]) || hp.official_min_exp || 0;
 
-  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut && !altSpeakOk){
+  if (reqExpMonths > 0 && expM < reqExpMonths){
     return {
-      name, prob:0, range_low:0, range_high:0, cut_failed:true, pf_pass:false,
+      name, prob:0, range_low:0, range_high:0, cut_failed:true, exp_failed:true, req_exp_months:reqExpMonths, pf_pass:false,
       official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
       data_grade:hp.data_grade, regime:hp.regime,
       sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
       tier:hp.tier, region:hp.region, beds:hp.beds||0,
-      stages, has_next_exam:hasNextExam, stage_note:stageNote, viz,
+      stages, has_next_exam:hasNextExam, stage_note:stageNote, scoring_formula:scoringFormula, viz,
+    };
+  }
+
+  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut && !altSpeakOk){
+    return {
+      name, prob:0, range_low:0, range_high:0, cut_failed:true, exp_failed:false, req_exp_months:reqExpMonths, pf_pass:false,
+      official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
+      data_grade:hp.data_grade, regime:hp.regime,
+      sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
+      tier:hp.tier, region:hp.region, beds:hp.beds||0,
+      stages, has_next_exam:hasNextExam, stage_note:stageNote, scoring_formula:scoringFormula, viz,
     };
   }
 
   // 국립대병원 등 서류 적부(pass_fail_screen): 면허·공식어학 충족 시 서류는 통과, 본게임은 필기/AI
   if (isPF){
     return {
-      name, prob:95, range_low:90, range_high:99, cut_failed:false, pf_pass:true,
+      name, prob:95, range_low:90, range_high:99, cut_failed:false, exp_failed:false, req_exp_months:reqExpMonths, pf_pass:true,
       official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
       data_grade:hp.data_grade, regime:hp.regime,
       sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
       tier:hp.tier, region:hp.region, beds:hp.beds||0,
-      stages, has_next_exam:hasNextExam, stage_note:stageNote,
+      stages, has_next_exam:hasNextExam, stage_note:stageNote, scoring_formula:scoringFormula,
       viz: { myIdx: Math.max(myIdx, 82), cutIdx: 50, gapIdx: Math.round((Math.max(myIdx, 82) - 50) * 10) / 10 },
     };
   }
@@ -6212,6 +6229,8 @@ function predictHospital(name, model, hp, profile){
     range_low: Math.round(rLow * 10) / 10,
     range_high: Math.round(rHigh * 10) / 10,
     cut_failed: false,
+    exp_failed: false,
+    req_exp_months: reqExpMonths,
     pf_pass: false,
     official_toeic_cut: hp.official_toeic_cut,
     toeic_alt_speak: hp.toeic_alt_speak || "",
@@ -6226,6 +6245,7 @@ function predictHospital(name, model, hp, profile){
     stages,
     has_next_exam: hasNextExam,
     stage_note: stageNote,
+    scoring_formula: scoringFormula,
     viz,
   };
 }
@@ -6364,8 +6384,8 @@ function updateSimHudHeader(detail, combinedDetail){
   const band = simBandOf(active);
   const elP = $("simHudProb");
   elP.className = "sim-hud-prob p-" + band;
-  const baseL = detail.pf_pass ? "서류 적부 통과" : simLevelLabel(detail.prob, detail.cut_failed);
-  const curL = active.pf_pass ? "서류 적부 통과" : simLevelLabel(active.prob, active.cut_failed);
+  const baseL = detail.exp_failed ? "경력 미달" : detail.pf_pass ? "서류 적부 통과" : simLevelLabel(detail.prob, detail.cut_failed);
+  const curL = active.exp_failed ? "경력 미달" : active.pf_pass ? "서류 적부 통과" : simLevelLabel(active.prob, active.cut_failed);
   elP.textContent = (combinedDetail && baseL !== curL) ? `${baseL} → ${curL}` : curL;
 
   const myIdxNow = active.viz.myIdx;
@@ -6373,7 +6393,9 @@ function updateSimHudHeader(detail, combinedDetail){
   const gap = myIdxNow - cutIdxNow;
   const gapStr = `${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
   const nextStepLbl = (detail.stages || []).includes("필기") ? "전공 필기" : ((detail.stages || []).includes("AI·인성") ? "AI·인성" : "면접");
-  if (active.cut_failed){
+  if (active.exp_failed){
+    $("simHudIter").textContent = `필수 임상경력 ${active.req_exp_months}개월 이상 미충족`;
+  } else if (active.cut_failed){
     $("simHudIter").textContent = `공식 토익 ${active.official_toeic_cut}점 미달${active.toeic_alt_speak ? ` (또는 ${active.toeic_alt_speak}+)` : ""}`;
   } else if (active.pf_pass){
     $("simHudIter").textContent = `자격·어학 충족 시 서류 통과 · 본게임은 ${nextStepLbl}`;
@@ -6434,7 +6456,10 @@ function renderScoreVsCutBar(detail, combinedDetail){
   const curProf = SIM_LAST_PROF || loadSimProfile();
   const isFreshOlder = Number(curProf.age || 0) >= 28 && (curProf.exp_tier === "무경력" || Number(curProf.exp_months || 0) < 6);
   const isBlindHosp = detail.regime === "pass_fail_screen" || detail.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[detail.name]?.blind_type);
-  if (active.cut_failed){
+  if (active.exp_failed){
+    warnEl.hidden = false;
+    warnEl.textContent = `공식 필수 자격(종합병원 임상경력 ${active.req_exp_months}개월 이상) 미충족으로 현재 경력으로는 정규 공채 지원이 어렵습니다.`;
+  } else if (active.cut_failed){
     warnEl.hidden = false;
     warnEl.textContent = `공식 어학 기준(토익 ${detail.official_toeic_cut}점${detail.toeic_alt_speak ? ` 또는 스피킹 ${detail.toeic_alt_speak}+` : ""}) 미달로 서류 자동 탈락입니다.`;
   } else if (isFreshOlder && !isBlindHosp && curProf.track === "정규직"){
@@ -6455,10 +6480,13 @@ function renderStageFlowBar(detail){
   const noticeHtml = detail.has_next_exam
     ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>`
     : "";
+  const formulaHtml = detail.scoring_formula
+    ? `<div class="sim-flow-note" style="color:var(--ink);font-weight:600">정량 기준: ${esc(detail.scoring_formula)}</div>`
+    : "";
   const noteHtml = detail.stage_note
     ? `<div class="sim-flow-note">${esc(detail.stage_note)}</div>`
     : "";
-  el.innerHTML = `<div class="sim-flow-steps">${stepsHtml}</div>${noticeHtml}${noteHtml}`;
+  el.innerHTML = `<div class="sim-flow-steps">${stepsHtml}</div>${noticeHtml}${formulaHtml}${noteHtml}`;
   el.hidden = false;
 }
 
@@ -6614,7 +6642,7 @@ function renderSimResults(){
         <span><strong>전형 단계:</strong> ${esc((r.stages||["서류","면접"]).join(" → "))}</span>
         ${r.has_next_exam ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>` : ""}
         ${r.stage_note ? `<span>· ${esc(r.stage_note)}</span>` : ""}
-      </div>`;
+      </div>${r.scoring_formula ? `<div class="sim-age-note" style="margin:0 0 8px;color:var(--ink);font-weight:600">공식 정량 기준: ${esc(r.scoring_formula)}</div>` : ""}`;
       const ageHintHtml = (isFreshOlder && !isBlindHosp && curProf.track === "정규직")
         ? `<div class="sim-age-note">참고(만 ${curProf.age}세·무경력): 비블라인드 사립 정규직은 신졸 연령이 불리할 수 있어 블라인드 국립대·계약직 경력 병행을 권장합니다.</div>`
         : "";
@@ -6629,15 +6657,17 @@ function renderSimResults(){
           ${ageHintHtml}
         </div>`;
     }
-    const probText = r.pf_pass ? "적부 통과" : simLevelLabel(r.prob, r.cut_failed);
+    const probText = r.exp_failed ? "경력 미달" : r.pf_pass ? "적부 통과" : simLevelLabel(r.prob, r.cut_failed);
     const gap = r.viz ? (r.viz.myIdx - r.viz.cutIdx) : 0;
     const gapTxt = `컷 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
     const nextLbl = (r.stages || []).includes("필기") ? "필기 중심" : ((r.stages || []).includes("AI·인성") ? "AI·인성 중심" : "면접 중심");
-    const rangeText = r.cut_failed
-      ? `토익 ${r.official_toeic_cut} 미달`
-      : r.pf_pass
-        ? `자격 충족 · ${nextLbl}`
-        : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
+    const rangeText = r.exp_failed
+      ? `경력 ${r.req_exp_months}개월+ 필수`
+      : r.cut_failed
+        ? `토익 ${r.official_toeic_cut} 미달`
+        : r.pf_pass
+          ? `자격 충족 · ${nextLbl}`
+          : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
     const stageStr = (r.stages || ["서류", "면접"]).join("→");
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
@@ -6649,7 +6679,8 @@ function renderSimResults(){
           </div>
           <div class="sim-sub">
             <span>${esc(stageStr)}</span>
-            ${r.official_toeic_cut > 0 ? `<span class="sim-tag${r.cut_failed ? " is-fail" : ""}">토익 ${r.official_toeic_cut}+</span>` : ""}
+            ${r.req_exp_months > 0 ? `<span class="sim-tag${r.exp_failed ? " is-fail" : ""}">경력 ${r.req_exp_months}개월+</span>` : ""}
+            ${r.official_toeic_cut > 0 ? `<span class="sim-tag${r.cut_failed && !r.exp_failed ? " is-fail" : ""}">토익 ${r.official_toeic_cut}+</span>` : ""}
             ${r.kuksi_weight > 0 ? `<span class="sim-tag">국시반영</span>` : ""}
             ${isFreshOlder && isBlindHosp ? `<span class="sim-tag is-blind">연령 블라인드</span>` : ""}
           </div>
