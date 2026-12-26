@@ -2341,11 +2341,17 @@
    "page": "https://kosha.or.kr",
    "from": "https://kosha.or.kr/images/common/logo2.png",
    "algo": 2
+  },
+  "KARA": {
+   "url": "logos/359157629ee3.png",
+   "src": "https://kara-campus.or.kr/common/image/ci.svg",
+   "page": "https://kara-campus.or.kr",
+   "from": "https://kara-campus.or.kr/common/image/ci.svg",
+   "algo": 2
   }
  },
  "failed": {
   "레이": "www.raymedical.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.raymedical.com']' returned non-zero exit status 22.",
-  "테크하임": "www.techheim.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.techheim.com']' returned non-zero exit status 60.",
-  "KARA": "https://kara-campus.or.kr/common/image/ci.svg: svg not safe"
+  "테크하임": "www.techheim.com: Command '['curl', '-sSfL', '--max-time', '25', '--max-filesize', '3000000', '-w', '\\n%{url_effective}', '-H', 'User-Agent: Mozilla/5.0 rad-job-tracker-logos/1.0 (https://github.com/hannie12338/Khane)', 'https://www.techheim.com']' returned non-zero exit status 60."
  }
 }
