@@ -3570,8 +3570,11 @@ function loadMapAssets(){
 // 병원 좌표가 있으면 그 자리, 없으면 시·군·구 중심에 그 지역 병원을 한 핀으로 묶는다
 function mapPins(list, geo){
   const pins = new Map(); let missing = 0;
+  const orgMap = geo.o || {};
+  const orgNorm = new Map();
+  Object.entries(orgMap).forEach(([k, v]) => orgNorm.set(k.replace(/\s+/g, ""), v));
   list.filter(j => j.left >= 0).forEach(j => {
-    const exact = geo.o?.[j.org], area = geo.p?.[j.place];
+    const exact = orgMap[j.org] || orgNorm.get(String(j.org || "").replace(/\s+/g, "")), area = geo.p?.[j.place];
     const at = exact || area;
     if (!at || at[0] < 32.9 || at[0] > 38.75 || at[1] < 124.5 || at[1] > 131.05){ missing++; return; }
     const key = exact ? "o:" + j.org : "p:" + j.place;

@@ -3,10 +3,10 @@
   "source": "공식 공개 정보 통합 (공공 의료장비 현황 · Europe PMC 논문 · 병원 공식 공고·미션·핵심가치)",
   "stats": {
     "hospitals_count": 150,
-    "equipment_count": 138,
+    "equipment_count": 285,
     "core_values_count": 138,
-    "apply_meta_count": 104,
-    "hira_counts_mapped": 138
+    "apply_meta_count": 116,
+    "hira_counts_mapped": 285
   },
   "hospitals": {
     "세브란스병원": {
@@ -7868,7 +7868,13 @@
         "license": "출처 링크 참조",
         "thumb": "UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdACKZELmtwuiQvklgAPx4PIqvzC1jAiK9ipUunTvqSNvwVrmUTkhOFUlV0rD9vREqbAFdMok6yKXeQUrVDhyT14NDBnrWEzxdtalMn5GmKwIkLS4AFvckQ+TzxxoBJBYQqnTOJ11ehUvscVbHTpCC4AAA"
       },
-      "desc": "대전 서구의 상급종합병원(819병상). CT 5대 · MRI 4대 · 방사선치료기 1대 · 핵의학 장비 5대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX. 최근: 2026년 산자부 220억 원 규모 'AI 융합 에스테틱 의료기기 글로벌 사업화' 선정 및 과기정통부 데이터안심구역 고성능 GPU 고도화 사업 추진."
+      "desc": "대전 서구의 상급종합병원(819병상). CT 5대 · MRI 4대 · 방사선치료기 1대 · 핵의학 장비 5대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX. 최근: 2026년 산자부 220억 원 규모 'AI 융합 에스테틱 의료기기 글로벌 사업화' 선정 및 과기정통부 데이터안심구역 고성능 GPU 고도화 사업 추진.",
+      "apply_meta": {
+        "toeic": "별도 필수 컷 미명시 (어학성적 보유 시 선택 기재·우대, 공고별 확인 필요)",
+        "test": "AI역량검사 또는 인성검사 및 1·2차 면접 진행, 별도 전공 필기시험 없음 (기수별 공고 확인)",
+        "essay": "간결한 항목 위주(항목당 300자 내외): 지원동기, 직무수행 태도, 핵심가치 부합성 등"
+      },
+      "group_policy": "건양대학교의료원(대전 본원·부여병원) 동일 기간 내 중복지원 여부 공고별 유의사항 확인 필요"
     },
     "강원대학교병원": {
       "tier": "2차대학",
@@ -12093,7 +12099,13 @@
         "license": "출처 링크 참조",
         "thumb": "UklGRrgAAABXRUJQVlA4IKwAAABwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JQBjehHkt/BZtkwAA3mdZNH4oUNK1Py7SWQAyb7UIniZXxtl2kJpL2JHUQuI+BoZRmLI6iGeyuc53LOhpi4Ck8OuhPgtUTW9xfWnKT6Qrn/JuYseHzgMb3M9fiQv3alEvLwKZoZHxrwW/tS2ztfPF1X2gjgwGap3QUORrmOibjGNEf+bZfggig24eZdz+bgYhRAAA"
       },
-      "desc": "충남 천안시의 상급종합병원(922병상). CT 5대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Versa HD, ZAP-X. 최근: 2026년 심평원 제5차 환자경험평가 1등급(전국 상급종합병원 3위·대전충청권 1위) 달성 및 혁신형 미래의료연구센터 외상 AI 플랫폼 연구 추진."
+      "desc": "충남 천안시의 상급종합병원(922병상). CT 5대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Versa HD, ZAP-X. 최근: 2026년 심평원 제5차 환자경험평가 1등급(전국 상급종합병원 3위·대전충청권 1위) 달성 및 혁신형 미래의료연구센터 외상 AI 플랫폼 연구 추진.",
+      "apply_meta": {
+        "toeic": "별도 필수 컷 미명시 (어학성적 보유 시 우대·참고, 공고별 확인 필요)",
+        "test": "별도 필기·AI역량검사 없이 서류 후 실무·경영진 면접 중심 진행 (기수별 공고 확인)",
+        "essay": "온라인 입사지원서 및 자기소개서 (직무적합성·실습/경력 중심)"
+      },
+      "group_policy": "단국대학교병원 단독 공채 (동일 공고 내 타 부서 중복지원 불가)"
     },
     "부천세종병원": {
       "tier": "일반종합",
@@ -21719,6 +21731,23 @@
         "note": "서류 정량평가 100점 중 학교성적 30점 (최종학교 전체평균, 편입은 편입 후 성적만)",
         "src": "2025.9 방사선사 채용공고 (알리오)",
         "url": "https://www.alio.go.kr/download/download.json?fileNo=2989756"
+      },
+      "key_equipment": {
+        "CT": [
+          "전신용 CT"
+        ],
+        "MRI": [
+          "고해상도 MRI"
+        ],
+        "Etc": [
+          "유방촬영장치(MAMMO)",
+          "C-ARM",
+          "골밀도측정기(BMD)"
+        ]
+      },
+      "equipment_counts": {
+        "CT": 1,
+        "MRI": 1
       }
     },
     "거창적십자병원": {
