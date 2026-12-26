@@ -965,7 +965,7 @@
       "region": "대구",
       "beds": 959,
       "stratum": "regional_tertiary",
-      "regime": "pass_fail_screen",
+      "regime": "competitive",
       "data_grade": "티어추정",
       "sample_n": 0,
       "official_toeic_cut": 0,
@@ -991,7 +991,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "블라인드 서류 적부 → 전공 필기(국시 범위)·NCS → 면접"
+      "stage_note": "지원자 초과 시 2~5배수 서류 평가(국시·어학·자소서 종합) → 전공 필기 → 면접 (임시직은 필기 생략 다수)"
     },
     "순천향대학교 천안병원": {
       "tier": "2차대학",
@@ -2157,7 +2157,7 @@
       "region": "대구",
       "beds": 867,
       "stratum": "regional_tertiary",
-      "regime": "pass_fail_screen",
+      "regime": "competitive",
       "data_grade": "표본보정",
       "sample_n": 2,
       "official_toeic_cut": 0,
@@ -2183,7 +2183,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "블라인드 서류 적부 → 전공 필기(국시 범위)·NCS → 면접 (정규 공채 기준, 계약직은 필기 생략 가능)"
+      "stage_note": "지원자 초과 시 2~5배수 서류 평가(국시·어학·자소서 종합) → 전공 필기 → 면접 (임시직은 필기 생략 다수)"
     },
     "경상국립대학교병원": {
       "tier": "상급종합",

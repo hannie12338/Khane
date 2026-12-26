@@ -6110,7 +6110,7 @@ function loadSimProfile(){
 }
 
 function simEligibleEntries(){
-  return Object.entries(SIM_PARAMS?.hospitals || {}).filter(([, hp]) => hp && hp.tier !== "일반종합");
+  return Object.entries(SIM_PARAMS?.hospitals || {}).filter(([, hp]) => hp && hp.tier !== "일반종합" && hp.tier !== "검진·기관");
 }
 
 async function ensureSimLoaded(){
@@ -6501,7 +6501,7 @@ function runSimAll(){
   SIM_ROI_CACHE = {};
   populateFocusSelect();
 
-  const focusName = (SIM_PARAMS.hospitals[SIM_FOCUS_HOSP] && SIM_PARAMS.hospitals[SIM_FOCUS_HOSP].tier !== "일반종합")
+  const focusName = (SIM_PARAMS.hospitals[SIM_FOCUS_HOSP] && SIM_PARAMS.hospitals[SIM_FOCUS_HOSP].tier !== "일반종합" && SIM_PARAMS.hospitals[SIM_FOCUS_HOSP].tier !== "검진·기관")
     ? SIM_FOCUS_HOSP : (results[0]?.name || "");
   SIM_FOCUS_HOSP = focusName;
   SIM_FOCUS_DETAIL = results.find(r => r.name === focusName) || results[0] || null;
@@ -6514,7 +6514,7 @@ function runSimAll(){
     SIM_ROI_CACHE[SIM_OPEN_HOSP] = computeSpecChanges(SIM_OPEN_HOSP, prof);
   }
 
-  $("simMeta").textContent = `${results.length}개 병원 자동 계산 완료 · 일반종합 제외`;
+  $("simMeta").textContent = `${results.length}개 병원 자동 계산 완료 · 일반종합·검진기관 제외`;
   renderWifPills();
   drawSimStageNow();
   renderSimResults();
@@ -6606,7 +6606,11 @@ function renderSimResults(){
         ? `<div style="font-size:12px;color:var(--muted)">현재 조건에서 추가 상승하는 항목이 없습니다.</div>`
         : `${hasScore ? `<div class="sim-change-group"><div class="sim-change-gtitle">점수·자격 항목 (학점·토익·국시·RI)</div><div class="sim-roi-grid">${renderChangeCards(ch.scoreItems, r.cut_failed)}</div></div>` : ""}
            ${hasTime ? `<div class="sim-change-group"><div class="sim-change-gtitle">기간 소요 항목 (경력·학사)</div><div class="sim-roi-grid">${renderChangeCards(ch.timeItems, r.cut_failed)}</div></div>` : ""}`;
+      const gradeLabel = r.regime === "pass_fail_screen"
+        ? "서류 적부 (공식 기준)"
+        : `${r.data_grade}${r.sample_n ? ` (n=${r.sample_n})` : ""}`;
       const stageInfoHtml = `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="sim-tag is-strong">${esc(gradeLabel)}</span>
         <span><strong>전형 단계:</strong> ${esc((r.stages||["서류","면접"]).join(" → "))}</span>
         ${r.has_next_exam ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>` : ""}
         ${r.stage_note ? `<span>· ${esc(r.stage_note)}</span>` : ""}
@@ -6635,10 +6639,6 @@ function renderSimResults(){
         ? `자격 충족 · ${nextLbl}`
         : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
     const stageStr = (r.stages || ["서류", "면접"]).join("→");
-    const gradeTxt = r.regime === "pass_fail_screen"
-      ? "서류 적부"
-      : `${r.data_grade}${r.sample_n ? ` n=${r.sample_n}` : ""}`;
-    const gradeStrong = r.regime === "pass_fail_screen" || r.data_grade === "실측앵커";
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
         <div class="sim-left">
@@ -6648,7 +6648,6 @@ function renderSimResults(){
             ${!grouped ? `<span class="sim-tag">${esc(r.tier)}</span>` : ""}
           </div>
           <div class="sim-sub">
-            <span class="sim-tag${gradeStrong ? " is-strong" : ""}">${esc(gradeTxt)}</span>
             <span>${esc(stageStr)}</span>
             ${r.official_toeic_cut > 0 ? `<span class="sim-tag${r.cut_failed ? " is-fail" : ""}">토익 ${r.official_toeic_cut}+</span>` : ""}
             ${r.kuksi_weight > 0 ? `<span class="sim-tag">국시반영</span>` : ""}
@@ -6666,7 +6665,7 @@ function renderSimResults(){
   };
 
   if (grouped){
-    const tiers = ["상급종합", "2차대학", "공공·의료원", "검진·기관"];
+    const tiers = ["상급종합", "2차대학", "공공·의료원"];
     const knownSet = new Set(tiers);
     const extraTiers = [...new Set(list.map(r => r.tier).filter(t => !knownSet.has(t)))];
     $("simList").innerHTML = [...tiers, ...extraTiers].map(tk => {
