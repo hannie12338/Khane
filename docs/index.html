@@ -1561,7 +1561,7 @@
       <label>직무<input class="input" id="apRole" type="text" list="apRoles"></label><datalist id="apRoles"><option value="방사선사(통합/영상의학)"><option value="방사선사(핵의학)"><option value="방사선사(방사선종양)"><option value="방사선사(초음파)"><option value="방사선사(건강검진)"><option value="보건직·공무직"><option value="의료기기·기업"><option value="연구·안전관리"></datalist>
       <label>고용형태<select class="input" id="apType"><option value="">선택</option><option>정규직</option><option>계약직</option><option>인턴</option><option>채용연계형 인턴</option><option>채용전환형 인턴</option><option>체험형 인턴</option><option>휴직대체</option></select></label>
       <label>필기 유형<select class="input" id="apExam"><option value="">선택</option><option>인적성</option><option>NCS</option><option>전공필기</option><option>논술</option><option>AI역량검사</option><option>인성</option><option>직무적성</option><option>없음</option></select></label>
-      <label>서류<select class="input" id="apS0"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label><label>필기<select class="input" id="apS1"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label>1차 면접<select class="input" id="apS2"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label>최종 면접<select class="input" id="apS3"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label>
+      <label><span id="apS0Lbl">서류</span><select class="input" id="apS0"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label><label><span id="apS1Lbl">필기</span><select class="input" id="apS1"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label><span id="apS2Lbl">1차 면접</span><select class="input" id="apS2"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label><span id="apS3Lbl">최종 면접</span><select class="input" id="apS3"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label>
       <label>지원일<input class="input" id="apApplied" type="date" ></label><label>마감일<input class="input" id="apDue" type="date" ></label>
       <label class="wide">비고<textarea class="input" id="apMemo" rows="3"></textarea></label>
       <div class="wide ap-acts"><button type="submit" class="btn sm primary">저장</button><button type="button" class="btn sm" id="apCancel">취소</button><button type="button" class="btn sm danger-ghost" id="apDel">삭제</button></div>
@@ -6131,34 +6131,47 @@ function predictHospital(name, model, hp, profile){
   const stages = Array.isArray(hp.stages) && hp.stages.length ? hp.stages : ["서류", "면접"];
   const hasNextExam = Boolean(hp.has_next_exam);
   const stageNote = hp.stage_note || "";
+  const nc = normalizeAltCerts(profile);
+  const altSpeakOk = hp.toeic_alt_speak && SPEAK_RANK[nc.speak] >= SPEAK_RANK[hp.toeic_alt_speak];
 
-  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut){
+  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut && !altSpeakOk){
     return {
-      name, prob:0, range_low:0, range_high:0, cut_failed:true,
-      official_toeic_cut:hp.official_toeic_cut, data_grade:hp.data_grade, regime:hp.regime,
+      name, prob:0, range_low:0, range_high:0, cut_failed:true, pf_pass:false,
+      official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
+      data_grade:hp.data_grade, regime:hp.regime,
       sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
       tier:hp.tier, region:hp.region, beds:hp.beds||0,
       stages, has_next_exam:hasNextExam, stage_note:stageNote, viz,
     };
   }
 
-  const margin = isPF ? (0.55 * (score - cutoff) + 0.55) : (score - cutoff);
+  // 국립대병원 등 서류 적부(pass_fail_screen): 면허·공식어학 충족 시 서류는 통과, 본게임은 필기/AI
+  if (isPF){
+    return {
+      name, prob:95, range_low:90, range_high:99, cut_failed:false, pf_pass:true,
+      official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
+      data_grade:hp.data_grade, regime:hp.regime,
+      sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
+      tier:hp.tier, region:hp.region, beds:hp.beds||0,
+      stages, has_next_exam:hasNextExam, stage_note:stageNote,
+      viz: { myIdx: Math.max(myIdx, 82), cutIdx: 50, gapIdx: Math.round((Math.max(myIdx, 82) - 50) * 10) / 10 },
+    };
+  }
+
+  const margin = score - cutoff;
   const unc = hp.data_grade === "실측앵커" ? 0.18 : (hp.data_grade === "표본보정" ? 0.28 : 0.38);
   let prob = simNormalCdf(margin / sig) * 100;
   let rLow = simNormalCdf((margin - unc) / sig) * 100;
   let rHigh = simNormalCdf((margin + unc) / sig) * 100;
-  if (isPF){
-    prob = Math.max(5, Math.min(95, prob));
-    rLow = Math.max(5, Math.min(prob, rLow));
-    rHigh = Math.min(95, Math.max(prob, rHigh));
-  }
   return {
     name,
     prob: Math.round(prob * 10) / 10,
     range_low: Math.round(rLow * 10) / 10,
     range_high: Math.round(rHigh * 10) / 10,
     cut_failed: false,
+    pf_pass: false,
     official_toeic_cut: hp.official_toeic_cut,
+    toeic_alt_speak: hp.toeic_alt_speak || "",
     data_grade: hp.data_grade,
     regime: hp.regime,
     sample_n: hp.sample_n,
@@ -6308,26 +6321,31 @@ function updateSimHudHeader(detail, combinedDetail){
   const band = simBandOf(active);
   const elP = $("simHudProb");
   elP.className = "sim-hud-prob p-" + band;
-  const baseL = simLevelLabel(detail.prob, detail.cut_failed);
-  const curL = simLevelLabel(active.prob, active.cut_failed);
+  const baseL = detail.pf_pass ? "서류 적부 통과" : simLevelLabel(detail.prob, detail.cut_failed);
+  const curL = active.pf_pass ? "서류 적부 통과" : simLevelLabel(active.prob, active.cut_failed);
   elP.textContent = (combinedDetail && baseL !== curL) ? `${baseL} → ${curL}` : curL;
 
   const myIdxNow = active.viz.myIdx;
   const cutIdxNow = active.viz.cutIdx;
   const gap = myIdxNow - cutIdxNow;
   const gapStr = `${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
+  const nextStepLbl = (detail.stages || []).includes("필기") ? "전공 필기" : ((detail.stages || []).includes("AI·인성") ? "AI·인성" : "면접");
   if (active.cut_failed){
-    $("simHudIter").textContent = `공식 토익 ${active.official_toeic_cut}점 미달 · 서류 컷 ${cutIdxNow.toFixed(1)}점`;
+    $("simHudIter").textContent = `공식 토익 ${active.official_toeic_cut}점 미달${active.toeic_alt_speak ? ` (또는 ${active.toeic_alt_speak}+)` : ""}`;
+  } else if (active.pf_pass){
+    $("simHudIter").textContent = `자격·어학 충족 시 서류 통과 · 본게임은 ${nextStepLbl}`;
   } else if (combinedDetail){
     $("simHudIter").textContent = `적용 후 ${myIdxNow.toFixed(1)} · 컷 ${cutIdxNow.toFixed(1)} (${gapStr})`;
   } else {
     $("simHudIter").textContent = `내 점수 ${myIdxNow.toFixed(1)} · 컷 ${cutIdxNow.toFixed(1)} (${gapStr})`;
   }
   const pills = [
-    `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` · n=${detail.sample_n}` : ""}</span>`,
+    detail.regime === "pass_fail_screen"
+      ? `<span class="sim-hud-pill live">서류 적부 (공식 기준)</span>`
+      : `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` · n=${detail.sample_n}` : ""}</span>`,
   ];
-  if (detail.regime === "pass_fail_screen") pills.push(`<span class="sim-hud-pill">필기 별도</span>`);
-  if (detail.official_toeic_cut > 0) pills.push(`<span class="sim-hud-pill ${active.cut_failed ? "warn" : ""}">공식 토익 ${detail.official_toeic_cut}+</span>`);
+  if (detail.regime === "pass_fail_screen") pills.push(`<span class="sim-hud-pill">${esc(nextStepLbl)} 별도</span>`);
+  if (detail.official_toeic_cut > 0) pills.push(`<span class="sim-hud-pill ${active.cut_failed ? "warn" : ""}">공식 토익 ${detail.official_toeic_cut}+${detail.toeic_alt_speak ? ` / ${detail.toeic_alt_speak}+` : ""}</span>`);
   if (detail.kuksi_weight > 0) pills.push(`<span class="sim-hud-pill">국시 반영</span>`);
   $("simHudBadges").innerHTML = pills.join("");
 }
@@ -6357,15 +6375,22 @@ function renderScoreVsCutBar(detail, combinedDetail){
   const gapTxt = `${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
   const wifGap = Math.round((wifIdx - cutIdx) * 10) / 10;
   const wifGapTxt = `${wifGap >= 0 ? "+" : ""}${wifGap.toFixed(1)}점`;
-  $("simMyScoreVal").textContent = (combinedDetail && gain > 0)
-    ? `${myIdx.toFixed(1)} → ${wifIdx.toFixed(1)}점 (+${gain.toFixed(1)}, 컷 대비 ${wifGapTxt})`
-    : `${myIdx.toFixed(1)}점 (컷 대비 ${gapTxt})`;
-  $("simCutScoreVal").textContent = `${cutIdx.toFixed(1)}점`;
+  if (active.pf_pass){
+    $("simMyScoreVal").textContent = "면허·공식 어학 충족 (서류 적부 통과)";
+    $("simCutScoreVal").textContent = detail.official_toeic_cut > 0
+      ? `공식 토익 ${detail.official_toeic_cut}+${detail.toeic_alt_speak ? ` 또는 ${detail.toeic_alt_speak}+` : ""}`
+      : "면허·블라인드 적격 기준";
+  } else {
+    $("simMyScoreVal").textContent = (combinedDetail && gain > 0)
+      ? `${myIdx.toFixed(1)} → ${wifIdx.toFixed(1)}점 (+${gain.toFixed(1)}, 컷 대비 ${wifGapTxt})`
+      : `${myIdx.toFixed(1)}점 (컷 대비 ${gapTxt})`;
+    $("simCutScoreVal").textContent = `${cutIdx.toFixed(1)}점`;
+  }
 
   const warnEl = $("simCutWarn");
   if (active.cut_failed){
     warnEl.hidden = false;
-    warnEl.textContent = `공식 토익 기준(${detail.official_toeic_cut}점) 미달로 서류 자동 탈락입니다. 토익을 ${detail.official_toeic_cut}점 이상으로 올리면 정상 평가됩니다.`;
+    warnEl.textContent = `공식 어학 기준(토익 ${detail.official_toeic_cut}점${detail.toeic_alt_speak ? ` 또는 스피킹 ${detail.toeic_alt_speak}+` : ""}) 미달로 서류 자동 탈락입니다.`;
   } else {
     warnEl.hidden = true;
   }
@@ -6542,12 +6567,15 @@ function renderSimResults(){
           ${groupsHtml}
         </div>`;
     }
-    const probText = simLevelLabel(r.prob, r.cut_failed);
+    const probText = r.pf_pass ? "적부 통과" : simLevelLabel(r.prob, r.cut_failed);
     const gap = r.viz ? (r.viz.myIdx - r.viz.cutIdx) : 0;
     const gapTxt = `컷 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
+    const nextLbl = (r.stages || []).includes("필기") ? "필기 중심" : ((r.stages || []).includes("AI·인성") ? "AI·인성 중심" : "면접 중심");
     const rangeText = r.cut_failed
       ? `토익 ${r.official_toeic_cut} 미달`
-      : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
+      : r.pf_pass
+        ? `자격 충족 · ${nextLbl}`
+        : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
     const stageStr = (r.stages || ["서류", "면접"]).join("→");
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
@@ -6558,9 +6586,11 @@ function renderSimResults(){
           </div>
           <div class="sim-sub">
             <span>${esc(r.region || "")}</span>
-            <span class="sim-grade ${gCls}">${esc(r.data_grade)}${r.sample_n ? ` (n=${r.sample_n})` : ""}</span>
+            ${r.regime === "pass_fail_screen"
+              ? `<span class="sim-grade g-anchor">서류 적부</span>`
+              : `<span class="sim-grade ${gCls}">${esc(r.data_grade)}${r.sample_n ? ` (n=${r.sample_n})` : ""}</span>`}
             <span class="sim-row-flow">${esc(stageStr)}</span>
-            ${r.regime === "pass_fail_screen" ? `<span class="sim-pf">필기 별도</span>` : ""}
+            ${r.regime === "pass_fail_screen" ? `<span class="sim-pf">${esc(nextLbl)}</span>` : ""}
             ${r.official_toeic_cut > 0 ? `<span class="sim-cut">공식 토익 ${r.official_toeic_cut}+</span>` : ""}
             ${r.kuksi_weight > 0 ? `<span class="icat-tag">국시반영</span>` : ""}
           </div>
@@ -7163,15 +7193,83 @@ function storeApps(all){ apSnapshot(all); try { localStorage.setItem(apKey(), JS
 function apPut(id, rec){ const all = loadApps(); all[id] = { ...rec, ts: Date.now() }; storeApps(all); scheduleSyncPush(); renderApps(); }
 function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
 function apTermOf(d){ d = d || apToday(); return d.slice(0,4) + (Number(d.slice(5,7)) <= 6 ? " 상반기" : " 하반기"); }
+// 병원별 실제 전형 단계 조회 (sim_params.json stages 기준, 미등록 시 기본 4단계)
+function findSimHospInfo(orgName){
+  const map = SIM_PARAMS?.hospitals;
+  if (!map || !orgName) return null;
+  if (map[orgName]) return map[orgName];
+  const k = normOrgKey(orgName);
+  if (!k) return null;
+  for (const [name, hp] of Object.entries(map)){
+    if (normOrgKey(name) === k) return hp;
+  }
+  return null;
+}
+function apStageSlots(orgName, rec){
+  const hp = findSimHospInfo(orgName);
+  const st = Array.isArray(hp?.stages) && hp.stages.length ? hp.stages : null;
+  const s = (rec && rec.s) || [];
+  const ex = (rec && rec.exam) || "";
+  const hasVal = i => !!(s[i] && s[i] !== "없음");
+
+  let s1Label = "필기", s1Active = true, defExam = "";
+  let s2Label = "1차 면접", s2Active = true;
+  let s3Label = "최종 면접";
+
+  if (st){
+    const hasWritten = st.includes("필기");
+    const hasAi = st.includes("AI·인성");
+    const hasApt = st.includes("직무적성");
+    if (hasWritten && hasAi){ s1Label = "필기·AI"; defExam = "전공필기"; }
+    else if (hasWritten){ s1Label = "필기"; defExam = "전공필기"; }
+    else if (hasApt){ s1Label = "직무적성"; defExam = "직무적성"; }
+    else if (hasAi){ s1Label = "AI·인성"; defExam = "AI역량검사"; }
+    else { s1Label = "필기"; s1Active = false; defExam = "없음"; }
+
+    const twoInt = st.includes("1차 면접") && st.includes("최종 면접");
+    if (!twoInt){
+      s2Active = false;
+      s3Label = "면접";
+    }
+  } else {
+    if (ex === "없음") s1Active = false;
+    else if (ex === "AI역량검사" || ex === "인성") s1Label = "AI·인성";
+    else if (ex === "직무적성" || ex === "인적성") s1Label = ex;
+  }
+
+  if (ex === "없음" && !hasVal(1)) s1Active = false;
+  else if (ex && ex !== "없음" && !st){ s1Active = true; if (ex === "AI역량검사") s1Label = "AI·인성"; }
+  if (s[1] === "없음") s1Active = false;
+  else if (hasVal(1)) s1Active = true;
+  if (s[2] === "없음") s2Active = false;
+  else if (hasVal(2)){ s2Active = true; s3Label = "최종 면접"; }
+
+  const slots = [
+    { idx: 0, label: "서류", active: true },
+    { idx: 1, label: s1Label, active: s1Active },
+    { idx: 2, label: s2Label, active: s2Active },
+    { idx: 3, label: s3Label, active: true },
+  ];
+  return { slots, defExam, note: hp?.stage_note || "" };
+}
+function apSyncFormLabels(orgName, rec){
+  const { slots } = apStageSlots(orgName, rec);
+  slots.forEach(sl => {
+    const el = $("apS" + sl.idx + "Lbl");
+    if (el) el.textContent = sl.active ? sl.label : `${sl.label} (해당없음)`;
+  });
+}
 function apProgress(r){
   const s = r.s || [];
   if (apBlank(r)) return "지원 예정";
   if (s[0] === "미응시") return "미응시";
   if (s[0] === "불합격") return "서류 탈락";
   if (s[0] !== "합격") return "서류 결과 대기";
+  const { slots } = apStageSlots(r.org, r);
   let last = "서류";
-  for (let i = 1; i < 4; i++){
-    const v = s[i] || "", n = AP_STAGES[i];
+  const activeRest = slots.slice(1).filter(sl => sl.active);
+  for (const sl of activeRest){
+    const v = s[sl.idx] || "", n = sl.label;
     if (v === "없음") continue;
     if (v === "불합격") return n + " 탈락";
     if (v === "대기") return n + " 대기";
@@ -7179,7 +7277,8 @@ function apProgress(r){
     if (v !== "합격") return last + " 합격";
     last = n;
   }
-  return last === "최종 면접" ? "최종 합격" : last + " 합격";
+  const finalLbl = activeRest.length ? activeRest[activeRest.length - 1].label : "최종 면접";
+  return last === finalLbl ? "최종 합격" : last + " 합격";
 }
 function renderApps(){
   if (!$("apList")) return;
@@ -7209,9 +7308,11 @@ function renderApps(){
   const cls = v => v === "합격" ? "ok" : v === "불합격" ? "no" : v === "대기" ? "wait" : "";
   $("apList").innerHTML = rows.map(([id, r]) => {
     const days = r.applied ? Math.round((Date.parse(apToday()) - Date.parse(r.applied)) / 86400000) : null;
+    const { slots } = apStageSlots(r.org, r);
+    const activeSlots = slots.filter(sl => sl.active);
     return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span>${esc(apProgress(r))}</span></div>
-      <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "필기 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (d => d > 0 ? ` (D-${d})` : d === 0 ? " (오늘)" : " (지남)")(Math.round((Date.parse(r.due) - Date.parse(apToday())) / 86400000)) : "") : ""].filter(Boolean).map(esc).join(" · ")}</div>
-      <div class="ap-steps">${AP_STAGES.map((n, i) => `<span class="ap-step ${cls((r.s||[])[i])}">${n} ${esc((r.s||[])[i] || "-")}</span>`).join("")}</div>
+      <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "전형 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (d => d > 0 ? ` (D-${d})` : d === 0 ? " (오늘)" : " (지남)")(Math.round((Date.parse(r.due) - Date.parse(apToday())) / 86400000)) : "") : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="ap-steps">${activeSlots.map(sl => `<span class="ap-step ${cls((r.s||[])[sl.idx])}">${esc(sl.label)} ${esc((r.s||[])[sl.idx] || "-")}</span>`).join("")}</div>
       ${r.memo ? `<div class="ap-memo">${esc(r.memo)}</div>` : ""}</div>`;
   }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원완료"로 저장하면 여기에 생깁니다.</div>`;
   $("apList").querySelectorAll("[data-ap]").forEach(el => {
@@ -7224,6 +7325,7 @@ function apOpen(id){
   const r = id ? loadApps()[id] : { term: AP_TERM || apTermOf(), applied: apToday(), s: [] };
   AP_FIELDS.forEach((f, i) => { const el = $(f), v = r[AP_KEYS[i]] || ""; if (el.tagName === "SELECT" && v && ![...el.options].some(o => o.value === v)) el.add(new Option(v, v)); el.value = v; });
   [0,1,2,3].forEach(i => { $("apS" + i).value = (r.s || [])[i] || ""; });
+  apSyncFormLabels(r.org || "", r);
   $("apDel").hidden = !id;
   $("apDel").textContent = "삭제"; delete $("apDel").dataset.sure;
   $("apForm").hidden = false;
@@ -7273,7 +7375,8 @@ function apTypeOf(j){
 }
 function apNewRec(j){
   const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
-  return { org: j.org, size, role: apRoleOf(j), type: apTypeOf(j), exam: "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "", at: Date.now() };
+  const { defExam } = apStageSlots(j.org, {});
+  return { org: j.org, size, role: apRoleOf(j), type: apTypeOf(j), exam: defExam || "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "", at: Date.now() };
 }
 // 별표 = 지원 예정. 지원일은 비워 두고, 지원 전 기록은 별표를 빼면 같이 지운다 (지원한 기록은 남긴다)
 function apOnStar(jobId, on){
@@ -7322,14 +7425,26 @@ function apMerge(remote){
 }
 $("tApps").addEventListener("click", () => {
   setTab("apps"); apFromStars(); renderApps();
+  if (!SIM_PARAMS){
+    fetch("./sim_params.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+      if (d){ SIM_PARAMS = d; renderApps(); }
+    }).catch(() => {});
+  }
   if (loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 10000) syncPullAndMerge(true, true);
 });
-// 직접 추가할 때 병원을 고르면 열려 있는 공고의 마감일을 채운다
+// 직접 추가할 때 병원을 고르면 열려 있는 공고의 마감일과 병원별 실제 전형 라벨을 맞춘다
 $("apOrg").addEventListener("change", () => {
+  const org = $("apOrg").value.trim();
+  const { defExam } = apStageSlots(org, { exam: $("apExam").value });
+  if (!$("apExam").value && defExam) $("apExam").value = defExam;
+  apSyncFormLabels(org, { exam: $("apExam").value, s: [0,1,2,3].map(i => $("apS"+i).value) });
   if ($("apDue").value) return;
-  const k = normOrgKey($("apOrg").value);
+  const k = normOrgKey(org);
   const due = (APP.docs.jobs || []).filter(j => k && normOrgKey(j.org) === k && dleft(j) >= 0).map(apDue).filter(Boolean).sort()[0];
   if (due) $("apDue").value = due;
+});
+$("apExam").addEventListener("change", () => {
+  apSyncFormLabels($("apOrg").value.trim(), { exam: $("apExam").value, s: [0,1,2,3].map(i => $("apS"+i).value) });
 });
 $("apTerm").addEventListener("change", () => { const v = $("apTerm").value; AP_PICK = v === apTermOf() ? null : v; renderApps(); });
 // 지원일(없으면 마감일)을 고치면 시기도 날짜에 맞춘다

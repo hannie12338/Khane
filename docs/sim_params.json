@@ -64,10 +64,11 @@
       "stages": [
         "서류",
         "AI·인성",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 연계 AI역량검사 후 면접 진행"
+      "stage_note": "서류·AI역량검사 → 1차 실무면접 → 2차 경영진면접"
     },
     "대전을지대학교병원": {
       "tier": "2차대학",
@@ -305,7 +306,7 @@
       "regime": "pass_fail_screen",
       "data_grade": "표본보정",
       "sample_n": 1,
-      "official_toeic_cut": 0,
+      "official_toeic_cut": 600,
       "pass_rate_prior": 0.76,
       "mu_gpa_0": 3.846,
       "mu_toeic_0": 733.8,
@@ -328,7 +329,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "자격·어학 기준 확인 후 전공 필기·면접 진행"
+      "stage_note": "면허·어학(토익 600+ 기준 다수) 충족 시 서류 적부 통과 → 전공 필기(방사선이론) → 인성·면접"
     },
     "국립중앙의료원": {
       "tier": "공공·의료원",
@@ -438,7 +439,7 @@
       "regime": "pass_fail_screen",
       "data_grade": "티어추정",
       "sample_n": 0,
-      "official_toeic_cut": 0,
+      "official_toeic_cut": 500,
       "pass_rate_prior": 0.78,
       "mu_gpa_0": 3.78,
       "mu_toeic_0": 710.0,
@@ -461,7 +462,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 필기시험 및 면접 진행 (공고별 확인)"
+      "stage_note": "면허·어학(토익 500+ 기준) 서류 적부 통과 → 전공 필기 → 면접"
     },
     "강릉아산병원": {
       "tier": "상급종합",
@@ -523,10 +524,11 @@
       "stages": [
         "서류",
         "AI·인성",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 AI·인성검사 및 면접 진행"
+      "stage_note": "서류 후 AI인적성검사 → 실무·임원 면접 (계약직 수시는 AI 생략 가능)"
     },
     "서울특별시 보라매병원": {
       "tier": "2차대학",
@@ -556,10 +558,11 @@
       "stages": [
         "서류",
         "필기",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 전공 필기 및 1·2차 면접 진행"
+      "stage_note": "블라인드 서류(면허·어학 확인) → 전공 필기 → 실무면접·인성 → 최종면접"
     },
     "고려대학교 안산병원": {
       "tier": "상급종합",
@@ -588,10 +591,12 @@
       },
       "stages": [
         "서류",
-        "면접"
+        "필기",
+        "1차 면접",
+        "최종 면접"
       ],
-      "has_next_exam": false,
-      "stage_note": "필기·AI검사 없이 서류 후 면접 진행"
+      "has_next_exam": true,
+      "stage_note": "서류 → 전공 필기·인적성검사 → 실무·경영진 면접"
     },
     "가톨릭대학교 은평성모병원": {
       "tier": "2차대학",
@@ -658,7 +663,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "어학 기준 충족 후 전공 필기·AI역량검사·면접 진행"
+      "stage_note": "블라인드 서류 적부 → 전공 필기 → AI역량검사 → 면접"
     },
     "한림대학교성심병원": {
       "tier": "상급종합",
@@ -897,7 +902,7 @@
       "regime": "pass_fail_screen",
       "data_grade": "표본보정",
       "sample_n": 1,
-      "official_toeic_cut": 700,
+      "official_toeic_cut": 0,
       "pass_rate_prior": 0.76,
       "mu_gpa_0": 3.841,
       "mu_toeic_0": 732.3,
@@ -920,7 +925,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "어학 기준 충족 후 전공 필기·면접 진행"
+      "stage_note": "서류 적부(면허·블라인드 확인) → 1차 필기(영어·방사선전공) → 인성·2차 면접"
     },
     "대구가톨릭대학교병원": {
       "tier": "상급종합",
@@ -986,7 +991,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "필기·국시·어학 합산 후 면접 진행"
+      "stage_note": "블라인드 서류 적부 → 전공 필기(국시 범위)·NCS → 면접"
     },
     "순천향대학교 천안병원": {
       "tier": "2차대학",
@@ -1029,7 +1034,7 @@
       "regime": "pass_fail_screen",
       "data_grade": "표본보정",
       "sample_n": 2,
-      "official_toeic_cut": 0,
+      "official_toeic_cut": 600,
       "pass_rate_prior": 0.76,
       "mu_gpa_0": 3.835,
       "mu_toeic_0": 730.2,
@@ -1052,7 +1057,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "자격·어학 기준 확인 후 전공 필기·면접 진행"
+      "stage_note": "면허·어학(토익 600+ 기준 다수) 충족 시 서류 적부 통과 → 전공 필기(방사선이론) → 인성·면접"
     },
     "삼성서울병원": {
       "tier": "상급종합",
@@ -1081,11 +1086,11 @@
       },
       "stages": [
         "서류",
-        "GSAT",
+        "직무적성",
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 GSAT(직무적성검사) 및 면접 진행"
+      "stage_note": "서류 → 직무적성검사(GSAT 계열) → 종합 면접"
     },
     "서울아산병원": {
       "tier": "상급종합",
@@ -1115,10 +1120,11 @@
       "stages": [
         "서류",
         "AI·인성",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 AI역량검사(JOBDA) 및 면접 진행"
+      "stage_note": "서류·AI역량검사(JOBDA) → 1차 실무면접 → 2차 경영진면접"
     },
     "가톨릭대학교 부천성모병원": {
       "tier": "2차대학",
@@ -1247,10 +1253,11 @@
       "stages": [
         "서류",
         "필기",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "전공 5과목 기입 서류 후 전공 필기·면접 진행"
+      "stage_note": "블라인드 서류(적부·자격확인, 공인영어 제출) → 전공 필기(방사선기술학 50문항) → 실무면접·인성 → 최종면접"
     },
     "인하대학교병원": {
       "tier": "상급종합",
@@ -1410,10 +1417,12 @@
       },
       "stages": [
         "서류",
-        "면접"
+        "필기",
+        "1차 면접",
+        "최종 면접"
       ],
-      "has_next_exam": false,
-      "stage_note": "필기·AI검사 없이 서류 후 면접 진행"
+      "has_next_exam": true,
+      "stage_note": "서류 → 전공 필기·인적성검사 → 실무·경영진 면접"
     },
     "가톨릭대학교 여의도성모병원": {
       "tier": "2차대학",
@@ -1544,7 +1553,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 필기시험 및 면접 진행 (공고별 확인)"
+      "stage_note": "블라인드 서류 적부 → 전공 필기(공고별 NCS 포함) → 면접"
     },
     "전북대학교병원": {
       "tier": "상급종합",
@@ -1577,7 +1586,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "자격·어학 기준 확인 후 전공 필기·면접 진행"
+      "stage_note": "면허·어학(토익 600+ 기준) 서류 적부 통과 → 전공 필기(방사선 이론) → 면접"
     },
     "인제대학교 일산백병원": {
       "tier": "2차대학",
@@ -1620,7 +1629,7 @@
       "regime": "pass_fail_screen",
       "data_grade": "티어추정",
       "sample_n": 0,
-      "official_toeic_cut": 700,
+      "official_toeic_cut": 600,
       "pass_rate_prior": 0.76,
       "mu_gpa_0": 3.82,
       "mu_toeic_0": 725.0,
@@ -1640,10 +1649,11 @@
       "stages": [
         "서류",
         "필기",
+        "AI·인성",
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "자격·어학 기준 확인 후 전공 필기·면접 진행"
+      "stage_note": "면허·어학(토익 600+ 기준 다수) 서류 적부 통과 → 전공 필기 → AI역량검사 → 면접"
     },
     "인천세종병원": {
       "tier": "일반종합",
@@ -1781,7 +1791,7 @@
       "region": "경기",
       "beds": 1245,
       "stratum": "metro_tertiary",
-      "regime": "competitive",
+      "regime": "pass_fail_screen",
       "data_grade": "표본보정",
       "sample_n": 2,
       "official_toeic_cut": 750,
@@ -1804,10 +1814,12 @@
       "stages": [
         "서류",
         "AI·인성",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 적부 후 AI역량검사·면접 진행 (직종별 필기 상이)"
+      "stage_note": "토익 750+(또는 토스 IM3+/NEW TEPS 285+) 충족 시 서류 적부 통과 → AI역량검사·직무역량 → 실무·최종면접",
+      "toeic_alt_speak": "IM3"
     },
     "가톨릭대학교 성빈센트병원": {
       "tier": "상급종합",
@@ -1870,10 +1882,11 @@
       "stages": [
         "서류",
         "AI·인성",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 연계 AI역량검사 후 면접 진행"
+      "stage_note": "서류·AI역량검사 → 1차 실무면접 → 2차 면접"
     },
     "중앙보훈병원": {
       "tier": "공공·의료원",
@@ -1935,10 +1948,12 @@
       },
       "stages": [
         "서류",
-        "면접"
+        "필기",
+        "1차 면접",
+        "최종 면접"
       ],
-      "has_next_exam": false,
-      "stage_note": "필기·AI검사 없이 서류 후 면접 진행"
+      "has_next_exam": true,
+      "stage_note": "서류 → 전공 필기·인적성검사 → 실무·경영진 면접"
     },
     "가톨릭대학교 서울성모병원": {
       "tier": "상급종합",
@@ -1971,7 +1986,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 인적성 또는 AI역량검사·면접 진행"
+      "stage_note": "서류 → 온라인 인성검사·AI 직무역량검사 → 최종 대면면접"
     },
     "중앙대학교병원": {
       "tier": "상급종합",
@@ -2168,7 +2183,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "필기·국시·어학 합산 후 면접 진행"
+      "stage_note": "블라인드 서류 적부 → 전공 필기(국시 범위)·NCS → 면접 (정규 공채 기준, 계약직은 필기 생략 가능)"
     },
     "경상국립대학교병원": {
       "tier": "상급종합",
@@ -2201,7 +2216,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "자격·어학 기준 확인 후 전공 필기·면접 진행"
+      "stage_note": "면허·어학(토익 500+ 기준) 서류 적부 통과 → 전공 필기 → 면접"
     },
     "순천향대학교 구미병원": {
       "tier": "2차대학",
@@ -3368,10 +3383,11 @@
       "stages": [
         "서류",
         "AI·인성",
-        "면접"
+        "1차 면접",
+        "최종 면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 연계 AI역량검사 후 면접 진행"
+      "stage_note": "서류·AI역량검사 → 1차 실무면접 → 2차 면접"
     },
     "경희대학교병원": {
       "tier": "상급종합",
@@ -3545,7 +3561,7 @@
       "regime": "pass_fail_screen",
       "data_grade": "티어추정",
       "sample_n": 0,
-      "official_toeic_cut": 700,
+      "official_toeic_cut": 0,
       "pass_rate_prior": 0.76,
       "mu_gpa_0": 3.82,
       "mu_toeic_0": 725.0,
@@ -3568,7 +3584,7 @@
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "어학 기준 충족 후 전공 필기·면접 진행"
+      "stage_note": "서류 적부(면허·블라인드 확인) → 1차 필기(영어·방사선전공) → 인성·2차 면접"
     },
     "조선대학교병원": {
       "tier": "상급종합",
@@ -3610,7 +3626,7 @@
       "regime": "pass_fail_screen",
       "data_grade": "티어추정",
       "sample_n": 0,
-      "official_toeic_cut": 0,
+      "official_toeic_cut": 600,
       "pass_rate_prior": 0.78,
       "mu_gpa_0": 3.78,
       "mu_toeic_0": 710.0,
@@ -3630,10 +3646,11 @@
       "stages": [
         "서류",
         "필기",
+        "AI·인성",
         "면접"
       ],
       "has_next_exam": true,
-      "stage_note": "서류 후 필기시험 및 면접 진행 (공고별 확인)"
+      "stage_note": "면허·어학(토익 600+ 기준 다수) 서류 적부 통과 → 전공 필기 → AI역량검사 → 면접"
     },
     "가톨릭대학교 대전성모병원": {
       "tier": "2차대학",
@@ -3929,7 +3946,7 @@
       "region": "제주",
       "beds": 655,
       "stratum": "regional_secondary",
-      "regime": "competitive",
+      "regime": "pass_fail_screen",
       "data_grade": "티어추정",
       "sample_n": 0,
       "official_toeic_cut": 0,
@@ -3951,10 +3968,11 @@
       },
       "stages": [
         "서류",
+        "필기",
         "면접"
       ],
-      "has_next_exam": false,
-      "stage_note": "서류 후 면접 진행 (공고별 확인)"
+      "has_next_exam": true,
+      "stage_note": "블라인드 서류 적부 → 전공 필기(단기 계약직은 생략) → 면접"
     },
     "경상북도 안동의료원": {
       "tier": "공공·의료원",
@@ -4285,6 +4303,39 @@
       ],
       "has_next_exam": true,
       "stage_note": "서류 후 필기시험 및 면접 진행 (공고별 확인)"
+    },
+    "빛고을전남대학교병원": {
+      "tier": "2차대학",
+      "region": "광주",
+      "beds": 216,
+      "stratum": "regional_tertiary",
+      "regime": "pass_fail_screen",
+      "data_grade": "티어추정",
+      "sample_n": 0,
+      "official_toeic_cut": 0,
+      "pass_rate_prior": 0.76,
+      "mu_gpa_0": 3.82,
+      "mu_toeic_0": 725.0,
+      "cutoff": -1.7286,
+      "contract_offset": -0.55,
+      "w_gpa": 0.7234,
+      "w_toeic": 0.4822,
+      "sigma_noise": 0.75,
+      "exp_weight": 0.45,
+      "degree3_penalty": 0.0,
+      "kuksi_weight": 0.0,
+      "ri_weights": {
+        "영상": 0.1,
+        "방종": 0.22,
+        "핵의학": 0.55
+      },
+      "stages": [
+        "서류",
+        "필기",
+        "면접"
+      ],
+      "has_next_exam": true,
+      "stage_note": "서류 적부(면허·블라인드 확인) → 1차 필기(영어·방사선전공) → 인성·2차 면접"
     }
   }
 }
