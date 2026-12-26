@@ -2169,10 +2169,8 @@
       },
       "desc": "경남 창원시의 대학병원(682병상). CT 4대 · MRI 2대 · 방사선치료기 1대 · 핵의학 장비 4대 · 혈관조영 6대. 방사선치료: 배리안 TrueBeam STx.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "강릉아산병원": {
@@ -3244,10 +3242,8 @@
       },
       "desc": "충북 청주시의 상급종합병원(847병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 4대 · 방사선치료기 3대 · 핵의학 장비 2대 · 혈관조영 7대. 방사선치료: 엘렉타 Leksell Gamma Knife Icon, 지멘스 Oncor Expression, 엘렉타 Versa HD. 최근: 2026년 개원 35주년 AX(인공지능 전환) 로드맵 발표 및 보건복지부 AI 진료시스템 지원사업(11억 원) 수주로 패혈증 예측·영상판독·음성 EMR 도입.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "한림대학교성심병원": {
@@ -3920,10 +3916,8 @@
       },
       "desc": "경기 고양시의 공공병원(831병상). CT 5대 · MRI 3대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 6대. 방사선치료: 배리안 CLINAC iX, 배리안 TrueBeam. 최근: 2026년 공공보건의료계획 시행결과 4년 연속 최우수 기관 및 간호·간병통합서비스 성과평가 S등급(전국 3위) 선정.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "grade",
+        "note": "공공기관 블라인드 채용. 학교명은 비공개하되 주요 전공 이수과목 성적을 직접 입력해 환산 반영 (자소서·면접 비중 높음)"
       }
     },
     "울산대학교병원": {
@@ -4560,10 +4554,8 @@
       },
       "desc": "광주 동구의 상급종합병원(1,045병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 3대 · 핵의학 장비 4대 · 혈관조영 10대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 새병원 신축 방식을 '단일 통합동' 일괄 건립으로 재편(준공 2031년으로 5년 단축, 국고지원율 46.4% 상향·총사업비 9,629억 원).",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "대구가톨릭대학교병원": {
@@ -4931,10 +4923,8 @@
       },
       "desc": "대구 북구의 상급종합병원(959병상). 지역 거점 국립대병원 계열. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 8대 · 혈관조영 8대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam, 배리안 Halcyon. 최근: 2026년 2029년 완공 목표 양성자치료센터 건립 추진 및 하버드 의대 공동 혈액 기반 암 진단 자동화 기술 개발(Nature Biomedical Engineering 표지 논문).",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "순천향대학교 천안병원": {
@@ -5286,10 +5276,8 @@
       },
       "desc": "경남 양산시의 상급종합병원(1,127병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 6대 · 혈관조영 9대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Infinity, 엘렉타 Leksell Gamma Knife Esprit. 최근: 2026년 부산대와 공동으로 국내 최초 피지컬 AI 기반 '휴머노이드 의료로봇 센터' 개소 및 뉴스위크 세계 최고 병원 부울경 2년 연속 1위.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "삼성서울병원": {
@@ -8025,10 +8013,8 @@
       },
       "desc": "강원 춘천시의 대학병원(756병상). CT 5대 · MRI 3대 · 방사선치료기 1대 · 핵의학 장비 2대 · 혈관조영 4대. 방사선치료: 배리안 CLINAC iX.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "전북대학교병원": {
@@ -8218,10 +8204,8 @@
       },
       "desc": "전북 전주시의 상급종합병원(1,050병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 7대. 방사선치료: 배리안 CLINAC iX, 엘렉타 Leksell Gamma Knife Esprit, 배리안 TrueBeam STx. 최근: 2026년 보건복지부 권역책임의료기관 AI 기반 진료시스템 지원사업 선정 및 현대자동차와 '피지컬 AI' 의료로봇 공동연구·실증 협약 체결.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "인제대학교 일산백병원": {
@@ -8559,10 +8543,8 @@
       },
       "desc": "대전 중구의 상급종합병원(1,186병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 5대 · 방사선치료기 5대 · 핵의학 장비 5대 · 혈관조영 5대. 방사선치료: 배리안 Halcyon, 엘렉타 Leksell Gamma Knife Perfexion, 지멘스 ONCOR Impression Plus. 최근: 2026년 보건복지부 한국형 ARPA-H '헬스케어 Agentic AI' 공동연구기관 선정 및 국내 최초 병원 실외 자율주행 배송 로봇 실증 착수.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "인천세종병원": {
@@ -8819,10 +8801,8 @@
       },
       "desc": "서울 노원구의 공공병원(483병상). CT 5대 · MRI 2대 · 방사선치료기 6대 · 핵의학 장비 9대 · 혈관조영 2대. 방사선치료: 배리안 CLINAC iX, 아큐레이 CyberKnife, 엘렉타 Infinity.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "과학기술정보통신부 산하 공공기관 엄격 블라인드 채용. 학교·학점 기재 금지 및 미반영, 자소서·직무적합성·면접 중심"
       }
     },
     "인제대학교 해운대백병원": {
@@ -9364,10 +9344,8 @@
       },
       "desc": "경기 성남시의 상급종합병원(1,245병상). 서울대학교병원 계열. CT 13대 · MRI 11대 · 방사선치료기 4대 · 핵의학 장비 5대 · 혈관조영 14대. 방사선치료: 배리안 VitalBeam, 엘렉타 Leksell Gamma Knife Perfexion, 배리안 TrueBeam STx. 최근: 2026년 헬스케어혁신파크(HIP) 개원 10주년 맞아 글로벌 바이오헬스 혁신클러스터 새 비전 선포 및 연구중심병원 1기 인증 기반 R&D 확대.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "grade",
+        "note": "서울대병원 계열 NCS 블라인드 채용. 학교명은 비공개하되 지원서 학교교육사항에 주요 전공 교과목·취득학점 입력 (서류는 자격·적부 중심)"
       }
     },
     "가톨릭대학교 성빈센트병원": {
@@ -9830,10 +9808,8 @@
       },
       "desc": "서울 강동구의 공공병원(1,381병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 4대 · MRI 4대 · 방사선치료기 1대 · 핵의학 장비 5대 · 혈관조영 4대. 방사선치료: 배리안 TrueBeam. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "한국보훈복지의료공단 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(전공 필기·면접 비중 높음)"
       }
     },
     "고려대학교 구로병원": {
@@ -10902,10 +10878,8 @@
       },
       "desc": "경기 고양시의 공공병원(599병상). 암 진료·연구를 맡는 국가 전문기관. CT 9대 · MRI 5대 · 방사선치료기 6대 · 핵의학 장비 7대 · 혈관조영 4대. 방사선치료: Proteus 235, 아큐레이 Radixact, 아큐레이 TomoTherapy HI-ART. 최근: 2026년 자체 개발 지방산 산화 표적 항암제 췌장암 다기관 임상 2상 진입 및 국내 의료기관 최초 AI 국제표준 인증 획득.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "gpa",
+        "note": "공공기관 NCS 블라인드 채용. 출신 학교명은 비공개하되 순수 성적 지표(환산학점·백분위)와 어학을 서류 정량평가에 반영"
       }
     },
     "한양대학교구리병원": {
@@ -11208,10 +11182,8 @@
       },
       "desc": "대구 중구의 상급종합병원(867병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 3대 · 핵의학 장비 5대 · 혈관조영 8대. 방사선치료: 배리안 VitalBeam, 엘렉타 Leksell Gamma Knife Perfexion. 최근: 2026년 491억 원 규모 과기정통부 'AIx바이오 혁신연구거점 조성' 데이터 주관기관 선정 및 한국형 ARPA-H 스마트 응급이송 시스템(MAISTER) 시연.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "경상국립대학교병원": {
@@ -11379,10 +11351,8 @@
       },
       "desc": "경남 진주시의 상급종합병원(836병상). 지역 거점 국립대병원 계열. CT 5대 · MRI 3대 · 방사선치료기 4대 · 핵의학 장비 4대 · 혈관조영 7대. 방사선치료: 엘렉타 Versa HD, 배리안 CLINAC iX, 아큐레이 CyberKnife. 최근: 2026년 보건복지부 '권역책임의료기관 AI 기반 진료시스템 지원사업' 선정으로 뇌졸중·심혈관·치매 중증응급 AI 보조 시스템 도입.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "순천향대학교 구미병원": {
@@ -11965,10 +11935,8 @@
       },
       "desc": "부산 기장군의 공공병원(254병상). CT 3대 · MRI 3대 · 방사선치료기 3대 · 핵의학 장비 3대 · 혈관조영 2대. 방사선치료: 엘렉타 Infinity, 엘렉타 Versa HD.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "과학기술정보통신부 산하 공공기관 엄격 블라인드 채용. 학교·학점 기재 금지 및 미반영, 자소서·직무적합성·면접 중심"
       }
     },
     "단국대학교병원": {
@@ -12368,10 +12336,8 @@
       },
       "desc": "서울 중랑구의 공공병원(655병상). 지역 공공의료를 맡는 병원. CT 4대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 5대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "서울특별시 산하 공공병원 NCS 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(필기·면접 비중 높음)"
       }
     },
     "성남시의료원": {
@@ -12470,10 +12436,8 @@
       },
       "desc": "경기 성남시의 공공병원(299병상). 지역 공공의료를 맡는 병원. CT 3대 · MRI 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "인천광역시의료원": {
@@ -12582,10 +12546,8 @@
       },
       "desc": "인천 동구의 공공병원(317병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "강원특별자치도 원주의료원": {
@@ -12675,10 +12637,8 @@
       },
       "desc": "강원 원주시의 공공병원(279병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "대구의료원": {
@@ -12781,10 +12741,8 @@
       },
       "desc": "대구 서구의 공공병원(433병상). 지역 공공의료를 맡는 병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "서울특별시 서남병원": {
@@ -12867,7 +12825,11 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JagCdEf/qUAKI0qnaUcix1PnLzAD+teNapayaKwAZiFOfzfahni7dUyRQfYxGGWQS67NDYf2lnG4iRnqWR7x8la3yje2ka3FCkfIQKFtPubNCzbItHJAj398B4nFw1Rp+lnRoo+dZlimTmESH3M2m/gkTLsUkG3xO3kS2bGe1nSMqAV3eaHWSD6BbN6AA"
       },
-      "desc": "서울 양천구의 공공병원(297병상). CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "서울 양천구의 공공병원(297병상). CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "nograde",
+        "note": "서울특별시 산하 공공병원 NCS 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(필기·면접 비중 높음)"
+      }
     },
     "국립소방병원": {
       "tier": "공공·의료원",
@@ -12899,7 +12861,11 @@
         "license": "병원 공식 홈페이지",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAACQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JZQAAS/B2OTVc4VcAAPtyI+/2/eHHnYoBe9axuuuCXzb0Z71NzGDFRL8xtrG+Bm9sdVjLNlbrm7HYU7QP9qF7+NX5O241u0XZNMULOJftPe/zNfS30lyjYJakh98s9PzinJTpq6IOUFKZpgV6AAAA"
       },
-      "desc": "충북 음성군의 공공병원(302병상). 중환자실을 운영한다. CT 1대."
+      "desc": "충북 음성군의 공공병원(302병상). 중환자실을 운영한다. CT 1대.",
+      "blind": {
+        "type": "nograde",
+        "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
+      }
     },
     "경찰병원": {
       "tier": "공공·의료원",
@@ -13006,7 +12972,11 @@
         "license": "원출처 미확인",
         "thumb": "UklGRpAAAABXRUJQVlA4IIQAAACQAwCdASoYAAwAPu1iqU2ppaQiMAgBMB2JQAAKS6VfZYEER79AAP5YC7JqQsyBmi9OEr9YEEOiuokfYnTLw9jgjIvAzLx+5v98gfYAnWvWoXBAY/gH9bMAqsM6b0Wlpmev4JykkVE+X6e1vdKOLpWH03FBIk1ko+12vhstEbwwgfJrAAA="
       },
-      "desc": "서울 송파구의 공공병원(440병상). CT 2대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "서울 송파구의 공공병원(440병상). CT 2대 · MRI 3대 · 핵의학 장비 3대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "nograde",
+        "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
+      }
     },
     "대전보훈병원": {
       "tier": "공공·의료원",
@@ -13102,10 +13072,8 @@
       },
       "desc": "대전 대덕구의 공공병원(380병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "한국보훈복지의료공단 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(전공 필기·면접 비중 높음)"
       }
     },
     "인천보훈병원": {
@@ -13185,10 +13153,8 @@
       },
       "desc": "인천 미추홀구의 공공병원(137병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "한국보훈복지의료공단 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(전공 필기·면접 비중 높음)"
       }
     },
     "부산보훈병원": {
@@ -13303,10 +13269,8 @@
       },
       "desc": "부산 사상구의 공공병원(475병상). 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "한국보훈복지의료공단 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(전공 필기·면접 비중 높음)"
       }
     },
     "근로복지공단 산재병원": {
@@ -13441,10 +13405,8 @@
       },
       "desc": "충북 청주시의 공공병원(583병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "지방의료원(공통)": {
@@ -13460,10 +13422,8 @@
       },
       "desc": "전국 지방의료원 공통 안내. 지역 공공의료를 맡는 병원들로, 의료원마다 따로 채용하므로 각 의료원 공고를 확인해야 한다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "창원한마음병원": {
@@ -15409,6 +15369,10 @@
         "upcoming": [
           "치의학융복합센터 건립 추진 (약 290억 원, 사업 지연 중)"
         ]
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
       }
     },
     "연세대학교 원주세브란스기독병원": {
@@ -15745,10 +15709,8 @@
       },
       "desc": "전남 화순군의 대학병원(655병상). 지역 거점 국립대병원 계열. CT 7대 · MRI 5대 · 방사선치료기 8대 · 핵의학 장비 4대 · 혈관조영 2대. 방사선치료: 배리안 Clinac 21Ex, 지멘스 ARTISTE MV, 배리안 CLINAC iX. 최근: 2026년 미국 뉴스위크 7년 연속 세계 최고 암 전문병원 선정 및 sLLM·VLM 기반 전원 암환자 진료서류 자동 요약 AI 적용.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "조선대학교병원": {
@@ -16034,10 +15996,8 @@
       },
       "desc": "세종시의 대학병원(500병상). CT 3대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 3대 · 혈관조영 3대. 방사선치료: MRIdian System, 엘렉타 Versa HD.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "가톨릭대학교 대전성모병원": {
@@ -17224,10 +17184,8 @@
       },
       "desc": "제주 제주시의 상급종합병원(655병상). CT 4대 · MRI 2대 · 방사선치료기 2대 · 핵의학 장비 2대 · 혈관조영 5대. 방사선치료: 배리안 CLINAC iX, 배리안 VitalBeam.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
       }
     },
     "경상북도 안동의료원": {
@@ -17328,10 +17286,8 @@
       },
       "desc": "경북 안동시의 공공병원(246병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경상북도 김천의료원": {
@@ -17436,10 +17392,8 @@
       },
       "desc": "경북 김천시의 공공병원(296병상). 지역 공공의료를 맡는 병원. CT 2대 · MRI 2대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경기도의료원 수원병원": {
@@ -17528,10 +17482,8 @@
       },
       "desc": "경기 수원시의 공공병원(156병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경기도의료원 의정부병원": {
@@ -17617,10 +17569,8 @@
       },
       "desc": "경기 의정부시의 공공병원(203병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경기도의료원 파주병원": {
@@ -17707,10 +17657,8 @@
       },
       "desc": "경기 파주시의 공공병원(200병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경기도의료원 이천병원": {
@@ -17807,10 +17755,8 @@
       },
       "desc": "경기 이천시의 공공병원(206병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대 · 혈관조영 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경기도의료원 안성병원": {
@@ -17899,10 +17845,8 @@
       },
       "desc": "경기 안성시의 공공병원(201병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경기도의료원 포천병원": {
@@ -17984,10 +17928,8 @@
       },
       "desc": "경기 포천시의 공공병원(150병상). 경기도의료원 산하 지역 공공병원. CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "서울특별시 동부병원": {
@@ -18061,7 +18003,11 @@
         "license": "원출처 미확인",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoYABEAPu1sq1EppaOiqAqpMB2JZQDNwAYlKZZjuPoCpkuhsGYVLc8MAAD+3uiKyVGPOd0C0i2SDn2+7lts/XzzMw2uMtUqwU6RrlMZRRJpZRriMTA5Pniz2n6ZQfFH7moMfvrHa3dwe8/i1K4WycKE/Jf9xkGUQHbkl43lDgVXxAAA"
       },
-      "desc": "서울 동대문구의 공공병원(201병상). CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다."
+      "desc": "서울 동대문구의 공공병원(201병상). CT 1대 · MRI 1대. 방사선치료기는 확인되지 않아 영상의학 중심이다.",
+      "blind": {
+        "type": "nograde",
+        "note": "서울특별시 산하 공공병원 NCS 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(필기·면접 비중 높음)"
+      }
     },
     "서울특별시 북부병원": {
       "tier": "공공·의료원",
@@ -18113,7 +18059,11 @@
         "license": "보도사진",
         "thumb": "UklGRsAAAABXRUJQVlA4ILQAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoAlvhf26jMdrvlMgAD+w7q6jOzzi6Jw+DSxmuQlgxnyKeZc3gMRx76b0aLmegpg8N/sPKJ/rDAR+BWItGs0MJN2m1f1s3T8VBfdq1QaA8olEgRNA8bOIDo0bsjaa/enfhmrOu0DFCtsDn4G+feYV1jENf9pS98mjW98QGmgxDaHpceWl8byZn4S5Jm4Lzdz15F3dxGIuAA="
       },
-      "desc": "서울 중랑구의 공공병원(200병상). 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대."
+      "desc": "서울 중랑구의 공공병원(200병상). 호스피스 병동 · 간호·간병통합 병동을 운영한다. CT 1대.",
+      "blind": {
+        "type": "nograde",
+        "note": "서울특별시 산하 공공병원 NCS 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(필기·면접 비중 높음)"
+      }
     },
     "동국대학교 경주병원": {
       "tier": "2차대학",
@@ -18564,10 +18514,8 @@
       "desc": "광주 광산구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 2대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
       "beds": 542,
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "한국보훈복지의료공단 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(전공 필기·면접 비중 높음)"
       }
     },
     "대구보훈병원": {
@@ -18682,10 +18630,8 @@
       "desc": "대구 달서구의 공공병원. 국가유공자 진료를 중심으로 하는 한국보훈복지의료공단 병원. CT 1대 · MRI 3대 · 핵의학 장비 2대 · 혈관조영 2대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 AI 기반 스마트병원 전환 및 공간 혁신을 골자로 한 'Value-UP 2030 미래 비전' 선포 및 지역주민 대상 일반진료 확대 추진.",
       "beds": 447,
       "blind": {
-        "type": "unknown",
-        "note": "블라인드 채용. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "",
-        "url": ""
+        "type": "nograde",
+        "note": "한국보훈복지의료공단 블라인드 채용. 서류는 자격요건 적부 중심, 학점 미반영(전공 필기·면접 비중 높음)"
       }
     },
     "부산의료원": {
@@ -18789,10 +18735,8 @@
       "desc": "부산 연제구의 공공병원. 지역 공공의료를 맡는 병원. CT 2대 · MRI 1대 · 혈관조영 3대. 방사선치료기는 확인되지 않아 영상의학 중심이다. 최근: 2026년 개원 150주년, AI 기반 공공의료 비전 'NEXT 150' 선포.",
       "beds": 539,
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "대구파티마병원": {
@@ -19897,6 +19841,10 @@
         "credit": "쿠키뉴스",
         "license": "보도사진",
         "thumb": "UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdL1yViywO8qYtRdh5wtkInlQA/KYb/l0LP+sO6ng8YuhkOuiW9FIIH4NbfaZlyH5vcalx3YLM1NM3CUvCNRD4hhkryhV7g2rXw2GIvhHnoQdlpPprK5qUO78AstZR23du0sjdt+ummsuI7zxAEzPwgwhC66Z3CVjlQAA="
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
       }
     },
     "문경제일병원": {
@@ -20696,10 +20644,8 @@
         "thumb": "UklGRsAAAABXRUJQVlA4ILQAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdIExqQPc4goKBEKYyPzWI32AA/Ek3HL39i6WHwwgcdX8vLeVcNyuZVYviYHzmmPh07qXQNNISBPxvcH6X5kwMIweDt9iDLgkew3PHPN55+PRVzqVSKs8iqxP4vbZfN7mK7507g9n0x1UpJNk+8Ob8HdJ8mT1oV6RvWe2+26r3Zh9XwBDEkhTLmuDPeicKqAM7NHnwFLLOAAA="
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "계명대학교 대구동산병원": {
@@ -21063,7 +21009,11 @@
         "license": "보도사진",
         "thumb": "UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdL11s/wDoFjXq2A8NJNQAAPbjw+6/Ya4lOSCfskRsbVfeVnw2eXtcgaREqxU160JWTzr/RauqVIwoV1dt/WtFj6NZSV601j4WBhmSLgXLukEHJruLpk0/ZUBxaiajAAAA"
       },
-      "beds": 178
+      "beds": 178,
+      "blind": {
+        "type": "nograde",
+        "note": "국립대병원 NCS 블라인드 채용. 서류는 면허·어학 등 자격요건 적부 중심이며 학점은 미반영(필기·면접 중심)"
+      }
     },
     "근로복지공단 인천병원": {
       "tier": "공공·의료원",
@@ -21820,6 +21770,10 @@
         "credit": "뉴시스",
         "license": "보도사진",
         "thumb": "UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JaACdACKUBwv5vgZhlIAA/ibvz8P1hh45EI1uVfNdVSMISqCpMxNXlNt20zLyttI0CashoaJRg5WfnZgYywnhdJTb4GBeFTH4NfwFczxgPvM8TRqToEE57S6UFYHrVJh0YfwAAAA="
+      },
+      "blind": {
+        "type": "gpa",
+        "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
       }
     },
     "상주적십자병원": {
@@ -21886,6 +21840,10 @@
         "credit": "시대신문",
         "license": "보도사진",
         "thumb": "UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZQDHBf/i19Wr5HCvufNccnzUAP7x38BpvVXkY4MVv22HVf28fA8xVrexRBomZzuLSzZeurXfbvw/x1EcZf054pWUe9tOQR25xN3xumOUUXETYj+ALFeyjZzP80va7uoqG5F4/7WRUpZ64SDtmXzC3PIHJiVR9f7+Qce0RsOf/t/tKzgAAA=="
+      },
+      "blind": {
+        "type": "gpa",
+        "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
       }
     },
     "서울적십자병원": {
@@ -21962,6 +21920,10 @@
         "credit": "머니투데이",
         "license": "보도사진",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JQBOgA6eH53723zGt9T8wAP658qM2sZdDEs8HDdsURP1HD0ufF0tVScNwJdIgZP0N8kfY1ptWlOgu5burMMllbp76ZMvYVYWdvRIMQw4WgdIW6uTt0GoYGMRLyfgtq28B6DP6Df+CAAAA"
+      },
+      "blind": {
+        "type": "gpa",
+        "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
       }
     },
     "영주적십자병원": {
@@ -22024,6 +21986,10 @@
         "credit": "한국일보",
         "license": "보도사진",
         "thumb": "UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZwAAW5v+i/NA1csQAAD+4AsPCSdFfvK4FEG8Ojl7j4eM/niLcbrpPvIAA7mnTnXh3anYMw/5LKYt+oY4/Ku/SXGZG5rZrea4504v6t0CvA+xG/wl1kEI+4Xkc0GcIcAAAA=="
+      },
+      "blind": {
+        "type": "gpa",
+        "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
       }
     },
     "인천적십자병원": {
@@ -22088,6 +22054,10 @@
         "credit": "기호일보",
         "license": "보도사진",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAADQAwCdASoYAAsAPu1orU6ppiSiMAgBMB2JZgCdACFlj6e/QFW4XNAA/t/0XShzVVilEntkM4TqwKLRqE7KGglk5VFKTq0uJGjlxP9FrmVqgqaUvjSjx628nvZz5q48JbwHuiuiohtQ96F8wiaoqpaLpUMWdfg5wdF8YBCE4rrw4gAA"
+      },
+      "blind": {
+        "type": "gpa",
+        "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
       }
     },
     "통영적십자병원": {
@@ -22144,6 +22114,10 @@
         "credit": "부산일보",
         "license": "보도사진",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdACIJklv30bptK5Epv63wAP53B+RMuSutCVbGBdJO/C4+w46R/G7cDLo9I7wYV44RglkbISRrGELlSC8nW/zp7bnVpICQONN/AF6qz/T26oE2zfGIdHpGA4piFpPetzFTPTKnbAZj5CSP8vKFwaFQBe+RMEgBRgJZF2wAAA=="
+      },
+      "blind": {
+        "type": "gpa",
+        "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
       }
     },
     "국립재활원": {
@@ -22203,6 +22177,10 @@
           "소통을 위한 협력",
           "진화를 위한 혁신"
         ]
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
       }
     },
     "국립교통재활병원": {
@@ -22252,6 +22230,10 @@
         "credit": "뉴스1",
         "license": "보도사진",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZgCdAYxE7Lrdl/uvF66PxG4A+T1Hl/Xg9EcIF9WguAup+w63eh+era5bwP/OfQUcRqSewO1fY1GtECKp/FmUzQ1Sb5cAiCF39ofycQMddi4lx+MitAoYoxGe4mnw9A5vM3SSppcenmT9HXAAh0Z8BBNX+bEm+o6cwnCMyHAAAA=="
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
       }
     },
     "국립마산병원": {
@@ -22283,6 +22265,10 @@
         "credit": "뉴스1",
         "license": "보도사진",
         "thumb": "UklGRqgAAABXRUJQVlA4IJwAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdMoADfvUl4d4qTVtpKTAA9Fiq1sddPnUbJhzOTn+TBNXgpm28+QuPO8hgeQs1keI9bR5dmbrZ1LisDeI60ZtNYjZ1ZXSXg5vZ1tFz937sFRPbTh3Ni9o5S6dSMEIoF+Dnl8WXZ0WuXdMhDUsMRmAVEq6o1F6Y0SqV/3RStPEAAAA="
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
       }
     },
     "국립목포병원": {
@@ -22324,6 +22310,10 @@
           "ESG경영",
           "서비스 혁신"
         ]
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
       }
     },
     "목포시의료원": {
@@ -22397,10 +22387,8 @@
         ]
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "강원특별자치도 강릉의료원": {
@@ -22473,10 +22461,8 @@
         ]
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "강원특별자치도 삼척의료원": {
@@ -22540,10 +22526,8 @@
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwAAN5YZ/xxNVRjNMC6AAP6RLkLqz//W49HJlZqakVsANA4uxkHWExRalHG4+Es2EetYbS6MPmWI8XWNZcd/9Lw4GvwatNevweZW2nxOrG8PykgSvGRnZz3Uhbsnq6ghYARCo4h1AAAA"
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "강원특별자치도 속초의료원": {
@@ -22616,10 +22600,8 @@
         "values": []
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경상남도 마산의료원": {
@@ -22695,10 +22677,8 @@
         ]
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "경상북도 포항의료원": {
@@ -22781,10 +22761,8 @@
         ]
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "전라남도 강진의료원": {
@@ -22853,10 +22831,8 @@
         "values": []
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "전라남도 순천의료원": {
@@ -22933,10 +22909,8 @@
         "values": []
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "전북특별자치도 군산의료원": {
@@ -23025,10 +22999,8 @@
         "thumb": "UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoRwACnAptNy9zfDr1NOhAD93Koij0AVQTI2f45UOf9R6dDYoxXolpDFFOS7mLLsJT44C7IQkBaApWKvUkbkTBwcUVCGz2UoIScFFt2B7oHynlc0sSL7wAAA"
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "전북특별자치도 남원의료원": {
@@ -23119,10 +23091,8 @@
         ]
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "제주특별자치도 서귀포의료원": {
@@ -23206,10 +23176,8 @@
         "thumb": "UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQBOmXGBqV/gWzhCUMVKUf3g313h4vkUzk/xyAAD+VFD5oPAB02jfM/SDlCEdpN3dwo7aAWQsH4zPCycZ7F/KuEtS2DfBUn2ugnRRcHJUwASBijAXLRDHivDLU2qyNonMU+whil0d+JtuoLF/JXwMujgCcJXraSjtyWlsJsb0sYWG39aF/s4FmQ7Bg6BJcAA="
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "제주특별자치도 제주의료원": {
@@ -23265,10 +23233,8 @@
         ]
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "충청남도 공주의료원": {
@@ -23353,10 +23319,8 @@
         "values": []
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "충청남도 서산의료원": {
@@ -23432,10 +23396,8 @@
         "values": []
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "충청남도 천안의료원": {
@@ -23521,10 +23483,8 @@
         ]
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "충청남도 홍성의료원": {
@@ -23621,10 +23581,8 @@
         "values": []
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "충청북도 충주의료원": {
@@ -23713,10 +23671,8 @@
         "values": []
       },
       "blind": {
-        "type": "unknown",
-        "note": "지방 출자·출연기관(지방의료원)은 블라인드 채용 대상. 지원서에 학점을 적는지는 공고에서 확인 안 됨",
-        "src": "2017 행정자치부 지방공공기관 블라인드 채용 확대 (서울신문 보도)",
-        "url": "https://go.seoul.co.kr/news/newsView.php?id=20170713011022"
+        "type": "nograde",
+        "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
       }
     },
     "창원파티마병원": {
@@ -30673,7 +30629,11 @@
         "license": "보도사진",
         "thumb": "UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoYABEAPu1qrVCppaQiqAqpMB2JQBUegXThV0hkSiFKLj1BuOeoAP6S0R2XUN4HsiViOr6oSUy1AEM7JWMZJpcErgAZGmjvwA43eASrNETV1w0h4zGdAobrgi173HqNACCTFM/N7PPkzaeGpgswxi+e/5TOoyFuMWJvxzxOSvR9FGYdMhx4Spcy6b1QSNtDU366s1H+AAA="
       },
-      "beds": 40
+      "beds": 40,
+      "blind": {
+        "type": "nograde",
+        "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
+      }
     },
     "연세대학교치과대학병원": {
       "tier": "2차대학",
@@ -30869,6 +30829,10 @@
         "credit": "스포츠조선",
         "license": "보도사진",
         "thumb": "UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoYAA0APu1iqk2ppaQiMAgBMB2JaACdMoACCrBVMOLmM87AAMqR0NQuJixW5l39a2VPS0NVPvXpnKofv2CyCx3R2SYgjiK3KNUVvU8HlnAgw3C4gye3ZKRXpX4MIvGuem1aNPg7ya/im2GQHgas7KLs6LcV93Fh00lMXd9Xdd5x36OaIAA="
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
       }
     },
     "전북대학교치과병원": {
@@ -30890,6 +30854,10 @@
         "credit": "뉴스1",
         "license": "보도사진",
         "thumb": "UklGRnAAAABXRUJQVlA4IGQAAAAwBACdASoYAA0APu1orU2ppqSiMAgBMB2JZwAAW+zCsIVwPuVv66lobAAA/vN1CfLDbDWeVyObkTygpR/x20wSso6ZvRrpDxMiM7ewJBXugCJQABkmlIE2D132zq7Mk6R7QFAA"
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
       }
     },
     "부산대학교치과병원": {
@@ -30926,6 +30894,10 @@
           "사회공헌",
           "상호신뢰"
         ]
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
       }
     },
     "강원대학교치과병원": {
@@ -30968,6 +30940,10 @@
           "배려",
           "나눔"
         ]
+      },
+      "blind": {
+        "type": "nograde",
+        "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
       }
     }
   },
