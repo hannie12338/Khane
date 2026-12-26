@@ -3022,9 +3022,22 @@ function normOrgKey(s){
     .replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
 }
 
+// 채용공고의 표기가 병원 정보 이름과 다른 곳 (같은 병원으로 확인한 것만)
+const ORG_ALIAS = {
+  "(복)양친사회복지회 성남중앙병원": "성남중앙병원",
+  "/지샘병원": "지샘병원",
+  "검단 탑 종합병원": "검단탑병원",
+  "천주교부산교구메리놀병원": "메리놀병원",
+  "H+양지병원": "에이치플러스양지병원",
+  "부민서울병원": "서울 부민병원",
+  "정병원": "성남정병원"
+};
+
 function findHospitalIntel(orgName){
   const map = APP.intel?.hospitals || {};
   if (map[orgName]) return { name: orgName, data: map[orgName] };
+  const alias = ORG_ALIAS[orgName];
+  if (alias && map[alias]) return { name: alias, data: map[alias] };
   const target = normOrgKey(orgName);
   if (!target) return null;
   for (const [k, v] of Object.entries(map)){
