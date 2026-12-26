@@ -1248,7 +1248,9 @@
   .alt-spec-title{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .alt-spec-meta{font-size:12px;color:var(--muted)}
   .alt-spec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .alt-fit-pill{font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
+  .alt-fit-pill{font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);white-space:nowrap}
+  .alt-fit-pill.extra{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+  .alt-fit-pill.miss{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
   .alt-live-btn{
     border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);
     font:inherit;font-size:11px;font-weight:700;padding:1.5px 8px;border-radius:999px;cursor:pointer;
@@ -5016,29 +5018,56 @@ function renderAltTab(){
 
 
 
-  // 1.5. Spec-Matched Recommendation Banner + Compare Table
-  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { degree:"4년제", toeic:800, exp_tier:"무경력", exp_months:0, has_ri:false };
-  const userIsFresh = prof.exp_tier === "무경력" || Number(prof.exp_months || 0) < 6;
+  // 1.5. Spec-Matched Recommendation Banner + Compare Table (strict cutoff-based evaluation)
+  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, has_ri:false };
+  const userExpMonths = prof.exp_tier === "무경력" ? 0 : Math.max(0, Number(prof.exp_months || 0));
+  const userIsFresh = userExpMonths < 6;
   const userHasRi = !!prof.has_ri;
-  const trackFitStatus = t => {
-    if (userIsFresh && !t.fresh_ok) return "exp";
-    if (!userHasRi && t.ri_status === "required") return "ri";
-    return "fit";
+  const userToeic = Number(prof.toeic || 0);
+  const userGpa = Number(prof.gpa || 0);
+  const userIs3Yr = String(prof.degree || "").startsWith("3년");
+  const evalTrackFit = t => {
+    const r = t.fit_rule || {};
+    if (r.min_exp > 0 && userExpMonths < r.min_exp){
+      const yrs = r.min_exp >= 24 ? "2년+" : "1년+";
+      return { status: "miss", code: "exp", label: `경력 ${yrs} 필요` };
+    }
+    if (r.min_degree === "4년제" && userIs3Yr){
+      return { status: "miss", code: "deg", label: "4년제 학사 필요" };
+    }
+    if ((r.ri_req || t.ri_status === "required") && !userHasRi){
+      return { status: "miss", code: "ri", label: "RI 면허 필요" };
+    }
+    if (r.min_toeic > 0 && (!userToeic || userToeic < r.min_toeic)){
+      return { status: "miss", code: "toeic", label: `토익 ${r.min_toeic}+ 필요` };
+    }
+    if (r.min_gpa > 0 && userGpa > 0 && userGpa < r.min_gpa){
+      return { status: "miss", code: "gpa", label: `학점 ${r.min_gpa}+ 권장` };
+    }
+    if (r.extra_req){
+      return { status: "extra", code: "extra", label: r.extra_req };
+    }
+    if (r.exam_gate){
+      return { status: "fit", code: "exam", label: `지원 가능 · ${r.exam_gate}` };
+    }
+    return { status: "fit", code: "fit", label: "서류컷 충족" };
   };
-  const fitNowCnt = tracks.filter(t => trackFitStatus(t) === "fit").length;
-  const needRiCnt = tracks.filter(t => trackFitStatus(t) === "ri").length;
+  const fitNowCnt = tracks.filter(t => evalTrackFit(t).status === "fit").length;
+  const extraReqCnt = tracks.filter(t => evalTrackFit(t).status === "extra").length;
+  const needRiCnt = tracks.filter(t => evalTrackFit(t).code === "ri").length;
   const specBar = $("altSpecBar");
   if (specBar){
     specBar.innerHTML = `
       <div class="alt-spec-left">
         <div class="alt-spec-title">
-          <span>내 스펙 기준 바로 지원 가능 <b>${fitNowCnt}개</b> 분야</span>
-          ${needRiCnt ? `<span class="ri-pill opt">RI 취득 시 +${needRiCnt}개</span>` : ""}
+          <span>내 스펙 서류컷 충족 <b>${fitNowCnt}개</b></span>
+          ${extraReqCnt ? `<span class="ri-pill opt">별도 자격·스킬 ${extraReqCnt}개</span>` : ""}
+          ${needRiCnt ? `<span class="ri-pill req">RI 필요 ${needRiCnt}개</span>` : ""}
         </div>
-        <div class="alt-spec-meta">${esc(prof.degree || "4년제")} · 토익 ${prof.toeic ? esc(prof.toeic) : "미입력"} · ${userHasRi ? "RI 보유" : "RI 미보유"} · ${userIsFresh ? "신졸(무경력)" : `${esc(prof.exp_tier)} ${prof.exp_months||0}개월`}</div>
+        <div class="alt-spec-meta">${esc(prof.degree || "4년제")} · 학점 ${userGpa ? userGpa.toFixed(2) : "미입력"} · 토익 ${userToeic || "미입력"} · ${userHasRi ? "RI 보유" : "RI 미보유"} · ${userIsFresh ? "무경력" : `${esc(prof.exp_tier)} ${userExpMonths}개월`}</div>
       </div>
       <div class="alt-spec-acts">
-        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">내 스펙 적합만</button>
+        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">서류컷 충족만</button>
         <button type="button" class="btn sm" id="btnAltGoSim">스펙 수정 &#8594;</button>
       </div>`;
     $("btnAltFitOnly").addEventListener("click", () => { ALT_FIT_ONLY = !ALT_FIT_ONLY; renderAltTab(); });
@@ -5159,7 +5188,7 @@ function renderAltTab(){
 
   const shownTracks = tracks.filter(t => {
     if (ALT_CAT !== "all" && t.category !== ALT_CAT) return false;
-    if (ALT_FIT_ONLY && trackFitStatus(t) !== "fit") return false;
+    if (ALT_FIT_ONLY && evalTrackFit(t).status !== "fit") return false;
     if (riOnly && t.ri_status !== "none") return false;
     if (freshOnly && !t.fresh_ok) return false;
     if (q){
@@ -5176,7 +5205,8 @@ function renderAltTab(){
 
   const renderCard = t => {
     const insCnt = LOCAL_MODE ? (t.insider_notes || []).length : 0;
-    const fit = trackFitStatus(t) === "fit";
+    const fitInfo = evalTrackFit(t);
+    const fitCls = fitInfo.status === "fit" ? "" : fitInfo.status === "extra" ? " extra" : " miss";
     const live = trackLiveInfo(t);
     const inCmp = ALT_CMP_IDS.includes(t.id);
     const eligTxt = t.elig_short || (t.eligibility || [])[0] || "";
@@ -5187,9 +5217,8 @@ function renderAltTab(){
         <button type="button" class="alt-cmp-btn" data-alt-cmp="${esc(t.id)}" aria-pressed="${inCmp}">${inCmp ? "비교중" : "+ 비교"}</button>
       </div>
       <div class="acard-badges">
-        ${fit ? `<span class="alt-fit-pill">내 스펙 적합</span>` : ""}
+        <span class="alt-fit-pill${fitCls}">${esc(fitInfo.label)}</span>
         ${riPill(t)}
-        <span class="fresh-pill ${t.fresh_ok ? "" : "exp"}">${esc(t.fresh_label)}</span>
         ${live.count > 0 ? `<button type="button" class="alt-live-btn" data-alt-live="${esc(live.cat)}">공고 ${live.count}건 &#8599;</button>` : ""}
         ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}
       </div>
