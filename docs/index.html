@@ -749,7 +749,29 @@
   .fresh-pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);line-height:17px}
   .fresh-pill.exp{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
   .acard h3{margin:0;font-size:15.5px;font-weight:750;color:var(--ink);letter-spacing:-0.015em;line-height:1.32}
-  .acard-tag{margin:0;font-size:12.8px;color:var(--ink-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .acard-tag{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .acard-req{
+    display:flex;flex-direction:column;gap:5px;margin-top:2px;padding:9px 11px;
+    background:var(--surface-subtle);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:var(--r-sm);font-size:12px;line-height:1.45;
+  }
+  .acard-req-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px;align-items:baseline}
+  .acard-req .rk{font-size:11px;font-weight:750;color:var(--accent);white-space:nowrap}
+  .acard-req .rk.cut{color:var(--amber)}
+  .acard-req .rv{color:var(--ink);font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .alt-hero-req{
+    background:var(--surface-subtle);border:1px solid var(--accent-line);border-left:4px solid var(--accent);
+    border-radius:var(--r-md);padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .alt-hero-req-sec h5{margin:0 0 5px;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:-0.01em}
+  .alt-hero-req-sec.cut h5{color:var(--amber)}
+  .alt-hero-req-sec ul{margin:0;padding-left:17px;font-size:12.8px;color:var(--ink);line-height:1.55}
+  .alt-hero-req-sec li{margin-bottom:3px}
+  .alt-hero-req-sec p{margin:0;font-size:12.8px;color:var(--ink);line-height:1.58;font-weight:500}
+  .alt-cmp-tbl tr.cmp-hi th{color:var(--accent);background:var(--accent-soft)}
+  .alt-cmp-tbl tr.cmp-hi td{font-weight:600;color:var(--ink);background:var(--surface-subtle)}
+  .alt-cmp-tbl tr.cmp-hi-cut th{color:var(--amber);background:var(--amber-soft)}
+  .alt-cmp-tbl tr.cmp-hi-cut td{font-weight:600;color:var(--ink);background:var(--surface-subtle)}
   .alt-detail-sec{margin-bottom:15px}
   .alt-detail-sec h4{margin:0 0 7px;font-size:13px;font-weight:750;color:var(--ink);display:flex;align-items:center;gap:6px}
   .alt-detail-sec ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.6}
@@ -1722,17 +1744,19 @@
     <!-- SUB-PANE D: 해외 이민 (면허·영어·비자, 2026-12-25 확인) -->
     <div id="altAbroadSrc" hidden>
       <div class="guide-note" id="abroadNote">
-        <b>한눈에 보기 (국내 대학 졸업·신졸 기준)</b>
+        <b>한눈에 보기 (국내 대학 졸업·신졸 기준 · 6개국)</b>
         <ul style="margin:6px 0 0;padding-left:18px">
-          <li><b>호주</b>: 면허는 신졸도 도전할 수 있다. 기술이민용 경력평가는 졸업 후 임상 2년이 필요하다.</li>
-          <li><b>캐나다</b>: 면허 평가는 신졸도 가능하다. 영주권(Express Entry 보건 분야)은 경력 1년 이상이 필요하다.</li>
-          <li><b>미국</b>: 국내 학력만으로는 ARRT가 어렵다. 현지 방사선 학과를 다시 다녀야 한다.</li>
-          <li><b>싱가포르</b>: 인정 학과에 한국 대학이 없다. 채용 제안을 받고 자격시험(QE)을 봐야 한다.</li>
+          <li><b>호주</b>: 면허(AHPRA)는 신졸도 도전 가능. 기술이민 경력평가(ASMIRT)는 졸업 후 임상 2년 + IELTS 7.0 필요.</li>
+          <li><b>캐나다</b>: 면허 평가(CAMRT)는 신졸 가능. 영주권(Express Entry 보건)은 경력 1년+ 필요.</li>
+          <li><b>영국</b>: HCPC 해외 심사 통과 + IELTS 7.0(각 6.5+)로 NHS(Band 5) 취업·비자 스폰서 도전 가능.</li>
+          <li><b>중동 (UAE·사우디)</b>: 졸업 후 임상 2년+(사우디 1년+) + DataFlow 검증 + Prometric 시험(비과세 고연봉).</li>
+          <li><b>미국</b>: 국내 학력만으로는 ARRT 응시 불가. 현지 인정 방사선 학과를 다시 다녀야 함.</li>
+          <li><b>싱가포르</b>: 인정 학과에 한국 대학 없음. 현지 채용 제안 확보 후 자격시험(QE) 응시.</li>
         </ul>
-        <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">토익은 호주 면허 영어로 인정되지 않는다. 수수료·일정·비자는 자주 바뀌니 신청 전에 공식 사이트에서 다시 확인한다.</p>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">토익은 해외 면허 영어로 인정되지 않는다. 수수료·일정·비자는 자주 바뀌니 신청 전에 공식 사이트에서 다시 확인한다.</p>
       </div>
-      <div class="guide-card" data-country="au" data-logo="AHPRA" data-fresh="1">
-        <div class="guide-head"><span class="step-num">1</span><h3>호주: AHPRA 면허부터 취업까지</h3></div>
+      <div class="guide-card" data-country="au" data-logo="AHPRA" data-fresh="1" data-elig="방사선학 4년제(3년제도 심사 가능) + 국내 면허 (AHPRA 신졸 가능 / ASMIRT 이민은 경력 2년+)" data-cut="IELTS Academic 7.0(쓰기 6.5) · PTE 63 + 국가시험 A·B 각 65%+ (최대 3회) · ASMIRT 전영역 7.0">
+        <div class="guide-head"><span class="step-num">1</span><h3>호주: AHPRA 면허 · ASMIRT 기술이민</h3></div>
         <p><b>현실적인 순서: 국시 → 국내 경력 2년 + 영어 → 학력평가·시험 → 비자</b></p>
         <p style="font-size:12px;color:var(--muted)">졸업 전에 상세 강의계획서와 실습 기록을 받아둔다. 후기는 개인 경험(블로그 「방사선사 짜니의 호주 유학/이민 일지」 2023~2025년 글 등)이라 지금 공식 기준과 다를 수 있다.</p>
         <details class="au-sec" data-au="license"><summary>면허·시험</summary>
@@ -1768,20 +1792,32 @@
           <div class="au-exp"><p><b>후기</b></p><ul></ul></div>
         </details>
       </div>
-      <div class="guide-card" data-country="ca" data-logo="CAMRT" data-fresh="1">
+      <div class="guide-card" data-country="ca" data-logo="CAMRT" data-fresh="1" data-elig="방사선학 학위(WES 평가) + 과목별 강의계획서 (신졸 면허평가 가능 / 영주권은 경력 1년+)" data-cut="영어·불어 공인성적 + 서류 심사 통과 후 CAMRT 시험 (온타리오·앨버타·퀘벡은 주 규제기관 우선)">
         <div class="guide-head"><span class="step-num">2</span><h3>캐나다: CAMRT 자격 (일부 주는 주 규제기관)</h3></div>
         <p><b>신졸도 면허 평가는 가능하고, 영주권에는 경력이 필요하다</b></p>
         <ul><li>서류: WES 학력평가, 학위·성적증명서, 과목별 강의계획서, 영어 또는 불어 능력 증빙.</li><li>최근 졸업해 방사선사 경력이 없으면 임상역량 평가서와 재직증명은 면제된다.</li><li>수수료: 신청 C$150 + 심사 C$300. 통과하면 CAMRT 시험을 본다.</li><li>온타리오·앨버타·퀘벡은 CAMRT가 아니라 주 규제기관에 먼저 신청한다.</li><li>원하는 시험의 접수가 열리기 3개월 전까지 서류를 모두 내야 한다.</li><li>이민: Express Entry 보건 분야 대상 직종(NOC 32121)이다. 해당 직종 경력 1년 이상이 필요하다.</li></ul>
         <div class="portal-chips"><a class="portal-link" href="https://camrt.ca/certification-4/internationally-educated-medical-radiation-technologists-iemrts/" target="_blank" rel="noopener">CAMRT 해외 졸업자 &#8599;</a></div>
       </div>
-      <div class="guide-card" data-country="us" data-logo="ARRT" data-fresh="0">
-        <div class="guide-head"><span class="step-num">3</span><h3>미국: ARRT</h3></div>
+      <div class="guide-card" data-country="uk" data-logo="HCPC" data-fresh="1" data-elig="방사선학 학위 + 국내 방사선사 면허 · HCPC 국제 등록 심사 (임상 경력 보유 시 NHS 취업 유리)" data-cut="IELTS 7.0(전 영역 6.5+) 또는 OET 1400+(각 300+) · NHS Band 5 초봉 £32,073~£39,043(+수당)">
+        <div class="guide-head"><span class="step-num">3</span><h3>영국: HCPC 등록 · NHS 진단방사선사</h3></div>
+        <p><b>HCPC 국제 등록 + 영어(IELTS 7.0) 통과 후 NHS 비자 스폰서로 진출하는 경로</b></p>
+        <ul><li><b>면허 심사(HCPC)</b>: 영국 보건전문직위원회(HCPC) 국제 경로로 학력·커리큘럼·임상 이력을 개별 심사받는다.</li><li><b>영어 요건</b>: IELTS 7.0(듣기·읽기·쓰기·말하기 각 6.5 이상, 시험센터 응시분·2년 이내) 또는 OET(방사선) 총점 1400+(각 300+).</li><li><b>급여(NHS Band 5, 잉글랜드)</b>: 기본 연 £32,073~£39,043 + 런던 근무 시 내곽 약 +20%(외곽 +15%) + 야간·주말 교대수당 30~60% 별도.</li><li><b>취업·비자</b>: HCPC 등록 후 NHS Trust 공고에 지원해 Health and Care Worker 비자 스폰서를 받는다. CT·MRI 임상 경력이 있으면 채용 경쟁력이 크게 높아진다.</li></ul>
+        <div class="portal-chips"><a class="portal-link" href="https://www.hcpc-uk.org/registration/getting-on-the-register/international-applications/" target="_blank" rel="noopener">HCPC 국제 등록 &#8599;</a><a class="portal-link" href="https://www.jobs.nhs.uk/" target="_blank" rel="noopener">NHS Jobs &#8599;</a></div>
+      </div>
+      <div class="guide-card" data-country="me" data-logo="DHA" data-fresh="0" data-elig="방사선학 학사(또는 3년제 디플로마) + 국내 면허 + 졸업 후 임상 경력 2년+ (사우디 1년+)" data-cut="DataFlow(PSV) 진위 검증 + Prometric CBT 합격(DHA 55~60%+ / 사우디 SRTLE 530+) · CT/MRI 경력 우대">
+        <div class="guide-head"><span class="step-num">4</span><h3>중동 (UAE 두바이·아부다비 · 사우디): DHA · DOH · SCFHS</h3></div>
+        <p><b>임상 2년+ 경력과 DataFlow·Prometric 시험 통과로 비과세 고연봉 병원에 진출</b></p>
+        <ul><li><b>두바이(DHA · Sheryan) / 아부다비(DOH · TAMM)</b>: 방사선학 학사(또는 인정 3년제) + 졸업 후 일반방사선 임상 경력 최소 2년 필수.</li><li><b>사우디(SCFHS · Mumaris Plus)</b>: 방사선학 학사 + 수련/임상 경력 최소 1년+ 필수. SRTLE(Prometric, 200문항·4시간, 200~800 중 530점+ 합격).</li><li><b>공통 절차</b>: 포털 자격 확인(PQR) → DataFlow(PSV) 학력·면허·경력 진위 검증 → Eligibility 발급 → 글로벌 Prometric CBT 응시 → 현지 병원 오퍼(Job Offer) 후 최종 면허 활성화.</li><li><b>시험·취업 팁</b>: 방사선 방호(ALARA)·품질관리(QC)·단층 해부학 비중이 높다. CT·MRI·유방촬영 등 특수 모달리티 경력을 영문 경력증명서에 상세 기재해야 취업에 유리하다.</li></ul>
+        <div class="portal-chips"><a class="portal-link" href="https://services.dha.gov.ae/sheryan/wps/portal/home" target="_blank" rel="noopener">두바이 DHA Sheryan &#8599;</a><a class="portal-link" href="https://www.doh.gov.ae/" target="_blank" rel="noopener">아부다비 DOH &#8599;</a><a class="portal-link" href="https://www.scfhs.org.sa/en" target="_blank" rel="noopener">사우디 SCFHS &#8599;</a></div>
+      </div>
+      <div class="guide-card" data-country="us" data-logo="ARRT" data-fresh="0" data-elig="ARRT 인정 교육과정 수료 필수 (국내 학력만으로 응시 불가 · 현지 학과 재입학 필요)" data-cut="현지 인정 방사선 학과 졸업 + ARRT 시험 + 주 면허 + 취업비자/영주권 별도">
+        <div class="guide-head"><span class="step-num">5</span><h3>미국: ARRT</h3></div>
         <p><b>사실상 미국에서 방사선 학과를 다시 다니는 길이다</b></p>
         <ul><li>ARRT는 국내외 지원자에게 같은 학력 요건을 적용한다.</li><li>해외에서 교육받았고 학교가 ARRT 확인 교육과정 목록에 없으면 학력 요건을 채우지 못한다.</li><li>그래서 학력평가만으로는 부족하고, 인정되는 방사선 교육과정을 마쳐야 한다.</li><li>그다음에 주 면허와 취업비자·영주권을 따로 준비한다.</li></ul>
         <div class="portal-chips"><a class="portal-link" href="https://www.arrt.org/pages/contact/frequent-questions/international" target="_blank" rel="noopener">ARRT 국제 FAQ &#8599;</a></div>
       </div>
-      <div class="guide-card" data-country="sg" data-logo="AHPC" data-fresh="0">
-        <div class="guide-head"><span class="step-num">4</span><h3>싱가포르: AHPC 등록</h3></div>
+      <div class="guide-card" data-country="sg" data-logo="AHPC" data-fresh="0" data-elig="현지 병원 채용 제안서(Job Offer) + 지도감독자 확약서 선확보 필수 (한국 대학 미인정)" data-cut="AHPC 자격시험(QE, 연 3회: 2·4·8월) 합격 + 신청비 S$200 + 업무증(PC)·취업비자">
+        <div class="guide-head"><span class="step-num">6</span><h3>싱가포르: AHPC 등록</h3></div>
         <p><b>채용 제안을 먼저 받고 자격시험(QE)을 보는 길이다</b></p>
         <ul><li>인정 학과 목록에는 싱가포르·호주·아일랜드·말레이시아·뉴질랜드·영국 대학만 있다. 한국 대학은 없다.</li><li>목록에 없으면 자격시험(QE)을 본다. 2027년 방사선 QE: 2월 18~19일, 4월 26~27일, 8월 23~24일.</li><li>현지 채용 제안서와 지도 감독자 확약서가 있어야 신청할 수 있다. 고용주도 기관 요건을 갖춰야 한다.</li><li>신청비는 S$200이다. 등록 후 업무증(Practising Certificate)과 취업 비자가 필요하다.</li></ul>
         <div class="portal-chips"><a class="portal-link" href="https://www.ahpc.gov.sg/for-professionals/apply-for-registration/requirements-for-registration-application/foreign-trained-allied-health-professionals/" target="_blank" rel="noopener">AHPC 해외 졸업자 &#8599;</a><a class="portal-link" href="https://file.go.gov.sg/dr-list-of-recognised-qualifications.pdf" target="_blank" rel="noopener">인정 학과 목록 &#8599;</a><a class="portal-link" href="https://www.ahpc.gov.sg/for-professionals/apply-for-registration/qualifying-examinations/" target="_blank" rel="noopener">QE 일정 &#8599;</a></div>
@@ -4756,12 +4792,14 @@ function sheetLogoRow(keys){
   const imgs = (keys || []).map(k => (LOGOS || {})[k] ? `<img src="${esc(LOGOS[k].url)}" alt="${esc(k)} 로고" onerror="this.remove()">` : "").join("");
   return imgs ? `<div class="sheet-logos">${imgs}</div>` : "";
 }
-// 해외 이민 4개국: 본문은 index.html의 #altAbroadSrc, 카드는 거기서 읽어 만든다
+// 해외 이민 6개국: 본문은 index.html의 #altAbroadSrc, 카드는 거기서 읽어 만든다
 function abroadCards(){
   return [...document.querySelectorAll("#altAbroadSrc .guide-card[data-country]")].map(el => ({
     id: el.dataset.country, el, logo: el.dataset.logo, fresh: el.dataset.fresh === "1",
     name: el.querySelector("h3").textContent.trim(),
-    tag: (el.querySelector("p b") || {}).textContent || ""
+    tag: (el.querySelector("p b") || {}).textContent || "",
+    elig: el.dataset.elig || "",
+    cut: el.dataset.cut || "",
   }));
 }
 function openAbroadDetail(id){
@@ -4770,15 +4808,19 @@ function openAbroadDetail(id){
   SHEET_HOSP = "";
   $("sheetTitle").textContent = c.name;
   setSheetLogo(c.logo);
-  $("sheetSub").innerHTML = `<span class="icat-tag">해외 이민</span><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "신졸 바로 지원 어려움"}</span>`;
+  $("sheetSub").innerHTML = `<span class="icat-tag">해외 이민</span><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "경력·현지요건 필요"}</span>`;
   const box = document.createElement("div");
   box.className = "guide-card in-sheet";
-  box.innerHTML = c.el.innerHTML;
+  const heroReq = (c.elig || c.cut) ? `<div class="alt-hero-req">
+    ${c.elig ? `<div class="alt-hero-req-sec"><h5>응시자격 · 핵심 요건</h5><p>${esc(c.elig)}</p></div>` : ""}
+    ${c.cut ? `<div class="alt-hero-req-sec cut"><h5>영어 · 시험 · 경력 컷</h5><p>${esc(c.cut)}</p></div>` : ""}
+  </div>` : "";
+  box.innerHTML = heroReq + c.el.innerHTML;
   box.querySelector(".guide-head").remove();
   renderAbroadPrivate(box);
   $("sheetBody").replaceChildren(box);
   $("sheetBody").scrollTop = 0;
-  $("sheetFootNote").textContent = "2026-12-25 확인 · 신청 전 공식 사이트에서 다시 확인";
+  $("sheetFootNote").textContent = "2026-12-26 확인 · 신청 전 공식 사이트에서 다시 확인";
   $("sheetFootActs").innerHTML = "";
   $("intelModal").hidden = false;
 }
@@ -4800,17 +4842,23 @@ function openAltDetail(trackId){
 
   $("sheetBody").innerHTML = `
     ${sheetLogoRow(t.logos)}
-    <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5">${esc(t.tagline)}</p>
+    <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5">${esc(t.tagline)}</p>
+
+    <div class="alt-hero-req">
+      <div class="alt-hero-req-sec">
+        <h5>응시자격 및 RI 요건</h5>
+        <ul>${(t.eligibility || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="alt-hero-req-sec cut">
+        <h5>서류컷 · 합격선 · 경쟁률</h5>
+        <p>${esc(t.cutoff_specs)}</p>
+      </div>
+    </div>
 
     <div class="exam-box" style="margin-bottom:14px">
       <div class="exam-box-det"><b>예상 연봉:</b> ${esc(t.salary)}</div>
       <div class="exam-box-det" style="margin-top:3px"><b>근무 형태:</b> ${esc(t.work_style)}</div>
       <div class="exam-box-det" style="margin-top:3px"><b>채용 시기:</b> ${esc(t.hiring_season)}</div>
-    </div>
-
-    <div class="alt-detail-sec">
-      <h4>응시자격 및 RI 요건</h4>
-      <ul>${(t.eligibility || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     </div>
 
     <div class="alt-detail-sec">
@@ -4822,11 +4870,6 @@ function openAltDetail(trackId){
       <h4>필기 · 실기 과목 및 출제 범위</h4>
       ${subjectsHtml}
       ${t.exam_notes ? `<div class="exam-callout"><b>핵심 포인트 · 제외 범위:</b> ${esc(t.exam_notes)}</div>` : ""}
-    </div>
-
-    <div class="alt-detail-sec">
-      <h4>합격선 · 경쟁률 · 프리패스 스펙</h4>
-      <div class="exam-box"><div class="exam-box-det">${esc(t.cutoff_specs)}</div></div>
     </div>
 
     <div class="alt-detail-sec">
@@ -4875,8 +4918,8 @@ function renderAbroadPrivate(root){
 function renderAltTab(){
   const tracks = ALT_DATA.tracks || [];
   const altJobs = APP.docs?.alt_jobs || [];
-  $("bAlt").textContent = tracks.length;
   const abroad = abroadCards();
+  $("bAlt").textContent = tracks.length + abroad.length;
   $("altGuideCnt").textContent = tracks.length ? `(${tracks.length + abroad.length})` : "";
   if (!LOGOS) loadLogos();
   $("altJobsCnt").textContent = `(${altJobs.length})`;
@@ -4983,17 +5026,22 @@ function renderAltTab(){
     const id = t.id || "";
     const catMap = {
       customs_xray: "공무원·국가기관", military_civil_rad: "공무원·국가기관", local_medtech_9: "공무원·국가기관",
+      public_health_contract: "공무원·국가기관", military_medic_nco: "공무원·국가기관",
       mfds_reviewer: "공무원·국가기관", national_hosp_kdca: "공무원·국가기관", corrections_mma: "공무원·국가기관", nfs_nssc: "공무원·국가기관",
-      nhis_health: "공기업·공공기관", hira_review: "공기업·공공기관", comwel: "공기업·공공기관", bohun_hq: "공기업·공공기관",
-      corp_inhouse_clinic: "기업 사내·부속의원",
+      nhis_health: "공기업·공공기관", hira_review: "공기업·공공기관", comwel: "공기업·공공기관", bohun: "공기업·공공기관",
+      kiha_kosha: "공기업·공공기관", kirams_nremc: "공기업·공공기관", kmedi_koiha: "공기업·공공기관", public_policy_global_rad: "공기업·공공기관",
+      corp_koreanair: "기업 사내·부속의원", corp_hyundai: "기업 사내·부속의원", corp_samsung: "기업 사내·부속의원", corp_skhynix: "기업 사내·부속의원", corp_naver: "기업 사내·부속의원",
       medtech_cas: "의료기기·CAS/FSE", medtech_fse_ra: "의료기기·CAS/FSE", dental_cbct: "의료기기·CAS/FSE", pacs_hit: "의료기기·CAS/FSE",
       medical_ai: "의료AI·CRO", cro_imaging: "의료AI·CRO",
-      kdca_inspector: "검사·비파괴·안전", ndt_inspection: "검사·비파괴·안전", nuclear_big4: "검사·비파괴·안전", ktl_ktc_nids: "검사·비파괴·안전",
+      kdca_inspector: "검사·비파괴·안전", ndt_inspection: "검사·비파괴·안전", nuclear_big4: "검사·비파괴·안전",
+      ktl_ktc_nids: "검사·비파괴·안전", rso_dosimetry: "검사·비파괴·안전", nuclear_safety_orgs: "검사·비파괴·안전",
     };
     const kwMap = {
       customs_xray: /관세|x-?ray|판독/i,
       military_civil_rad: /군무원|국방부|육군|해군|공군/i,
+      military_medic_nco: /부사관|의무병|국군/i,
       local_medtech_9: /지방직|시청|도청|군청|구청|보건소/i,
+      public_health_contract: /보건소|공무직|임기제|시청|구청|군청/i,
       mfds_reviewer: /식약|식품의약품|의료기기.*심사/i,
       national_hosp_kdca: /국립|질병|보건복지|재활원/i,
       corrections_mma: /교정|법무부|병무청/i,
@@ -5001,7 +5049,11 @@ function renderAltTab(){
       nhis_health: /국민건강보험/i,
       hira_review: /심사평가원/i,
       comwel: /근로복지/i,
-      bohun_hq: /보훈/i,
+      bohun: /보훈/i,
+      kiha_kosha: /산업보건|안전보건공단|kosha/i,
+      kirams_nremc: /원자력의학원|원자력병원|비상진료/i,
+      kmedi_koiha: /의료분쟁|평가인증원|인증원/i,
+      public_policy_global_rad: /국민연금|보건산업진흥원|보건의료연구원|khidi|neca/i,
       medtech_cas: /어플리케이터|application|\bcas\b|임상|소노그래퍼|초음파/i,
       medtech_fse_ra: /\bfse\b|엔지니어|인허가|\bra\b|\bqa\b|기술지원|영업|연구원/i,
       dental_cbct: /치과|cbct|오스템|바텍|덴티움/i,
@@ -5010,9 +5062,15 @@ function renderAltTab(){
       cro_imaging: /cro|임상시험|cra|cta/i,
       ndt_inspection: /비파괴|ndt|안전|검사원/i,
       kdca_inspector: /검사원|방사선.*검사|진단용/i,
+      rso_dosimetry: /안전관리|선량|판독|한일원자력|방사선서비스/i,
       nuclear_big4: /원자력|한수원|korad|kins|kaeri/i,
+      nuclear_safety_orgs: /원자력안전재단|통제기술원|방사선진흥협회|kofons|kinac|kara/i,
       ktl_ktc_nids: /시험연구원|안전정보원|ktl|ktc|ktr|nids/i,
-      corp_inhouse_clinic: /사내|부속의원|건강관리실|삼성전자|현대차|대한항공|포스코/i,
+      corp_koreanair: /대한항공|사내|부속의원/i,
+      corp_hyundai: /현대차|현대자동차|기아/i,
+      corp_samsung: /삼성전자|삼성디스플레이|사내/i,
+      corp_skhynix: /하이닉스|sk/i,
+      corp_naver: /네이버|naver/i,
     };
     const targetCat = catMap[id] || "";
     if (!targetCat) return { count: 0, cat: "" };
@@ -5038,12 +5096,14 @@ function renderAltTab(){
     } else {
       cmpBox.hidden = false;
       const rows = [
-        ["연봉", t => t.salary || "-"],
-        ["RI 요건", t => t.ri_label || "-"],
-        ["신입 가능", t => t.fresh_label || "-"],
-        ["채용 시기", t => t.hiring_season || "-"],
-        ["핵심 전형", t => (t.exam_subjects || []).map(s => s.name).slice(0, 3).join(" · ") || (t.process || []).slice(0, 3).join(" → ") || "-"],
-        ["근무 형태", t => t.work_style || "-"],
+        ["응시자격", t => t.elig_short || (t.eligibility || [])[0] || "-", "cmp-hi"],
+        ["서류컷·합격선", t => t.cutoff_short || t.cutoff_specs || "-", "cmp-hi-cut"],
+        ["연봉", t => t.salary || "-", ""],
+        ["RI 요건", t => t.ri_label || "-", ""],
+        ["신입 가능", t => t.fresh_label || "-", ""],
+        ["채용 시기", t => t.hiring_season || "-", ""],
+        ["핵심 전형", t => (t.exam_subjects || []).map(s => s.name).slice(0, 3).join(" · ") || (t.process || []).slice(0, 3).join(" → ") || "-", ""],
+        ["근무 형태", t => t.work_style || "-", ""],
       ];
       cmpBox.innerHTML = `
         <div class="alt-cmp-head">
@@ -5053,7 +5113,7 @@ function renderAltTab(){
         <div class="alt-cmp-scroll">
           <table class="alt-cmp-tbl">
             <thead><tr><th>항목</th>${cmpTracks.map(t => `<th>${esc(t.name)}<button type="button" class="alt-cmp-rm" data-cmp-rm="${esc(t.id)}" title="제거">×</button></th>`).join("")}</tr></thead>
-            <tbody>${rows.map(([lbl, fn]) => `<tr><th>${lbl}</th>${cmpTracks.map(t => `<td>${esc(fn(t))}</td>`).join("")}</tr>`).join("")}</tbody>
+            <tbody>${rows.map(([lbl, fn, cls]) => `<tr${cls ? ` class="${cls}"` : ""}><th>${lbl}</th>${cmpTracks.map(t => `<td>${esc(fn(t))}</td>`).join("")}</tr>`).join("")}</tbody>
           </table>
         </div>`;
       $("btnAltCmpClear").addEventListener("click", () => { ALT_CMP_IDS = []; renderAltTab(); });
@@ -5100,6 +5160,8 @@ function renderAltTab(){
     const fit = trackFitStatus(t) === "fit";
     const live = trackLiveInfo(t);
     const inCmp = ALT_CMP_IDS.includes(t.id);
+    const eligTxt = t.elig_short || (t.eligibility || [])[0] || "";
+    const cutTxt = t.cutoff_short || t.cutoff_specs || "";
     return `<div class="acard" data-alt-track="${esc(t.id)}">
       <div class="acard-top">
         <h3>${esc(t.name)}</h3>
@@ -5112,13 +5174,21 @@ function renderAltTab(){
         ${live.count > 0 ? `<button type="button" class="alt-live-btn" data-alt-live="${esc(live.cat)}">공고 ${live.count}건 &#8599;</button>` : ""}
         ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}
       </div>
+      <div class="acard-req">
+        <div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(eligTxt)}</span></div>
+        <div class="acard-req-row"><span class="rk cut">서류컷</span><span class="rv">${esc(cutTxt)}</span></div>
+      </div>
       <p class="acard-tag">${esc(t.tagline)}</p>
       <div class="acard-sub">채용 ${esc(t.hiring_season)}</div>
     </div>`;
   };
   const renderAbroad = c => `<div class="acard" data-abroad="${c.id}">
       <div class="acard-top"><h3>${esc(c.name)}</h3></div>
-      <div class="acard-badges"><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "신졸 바로 지원 어려움"}</span></div>
+      <div class="acard-badges"><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "경력·현지요건 필요"}</span></div>
+      ${(c.elig || c.cut) ? `<div class="acard-req">
+        ${c.elig ? `<div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(c.elig)}</span></div>` : ""}
+        ${c.cut ? `<div class="acard-req-row"><span class="rk cut">영어·컷</span><span class="rv">${esc(c.cut)}</span></div>` : ""}
+      </div>` : ""}
       <p class="acard-tag">${esc(c.tag)}</p>
     </div>`;
   const shownAbroad = abroad.filter(c => (ALT_CAT === "all" || ALT_CAT === "abroad") && !(freshOnly && !c.fresh) && (!q || `해외 이민 ${c.el.textContent}`.toLowerCase().includes(q)));
