@@ -222,6 +222,13 @@ def _are_duplicate_agg_jobs(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     # Never merge part-time/alba with full-time postings
     if _is_parttime_job(a) != _is_parttime_job(b):
         return False
+    # 알바는 같은 병원이라도 날짜·요일이 다르면 다른 자리다. 같은 게시판에서는 제목이 같을 때만 합친다
+    if _is_parttime_job(a):
+        fa, fb = str(a.get("field") or ""), str(b.get("field") or "")
+        if re.findall(r"\d+|[월화수목금토일]요일", fa) != re.findall(r"\d+|[월화수목금토일]요일", fb):
+            return False
+        if set(_extract_source_tags(a.get("note", ""))) & set(_extract_source_tags(b.get("note", ""))):
+            return _norm_title_key(fa, a.get("org", "")) == _norm_title_key(fb, b.get("org", ""))
 
     ka = _norm_title_key(a.get("field", ""), a.get("org", ""))
     kb = _norm_title_key(b.get("field", ""), b.get("org", ""))

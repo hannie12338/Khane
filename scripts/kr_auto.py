@@ -80,6 +80,8 @@ def cycle(work):
     before_images = image_deadlines()
     grads = lambda: {i: e.get("grad") for i, e in (read(work / "docs/eligibility.json").get("jobs") or {}).items() if "gv" in e}
     before_grads = grads()
+    weekends = lambda: set(read(work / "docs/eligibility.json").get("wk") or {})
+    before_weekends = weekends()
 
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "TELEGRAM_"))}
     deep = not DEEP_MARK.exists() or time.time() - DEEP_MARK.stat().st_mtime > DEEP_EVERY_SEC
@@ -104,7 +106,7 @@ def cycle(work):
     before, after = geo(base), geo(new)
 
     key = lambda jobs: {i: j.get("deadline") for i, j in jobs.items()}
-    changed = key(before) != key(after) or before_images != image_deadlines() or before_grads != grads()
+    changed = key(before) != key(after) or before_images != image_deadlines() or before_grads != grads() or bool(weekends() - before_weekends)
     send_data = deep or changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
     starred_changed = sync_reminders(work)
     if starred_changed:
