@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-24 23:30",
+  "updated": "2026-12-26 14:00",
   "source": "공식 공개 정보 통합 (공공 의료장비 현황 · Europe PMC 논문 · 병원 공식 공고·미션·핵심가치)",
   "stats": {
     "hospitals_count": 150,
     "equipment_count": 285,
-    "core_values_count": 138,
+    "core_values_count": 271,
     "apply_meta_count": 116,
     "hira_counts_mapped": 285
   },
@@ -21865,6 +21865,16 @@
       "blind": {
         "type": "gpa",
         "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
+      },
+      "core_values": {
+        "mission": "사랑과 봉사의 정신으로 인도주의를 실천하는 적십자병원",
+        "values": [
+          "인간존중을 실천하는 병원",
+          "공평한 진료를 실천하는 병원",
+          "나눔과 배려를 실천하는 병원",
+          "정직과 신뢰를 추구하는 병원"
+        ],
+        "issues": []
       }
     },
     "상주적십자병원": {
@@ -21935,6 +21945,15 @@
       "blind": {
         "type": "gpa",
         "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
+      },
+      "core_values": {
+        "mission": "인도주의 이념을 실천하는 신뢰받는 공공병원",
+        "values": [
+          "지역주민의 건강향상에 기여하는 병원",
+          "지역거점공공병원으로서의 역할 강화",
+          "자립경영을 실현하는 병원"
+        ],
+        "issues": []
       }
     },
     "서울적십자병원": {
@@ -22015,6 +22034,16 @@
       "blind": {
         "type": "gpa",
         "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
+      },
+      "core_values": {
+        "mission": "아픔이 있는 곳에 인류애를 실천하는 병원",
+        "values": [
+          "인간존중을 실천하는 병원",
+          "공평한 진료를 실천하는 병원",
+          "나눔과 배려를 실천하는 병원",
+          "정직과 신뢰를 추구하는 병원"
+        ],
+        "issues": []
       }
     },
     "영주적십자병원": {
@@ -22081,6 +22110,16 @@
       "blind": {
         "type": "gpa",
         "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
+      },
+      "core_values": {
+        "mission": "사랑과 봉사, 희망을 전하는 공공의료기관",
+        "values": [
+          "인간존중을 실천하는 병원",
+          "공평한 진료를 실천하는 병원",
+          "나눔과 배려를 실천하는 병원",
+          "정직과 신뢰를 추구하는 병원"
+        ],
+        "issues": []
       }
     },
     "인천적십자병원": {
@@ -22149,6 +22188,16 @@
       "blind": {
         "type": "gpa",
         "note": "대한적십자사 공공기관 블라인드 채용. 학교명은 비공개하되 서류 정량 배점표에 성적(학점·백분위)·어학·자격증·봉사 등을 점수화 반영"
+      },
+      "core_values": {
+        "mission": "생명을 존중하고 인도주의를 구현하는 병원",
+        "values": [
+          "인간존중을 실천하는 병원",
+          "공평한 진료를 실천하는 병원",
+          "나눔과 배려를 실천하는 병원",
+          "정직과 신뢰를 추구하는 병원"
+        ],
+        "issues": []
       }
     },
     "통영적십자병원": {
@@ -22213,6 +22262,16 @@
       },
       "apply_meta": {
         "official_eval": "2025 계약직 방사선사: 서류 정량 100점(기본 60 + 전산자격 최대 20[컴활1·2/정처기/사무자동화/워드/정보기기운용] + 적십자 관련 자격 10[사회복지·응급구조·수상안전·응급처치강사 등] + 병원급 단일기관 6개월+ 경력 10) + 별도 가점 최대 15점(사회봉사 50h+ 7·표창 5·RCY 3년+ 3), 장애인 서류 우선합격 · 필기 없음 · 최종 면접 100%"
+      },
+      "core_values": {
+        "mission": "경제적 빈곤이 의료적 빈곤이 되지 않게, 의료적 빈곤이 인도적 빈곤이 되지 않게",
+        "values": [
+          "인간존중을 실천하는 병원",
+          "공평한 진료를 실천하는 병원",
+          "나눔과 배려를 실천하는 병원",
+          "정직과 신뢰를 추구하는 병원"
+        ],
+        "issues": []
       }
     },
     "국립재활원": {
@@ -22329,6 +22388,18 @@
       "blind": {
         "type": "nograde",
         "note": "국가·공공병원 블라인드 채용(공무원 경채/공공기관 지침). 출신학교·학점 미반영, 면허·직무경험·면접 중심"
+      },
+      "core_values": {
+        "mission": "",
+        "values": [
+          "최고지향",
+          "환자중심",
+          "인재양성",
+          "혁신추구",
+          "사회공헌",
+          "상호존중"
+        ],
+        "issues": []
       }
     },
     "국립마산병원": {
@@ -22626,6 +22697,11 @@
       "blind": {
         "type": "nograde",
         "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
+      },
+      "core_values": {
+        "mission": "지역주민들의 신체적, 정신적, 사회적 건강을 위해 최상의 예방, 치료, 건강증진 서비스를 제공한다",
+        "values": [],
+        "issues": []
       }
     },
     "강원특별자치도 속초의료원": {
@@ -23103,6 +23179,11 @@
       "blind": {
         "type": "nograde",
         "note": "지방공기업·지방의료원 블라인드 채용. 학교·학점 미반영(자격요건 적부 및 필기·면접 중심, 기수별 공고문 확인)"
+      },
+      "core_values": {
+        "mission": "의료공공성을 최상의 가치로 추구하는 지역거점공공병원",
+        "values": [],
+        "issues": []
       }
     },
     "전북특별자치도 남원의료원": {
@@ -24172,6 +24253,17 @@
         "credit": "직접 저장",
         "license": "원출처 미확인",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JYwC7ACIi6Jb7+DK/r4mc4IAA/u/D2wpuPw8LnNG90iuAbr/yBkMF1R4sY+uU4rO3C3TtjRtfyLqXpqvTxyH6Zu8CnU1pU10RgcGLkKcDi4aCTZXuIBILBVzdGu4O3dhDDgl6jifA+/8bizagW1gA"
+      },
+      "core_values": {
+        "mission": "친절 · 봉사 · 화합으로 지역 의료를 선도하는 병원",
+        "values": [
+          "환자중심의 진료체계 확립",
+          "고객만족도 향상을 위한 서비스 개선",
+          "지역주민의 삶의 질 향상을 위한 전문적인 의료서비스",
+          "우수한 의료인 육성",
+          "직원 만족도와 긍지 제고"
+        ],
+        "issues": []
       }
     },
     "청주 하나병원": {
@@ -24448,6 +24540,11 @@
         "credit": "충청투데이",
         "license": "보도사진",
         "thumb": "UklGRogAAABXRUJQVlA4IHwAAABwBACdASoYAA4APu1iqk2ppaQiMAgBMB2JYwC+aDZCudU/1tHDlxJgVExGAAD90UaQzJrxyWZ3m5ef49XcPYGo9BTmy38NZ/JT6Y8w4O0xXHJo53hByWJpmgjq+3fFv/a1bUofOlQjIB7zvfoRffKshQCvMvroot6sAAAA"
+      },
+      "core_values": {
+        "mission": "의료서비스를 제공하여 지역 사회와 더불어 건강하고 질 높은 삶을 위하여 최선을 다한다",
+        "values": [],
+        "issues": []
       }
     },
     "수원덕산병원": {
@@ -25708,6 +25805,11 @@
         "credit": "스포츠조선",
         "license": "보도사진",
         "thumb": "UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JagCdIDZC9j3zl7GEuoozfAAA/tNgPiZ0T1TFmTVs5k5xzVBDImxwOD5g7kiM4zc5qfTDvQZYeIPUnJDE4vIuxIqQQb0EuWG1btNInpXHwYpYtUOe+KWrO2R/5sgA8uPKetSmi+UAAA=="
+      },
+      "core_values": {
+        "mission": "복음적 사랑을 실천하는 전인적 치료",
+        "values": [],
+        "issues": []
       }
     },
     "나은병원": {
@@ -26083,6 +26185,17 @@
         "credit": "서울일보",
         "license": "보도사진",
         "thumb": "UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdLwBKgO+SRQQWvuSyvMqAAPd/P7k6d1IzsufS6OvwkkwROCtGMXheISVg2RR1qKpQSviVp2M6qOEgvOYAaLLoxtVV7f4hvZNJqpOGzYIGU9bnTe3ILXrASrTuT4b65kpA7FMZmFGRi0EDBJxsQelp+iXWB4U+r0CXDd2zVItl3lGy7QLllubLm6ibfylYAAAA"
+      },
+      "core_values": {
+        "mission": "인간존중과 나눔실천의 정신을 바탕으로 건강한 사회, 더불어 사는 세상을 만드는데 기여한다",
+        "values": [
+          "고객중심",
+          "인재존중",
+          "상호협력",
+          "혁신추구",
+          "사회공헌"
+        ],
+        "issues": []
       }
     },
     "유성선병원": {
@@ -26726,6 +26839,11 @@
         "credit": "티스토리",
         "license": "출처 링크 참조",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoYAA8ALrV2u12jqampiYC0SzAE6AIbwRsuQFKkuDuzDfQAAP738QklAoeQQv6J+Li8HoyLLHBC+50AFDgfrD0OZ8Lg5lxunXs8n1s/IWUBdTRDaXiUkzpkuBiO7pu1+GHH3Qdjt3Hfvo6d7DqAZD8jIWdeXHX07wAzcd8wwJWdQAAA"
+      },
+      "core_values": {
+        "mission": "전인적인 의료와 섬김으로 생명사랑을 실천하여 하나님 나라를 이 땅에 구현한다 (샘병원 공동체)",
+        "values": [],
+        "issues": []
       }
     },
     "한도병원": {
@@ -26978,6 +27096,15 @@
         "credit": "안산인터넷뉴스",
         "license": "보도사진",
         "thumb": "UklGRo4AAABXRUJQVlA4IIIAAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYgC2yCHewvhxqiyxRYAA/u1OxU7Tj7oAqtQqEh8yXeJP4JVVXHWLDX2kO9Ha2AMxiUGDVZGkNVPPdwTZb3FWva2/HXvzpfSEYPYZgD33qMNRHo7dkzKn0bU0m92z4rAvjxOwvADXhwAA"
+      },
+      "core_values": {
+        "mission": "세상에서 설명을 가장 잘하는 병원",
+        "values": [
+          "창의",
+          "인화",
+          "봉사"
+        ],
+        "issues": []
       }
     },
     "김해복음병원": {
@@ -28363,6 +28490,16 @@
         "credit": "머니투데이",
         "license": "보도사진",
         "thumb": "UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JaAC06BpIn1ZNeI91EwUfgAD+7Z1hXK3acY6ZADttQfLd8UGTGRHc6GTL8y8BVxfwAOc4xgzwSfAhShf0EpGbl62Jpwu3JqEz2wXrl0i49XQvkEDp06QuTOxhwFM8ERx52jiE807NqvvqLf9iopIHtXbHFrWAAAA="
+      },
+      "core_values": {
+        "mission": "원칙을 지키는 전문적인 의료서비스로 믿음과 감동을 주며 인류의 건강하고 행복한 삶에 기여한다",
+        "values": [
+          "공감",
+          "안전",
+          "전문성",
+          "열정"
+        ],
+        "issues": []
       }
     },
     "세란병원": {
@@ -29509,6 +29646,11 @@
         "credit": "스포츠조선",
         "license": "보도사진",
         "thumb": "UklGRsgAAABXRUJQVlA4ILwAAADQBACdASoYABMAPu1irFAppSQisBgIATAdiWMAs4AM+0fAF6G+2to4CtImkjNDAAD+38LgeD7Fej+2UF/OCTUC1wJDFTwu6CBcVEfmsTfRJgG+SXaA8+sTEj7qY66rraDj9HeGywcCrOLBt0ZkpRz6eMAK7Uo8XMhis3Y5jKnSk8902GOMc8VhUuWJBBezoevd1a1YruHtFXznM/zW9oBmWUMBGGedr8sENYzh8PyqVHNXHL2mseTKHIAAAA=="
+      },
+      "core_values": {
+        "mission": "최상의 의료서비스를 제공하여 인류의 건강한 삶에 기여한다",
+        "values": [],
+        "issues": []
       }
     },
     "여수전남병원": {
@@ -29662,6 +29804,11 @@
         "credit": "티스토리",
         "license": "출처 링크 참조",
         "thumb": "UklGRooAAABXRUJQVlA4IH4AAABwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBOmUGMACUXaCXZRqz029e5gAAD9/JuURxW47DgrAYrmMvQEzZI/lQCvWM1hB0Rp9lZYTSFj1DWc5BEhGp3hR4lgvfGRVMSnrivsodDCLGa7c+uKixohNBZnSI6K5CDFB5GECAA="
+      },
+      "core_values": {
+        "mission": "건강하고 행복한 삶과의 동행을 꿈꾸는 병원",
+        "values": [],
+        "issues": []
       }
     },
     "영도병원": {
@@ -30225,6 +30372,17 @@
         "license": "원출처 미확인",
         "thumb": "UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZQDCgCFRmAdV78voSFrYAAD+6oxiA0Gbm58ePNiippLcVjYBqGqyxajahGEqqQtu6IdfTDvOPbJRTkb+eZ/29++70h0QyRCXQ/yGd8jGzWMsI4zzt4T3GOrzESjbHWOaAAAA",
         "pos": "center 20%"
+      },
+      "core_values": {
+        "mission": "생명존중을 최우선으로 하여 지역주민의 건강과 행복한 삶에 기여한다",
+        "values": [
+          "의료의 질 향상",
+          "신뢰와 나눔",
+          "고객중심",
+          "투명경영 성장발전",
+          "상호존중과 협력"
+        ],
+        "issues": []
       }
     },
     "광혜병원": {
@@ -30775,7 +30933,17 @@
         "license": "보도사진",
         "thumb": "UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwDG9CHdUrvWdzN3UhwFKAD+8ECptVQoMoTpXJYriifudAi3XdnQispJdKdAXiHoJYBA5q9HVKmPSI52zy3rWhPNFuQKGIkvX5WErtXdon+w3XqB+8RXjDElPd3bbRJrftFbfHtEgjenvVGRvsAA"
       },
-      "beds": 7
+      "beds": 7,
+      "core_values": {
+        "mission": "기독정신을 실천하는 창의적 지성과 사랑의 인술",
+        "values": [
+          "책임의식",
+          "연구선도",
+          "인재융합",
+          "행복나눔"
+        ],
+        "issues": []
+      }
     },
     "경희대학교치과병원": {
       "tier": "2차대학",
@@ -30873,7 +31041,19 @@
         "license": "원출처 미확인",
         "thumb": "UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdEf/gI8icHd01os1AQWgAwGGEmb7rGIy8qOahMHnib93K7dCCcpFlCMpK8nW3HvDrW+lU910ouZGU60axioH2Z0Hbk504kud6O3Vew/SmSeq150odPvIkDAWwIiig0KvkDTojA1OEwctIA23joaOh4F4qM2gtQOD4Xd1YAA=="
       },
-      "beds": 7
+      "beds": 7,
+      "core_values": {
+        "mission": "제생의세(濟生醫世): 의술로써 병든 세상을 구제한다",
+        "values": [
+          "효율적 업무 처리",
+          "적극적 상호 협력",
+          "무한한 환자 존중",
+          "지속적 학문 개척",
+          "탁월한 진료 역량",
+          "헌신적 후진 양성"
+        ],
+        "issues": []
+      }
     },
     "조선대학교치과병원": {
       "tier": "2차대학",
@@ -30974,6 +31154,16 @@
       "blind": {
         "type": "nograde",
         "note": "국립대학치과병원 공공기관 블라인드 채용. 출신학교·학점 미반영, 자격요건 적부 및 필기·면접 중심 (증빙은 합격 후 확인용)"
+      },
+      "core_values": {
+        "mission": "존중을 바탕으로 진료, 교육, 연구, 봉사를 통하여 구강건강과 행복한 삶에 기여한다",
+        "values": [
+          "윤리",
+          "전문성",
+          "리더십",
+          "우수성"
+        ],
+        "issues": []
       }
     },
     "부산대학교치과병원": {
