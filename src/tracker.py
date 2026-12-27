@@ -161,7 +161,9 @@ _TITLE_FILLER_RE = re.compile(
 
 
 def _norm_title_key(title: str, org: str = "") -> str:
-    t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", str(title or ""))
+    from src.classifier import strip_volatile_title
+    t = strip_volatile_title(str(title or ""))
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", t)
     t = re.sub(r"[^가-힣a-zA-Z0-9]", "", t).lower()
     if org:
         no = _norm_org(org).lower()
@@ -1078,14 +1080,21 @@ def _run_scan_locked(
             recovered_portals.append(
                 {"id": pid, "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings, is_agg)]}
             )
-        # If HTTP 200 succeeded with 0 items on a previously working or known structured portal, it's legitimately 0 postings (ok), not a broken error!
-        is_legit_empty = len(raw_items) == 0 and (bool(prev_h.get("last_ok")) or portal.get("adapter") in ("recruiter", "ninehire"))
+        # Track consecutive empty results on generic_html so prolonged silent site redesigns surface a warning
+        prev_empty = int(prev_h.get("consecutive_empty", 0))
+        consec_empty = (prev_empty + 1) if len(raw_items) == 0 else 0
+        is_generic = portal.get("adapter") == "generic_html"
+        is_legit_empty = len(raw_items) == 0 and (
+            portal.get("adapter") in ("recruiter", "ninehire")
+            or (bool(prev_h.get("last_ok")) and (not is_generic or consec_empty < 30))
+        )
         status_val = "ok" if (len(raw_items) > 0 or is_legit_empty) else "warning"
         portal_health[pid] = {
             "status": status_val,
             "consecutive_failures": 0,
+            "consecutive_empty": consec_empty,
             "alerted": False,
-            "last_error": "" if status_val == "ok" else "목록 0건 (동적 페이지 점검 필요)",
+            "last_error": "" if status_val == "ok" else ("목록 장기간 0건 (게시판 개편 점검 필요)" if consec_empty >= 30 else "목록 0건 (동적 페이지 점검 필요)"),
             "last_checked": now_str,
             "last_ok": now_str if len(raw_items) > 0 else prev_h.get("last_ok", ""),
             "total_scanned": len(raw_items),

@@ -23,7 +23,7 @@ DIRECT_ROLE_RE = re.compile(
 
 # Roles to exclude unless explicitly also hiring radiographers (avoid dropping 청년인턴/체험형 인턴)
 EXCLUDE_OTHER_ROLE_RE = re.compile(
-    r"간호|임상병리사|물리치료사|작업치료사|치과위생사|약사|의사|전문의|전공의|교수|교원|레지던트|임상강사|진료교수|수련의|연구원|행정직|사무직|원무|진료접수|수납|사회복지사|영양사|조리|미화|보안|시설|기사장|응급구조사|의무기록사|보건의료정보|안경사|언어재활|임상심리|의학물리|물리학자|도짐|선량|코디네이터|전산|개발자|주차|이송|보조사원|보조원|안내",
+    r"간호|임상병리사|물리치료사|도수치료사|작업치료사|치과위생사|치기공사|피부관리사|상담실장|약사|의사|전문의|전공의|교수|교원|레지던트|임상강사|진료교수|수련의|연구원|행정직|사무직|원무|진료접수|수납|사회복지사|영양사|조리|미화|보안|시설|기사장|응급구조사|의무기록사|보건의료정보|안경사|언어재활|임상심리|의학물리|물리학자|도짐|선량|코디네이터|전산|개발자|주차|이송|보조사원|보조원|안내",
     re.I,
 )
 
@@ -76,7 +76,7 @@ def classify_dept(title: str, note: str = "") -> str:
         return "방사선종양학과"
     if re.search(r"건강증진|검진|건진|차움", t):
         return "건강검진"
-    if re.search(r"영상|\bCT\b|\bMR[IA]?\b|일반촬영|촬영|방사선\s*검사", t, re.I):
+    if re.search(r"영상|\bCT\b|\bMR[IA]?\b|일반촬영|촬영|방사선\s*검사|방사선실|방사선팀|X-?ray|C-?arm|맘모|BMD|골밀도", t, re.I):
         return "영상의학과"
     return "기타"
 
@@ -85,7 +85,7 @@ def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
     """Return (employment_type, sub_tag)."""
     t = f"{title} {note}"
     sub = ""
-    if re.search(r"휴직\s*대체|육아\s*휴직|출산\s*휴가|분만|대체\s*인력|대체근로", t):
+    if re.search(r"휴직\s*대체|육아\s*(?:휴직|대체)|출산\s*(?:휴가|대체)|분만|대체\s*인력|대체근로", t):
         sub = "휴직대체"
     elif re.search(r"전환\s*조건|전환형|정규직\s*전환", t):
         sub = "정규직전환형"
@@ -94,15 +94,15 @@ def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
     elif re.search(r"경력", t):
         sub = "경력"
 
-    if re.search(r"정규직", t) and not re.search(r"비정규직|정규직\s*전환|전환\s*조건", t):
+    if re.search(r"정규직|무기계약|공무직", t) and not re.search(r"비정규직|정규직\s*전환|전환\s*조건", t):
         emp_type = "정규직"
     elif re.search(r"파트타임|시간제|단시간|아르바이트|오전근무|오후근무", t):
         emp_type = "파트타임"
     elif re.search(r"임시직", t):
         emp_type = "임시직"
-    elif re.search(r"기간제|기간직", t):
+    elif re.search(r"기간제|기간직|한시\s*임기제", t):
         emp_type = "기간제"
-    elif re.search(r"계약직|촉탁|비정규|대체|인턴", t):
+    elif re.search(r"계약직|계약\s*보건|계약\s*직원|촉탁|비정규|대체|인턴|전환\s*조건|정규직\s*전환", t):
         emp_type = "계약직"
     else:
         emp_type = "채용공고"
@@ -234,9 +234,27 @@ def canonicalize_url(url: str) -> str:
         return u
 
 
+_VOLATILE_TITLE_BADGE_RE = re.compile(
+    r"(?:\s*[\[\(]?\s*D\s*[-+]\s*\d+\s*[\]\)]?|\s*D\s*-\s*DAY"
+    r"|^\s*(?:모집중|접수중|진행중)\s*(?:20\d{2}[./-]\d{1,2}[./-]\d{1,2}(?:\s+\d{1,2}:\d{2})?\s*~\s*20\d{2}[./-]\d{1,2}[./-]\d{1,2}(?:\s+\d{1,2}:\d{2})?)?"
+    r"|\s*(?:자세히\s*보기|상세\s*보기|지원하기|공고보기)\s*$)",
+    re.I,
+)
+
+
+def strip_volatile_title(title: str) -> str:
+    """Strip dynamic countdown/status tokens (D-5, D -2, 모집중..., 자세히 보기) to prevent nightly ID churn."""
+    s = re.sub(r"\s+", " ", title or "").strip()
+    prev = None
+    while s != prev:
+        prev = s
+        s = _VOLATILE_TITLE_BADGE_RE.sub("", s).strip()
+    return re.sub(r"\s+", " ", s).strip() or (title or "").strip()
+
+
 def make_job_id(source_id: str, url: str, title: str) -> str:
     """Stable unique ID per job posting for deduplication & Telegram alert tracking."""
-    norm_title = re.sub(r"\s+", " ", title).strip()
+    norm_title = strip_volatile_title(title)
     canon_url = canonicalize_url(url)
     key = f"{source_id}|{canon_url}|{norm_title}"
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]

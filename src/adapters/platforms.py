@@ -56,7 +56,7 @@ def recruiter_page(url: str, *, timeout: int = 10) -> str:
 
 def _body_has_rad(url: str) -> Optional[bool]:
     """본문에 방사선사가 있는지. 그림 공고인데 지금 판독할 수 없으면 None(다음에 다시)."""
-    from ..eligibility import image_urls, ocr_images, page_text
+    from ..eligibility import image_urls, ocr_images, page_text, vision_ocr_binary
 
     if _body_deadline[0] and time.monotonic() > _body_deadline[0]:
         return None
@@ -67,7 +67,7 @@ def _body_has_rad(url: str) -> Optional[bool]:
     images = image_urls(raw, url) if 'id="jobnoticeContents"' in raw else []
     if not images or len(text) > 300:
         return False
-    if not shutil.which("tesseract"):
+    if not shutil.which("tesseract") and not vision_ocr_binary():
         return None
     with _ocr_lock:
         if _ocr_spent[0] >= OCR_BUDGET_SEC or (_body_deadline[0] and time.monotonic() > _body_deadline[0]):
@@ -358,6 +358,9 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
                 title = text[:120]
             else:
                 continue
+
+        from ..classifier import strip_volatile_title
+        title = strip_volatile_title(title)
 
         max_age = portal.get("max_age_days")
         if max_age:  # "… 시행 : 2026-12-01 마감 : …" 꼬리표가 붙은 같은 글이 두 번 잡히지 않게

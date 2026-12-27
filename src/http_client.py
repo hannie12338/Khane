@@ -31,6 +31,8 @@ def _make_ssl_context() -> ssl.SSLContext:
 
 
 SSL_CTX = _make_ssl_context()
+STRICT_SSL_CTX = ssl.create_default_context()
+_STRICT_SSL_HOSTS = frozenset({"api.telegram.org", "api.github.com"})
 
 
 @dataclass
@@ -81,7 +83,9 @@ def fetch(
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, data=payload, headers=req_headers, method=method)
-            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            host = urllib.parse.urlsplit(url).hostname or ""
+            ctx = STRICT_SSL_CTX if host in _STRICT_SSL_HOSTS else SSL_CTX
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
                 raw = resp.read()
                 ct = resp.headers.get("Content-Type", "")
                 text = _decode_bytes(raw, ct)

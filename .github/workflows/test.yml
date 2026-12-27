@@ -3,7 +3,7 @@ name: Test
 on:
   push:
     branches: [main]
-    paths: [docs/index.html, docs/sw.js, docs/hospital_intel.json, docs/geo.json, docs/apps_template.xlsx, src/app_server.py, tests/**, .github/workflows/test.yml]
+    paths: [docs/index.html, docs/sw.js, docs/hospital_intel.json, docs/sim_params.json, docs/alt_careers.json, docs/geo.json, docs/apps_template.xlsx, src/**, scripts/**, data/hospitals.json, data/general_hospitals.json, tests/**, .github/workflows/test.yml]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tests/test_integrity.py
+      - run: python tests/test_integrity.py && python tests/test_backend_unit.py
 
   apps:
     runs-on: ubuntu-latest

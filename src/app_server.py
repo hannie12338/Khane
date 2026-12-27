@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import base64
+import fcntl
 import json
 import os
 import plistlib
@@ -28,7 +29,7 @@ from src.http_client import fetch
 from src.notifier import TelegramNotifier
 from src.reminders import build_reminders
 from src.storage import load_bookmarks, load_intel, load_json, save_bookmarks, save_json
-from src.tracker import CLINIC_CACHE_PATH, DOCS_JOBS_PATH, HOSPITALS_PATH, STATE_PATH, run_clinic_sweep, run_scan
+from src.tracker import CLINIC_CACHE_PATH, DOCS_JOBS_PATH, HOSPITALS_PATH, LOCK_PATH, STATE_PATH, run_clinic_sweep, run_scan
 
 APP_UI_PATH = ROOT / "docs" / "index.html"
 PLIST_LABEL = "com.radtracker.agent"
@@ -150,7 +151,13 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
         return {"ok": False, "error": "Git 저장소가 초기화되지 않았습니다."}
     if not GIT_LOCK.acquire(blocking=False):
         return {"ok": False, "error": "이미 GitHub 동기화가 진행 중입니다."}
+    git_lock_file = None
     try:
+        git_lock_file = open(ROOT / "data" / ".git.lock", "w")
+        try:
+            fcntl.flock(git_lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return {"ok": False, "error": "백그라운드 자동 동기화가 진행 중입니다. 잠시 후 다시 시도해 주세요."}
         if remote_url.strip():
             cur = get_git_status().get("remote_url", "")
             cmd = ["git", "-C", str(ROOT), "remote", "set-url" if cur else "add", "origin", remote_url.strip()]
@@ -205,6 +212,12 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
     except Exception as e:
         return {"ok": False, "error": f"{type(e).__name__}: {e}"}
     finally:
+        if git_lock_file is not None:
+            try:
+                fcntl.flock(git_lock_file, fcntl.LOCK_UN)
+                git_lock_file.close()
+            except Exception:
+                pass
         GIT_LOCK.release()
 def build_job_ics(job: Dict[str, Any]) -> str:
     """Build an RFC 5545 .ics calendar event for a job posting's deadline (UTC timestamps, safe 24:00 handling)."""
@@ -286,12 +299,18 @@ def detect_telegram_chat_id(token: str) -> Dict[str, Any]:
 
 
 def load_app_intel() -> Dict[str, Any]:
-    """맥 앱용 병원 정보. 겹치는 항목은 최신인 공개 파일(docs)을 쓰고, 이 컴퓨터에만 있는 항목(후기 등)은 유지한다."""
+    """맥 앱용 병원 정보. 겹치는 항목은 최신인 공개 파일(docs)을 쓰고, 이 컴퓨터에만 있는 중첩 항목(후기 등)은 보존한다."""
     local = load_intel()
     public = load_json(ROOT / "docs" / "hospital_intel.json", {})
     hospitals = dict(local.get("hospitals") or {})
     for name, info in (public.get("hospitals") or {}).items():
-        hospitals[name] = {**hospitals.get(name, {}), **info}
+        base = dict(hospitals.get(name) or {})
+        for k, v in info.items():
+            if isinstance(v, dict) and isinstance(base.get(k), dict):
+                base[k] = {**base[k], **v}
+            else:
+                base[k] = v
+        hospitals[name] = base
     rest = {k: v for k, v in public.items() if k != "hospitals"}
     return {**local, **rest, "hospitals": hospitals}
 
@@ -310,12 +329,25 @@ class AppHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
-    def _read_json(self) -> Dict[str, Any]:
+    def _read_json(self, max_bytes: int = 262144) -> Dict[str, Any]:
         length = int(self.headers.get("Content-Length", "0"))
-        if length > 262144:
+        if length > max_bytes:
             raise ValueError("Request payload too large")
         raw = self.rfile.read(length) if length > 0 else b"{}"
         return json.loads(raw.decode("utf-8") or "{}")
+
+    def _is_safe_local_post(self) -> bool:
+        """Guard localhost POST endpoints against cross-site simple POST (CSRF / DNS rebinding)."""
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
+        if host and host not in ("127.0.0.1", "localhost"):
+            return False
+        origin = (self.headers.get("Origin") or "").strip().lower()
+        if origin and not re.match(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$", origin):
+            return False
+        ct = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if ct and ct != "application/json":
+            return False
+        return True
 
     def do_GET(self) -> None:
         path = self.path.split("?")[0]
@@ -375,15 +407,12 @@ class AppHandler(BaseHTTPRequestHandler):
             "/hospital_index.json": "application/json; charset=utf-8",
             "/logos.json": "application/json; charset=utf-8",
             "/manifest.json": "application/manifest+json; charset=utf-8",
-            "/sim_worker.js": "application/javascript; charset=utf-8",
             "/sw.js": "application/javascript; charset=utf-8",
             "/geo.json": "application/json; charset=utf-8",
             "/kr_provinces.json": "application/json; charset=utf-8",
             "/kr_sigungu.json": "application/json; charset=utf-8",
             "/vendor/leaflet.js": "application/javascript; charset=utf-8",
             "/vendor/leaflet.css": "text/css; charset=utf-8",
-            "/sim-hud-bg.jpg": "image/jpeg",
-            "/sim-emblem.jpg": "image/jpeg",
             "/icon-192.png": "image/png",
             "/icon-512.png": "image/png",
             "/favicon.png": "image/png",
@@ -435,7 +464,7 @@ class AppHandler(BaseHTTPRequestHandler):
                     "all_hospitals": all_hospitals,
                     "autostart": get_autostart_status(),
                     "git": get_git_status(),
-                    "scan": SCAN_STATE,
+                    "scan": dict(SCAN_STATE),
                     "project_path": str(ROOT),
                 },
             )
@@ -445,8 +474,12 @@ class AppHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = self.path.split("?")[0]
+        if not self._is_safe_local_post():
+            self._send_json(403, {"ok": False, "error": "Forbidden cross-origin request"})
+            return
+        max_bytes = 4 * 1024 * 1024 if path == "/api/export-xlsx" else 262144
         try:
-            body = self._read_json()
+            body = self._read_json(max_bytes=max_bytes)
         except Exception as e:
             self._send_json(400, {"ok": False, "error": f"Invalid JSON: {e}"})
             return
@@ -455,12 +488,18 @@ class AppHandler(BaseHTTPRequestHandler):
             # 지원 현황 엑셀을 다운로드 폴더에 저장 (같은 이름이 있으면 덮어쓰지 않고 번호를 붙임)
             stem = os.path.basename(str(body.get("name") or "지원현황.xlsx")).replace("\x00", "")
             stem = stem[:-5] if stem.endswith(".xlsx") else stem
+            stem = re.sub(r"^[.\s]+", "", stem).strip() or "지원현황"
+            try:
+                raw_xlsx = base64.b64decode(body.get("data") or "", validate=True)
+            except Exception:
+                self._send_json(400, {"ok": False, "error": "Invalid base64 xlsx payload"})
+                return
             folder = os.path.expanduser("~/Downloads")
             name, n = f"{stem}.xlsx", 2
             while os.path.exists(os.path.join(folder, name)):
                 name, n = f"{stem} {n}.xlsx", n + 1
             with open(os.path.join(folder, name), "wb") as f:
-                f.write(base64.b64decode(body.get("data") or ""))
+                f.write(raw_xlsx)
             self._send_json(200, {"ok": True, "name": name})
             return
 
@@ -532,8 +571,9 @@ class AppHandler(BaseHTTPRequestHandler):
 
         if path == "/api/autostart":
             enabled = bool(body.get("enabled", False))
-            interval = int(body.get("interval_minutes") or load_settings().get("interval_minutes") or 15)
-            save_settings({"interval_minutes": interval})
+            with DATA_LOCK:
+                interval = int(body.get("interval_minutes") or load_settings().get("interval_minutes") or 15)
+                save_settings({"interval_minutes": interval})
             status = set_autostart(enabled, interval)
             self._send_json(200, {"ok": "error" not in status, "autostart": status})
             return
@@ -560,7 +600,7 @@ class AppHandler(BaseHTTPRequestHandler):
                 if not cur.get("starred") and not cur.get("stage") and not cur.get("memo"):
                     bms.pop(jid, None)
                 else:
-                    cur["updated"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+                    cur["updated"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds")
                     bms[jid] = cur
                 save_bookmarks(bms)
             self._send_json(200, {"ok": True, "bookmarks": bms})
@@ -573,26 +613,31 @@ class AppHandler(BaseHTTPRequestHandler):
                 return
             now_kst = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
             with DATA_LOCK:
-                st = load_json(STATE_PATH, {})
-                st.setdefault("dismissed_jobs", {})[jid] = now_kst
-                save_json(STATE_PATH, st)
+                with open(LOCK_PATH, "w") as flk:
+                    fcntl.flock(flk, fcntl.LOCK_EX)
+                    try:
+                        st = load_json(STATE_PATH, {})
+                        st.setdefault("dismissed_jobs", {})[jid] = now_kst
+                        save_json(STATE_PATH, st)
 
-                docs = load_json(DOCS_JOBS_PATH, {})
-                if isinstance(docs.get("jobs"), list):
-                    for j in docs["jobs"]:
-                        if j.get("id") == jid:
-                            j["closed"] = True
-                    open_h = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") != "의원·로컬"]
-                    open_c = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") == "의원·로컬"]
-                    docs.setdefault("summary", {})["open_jobs"] = len(open_h)
-                    docs["summary"]["clinic_open_jobs"] = len(open_c)
-                    save_json(DOCS_JOBS_PATH, docs)
+                        docs = load_json(DOCS_JOBS_PATH, {})
+                        if isinstance(docs.get("jobs"), list):
+                            for j in docs["jobs"]:
+                                if j.get("id") == jid:
+                                    j["closed"] = True
+                            open_h = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") != "의원·로컬"]
+                            open_c = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") == "의원·로컬"]
+                            docs.setdefault("summary", {})["open_jobs"] = len(open_h)
+                            docs["summary"]["clinic_open_jobs"] = len(open_c)
+                            save_json(DOCS_JOBS_PATH, docs)
 
-                cache = load_json(CLINIC_CACHE_PATH, {})
-                if isinstance(cache.get("clinic_jobs"), list):
-                    cache["clinic_jobs"] = [j for j in cache["clinic_jobs"] if j.get("id") != jid]
-                    cache["deep_hospital_jobs"] = [j for j in (cache.get("deep_hospital_jobs") or []) if j.get("id") != jid]
-                    save_json(CLINIC_CACHE_PATH, cache)
+                        cache = load_json(CLINIC_CACHE_PATH, {})
+                        if isinstance(cache.get("clinic_jobs"), list):
+                            cache["clinic_jobs"] = [j for j in cache["clinic_jobs"] if j.get("id") != jid]
+                            cache["deep_hospital_jobs"] = [j for j in (cache.get("deep_hospital_jobs") or []) if j.get("id") != jid]
+                            save_json(CLINIC_CACHE_PATH, cache)
+                    finally:
+                        fcntl.flock(flk, fcntl.LOCK_UN)
             self._send_json(200, {"ok": True})
             return
 

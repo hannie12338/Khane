@@ -45,7 +45,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Install Korean OCR (image-only postings)
         continue-on-error: true
@@ -54,6 +54,7 @@ jobs:
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor
 
       - name: Run radiographer job tracker
+        id: run_tracker
         timeout-minutes: 15
         env:
           PYTHONUNBUFFERED: '1'
@@ -79,18 +80,22 @@ jobs:
           python3 scripts/make_hospital_index.py || true  # 병원 정보가 바뀌었으면 첫 화면용 작은 목록도 맞춘다
 
       - name: Commit updated jobs & state
-        if: always()  # 수집이 중간에 끊겨도 저장된 결과는 올린다
+        if: always()  # 수집이 중간에 끊겨도 저장된 결과는 올린다(단, state.json 미갱신 시 중복 알림 방지를 위해 jobs.json은 제외)
         run: |
           git config user.name "rad-tracker-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/jobs.json data/state.json data/history.json
+          if [ "${{ steps.run_tracker.outcome }}" = "success" ]; then
+            git add docs/jobs.json data/state.json data/history.json
+          else
+            git add data/state.json data/history.json
+          fi
           [ -f data/clinic_cache.json ] && git add data/clinic_cache.json
           [ -f docs/eligibility.json ] && git add docs/eligibility.json
           [ -f docs/hospital_index.json ] && git add docs/hospital_index.json
           [ -f data/alt_body_cache.json ] && git add data/alt_body_cache.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radiographer jobs ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
-            # 그 사이 맥이 올렸으면 최신 코드 위에 이번 결과 파일을 다시 얹는다(알림 기록이 사라지면 중복 발송)
+            # 그 사이 맥이 올렸으면 최신 코드 위에 이번 결과 파일을 안전 병합(맥의 국내 전용 공고·마감일 보존)
             for try in 1 2 3; do
               git push && exit 0
               out=$(mktemp -d)
@@ -101,6 +106,8 @@ jobs:
               for f in $files; do
                 if [ "$f" = docs/eligibility.json ] && [ -f scripts/merge_eligibility.py ]; then
                   python3 scripts/merge_eligibility.py "$out/$f" "$f"  # 맥이 읽어낸 마감일을 지우지 않는다
+                elif [ "$f" = docs/jobs.json ] && [ -f scripts/merge_jobs.py ]; then
+                  python3 scripts/merge_jobs.py "$out/$f" "$f"  # 맥이 올린 국내 전용 공고·알림 대기 플래그 보존
                 else cp "$out/$f" "$f"; fi
                 git add "$f"
               done

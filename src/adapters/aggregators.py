@@ -108,14 +108,33 @@ def alias_display_org(org: str) -> str:
     return _DISPLAY_ALIASES.get(re.sub(r"\s+", "", str(org or "")), org)
 
 
+_EXTRA_ORG_ALIASES = {
+    "강원특별자치도영월의료원": "강원특별자치도 영월의료원",
+    "영남대학 영천병원": "영남대학교 영천병원",
+    "H+양지병원": "에이치플러스양지병원",
+    "천주교부산교구메리놀병원": "메리놀병원",
+    "검단 탑 종합병원": "검단탑병원",
+    "메디필드 한강병원": "메디필드한강병원",
+    "천성원 한일병원": "한일병원",
+    "동두천 중앙성모병원": "동두천중앙성모병원",
+}
+_NON_HOSPITAL_HEADHUNTERS = frozenset({"가치컨설팅"})
+
+
 def canonicalize_display_org(org: str, title: str = "") -> str:
     """Resolve proxy/parent/corporate-only org names (e.g. 인재채움뱅크, 근로복지공단, (의)OO의료재단) to clean hospital names."""
-    raw_org = _clean_text(org)
+    raw_org = _clean_text(org).lstrip("/· ").strip()
     raw_title = _clean_text(title)
-    if not raw_org:
+    if not raw_org or raw_org in _NON_HOSPITAL_HEADHUNTERS:
         return ""
+    if raw_org in _EXTRA_ORG_ALIASES:
+        return _EXTRA_ORG_ALIASES[raw_org]
     if alias_display_org(raw_org) != raw_org:
         return alias_display_org(raw_org)
+    # Strip welfare/religious foundation prefix like "(복)양친사회복지회 성남중앙병원"
+    m_bok = re.match(r"^\(복\)\s*[가-힣A-Za-z0-9]+(?:회|재단)\s+(.+(?:병원|의료원))$", raw_org)
+    if m_bok:
+        return _clean_text(m_bok.group(1))
 
     # 1. Proxy posting accounts (e.g. 인재채움뱅크 posting `[근로복지공단 대전병원] ...`)
     if any(px in raw_org for px in _PROXY_ORGS):
@@ -252,13 +271,18 @@ def _extract_region(text: str, *, prefer_text: str = "") -> Tuple[str, str]:
 
 def _parse_mmdd_deadline(text: str) -> Optional[str]:
     """Parse ~YYYY.MM.DD or (~)MM.DD / MM-DD into validated YYYY-MM-DD with bidirectional year rollover."""
-    m_full = re.search(r"(?:~|\b)(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?!\d)", text)
+    m_full = re.search(r"~\s*(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?!\d)", text) or re.search(
+        r"\b(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?!\d)", text
+    )
     if m_full:
         try:
             return dt.date(int(m_full.group(1)), int(m_full.group(2)), int(m_full.group(3))).isoformat()
         except ValueError:
             pass
-    m = re.search(r"(?:~|\b)(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*\([월화수목금토일]\))?(?!\d)", text)
+    # Prioritize explicit ~MM.DD end date over start date in ranges like "12.20 ~ 12.28"
+    m = re.search(r"~\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*\([월화수목금토일]\))?(?!\d)", text) or re.search(
+        r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*\([월화수목금토일]\))?(?!\d)", text
+    )
     if m:
         mo, day = int(m.group(1)), int(m.group(2))
         if 1 <= mo <= 12 and 1 <= day <= 31:

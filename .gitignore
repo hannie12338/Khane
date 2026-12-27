@@ -4,6 +4,7 @@ data/*.csv
 data/secrets.json
 data/hospital_intel.json
 data/.tracker.lock
+data/.git.lock
 data/*.log
 *.log
 __pycache__/

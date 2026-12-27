@@ -9,10 +9,22 @@ def merge(mine, theirs):
     jobs = dict(mine.get("jobs") or {})
     for jid, old in (theirs.get("jobs") or {}).items():
         new = jobs.get(jid)
-        if new is None or old.get("auto") is False or (old.get("deadline") and not new.get("deadline")):
+        if new is None or old.get("auto") is False:
             jobs[jid] = old
-        elif old.get("gv", 0) > new.get("gv", 0):  # 한쪽이 읽어낸 졸업예정자 판별은 남긴다
-            jobs[jid] = {**new, "grad": old.get("grad"), "gv": old["gv"]}
+            continue
+        merged = dict(new)
+        if old.get("deadline") and not merged.get("deadline"):
+            merged["deadline"] = old["deadline"]
+        if old.get("time") and not merged.get("time"):
+            merged["time"] = old["time"]
+            if old.get("tv"):
+                merged["tv"] = old["tv"]
+            if old.get("td"):
+                merged["td"] = old["td"]
+        if old.get("gv", 0) > merged.get("gv", 0):
+            merged["grad"] = old.get("grad")
+            merged["gv"] = old["gv"]
+        jobs[jid] = merged
     return {**mine, "jobs": jobs, "wk": {**(theirs.get("wk") or {}), **(mine.get("wk") or {})}}
 
 

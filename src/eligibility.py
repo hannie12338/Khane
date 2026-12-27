@@ -287,7 +287,7 @@ def classify(text: str, title: str = "") -> Dict[str, Any]:
     rad = radiographer_career(text)
     if rad:
         return {"req": " · ".join(conds + [rad["req"]]), "block": rad["block"] or bool(conds)}
-    if not start or "면허" not in text[start.start():start.start() + 1200]:
+    if not start or not re.search(r"면허|자격증", text[start.start():start.start() + 1200]):
         return {"req": " · ".join(conds) or UNKNOWN, "block": bool(conds)}
     area = text[start.start():start.start() + 1200]
     for m in _EXP.finditer(area):
@@ -369,14 +369,20 @@ def agg_detail(url: str, getter: Callable[[str], str]) -> Optional[Dict[str, str
     """수집 사이트별로 (경력 칸, 본문 평문, 본문 HTML). 모르는 사이트는 None."""
     host = urllib.parse.urlsplit(url).netloc
     if "saramin" in host:
-        rec = re.search(r"rec_idx=(\d+)", url).group(1)
+        m_rec = re.search(r"rec_idx=(\d+)", url)
+        if not m_rec:
+            return None
+        rec = m_rec.group(1)
         page = getter(f"https://www.saramin.co.kr/zf_user/jobs/view?rec_idx={rec}")
         raw = getter(f"https://www.saramin.co.kr/zf_user/jobs/relay/view-detail?rec_idx={rec}&rec_seq=0")
         m = re.search(r'name="description" content="[^"]*?경력:\s*([^,"]+)', page)
         return {"career": m.group(1) if m else "", "body": page_text(raw), "raw": raw,
                 "head": page_text(page), "page": page}
     if "jobkorea" in host:
-        gno = re.search(r"GI_Read/(\d+)", url).group(1)
+        m_gno = re.search(r"GI_Read/(\d+)", url)
+        if not m_gno:
+            return None
+        gno = m_gno.group(1)
         page = getter(f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gno}")
         raw = getter(f"https://www.jobkorea.co.kr/Recruit/GI_Read_Comt_Ifrm?Gno={gno}")
         m = re.search(r'name="description" content="[^"]*?경력\s*:\s*([^,"]+)', page)
@@ -495,9 +501,10 @@ def update_eligibility(
                 if "work24" in url:
                     if work24 is None:
                         work24 = _work24_careers()
-                    auth = re.search(r"wantedAuthNo=([A-Z0-9]+)", url).group(1)
-                    if auth not in work24:
+                    m_auth = re.search(r"wantedAuthNo=([A-Z0-9]+)", url)
+                    if not m_auth or m_auth.group(1) not in work24:
                         continue
+                    auth = m_auth.group(1)
                     info = {"career": work24[auth], "body": "", "raw": ""}
                 else:
                     info = agg_detail(url, getter)
@@ -630,6 +637,11 @@ def update_eligibility(
         del entries[k]
     for k in [k for k in stuck if k not in alive]:
         del stuck[k]
+    wk = data.get("wk")
+    if isinstance(wk, dict):
+        stale_wk = [k for k in wk if k not in alive]
+        for k in stale_wk:
+            del wk[k]
     if not stuck:
         data.pop("stuck", None)
     if done or stale or prev or "inflight" in data:

@@ -24,11 +24,12 @@ PING = "data/kr_ping.json"
 PING_AFTER_SEC = 10 * 60      # 마지막 자동 수집이 이보다 오래됐으면 Actions 를 깨운다
 REFRESH_AFTER_SEC = 6 * 3600  # 변화가 없어도 이 간격으로는 수집 결과를 올린다
 DEEP_EVERY_SEC = 12 * 3600   # 의원·채용사이트(메디잡·고용24 등, 알바 포함)는 하루 2번. 해외 서버에선 막혀 여기서만 된다
-DEEP_MARK = Path(tempfile.gettempdir()) / "rad-tracker-kr.deep"
+KST = dt.timezone(dt.timedelta(hours=9))
+GIT_LOCK_PATH = REPO / "data" / ".git.lock"
 
 
 def log(msg):
-    print(f"[kr {dt.datetime.now():%m-%d %H:%M:%S}] {msg}", flush=True)
+    print(f"[kr {dt.datetime.now(KST):%m-%d %H:%M:%S}] {msg}", flush=True)
 
 
 def git(*args, cwd=REPO, check=True):
@@ -84,7 +85,8 @@ def cycle(work):
     before_weekends = weekends()
 
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "TELEGRAM_"))}
-    deep = not DEEP_MARK.exists() or time.time() - DEEP_MARK.stat().st_mtime > DEEP_EVERY_SEC
+    cache_ts = float(read(work / "data/clinic_cache.json").get("synced_ts") or 0)
+    deep = (time.time() - cache_ts) > DEEP_EVERY_SEC
     cmd = [sys.executable, "src/tracker.py", "--dry-run", "--write-docs"] + (["--deep-clinics"] if deep else [])
     subprocess.run(cmd, cwd=work, env=env, check=True, timeout=1500 if deep else 900)
     new = read(work / "docs/jobs.json")
@@ -106,24 +108,30 @@ def cycle(work):
     before, after = geo(base), geo(new)
 
     key = lambda jobs: {i: j.get("deadline") for i, j in jobs.items()}
-    changed = key(before) != key(after) or before_images != image_deadlines() or before_grads != grads() or bool(weekends() - before_weekends)
-    send_data = deep or changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
+    jobs_changed = key(before) != key(after)
+    elig_changed = before_images != image_deadlines() or before_grads != grads() or bool(weekends() - before_weekends)
+    send_data = deep or jobs_changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
     starred_changed = sync_reminders(work)
     if starred_changed:
         git("add", "data/reminders.json", cwd=work)
-    idle = not 7 <= dt.datetime.now().hour < 23  # 밤에는 Actions 예약 실행에 맡긴다
-    if not send_data and not starred_changed and (idle or commit_age("update radiographer jobs") < PING_AFTER_SEC):
+    idle = not 7 <= dt.datetime.now(KST).hour < 23  # 밤에는 Actions 예약 실행에 맡긴다
+    if not send_data and not elig_changed and not starred_changed and (idle or commit_age("update radiographer jobs") < PING_AFTER_SEC):
         log("변화 없음")
         return True
 
     ok = {h["portal_id"]: h.get("last_ok", "") for h in new.get("hospitals") or []
           if h.get("portal_id") in ids and h.get("status") == "ok"}
-    write(work / PING, {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "ok": ok})
 
     if send_data:
+        write(work / PING, {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": ok})
         git("add", *[f for f in GENERATED if (work / f).exists()], PING, cwd=work)
         message = "chore: 국내 IP 수집 반영"
+    elif elig_changed:
+        # eligibility.json(이미지 마감일·졸예·주말알바)만 바뀐 경우 jobs.json을 건드리지 않아 ok↔kr_only 핑퐁 커밋을 막는다
+        git("add", "docs/eligibility.json", cwd=work)
+        message = "chore: 국내 IP 자격·마감 보강"
     else:
+        write(work / PING, {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": ok})
         git("add", PING, cwd=work)
         message = "chore: 국내 IP 확인 신호"
     git("-c", "user.name=rad-tracker-mac", "-c", "user.email=rad-tracker@users.noreply.github.com",
@@ -132,8 +140,6 @@ def cycle(work):
     if pushed.returncode != 0:
         log(f"올리기 실패: {pushed.stderr.strip()[:200]}")
         return False
-    if deep:
-        DEEP_MARK.touch()
     waiting = sum(bool(j.get("unalerted")) for j in new.get("jobs") or [])
     log(f"{message} (국내 전용 {len(after)}건, 알림 대기 {waiting}건)")
     return True
@@ -191,19 +197,29 @@ def run_once(script, source, result, label):
 
 def update_app_folder():
     """맥 앱이 최신 목록을 보여 주도록 작업 폴더를 앞으로만 당긴다. 내가 고친 파일과 겹치면 건드리지 않는다."""
-    git("fetch", "-q", "origin", "main")
-    if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
-        return
-    if git("rev-list", "--count", "origin/main..HEAD").stdout.strip() != "0":
-        return
-    for f in GENERATED:  # 앱에서 수동 스캔하면 생기는 결과물. 다시 만들 수 있다
-        git("checkout", "-q", "--", f, check=False)
-    mine = set(git("diff", "--name-only", "HEAD").stdout.split())
-    incoming = set(git("diff", "--name-only", "HEAD", "origin/main").stdout.split())
-    if mine & incoming:
-        log(f"작업 폴더 갱신 건너뜀: {sorted(mine & incoming)}")
-        return
-    git("merge", "-q", "--ff-only", "origin/main", check=False)
+    GIT_LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(GIT_LOCK_PATH, "w") as glk:
+        try:
+            fcntl.flock(glk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            log("작업 폴더 갱신 건너뜀: 앱 Git 동기화 진행 중")
+            return
+        try:
+            git("fetch", "-q", "origin", "main")
+            if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
+                return
+            if git("rev-list", "--count", "origin/main..HEAD").stdout.strip() != "0":
+                return
+            for f in GENERATED:  # 앱에서 수동 스캔하면 생기는 결과물. 다시 만들 수 있다
+                git("checkout", "-q", "--", f, check=False)
+            mine = set(git("diff", "--name-only", "HEAD").stdout.split())
+            incoming = set(git("diff", "--name-only", "HEAD", "origin/main").stdout.split())
+            if mine & incoming:
+                log(f"작업 폴더 갱신 건너뜀: {sorted(mine & incoming)}")
+                return
+            git("merge", "-q", "--ff-only", "origin/main", check=False)
+        finally:
+            fcntl.flock(glk, fcntl.LOCK_UN)
 
 
 def main():

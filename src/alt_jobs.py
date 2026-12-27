@@ -46,14 +46,14 @@ _CORP_RAD_ROLE_RE = re.compile(r"방사선사|방사선|영상의학|X-?ray|초�
 _PRIVATE_ALT_RE = re.compile(
     r"어플리케이터|application|app\.?\s*specialist|\bcas\b|\bfse\b|field\s*service|"
     r"의료기기|의료\s*ai|의료영상|영상\s*ai|방사선\s*치료\s*솔루션|방사선\s*안전|방사선\s*검사|"
-    r"비파괴|임상\s*지원|임상\s*전문가|임상\s*응용|ra\b|qa\b|인허가|초음파.*(?:임상|application|어플|교육)|"
+    r"비파괴|임상\s*지원|임상\s*전문가|임상\s*응용|(?:의료|임상|방사선|인허가).{0,20}(?:\bra\b|\bqa\b)|인허가|초음파.*(?:임상|application|어플|교육)|"
     r"ct.*(?:어플|application|엔지니어|fse)|mr[i]?.*(?:어플|application|엔지니어|fse)|x-?ray",
     re.I,
 )
 
-# Exclude irrelevant industrial/construction/retail noise
+# Exclude irrelevant industrial/construction/retail/firmware/pure-sales noise
 _PRIVATE_NOISE_RE = re.compile(
-    r"카스|전자저울|토목|건축안전|건설안전|산업안전기사|소방안전|전기안전|보일러|지게차|용접사|도장|배관|청소|미화|조리|경비원",
+    r"카스|전자저울|토목|건축안전|건설안전|산업안전기사|소방안전|전기안전|보일러|지게차|용접사|도장|배관|청소|미화|조리|경비원|\bfw\s*qa\b|펌웨어\s*qa|전력전자|국내\s*영업|해외\s*영업|기술\s*영업",
     re.I,
 )
 
@@ -76,7 +76,7 @@ def _classify_alt_cat(org: str, title: str, source: str) -> str:
         return "기업 사내·부속의원"
     if source == "나라일터" or any(k in txt for k in ("관세청", "식약처", "식품의약품", "질병관리청", "보건복지부", "국립", "교정청", "병무청", "공무원", "전문경력관", "임기제")):
         return "공무원·국가기관"
-    if source == "잡알리오" or any(k in txt for k in ("건강보험", "심사평가원", "원자력", "안전정보원", "기초과학연구원", "한전", "공단", "연구원")):
+    if source == "잡알리오" or any(k in txt for k in ("건강보험", "심사평가원", "원자력", "안전정보원", "기초과학연구원", "보건환경연구원", "한전", "공단", "공사")):
         return "공기업·공공기관"
     if any(k in txt.lower() for k in ("의료ai", "의료 ai", "인공지능", "영상ai", "영상 ai", "루닛", "뷰노", "제이엘케이", "코어라인", "팬토믹스", "딥노이드", "휴런", "메디컬아이피", "임상시험", "cro", "cra")):
         return "의료AI·CRO"
@@ -169,7 +169,7 @@ def _scrape_gojobs() -> List[Dict[str, Any]]:
             )
             sal_lbl, sal_est = _extract_salary_from_text(f"{title} {row_text}")
             out.append({
-                "id": make_job_id("alt_gojobs", title, detail_url),
+                "id": make_job_id("alt_gojobs", detail_url, title),
                 "org": org,
                 "title": title,
                 "url": detail_url,
@@ -252,7 +252,7 @@ def _scrape_alio_alt() -> List[Dict[str, Any]]:
             detail_url = f"https://job.alio.go.kr/recruitview.do?idx={idx}"
             sal_lbl, sal_est = _extract_salary_from_text(f"{title} {' '.join(tds)}")
             out.append({
-                "id": make_job_id("alt_alio", title, detail_url),
+                "id": make_job_id("alt_alio", detail_url, title),
                 "org": org,
                 "title": title,
                 "url": detail_url,
@@ -334,7 +334,8 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
             ctx_clean = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(ctx)))
             m_dl = re.search(r"~\s*(\d{2}/\d{2}|\d{4}\.\d{2}\.\d{2})", ctx_clean)
             if m_dl:
-                deadline = parse_date_str(m_dl.group(1)) or ""
+                from .adapters.aggregators import _parse_mmdd_deadline
+                deadline = parse_date_str(m_dl.group(1)) or _parse_mmdd_deadline("~" + m_dl.group(1)) or ""
             if deadline and deadline < today_iso:
                 continue
 
@@ -342,7 +343,7 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
             clean_url = f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gi_id}"
             sal_lbl, sal_est = _extract_salary_from_text(f"{title} {ctx_clean[:500]}")
             out.append({
-                "id": make_job_id("alt_jk", title, clean_url),
+                "id": make_job_id("alt_jk", clean_url, title),
                 "org": org,
                 "title": title,
                 "url": clean_url,
@@ -413,8 +414,9 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
             deadline = ""
             m_dl = re.search(r'class="date"[^>]*>(.*?)</span>', block, re.S | re.I)
             if m_dl:
+                from .adapters.aggregators import _parse_mmdd_deadline
                 dl_txt = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_dl.group(1))))
-                deadline = parse_date_str(dl_txt) or ""
+                deadline = parse_date_str(dl_txt) or _parse_mmdd_deadline(dl_txt) or ""
             if deadline and deadline < today_iso:
                 continue
 
@@ -425,7 +427,7 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
             clean_url = f"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx={rec_idx}"
             sal_lbl, sal_est = _extract_salary_from_text(f"{title} {loc_txt}")
             out.append({
-                "id": make_job_id("alt_sr", title, clean_url),
+                "id": make_job_id("alt_sr", clean_url, title),
                 "org": org,
                 "title": title,
                 "url": clean_url,
@@ -510,7 +512,7 @@ def _scrape_corp_sites() -> List[Dict[str, Any]]:
             if not hit.get("ri"):
                 continue
             out.append({
-                "id": make_job_id("alt_corp", title, url),
+                "id": make_job_id("alt_corp", url, title),
                 "org": org,
                 "title": title,
                 "url": url,
@@ -524,8 +526,9 @@ def _scrape_corp_sites() -> List[Dict[str, Any]]:
                 "ri_hint": "RI 면허 응시 가능",
             })
     try:
+        from .storage import save_json
         keep = dict(list(cache.items())[-300:])
-        _BODY_CACHE_PATH.write_text(json.dumps(keep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        save_json(_BODY_CACHE_PATH, keep)
     except Exception:
         pass
     return out
@@ -537,7 +540,7 @@ _BIGCO_TITLE_RE = re.compile(r"방사선|의료기사|영상의학")
 
 def _bigco_item(org: str, title: str, url: str, deadline: str, region: str) -> Dict[str, Any]:
     return {
-        "id": make_job_id("alt_corp", title, url),
+        "id": make_job_id("alt_corp", url, title),
         "org": org,
         "title": title,
         "url": url,
