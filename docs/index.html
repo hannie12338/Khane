@@ -7678,6 +7678,9 @@ function loadQrLib(){
   if (window.qrcode) return Promise.resolve(window.qrcode);
   return new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "./vendor/qrcode.min.js"; sc.onload = () => ok(window.qrcode); sc.onerror = no; document.head.appendChild(sc); });
 }
+const IS_IOS_DEV = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_STANDALONE_PWA = !!(window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true);
+
 // QR을 찍어 들어온 링크(#pair=코드)면 바로 연결하고, 주소창에서 코드를 지운다
 async function handlePairLink(){
   const m = location.hash.match(/^#pair=(.+)$/); if (!m) return;
@@ -7685,10 +7688,21 @@ async function handlePairLink(){
   const parsed = decodeSyncCode(decodeURIComponent(m[1]));
   if (!parsed){ toast("연결 링크가 잘못됐어요. 맥에서 QR을 다시 띄워 주세요.", "err"); return; }
   const cur = loadSyncConfig();
-  if (cur && cur.gist_id === parsed.gist_id && cur.token === parsed.token){ toast("이미 같은 코드로 연결돼 있어요.", "ok"); return; }
+  if (cur && cur.gist_id === parsed.gist_id && cur.token === parsed.token){
+    toast("이미 같은 코드로 연결돼 있어요.", "ok");
+    if (IS_IOS_DEV && !IS_STANDALONE_PWA) openSyncModal();
+    return;
+  }
   if (cur && cur.gist_id !== parsed.gist_id && !confirm("이 기기는 다른 코드에 연결돼 있어요. QR의 코드로 바꿀까요? (이 기기 기록은 합쳐서 옮겨요)")) return;
   toast("QR 코드로 연결하는 중…", "ok");
-  if (await connectSyncCode(parsed)) toast("연결했어요. 별표·지원 기록을 맞췄어요.", "ok");
+  if (await connectSyncCode(parsed)){
+    if (IS_IOS_DEV && !IS_STANDALONE_PWA){
+      toast("Safari 연결 완료! 홈 화면 앱으로 옮기려면 코드를 복사해 앱에서 1번만 연결하세요.", "ok");
+      openSyncModal();
+    } else {
+      toast("연결했어요. 별표·지원 기록을 맞췄어요.", "ok");
+    }
+  }
 }
 function openSyncModal(){
   SHEET_HOSP = "";
@@ -7702,7 +7716,17 @@ function openSyncModal(){
   if (cfg){
     const code = encodeSyncCode(cfg.token, cfg.gist_id);
     const lastTxt = cfg.last_sync ? new Date(cfg.last_sync).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit" }) : "기록 없음";
+    const iosHandoffBox = (IS_IOS_DEV && !IS_STANDALONE_PWA) ? `
+      <div class="exam-box" style="margin-bottom:12px;border-color:var(--accent-line);background:var(--accent-soft)">
+        <div class="exam-box-name" style="color:var(--accent)">홈 화면 앱(아이콘)으로 쓰시나요? (1회 옮기기)</div>
+        <div class="exam-box-det" style="margin-bottom:8px">
+          아이폰은 <b>Safari</b>와 <b>홈 화면에 추가한 앱</b>의 저장소가 분리되어 있어, 홈 화면 앱을 열면 처음 1번은 미연결로 뜹니다.<br>
+          ① 아래 <b>페어링 코드 복사</b> → ② 홈 화면 트래커 앱 열기 → ③ 상단 <b>동기화</b> → <b>복사한 코드로 바로 연결</b> (이후엔 영구 유지)
+        </div>
+        <button type="button" class="btn sm primary" id="btnIosCopyHandoff">페어링 코드 복사 (홈 화면 앱용)</button>
+      </div>` : "";
     $("sheetBody").innerHTML = `
+      ${iosHandoffBox}
       ${cfg.err?.auth ? `<div class="exam-box" style="margin-bottom:12px;border-color:var(--warn)"><div class="exam-box-name" style="color:var(--warn)">GitHub 토큰이 만료됐거나 맞지 않아요</div><div class="exam-box-det">다른 기기 기록은 계속 받아 오고 있어요. 아래 '토큰 바꾸기'에 새 토큰을 넣으면 올리기도 다시 되고, 다른 기기는 다음 동기화 때 새 토큰을 알아서 받아요.</div></div>` : ""}
       <div class="exam-box" style="margin-bottom:12px">
         <div class="exam-box-name">연결 상태</div>
@@ -7771,7 +7795,7 @@ function openSyncModal(){
       }
       openSyncModal();
     });
-    $("btnCopySyncCode").addEventListener("click", async () => {
+    const copySyncCodeAction = async () => {
       let copied = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText){
@@ -7791,13 +7815,15 @@ function openSyncModal(){
         } catch (e) {}
       }
       if (copied){
-        toast("페어링 코드를 복사했습니다. 폰에 붙여넣으세요.", "ok");
+        toast(IS_IOS_DEV && !IS_STANDALONE_PWA ? "복사 완료! 이제 홈 화면 앱을 열고 동기화 → '복사한 코드로 바로 연결'을 누르세요." : "페어링 코드를 복사했습니다. 폰에 붙여넣으세요.", "ok");
       } else {
         const inp = $("syncCodeOut");
         inp.type = "text"; inp.focus(); inp.select();
-        toast("전체 선택(⌘A) 후 복사(⌘C)해 주세요.", "ok");
+        toast("전체 선택 후 복사해 주세요.", "ok");
       }
-    });
+    };
+    $("btnCopySyncCode").addEventListener("click", copySyncCodeAction);
+    if ($("btnIosCopyHandoff")) $("btnIosCopyHandoff").addEventListener("click", copySyncCodeAction);
     const pairLink = PAIR_URL + "#pair=" + encodeURIComponent(code);
     $("btnPairQr").addEventListener("click", async () => {
       const box = $("pairQrBox"); box.hidden = !box.hidden; if (box.hidden) return;
@@ -7830,13 +7856,22 @@ function openSyncModal(){
       openSyncModal();
     });
   } else {
+    const standaloneNote = IS_STANDALONE_PWA ? `
+      <div class="exam-box" style="margin-bottom:12px;border-color:var(--accent-line);background:var(--accent-soft)">
+        <div class="exam-box-name" style="color:var(--accent)">홈 화면 앱은 Safari와 저장소가 별개예요 (1회만 연결)</div>
+        <div class="exam-box-det">Safari(또는 맥)에서 페어링 코드나 QR 연결 링크를 복사한 뒤 아래 <b>복사한 코드로 바로 연결</b>을 1번만 누르세요. 홈 화면 앱에 연결하면 이후에는 풀리지 않고 영구 유지됩니다.</div>
+      </div>` : "";
     $("sheetBody").innerHTML = `
+      ${standaloneNote}
       <div class="exam-box" style="margin-bottom:12px">
-        <div class="exam-box-name">이미 다른 기기에서 쓰는 중이면 · 그 기기의 코드 붙여넣기</div>
-        <div class="exam-box-det" style="margin-bottom:8px">폰·맥미니 등 이미 연결된 기기의 '동기화' 창에 있는 <code>RADSYNC1:...</code> 코드를 넣으세요. 같은 코드여야 별표·지원 기록이 합쳐집니다.</div>
-        <input type="text" class="input" id="syncCodeIn" placeholder="RADSYNC1:..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;font-family:monospace;font-size:12px">
+        <div class="exam-box-name">이미 다른 기기에서 쓰는 중이면 · 그 기기의 코드 연결</div>
+        <div class="exam-box-det" style="margin-bottom:8px">Safari·맥 앱의 '동기화' 창에서 복사한 <code>RADSYNC1:...</code> 코드나 QR 연결 링크를 바로 넣으세요.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <button type="button" class="btn sm primary" id="btnPasteConnect">복사한 코드로 바로 연결</button>
+        </div>
+        <input type="text" class="input" id="syncCodeIn" placeholder="또는 여기에 직접 붙여넣기 (RADSYNC1:...)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;font-family:monospace;font-size:12px">
         <div style="margin-top:8px">
-          <button type="button" class="btn sm primary" id="btnConnectCode">코드로 연결 &amp; 동기화</button>
+          <button type="button" class="btn sm" id="btnConnectCode">입력한 코드로 연결 &amp; 동기화</button>
         </div>
       </div>
       <div class="exam-box">
@@ -7852,6 +7887,30 @@ function openSyncModal(){
         </div>
       </div>
     `;
+    if ($("btnPasteConnect")) $("btnPasteConnect").addEventListener("click", async () => {
+      let clip = "";
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText){
+          clip = await navigator.clipboard.readText();
+        }
+      } catch (e) {}
+      if (!clip){
+        toast("클립보드 읽기가 막혔어요. 아래 입력칸을 길게 눌러 직접 붙여넣기 해 주세요.", "err");
+        $("syncCodeIn")?.focus();
+        return;
+      }
+      const parsed = decodeSyncCode(clip);
+      if (!parsed){
+        toast("클립보드에 올바른 페어링 코드(RADSYNC1:...)가 없어요. Safari/맥에서 먼저 복사해 주세요.", "err");
+        return;
+      }
+      $("syncCodeIn").value = clip.trim();
+      $("btnPasteConnect").disabled = true;
+      $("btnConnectCode").disabled = true;
+      const ok = await connectSyncCode(parsed);
+      if (!ok){ $("btnPasteConnect").disabled = false; $("btnConnectCode").disabled = false; }
+      openSyncModal();
+    });
     $("btnConnectCode").addEventListener("click", async () => {
       const parsed = decodeSyncCode($("syncCodeIn").value);
       if (!parsed){ toast("올바른 RADSYNC1:... 페어링 코드가 아닙니다.", "err"); return; }
