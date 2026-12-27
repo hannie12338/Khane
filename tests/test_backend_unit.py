@@ -51,10 +51,13 @@ def test_classifier_role_emp_dept():
 
 
 def test_mmdd_deadline_prefers_end_date():
+    from src.eligibility import parse_period_end
     dl = _parse_mmdd_deadline("접수기간 12.20 ~ 12.28")
     assert dl is not None and dl.endswith("-12-28"), f"Expected 12-28, got {dl}"
     dl2 = _parse_mmdd_deadline("2026.12.21 ~ 2026.12.30")
     assert dl2 == "2026-12-30", f"Expected 2026-12-30, got {dl2}"
+    assert parse_period_end("접수기간: 2026.12.21 ~ 12.28") == "2026-12-28"
+    assert parse_period_end("접수기간: 2026.12.28 ~ 01.05") == "2027-01-05"
     print("PASS test_mmdd_deadline_prefers_end_date")
 
 

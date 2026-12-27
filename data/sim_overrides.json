@@ -52,9 +52,9 @@
       "regime": "pass_fail_screen",
       "tier": "상급종합",
       "scoring_formula": "면허 + 공인영어성적(TOEIC·TEPS·TOEFL·TOEIC-S·OPIc 중 1개) 필수 자격 확인 → 필기 → 면접",
-      "official_toeic_cut": 600,
+      "official_toeic_cut": 700,
       "cutoff": -1.5436,
-      "toeic_alt_speak": "IM1",
+      "toeic_alt_speak": "IM2",
       "beds": 1051,
       "stages": [
         "서류",
@@ -64,7 +64,8 @@
       "stratum": "regional_tertiary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "부산"
+      "region": "부산",
+      "toeic_cut_regular_only": true
     },
     "국립중앙의료원": {
       "stage_note": "2026.12 계약직 기준: 면허성적·전공 5과목(2학점+, P/F·교양 제외)·공인영어 정량 10배수(종병 1년+ 우대) → 통합역량검사 → 면접",
@@ -110,7 +111,8 @@
       "stratum": "regional_secondary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "경남"
+      "region": "경남",
+      "toeic_cut_regular_only": true
     },
     "강릉아산병원": {
       "stage_note": "서류 후 면접 진행 (공고별 확인)",
@@ -177,15 +179,14 @@
       "region": "경기"
     },
     "국민건강보험 일산병원": {
-      "stage_note": "2026.06 정규직(5명) 기준 500병상 이상 종합병원 1년 이상 경력 필수 (채용 공고별 확인 필요)",
+      "stage_note": "2024~2026 다년 공고 분석: 정규직 공채는 500병상+ 종합병원 6개월~1년 경력 요구 비중 높으나, 기간제·대체인력은 무경력 가능 (공고별 상이)",
       "w_toeic": 0.6678,
       "w_gpa": 0.5464,
       "has_next_exam": false,
       "exp_weight": 0.45,
       "regime": "competitive",
       "tier": "공공·의료원",
-      "scoring_formula": "필수 자격: 500병상 이상 종합병원 1년+ 경력 (2026.06 정규직 기준 · 공식 배점표 비공개)",
-      "official_min_exp": 12,
+      "scoring_formula": "정규직: 500병상+ 종합병원 6개월~1년 경력 요구 빈번 / 기간제·대체인력 무경력 가능 (공고별 확인)",
       "official_toeic_cut": 0,
       "cutoff": -0.25,
       "beds": 831,
@@ -196,7 +197,10 @@
       "stratum": "public",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "경기"
+      "region": "경기",
+      "exp_policy": "varies",
+      "exp_varies_months": 12,
+      "exp_policy_note": "2024~2026 다년 공고 분석: 정규직 공채는 500병상+ 종합병원 6개월~1년 경력 요구 비중 높으나, 기간제·대체인력은 무경력 가능 (공고별 상이)"
     },
     "전남대학교병원": {
       "stage_note": "2026 상반기 수습직 보건직(방사선사): 서류 배점 없이 필기 점수에 공인영어 30% 정량 직결(1명 3명·2명 5명·3명+ 2배수)",
@@ -207,7 +211,7 @@
       "regime": "pass_fail_screen",
       "tier": "상급종합",
       "scoring_formula": "서류 적부 → 필기(전공 70% + 공인영어 30% 환산 합산, 과목40·평균60) → 면접 · 최종 = 필기 70% + 면접 30%",
-      "official_toeic_cut": 0,
+      "official_toeic_cut": 700,
       "cutoff": -1.5753,
       "beds": 1045,
       "stages": [
@@ -218,7 +222,8 @@
       "stratum": "regional_tertiary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "광주"
+      "region": "광주",
+      "toeic_cut_regular_only": true
     },
     "칠곡경북대학교병원": {
       "stage_note": "인사규정 제12조 조건부 전환제(배수 초과 시 서류평가 발동) + 청년인턴 우대 → 정규 필기 → 면접 (임시직 필기 생략 다수)",
@@ -306,7 +311,8 @@
       "stratum": "regional_tertiary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "전북"
+      "region": "전북",
+      "toeic_cut_regular_only": true
     },
     "한국원자력의학원 원자력병원": {
       "stage_note": "2026.11 정규직전환 5급: 국내 정기 TOEIC 600+ 필수(Speaking 대체 불가) → 필기 30점(법규·영상, 과락 60) → 인성 → 면접 40점",
@@ -330,7 +336,8 @@
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
       "region": "서울",
-      "toeic_no_speak_alt": true
+      "toeic_no_speak_alt": true,
+      "toeic_cut_regular_only": true
     },
     "인제대학교 해운대백병원": {
       "stage_note": "서류 후 AI·인성검사 및 면접 진행",
@@ -420,15 +427,14 @@
       "region": "서울"
     },
     "국립암센터": {
-      "stage_note": "2026.11 정규직 기준: 종합병원 경력 필수(영상 6개월+ / 방종 3개월+), 필기 없음, 암센터 청년인턴 1~3점 가점",
+      "stage_note": "2024~2026 다년 공고 분석: 정규직(영상 6개월+ · 방종 3개월+)은 경력 요구 빈번하나, 청년인턴·임시직·일부 신입 공고는 무경력 지원 가능 (공고별 상이)",
       "w_toeic": 0.6678,
       "w_gpa": 0.5464,
       "has_next_exam": false,
       "exp_weight": 0.45,
       "regime": "competitive",
       "tier": "공공·의료원",
-      "scoring_formula": "혼합 100점(10배수 · 과락 60): 교육 25 + 경력·경험 25 + 자소서 50 (필수: 종합병원 6개월+ / 방종 3개월+)",
-      "official_min_exp": 6,
+      "scoring_formula": "혼합 100점: 교육 25 + 경력·경험 25 + 자소서 50 · 필기 없음 · 경력 요건 공고별 상이(정규 3~6개월 빈번/인턴·임시직 무경력)",
       "official_toeic_cut": 0,
       "cutoff": -0.35,
       "beds": 599,
@@ -438,11 +444,11 @@
       ],
       "stratum": "public",
       "degree3_penalty": 0.0,
-      "official_min_exp_dept": {
-        "방종": 3
-      },
       "kuksi_weight": 0.0,
-      "region": "경기"
+      "region": "경기",
+      "exp_policy": "varies",
+      "exp_varies_months": 6,
+      "exp_policy_note": "2024~2026 다년 공고 분석: 정규직(영상 6개월+ · 방종 3개월+)은 경력 요구 빈번하나, 청년인턴·임시직·일부 신입 공고는 무경력 지원 가능 (공고별 상이)"
     },
     "경북대학교병원": {
       "stage_note": "인사규정 제12조 조건부 전환제(배수 초과 시 서류평가 발동) + 청년인턴 우대 → 정규 필기 → 면접 (임시직 필기 생략 다수)",
@@ -488,7 +494,8 @@
       "stratum": "regional_tertiary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "경남"
+      "region": "경남",
+      "toeic_cut_regular_only": true
     },
     "서울특별시 서울의료원": {
       "stage_note": "2026.01 기간제: 국시원 성적 55점 정량(10배수) → 인성 → 면접 45점 합산 / 2026.08 정규·일부 공고는 대면 필기 병행 또는 MRI 1년+·RI 일반면허 필수 사례 존재",
@@ -670,14 +677,14 @@
       "region": "전국"
     },
     "강남세브란스병원": {
-      "stage_note": "서류·AI역량검사 → 1차 실무면접 → 2차 면접",
+      "stage_note": "2024~2026 보건직(방사선사) 기준: 공인영어(토익) 필수 컷 없음(우대사항) · 서류 → AI·인성 → 1·2차 면접",
       "w_toeic": 0.4562,
       "w_gpa": 0.7444,
       "has_next_exam": true,
       "exp_weight": 0.75,
       "regime": "competitive",
       "tier": "2차대학",
-      "official_toeic_cut": 700,
+      "official_toeic_cut": 0,
       "cutoff": 0.0731,
       "beds": 768,
       "stages": [
@@ -700,7 +707,7 @@
       "regime": "pass_fail_screen",
       "tier": "2차대학",
       "scoring_formula": "서류 적부 → 필기(전공 70% + 공인영어 30% 환산 합산, 과목40·평균60) → 면접 · 최종 = 필기 70% + 면접 30%",
-      "official_toeic_cut": 0,
+      "official_toeic_cut": 700,
       "cutoff": -1.7286,
       "beds": 655,
       "stages": [
@@ -711,7 +718,8 @@
       "stratum": "regional_tertiary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "전남"
+      "region": "전남",
+      "toeic_cut_regular_only": true
     },
     "제주대학교병원": {
       "stage_note": "공인영어(TOEIC 600 / TOEFL 68) 자격 적용 + 필기 50%·면접 50% (단기 휴직대체는 공고별 확인)",
@@ -733,7 +741,8 @@
       "stratum": "regional_secondary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "제주"
+      "region": "제주",
+      "toeic_cut_regular_only": true
     },
     "경기도의료원 수원병원": {
       "stage_note": "2025~2026 수시·보건8급 기준: 필수자격 검토 및 가산점 반영 후 면접 선발",
@@ -870,7 +879,7 @@
       "regime": "pass_fail_screen",
       "tier": "2차대학",
       "scoring_formula": "서류 적부 → 필기(전공 70% + 공인영어 30% 환산 합산, 과목40·평균60) → 면접 · 최종 = 필기 70% + 면접 30%",
-      "official_toeic_cut": 0,
+      "official_toeic_cut": 700,
       "cutoff": -1.7286,
       "beds": 178,
       "stages": [
@@ -881,7 +890,8 @@
       "stratum": "regional_tertiary",
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
-      "region": "광주"
+      "region": "광주",
+      "toeic_cut_regular_only": true
     },
     "광주보훈병원": {
       "stage_note": "2026.08 보훈공단 정규직 보건직 5급 기준(계약직은 필기 없이 적부→면접 100%) · 보훈·장애인·공단인턴(우수3%/일반2%)·사회형평(5%) 필기 가점",
@@ -1306,6 +1316,15 @@
       "degree3_penalty": 0.0,
       "kuksi_weight": 0.0,
       "region": "강원"
+    },
+    "용인세브란스병원": {
+      "official_toeic_cut": 0,
+      "stage_note": "2024~2026 보건직(방사선사) 기준: 공인영어(토익) 필수 컷 없음(우대사항) · 서류 → AI·인성 → 1·2차 면접"
+    },
+    "양산부산대학교병원": {
+      "official_toeic_cut": 700,
+      "toeic_alt_speak": "IM2",
+      "toeic_cut_regular_only": true
     }
   }
 }

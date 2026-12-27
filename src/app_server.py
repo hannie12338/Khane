@@ -430,6 +430,10 @@ class AppHandler(BaseHTTPRequestHandler):
                 self.wfile.write(raw)
                 return
 
+        if path == "/api/intel":
+            self._send_json(200, load_app_intel())
+            return
+
         if path == "/api/state":
             docs = load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []})
             hospitals_cfg = load_json(HOSPITALS_PATH, {"portals": []})
@@ -447,13 +451,15 @@ class AppHandler(BaseHTTPRequestHandler):
             secrets = load_secrets()
             tok = secrets.get("telegram_bot_token", "")
             masked = (tok[:8] + "…" + tok[-4:]) if len(tok) > 14 else ("설정됨" if tok else "")
+            idx_path = ROOT / "docs" / "hospital_index.json"
+            intel_light = load_json(idx_path, {}) if idx_path.is_file() else load_app_intel()
             self._send_json(
                 200,
                 {
                     "docs": docs,
                     "settings": load_settings(),
                     "bookmarks": load_bookmarks(),
-                    "intel": load_app_intel(),
+                    "intel": intel_light,
                     "abroad_private": load_json(ROOT / "data" / "abroad_private.json", {}),
                     "telegram": {
                         "configured": bool(tok and secrets.get("telegram_chat_id")),

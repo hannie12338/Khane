@@ -3119,10 +3119,11 @@ const ORG_ALIAS = {
 // 병원 정보 전체를 아직 안 받았으면 받아 온다 (상세창·병원정보·취준 탭에서 부른다)
 let INTEL_FULL_P = null;
 function ensureIntel(){
-  if (LOCAL_MODE || !APP.intel?.partial) return Promise.resolve(APP.intel);
+  if (!APP.intel?.partial) return Promise.resolve(APP.intel);
   if (!INTEL_FULL_P){
-    INTEL_FULL_P = fetch("./hospital_intel.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null)
-      .then(full => { if (full && APP.intel?.partial){ APP.intel = withPrivIntel(full); } return APP.intel; })
+    const url = LOCAL_MODE ? "/api/intel" : "./hospital_intel.json";
+    INTEL_FULL_P = fetch(url, { cache: "no-cache" }).then(r => r.ok ? r.json() : null)
+      .then(full => { if (full && APP.intel?.partial){ APP.intel = LOCAL_MODE ? full : withPrivIntel(full); } return APP.intel; })
       .catch(() => APP.intel).finally(() => { INTEL_FULL_P = null; });
   }
   return INTEL_FULL_P;
@@ -3293,7 +3294,8 @@ function renderIntelSheet(){
     const am = h.apply_meta || {};
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">지원 요건 · 자소서 · 중복지원 규정</h3>
       <div class="exam-box">
-        ${am.official_eval ? `<div class="exam-box-det" style="margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed var(--line)"><b>서류 정량·전형 (2025~2026 공고):</b> ${esc(am.official_eval)}</div>` : ""}
+        ${am.official_eval ? `<div class="exam-box-det" style="margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed var(--line)"><b>서류 정량·전형 (2024~2026 공고):</b> ${esc(am.official_eval)}</div>` : ""}
+        ${am.alio_pay ? `<div class="exam-box-det" style="margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed var(--line)"><b>공시 연봉 (알리오·알리미):</b> ${esc(am.alio_pay)}</div>` : ""}
         ${am.kuksi ? `<div class="exam-box-det"><b>국시 반영:</b> ${esc(am.kuksi)}</div>` : ""}
         ${am.toeic ? `<div class="exam-box-det" style="margin-top:3px"><b>공인영어:</b> ${esc(am.toeic)}</div>` : ""}
         ${am.test ? `<div class="exam-box-det" style="margin-top:3px"><b>필기·역검:</b> ${esc(am.test)}</div>` : ""}
@@ -3334,9 +3336,10 @@ function renderIntelSheet(){
   $("sheetFootNote").textContent = chatCnt > 0
     ? "공식 공개 정보(장비·가치·규정) + 로컬 참고 후기"
     : "공식 공개 정보 (의료장비 현황 · 논문 · 병원 공식 공고·핵심가치)";
+  const careerHref = hospMeta?.site || h.career_url || "";
   $("sheetFootActs").innerHTML =
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
-    (hospMeta?.site ? `<a class="btn sm" style="text-decoration:none" href="${esc(hospMeta.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
+    (careerHref ? `<a class="btn sm" style="text-decoration:none" href="${esc(careerHref)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
   const btnJobs = $("btnSheetJobs");
   if (btnJobs) btnJobs.addEventListener("click", () => {
     $("intelModal").hidden = true;
@@ -6473,11 +6476,15 @@ function predictHospital(name, model, hp, profile){
   const scoringFormula = hp.scoring_formula || "";
   const altSpeakOk = hp.toeic_alt_speak && !hp.toeic_no_speak_alt && SPEAK_RANK[nc.speak] >= SPEAK_RANK[hp.toeic_alt_speak];
   const reqExpMonths = (hp.official_min_exp_dept && hp.official_min_exp_dept[profile.dept]) || hp.official_min_exp || 0;
+  const expVariesWarn = hp.exp_policy === "varies" && profile.track === "정규직" && expM < (hp.exp_varies_months || 6);
+  const expPolicyNote = hp.exp_policy_note || "";
+  const effectiveToeicCut = (hp.toeic_cut_regular_only && profile.track === "계약직") ? 0 : (hp.official_toeic_cut || 0);
 
   if (reqExpMonths > 0 && expM < reqExpMonths){
     return {
       name, prob:0, range_low:0, range_high:0, cut_failed:true, exp_failed:true, req_exp_months:reqExpMonths, pf_pass:false,
-      official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
+      exp_varies_warn:false, exp_policy_note:expPolicyNote,
+      official_toeic_cut:effectiveToeicCut, toeic_alt_speak:hp.toeic_alt_speak||"",
       data_grade:hp.data_grade, regime:hp.regime,
       sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
       tier:hp.tier, region:hp.region, beds:hp.beds||0,
@@ -6485,10 +6492,11 @@ function predictHospital(name, model, hp, profile){
     };
   }
 
-  if (hp.official_toeic_cut > 0 && toeic < hp.official_toeic_cut && !altSpeakOk){
+  if (effectiveToeicCut > 0 && toeic < effectiveToeicCut && !altSpeakOk){
     return {
       name, prob:0, range_low:0, range_high:0, cut_failed:true, exp_failed:false, req_exp_months:reqExpMonths, pf_pass:false,
-      official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
+      exp_varies_warn:expVariesWarn, exp_policy_note:expPolicyNote,
+      official_toeic_cut:effectiveToeicCut, toeic_alt_speak:hp.toeic_alt_speak||"",
       data_grade:hp.data_grade, regime:hp.regime,
       sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
       tier:hp.tier, region:hp.region, beds:hp.beds||0,
@@ -6500,7 +6508,8 @@ function predictHospital(name, model, hp, profile){
   if (isPF){
     return {
       name, prob:95, range_low:90, range_high:99, cut_failed:false, exp_failed:false, req_exp_months:reqExpMonths, pf_pass:true,
-      official_toeic_cut:hp.official_toeic_cut, toeic_alt_speak:hp.toeic_alt_speak||"",
+      exp_varies_warn:expVariesWarn, exp_policy_note:expPolicyNote,
+      official_toeic_cut:effectiveToeicCut, toeic_alt_speak:hp.toeic_alt_speak||"",
       data_grade:hp.data_grade, regime:hp.regime,
       sample_n:hp.sample_n, kuksi_weight:hp.kuksi_weight, sigma_noise:hp.sigma_noise,
       tier:hp.tier, region:hp.region, beds:hp.beds||0,
@@ -6522,8 +6531,10 @@ function predictHospital(name, model, hp, profile){
     cut_failed: false,
     exp_failed: false,
     req_exp_months: reqExpMonths,
+    exp_varies_warn: expVariesWarn,
+    exp_policy_note: expPolicyNote,
     pf_pass: false,
-    official_toeic_cut: hp.official_toeic_cut,
+    official_toeic_cut: effectiveToeicCut,
     toeic_alt_speak: hp.toeic_alt_speak || "",
     data_grade: hp.data_grade,
     regime: hp.regime,
@@ -6776,7 +6787,10 @@ function renderScoreVsCutBar(detail, combinedDetail){
     warnEl.textContent = `공식 필수 자격(종합병원 임상경력 ${active.req_exp_months}개월 이상) 미충족으로 현재 경력으로는 정규 공채 지원이 어렵습니다.`;
   } else if (active.cut_failed){
     warnEl.hidden = false;
-    warnEl.textContent = `공식 어학 기준(토익 ${detail.official_toeic_cut}점${detail.toeic_alt_speak ? ` 또는 스피킹 ${detail.toeic_alt_speak}+` : ""}) 미달로 서류 자동 탈락입니다.`;
+    warnEl.textContent = `공식 어학 기준(토익 ${active.official_toeic_cut}점${detail.toeic_alt_speak ? ` 또는 스피킹 ${detail.toeic_alt_speak}+` : ""}) 미달로 서류 자동 탈락입니다.`;
+  } else if (active.exp_varies_warn && active.exp_policy_note){
+    warnEl.hidden = false;
+    warnEl.textContent = `공고별 상이 안내: ${active.exp_policy_note}`;
   } else if (isFreshOlder && !isBlindHosp && curProf.track === "정규직"){
     warnEl.hidden = false;
     warnEl.textContent = `참고 (만 ${curProf.age}세·무경력): 비블라인드 사립 정규직은 신졸 연령이 불리할 수 있어 블라인드 국립대·공공병원·계약직 경력 병행을 권장합니다. (임의 감점 미적용)`;
@@ -6995,6 +7009,7 @@ function renderSimResults(){
           <div class="sim-sub">
             <span>${esc(stageStr)}</span>
             ${r.req_exp_months > 0 ? `<span class="sim-tag${r.exp_failed ? " is-fail" : ""}">경력 ${r.req_exp_months}개월+</span>` : ""}
+            ${r.exp_varies_warn ? `<span class="sim-tag" title="${esc(r.exp_policy_note)}">경력 공고별 상이</span>` : ""}
             ${r.official_toeic_cut > 0 ? `<span class="sim-tag${r.cut_failed && !r.exp_failed ? " is-fail" : ""}">토익 ${r.official_toeic_cut}+</span>` : ""}
             ${r.kuksi_weight > 0 ? `<span class="sim-tag">국시반영</span>` : ""}
             ${isFreshOlder && isBlindHosp ? `<span class="sim-tag is-blind">연령 블라인드</span>` : ""}
@@ -7856,7 +7871,16 @@ function renderApps(){
 function apOpen(id){
   AP_EDIT = id || null;
   const r = id ? loadApps()[id] : { term: AP_TERM || apTermOf(), applied: apToday(), s: [] };
-  AP_FIELDS.forEach((f, i) => { const el = $(f), v = r[AP_KEYS[i]] || ""; if (el.tagName === "SELECT" && v && ![...el.options].some(o => o.value === v)) el.add(new Option(v, v)); el.value = v; });
+  AP_FIELDS.forEach((f, i) => {
+    const el = $(f), v = r[AP_KEYS[i]] || "";
+    if (el.tagName === "SELECT"){
+      el.querySelectorAll('option[data-dyn="1"]').forEach(o => o.remove());
+      if (v && ![...el.options].some(o => o.value === v)){
+        const opt = new Option(v, v); opt.dataset.dyn = "1"; el.add(opt);
+      }
+    }
+    el.value = v;
+  });
   [0,1,2,3].forEach(i => { $("apS" + i).value = (r.s || [])[i] || ""; });
   apSyncFormLabels(r.org || "", r);
   $("apDel").hidden = !id;

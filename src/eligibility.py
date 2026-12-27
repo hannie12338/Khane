@@ -172,7 +172,21 @@ def parse_time(text: str, deadline: str) -> str:
 
 def parse_period_end(text: str) -> str:
     m = re.search(r"접수\s*기간[^~∼]{0,60}[~∼]\s*(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})", text)
-    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    # Handle omitted end year like "접수기간: 2026.12.21 ~ 12.28" or "2026.12.28 ~ 01.05"
+    m2 = re.search(
+        r"접수\s*기간[^2]{0,30}(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})[^~∼]{0,25}[~∼]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})",
+        text,
+    )
+    if m2:
+        sy, sm, em, ed = int(m2.group(1)), int(m2.group(2)), int(m2.group(4)), int(m2.group(5))
+        ey = sy + 1 if em < sm else sy
+        try:
+            return dt.date(ey, em, ed).isoformat()
+        except ValueError:
+            return ""
+    return ""
 
 
 _DL_KEY = re.compile(r"(?:접\s*수|제\s*출|모\s*집|지\s*원|공\s*고|응시\s*원서)\s*(?:기\s*간|기\s*한|마\s*감)|원서\s*접수|서류\s*접수|마감\s*일")

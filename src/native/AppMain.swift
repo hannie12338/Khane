@@ -183,7 +183,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             guard let self = self else { return }
             if !self.isServerUp() {
                 let proc = Process()
-                proc.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+                let pyCandidates = ["/opt/homebrew/bin/python3", "/usr/local/bin/python3", "/usr/bin/python3"]
+                let pyPath = pyCandidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) }) ?? "/usr/bin/python3"
+                proc.executableURL = URL(fileURLWithPath: pyPath)
                 proc.arguments = ["-u", "\(self.projectDir)/src/app_server.py", "--no-browser"]
                 proc.currentDirectoryURL = URL(fileURLWithPath: self.projectDir)
                 var env = ProcessInfo.processInfo.environment
@@ -191,6 +193,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                 proc.environment = env
 
                 let logURL = URL(fileURLWithPath: "\(self.projectDir)/data/app_server.log")
+                if let attrs = try? FileManager.default.attributesOfItem(atPath: logURL.path),
+                   let sz = attrs[.size] as? NSNumber, sz.int64Value > 2_000_000 {
+                    // Trim log over 2MB to keep disk usage bounded
+                    let tail = ((try? String(contentsOf: logURL, encoding: .utf8)) ?? "").suffix(65536)
+                    try? String(tail).write(to: logURL, atomically: true, encoding: .utf8)
+                }
                 if !FileManager.default.fileExists(atPath: logURL.path) {
                     FileManager.default.createFile(atPath: logURL.path, contents: nil)
                 }
