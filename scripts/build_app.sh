@@ -10,7 +10,7 @@ RES_DIR="$DEST/Contents/Resources"
 mkdir -p "$MACOS_DIR" "$RES_DIR"
 
 echo "Compiling native Swift Cocoa app..."
-swiftc -O "$ROOT/src/native/AppMain.swift" -framework Cocoa -framework WebKit -o "$MACOS_DIR/RadTrackerApp"
+swiftc -O -target "$(uname -m)-apple-macos12.0" "$ROOT/src/native/AppMain.swift" -framework Cocoa -framework WebKit -o "$MACOS_DIR/RadTrackerApp"
 
 if [ -f "$ROOT/assets/app_icon_1024.png" ] && [ ! -f "$RES_DIR/AppIcon.icns" ]; then
   ICONSET="$(mktemp -d)/AppIcon.iconset"
