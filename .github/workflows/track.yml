@@ -76,6 +76,7 @@ jobs:
             EXTRA_ARGS="$EXTRA_ARGS --deep-clinics"
           fi
           python3 src/tracker.py $EXTRA_ARGS
+          python3 scripts/make_hospital_index.py || true  # 병원 정보가 바뀌었으면 첫 화면용 작은 목록도 맞춘다
 
       - name: Commit updated jobs & state
         if: always()  # 수집이 중간에 끊겨도 저장된 결과는 올린다
@@ -85,6 +86,7 @@ jobs:
           git add docs/jobs.json data/state.json data/history.json
           [ -f data/clinic_cache.json ] && git add data/clinic_cache.json
           [ -f docs/eligibility.json ] && git add docs/eligibility.json
+          [ -f docs/hospital_index.json ] && git add docs/hospital_index.json
           [ -f data/alt_body_cache.json ] && git add data/alt_body_cache.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radiographer jobs ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"

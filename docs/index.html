@@ -1556,7 +1556,7 @@
       <button type="button" role="tab" id="tApps" aria-selected="false"><span class="tab-full">지원 현황</span><span class="tab-short">지원</span> <span class="badge" id="bApps">0</span></button>
       <button type="button" role="tab" id="tIntel" aria-selected="false"><span class="tab-full">병원 정보</span><span class="tab-short">병원정보</span> <span class="badge" id="bIntel">0</span></button>
       <button type="button" role="tab" id="tSim" aria-selected="false"><span class="tab-full">서류 통과 추정</span><span class="tab-short">추정</span> <span class="badge" id="bSim">0</span></button>
-      <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt">0</span></button>
+      <button type="button" role="tab" id="tAlt" aria-selected="false"><span class="tab-full">공공·타직종</span><span class="tab-short">타직종</span> <span class="badge" id="bAlt" hidden>0</span></button>
       <button type="button" role="tab" id="tPrep" aria-selected="false"><span class="tab-full">취준 가이드</span><span class="tab-short">취준</span></button>
       <button type="button" role="tab" id="tSet" aria-selected="false" class="local-only">설정</button>
       <button type="button" role="tab" id="tGuide" aria-selected="false" class="local-only">가이드</button>
@@ -2877,7 +2877,7 @@ function weekendDays(j){
   return [sat && "토", sun && "일"].filter(Boolean).join("·");
 }
 async function loadEligibility(){
-  try { const r = await fetch("eligibility.json", {cache:"no-store"}); if (r.ok){ const d = await r.json(); ELIG = d.jobs || {}; WK = d.wk || {}; } } catch (e) {}
+  try { const r = await fetch("eligibility.json", {cache:"no-cache"}); if (r.ok){ const d = await r.json(); ELIG = d.jobs || {}; WK = d.wk || {}; } } catch (e) {}
 }
 // 제목에 방사선사가 없는 통합 공고는 원문에서 읽은 방사선사 칸 설명(info)으로 분야를 정한다
 function deptFromInfo(info){
@@ -3027,6 +3027,10 @@ function setTab(name){
     $(p).hidden = k !== name;
   });
   if (name === "hosp") $("tSet").setAttribute("aria-selected", "true");
+  // 병원 정보 전체가 필요한 탭은 열 때 받아서 다시 그린다
+  if (APP.intel?.partial && (name === "intel" || name === "prep" || name === "guide")){
+    ensureIntel().then(() => { if (APP.intel?.partial) return; renderIntelTab(); if (typeof renderPrepTab === "function") renderPrepTab(); });
+  }
 }
 
 function normOrgKey(s){
@@ -3050,6 +3054,17 @@ const ORG_ALIAS = {
   "정병원": "성남정병원"
 };
 
+// 병원 정보 전체를 아직 안 받았으면 받아 온다 (상세창·병원정보·취준 탭에서 부른다)
+let INTEL_FULL_P = null;
+function ensureIntel(){
+  if (LOCAL_MODE || !APP.intel?.partial) return Promise.resolve(APP.intel);
+  if (!INTEL_FULL_P){
+    INTEL_FULL_P = fetch("./hospital_intel.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null)
+      .then(full => { if (full && APP.intel?.partial){ APP.intel = withPrivIntel(full); } return APP.intel; })
+      .catch(() => APP.intel).finally(() => { INTEL_FULL_P = null; });
+  }
+  return INTEL_FULL_P;
+}
 function findHospitalIntel(orgName){
   const map = APP.intel?.hospitals || {};
   if (map[orgName]) return { name: orgName, data: map[orgName] };
@@ -3066,7 +3081,8 @@ function findHospitalIntel(orgName){
 }
 let HI_CACHE = { map: null, norm: null, hit: null };
 
-function openIntelSheet(orgName, initialCat=""){
+async function openIntelSheet(orgName, initialCat=""){
+  if (APP.intel?.partial) await ensureIntel();
   const found = findHospitalIntel(orgName);
   if (!found){ toast("해당 병원의 수집된 정보가 아직 없습니다."); return; }
   SHEET_HOSP = found.name;
@@ -3592,6 +3608,8 @@ const TO_PREP = {"gen": "면허 + 실무 경험. 민간 종합병원은 서류·
 const TO_NOTES = ["신규 인원은 병상 수·장비로 어림한 값이며 병원이 발표한 정원이 아니다 (800병상 대학병원의 방사선사 전체를 60~90명으로 가정, 기존 병원 이동분 제외).", "개원 일정은 자주 밀린다. 공개 보도 기준이며 2026년 12월에 정리했다. 양성자·중입자 일정은 가동 목표다."];
 
 function renderIntelTab(){
+  // 병원 정보 전체를 아직 안 받았으면, 이 탭이 보일 때만 받아서 그린다
+  if (APP.intel?.partial){ if ($("pIntel") && !$("pIntel").hidden) ensureIntel().then(() => { if (!APP.intel?.partial) renderIntelTab(); }); return; }
   const hmap = APP.intel?.hospitals || {};
   const totalHosps = Object.keys(hmap).length;
   const showChat = hasChatIntel();
@@ -3756,6 +3774,7 @@ function getStarredHospitalNames(){
 }
 
 function renderPrepTab(){
+  if (APP.intel?.partial){ if ($("pPrep") && !$("pPrep").hidden) ensureIntel().then(() => { if (!APP.intel?.partial) renderPrepTab(); }); return; }
   const hmap = APP.intel?.hospitals || {};
   const starredHosps = getStarredHospitalNames();
   const pinnedHosps = loadPrepHosps().filter(n => hmap[n]);
@@ -4950,7 +4969,8 @@ async function cachedJson(name){
   } catch (e) { return null; }
 }
 async function primeFromCache(){
-  const [docs, elig, intel] = await Promise.all([cachedJson("./jobs.json"), cachedJson("./eligibility.json"), cachedJson("./hospital_intel.json")]);
+  const [docs, elig, intelFull, intelIdx] = await Promise.all([cachedJson("./jobs.json"), cachedJson("./eligibility.json"), cachedJson("./hospital_intel.json"), cachedJson("./hospital_index.json")]);
+  const intel = intelFull || intelIdx;
   if (!docs || !Array.isArray(docs.jobs)) return false;
   let localBms = {};
   try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
@@ -4971,18 +4991,20 @@ async function refresh(updateForm=false){
     applyEligDeadlines();
     dedupeJobs();
   } else {
-    const ts = Date.now();
     const eligP = loadEligibility(); // 공고 파일과 동시에 받는다
-    // 병원 정보(장비·전형 등, 공고 파일만큼 큼)는 공고 목록을 먼저 보여준 뒤 채운다
-    intelP = fetch("./hospital_intel.json?t=" + ts).then(r => r.ok ? r.json() : null).catch(() => null);
-    const docs = await (await fetch("./jobs.json?t=" + ts)).json();
+    // 병원 정보 전체(약 1MB)는 상세·병원정보 탭을 열 때 받고, 처음에는 목록에 필요한 작은 파일(hospital_index.json)만 받는다.
+    // 이미 전체를 받아 둔 화면이면 전체를 새로 받는다. 작은 파일이 없으면 예전처럼 전체를 받는다
+    const wantFull = APP.intel && !APP.intel.partial && Object.keys(APP.intel.hospitals || {}).length > 0;
+    intelP = (wantFull ? Promise.resolve(null) : fetch("./hospital_index.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null))
+      .then(idx => idx || fetch("./hospital_intel.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null));
+    const docs = await (await fetch("./jobs.json", { cache: "no-cache" })).json();
     if (PRIMED_FROM_CACHE && docs.updated && docs.updated === APP.docs?.updated){
       // 캐시와 같은 파일이면 다시 그리지 않는다 (응시조건·병원 정보만 새로 반영)
       PRIMED_FROM_CACHE = false;
       await eligP; applyEligDeadlines();
       const hadIntel = Object.keys(APP.intel?.hospitals || {}).length > 0;
       const intel = await intelP;
-      if (intel){ APP.intel = withPrivIntel(intel); if (!hadIntel){ renderJobs(); renderIntelTab(); } }
+      if (intel && !(intel.partial && APP.intel && !APP.intel.partial && hadIntel)){ APP.intel = withPrivIntel(intel); if (!hadIntel){ renderJobs(); renderIntelTab(); } }
       return;
     }
     PRIMED_FROM_CACHE = false;
@@ -5005,7 +5027,7 @@ async function refresh(updateForm=false){
   if (updateForm && LOCAL_MODE) renderSettingsForm();
   if (intelP){
     const intel = await intelP;
-    if (intel){ APP.intel = withPrivIntel(intel); updateSummaryCards(); renderJobs(); renderIntelTab(); }
+    if (intel && !(intel.partial && APP.intel && !APP.intel.partial && Object.keys(APP.intel.hospitals || {}).length)){ APP.intel = withPrivIntel(intel); updateSummaryCards(); renderJobs(); renderIntelTab(); }
   }
   prefetchPhotos();
 }
@@ -5049,13 +5071,19 @@ function prefetchPhotos(){
   }, 200);
 }
 
-async function loadAltCareers(){
-  try {
-    const url = LOCAL_MODE ? "/alt_careers.json?t=" + Date.now() : "./alt_careers.json?t=" + Date.now();
-    const r = await fetch(url);
-    if (r.ok) ALT_DATA = await r.json();
-  } catch (e) {}
-  renderAltTab();
+// 공공·타직종 자료(약 170KB)는 그 탭을 처음 열 때 받는다
+let ALT_LOADED = false, ALT_P = null;
+function loadAltCareers(){
+  if (ALT_P) return ALT_P;
+  ALT_P = (async () => {
+    try {
+      const r = await fetch(LOCAL_MODE ? "/alt_careers.json?t=" + Date.now() : "./alt_careers.json", { cache: "no-cache" });
+      if (r.ok){ ALT_DATA = await r.json(); ALT_LOADED = true; }
+    } catch (e) {}
+    ALT_P = null;
+    renderAltTab();
+  })();
+  return ALT_P;
 }
 
 function riPill(t){
@@ -5446,8 +5474,9 @@ function renderAltTab(){
   const altJobs = APP.docs?.alt_jobs || [];
   const abroad = abroadCards();
   $("bAlt").textContent = tracks.length + abroad.length;
+  $("bAlt").hidden = !ALT_LOADED;
   $("altGuideCnt").textContent = tracks.length ? `(${tracks.length + abroad.length})` : "";
-  if (!LOGOS) loadLogos();
+  if (!LOGOS && !$("pAlt").hidden) loadLogos();
   $("altJobsCnt").textContent = `(${altJobs.length})`;
 
   $("altGuidePane").hidden = ALT_MODE !== "guide";
@@ -5836,7 +5865,7 @@ function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 
 // Navigation & Filters
 $("tJobs").addEventListener("click", () => { setTab("jobs"); syncJobTierPills(); renderJobs(); });
-$("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); });
+$("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); if (!ALT_LOADED) loadAltCareers(); });
 $("tPrep").addEventListener("click", () => { setTab("prep"); renderPrepTab(); });
 if ($("btnPrepAddHosp")) $("btnPrepAddHosp").addEventListener("click", () => {
   const val = $("prepAddHospSel")?.value;
@@ -6222,8 +6251,8 @@ async function ensureSimLoaded(){
   if (!SIM_PARAMS){
     $("simMeta").textContent = "추정 파라미터 불러오는 중…";
     try {
-      const url = LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json?t=" + Date.now();
-      const r = await fetch(url);
+      const url = LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json";
+      const r = await fetch(url, { cache: "no-cache" });
       if (!r.ok) throw new Error("sim_params.json load failed");
       SIM_PARAMS = await r.json();
       $("bSim").textContent = simEligibleEntries().length;
@@ -7694,7 +7723,7 @@ function apMerge(remote){
 $("tApps").addEventListener("click", () => {
   setTab("apps"); apFromStars(); renderApps();
   if (!SIM_PARAMS){
-    fetch("./sim_params.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    fetch("./sim_params.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
       if (d){ SIM_PARAMS = d; renderApps(); }
     }).catch(() => {});
   }
@@ -7860,7 +7889,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
     $("btnStaticFont").hidden = false;
   }
   if (!LOCAL_MODE) await primeFromCache();
-  try { await Promise.all([refresh(true), loadAltCareers()]); }
+  try { await refresh(true); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
   if (PERF){ PERF.ready = true; PERF.summary = "⏱ 공고 목록 " + PERF.firstJobs + "ms · 전부 " + Math.round(performance.now()) + "ms"; document.title = PERF.summary; }
   updateSyncIndicator();
@@ -7874,7 +7903,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   window.addEventListener("focus", () => {
     if (loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000) syncPullAndMerge(true, true);
   });
-  fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json?t=" + Date.now())
+  fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json", { cache: "no-cache" })
     .then(r => r.ok ? r.json() : null)
     .then(d => { if (d) { SIM_PARAMS = d; $("bSim").textContent = simEligibleEntries().length; } })
     .catch(() => {});
