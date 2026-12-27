@@ -683,7 +683,15 @@
     background:var(--t3-bg);border:1px solid var(--t3-line);border-left:3px solid var(--t3);
     border-radius:var(--r-md);padding:11px 13px;font-size:13px;color:var(--ink);line-height:1.52;margin-bottom:14px;
   }
+  .first-guide{border:1px solid var(--line-strong);border-radius:var(--r-md);padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.55}
+  .first-guide ol{margin:8px 0;padding-left:18px;display:grid;gap:8px}
   .sheet-sec{margin-bottom:16px}
+  .sheet-sec-title.is-toggle{cursor:pointer;min-height:36px}
+  .sheet-sec-title.is-toggle::after{content:"▴";margin-left:auto;color:var(--faint)}
+  .sheet-sec.is-fold{margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .sheet-sec.is-fold .sheet-sec-title{margin-bottom:0}
+  .sheet-sec.is-fold .sheet-sec-title::after{content:"▾"}
+  .sheet-sec.is-fold > :not(.sheet-sec-title){display:none}
   .sheet-sec-title{
     font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 8px;
     display:flex;align-items:center;gap:6px;
@@ -996,6 +1004,10 @@
   .sim-range{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;margin-top:2px}
   .sim-bar{height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:5px}
   .sim-bar > i{display:block;height:100%;border-radius:999px}
+  .sim-bar.is-guess > i{opacity:.55;background-image:repeating-linear-gradient(135deg,transparent 0 3px,var(--surface) 3px 5px)}
+  .sim-tag.basis-real{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line);font-weight:650}
+  .sim-tag.basis-some{color:var(--ink-2);border-color:var(--line-strong);font-weight:650}
+  .sim-tag.basis-guess{border-style:dashed;color:var(--amber)}
   .sim-roi-box{
     border-top:1px solid var(--line);background:var(--surface-subtle);padding:12px 15px;
   }
@@ -1645,6 +1657,15 @@
   </section>
 
   <section id="pJobs">
+    <div class="first-guide" id="firstGuide" hidden>
+      <b>처음이면 이 순서로</b>
+      <ol>
+        <li><button type="button" class="btn sm" id="fgSpec">내 스펙 넣기</button> 병원별 서류 통과 추정이 내 점수로 바뀌어요.</li>
+        <li>관심 공고의 <b>별표</b>를 누르면 지원 현황에 '지원 예정'으로 담겨요.</li>
+        <li><button type="button" class="btn sm" id="fgSync">폰·맥 동기화</button> 다른 기기에서도 같은 기록을 봐요.</li>
+      </ol>
+      <button type="button" class="btn sm subtle" id="fgClose">닫기</button>
+    </div>
     <div class="strip" id="kpiStrip">
       <div class="strip-cell primary">
         <div class="strip-head">
@@ -2375,10 +2396,10 @@
       </select>
       <select id="simRegion"><option value="">전체 지역</option></select>
       <select id="simGrade">
-        <option value="">전체 데이터등급</option>
-        <option value="실측앵커">실측앵커</option>
-        <option value="표본보정">표본보정</option>
-        <option value="티어추정">티어추정</option>
+        <option value="">근거 전체</option>
+        <option value="실측앵커">근거: 실측</option>
+        <option value="표본보정">근거: 표본</option>
+        <option value="티어추정">근거 적음</option>
       </select>
       <select id="simSort">
         <option value="tier_group">상종 · 2차 · 공공 순 (기본)</option>
@@ -3232,6 +3253,32 @@ function jobSpecFitBadge(j){
   }
   return "";
 }
+// 아무것도 저장한 적 없는 기기에만 시작 안내를 보여준다
+function initFirstGuide(){
+  const used = () => ["radGuideDone","radSimProfile","radBookmarks","radSyncConfig"].some(k => { const v = localStorage.getItem(k); return v && v !== "{}"; });
+  const done = () => { try { localStorage.setItem("radGuideDone", "1"); } catch(e){} $("firstGuide").hidden = true; };
+  try { $("firstGuide").hidden = used(); } catch(e){ return; }
+  $("fgClose").addEventListener("click", done);
+  $("fgSpec").addEventListener("click", () => { done(); $("tSim").click(); });
+  $("fgSync").addEventListener("click", () => { done(); $("btnSyncModal").click(); });
+}
+// 폰에서는 창이 길어져서, 지원 조건(블라인드·지원 요건)만 펴 두고 나머지는 제목을 눌러 펴게 한다
+function foldSheetSections(){
+  if (!matchMedia("(max-width: 640px)").matches) return;
+  $("sheetBody").querySelectorAll(".sheet-sec").forEach(sec => {
+    const h = sec.querySelector(".sheet-sec-title");
+    if (!h || /블라인드|지원 요건|채용$/.test(h.textContent.trim())) return;
+    sec.classList.add("is-fold");
+    h.classList.add("is-toggle");
+    h.tabIndex = 0;
+    h.setAttribute("role", "button");
+    h.setAttribute("aria-expanded", "false");
+    const flip = () => h.setAttribute("aria-expanded", String(!sec.classList.toggle("is-fold")));
+    h.addEventListener("click", flip);
+    h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); } });
+  });
+}
+
 function renderIntelSheet(){
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
@@ -3337,6 +3384,7 @@ function renderIntelSheet(){
     html += `</div>`;
   });
   $("sheetBody").innerHTML = html;
+  if (!SHEET_CAT) foldSheetSections();
   $("sheetBody").querySelectorAll("[data-scat]").forEach(b => b.addEventListener("click", () => {
     SHEET_CAT = b.dataset.scat; renderIntelSheet();
   }));
@@ -6830,7 +6878,7 @@ function updateSimHudHeader(detail, combinedDetail){
   const pills = [
     detail.regime === "pass_fail_screen"
       ? `<span class="sim-hud-pill live">서류 적부 (공식 기준)</span>`
-      : `<span class="sim-hud-pill live">${esc(detail.data_grade)}${detail.sample_n ? ` · n=${detail.sample_n}` : ""}</span>`,
+      : simBasisTag(detail),
   ];
   if (detail.regime === "pass_fail_screen") pills.push(`<span class="sim-hud-pill">${esc(nextStepLbl)} 별도</span>`);
   if (detail.official_toeic_cut > 0) pills.push(`<span class="sim-hud-pill ${active.cut_failed ? "warn" : ""}">공식 토익 ${detail.official_toeic_cut}+${detail.toeic_alt_speak ? ` / ${detail.toeic_alt_speak}+` : ""}</span>`);
@@ -6993,6 +7041,13 @@ function dataGradeOrder(g){
   return g === "실측앵커" ? 0 : g === "표본보정" ? 1 : 2;
 }
 
+// 추정의 근거가 얼마나 되는지 목록에서 바로 보이게 한다
+function simBasisTag(r){
+  if (r.data_grade === "실측앵커") return `<span class="sim-tag basis-real">근거: 실측</span>`;
+  if (r.data_grade === "표본보정") return `<span class="sim-tag basis-some">근거: ${r.sample_n ? `표본 ${r.sample_n}건` : "일부 표본"}</span>`;
+  return `<span class="sim-tag basis-guess" title="병원 등급을 보고 어림한 값이에요">근거 적음</span>`;
+}
+
 function renderSimResults(){
   const cnts = { ok:0, mid:0, amb:0, low:0 };
   SIM_RESULTS.forEach(r => cnts[simBandOf(r)]++);
@@ -7104,6 +7159,7 @@ function renderSimResults(){
             ${!grouped ? `<span class="sim-tag">${esc(r.tier)}</span>` : ""}
           </div>
           <div class="sim-sub">
+            ${simBasisTag(r)}
             <span>${esc(stageStr)}</span>
             ${r.req_exp_months > 0 ? `<span class="sim-tag${r.exp_failed ? " is-fail" : ""}">경력 ${r.req_exp_months}개월+</span>` : ""}
             ${r.exp_varies_warn ? `<span class="sim-tag" title="${esc(r.exp_policy_note)}">경력 공고별 상이</span>` : ""}
@@ -7115,7 +7171,7 @@ function renderSimResults(){
         <div class="sim-right">
           <div class="sim-prob p-${band}">${probText}</div>
           <div class="sim-range">${rangeText}</div>
-          <div class="sim-bar"><i style="width:${Math.min(100, Math.max(0, r.prob))}%;background:${barColor}"></i></div>
+          <div class="sim-bar${r.data_grade === "티어추정" ? " is-guess" : ""}"><i style="width:${Math.min(100, Math.max(0, r.prob))}%;background:${barColor}"></i></div>
         </div>
       </button>
       ${roiHtml}
@@ -8373,6 +8429,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
     $("btnStaticTheme").hidden = false;
     $("btnStaticFont").hidden = false;
   }
+  initFirstGuide();
   if (!LOCAL_MODE) await primeFromCache();
   try { await refresh(true); }
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }

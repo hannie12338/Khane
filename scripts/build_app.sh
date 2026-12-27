@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="방사선사 채용 트래커.app"
 DEST="${1:-$HOME/Desktop/$APP_NAME}"
+trap 'echo "맥 앱 빌드 실패"; osascript -e "display notification \"위 터미널 기록을 확인해 주세요\" with title \"트래커 맥 앱 빌드 실패\"" >/dev/null 2>&1 || true' ERR
 MACOS_DIR="$DEST/Contents/MacOS"
 RES_DIR="$DEST/Contents/Resources"
 

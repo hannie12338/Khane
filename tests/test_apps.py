@@ -103,7 +103,50 @@ with sync_playwright() as p:
     assert not bad, bad
     print("ok 서류 통과 추정: 모든 병원에서 0~100 범위이고 스펙이 오르면 낮아지지 않는다")
 
-    assert not a.errors and not c.errors, (a.errors, c.errors)
+    ctx = b.new_context(service_workers="block", viewport={"width": 390, "height": 800})
+    v = ctx.new_page(); v.errors = []
+    v.on("pageerror", lambda e: v.errors.append(str(e)))
+    v.goto(URL)
+    v.wait_for_selector("#jobsBody [data-star-id], [data-star-id]")
+    assert v.is_visible("#firstGuide")
+    v.click("#fgClose"); v.reload(); v.wait_for_selector("[data-star-id]")
+    assert not v.is_visible("#firstGuide")
+    print("ok 처음 켠 기기에만 시작 안내가 뜬다")
+
+    star = v.locator("[data-star-id]:visible").first
+    jid = star.get_attribute("data-star-id")
+    org = v.evaluate("id => APP.docs.jobs.find(j => j.id === id).org", jid)
+    planned = lambda: v.evaluate("Object.values(loadApps()).filter(r => !r.del).map(r => r.org)")
+    star.click(); v.wait_for_timeout(500)
+    assert org in planned(), (org, planned())
+    v.click("#tApps")
+    assert org in v.inner_text("#apList")
+    v.click("#tJobs"); v.locator(f'[data-star-id="{jid}"]').first.click(); v.wait_for_timeout(500)
+    assert org not in planned(), (org, planned())
+    print("ok 별표를 누르면 지원 현황에 담기고, 풀면 빠진다")
+
+    v.click('#fTierPills [data-jtier=""]')
+    v.click('#fTierPills [data-jtier="상급종합"]')
+    assert v.evaluate("[...JOB_TIERS]") == ["상급종합"]
+    orgs = v.locator("[data-star-id]:visible").evaluate_all("els => els.map(e => APP.docs.jobs.find(j => j.id === e.dataset.starId).tier)")
+    assert orgs and set(orgs) == {"상급종합"}, set(orgs)
+    print("ok 등급 버튼을 누르면 그 등급 공고만 남는다")
+
+    v.evaluate("""() => {
+      const d = n => new Date(Date.now() + 9*3600e3 + n*864e5).toISOString().slice(0, 10);
+      renderApBoard([["x", {org:"가까운병원", s:[], due:d(3)}], ["y", {org:"먼병원", s:[], due:d(40)}],
+                     ["z", {org:"면접병원", s:["합격"], next:d(1), nextWhat:"1차 면접"}]]);
+    }""")
+    txt = v.evaluate("$('apBoard').textContent")
+    assert "가까운병원" in txt and "먼병원" not in txt and txt.index("면접병원") < txt.index("가까운병원"), txt
+    print("ok 다가오는 일정은 3주 안의 것을 날짜순으로 보여준다")
+
+    v.evaluate("openIntelSheet('세브란스병원')"); v.wait_for_selector(".sheet-sec.is-fold")
+    v.locator(".sheet-sec.is-fold .sheet-sec-title").first.click()
+    assert v.locator(".sheet-sec .sheet-sec-title[aria-expanded=true]").count() == 1
+    print("ok 폰에서는 병원 창 항목이 접혀 있고 누르면 펴진다")
+
+    assert not a.errors and not c.errors and not v.errors, (a.errors, c.errors, v.errors)
     b.close()
 print("전부 통과")
 sys.exit(0)
