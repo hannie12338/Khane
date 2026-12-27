@@ -123,8 +123,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             """
             <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
             body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
-            font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f6f7f9;color:#556070;font-size:14px}
-            @media(prefers-color-scheme:dark){body{background:#0c0d10;color:#9aa3b2}}
+            font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#6b7684;font-size:14px}
+            @media(prefers-color-scheme:dark){body{background:#17171c;color:#8b95a1}}
             </style></head><body>로컬 트래커 서버를 시작하는 중입니다…</body></html>
             """,
             baseURL: nil
@@ -171,13 +171,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         return """
         <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
         body{margin:0;height:100vh;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;
-        font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f2f4f8;color:#334155;font-size:14px;text-align:center}
-        pre{max-width:640px;max-height:180px;overflow:auto;text-align:left;padding:10px 12px;border-radius:8px;background:#e2e8f0;color:#1e293b;font-size:11.5px;margin:0}
-        button{padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;font-size:13px;font-weight:600}
+        font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#333d4b;font-size:14px;text-align:center}
+        pre{max-width:640px;max-height:180px;overflow:auto;text-align:left;padding:10px 12px;border-radius:10px;background:#f2f4f6;color:#191f28;font-size:11.5px;margin:0}
+        button{padding:7px 14px;border-radius:10px;border:none;background:#f2f4f6;color:#191f28;cursor:pointer;font-size:13px;font-weight:600}
         @media(prefers-color-scheme:dark){
-          body{background:#0b0d12;color:#d5dbe6}
-          pre{background:#13161d;color:#a5b0c2;border:1px solid rgba(255,255,255,0.1)}
-          button{background:#1b1f29;color:#f4f6fa;border-color:rgba(255,255,255,0.18)}
+          body{background:#17171c;color:#d1d6db}
+          pre{background:#1e1e25;color:#8b95a1;border:1px solid #33333f}
+          button{background:#23232c;color:#f2f4f6}
         }
         </style></head><body><div>\(msg)</div>\(detBlock)\(btnBlock)</body></html>
         """
