@@ -223,7 +223,9 @@
   .ap-note{margin-top:14px}
   .ap-item{cursor:pointer}
   .ap-item:hover{background:var(--row-hover)}
-  .ap-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .ap-h{display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .ap-h b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .ap-h span{flex:none;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--muted)}
   .ap-sub{font-size:12px;color:var(--muted);margin-top:3px}
   .ap-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .ap-step{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--faint)}
@@ -3992,7 +3994,7 @@ function getPrepAppTargets(){
     const isPlan = apBlank(r);
     const label = isPlan ? "★ 지원 예정" : prog.replace(" 결과 ", " ");
     const cls = isPlan ? "s-plan" : /합격/.test(prog) ? "s-pass" : "s-applied";
-    pickBetter(name, { prog, label, isPlan, cls, at: apCreatedMs(r) });
+    pickBetter(name, { prog, label, isPlan, cls, at: Number(r.at || 0) || (r.applied ? Date.parse(r.applied) || 0 : 0) });
   });
 
   // 지원 현황에 아직 반영되지 않은 마감 전 별표 공고도 보완 포함
@@ -4756,9 +4758,10 @@ function renderJobs(){
         if (!metaParts.join(" ").toLowerCase().includes(String(k).toLowerCase())) metaParts.push(k);
       });
       // 지원 현황에 기록이 있으면 그 진행 상황(서류 결과 대기·서류 합격 등)을 그대로 보여준다
-      const apRec = apLiveMap()["j:" + j.id];
+      const liveMap = apLiveMap();
+      const apRec = liveMap["j:" + j.id] || Object.values(liveMap).find(r => r && !r.del && normOrgKey(r.org) === normOrgKey(j.org) && apDue(j) && r.due === apDue(j));
       const apTxt = apRec && !apRec.del && !apBlank(apRec) ? apProgress(apRec) : "";
-      const stTxt = apTxt || (stageOf(bm) === "지원예정" ? "지원 예정" : stageOf(bm) === "지원완료" ? "지원함" : "");
+      const stTxt = apTxt || (stageOf(bm) === "지원예정" ? "지원 예정" : stageOf(bm) === "지원완료" ? "서류 결과 대기" : "");
       const stCls = apTxt ? (/탈락|미응시/.test(apTxt) ? "s-drop" : /합격/.test(apTxt) ? "s-pass" : "s-applied") : stageClass(stageOf(bm));
       const stagePill = stTxt
         ? `<button type="button" class="stage-pill ${stCls}" data-bm-open="${esc(j.id)}">${esc(stTxt)}</button>`
@@ -4888,13 +4891,14 @@ function setupJobTableDelegation(){
       toast("지원 현황에 전형 결과가 있어서 '지원함'으로 뒀어요. 결과는 지원 현황에서 고쳐 주세요.", "ok");
       return;
     }
+    const prevStage = stageOf(getBookmark(id));
     await saveBookmark(id, { starred: !!stage, stage, memo });
-    if (stage === "지원완료") apFromJob(id, stage);
+    if (stage === "지원완료") apFromJob(id, stage, prevStage !== "지원완료");
     else {
       if (rec && !rec.del && rec.applied) apPut("j:" + id, { ...rec, applied: "", s: ["","","",""], term: apTermOf(rec.due) });
       apOnStar(id, stage === "지원예정");
     }
-    toast(stage === "지원완료" ? "지원함으로 저장했어요. 지원 현황에도 반영했어요." : stage === "지원예정" ? "지원 예정으로 저장했어요." : "상태를 비우고 별표를 뺐어요. 지원 현황에서도 뺐어요.", "ok");
+    toast(stage === "지원완료" ? "지원함(서류 결과 대기)으로 저장하고 지원일을 오늘로 반영했어요." : stage === "지원예정" ? "지원 예정으로 저장했어요." : "상태를 비우고 별표를 뺐어요. 지원 현황에서도 뺐어요.", "ok");
   }
   ["rows", "ongoingRows"].forEach(cid => {
     const el = $(cid);
@@ -8082,21 +8086,32 @@ function renderSafety(){
   $("errClear")?.addEventListener("click", () => { localStorage.removeItem("radErrors"); renderSafety(); });
 }
 function storeApps(all){ apSnapshot(all); try { localStorage.setItem(apKey(), JSON.stringify(all)); } catch (e) { toast("저장 공간에 쓰지 못했습니다.", "err"); } }
-function apCreatedMs(r){
-  if (!r) return 0;
-  if (r.at) return Number(r.at) || 0;
-  if (r.ts) return Number(r.ts) || 0;
-  if (r.applied){ const d = Date.parse(r.applied); if (!Number.isNaN(d)) return d; }
-  return 0;
+// 지원 현황 정렬 기준: 실제 지원일(applied) 우선, 미지원(지원 예정)은 추가 시각(at)의 날짜 기준.
+// 수정 시각(ts)은 정렬에 쓰지 않아, 과거 지원 기록의 메모/결과를 고쳐도 최신 기록 위로 올라오지 않는다.
+function apSortDate(r){
+  if (!r) return "";
+  if (r.applied && /^\d{4}-\d{2}-\d{2}/.test(r.applied)) return r.applied.slice(0, 10);
+  if (r.at) return new Date(Number(r.at) + 9*3600000).toISOString().slice(0, 10);
+  return "";
+}
+function apSortTie(r){
+  return Number(r?.at || 0);
+}
+function apCompareAsc(a, b, aIdx, bIdx){
+  const da = apSortDate(a), db = apSortDate(b);
+  if (da !== db) return da.localeCompare(db);
+  const ta = apSortTie(a), tb = apSortTie(b);
+  if (ta !== tb) return ta - tb;
+  return aIdx - bIdx;
 }
 function apPut(id, rec){
   const all = loadApps(), prev = all[id], now = Date.now();
   const isNew = !prev || prev.del;
-  const at = isNew ? (Number(rec.at || 0) || now) : (Number(prev.at || rec.at || prev.ts || 0) || now);
+  const at = isNew ? (Number(rec.at || 0) || now) : (Number(rec.at || prev.at || 0) || (prev.applied ? Date.parse(prev.applied) || 0 : now));
   all[id] = { ...rec, at, ts: now };
   storeApps(all); scheduleSyncPush(); renderApps();
   if (typeof renderPrepTab === "function") renderPrepTab();
-  if (String(id).startsWith("j:") && APP.docs?.jobs?.length) try { renderJobs(); } catch (e) {}
+  if (APP.docs?.jobs?.length) try { renderJobs(); } catch (e) {}
 }
 function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
 function apTermOf(d){ d = d || apToday(); return d.slice(0,4) + (Number(d.slice(5,7)) <= 6 ? " 상반기" : " 하반기"); }
@@ -8205,11 +8220,11 @@ function renderApps(){
   const apOpenEnded = r => !apBlank(r) && !/탈락|최종 합격|미응시/.test(apProgress(r));
   const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM) || (apOpenEnded(r) && r.term < AP_TERM)));
   $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
-  // 새로 추가한 병원이 항상 맨 위에 오도록 추가 시각(at) 내림차순으로 정렬한다 (엑셀 내보내기는 정반대 오름차순으로 맨 밑에 추가)
+  // 최신 지원/추가 병원이 항상 맨 위에 오도록 지원일(없으면 추가일) 내림차순 정렬 (엑셀 내보내기는 정반대 오름차순으로 맨 밑에 추가)
   const rows = all
     .map(([id, r], idx) => [id, r, idx])
     .filter(([, r]) => inView(r))
-    .sort((a, b) => (apCreatedMs(b[1]) - apCreatedMs(a[1])) || (b[2] - a[2]))
+    .sort((a, b) => apCompareAsc(b[1], a[1], b[2], a[2]))
     .map(([id, r]) => [id, r]);
   const planned = rows.filter(([, r]) => apBlank(r)).length;
   const c = loadSyncConfig();
@@ -8389,16 +8404,27 @@ function apFromStars(){
     [...new Set(expiredBmIds)].forEach(id => saveBookmark(id, { starred: false, stage: "" }));
   }
 }
-function apFromJob(jobId, stage){
+function apFromJob(jobId, stage, justApplied=false){
   if (!["지원완료","서류합격","면접"].includes(stage)) return;
   const j = apJob(jobId); if (!j) return;
-  const key = "j:" + jobId, old = loadApps()[key];
+  const all = loadApps();
+  let key = "j:" + jobId, old = all[key];
+  if (!old || old.del){
+    const due = apDue(j), orgK = normOrgKey(j.org);
+    const match = Object.entries(all).find(([, r]) => r && !r.del && normOrgKey(r.org) === orgK && due && r.due === due);
+    if (match){ key = match[0]; old = match[1]; }
+  }
   const r = old && !old.del ? { ...old } : apNewRec(j);
-  if (r.applied) return;
-  r.applied = apToday(); r.term = apTermOf(r.applied);
-  r.s = [...(r.s || [])]; if (!r.s[0]) r.s[0] = stage === "지원완료" ? "대기" : "합격";
+  const wasBlank = apBlank(r);
+  if (justApplied || !r.applied){
+    r.applied = apToday();
+    r.term = apTermOf(r.applied);
+  }
+  r.s = [...(r.s || ["","","",""])];
+  while (r.s.length < 4) r.s.push("");
+  if (!r.s[0]) r.s[0] = stage === "지원완료" ? "대기" : "합격";
+  if (justApplied || wasBlank) r.at = Date.now();
   apPut(key, r);
-  toast("지원 현황에도 반영했습니다.", "ok");
 }
 function apMerge(remote){
   const all = loadApps(); let changed = false, newer = false;
@@ -8437,10 +8463,14 @@ $("apAdd").addEventListener("click", () => apOpen(null));
 $("apCancel").addEventListener("click", () => { $("apForm").hidden = true; });
 $("apForm").addEventListener("submit", e => {
   e.preventDefault();
-  const r = { ...(AP_EDIT ? loadApps()[AP_EDIT] : {}) }; AP_FIELDS.forEach((f, i) => { r[AP_KEYS[i]] = $(f).value.trim(); });
+  const prev = AP_EDIT ? loadApps()[AP_EDIT] : null;
+  const r = { ...(prev || {}) }; AP_FIELDS.forEach((f, i) => { r[AP_KEYS[i]] = $(f).value.trim(); });
   if (!r.org) return;
-  r.term = r.term || apTermOf(r.applied);
   r.s = [0,1,2,3].map(i => $("apS" + i).value);
+  // 지원 예정에서 전형 상태(예: 서류 대기)만 바꾼 경우 지원일을 오늘로 자동 기록한다
+  if (prev && apBlank(prev) && !r.applied && r.s.some(Boolean)) r.applied = apToday();
+  r.term = r.term || apTermOf(r.applied || r.due);
+  if (prev && apBlank(prev) && !apBlank(r)) r.at = Date.now();
   $("apForm").hidden = true;
   apPut(AP_EDIT || "a:" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), r);
   apSyncStage(AP_EDIT, r);
@@ -8499,11 +8529,11 @@ function xlsxSet(xml, ref, value){
   });
 }
 async function apXlsxExport(){
-  // 엑셀 내보내기: 기존 순서를 유지하고 새로 추가한 병원이 맨 밑에 오도록 추가 시각(at) 오름차순으로 정렬한다
+  // 엑셀 내보내기: 지원일(없으면 추가일) 오름차순 정렬 → 기존 순서 유지 & 새로 추가한 병원이 맨 밑에 추가
   const rows = Object.entries(loadApps())
     .map(([id, r], idx) => [id, r, idx])
     .filter(([id, r]) => r && !r.del && !isExpiredPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null) && (!AP_TERM || r.term === AP_TERM))
-    .sort((a, b) => (apCreatedMs(a[1]) - apCreatedMs(b[1])) || (a[2] - b[2]))
+    .sort((a, b) => apCompareAsc(a[1], b[1], a[2], b[2]))
     .map(([, r]) => r);
   if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }
   const res = await fetch("./apps_template.xlsx", { cache: "no-store" }); if (!res.ok) throw new Error("template");
