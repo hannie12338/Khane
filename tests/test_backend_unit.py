@@ -118,6 +118,24 @@ def test_app_server_security_guards():
     print("PASS test_app_server_security_guards")
 
 
+def test_parttime_dates_and_long_failed():
+    import datetime as dt
+    from src.tracker import _are_duplicate_agg_jobs, long_failed
+
+    job = lambda t: {"org": "삼성본신경외과", "field": t, "type": "파트타임", "note": "메디잡 수집", "dept": "영상의학과", "deadline": "2027-01-06"}
+    assert not _are_duplicate_agg_jobs(job("1/16 (토) 방사선사 아르바이트"), job("1/6(수), 1/15(금) 방사선사 아르바이트"))
+    assert _are_duplicate_agg_jobs(job("토요일 알바 모집"), job("토요일 알바 모집"))
+
+    h = lambda name, status, last: {"name": name, "status": status, "last_ok": last}
+    got = long_failed(
+        [h("a", "kr_only", "2027-01-01 09:00"), h("b", "kr_only", "2027-01-03 09:00"), h("c", "ok", "2027-01-01 09:00"),
+         h("d", "error", "2026-12-20 09:00"), h("e", "error", "")],
+        dt.date(2027, 1, 4),
+    )
+    assert [x["name"] for x in got] == ["a", "d"], got
+    print("PASS test_parttime_dates_and_long_failed")
+
+
 def main():
     for fn in (
         test_volatile_title_and_job_id_stability,
@@ -126,9 +144,10 @@ def main():
         test_org_aliases_and_alt_jobs_filters,
         test_merge_helpers,
         test_app_server_security_guards,
+        test_parttime_dates_and_long_failed,
     ):
         fn()
-    print("ALL 6 BACKEND UNIT TESTS PASSED")
+    print("ALL 7 BACKEND UNIT TESTS PASSED")
 
 
 if __name__ == "__main__":

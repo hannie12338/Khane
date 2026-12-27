@@ -606,6 +606,24 @@ def _sanitize_cached_job(
     return out
 
 
+STALE_DAYS = 3
+
+
+def long_failed(statuses: List[Dict[str, Any]], today: dt.date) -> List[Dict[str, Any]]:
+    """마지막 성공이 STALE_DAYS일 넘게 지난 병원. 국내 전용은 맥에서 못 받아도 오류가 안 나서 여기서만 드러난다."""
+    out = []
+    for h in statuses:
+        if h.get("status") not in ("kr_only", "error", "warning"):
+            continue
+        try:
+            last = dt.date.fromisoformat(str(h.get("last_ok") or "")[:10])
+        except ValueError:
+            continue
+        if (today - last).days >= STALE_DAYS:
+            out.append({"name": h["name"], "last_ok": str(h["last_ok"])[:10]})
+    return out
+
+
 def run_scan(
     *,
     dry_run: bool = False,
@@ -1727,6 +1745,18 @@ def _run_scan_locked(
                             alerts_sent += 1
                     except Exception as e:
                         print(f"[Telegram failure alert error] {e}")
+                stale_seen = set(state.get("stale_alerted") or [])
+                stale = long_failed(active_statuses, dt.datetime.now(KST).date())
+                fresh = [h for h in stale if h["name"] not in stale_seen]
+                stale_seen &= {h["name"] for h in stale}  # 다시 성공한 병원은 다음에 또 알린다
+                if fresh:
+                    try:
+                        if notifier.notify_stale(fresh):
+                            alerts_sent += 1
+                            stale_seen |= {h["name"] for h in fresh}
+                    except Exception as e:
+                        print(f"[Telegram stale alert error] {e}")
+                state["stale_alerted"] = sorted(stale_seen)
                 if recovered_portals:
                     try:
                         if notifier.notify_recoveries(recovered_portals):

@@ -88,6 +88,21 @@ with sync_playwright() as p:
     assert "abcDEF123" not in a.evaluate("localStorage.getItem('radErrors')")
     print("ok 오류 기록에 토큰이 남지 않는다")
 
+    bad = a.evaluate("""async () => {
+      const P = await (await fetch('./sim_params.json')).json();
+      const base = {toeic:900,gpa:4.0,exp_tier:'무경력',exp_months:0,degree:'4년제',track:'정규직',kuksi:'',has_ri:false,dept:'영상의학과',certs:{}};
+      const out = [];
+      for (const [n, hp] of Object.entries(P.hospitals)) for (const track of ['정규직','계약직']) {
+        const run = o => predictHospital(n, P.model, hp, {...base, track, ...o});
+        const [lo, mid, hi] = [run({toeic:700,gpa:3.2}), run({}), run({toeic:990,gpa:4.5})];
+        const inRange = x => x.prob >= 0 && x.prob <= 100 && x.range_low <= x.prob + 0.05 && x.prob <= x.range_high + 0.05;
+        if (![lo, mid, hi].every(inRange) || lo.prob > mid.prob || mid.prob > hi.prob) out.push([n, track, lo.prob, mid.prob, hi.prob]);
+      }
+      return out.slice(0, 10);
+    }""")
+    assert not bad, bad
+    print("ok 서류 통과 추정: 모든 병원에서 0~100 범위이고 스펙이 오르면 낮아지지 않는다")
+
     assert not a.errors and not c.errors, (a.errors, c.errors)
     b.close()
 print("전부 통과")

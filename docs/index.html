@@ -4897,14 +4897,14 @@ function renderHospitals(){
     if (reg && h.region !== reg) return false;
     if (st === "active" && h.active === false) return false;
     if (st === "has_jobs" && !(h.open_rad_jobs > 0)) return false;
-    if (st === "error" && h.status !== "error" && h.status !== "warning") return false;
+    if (st === "error" && h.status !== "error" && h.status !== "warning" && !isLongStale(h)) return false;
     if (st === "paused" && h.status !== "paused") return false;
     if (q && !`${h.name} ${h.region} ${h.place}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
   list.sort((a,b) => {
-    const rank = h => h.status === "error" ? 0 : h.open_rad_jobs > 0 ? 1 : h.status === "warning" ? 2 : h.status === "paused" ? 4 : 3;
+    const rank = h => h.status === "error" || isLongStale(h) ? 0 : h.open_rad_jobs > 0 ? 1 : h.status === "warning" ? 2 : h.status === "paused" ? 4 : 3;
     if (rank(a) !== rank(b)) return rank(a) - rank(b);
     if (tierOrder(a.tier) !== tierOrder(b.tier)) return tierOrder(a.tier) - tierOrder(b.tier);
     return a.name.localeCompare(b.name, "ko");
@@ -4945,7 +4945,7 @@ function renderHospitals(){
           <span style="font-size:12px;color:var(--faint)">${esc(h.place || h.region)}</span>
         </div>
         ${isErr ? `<div class="hcard-status"><span class="dot err"></span><span>${statusText}</span></div>` : ""}
-        ${isStale(h) ? `<div class="hcard-status"><span class="dot amber"></span><span>${shortDay(h.last_ok)} 이후 새 공고 확인 안 됨</span></div>` : ""}
+        ${isStale(h) ? `<div class="hcard-status"><span class="dot amber"></span><span>${isLongStale(h) ? "3일 넘게 수집 실패 · " : ""}${shortDay(h.last_ok)} 이후 새 공고 확인 안 됨</span></div>` : ""}
         ${isErr && h.last_error ? `<div class="hcard-err">${esc(h.last_error)}</div>` : ""}
         ${histHtml}
       </div>
@@ -5067,6 +5067,7 @@ function applyPreset(name){
 }
 
 function isStale(h){ return h.status === "kr_only" && !!h.last_ok && h.last_ok.slice(0,10) < String(APP.docs.updated || "").slice(0,10); }
+function isLongStale(h){ return ["kr_only","error","warning"].includes(h.status) && !!h.last_ok && (new Date(String(APP.docs.updated||"").slice(0,10)) - new Date(h.last_ok.slice(0,10))) >= 3*86400000; }
 function shortDay(s){ const [, m, d] = String(s).slice(0,10).split("-"); return `${+m}/${+d}`; }
 
 function updateSummaryCards(){

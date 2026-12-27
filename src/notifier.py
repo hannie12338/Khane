@@ -220,6 +220,16 @@ class TelegramNotifier:
         buttons = [[{"text": "현황판에서 확인 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
         return self.send_message("\n".join(lines), buttons=buttons, silent=True)
 
+    def notify_stale(self, hospitals: List[Dict[str, Any]]) -> bool:
+        if not hospitals:
+            return False
+        lines = ["<b>[3일 넘게 수집 실패]</b>", "아래 병원은 새 공고를 확인하지 못하고 있습니다. 채용 페이지를 직접 확인해 주세요.", ""]
+        for h in hospitals[:15]:
+            lines.append(f"• <b>{html.escape(h['name'])}</b> — 마지막 성공 {h['last_ok']}")
+        if len(hospitals) > 15:
+            lines.append(f"… 외 {len(hospitals) - 15}곳")
+        return self.send_message("\n".join(lines), silent=True)
+
     def notify_recoveries(self, recovered_portals: List[Dict[str, Any]]) -> bool:
         if not recovered_portals:
             return False
