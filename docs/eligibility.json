@@ -3246,7 +3246,10 @@
       "block": true,
       "auto": true,
       "gt": 3,
-      "gt_srv": 3
+      "gt_srv": 3,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-23"
     },
     "f1f8aabfbb29b232": {
       "req": "원문에서 확인 필요",
@@ -4823,12 +4826,6 @@
       "time": "",
       "tv": 2,
       "td": "2027-04-05"
-    },
-    "2af31cc9378f9d3d": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 1
     },
     "67145810fd7759a9": {
       "req": "공고 경력란: 경력무관",
