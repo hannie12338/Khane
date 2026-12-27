@@ -669,7 +669,6 @@
   .sheet-head-right{display:flex;align-items:center;gap:10px;flex:none}
   .sheet-logo{display:block;flex:none;box-sizing:border-box;width:112px;height:30px;object-fit:contain;object-position:right center}
   .sheet-logo[hidden]{display:none}
-  :root[data-theme="dark"] .sheet-logo{background:rgba(255,255,255,0.92);padding:3px 7px;border-radius:7px;object-position:center}
   .sheet-logos{
     display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:16px;
     margin-top:11px;padding-top:10px;border-top:1px solid var(--line);
@@ -677,7 +676,6 @@
   }
   .sheet-logos::-webkit-scrollbar{display:none}
   .sheet-logos img{display:block;flex:none;max-width:86px;height:19px;object-fit:contain;object-position:left center}
-  :root[data-theme="dark"] .sheet-logos img{background:rgba(255,255,255,0.92);padding:2px 6px;border-radius:5px;height:23px;box-sizing:border-box}
   .cv-vision{font-size:12.5px;line-height:1.55;color:var(--ink);margin-bottom:8px}
   .cv-vision b{display:block;font-size:11px;font-weight:750;color:var(--accent)}
   .sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 28px}
@@ -5263,11 +5261,69 @@ function riPill(t){
   if (t.ri_status === "none") return "";
   return `<span class="ri-pill req">${esc(t.ri_short || (t.ri_status === "optional" ? "RI 우대" : "RI 필수"))}</span>`;
 }
+// 다크모드: 흰 상자를 깔지 않고, 어두운 색 글자·도형만 밝게 바꾼 그림을 만든다.
+// 흰색·금색이 섞였거나 네모 바탕인 덩어리(엠블럼 등)는 자체 대비가 있어 그대로 둔다
+const DARK_LOGOS = {};
+function lightenForDark(d, w, h){
+  const lin = v => (v /= 255) <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  const seen = new Uint8Array(w * h), stack = [];
+  for (let s = 0; s < w * h; s++){
+    if (seen[s] || d[s * 4 + 3] <= 100) continue;
+    const part = []; let white = 0, light = 0, x0 = w, x1 = 0, y0 = h, y1 = 0; seen[s] = 1; stack.push(s);
+    while (stack.length){
+      const i = stack.pop(), x = i % w, o = i * 4;
+      part.push(i);
+      const y = (i - x) / w;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      if (d[o + 3] > 200){
+        if (Math.min(d[o], d[o+1], d[o+2]) > 235) white++;
+        if (0.2126 * lin(d[o]) + 0.7152 * lin(d[o+1]) + 0.0722 * lin(d[o+2]) > 0.35) light++;
+      }
+      for (const n of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w])
+        if (n >= 0 && n < w * h && !seen[n] && d[n * 4 + 3] > 100){ seen[n] = 1; stack.push(n); }
+    }
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    if (white > part.length * 0.05 || light > part.length * 0.08 || (bw >= 40 && bh >= 40 && part.length > bw * bh * 0.85)) continue;
+    for (const i of part){
+      const o = i * 4, r = d[o], g = d[o+1], b = d[o+2];
+      if (0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) >= 0.16) continue;
+      // 색조·채도는 두고 밝기만 올린다
+      const max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255, l = (max + min) / 2;
+      const c = max - min, sat = c ? c / (1 - Math.abs(2 * l - 1)) : 0;
+      const nl = Math.max(0.72, 1 - l * 0.6), nc = (1 - Math.abs(2 * nl - 1)) * Math.min(1, sat);
+      [r, g, b].forEach((v, k) => { d[o + k] = Math.round(255 * (nl + (c ? (v / 255 - l) / c * nc : 0))); });
+    }
+  }
+  return d;
+}
+function showLogo(img, url){
+  const dark = document.documentElement.dataset.theme === "dark";
+  img.dataset.logo = url;
+  if (!dark){ img.src = url; return; }
+  if (DARK_LOGOS[url]){ img.src = DARK_LOGOS[url]; return; }
+  img.removeAttribute("src");
+  const raw = new Image();
+  raw.onload = () => {
+    const k = Math.min(3, 600 / Math.max(raw.naturalWidth || 300, raw.naturalHeight || 100));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round((raw.naturalWidth || 300) * k));
+    c.height = Math.max(1, Math.round((raw.naturalHeight || 100) * k));
+    const x = c.getContext("2d");
+    x.drawImage(raw, 0, 0, c.width, c.height);
+    const data = x.getImageData(0, 0, c.width, c.height);
+    lightenForDark(data.data, c.width, c.height);
+    x.putImageData(data, 0, 0);
+    DARK_LOGOS[url] = c.toDataURL("image/png");
+    if (img.dataset.logo === url) img.src = DARK_LOGOS[url];
+  };
+  raw.onerror = () => { img.src = url; };
+  raw.src = url;
+}
 function setSheetLogo(key){
   const el = $("sheetLogo"), bar = $("sheetLogos"), logo = (LOGOS || {})[key];
   if (bar){ bar.innerHTML = ""; bar.hidden = true; }
   el.hidden = !logo;
-  if (logo){ el.onerror = () => { el.hidden = true; }; el.src = logo.url; el.alt = key + " 로고"; }
+  if (logo){ el.onerror = () => { el.hidden = true; }; showLogo(el, logo.url); el.alt = key + " 로고"; }
   else el.removeAttribute("src");
 }
 // 1개 로고는 헤더 우측 상단, 2개 이상은 헤더 하단 1줄 로고 바로 통일
@@ -5280,7 +5336,8 @@ function setSheetLogos(keys, fallbackKey){
   setSheetLogo("");
   const bar = $("sheetLogos");
   if (!bar) return;
-  bar.innerHTML = resolved.map(k => `<img src="${esc(LOGOS[k].url)}" alt="${esc(k)} 로고" onerror="this.remove()">`).join("");
+  bar.innerHTML = resolved.map(k => `<img alt="${esc(k)} 로고" onerror="this.remove()">`).join("");
+  [...bar.children].forEach((img, i) => showLogo(img, LOGOS[resolved[i]].url));
   bar.hidden = false;
 }
 // 해외 이민 6개국: 본문은 index.html의 #altAbroadSrc, 카드는 거기서 읽어 만든다
