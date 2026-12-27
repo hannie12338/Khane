@@ -35,7 +35,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.hostname === "thumb.wikimedia.org" || url.hostname === "upload.wikimedia.org" ||
-      (url.origin === self.location.origin && url.pathname.includes("/photos/"))) {
+      (url.origin === self.location.origin && /\/(photos|logos)\//.test(url.pathname))) {
     event.respondWith(
       caches.open(PHOTO_CACHE).then((cache) =>
         cache.match(req).then((hit) => hit || fetch(req).then((res) => {

@@ -3187,7 +3187,7 @@ async function loadLogos(){
   logosLoading = true;
   try {
     const r = await fetch("./logos.json", { cache: "no-cache" });
-    if (r.ok){ LOGOS = (await r.json()).logos || {}; if (!$("intelModal").hidden && SHEET_HOSP) renderIntelSheet(); if (!$("pAlt").hidden) renderAltTab(); }
+    if (r.ok){ LOGOS = (await r.json()).logos || {}; prefetchLogos(); if (!$("intelModal").hidden && SHEET_HOSP) setSheetLogo(SHEET_HOSP); if (!$("pAlt").hidden) renderAltTab(); }
   } catch(e){}
   logosLoading = false;
 }
@@ -3272,7 +3272,7 @@ function renderIntelSheet(){
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
   let html = (mission && !SHEET_CAT) ? `<div class="sheet-mission"><span>미션</span>${esc(mission)}</div>` : "";
-  html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo">${photoPicture(h.photo.url)}<img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="sync" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="photoErr(this)">${photoPicture(h.photo.url) ? "</picture>" : ""}<figcaption><a ${h.photo.page ? `href="${esc(h.photo.page)}" target="_blank" rel="noopener"` : ""}>사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
+  html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo">${photoPicture(h.photo.url)}<img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="async" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="photoErr(this)">${photoPicture(h.photo.url) ? "</picture>" : ""}<figcaption><a ${h.photo.page ? `href="${esc(h.photo.page)}" target="_blank" rel="noopener"` : ""}>사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   else if (h.desc) html += `<div class="sheet-sum">${esc(h.desc)}</div>`;
   const bl = h.blind;
@@ -5203,6 +5203,33 @@ async function refresh(updateForm=false){
   prefetchPhotos();
 }
 
+// 로고는 다 합쳐 5MB쯤이라, 공개 사이트에서는 한 번 받아 폰에 저장해 둔다 (데이터 절약 모드·2G 제외)
+async function prefetchLogos(){
+  const net = navigator.connection;
+  if (LOCAL_MODE || !window.caches || !navigator.serviceWorker?.controller || net?.saveData || /2g/.test(net?.effectiveType || "")) return;
+  try {
+    const cache = await caches.open("rad-photos-v1");
+    const urls = [...new Set(Object.values(LOGOS || {}).map(v => v.url))];
+    for (let i = 0; i < urls.length; i += 6){
+      await Promise.all(urls.slice(i, i + 6).map(async u => { if (!(await cache.match(u))) await cache.add(u); }).map(p => p.catch(() => null)));
+    }
+  } catch(e){}
+}
+// 병원 버튼에 손이 닿는 순간 사진과 로고를 먼저 받아, 창이 열릴 때 바로 보이게 한다
+function warmHospital(e){
+  const b = e.target.closest?.("[data-intel-hosp],[data-prep-intel],[data-sim-intel]");
+  if (!b) return;
+  const found = findHospitalIntel(b.dataset.intelHosp || b.dataset.prepIntel || b.dataset.simIntel);
+  if (!found) return;
+  const url = found.data.photo?.url;
+  if (url) new Image().src = (!photoNeedsFull() && photoSmallUrl(url)) || url;
+  const logo = (LOGOS || {})[found.name];
+  if (logo) showLogo(new Image(), logo.url);
+}
+document.addEventListener("pointerdown", warmHospital, { passive: true });
+document.addEventListener("pointerover", warmHospital, { passive: true });
+setTimeout(() => { if (!LOGOS) loadLogos(); }, 1500);
+
 // 앱 안에 저장한 병원 사진을 미리 받아둬서 상세를 열자마자 보이게 한다
 let photosPrefetched = false;
 // 병원 사진: 휴대폰·보통 화면은 가벼운 AVIF(가로 960, 원본의 절반 크기), 고해상도 큰 화면(맥·아이패드)은 원본 webp
@@ -5304,7 +5331,7 @@ function showLogo(img, url){
   img.removeAttribute("src");
   const raw = new Image();
   raw.onload = () => {
-    const k = Math.min(3, 600 / Math.max(raw.naturalWidth || 300, raw.naturalHeight || 100));
+    const k = Math.min(3, 360 / Math.max(raw.naturalWidth || 300, raw.naturalHeight || 100));
     const c = document.createElement("canvas");
     c.width = Math.max(1, Math.round((raw.naturalWidth || 300) * k));
     c.height = Math.max(1, Math.round((raw.naturalHeight || 100) * k));
