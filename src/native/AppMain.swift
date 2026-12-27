@@ -52,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         appMenu.addItem(withTitle: "방사선사 채용 트래커 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appMenuItem.submenu = appMenu
 
-        // Edit menu (essential for Cmd+C / Cmd+V / Cmd+A / Cmd+Z inside WKWebView!)
+        // Edit menu (essential for Cmd+C / Cmd+V / Cmd+A / Cmd+Z / Cmd+F inside WKWebView!)
         let editMenuItem = NSMenuItem()
         mainMenu.addItem(editMenuItem)
         let editMenu = NSMenu(title: "편집")
@@ -63,6 +63,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         editMenu.addItem(withTitle: "복사", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
         editMenu.addItem(withTitle: "붙여넣기", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
         editMenu.addItem(withTitle: "모두 선택", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editMenu.addItem(NSMenuItem.separator())
+        let findItem = NSMenuItem(title: "페이지에서 찾기", action: #selector(NSTextView.performFindPanelAction(_:)), keyEquivalent: "f")
+        findItem.tag = Int(NSTextFinder.Action.showFindInterface.rawValue)
+        editMenu.addItem(findItem)
         editMenuItem.submenu = editMenu
 
         // View menu (Cmd+R reload)
@@ -124,30 +128,50 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     }
 
     @objc private func reloadPage() {
-        webView?.load(URLRequest(url: isLocal ? appURL : webURL, cachePolicy: .reloadIgnoringLocalCacheData))
+        if let cur = webView?.url, (cur.host == "127.0.0.1" || cur.host == webURL.host) {
+            webView?.reloadFromOrigin()
+        } else {
+            webView?.load(URLRequest(url: isLocal ? appURL : webURL, cachePolicy: .reloadIgnoringLocalCacheData))
+        }
     }
 
     private func isServerUp() -> Bool {
-        let sock = socket(AF_INET, SOCK_STREAM, 0)
-        guard sock >= 0 else { return false }
-        defer { close(sock) }
-
-        var tv = timeval(tv_sec: 0, tv_usec: 200_000)
-        setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
-        setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
-
-        var addr = sockaddr_in()
-        addr.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
-        addr.sin_family = sa_family_t(AF_INET)
-        addr.sin_port = port.bigEndian
-        addr.sin_addr.s_addr = inet_addr("127.0.0.1")
-
-        let res = withUnsafePointer(to: &addr) {
-            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                connect(sock, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+        let sem = DispatchSemaphore(value: 0)
+        var healthy = false
+        var req = URLRequest(url: URL(string: "http://127.0.0.1:\(port)/api/health")!)
+        req.timeoutInterval = 0.4
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        URLSession.shared.dataTask(with: req) { data, resp, _ in
+            if let http = resp as? HTTPURLResponse, http.statusCode == 200,
+               let d = data, let s = String(data: d, encoding: .utf8), s.contains("rad-job-tracker") {
+                healthy = true
             }
+            sem.signal()
+        }.resume()
+        _ = sem.wait(timeout: .now() + 0.5)
+        return healthy
+    }
+
+    private func errorHTML(_ msg: String, detail: String = "", btnText: String = "", btnURL: String = "") -> String {
+        let safeDetail = detail
+            .replacingOccurrences(of: "&", with: "&amp;")
+            .replacingOccurrences(of: "<", with: "&lt;")
+            .replacingOccurrences(of: ">", with: "&gt;")
+        let detBlock = safeDetail.isEmpty ? "" : "<pre>\(safeDetail)</pre>"
+        let btnBlock = btnText.isEmpty ? "" : "<button onclick=\"location.href='\(btnURL)'\">\(btnText)</button>"
+        return """
+        <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+        body{margin:0;height:100vh;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;
+        font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f2f4f8;color:#334155;font-size:14px;text-align:center}
+        pre{max-width:640px;max-height:180px;overflow:auto;text-align:left;padding:10px 12px;border-radius:8px;background:#e2e8f0;color:#1e293b;font-size:11.5px;margin:0}
+        button{padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;font-size:13px;font-weight:600}
+        @media(prefers-color-scheme:dark){
+          body{background:#0b0d12;color:#d5dbe6}
+          pre{background:#13161d;color:#a5b0c2;border:1px solid rgba(255,255,255,0.1)}
+          button{background:#1b1f29;color:#f4f6fa;border-color:rgba(255,255,255,0.18)}
         }
-        return res == 0
+        </style></head><body><div>\(msg)</div>\(detBlock)\(btnBlock)</body></html>
+        """
     }
 
     private func startServerAndLoad() {
@@ -186,7 +210,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                     try? logHandle?.close()
                     DispatchQueue.main.async {
                         self.webView?.loadHTMLString(
-                            "<html><body style='font-family:-apple-system;padding:32px'>서버 시작 실패: \(error.localizedDescription)</body></html>",
+                            self.errorHTML("로컬 서버 시작 실패", detail: error.localizedDescription),
                             baseURL: nil
                         )
                     }
@@ -196,6 +220,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
                 for _ in 0..<40 {
                     if self.isServerUp() || !proc.isRunning { break }
                     Thread.sleep(forTimeInterval: 0.1)
+                }
+                if !proc.isRunning && !self.isServerUp() {
+                    let tail = ((try? String(contentsOf: logURL, encoding: .utf8)) ?? "")
+                        .split(separator: "\n").suffix(12).joined(separator: "\n")
+                    DispatchQueue.main.async {
+                        self.webView?.loadHTMLString(
+                            self.errorHTML("로컬 서버가 시작 직후 종료되었습니다.", detail: tail, btnText: "다시 시도", btnURL: "http://127.0.0.1:\(self.port)/"),
+                            baseURL: nil
+                        )
+                    }
+                    return
                 }
             }
 
@@ -226,27 +261,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         if ns.code == NSURLErrorCancelled || (ns.domain == "WebKitErrorDomain" && ns.code == 102) { return }
         if !isLocal {
             webView.loadHTMLString(
-                """
-                <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
-                body{margin:0;height:100vh;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;
-                font-family:-apple-system,sans-serif;background:#f2f4f8;color:#334155;font-size:14px}
-                button{padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:13px;font-weight:600}
-                </style></head><body><div>트래커 사이트를 열지 못했습니다. 인터넷 연결을 확인해 주세요.</div>
-                <button onclick="location.href='\(webURL.absoluteString)'">다시 시도</button></body></html>
-                """,
+                errorHTML("트래커 사이트를 열지 못했습니다. 인터넷 연결을 확인해 주세요.", btnText: "다시 시도", btnURL: webURL.absoluteString),
                 baseURL: nil
             )
             return
         }
         webView.loadHTMLString(
-            """
-            <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
-            body{margin:0;height:100vh;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;
-            font-family:-apple-system,sans-serif;background:#f2f4f8;color:#334155;font-size:14px}
-            button{padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:13px;font-weight:600}
-            </style></head><body><div>로컬 서버 연결을 확인하지 못했습니다.</div>
-            <button onclick="location.href='http://127.0.0.1:\(port)/'">다시 연결</button></body></html>
-            """,
+            errorHTML("로컬 서버 연결을 확인하지 못했습니다.", btnText: "다시 연결", btnURL: "http://127.0.0.1:\(port)/"),
             baseURL: nil
         )
     }

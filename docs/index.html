@@ -92,15 +92,19 @@
 
     --accent:#4d8dff;
     --accent-hover:#6ba1ff;
+    --accent-fill:#2563eb;
+    --accent-fill-2:#1d4ed8;
     --accent-soft:rgba(77,141,255,0.15);
     --accent-wash:linear-gradient(135deg, rgba(77,141,255,0.13) 0%, rgba(77,141,255,0.03) 65%, transparent 100%);
     --accent-line:rgba(77,141,255,0.32);
 
     --ok:#34d399;
+    --ok-fill:#059669;
     --ok-soft:rgba(52,211,153,0.13);
     --ok-line:rgba(52,211,153,0.30);
 
     --warn:#f87171;
+    --warn-fill:#dc2626;
     --warn-soft:rgba(248,113,113,0.14);
     --warn-wash:linear-gradient(135deg, rgba(248,113,113,0.13) 0%, rgba(248,113,113,0.025) 65%, transparent 100%);
     --warn-line:rgba(248,113,113,0.32);
@@ -115,7 +119,7 @@
 
     --t1:#60a5fa; --t1-bg:rgba(59,130,246,0.10); --t1-pill:rgba(59,130,246,0.18); --t1-line:rgba(96,165,250,0.30);
     --t2:#2dd4bf; --t2-bg:rgba(45,212,191,0.088); --t2-pill:rgba(45,212,191,0.16); --t2-line:rgba(45,212,191,0.28);
-    --t3:#818cf8; --t3-bg:rgba(129,140,248,0.09); --t3-pill:rgba(129,140,248,0.17); --t3-line:rgba(129,140,248,0.28);
+    --t3:#818cf8; --t3-fill:#4f46e5; --t3-bg:rgba(129,140,248,0.09); --t3-pill:rgba(129,140,248,0.17); --t3-line:rgba(129,140,248,0.28);
     --t4:#b8afa6; --t4-bg:rgba(184,175,166,0.075); --t4-pill:rgba(184,175,166,0.14); --t4-line:rgba(184,175,166,0.24);
 
     --shadow-sm:0 1px 2px rgba(0,0,0,0.40);
@@ -131,13 +135,15 @@
 
   *{box-sizing:border-box}
   html{font-size:15.5px}
-  html.font-small body{zoom:.9}
+  html.font-small body{zoom:.92}
+  html.font-large body{zoom:1.08}
+  html.font-small #jobMap, html.font-large #jobMap,
+  html.font-small #intelModal, html.font-large #intelModal{zoom:1}
   .sheet-photo{margin:0 0 14px}
   .sheet-photo picture{display:block}
   .sheet-photo img{display:block;width:100%;aspect-ratio:16/9;height:auto;max-height:320px;object-fit:cover;object-position:center 35%;border-radius:12px;background:var(--line) center 35%/cover no-repeat}
   .sheet-photo figcaption{margin-top:4px;text-align:right;font-size:10.5px}
   .sheet-photo figcaption a{color:var(--faint);text-decoration:none}
-  html.font-large body{zoom:1.1}
   body{
     margin:0;
     background-color:var(--bg);
@@ -222,8 +228,8 @@
   .btn:active:not(:disabled){transform:translateY(0.5px)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .btn.primary{
-    background:linear-gradient(180deg, var(--accent) 0%, var(--accent-hover) 100%);
-    border-color:var(--accent-hover);color:#fff;font-weight:600;box-shadow:var(--shadow-primary);
+    background:linear-gradient(180deg, var(--accent-fill, var(--accent)) 0%, var(--accent-fill-2, var(--accent-hover)) 100%);
+    border-color:var(--accent-fill-2, var(--accent-hover));color:#fff;font-weight:600;box-shadow:var(--shadow-primary);
   }
   .btn.primary:hover{filter:brightness(1.06)}
   .btn.subtle{background:transparent;border-color:transparent;color:var(--muted);box-shadow:none}
@@ -392,7 +398,9 @@
     font-size:11px;padding:0 6px;border-radius:999px;font-variant-numeric:tabular-nums;
     background:var(--surface-2);color:var(--muted);
   }
-  .chip[aria-pressed="true"] .n, .chip.active .n{background:rgba(255,255,255,0.18);color:inherit}
+  .chip[aria-pressed="true"] .n, .chip.active .n{background:rgba(255,255,255,0.20);color:inherit}
+  :root[data-theme="dark"] .chip[aria-pressed="true"] .n,
+  :root[data-theme="dark"] .chip.active .n{background:rgba(15,23,42,0.16);color:var(--card)}
 
   /* Controls */
   .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 13px}
@@ -511,7 +519,7 @@
   .dl-main{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap}
   .dl-time{margin-top:4px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
   .dday{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--ink-2);border:1px solid transparent}
-  .dday.today{background:var(--warn);color:#fff;border-color:var(--warn);box-shadow:0 1px 3px rgba(217,45,32,0.34)}
+  .dday.today{background:var(--warn-fill, var(--warn));color:#fff;border-color:var(--warn-fill, var(--warn));box-shadow:0 1px 3px rgba(217,45,32,0.34)}
   .dday.soon{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
   .dday.muted{background:transparent;border-color:var(--line);color:var(--muted);font-weight:500}
   .dday.closed{color:var(--faint)}
@@ -582,9 +590,9 @@
     border:1px solid var(--t3-line);background:var(--t3-pill);color:var(--t3);
     transition:all .12s;
   }
-  .intel-pill:hover{background:var(--t3);color:#fff;border-color:var(--t3)}
+  .intel-pill:hover{background:var(--t3-fill, var(--t3));color:#fff;border-color:var(--t3-fill, var(--t3))}
   .btn.intel-btn{border-color:var(--t3-line);background:var(--t3-pill);color:var(--t3);font-weight:600}
-  .btn.intel-btn:hover{background:var(--t3);color:#fff;border-color:var(--t3)}
+  .btn.intel-btn:hover{background:var(--t3-fill, var(--t3));color:#fff;border-color:var(--t3-fill, var(--t3))}
 
   .intel-banner{
     display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -593,7 +601,10 @@
     font-size:12.5px;color:var(--ink-2);
   }
   .intel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
-  @media (max-width:780px){ input,select,textarea{font-size:16px !important} }
+  @media (max-width:780px){
+    input,select,textarea{font-size:16px !important}
+    .bm-bar select,.bm-bar input,.prep-add-bar select{min-height:38px;height:auto}
+  }
   .icard{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:15px 17px;display:flex;flex-direction:column;gap:8px;cursor:pointer;
@@ -644,6 +655,7 @@
   .sheet-head-right{display:flex;align-items:center;gap:10px;flex:none}
   .sheet-logo{display:block;flex:none;box-sizing:border-box;width:112px;height:30px;object-fit:contain;object-position:right center}
   .sheet-logo[hidden]{display:none}
+  :root[data-theme="dark"] .sheet-logo{background:rgba(255,255,255,0.92);padding:3px 7px;border-radius:7px;object-position:center}
   .sheet-logos{
     display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:16px;
     margin-top:11px;padding-top:10px;border-top:1px solid var(--line);
@@ -651,6 +663,7 @@
   }
   .sheet-logos::-webkit-scrollbar{display:none}
   .sheet-logos img{display:block;flex:none;max-width:86px;height:19px;object-fit:contain;object-position:left center}
+  :root[data-theme="dark"] .sheet-logos img{background:rgba(255,255,255,0.92);padding:2px 6px;border-radius:5px;height:23px;box-sizing:border-box}
   .cv-vision{font-size:12.5px;line-height:1.55;color:var(--ink);margin-bottom:8px}
   .cv-vision b{display:block;font-size:11px;font-weight:750;color:var(--accent)}
   .sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 28px}
@@ -876,8 +889,8 @@
   .alt-tt-m.on{background:var(--accent-soft);color:var(--accent);font-weight:750}
   .alt-tt-m.on.st-announced{background:var(--ok-soft);color:var(--ok)}
   .alt-tt-m.on.st-always{background:var(--surface-subtle);color:var(--muted);border:1px solid var(--line)}
-  .alt-tt-m.exam{background:var(--accent);color:#fff;font-weight:800}
-  .alt-tt-m.exam.st-announced{background:var(--ok);color:#fff}
+  .alt-tt-m.exam{background:var(--accent-fill, var(--accent));color:#fff;font-weight:800}
+  .alt-tt-m.exam.st-announced{background:var(--ok-fill, var(--ok));color:#fff}
   .alt-sec-head{
     display:flex;align-items:center;gap:8px;margin:18px 0 10px;padding-bottom:6px;
     border-bottom:1.5px solid var(--line-strong);
@@ -1205,8 +1218,8 @@
     tr.job-row td.col-org{grid-column:1;grid-row:1;min-width:0}
     tr.job-row td.col-dl{grid-column:2;grid-row:1;justify-self:end;text-align:right}
     tr.job-row td.col-title{grid-column:1 / -1;grid-row:2;padding-top:5px}
-    tr.job-row td.col-place{grid-column:1 / -1;grid-row:3;justify-self:start;align-self:center;padding-top:6px;max-width:calc(100% - 215px)}
-    tr.job-row td.col-links{grid-column:1 / -1;grid-row:3;justify-self:end;padding-top:6px}
+    tr.job-row td.col-place{grid-column:1;grid-row:3;justify-self:start;align-self:center;padding-top:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+    tr.job-row td.col-links{grid-column:2;grid-row:3;justify-self:end;padding-top:6px}
     tr.job-row .org-name,tr.job-row .org-name-btn{font-size:14px}
     tr.job-row .link-sub{display:none}
     tr.job-row .org-sub{margin-top:3px}
@@ -1457,6 +1470,19 @@
   :root[data-theme="dark"] .leaflet-container .leaflet-control-attribution{
     background:rgba(15,23,42,0.75);color:#94a3b8;
   }
+  :root[data-theme="dark"] .leaflet-popup-content-wrapper,
+  :root[data-theme="dark"] .leaflet-popup-tip{
+    background:var(--card);color:var(--ink);border:1px solid var(--line-strong);
+  }
+  :root[data-theme="dark"] .leaflet-popup-close-button{color:var(--muted) !important}
+  :root[data-theme="dark"] .leaflet-popup-close-button:hover{color:var(--ink) !important}
+  :root[data-theme="dark"] .leaflet-bar a{
+    background:var(--card);color:var(--ink);border-bottom-color:var(--line);
+  }
+  :root[data-theme="dark"] .leaflet-bar a:hover{background:var(--surface-2)}
+  :root[data-theme="dark"] .leaflet-tooltip{
+    background:var(--card);color:var(--ink);border-color:var(--line-strong);
+  }
   .map-side{
     display:flex;flex-direction:column;height:min(70vh,650px);min-height:460px;
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -1487,20 +1513,20 @@
   .kr-pin{
     display:flex;align-items:center;justify-content:center;border-radius:999px;
     color:#fff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;
-    box-shadow:0 2px 7px rgba(15,23,42,0.32),0 0 0 2px #fff;
+    box-shadow:0 2px 7px rgba(15,23,42,0.32),0 0 0 2px var(--card);
     transition:transform .12s ease;
   }
   .kr-pin:hover{transform:scale(1.16)}
-  .kr-pin.is-soon{background:#d92d20}
-  .kr-pin.is-norm{background:#2563eb}
-  .kr-pin.is-approx{background:rgba(37,99,235,0.72);box-shadow:0 1px 4px rgba(15,23,42,0.22),0 0 0 2px rgba(255,255,255,0.85);border:1.5px dashed #fff}
+  .kr-pin.is-soon{background:var(--warn-fill, var(--warn))}
+  .kr-pin.is-norm{background:var(--accent-fill, var(--accent))}
+  .kr-pin.is-approx{background:rgba(37,99,235,0.72);box-shadow:0 1px 4px rgba(15,23,42,0.22),0 0 0 2px var(--card);border:1.5px dashed var(--card)}
   .kr-pin.is-approx.is-soon{background:rgba(217,45,32,0.78)}
   .map-note{font-size:11.5px;color:var(--faint);margin-top:8px}
-  .map-org+.map-org{border-top:1px solid #ddd;margin-top:8px;padding-top:8px}
+  .map-org+.map-org{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
   .map-org ul{margin:4px 0;padding-left:16px}
   .map-org b{font-weight:600;white-space:nowrap}
-  .map-org b.soon{color:#d92d20}
-  .map-approx{font-size:11.5px;color:#667;margin-bottom:6px}
+  .map-org b.soon{color:var(--warn)}
+  .map-approx{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   @media (max-width:900px){
     .map-layout{grid-template-columns:1fr}
     #jobMap{height:min(54vh,440px);min-height:320px}
@@ -2753,6 +2779,10 @@ function applyTheme(mode){
   try { localStorage.setItem("radTheme", currentTheme); } catch(e){}
   const eff = currentTheme === "system" ? (darkMql.matches ? "dark" : "light") : currentTheme;
   document.documentElement.setAttribute("data-theme", eff);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", eff === "dark" ? "#0b0d12" : "#f2f4f8");
+  const stBtn = $("btnStaticTheme");
+  if (stBtn) stBtn.textContent = currentTheme === "dark" ? "다크" : currentTheme === "light" ? "라이트" : "테마";
   document.querySelectorAll("#themeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeVal === currentTheme)));
   if (typeof updateJobMapTheme === "function") updateJobMapTheme();
 }
@@ -3089,6 +3119,23 @@ function findHospitalIntel(orgName){
 }
 let HI_CACHE = { map: null, norm: null, hit: null };
 
+let LAST_SHEET_FOCUS = null;
+function showSheetModal(){
+  LAST_SHEET_FOCUS = document.activeElement;
+  $("intelModal").hidden = false;
+  document.body.style.overflow = "hidden";
+  if ($("sheetBody")) $("sheetBody").scrollTop = 0;
+  setTimeout(() => { try { $("btnCloseSheet")?.focus(); } catch (e) {} }, 20);
+}
+function closeSheetModal(){
+  $("intelModal").hidden = true;
+  document.body.style.overflow = "";
+  if (LAST_SHEET_FOCUS && typeof LAST_SHEET_FOCUS.focus === "function"){
+    try { LAST_SHEET_FOCUS.focus(); } catch (e) {}
+  }
+  LAST_SHEET_FOCUS = null;
+}
+
 async function openIntelSheet(orgName, initialCat=""){
   if (APP.intel?.partial) await ensureIntel();
   const found = findHospitalIntel(orgName);
@@ -3096,7 +3143,7 @@ async function openIntelSheet(orgName, initialCat=""){
   SHEET_HOSP = found.name;
   SHEET_CAT = initialCat;
   renderIntelSheet();
-  $("intelModal").hidden = false;
+  showSheetModal();
 }
 
 let LOGOS = null, logosLoading = false;
@@ -3104,7 +3151,7 @@ async function loadLogos(){
   if (logosLoading) return;
   logosLoading = true;
   try {
-    const r = await fetch("./logos.json");
+    const r = await fetch("./logos.json", { cache: "no-cache" });
     if (r.ok){ LOGOS = (await r.json()).logos || {}; if (!$("intelModal").hidden && SHEET_HOSP) renderIntelSheet(); if (!$("pAlt").hidden) renderAltTab(); }
   } catch(e){}
   logosLoading = false;
@@ -3711,7 +3758,7 @@ function openFutureSheet(name){
   $("sheetBody").scrollTop = 0;
   $("sheetFootNote").textContent = "조감도는 계획안이라 실제와 다를 수 있음 · 일정은 2026년 12월 보도 기준";
   $("sheetFootActs").innerHTML = "";
-  $("intelModal").hidden = false;
+  showSheetModal();
 }
 
 const PREP_CONFLICT_GROUPS = [
@@ -3978,8 +4025,10 @@ function downloadIcsBrowser(job){
   const a = document.createElement("a");
   a.href = blobUrl;
   a.download = `${String(job.org||"job").replace(/[\\/:*?"<>|]/g,"_")}_${dl}.ics`;
+  document.body.appendChild(a);
   a.click();
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
   toast("캘린더 일정(.ics)을 다운로드했습니다.", "ok");
 }
 
@@ -4172,7 +4221,12 @@ function updateJobMapTheme(){
 function loadMapAssets(){
   if (!JOB_MAP_LOADING){
     JOB_MAP_LOADING = new Promise((ok, no) => {
-      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "./vendor/leaflet.css"; document.head.appendChild(css);
+      if (!document.querySelector('link[href="./vendor/leaflet.css"]')){
+        const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "./vendor/leaflet.css"; document.head.appendChild(css);
+      }
+      if (window.L){ ok(); return; }
+      const existing = document.querySelector('script[src="./vendor/leaflet.js"]');
+      if (existing){ existing.addEventListener("load", ok, {once:true}); existing.addEventListener("error", no, {once:true}); return; }
       const js = document.createElement("script"); js.src = "./vendor/leaflet.js"; js.onload = ok; js.onerror = no; document.head.appendChild(js);
     }).then(() => Promise.all([
       fetch("./geo.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("geo"); return r.json(); }),
@@ -5165,7 +5219,7 @@ function openAbroadDetail(id){
   $("sheetBody").scrollTop = 0;
   $("sheetFootNote").textContent = "2026-12-26 확인 · 신청 전 공식 사이트에서 다시 확인";
   $("sheetFootActs").innerHTML = "";
-  $("intelModal").hidden = false;
+  showSheetModal();
 }
 
 const SPEAK_RANK = { "": 0, IM1: 1, IM3: 2, IH: 3, AL: 4 };
@@ -5915,9 +5969,9 @@ document.querySelectorAll("#altModeSeg button").forEach(b => b.addEventListener(
 function debounced(fn, ms=140){ let t; return () => { clearTimeout(t); t = setTimeout(() => fn(), ms); }; }
 ["aRiOnly","aFreshOnly","ajNoRi"].forEach(id => $(id).addEventListener("input", () => renderAltTab()));
 ["aq","ajq"].forEach(id => $(id).addEventListener("input", debounced(() => renderAltTab())));
-$("btnCloseSheet").addEventListener("click", () => { $("intelModal").hidden = true; });
-$("intelModal").addEventListener("click", e => { if (e.target === $("intelModal")) $("intelModal").hidden = true; });
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("intelModal").hidden = true; });
+$("btnCloseSheet").addEventListener("click", closeSheetModal);
+$("intelModal").addEventListener("click", e => { if (e.target === $("intelModal")) closeSheetModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("intelModal").hidden) closeSheetModal(); });
 document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListener("click", () => {
   INTEL_MODE = b.dataset.imode;
   document.querySelectorAll("#intelModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.imode === INTEL_MODE)));
@@ -7304,6 +7358,7 @@ async function createSecretGistAndConnect(token){
   }
 }
 function openSyncModal(){
+  SHEET_HOSP = "";
   const cfg = loadSyncConfig();
   $("sheetTitle").textContent = "Mac ↔ 폰 동기화 (비공개 Gist)";
   setSheetLogo("");
@@ -7467,7 +7522,7 @@ function openSyncModal(){
   }
   $("sheetFootNote").textContent = "토큰과 데이터는 공개 저장소에 올라가지 않으며 각 기기 브라우저와 본인 비공개 Gist에만 저장됩니다.";
   $("sheetFootActs").innerHTML = "";
-  $("intelModal").hidden = false;
+  showSheetModal();
 }
 
 $("btnSyncModal").addEventListener("click", openSyncModal);
@@ -7974,8 +8029,13 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
 });
 (async function boot(){
   writeSimForm(loadSimProfile());
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")){
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  if ("serviceWorker" in navigator){
+    if (isLocalHost){
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+    } else if (location.protocol === "https:"){
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   }
   // 공개 사이트(github.io)에는 맥 앱 서버가 없으니 확인 요청을 건너뛴다
   if (/\.github\.io$/.test(location.hostname)) LOCAL_MODE = false;
