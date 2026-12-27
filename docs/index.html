@@ -68,6 +68,7 @@
   }
 
   :root[data-theme="dark"]{
+    color-scheme:dark;
     --bg:#0b0d12;
     --bg-glow:radial-gradient(ellipse 80% 240px at 50% -40px, rgba(77,141,255,0.095), transparent 72%);
     --card:#13161d;
@@ -194,7 +195,7 @@
   .ap-sub{font-size:12px;color:var(--muted);margin-top:3px}
   .ap-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .ap-step{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--faint)}
-  .ap-step.ok{color:#15803d;border-color:#15803d}
+  .ap-step.ok{color:var(--ok);border-color:var(--ok)}
   .ap-step.no{color:var(--warn);border-color:var(--warn-line)}
   .ap-step.wait{color:var(--ink);border-color:var(--ink-2)}
   .ap-memo{font-size:12px;color:var(--muted);margin-top:8px;white-space:pre-wrap}
@@ -583,7 +584,8 @@
     border-radius:var(--r-lg);padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow-sm);
     font-size:12.5px;color:var(--ink-2);
   }
-  .intel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .intel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
+  @media (max-width:780px){ input,select,textarea{font-size:16px !important} }
   .icard{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:15px 17px;display:flex;flex-direction:column;gap:8px;cursor:pointer;
@@ -643,7 +645,7 @@
   .sheet-logos img{display:block;flex:none;max-width:86px;height:19px;object-fit:contain;object-position:left center}
   .cv-vision{font-size:12.5px;line-height:1.55;color:var(--ink);margin-bottom:8px}
   .cv-vision b{display:block;font-size:11px;font-weight:750;color:var(--accent)}
-  .sheet-body{flex:1;overflow-y:auto;padding:16px 20px 28px}
+  .sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 28px}
   .sheet-sum{
     background:var(--t3-bg);border:1px solid var(--t3-line);border-left:3px solid var(--t3);
     border-radius:var(--r-md);padding:11px 13px;font-size:13px;color:var(--ink);line-height:1.52;margin-bottom:14px;
@@ -727,7 +729,7 @@
   code{background:var(--surface-2);color:var(--ink);padding:1px 5px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
 
   .toast{
-    position:fixed;bottom:20px;right:20px;z-index:999;
+    position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:20px;z-index:999;
     background:var(--toast-bg);color:var(--toast-ink);
     padding:10px 15px;border-radius:999px;font-size:13px;font-weight:500;
     box-shadow:var(--shadow-pop);max-width:400px;
@@ -1182,8 +1184,8 @@
     .filter-extras.is-open{display:flex}
     .filter-extras select{flex:1 1 calc(50% - 3px);min-width:0}
     .table-shell{border:none;background:transparent;box-shadow:none}
-    table,thead,tbody,tr,th,td{display:block;width:100%}
-    thead{display:none}
+    .job-table,.job-table thead,.job-table tbody,.job-table tr,.job-table th,.job-table td{display:block;width:100%}
+    .job-table thead{display:none}
     tr.tier-group td{border-radius:var(--r-md);margin:10px 0 6px;border:1px solid var(--line)}
     tr.job-row{
       display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
@@ -2274,7 +2276,7 @@
 
     <div class="sim-kpi-grid" id="simKpiGrid">
       <button type="button" class="sim-kpi k-ok" data-sband="ok" aria-pressed="false">
-        <div class="sim-kpi-lbl">확실</div>
+        <div class="sim-kpi-lbl">매우 높음</div>
         <div class="sim-kpi-val" id="simCntOk">-</div>
       </button>
       <button type="button" class="sim-kpi k-mid" data-sband="mid" aria-pressed="false">
@@ -2734,7 +2736,7 @@ const INTEL_CATS = [
 let selRegions = new Set();
 let selDepts = new Set();
 let pollTimer = null;
-let currentTheme = localStorage.getItem("radTheme") || "system";
+let currentTheme = (() => { try { return localStorage.getItem("radTheme") || "system"; } catch (e) { return "system"; } })();
 
 const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
 function applyTheme(mode){
@@ -3052,13 +3054,16 @@ function findHospitalIntel(orgName){
   if (map[orgName]) return { name: orgName, data: map[orgName] };
   const alias = ORG_ALIAS[orgName];
   if (alias && map[alias]) return { name: alias, data: map[alias] };
-  const target = normOrgKey(orgName);
-  if (!target) return null;
-  for (const [k, v] of Object.entries(map)){
-    if (normOrgKey(k) === target) return { name: k, data: v };
+  // 이름이 바로 안 맞을 때 병원 287곳을 매번 정규식으로 돌리면 의원 목록에서 화면이 멈칫해서, 한 번 만든 표를 쓴다
+  if (HI_CACHE.map !== map){
+    HI_CACHE = { map, norm: new Map(), hit: new Map() };
+    for (const k of Object.keys(map)){ const n = normOrgKey(k); if (n && !HI_CACHE.norm.has(n)) HI_CACHE.norm.set(n, k); }
   }
-  return null;
+  let k = HI_CACHE.hit.get(orgName);
+  if (k === undefined){ const t = normOrgKey(orgName); k = (t && HI_CACHE.norm.get(t)) || null; HI_CACHE.hit.set(orgName, k); }
+  return k ? { name: k, data: map[k] } : null;
 }
+let HI_CACHE = { map: null, norm: null, hit: null };
 
 function openIntelSheet(orgName, initialCat=""){
   const found = findHospitalIntel(orgName);
@@ -3209,6 +3214,10 @@ function renderIntelSheet(){
     $("intelModal").hidden = true;
     setTab("jobs");
     STAR_ONLY = false; DEPT = "";
+    // 일반종합 병원이나 경력 제외가 켜져 있으면 빈 목록이 나와서, 이 병원 공고가 다 보이게 푼다
+    // (저장된 설정은 그대로 두고 이번 화면에서만 푼다)
+    if (JOB_TIERS.size) (APP.docs.jobs || []).forEach(j => { if (dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)) JOB_TIERS.add(j.tier); });
+    syncJobTierPills(); $("hideCond").checked = false;
     $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; $("onlyGrad").checked = false;
     $("q").value = hospMeta?.name || found.name;
     drawDeptChips();
@@ -4590,6 +4599,17 @@ function renderJobs(){
     ? "별표(★)하거나 상태를 기록한 관심 공고가 없습니다."
     : (ongoingList.length > 0 ? "마감일이 지정된 공고가 없습니다. 아래 상시 채용 공고를 확인하세요." : "조건에 맞는 접수 중 공고가 없습니다.");
   $("emptyJobs").hidden = mainList.length > 0;
+  // 필터 때문에 아무것도 안 보일 때 한 번에 풀 수 있게
+  if (!STAR_ONLY && !ongoingList.length && !mainList.length && APP.docs.jobs){
+    $("emptyJobs").insertAdjacentHTML("beforeend", ` <button type="button" class="btn sm" id="btnClearFilters" style="margin-left:6px">필터 모두 풀기</button>`);
+    $("btnClearFilters").addEventListener("click", () => {
+      ["q","fRegion","fType","fBlind","fDept"].forEach(id => { if ($(id)) $(id).value = ""; });
+      $("hideCond").checked = false; $("onlyGrad").checked = false;
+      try { localStorage.setItem("radHideCond", "0"); } catch (e) {}
+      DEPT = ""; JOB_TIERS.clear(); saveJobTiers(); syncJobTierPills();
+      drawDeptChips(); renderJobs();
+    });
+  }
 
   const fold = $("ongoingFold");
   if (ongoingList.length > 0){
@@ -6381,7 +6401,7 @@ function simBandOf(rOrProb, cutFailed){
 }
 function simLevelLabel(prob, cutFailed){
   const b = simBandOf(prob, cutFailed);
-  return b === "ok" ? "확실" : b === "mid" ? "높음" : b === "amb" ? "보통" : "낮음";
+  return b === "ok" ? "매우 높음" : b === "mid" ? "높음" : b === "amb" ? "보통" : "낮음";
 }
 
 function renderWifPills(){
@@ -7203,17 +7223,18 @@ function openSyncModal(){
   } else {
     $("sheetBody").innerHTML = `
       <div class="exam-box" style="margin-bottom:12px">
-        <div class="exam-box-name">방법 A · 폰(두 번째 기기)에서 페어링 코드 입력</div>
-        <div class="exam-box-det" style="margin-bottom:8px">Mac에서 발급받은 <code>RADSYNC1:...</code> 코드를 한 번만 붙여넣으세요.</div>
+        <div class="exam-box-name">이미 다른 기기에서 쓰는 중이면 · 그 기기의 코드 붙여넣기</div>
+        <div class="exam-box-det" style="margin-bottom:8px">폰·맥미니 등 이미 연결된 기기의 '동기화' 창에 있는 <code>RADSYNC1:...</code> 코드를 넣으세요. 같은 코드여야 별표·지원 기록이 합쳐집니다.</div>
         <input type="text" class="input" id="syncCodeIn" placeholder="RADSYNC1:..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:100%;font-family:monospace;font-size:12px">
         <div style="margin-top:8px">
           <button type="button" class="btn sm primary" id="btnConnectCode">코드로 연결 &amp; 동기화</button>
         </div>
       </div>
       <div class="exam-box">
-        <div class="exam-box-name">방법 B · 최초 1회 설정 (Mac/PC에서 비공개 Gist 생성)</div>
+        <div class="exam-box-name">처음 한 번만 · 아직 어떤 기기도 연결 안 했을 때 (새 저장소 만들기)</div>
+        <div class="exam-box-det" style="margin-bottom:6px;color:var(--warn,#b45309)">이미 코드가 있으면 이걸 누르지 마세요. 새로 만들면 다른 기기와 기록이 따로 놀아요.</div>
         <div class="exam-box-det" style="margin-bottom:8px">
-          1) <a href="https://github.com/settings/tokens/new?scopes=gist&description=RadTracker-Sync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:650">GitHub 토큰 발급 페이지 열기 &#8599;</a> (<code>gist</code> 권한만 체크된 상태 → 하단 Generate token)<br>
+          1) <a href="https://github.com/settings/tokens/new?scopes=gist&description=RadTracker-Sync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:650">GitHub 토큰 발급 페이지 열기 &#8599;</a> (<code>gist</code> 권한만 체크, Expiration은 <b>No expiration</b>으로 → 하단 Generate token)<br>
           2) 발급된 토큰(<code>ghp_...</code>)을 아래에 넣고 생성 버튼을 누르면 페어링 코드가 만들어집니다.
         </div>
         <input type="password" class="input" id="syncTokenIn" placeholder="ghp_... (gist 권한 토큰)" style="width:100%;font-family:monospace;font-size:12px">
@@ -7431,7 +7452,9 @@ function renderApps(){
   if (AP_PICK && !terms.includes(AP_PICK)) AP_PICK = null;
   AP_TERM = AP_PICK === null ? now : AP_PICK;
   // 자동 보기에서는 다음 반기 마감인 지원 예정도 함께 보여준다 (별표했는데 안 보이는 일이 없게)
-  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && apBlank(r) && r.term > AP_TERM);
+  // 반기가 바뀌어도(1월·7월) 결과가 아직 안 끝난 지난 기록은 자동 보기에 남긴다
+  const apOpenEnded = r => !apBlank(r) && !/탈락|최종 합격|미응시/.test(apProgress(r));
+  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM) || (apOpenEnded(r) && r.term < AP_TERM)));
   $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
   // 지원 예정을 위에(나중에 별표한 것이 더 위), 그 아래 지원한 것은 최근 순
   const rank = r => apBlank(r) ? "0" + String(1e14 - (r.at || 0)).padStart(15, "0") : "1";
