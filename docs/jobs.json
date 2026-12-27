@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 16:41",
+  "updated": "2026-12-27 17:08",
   "summary": {
     "total_hospitals": 221,
     "active_hospitals": 221,
@@ -10,7 +10,7 @@
     "error_hospitals": 0,
     "open_jobs": 200,
     "clinic_open_jobs": 927,
-    "alt_open_jobs": 35,
+    "alt_open_jobs": 28,
     "new_jobs": 0
   },
   "clinic_stats": {
@@ -28273,7 +28273,75 @@
   ],
   "alt_jobs": [
     {
-      "id": "7c96cff8fa023556",
+      "id": "fd8726d3259487dd",
+      "org": "(주)아이텍기술",
+      "title": "Ri면허 (방사선안전관리자) 구인 (부산.진주.함안)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55701292",
+      "deadline": "2026-12-30",
+      "days_left": 3,
+      "region": [
+        "경남",
+        "경남 창원시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": "RI 필요/우대"
+    },
+    {
+      "id": "505e289fb3f53488",
+      "org": "(주)하이스틸",
+      "title": "(주)하이스틸 품질검사원 및 비파괴 검사원(RT, UT) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55701511",
+      "deadline": "2026-12-30",
+      "days_left": 3,
+      "region": [
+        "충남",
+        "충남 당진시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "a13be11f2e583ab1",
+      "org": "(주)키스템프그룹",
+      "title": "[정규직/성과급] 유명기업 방사선 장비 어플리케이터 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55859840",
+      "deadline": "2026-12-31",
+      "days_left": 4,
+      "region": [
+        "서울",
+        "서울 송파구"
+      ],
+      "category": "의료기기·CAS/FSE",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "c7dd31d4842c8684",
+      "org": "반석써치(주)",
+      "title": "[코스닥상장사]글로벌 X-ray 기업 해외기술지원(경기광명)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55876966",
+      "deadline": "2027-01-02",
+      "days_left": 6,
+      "region": [
+        "경기",
+        "경기 광명시"
+      ],
+      "category": "의료기기·CAS/FSE",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "fb8dd1631b36f475",
       "org": "보건복지부 국립재활원",
       "title": "국립재활원 한시임기제 공무원(방사선사) 경력경쟁채용시험 재공고",
       "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402976&wdcode=020&menuNo=401&mngrMenuYn=N&selMenuNo=400",
@@ -28290,7 +28358,109 @@
       "ri_hint": ""
     },
     {
-      "id": "6525805d4eb3d147",
+      "id": "8bb856fd19ab9758",
+      "org": "알피니언메디칼시스템",
+      "title": "[일진그룹] 초음파 진단기 개발 임상(방사선사, 소노그래퍼)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55780774",
+      "deadline": "2027-01-07",
+      "days_left": 11,
+      "region": [
+        "서울",
+        "서울 강서구"
+      ],
+      "category": "의료기기·CAS/FSE",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "9c26a743c002b230",
+      "org": "(사)비파괴검사인재육성회",
+      "title": "2027년 상반기 비파괴검사원 채용공고",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55668563",
+      "deadline": "2027-01-07",
+      "days_left": 11,
+      "region": [
+        "충남",
+        "충남 서산시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "df7cff433d04c26e",
+      "org": "주식회사 바이탈로보틱스코리아",
+      "title": "[스타트업] 심초음파 소노그래퍼 파트 모집 (제품 개발 임상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55820440",
+      "deadline": "2027-01-10",
+      "days_left": 14,
+      "region": [
+        "서울",
+        "서울 용산구"
+      ],
+      "category": "의료기기·CAS/FSE",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "b2b32327fab4c3b1",
+      "org": "이엔디이(주)",
+      "title": "이엔디이(주) 방사선 안전관리자 모집 (김해 장유/부산)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55819100",
+      "deadline": "2027-01-10",
+      "days_left": 14,
+      "region": [
+        "경남",
+        "경남 김해시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": "RI 필요/우대"
+    },
+    {
+      "id": "968391888aca1e79",
+      "org": "(주)제이엘케이",
+      "title": "[제이엘케이] 의료 AI 세일즈 매니저 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55829559",
+      "deadline": "2027-01-13",
+      "days_left": 17,
+      "region": [
+        "서울",
+        "서울 강남구"
+      ],
+      "category": "의료AI·CRO",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "7c61added852caab",
+      "org": "(재)한국의료기기검사원",
+      "title": "2027년도 한국의료기기검사원 본원 검사지원팀 신입사원모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55831615",
+      "deadline": "2027-01-13",
+      "days_left": 17,
+      "region": [
+        "경기",
+        "경기 성남시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "2328276a689acb6b",
       "org": "대한항공",
       "title": "2027년 항공우주인턴 모집",
       "url": "https://koreanair.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276105",
@@ -28307,32 +28477,32 @@
       "ri_hint": "RI 면허 응시 가능"
     },
     {
-      "id": "e6c4f7a2a9d8ad92",
-      "org": "(주)리스템",
-      "title": "의료기기 제조업 (주)리스템 연구소 전력전자팀 연구원 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55878295",
-      "deadline": "",
-      "days_left": null,
+      "id": "61fde9d750803849",
+      "org": "(주)제이피아이",
+      "title": "본사 비파괴검사원및 방사선 안전관리자(RI) 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55844427",
+      "deadline": "2027-01-14",
+      "days_left": 18,
       "region": [
-        "강원",
-        "강원 원주시"
+        "대구",
+        "대구 달성군"
       ],
-      "category": "공기업·공공기관",
+      "category": "검사·비파괴·안전",
       "source": "사람인",
       "salary": "",
       "salary_est": 0,
-      "ri_hint": ""
+      "ri_hint": "RI 필요/우대"
     },
     {
-      "id": "378777fe71deb52a",
-      "org": "(주)뉴큐어엠",
-      "title": "[뉴큐어엠] AI 의료영상 솔루션 기술영업 담당자 모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55922092",
-      "deadline": "",
-      "days_left": null,
+      "id": "e84a8319b2f4e435",
+      "org": "자바스서치(주)",
+      "title": "의료기기 임상 팀장",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55853190",
+      "deadline": "2027-01-15",
+      "days_left": 19,
       "region": [
         "서울",
-        "서울 강서구"
+        "서울 서초구"
       ],
       "category": "의료기기·CAS/FSE",
       "source": "사람인",
@@ -28341,97 +28511,131 @@
       "ri_hint": ""
     },
     {
-      "id": "3b319180b86633a5",
-      "org": "(주)레이언스",
-      "title": "[신입 가능] FW QA (육아휴직 대체)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55897597",
-      "deadline": "",
-      "days_left": null,
+      "id": "a4848a1caff37ae1",
+      "org": "(주)지.티.에스",
+      "title": "[지.티.에스] 비파괴검사 신입 및 경력사원 정규직 채용 / 안산",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55854272",
+      "deadline": "2027-01-15",
+      "days_left": 19,
       "region": [
         "경기",
-        "경기 화성시"
+        "경기 안산시"
       ],
-      "category": "의료기기·CAS/FSE",
+      "category": "검사·비파괴·안전",
       "source": "사람인",
       "salary": "",
       "salary_est": 0,
       "ri_hint": ""
     },
     {
-      "id": "2c63a6538cbce783",
-      "org": "(주)온코소프트",
-      "title": "[Oncosoft] 방사선치료 솔루션 국내 영업 (사원 ~ 과장)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55879925",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 서대문구"
-      ],
-      "category": "의료기기·CAS/FSE",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "41455cf2758a95de",
-      "org": "(주)온택트헬스",
-      "title": "심장초음파 품질관리(소노그래퍼 QA) 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55594625",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 서대문구"
-      ],
-      "category": "의료기기·CAS/FSE",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "416d4c2f9b3028c7",
-      "org": "(주)위더스케어",
-      "title": "삼성메디슨(대리점) 초음파 소노그래퍼 / 임상(신규/경력) 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55921444",
-      "deadline": "",
-      "days_left": null,
+      "id": "7fc032149e50bc9d",
+      "org": "(주)지.티.에스",
+      "title": "[지.티.에스] 비파괴검사 신입 및 경력사원 정규직 채용 / 평택",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55854247",
+      "deadline": "2027-01-15",
+      "days_left": 19,
       "region": [
         "경기",
-        "경기 김포시"
+        "경기 평택시"
       ],
-      "category": "의료기기·CAS/FSE",
+      "category": "검사·비파괴·안전",
       "source": "사람인",
       "salary": "",
       "salary_est": 0,
       "ri_hint": ""
     },
     {
-      "id": "f5a8f93b680a7246",
-      "org": "(주)키스템프그룹",
-      "title": "[정규직/성과급] 유명기업 방사선 장비 어플리케이터 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55859840",
-      "deadline": "",
-      "days_left": null,
+      "id": "18edfb7dec144889",
+      "org": "고려공업검사(주)",
+      "title": "비파괴검사원(신입/경력) 고려공업검사(주) 여수사업소",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55587688",
+      "deadline": "2027-01-15",
+      "days_left": 19,
+      "region": [
+        "전남",
+        "전남 여수시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "8c759776b445c31a",
+      "org": "(주)한국공업엔지니어링",
+      "title": "본사 비파괴검사원 및 방사선 안전관리자(RI) 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55592166",
+      "deadline": "2027-01-16",
+      "days_left": 20,
       "region": [
         "서울",
         "서울 송파구"
       ],
-      "category": "의료기기·CAS/FSE",
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": "RI 필요/우대"
+    },
+    {
+      "id": "f52c2b18360dbe81",
+      "org": "세안기술㈜",
+      "title": "[비파괴검사원] 산업시설에서 근무할 이공계 전공자 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55865533",
+      "deadline": "2027-01-16",
+      "days_left": 20,
+      "region": [
+        "서울",
+        "서울 금천구"
+      ],
+      "category": "검사·비파괴·안전",
       "source": "사람인",
       "salary": "",
       "salary_est": 0,
       "ri_hint": ""
     },
     {
-      "id": "0d031d8aa9594d62",
+      "id": "c3c92ba28e992f53",
+      "org": "(주)팬토믹스",
+      "title": "[팬토믹스] 의료 영상 AI 병원 영업 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55898644",
+      "deadline": "2027-01-20",
+      "days_left": 24,
+      "region": [
+        "서울",
+        "서울 강서구"
+      ],
+      "category": "의료AI·CRO",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "8da7b32f531c7c96",
+      "org": "이엔디이(주)",
+      "title": "이엔디이(주) 비파괴검사원 모집-세아창원특수강 내",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55892914",
+      "deadline": "2027-01-20",
+      "days_left": 24,
+      "region": [
+        "경남",
+        "경남 창원시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "연봉 3,240만",
+      "salary_est": 3240,
+      "ri_hint": ""
+    },
+    {
+      "id": "728b8dc02a4a80c5",
       "org": "가천대학교산학협력단",
       "title": "의료기 인허가 담당 모집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55901696",
-      "deadline": "",
-      "days_left": null,
+      "deadline": "2027-01-21",
+      "days_left": 25,
       "region": [
         "인천",
         "인천 남동구"
@@ -28443,15 +28647,15 @@
       "ri_hint": ""
     },
     {
-      "id": "0ae92794f9f50b3d",
-      "org": "반석써치(주)",
-      "title": "[코스닥상장사]글로벌 X-ray 기업 해외기술지원(경기광명)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55876966",
-      "deadline": "",
-      "days_left": null,
+      "id": "44b9cf4f3a05cc3d",
+      "org": "(주)위더스케어",
+      "title": "삼성메디슨(대리점) 초음파 소노그래퍼 / 임상(신규/경력) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55921444",
+      "deadline": "2027-01-23",
+      "days_left": 27,
       "region": [
         "경기",
-        "경기 광명시"
+        "경기 김포시"
       ],
       "category": "의료기기·CAS/FSE",
       "source": "사람인",
@@ -28460,41 +28664,58 @@
       "ri_hint": ""
     },
     {
-      "id": "028f671811e0c078",
-      "org": "알피니언메디칼시스템",
-      "title": "[일진그룹] 초음파 진단기 개발 임상(방사선사, 소노그래퍼)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55780774",
-      "deadline": "",
-      "days_left": null,
+      "id": "fb539acc1083900e",
+      "org": "호진산업기연(주)",
+      "title": "방사선 안전관리 (SRI, 방사선취급감독자면허 필수) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55691132",
+      "deadline": "2027-01-26",
+      "days_left": 30,
       "region": [
-        "서울",
-        "서울 강서구"
+        "경기",
+        "경기 안성시"
       ],
-      "category": "의료기기·CAS/FSE",
+      "category": "검사·비파괴·안전",
       "source": "사람인",
       "salary": "",
       "salary_est": 0,
       "ri_hint": ""
     },
     {
-      "id": "bae43ce8a27d3cf5",
-      "org": "알피니언메디칼시스템",
-      "title": "[일진그룹] 초음파 진단기 SQA 사원급",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923030",
-      "deadline": "",
-      "days_left": null,
+      "id": "b93326dd81b4e86f",
+      "org": "케이엔디이(주)",
+      "title": "케이엔디이(주) 비파괴 검사자 채용 공고(함안) 법수 모집합니다",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55714535",
+      "deadline": "2027-01-30",
+      "days_left": 34,
       "region": [
-        "서울",
-        "서울 강서구"
+        "경남",
+        "경남 함안군"
       ],
-      "category": "의료기기·CAS/FSE",
+      "category": "검사·비파괴·안전",
       "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
+      "salary": "연봉 3,600만",
+      "salary_est": 3600,
       "ri_hint": ""
     },
     {
-      "id": "dc54b446cd47d112",
+      "id": "240db7f6c2fd28e5",
+      "org": "(주)아이텍기술",
+      "title": "비파괴검사원 신입.경력직 채용 (부산.함안.진주)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55841262",
+      "deadline": "2027-02-13",
+      "days_left": 48,
+      "region": [
+        "경남",
+        "경남 창원시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "연봉 4,500만",
+      "salary_est": 4500,
+      "ri_hint": ""
+    },
+    {
+      "id": "d12e7d251b9498b3",
       "org": "에이아이메딕(주)",
       "title": "의료기기 영업기획팀 인재 채용 - 경력직 모집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55743610",
@@ -28511,313 +28732,7 @@
       "ri_hint": ""
     },
     {
-      "id": "8c479f4ad675958a",
-      "org": "자바스서치(주)",
-      "title": "의료기기 임상 팀장",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55853190",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 서초구"
-      ],
-      "category": "의료기기·CAS/FSE",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "59ecc67fadd88ef0",
-      "org": "주식회사 바이탈로보틱스코리아",
-      "title": "[스타트업] 심초음파 소노그래퍼 파트 모집 (제품 개발 임상)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55820440",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 용산구"
-      ],
-      "category": "의료기기·CAS/FSE",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "09cede13ab7a6192",
-      "org": "(주)제이엘케이",
-      "title": "[제이엘케이] 의료 AI 세일즈 매니저 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55829559",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 강남구"
-      ],
-      "category": "의료AI·CRO",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "b5f9961648837fee",
-      "org": "(주)키스템프그룹",
-      "title": "[정규직] 유명 코스닥 상장사 의료 AI 솔루션 국내영업 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55907532",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 강남구"
-      ],
-      "category": "의료AI·CRO",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "9801cfa7b098d02d",
-      "org": "(주)팬토믹스",
-      "title": "[팬토믹스] 의료 영상 AI 병원 영업 담당자 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55898644",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 강서구"
-      ],
-      "category": "의료AI·CRO",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "b7b13e677c19334b",
-      "org": "(사)비파괴검사인재육성회",
-      "title": "2027년 상반기 비파괴검사원 채용공고",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55668563",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "충남",
-        "충남 서산시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "6788fdd33df805ca",
-      "org": "(재)한국의료기기검사원",
-      "title": "2027년도 한국의료기기검사원 본원 검사지원팀 신입사원모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55831615",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경기",
-        "경기 성남시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "35100773f08918b1",
-      "org": "(주)아이텍기술",
-      "title": "비파괴검사원 신입.경력직 채용 (부산.함안.진주)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55841262",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경남",
-        "경남 창원시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "연봉 4,500만",
-      "salary_est": 4500,
-      "ri_hint": ""
-    },
-    {
-      "id": "2e9e645c8e210e2e",
-      "org": "(주)아이텍기술",
-      "title": "Ri면허 (방사선안전관리자) 구인 (부산.진주.함안)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55701292",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경남",
-        "경남 창원시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": "RI 필요/우대"
-    },
-    {
-      "id": "9f439002b197f80b",
-      "org": "(주)제이피아이",
-      "title": "본사 비파괴검사원및 방사선 안전관리자(RI) 모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55844427",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "대구",
-        "대구 달성군"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": "RI 필요/우대"
-    },
-    {
-      "id": "18389578ff33b595",
-      "org": "(주)지.티.에스",
-      "title": "[지.티.에스] 비파괴검사 신입 및 경력사원 정규직 채용 / 안산",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55854272",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경기",
-        "경기 안산시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "71cb16eb8812504e",
-      "org": "(주)지.티.에스",
-      "title": "[지.티.에스] 비파괴검사 신입 및 경력사원 정규직 채용 / 평택",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55854247",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경기",
-        "경기 평택시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "9d7ad5fb498bbd9c",
-      "org": "(주)하이스틸",
-      "title": "(주)하이스틸 품질검사원 및 비파괴 검사원(RT, UT) 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55701511",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "충남",
-        "충남 당진시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "d07365f8309c0436",
-      "org": "(주)한국공업엔지니어링",
-      "title": "본사 비파괴검사원 및 방사선 안전관리자(RI) 모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55592166",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 송파구"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": "RI 필요/우대"
-    },
-    {
-      "id": "65eedbe31a63d587",
-      "org": "고려공업검사(주)",
-      "title": "비파괴검사원(신입/경력) 고려공업검사(주) 여수사업소",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55587688",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "전남",
-        "전남 여수시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "bdf6d44540b9edc8",
-      "org": "세안기술㈜",
-      "title": "[비파괴검사원] 산업시설에서 근무할 이공계 전공자 모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55865533",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "서울",
-        "서울 금천구"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "89d5f48118bf2c5a",
-      "org": "이엔디이(주)",
-      "title": "이엔디이(주) 비파괴검사원 모집-세아창원특수강 내",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55892914",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경남",
-        "경남 창원시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "연봉 3,240만",
-      "salary_est": 3240,
-      "ri_hint": ""
-    },
-    {
-      "id": "61be69f984bd50a8",
-      "org": "이엔디이(주)",
-      "title": "이엔디이(주) 방사선 안전관리자 모집 (김해 장유/부산)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55819100",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경남",
-        "경남 김해시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": "RI 필요/우대"
-    },
-    {
-      "id": "6c8091419f46c6f2",
+      "id": "7dd514f991715158",
       "org": "제이앤아이",
       "title": "비파괴검사원 모집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55686495",
@@ -28826,40 +28741,6 @@
       "region": [
         "경남",
         "경남 김해시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "2a6cadfcec187f4e",
-      "org": "케이엔디이(주)",
-      "title": "케이엔디이(주) 비파괴 검사자 채용 공고(함안) 법수 모집합니다",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55714535",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경남",
-        "경남 함안군"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "연봉 3,600만",
-      "salary_est": 3600,
-      "ri_hint": ""
-    },
-    {
-      "id": "bcc6709027255139",
-      "org": "호진산업기연(주)",
-      "title": "방사선 안전관리 (SRI, 방사선취급감독자면허 필수) 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55691132",
-      "deadline": "",
-      "days_left": null,
-      "region": [
-        "경기",
-        "경기 안성시"
       ],
       "category": "검사·비파괴·안전",
       "source": "사람인",
@@ -28881,8 +28762,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -28930,8 +28811,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -28967,8 +28848,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -29004,8 +28885,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29053,8 +28934,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29090,8 +28971,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29114,8 +28995,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29151,8 +29032,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29194,8 +29075,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29231,8 +29112,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29255,8 +29136,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -29292,8 +29173,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 2,
       "history": {
@@ -29341,8 +29222,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29378,8 +29259,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 45,
       "open_rad_jobs": 0,
       "history": {
@@ -29427,8 +29308,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29458,8 +29339,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 2,
       "history": {
@@ -29507,8 +29388,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29531,8 +29412,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29555,8 +29436,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29579,8 +29460,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29616,8 +29497,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 1,
       "open_rad_jobs": 0,
       "history": {
@@ -29640,8 +29521,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29671,8 +29552,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -29702,8 +29583,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29733,8 +29614,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
@@ -29757,8 +29638,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -29788,8 +29669,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -29825,8 +29706,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -29862,8 +29743,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29899,8 +29780,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 3,
       "history": {
@@ -29936,8 +29817,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29967,8 +29848,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29991,8 +29872,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 29,
       "open_rad_jobs": 0,
       "history": {
@@ -30015,8 +29896,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 29,
       "open_rad_jobs": 0,
       "history": {
@@ -30039,8 +29920,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 9,
       "open_rad_jobs": 1,
       "history": {
@@ -30070,8 +29951,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -30094,8 +29975,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -30118,8 +29999,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 1,
       "history": {
@@ -30149,8 +30030,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -30173,8 +30054,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 1,
       "history": {
@@ -30204,8 +30085,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -30228,8 +30109,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -30252,8 +30133,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 26,
       "open_rad_jobs": 2,
       "history": {
@@ -30289,8 +30170,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 30,
       "open_rad_jobs": 2,
       "history": {
@@ -30338,8 +30219,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 40,
       "open_rad_jobs": 2,
       "history": {
@@ -30387,8 +30268,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -30411,8 +30292,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -30448,8 +30329,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 42,
       "open_rad_jobs": 0,
       "history": {
@@ -30497,8 +30378,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -30521,8 +30402,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -30545,8 +30426,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -30569,8 +30450,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 20,
       "open_rad_jobs": 1,
       "history": {
@@ -30600,8 +30481,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -30624,8 +30505,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -30648,8 +30529,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -30672,8 +30553,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 60,
       "open_rad_jobs": 1,
       "history": {
@@ -30703,8 +30584,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -30727,8 +30608,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -30770,8 +30651,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -30801,8 +30682,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 1,
       "history": {
@@ -30838,8 +30719,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -30862,8 +30743,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -30886,8 +30767,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 15,
       "open_rad_jobs": 0,
       "history": {
@@ -30923,8 +30804,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 12,
       "open_rad_jobs": 1,
       "history": {
@@ -30960,8 +30841,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
@@ -30991,8 +30872,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 2,
       "history": {
@@ -31040,8 +30921,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -31064,8 +30945,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -31095,8 +30976,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 3,
       "history": {
@@ -31138,8 +31019,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -31162,8 +31043,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 34,
       "open_rad_jobs": 1,
       "history": {
@@ -31199,8 +31080,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 34,
       "open_rad_jobs": 0,
       "history": {
@@ -31223,8 +31104,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 34,
       "open_rad_jobs": 0,
       "history": {
@@ -31247,8 +31128,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 34,
       "open_rad_jobs": 1,
       "history": {
@@ -31278,8 +31159,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 15,
       "open_rad_jobs": 1,
       "history": {
@@ -31309,8 +31190,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -31340,8 +31221,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31389,8 +31270,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -31420,8 +31301,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 8,
       "open_rad_jobs": 1,
       "history": {
@@ -31457,8 +31338,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -31488,8 +31369,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31519,8 +31400,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31556,8 +31437,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31580,8 +31461,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 75,
       "open_rad_jobs": 3,
       "history": {
@@ -31629,8 +31510,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 29,
       "open_rad_jobs": 0,
       "history": {
@@ -31660,8 +31541,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -31709,8 +31590,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 17,
       "open_rad_jobs": 2,
       "history": {
@@ -31746,8 +31627,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 15,
       "open_rad_jobs": 1,
       "history": {
@@ -31776,8 +31657,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31800,8 +31681,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31824,8 +31705,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31848,8 +31729,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31872,8 +31753,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31896,8 +31777,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31920,8 +31801,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 27,
       "open_rad_jobs": 0,
       "history": {
@@ -31944,8 +31825,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31981,8 +31862,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32005,8 +31886,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32048,8 +31929,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32085,8 +31966,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -32116,8 +31997,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -32140,8 +32021,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -32232,8 +32113,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -32256,8 +32137,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -32335,8 +32216,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 10,
       "open_rad_jobs": 1,
       "history": {
@@ -32415,8 +32296,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -32759,8 +32640,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 3,
       "open_rad_jobs": 0,
       "history": {
@@ -32948,8 +32829,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 15,
       "open_rad_jobs": 1,
       "history": {
@@ -32971,8 +32852,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 19,
       "open_rad_jobs": 11,
       "history": {
@@ -32994,8 +32875,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 37,
       "open_rad_jobs": 2,
       "history": {
@@ -33017,8 +32898,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 28,
       "open_rad_jobs": 11,
       "history": {
@@ -33109,8 +32990,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -33156,8 +33037,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 14,
       "open_rad_jobs": 0,
       "history": {
@@ -33257,8 +33138,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 13,
       "open_rad_jobs": 0,
       "history": {
@@ -33549,8 +33430,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -33572,8 +33453,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 37,
       "open_rad_jobs": 0,
       "history": {
@@ -33595,8 +33476,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -33678,8 +33559,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -34526,8 +34407,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -34550,8 +34431,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -34635,8 +34516,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -34690,8 +34571,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -34760,8 +34641,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -34783,8 +34664,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -34909,8 +34790,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -35090,8 +34971,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -35162,8 +35043,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -35209,8 +35090,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 17,
       "open_rad_jobs": 0,
       "history": {
@@ -35280,8 +35161,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -35333,8 +35214,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 22,
       "open_rad_jobs": 0,
       "history": {
@@ -35356,8 +35237,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -35470,8 +35351,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 21,
       "open_rad_jobs": 0,
       "history": {
@@ -35608,8 +35489,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -35638,8 +35519,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:41",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:08",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -35661,8 +35542,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-27 16:41",
-      "last_ok": "2026-12-27 16:36",
+      "last_checked": "2026-12-27 17:08",
+      "last_ok": "2026-12-27 17:07",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
