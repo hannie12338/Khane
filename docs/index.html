@@ -25,11 +25,11 @@
 
     --ink:#191f28;
     --ink-2:#333d4b;
-    --muted:#6b7684;
-    --faint:#8b95a1;
+    --muted:#596370;
+    --faint:#76808e;
 
-    --line:#eceff2;
-    --line-strong:#dfe3e8;
+    --line:#e8ecf0;
+    --line-strong:#d8dde4;
 
     --accent:#3182f6;
     --accent-hover:#1b64da;
@@ -90,12 +90,12 @@
     --chrome-bg:rgba(23,23,28,0.92);
 
     --ink:#f2f4f6;
-    --ink-2:#d1d6db;
-    --muted:#8b95a1;
-    --faint:#6b7684;
+    --ink-2:#d5dbe2;
+    --muted:#a0a8b4;
+    --faint:#838c99;
 
-    --line:#26262f;
-    --line-strong:#33333f;
+    --line:#2b2b36;
+    --line-strong:#383846;
 
     --accent:#4593fc;
     --accent-hover:#64a6ff;
@@ -514,11 +514,14 @@
   .job-meta{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .emp-chip{font-size:11.5px;font-weight:650;padding:1px 6px;border-radius:5px;line-height:18px;border:none}
   .emp-chip.full{background:transparent;padding:0;color:var(--ok);font-weight:700}
-  .emp-chip.mid{background:transparent;padding:0;color:var(--muted);font-weight:600}
+  .emp-chip.mid{background:transparent;padding:0;color:var(--ink-2);font-weight:600}
   .emp-chip.grad{background:var(--ok-soft);color:var(--ok);font-weight:650}
   .emp-chip.spec-ok{background:var(--ok-soft);color:var(--ok);font-weight:650}
   .emp-chip.spec-no{background:var(--warn-soft);color:var(--warn);font-weight:650}
   .emp-chip.low{background:transparent;padding:0;color:var(--faint);font-weight:500}
+  .job-meta > .emp-chip + span:not(.emp-chip):not(.sal-badge):not(:empty)::before{
+    content:"·";margin-right:6px;color:var(--faint);font-weight:400;
+  }
   .job-req{margin-top:4px;font-size:12px;color:var(--warn);font-weight:650}
   .job-note{font-size:12px;color:var(--faint);margin-top:4px;line-height:1.45}
   .bm-memo-preview{
@@ -1162,10 +1165,11 @@
   }
 
   @media (max-width:780px){
-    .wrap{padding:0 14px}
-    .brand h1{font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
-    .head-actions{gap:5px}
-    .head-actions .btn{height:30px;padding:0 9px;font-size:12px}
+    .wrap{padding:0 15px}
+    main{padding:10px 0 56px}
+    .brand h1{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+    .head-actions{gap:4px}
+    .head-actions .btn{height:30px;padding:0 8px;font-size:12.5px}
     .sim-field input:not([type="range"]):not([type="checkbox"]),.sim-field select{font-size:16px;height:38px}
     .sim-check-wrap{height:38px}
     .sim-kpi-grid{grid-template-columns:repeat(2,1fr)}
@@ -1207,7 +1211,7 @@
     .mob-kpi-line{
       display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;
       background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;
-      padding:6px 2px 10px;margin:0 0 10px;font-size:12px;color:var(--muted);
+      padding:2px 2px 8px;margin:0 0 8px;font-size:12.5px;color:var(--muted);
       box-shadow:none;white-space:nowrap;overflow-x:auto;scrollbar-width:none;
     }
     .mob-kpi-line::-webkit-scrollbar{display:none}
@@ -1215,10 +1219,11 @@
     .mob-kpi-line .soon-b{color:var(--warn)}
     .mob-kpi-star{
       border:none;background:var(--surface-2);color:var(--ink-2);
-      border-radius:999px;padding:3px 9px;font:inherit;font-size:11.5px;font-weight:650;
+      border-radius:999px;padding:3px 9px;font:inherit;font-size:12px;font-weight:650;
       cursor:pointer;display:inline-flex;align-items:center;gap:3px;flex:none;
     }
     .mob-kpi-star[aria-pressed="true"]{background:var(--star-soft);color:var(--star-ink)}
+    .controls{gap:7px;margin-bottom:8px}
     .mob-search-row{display:flex;align-items:center;gap:6px;width:100%}
     .mob-search-row .search-wrap{flex:1 1 auto;min-width:0}
     .mob-filter-btn{
@@ -1238,40 +1243,46 @@
     .job-table thead{display:none}
     tr.tier-group td{border-radius:0;margin:8px 0 0;padding:10px 2px 6px;border:none;border-bottom:1px solid var(--line)}
     tr.job-row{
-      display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+      display:flex;flex-wrap:wrap;align-items:flex-start;
       background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;
-      margin:0;padding:13px 2px;gap:2px 8px;box-shadow:none;
+      margin:0;padding:14px 2px;gap:4px 10px;box-shadow:none;
       -webkit-tap-highlight-color:transparent;
     }
     tr.job-row td{border:none;padding:0;width:auto}
     tbody tr.job-row:hover td, tbody tr.job-row.is-today:hover td{background:transparent !important}
-    tr.job-row td.col-org{grid-column:1;grid-row:1;min-width:0}
-    tr.job-row td.col-dl{grid-column:2;grid-row:1;justify-self:end;text-align:right}
-    tr.job-row td.col-title{grid-column:1 / -1;grid-row:2;padding-top:5px}
-    tr.job-row td.col-place{grid-column:1;grid-row:3;justify-self:start;align-self:center;padding-top:7px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-    tr.job-row td.col-links{grid-column:2;grid-row:3;justify-self:end;padding-top:7px}
-    tr.job-row .org-row{gap:6px}
+    tr.job-row td.col-org{flex:1 1 0;min-width:0;order:1}
+    tr.job-row td.col-dl{flex:0 0 auto;order:2;text-align:right;margin-left:auto}
+    tr.job-row td.col-title{flex:0 0 100%;width:100%;order:3;padding-top:2px}
+    tr.job-row td.col-place{flex:1 1 0;min-width:0;order:4;align-self:center;padding-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    tr.job-row td.col-links{flex:0 0 auto;order:5;margin-left:auto;padding-top:6px}
+    tr.job-row .org-row{gap:6px;align-items:center}
     tr.job-row .org-row > div{flex:1 1 auto;min-width:0}
-    tr.job-row .org-head{flex-wrap:wrap;gap:3px 6px}
-    tr.job-row .org-name,tr.job-row .org-name-btn{font-size:13.5px;letter-spacing:-0.025em;line-height:1.32;-webkit-tap-highlight-color:transparent}
+    tr.job-row .org-head{flex-wrap:nowrap;gap:5px;min-width:0}
+    tr.job-row .link-sub{display:none}
+    tr.job-row .org-sub{margin-top:4px}
+    tr.job-row .org-name,tr.job-row .org-name-btn{font-size:14px;font-weight:700;letter-spacing:-0.02em;line-height:1.35;-webkit-tap-highlight-color:transparent}
     tr.job-row .org-name-btn{display:inline-flex;align-items:center;max-width:100%;min-width:0}
     tr.job-row .org-name-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     tr.job-row .mob-chev{flex:none;margin-left:2px;line-height:1}
-    tr.job-row .dl-time{font-size:10.5px}
-    tr.job-row .link-sub{display:none}
-    tr.job-row .org-sub{margin-top:3px}
-    tr.job-row .dl-main{flex-direction:column;align-items:flex-end;gap:2px;font-size:11.5px;color:var(--muted)}
-    tr.job-row .dday{font-size:10.5px;padding:1.5px 6px}
-    tr.job-row .place-txt{font-size:11.5px;color:var(--faint)}
+    tr.job-row .tier-micro{flex:none;white-space:nowrap;font-size:11.5px;color:var(--muted)}
+    tr.job-row .job-title{font-size:15px;font-weight:650;line-height:1.42;letter-spacing:-0.015em;color:var(--ink)}
+    tr.job-row .job-meta{font-size:12.5px;color:var(--muted);margin-top:4px;gap:5px}
+    tr.job-row .dl-main{flex-direction:column-reverse;align-items:flex-end;gap:2px;font-size:11.5px;color:var(--muted);flex-wrap:nowrap;white-space:nowrap}
+    tr.job-row .dl-time{font-size:11px;color:var(--faint);margin-top:1px}
+    tr.job-row .dday{font-size:11px;padding:1.5px 6px}
+    tr.job-row .place-txt{font-size:12.5px;color:var(--muted)}
     tr.job-row .link-stack{align-items:flex-end}
-    tr.job-row .link-btn-row{gap:8px}
+    tr.job-row .link-btn-row{gap:10px}
     tr.job-row .icon-act{
-      width:auto;height:26px;padding:0 3px;gap:3px;font-size:11.5px;font-weight:600;color:var(--muted);
+      width:auto;height:28px;padding:0 2px;gap:3px;font-size:12.5px;font-weight:600;color:var(--ink-2);
     }
     tr.job-row .icon-act .icon-lbl{display:inline}
-    tr.job-row .link-primary{height:26px;padding:0 2px;font-size:12px;font-weight:700}
+    tr.job-row .link-primary{height:28px;padding:0 2px;font-size:12.5px;font-weight:700}
     tbody tr.job-row td:first-child,tbody tr.job-row:hover td:first-child,tbody tr.job-row.is-today td:first-child{box-shadow:none}
     tbody tr.job-row.is-today{box-shadow:none}
+    .jobs-subbar{gap:6px;margin-bottom:8px}
+    .jobs-toggles{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+    .jobs-toggles::-webkit-scrollbar{display:none}
     .sheet-foot{padding:10px 14px}
     #sheetFootActs{width:100%;justify-content:flex-start;margin-left:0}
     .links{text-align:right;padding-top:0}
@@ -1608,7 +1619,7 @@
     </div>
     <div class="head-actions">
       <button type="button" class="btn subtle" id="btnSyncModal" title="Mac ↔ 폰 동기화"><span class="dot muted" id="dSync"></span>동기화</button>
-      <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="다크/라이트 모드 전환">테마</button>
+      <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="화면 테마 전환 (자동·다크·라이트)">자동</button>
       <button type="button" class="btn subtle" id="btnStaticFont" hidden title="글자 크기: 작게·보통·크게" aria-label="글자 크기 바꾸기">가±</button>
       <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
       <button type="button" class="btn primary local-only" id="btnScanNow">
@@ -2838,7 +2849,7 @@ function applyTheme(mode){
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute("content", eff === "dark" ? "#17171c" : "#ffffff");
   const stBtn = $("btnStaticTheme");
-  if (stBtn) stBtn.textContent = currentTheme === "dark" ? "다크" : currentTheme === "light" ? "라이트" : "테마";
+  if (stBtn) stBtn.textContent = currentTheme === "dark" ? "다크" : currentTheme === "light" ? "라이트" : "자동";
   document.querySelectorAll("#themeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeVal === currentTheme)));
   if (typeof updateJobMapTheme === "function") updateJobMapTheme();
 }
@@ -6232,8 +6243,11 @@ $("btnStaticFont").addEventListener("click", () => {
   toast(`글자 크기: ${FONT_SIZES[next]}`, "ok");
 });
 $("btnStaticTheme").addEventListener("click", () => {
-  const eff = document.documentElement.getAttribute("data-theme");
-  applyTheme(eff === "dark" ? "light" : "dark");
+  const order = ["system", "dark", "light"];
+  const next = order[(order.indexOf(currentTheme) + 1) % order.length];
+  applyTheme(next);
+  const label = next === "system" ? "시스템 자동" : next === "dark" ? "다크" : "라이트";
+  toast(`화면 테마: ${label}`, "ok");
   if (SIM_FOCUS_DETAIL) drawSimStageNow();
 });
 
@@ -8031,7 +8045,21 @@ function renderSafety(){
   $("errClear")?.addEventListener("click", () => { localStorage.removeItem("radErrors"); renderSafety(); });
 }
 function storeApps(all){ apSnapshot(all); try { localStorage.setItem(apKey(), JSON.stringify(all)); } catch (e) { toast("저장 공간에 쓰지 못했습니다.", "err"); } }
-function apPut(id, rec){ const all = loadApps(); all[id] = { ...rec, ts: Date.now() }; storeApps(all); scheduleSyncPush(); renderApps(); if (String(id).startsWith("j:") && APP.docs?.jobs?.length) try { renderJobs(); } catch (e) {} }
+function apCreatedMs(r){
+  if (!r) return 0;
+  if (r.at) return Number(r.at) || 0;
+  if (r.ts) return Number(r.ts) || 0;
+  if (r.applied){ const d = Date.parse(r.applied); if (!Number.isNaN(d)) return d; }
+  return 0;
+}
+function apPut(id, rec){
+  const all = loadApps(), prev = all[id], now = Date.now();
+  const isNew = !prev || prev.del;
+  const at = isNew ? (Number(rec.at || 0) || now) : (Number(prev.at || rec.at || prev.ts || 0) || now);
+  all[id] = { ...rec, at, ts: now };
+  storeApps(all); scheduleSyncPush(); renderApps();
+  if (String(id).startsWith("j:") && APP.docs?.jobs?.length) try { renderJobs(); } catch (e) {}
+}
 function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
 function apTermOf(d){ d = d || apToday(); return d.slice(0,4) + (Number(d.slice(5,7)) <= 6 ? " 상반기" : " 하반기"); }
 // 병원별 실제 전형 단계 조회 (sim_params.json stages 기준, 미등록 시 기본 4단계)
@@ -8134,9 +8162,12 @@ function renderApps(){
   const apOpenEnded = r => !apBlank(r) && !/탈락|최종 합격|미응시/.test(apProgress(r));
   const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM) || (apOpenEnded(r) && r.term < AP_TERM)));
   $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
-  // 지원 예정을 위에(나중에 별표한 것이 더 위), 그 아래 지원한 것은 최근 순
-  const rank = r => apBlank(r) ? "0" + String(1e14 - (r.at || 0)).padStart(15, "0") : "1";
-  const rows = all.filter(([, r]) => inView(r)).sort((a, b) => rank(a[1]).localeCompare(rank(b[1])) || String(b[1].applied || "").localeCompare(String(a[1].applied || "")));
+  // 새로 추가한 병원이 항상 맨 위에 오도록 추가 시각(at) 내림차순으로 정렬한다 (엑셀 내보내기는 정반대 오름차순으로 맨 밑에 추가)
+  const rows = all
+    .map(([id, r], idx) => [id, r, idx])
+    .filter(([, r]) => inView(r))
+    .sort((a, b) => (apCreatedMs(b[1]) - apCreatedMs(a[1])) || (b[2] - a[2]))
+    .map(([id, r]) => [id, r]);
   const planned = rows.filter(([, r]) => apBlank(r)).length;
   const c = loadSyncConfig();
   const synced = c && c.last_sync ? ` · ${new Date(c.last_sync + 9*3600000).toISOString().slice(5,16).replace("-",".").replace("T"," ")} 동기화` : "";
@@ -8211,13 +8242,14 @@ function apOpen(id){
   $("apForm").scrollIntoView({ block: "nearest" });
 }
 function apImportText(text){
-  const all = loadApps(); let n = 0;
+  const all = loadApps(); let n = 0; const importBase = Date.now();
   const add = (r, id) => {
     if (!r.org || r.del) return;
     r.term = r.term || apTermOf(r.applied);
     id = id || "i:" + [r.term, r.org, r.role || "", r.applied || ""].join("|");
     if (all[id] && !all[id].del && Number(all[id].ts || 0) >= Number(r.ts || Infinity)) return;
-    all[id] = { ...r, ts: r.ts || Date.now() }; n++;
+    const at = Number(r.at || 0) || (importBase + n);
+    all[id] = { ...r, at, ts: r.ts || (importBase + n) }; n++;
   };
   const t = text.trim();
   if (t.startsWith("{") || t.startsWith("[")){
@@ -8394,10 +8426,12 @@ function xlsxSet(xml, ref, value){
   });
 }
 async function apXlsxExport(){
-  // 순번은 기입한 순서 그대로, 지원 예정은 그 뒤에. 예정은 틀의 수식이 지원 수에서 뺀다
-  const key = r => apBlank(r) ? "1" + String(r.at || 0).padStart(15, "0") : "0";
-  const rows = Object.values(loadApps()).filter(r => r && !r.del && (!AP_TERM || r.term === AP_TERM))
-    .sort((a, b) => key(a).localeCompare(key(b)));
+  // 엑셀 내보내기: 기존 순서를 유지하고 새로 추가한 병원이 맨 밑에 오도록 추가 시각(at) 오름차순으로 정렬한다
+  const rows = Object.values(loadApps())
+    .map((r, idx) => [r, idx])
+    .filter(([r]) => r && !r.del && (!AP_TERM || r.term === AP_TERM))
+    .sort((a, b) => (apCreatedMs(a[0]) - apCreatedMs(b[0])) || (a[1] - b[1]))
+    .map(([r]) => r);
   if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }
   const res = await fetch("./apps_template.xlsx", { cache: "no-store" }); if (!res.ok) throw new Error("template");
   const files = zipRead(await res.arrayBuffer());
