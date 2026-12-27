@@ -315,9 +315,12 @@ def scrape_chamc(portal: Dict[str, Any]) -> List[RawJob]:
         if not title or not any(k in psitn or k in title for k in hosp_keywords):
             continue
         start = parse_date_str(str(it.get("rcritStaDt") or ""))
-        deadline = parse_date_str(str(it.get("rcritEndDt") or ""))
+        end_raw = str(it.get("rcritEndDt") or "")
+        deadline = parse_date_str(end_raw)
         if not deadline and str(it.get("recrDtTp") or "") == "all":
             deadline = "2099-12-31"
+        m_tm = re.search(r"\b(\d{1,2}:\d{2})\b", end_raw)
+        end_note = f"{m_tm.group(1)} 마감" if (m_tm and deadline and deadline < "2090") else ""
         closed = str(it.get("closYn") or "").upper() == "Y" or _is_closed_text(str(it.get("recrStatus") or ""))
         recr_id = str(it.get("recrId") or "").strip()
         grp_id = str(it.get("recrGrpId") or "").strip()
@@ -335,6 +338,7 @@ def scrape_chamc(portal: Dict[str, Any]) -> List[RawJob]:
                 start=start,
                 deadline=deadline,
                 closed=closed,
+                note=end_note,
                 extra_text=f"{psitn} {it.get('recrTpNm') or ''}".strip(),
             )
         )

@@ -442,10 +442,12 @@
   th{background:var(--surface-subtle);font-size:12px;font-weight:600;color:var(--faint);letter-spacing:0.02em;padding-top:10px;padding-bottom:10px}
   tbody tr:last-child td{border-bottom:none}
   tbody tr.job-row td{transition:background .12s ease, box-shadow .12s ease}
-  tbody tr.job-row:hover td{background:var(--row-hover)}
-  tbody tr.job-row:hover td:first-child{box-shadow:inset 2.5px 0 0 var(--accent)}
+  @media (hover: hover) and (pointer: fine){
+    tbody tr.job-row:hover td{background:var(--row-hover)}
+    tbody tr.job-row:hover td:first-child{box-shadow:inset 2.5px 0 0 var(--accent)}
+    tbody tr.job-row.is-today:hover td{background:rgba(217,45,32,0.038)}
+  }
   tbody tr.job-row.is-today td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
-  tbody tr.job-row.is-today:hover td{background:rgba(217,45,32,0.038)}
   tbody tr.is-closed td{opacity:.56}
 
   /* 4-Tier Editorial Group Dividers */
@@ -1237,14 +1239,23 @@
       display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
       background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
       margin-bottom:9px;padding:10px 12px 9px;gap:2px 8px;box-shadow:var(--shadow-card);
+      -webkit-tap-highlight-color:transparent;
     }
     tr.job-row td{border:none;padding:0;width:auto}
+    tbody tr.job-row:hover td, tbody tr.job-row.is-today:hover td{background:transparent !important}
     tr.job-row td.col-org{grid-column:1;grid-row:1;min-width:0}
     tr.job-row td.col-dl{grid-column:2;grid-row:1;justify-self:end;text-align:right}
     tr.job-row td.col-title{grid-column:1 / -1;grid-row:2;padding-top:5px}
     tr.job-row td.col-place{grid-column:1;grid-row:3;justify-self:start;align-self:center;padding-top:6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
     tr.job-row td.col-links{grid-column:2;grid-row:3;justify-self:end;padding-top:6px}
-    tr.job-row .org-name,tr.job-row .org-name-btn{font-size:14px}
+    tr.job-row .org-row{gap:6px}
+    tr.job-row .org-row > div{flex:1 1 auto;min-width:0}
+    tr.job-row .org-head{flex-wrap:wrap;gap:3px 5px}
+    tr.job-row .org-name,tr.job-row .org-name-btn{font-size:13px;letter-spacing:-0.025em;line-height:1.32;-webkit-tap-highlight-color:transparent}
+    tr.job-row .org-name-btn{display:inline-flex;align-items:center;max-width:100%;min-width:0}
+    tr.job-row .org-name-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    tr.job-row .mob-chev{flex:none;margin-left:2px;line-height:1}
+    tr.job-row .dl-time{font-size:10.5px}
     tr.job-row .link-sub{display:none}
     tr.job-row .org-sub{margin-top:3px}
     tr.job-row .dl-main{flex-direction:column;align-items:flex-end;gap:2px;font-size:11.5px;color:var(--muted)}
@@ -2096,17 +2107,6 @@
         </div>
       </div>
       <div class="prep-grid" id="prepCheatGrid"></div>
-    </div>
-
-    <div class="prep-sec">
-      <div class="prep-head">
-        <h2>전형별 준비 체크리스트</h2>
-        <span style="font-size:12px;color:var(--muted)" id="prepChkSummary">0 / 12 완료</span>
-      </div>
-      <div class="prep-chk-wrap">
-        <div class="prep-prog"><i id="prepProgBar" style="width:0%"></i></div>
-        <div class="prep-chk-grid" id="prepChkGrid"></div>
-      </div>
     </div>
 
     <div class="prep-sec" id="prepLocalSec" hidden>
@@ -4050,32 +4050,7 @@ function renderPrepTab(){
     }));
   }
 
-  // 3. Stage-by-Stage Prep Checklist
-  const chkGrid = $("prepChkGrid");
-  if (chkGrid){
-    const st = loadPrepChecks();
-    const allItems = PREP_CHECKLIST_DEF.flatMap(g => g.items);
-    const doneCnt = allItems.filter(it => st[it.id]).length;
-    if ($("prepChkSummary")) $("prepChkSummary").textContent = `${doneCnt} / ${allItems.length} 완료`;
-    if ($("prepProgBar")) $("prepProgBar").style.width = `${Math.round((doneCnt / allItems.length) * 100)}%`;
-    chkGrid.innerHTML = PREP_CHECKLIST_DEF.map(col => `
-      <div class="prep-chk-col">
-        <h4>${esc(col.group)}</h4>
-        ${col.items.map(it => `
-          <label class="prep-chk-item ${st[it.id] ? "done" : ""}">
-            <input type="checkbox" data-pchk="${esc(it.id)}" ${st[it.id] ? "checked" : ""}>
-            <span>${esc(it.text)}</span>
-          </label>`).join("")}
-      </div>`).join("");
-    chkGrid.querySelectorAll("[data-pchk]").forEach(inp => inp.addEventListener("change", () => {
-      const next = loadPrepChecks();
-      next[inp.dataset.pchk] = inp.checked;
-      savePrepChecks(next);
-      renderPrepTab();
-    }));
-  }
-
-  // 4. Local-only general chat notes (Mac app only)
+  // 3. Local-only general chat notes (Mac app only)
   const gens = hasChatIntel() ? (APP.intel?.general || []) : [];
   const locSec = $("prepLocalSec");
   if (locSec) locSec.hidden = gens.length === 0;
@@ -4741,8 +4716,8 @@ function renderJobs(){
         : "";
       const intelMatch = findHospitalIntel(j.org);
       const orgNameHtml = intelMatch
-        ? `<button type="button" class="org-name-btn" data-intel-hosp="${esc(intelMatch.name)}" title="병원 상세 보기">${esc(j.org)}<span class="mob-chev" aria-hidden="true">›</span></button>`
-        : `<div class="org-name">${esc(j.org)}</div>`;
+        ? `<button type="button" class="org-name-btn" data-intel-hosp="${esc(intelMatch.name)}" title="병원 상세 보기"><span class="org-name-txt">${esc(j.org)}</span><span class="mob-chev" aria-hidden="true">›</span></button>`
+        : `<div class="org-name"><span class="org-name-txt">${esc(j.org)}</span></div>`;
       const memoPreview = bm.memo ? `<div class="bm-memo-preview">${esc(bm.memo)}</div>` : "";
 
       const canCal = /^20\d{2}-\d{2}-\d{2}$/.test(j.deadline || "") && !isOngoing(j);
@@ -4759,7 +4734,7 @@ function renderJobs(){
       const el = ELIG[j.id];
       const dlTime = timeMatch ? timeMatch[0]
         : el?.time ? `${el.time} 마감${el.time_site ? " (사이트 기준)" : ""}`
-        : el?.tv && /^20[0-8]\d-/.test(j.deadline || "") ? "시간은 원문 확인" : "";
+        : el?.tv && /^20[0-8]\d-/.test(j.deadline || "") ? "시각 미기재" : "";
       // 수집 출처·'채용시 마감'(마감일 칸에 이미 표시)은 숨기고 나머지 메모만 보여준다
       const noteText = String(j.note || "").split("·").map(x => x.trim())
         .filter(x => x && !/수집$/.test(x) && x !== "채용시 마감" && !/^(?:계약직|정규직|비정규직|기간제)$/.test(x) && !/^\d{1,2}:\d{2} 마감$/.test(x)).join(" · ");
@@ -6107,18 +6082,29 @@ function renderAltTab(){
     return true;
   }).sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
 
+  const fmtAltRegion = reg => {
+    if (!reg) return "";
+    if (Array.isArray(reg)){
+      const parts = reg.map(x => String(x || "").trim()).filter(Boolean);
+      if (!parts.length) return "";
+      if (parts.length >= 2 && (parts[1].includes(parts[0]) || parts[1] === parts[0])) return parts[1] === "전국" ? "" : parts[1];
+      return [...new Set(parts)].filter(x => x !== "전국").join(" ");
+    }
+    const s = String(reg).trim();
+    return s === "전국" ? "" : s;
+  };
   $("altJobList").innerHTML = shownJobs.map(j => {
     const lf = j.deadline ? Math.round((dayMs(j.deadline) - kstTodayMs()) / DAY) : null;
     const dlBadge = j.deadline
       ? `<span class="dday ${lf !== null && lf <= 3 ? "soon" : ""}">${lf === 0 ? "오늘 마감" : lf > 0 ? "D-" + lf : j.deadline.slice(5)}</span>`
       : `<span class="dday">상시</span>`;
+    const regTxt = fmtAltRegion(j.region);
     return `<div class="alt-job-row">
       <div class="alt-job-main">
         <div class="alt-job-org">
           <span class="icat-tag">${esc(j.category)}</span>
           <span>${esc(j.org)}</span>
-          ${j.region && j.region !== "전국" ? `<span style="color:var(--faint)">· ${esc(j.region)}</span>` : ""}
-          <span style="color:var(--faint)">· ${esc(j.source)}</span>
+          ${regTxt ? `<span style="color:var(--faint)">· ${esc(regTxt)}</span>` : ""}
           ${j.ri_hint ? `<span class="ri-pill req">${esc(j.ri_hint === "RI 필요/우대" ? "RI 우대·필수" : j.ri_hint)}</span>` : ""}
         </div>
         <div class="alt-job-title">${esc(j.title)} ${j.salary ? `<span class="sal-badge" style="margin-left:6px">${esc(j.salary)}</span>` : ""}</div>
