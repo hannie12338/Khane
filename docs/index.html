@@ -2221,7 +2221,7 @@
             <label class="sim-ext-flag"><input type="checkbox" id="simFlagCro"> KoNECT 교육 수료</label>
             <label class="sim-ext-flag"><input type="checkbox" id="simFlagKor"> KBS 한국어·실용글쓰기</label>
           </div>
-          <div style="font-size:11.5px;color:var(--faint)">병원 시뮬레이터에는 RI/SRI만 반영되며, 위 상세 자격은 「공공·타직종」 서류컷·항목별 진단에 실시간 반영되고 기기 간 자동 동기화됩니다.</div>
+          <div style="font-size:11.5px;color:var(--faint)">컴활·정처기(근로복지공단·소방·적십자) 및 오픽·토스(어학 컷 대체 병원)는 병원 시뮬레이터에도 자동 반영되며, 전체 상세 자격은 「공공·타직종」 진단에 실시간 반영되고 기기 간 자동 동기화됩니다.</div>
         </div>
       </details>
 
@@ -3754,17 +3754,34 @@ const PREP_CHECKLIST_DEF = [
 
 const PREP_HOSPS_KEY = "radPrepHosps";
 const PREP_CHKS_KEY = "radPrepChecks";
+function safeLsSet(k, v){
+  try { localStorage.setItem(k, v); return true; }
+  catch (e) {
+    if (e && (e.name === "QuotaExceededError" || e.code === 22)){
+      toast("브라우저 저장 공간(5MB)이 부족합니다. 오래된 지원 백업을 정리해 주세요.", "err");
+    }
+    return false;
+  }
+}
 function loadPrepHosps(){
   try { const a = JSON.parse(localStorage.getItem(PREP_HOSPS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; }
 }
-function savePrepHosps(arr){
-  try { localStorage.setItem(PREP_HOSPS_KEY, JSON.stringify(arr)); } catch(e){}
+function savePrepHosps(arr, fromSync=false){
+  safeLsSet(PREP_HOSPS_KEY, JSON.stringify(arr));
+  if (!fromSync){
+    const meta = loadSyncMeta(); meta.prep_ts = Date.now(); saveSyncMeta(meta);
+    scheduleSyncPush();
+  }
 }
 function loadPrepChecks(){
   try { const o = JSON.parse(localStorage.getItem(PREP_CHKS_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch(e){ return {}; }
 }
-function savePrepChecks(obj){
-  try { localStorage.setItem(PREP_CHKS_KEY, JSON.stringify(obj)); } catch(e){}
+function savePrepChecks(obj, fromSync=false){
+  safeLsSet(PREP_CHKS_KEY, JSON.stringify(obj));
+  if (!fromSync){
+    const meta = loadSyncMeta(); meta.prep_ts = Date.now(); saveSyncMeta(meta);
+    scheduleSyncPush();
+  }
 }
 
 function getStarredHospitalNames(){
@@ -6395,10 +6412,17 @@ function computeSpecChanges(hospName, prof){
   const hp = (SIM_PARAMS?.hospitals || {})[hospName];
   if (!hp) return null;
   const base = predictHospital(hospName, SIM_PARAMS.model, hp, prof);
+  const nc = normalizeAltCerts(prof);
   const cands = [];
   if (prof.toeic < 990){
     const nt = Math.min(990, prof.toeic + 50);
     cands.push({ id:"toeic50", group:"score", short:"토익+50", label:`토익 +50 (${prof.toeic}→${nt})`, p2:{...prof, toeic:nt} });
+    if (base.cut_failed && !base.exp_failed && hp.official_toeic_cut > nt){
+      cands.push({ id:"toeicCut", group:"score", short:`토익 ${hp.official_toeic_cut}`, label:`토익 ${hp.official_toeic_cut}점 달성 (공식 컷)`, p2:{...prof, toeic:hp.official_toeic_cut} });
+    }
+  }
+  if (base.cut_failed && !base.exp_failed && hp.toeic_alt_speak && !hp.toeic_no_speak_alt && SPEAK_RANK[nc.speak] < SPEAK_RANK[hp.toeic_alt_speak]){
+    cands.push({ id:"speakCut", group:"score", short:`오픽 ${hp.toeic_alt_speak}`, label:`오픽·토스 ${hp.toeic_alt_speak} 취득 (어학 컷 대체)`, p2:{...prof, certs:{...(prof.certs||{}), speak:hp.toeic_alt_speak}} });
   }
   if (prof.gpa < 4.5){
     const ng = Math.min(4.5, Math.round((prof.gpa + 0.15) * 100) / 100);
@@ -6410,9 +6434,17 @@ function computeSpecChanges(hospName, prof){
   if (!prof.has_ri){
     cands.push({ id:"ri", group:"score", short:"RI", label:"RI 일반면허 취득", p2:{...prof, has_ri:true} });
   }
+  if (hp.com_weight > 0 && nc.com !== 1 && nc.data !== "eip"){
+    cands.push({ id:"com1", group:"score", short:"컴활 1급", label:"컴퓨터활용능력 1급 취득", p2:{...prof, certs:{...(prof.certs||{}), com:"1"}} });
+  }
+  const baseExpM = prof.exp_tier === "무경력" ? 0 : Math.max(0, Number(prof.exp_months || 0));
+  const expMultMap = (SIM_PARAMS?.model?.exp_tier_mult) || {};
+  const equivMonths = prof.exp_tier === "대병계약"
+    ? baseExpM + 12
+    : Math.round(baseExpM * ((expMultMap[prof.exp_tier] ?? 0.5) / (expMultMap["대병계약"] || 1.0))) + 12;
   cands.push({
     id:"exp1y", group:"time", short:"대병계약 1년", label:"대병 계약직 1년 경력",
-    p2:{...prof, exp_tier:"대병계약", exp_months:(prof.exp_tier==="대병계약" ? prof.exp_months : Math.max(0, prof.exp_months)) + 12},
+    p2:{...prof, exp_tier:"대병계약", exp_months:equivMonths},
   });
   if (prof.degree === "3년제"){
     cands.push({ id:"bachelor", group:"time", short:"학사 취득", label:"학사 취득 (전공심화·편입)", p2:{...prof, degree:"3년제+전공심화"} });
@@ -6423,7 +6455,9 @@ function computeSpecChanges(hospName, prof){
     const delta = Math.round((res.prob - base.prob) * 10) / 10;
     const scoreGain = Math.round((res.viz.myIdx - base.viz.myIdx) * 10) / 10;
     let note = "";
-    if (base.cut_failed && !res.cut_failed) note = "공식 토익 컷 충족";
+    if (base.exp_failed && !res.exp_failed) note = "필수 경력 충족";
+    else if (base.cut_failed && !base.exp_failed && !res.cut_failed) note = "공식 어학 컷 충족";
+    else if (c.id === "com1" && hp.com_weight > 0) note = "전산자격 정량 가점";
     else if (c.id === "kuksi225" && hp.kuksi_weight > 0) note = "국시 반영 병원";
     else if (c.id === "exp1y" && hp.exp_weight >= 1.5) note = "경력 가중 높음";
     else if (c.id === "bachelor" && hp.degree3_penalty <= -1.0) note = "3년제 감점 해소";
@@ -6439,15 +6473,22 @@ function computeSpecChanges(hospName, prof){
   return { name: hospName, base, scoreItems, timeItems, top: allSorted.slice(0, 4), all: allSorted };
 }
 
-function applyWifModifiers(baseProf, activeIds){
-  const p = { ...baseProf };
+function applyWifModifiers(baseProf, activeIds, hp=null){
+  const p = { ...baseProf, certs: { ...(baseProf.certs || {}) } };
+  if (activeIds.has("toeicCut") && hp?.official_toeic_cut) p.toeic = Math.max(Number(p.toeic || 0), hp.official_toeic_cut);
   if (activeIds.has("toeic50")) p.toeic = Math.min(990, Number(p.toeic || 0) + 50);
+  if (activeIds.has("speakCut") && hp?.toeic_alt_speak) p.certs.speak = hp.toeic_alt_speak;
   if (activeIds.has("gpa15")) p.gpa = Math.min(4.5, Math.round((Number(p.gpa || 0) + 0.15) * 100) / 100);
   if (activeIds.has("kuksi225")) p.kuksi = Math.max(Number(p.kuksi || 0), 228);
   if (activeIds.has("ri")) p.has_ri = true;
+  if (activeIds.has("com1")) p.certs.com = "1";
   if (activeIds.has("exp1y")){
+    const baseExpM = baseProf.exp_tier === "무경력" ? 0 : Math.max(0, Number(baseProf.exp_months || 0));
+    const expMultMap = (SIM_PARAMS?.model?.exp_tier_mult) || {};
     p.exp_tier = "대병계약";
-    p.exp_months = (baseProf.exp_tier === "대병계약" ? Number(baseProf.exp_months || 0) : Math.max(0, Number(baseProf.exp_months || 0))) + 12;
+    p.exp_months = baseProf.exp_tier === "대병계약"
+      ? baseExpM + 12
+      : Math.round(baseExpM * ((expMultMap[baseProf.exp_tier] ?? 0.5) / (expMultMap["대병계약"] || 1.0))) + 12;
   }
   if (activeIds.has("bachelor") && p.degree === "3년제") p.degree = "3년제+전공심화";
   return p;
@@ -6457,7 +6498,7 @@ function getCombinedFocusDetail(){
   if (!SIM_FOCUS_DETAIL || !SIM_PARAMS || !SIM_LAST_PROF || SIM_ACTIVE_WIF_IDS.size === 0) return null;
   const hp = (SIM_PARAMS.hospitals || {})[SIM_FOCUS_DETAIL.name];
   if (!hp) return null;
-  const modProf = applyWifModifiers(SIM_LAST_PROF, SIM_ACTIVE_WIF_IDS);
+  const modProf = applyWifModifiers(SIM_LAST_PROF, SIM_ACTIVE_WIF_IDS, hp);
   return predictHospital(SIM_FOCUS_DETAIL.name, SIM_PARAMS.model, hp, modProf);
 }
 
@@ -6596,7 +6637,7 @@ function renderScoreVsCutBar(detail, combinedDetail){
   const warnEl = $("simCutWarn");
   const curProf = SIM_LAST_PROF || loadSimProfile();
   const isFreshOlder = Number(curProf.age || 0) >= 28 && (curProf.exp_tier === "무경력" || Number(curProf.exp_months || 0) < 6);
-  const isBlindHosp = detail.regime === "pass_fail_screen" || detail.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[detail.name]?.blind_type);
+  const isBlindHosp = detail.regime === "pass_fail_screen" || detail.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[detail.name]?.blind?.type || findHospitalIntel(detail.name)?.data?.blind?.type);
   if (active.exp_failed){
     warnEl.hidden = false;
     warnEl.textContent = `공식 필수 자격(종합병원 임상경력 ${active.req_exp_months}개월 이상) 미충족으로 현재 경력으로는 정규 공채 지원이 어렵습니다.`;
@@ -6766,7 +6807,7 @@ function renderSimResults(){
     const barColor = band === "ok" ? "var(--ok)" : band === "mid" ? "var(--accent)" : band === "amb" ? "var(--amber)" : "var(--warn)";
     const isOpen = SIM_OPEN_HOSP === r.name;
     const ch = SIM_ROI_CACHE[r.name];
-    const isBlindHosp = r.regime === "pass_fail_screen" || r.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[r.name]?.blind_type);
+    const isBlindHosp = r.regime === "pass_fail_screen" || r.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[r.name]?.blind?.type || findHospitalIntel(r.name)?.data?.blind?.type);
     let roiHtml = "";
     if (isOpen && ch){
       const hasScore = ch.scoreItems.length > 0;
@@ -7001,32 +7042,46 @@ function syncFailed(what, e){
   // 401·404는 토큰이 만료됐거나 저장소에 접근할 수 없다는 뜻이라 다시 눌러도 안 된다
   cfg.err = { at: Date.now(), what, auth: /HTTP (401|404)\b/.test(String(e?.message || e)) };
   saveSyncConfig(cfg); renderApps();
-  if (what === "올리기"){ clearTimeout(SYNC_PUSH_TIMER); SYNC_PUSH_TIMER = setTimeout(() => { syncPushNow(true); }, 60000); }
+  if (what === "올리기" && !cfg.err.auth){ clearTimeout(SYNC_PUSH_TIMER); SYNC_PUSH_TIMER = setTimeout(() => { syncPushNow(true); }, 60000); }
+}
+async function readGistFileContent(file, token){
+  if (!file) return "";
+  if (file.truncated && file.raw_url){
+    const r = await fetch(file.raw_url, { cache: "no-store", headers: token ? { "Authorization": `Bearer ${token}` } : {} });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.text();
+  }
+  return file.content || "";
 }
 function buildSyncPayload(){
   const meta = loadSyncMeta();
   const bms = {};
   const curBms = APP.bookmarks || {};
   const allIds = new Set([...Object.keys(curBms), ...Object.keys(meta.bm_ts || {})]);
+  const TOMBSTONE_TTL_MS = 90 * 86400000;
+  const now = Date.now();
   allIds.forEach(id => {
     const b = curBms[id];
     const ts = Math.max(Number(meta.bm_ts[id] || 0), parseTsAny(b?.updated));
     if (b && isBookmarked(b)){
-      bms[id] = { starred: !!b.starred, stage: b.stage || "", memo: b.memo || "", ts: ts || Date.now() };
-    } else if (ts > 0){
-      // Tombstone so unstar propagates across devices
+      bms[id] = { starred: !!b.starred, stage: b.stage || "", memo: b.memo || "", ts: ts || now };
+    } else if (ts > 0 && (now - ts) < TOMBSTONE_TTL_MS){
+      // Tombstone so unstar propagates across devices (pruned after 90 days)
       bms[id] = { starred: false, stage: "", memo: "", ts };
     }
   });
   return {
     version: 1,
-    updated_at: Date.now(),
+    updated_at: now,
     bookmarks: bms,
     sim_profile: loadSimProfile(),
     sim_ts: meta.sim_ts || 0,
     job_tiers: [...JOB_TIERS],
     tiers_ts: meta.tiers_ts || 0,
     apps: loadApps(),
+    prep_hosps: loadPrepHosps(),
+    prep_checks: loadPrepChecks(),
+    prep_ts: meta.prep_ts || 0,
   };
 }
 async function syncPushNow(silent=true){
@@ -7042,7 +7097,8 @@ async function syncPushNow(silent=true){
         cache: "no-store", headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json" },
       });
       if (!cur.ok) throw new Error(`HTTP ${cur.status}`);
-      const raw = (await cur.json())?.files?.[SYNC_GIST_FILE]?.content;
+      const gCur = await cur.json();
+      const raw = await readGistFileContent(gCur?.files?.[SYNC_GIST_FILE], cfg.token);
       if (raw){
         const remote = JSON.parse(raw);
         const r = await mergeRemoteSync(remote);
@@ -7150,6 +7206,17 @@ async function mergeRemoteSync(remote){
     needPush = true;
   }
 
+  // Merge prep checklist & pinned prep hospitals
+  const remPrepTs = Number(remote.prep_ts || 0);
+  if (remPrepTs > (meta.prep_ts || 0) && (Array.isArray(remote.prep_hosps) || remote.prep_checks)){
+    if (Array.isArray(remote.prep_hosps)) savePrepHosps(remote.prep_hosps, true);
+    if (remote.prep_checks && typeof remote.prep_checks === "object") savePrepChecks(remote.prep_checks, true);
+    meta.prep_ts = remPrepTs;
+    if (typeof renderPrepTab === "function") renderPrepTab();
+  } else if ((meta.prep_ts || 0) > remPrepTs){
+    needPush = true;
+  }
+
   saveSyncMeta(meta);
   return { needPush, uiChanged };
 }
@@ -7171,7 +7238,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const g = await res.json();
-    rawContent = g?.files?.[SYNC_GIST_FILE]?.content;
+    rawContent = await readGistFileContent(g?.files?.[SYNC_GIST_FILE], cfg.token);
     if (!rawContent){
       needPush = true;
     } else {
@@ -7368,11 +7435,29 @@ function openSyncModal(){
     $("btnConnectCode").addEventListener("click", async () => {
       const parsed = decodeSyncCode($("syncCodeIn").value);
       if (!parsed){ toast("올바른 RADSYNC1:... 페어링 코드가 아닙니다.", "err"); return; }
-      saveSyncConfig({ ...parsed, last_sync: 0 });
-      apAdoptAll();
       $("btnConnectCode").disabled = true;
+      // 먼저 Gist 유효성(토큰·ID·네트워크)을 검증한 뒤에만 설정 저장 및 로컬 기록 이관 수행
+      try {
+        const probe = await fetch(`https://api.github.com/gists/${encodeURIComponent(parsed.gist_id)}?t=${Date.now()}`, {
+          cache: "no-store",
+          headers: { "Authorization": `Bearer ${parsed.token}`, "Accept": "application/vnd.github+json" },
+        });
+        if (!probe.ok) throw new Error(`HTTP ${probe.status}`);
+      } catch (e) {
+        $("btnConnectCode").disabled = false;
+        toast("페어링 코드 또는 토큰 확인 실패: 기존 로컬 기록은 안전하게 유지됩니다.", "err");
+        return;
+      }
+      const prevCfg = loadSyncConfig();
+      saveSyncConfig({ ...parsed, last_sync: 0 });
+      apAdoptAll(true);
       const ok = await syncPullAndMerge(true, false);
-      if (!ok) saveSyncConfig(null);
+      if (!ok){
+        saveSyncConfig(prevCfg);
+        $("btnConnectCode").disabled = false;
+      } else {
+        apCleanupOldKeys();
+      }
       openSyncModal();
     });
     $("btnCreateGist").addEventListener("click", async () => {
@@ -7409,6 +7494,7 @@ $("simExpTier").addEventListener("change", () => {
     const prof = check.ok ? check.profile : { ...loadSimProfile(), certs: readSimCertsFromDom() };
     saveSimProfile(prof);
     updateSimExtBadge(normalizeAltCerts(prof));
+    if (SIM_PARAMS && (id === "simCom" || id === "simSpeak" || id === "simDataCert")) runSimAll();
     if (ALT_DATA && ALT_DATA.tracks) renderAltTab();
   });
 });
@@ -7435,15 +7521,23 @@ let AP_SNAP_RAW = null, AP_SNAP = {};
 function apLiveMap(){ let raw = "{}"; try { raw = localStorage.getItem(apKey()) || "{}"; } catch (e) {} if (raw !== AP_SNAP_RAW){ AP_SNAP_RAW = raw; AP_SNAP = apRead(apKey()); } return AP_SNAP; }
 // 코드 연결 전에 이 기기에 적은 기록은, 연결에 성공한 첫 코드로 옮긴다
 // 코드를 새로 연결하면, 이 기기에 예전 코드로 쌓인 기록도 새 코드로 옮긴다 (기록이 사라진 것처럼 보이지 않게)
-function apAdoptAll(){
+function apAdoptAll(keepOriginals=false){
   const k = apKey(); if (k === "radApps") return;
   try {
     const all = apRead(k); let moved = false;
-    Object.keys(localStorage).filter(x => x !== k && (x === "radApps" || x.startsWith("radApps:"))).forEach(x => {
+    Object.keys(localStorage).filter(x => x !== k && !x.endsWith(":bak") && (x === "radApps" || x.startsWith("radApps:"))).forEach(x => {
       Object.entries(apRead(x)).forEach(([id, r]) => { if (r && Number(r.ts || 0) > Number(all[id]?.ts || 0)){ all[id] = r; moved = true; } });
+      if (!keepOriginals) localStorage.removeItem(x);
+    });
+    if (moved) safeLsSet(k, JSON.stringify(all));
+  } catch (e) {}
+}
+function apCleanupOldKeys(){
+  const k = apKey(); if (k === "radApps") return;
+  try {
+    Object.keys(localStorage).filter(x => x !== k && !x.endsWith(":bak") && (x === "radApps" || x.startsWith("radApps:"))).forEach(x => {
       localStorage.removeItem(x);
     });
-    if (moved) localStorage.setItem(k, JSON.stringify(all));
   } catch (e) {}
 }
 function apAdopt(){

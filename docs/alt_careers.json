@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-25",
-  "summary": "방사선사 면허·방사선학과 전공자가 RI 없이도 바로 갈 수 있는 모든 비병원·공공·민간 37개 진출 분야 총정리 (2025~2026 공식 공고 팩트체크 + 채팅방 현직자 리얼 후기 통합)",
+  "summary": "방사선사 면허·방사선학과 전공자가 진출할 수 있는 국내 비병원·공공·민간 36개 분야(+ 해외 6개국) 총정리 (2025~2027 공식 공고 팩트체크 기반)",
   "categories": [
     {
       "id": "all",
@@ -105,7 +105,7 @@
     },
     {
       "name": "인천국제공항보안",
-      "url": "http://www.airportsc.kr",
+      "url": "https://www.airportsc.kr",
       "cat": "special"
     },
     {
@@ -125,19 +125,23 @@
     },
     {
       "name": "대한산업보건협회 채용",
-      "url": "https://www.kiha21.or.kr"
+      "url": "https://www.kiha21.or.kr",
+      "cat": "public_corp"
     },
     {
       "name": "한국원자력의학원 채용",
-      "url": "https://www.kirams.re.kr"
+      "url": "https://www.kirams.re.kr",
+      "cat": "public_corp"
     },
     {
       "name": "한국방사선진흥협회 (KARA)",
-      "url": "https://www.ri.or.kr"
+      "url": "https://www.ri.or.kr",
+      "cat": "nuclear_safety"
     },
     {
       "name": "한국원자력안전재단 (KoFONS)",
-      "url": "https://www.kofons.or.kr"
+      "url": "https://www.kofons.or.kr",
+      "cat": "nuclear_safety"
     }
   ],
   "tracks": [
@@ -311,7 +315,7 @@
       "elig_short": "방사선사 면허 필수 · 임상경력 무관 (7·9급 동일)",
       "cutoff_short": "2026 육군 9급 컷 68점 (지방직 85~90 대비 낮음) · 한국사·영어 대체",
       "eval_spec": {
-        "exam": "전공 2과목+국어 필기",
+        "exam": "전공 2~3과목+국어 필기",
         "branches": [
           {
             "name": "군무원 9급",
@@ -319,11 +323,10 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "영어 대체 (토익 470+ · 지텔프 32+ · 오픽 IM1+)",
+                "label": "영어 대체 (토익 470+ · 지텔프 Lv.2 32+ · 오픽 불가)",
                 "cond": {
                   "toeic": 470,
-                  "or_gtelp": 32,
-                  "or_speak": "IM1"
+                  "or_gtelp": 32
                 }
               },
               {
@@ -341,11 +344,10 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "영어 대체 (토익 700+ · 지텔프 43+ · 오픽 IM3+)",
+                "label": "영어 대체 (토익 570+ · 지텔프 Lv.2 47+ · 오픽 불가)",
                 "cond": {
-                  "toeic": 700,
-                  "or_gtelp": 43,
-                  "or_speak": "IM3"
+                  "toeic": 570,
+                  "or_gtelp": 47
                 }
               },
               {
@@ -392,7 +394,7 @@
           "detail": "국어 · 영어 · 한국사 · 공중보건 · 해부생리학(또는 생물)"
         }
       ],
-      "exam_notes": "공통 자격증 가산점(컴활 등)은 폐지됨. 방사선사 면허는 필수 응시자격이라 중복 가산 불가. 생물 과목이 수능~전공 심화 수준으로 출제되어 변별력 핵심.",
+      "exam_notes": "공통 자격증 가산점(컴활 등)은 폐지됨. 방사선사 면허는 필수 응시자격이라 중복 가산 불가. 생물 과목이 수능~전공 심화 수준으로 출제되어 변별력 핵심. · [2027년 지방직 공채 개편] 한국사 필기 폐지(한능검 3급 이상 대체) 및 전문과목 25문항 확대 적용",
       "cutoff_specs": "부산 예시: 2025년 2명 선발(26.5:1, 컷 85.0점) / 2026년 3명 선발(22.7:1, 컷 68.33점). 소수 선발(0~3명) 특성상 연도별 컷 변동(68~92점)이 매우 큼.",
       "pros_cons": {
         "pros": [
@@ -428,14 +430,40 @@
       "elig_short": "방사선사 면허 필수 · 거주지 제한 충족 (경력 무관)",
       "cutoff_short": "경채 3과목 평균 80~90점대 (지역·TO별 편차 큼, 15~30:1)",
       "eval_spec": {
-        "exam": "지방직 3과목 필기",
-        "checks": [
+        "exam": "지방직 필기(2027 공채 한능검 3급 대체)",
+        "branches": [
           {
-            "kind": "req",
-            "label": "방사선사 면허 · 지자체 거주지 충족",
-            "cond": {
-              "always": true
-            }
+            "name": "지방직 경채 (3과목)",
+            "exam": "경채 3과목",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "방사선사 면허 · 지자체 거주지 충족",
+                "cond": {
+                  "always": true
+                }
+              }
+            ]
+          },
+          {
+            "name": "지방직 공채 (2027 개편)",
+            "exam": "공채 필기",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "방사선사 면허 · 지자체 거주지 충족",
+                "cond": {
+                  "always": true
+                }
+              },
+              {
+                "kind": "req",
+                "label": "한능검 3급 이상 (2027 공채 한국사 대체)",
+                "cond": {
+                  "hist": 3
+                }
+              }
+            ]
           }
         ]
       }
@@ -514,7 +542,7 @@
             }
           },
           {
-            "kind": "req",
+            "kind": "cut",
             "label": "의료기기 RA전문가 2급 이상 (1급 최상위 우대)",
             "cond": {
               "ra": 2
@@ -655,7 +683,7 @@
         }
       ],
       "exam_notes": "우리 앱의 '실시간 타직종 공고(나라일터)'에서 법무부 교정청·병무청 공고가 자동 포착됩니다.",
-      "cutoff_specs": "필기 없이 서류전형(경력·자격·직무성과 정량평가) → 면접전형 진행 다수. 법무부 6급은 8년+ 장기 경력·관리역량, 병무청 9급은 종합병원 이상 임상 2~3년+ 경력과 공직관 면접이 핵심.",
+      "cutoff_specs": "필기 없이 서류전형(경력·자격·직무성과 정량평가) → 면접전형 진행 다수. 법무부 6급은 8년+ 장기 경력·관리역량, 병무청 9급은 종합병원 이상 임상 2~3년+ 경력과 공직관 면접이 핵심. · [2026 경인지방병무청] 관련분야 근무경력 기간별 차등 배점(최대 4년) + MRI·CT 전문방사선사 우대 → 면접",
       "pros_cons": {
         "pros": [
           "9급 입직 시 정년까지 달기 힘든 6급 주사로 한 번에 임용 가능(교정청 8년 경력 트랙)",
@@ -714,11 +742,7 @@
             ]
           }
         ]
-      },
-      "cutoff_summary": " · 2026 경인지방병무청 의료기술서기보(방사선사) 경채: 관련분야 근무경력 기간별 차등 배점(최대 4년) + MRI·CT 전문방사선사 등 직무자격 우대 → 면접",
-      "steps": [
-        "2026 경인지방병무청 의료기술서기보(방사선사) 경채: 관련분야 근무경력 기간별 차등 배점(최대 4년) + MRI·CT 전문방사선사 등 직무자격 우대 → 면접"
-      ]
+      }
     },
     {
       "id": "nfs_nssc",
@@ -920,7 +944,14 @@
         "checks": [
           {
             "kind": "req",
-            "label": "토익 800+ 또는 오픽·토스 IM3 이상 (2024 하반기 재도입)",
+            "label": "방사선사 면허 발급 완료 (취득예정 불가)",
+            "cond": {
+              "always": true
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "토익 800+ 또는 오픽·토스 IM3 이상 (서류 가점·안정권)",
             "cond": {
               "toeic": 800,
               "or_speak": "IM3"
@@ -1057,6 +1088,25 @@
                 "label": "KBS 한국어·실용글쓰기 (공통 우대)",
                 "cond": {
                   "flag": "kor"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 800+ 또는 오픽 IM3+ (어학 우대)",
+                "cond": {
+                  "toeic": 800,
+                  "or_speak": "IM3"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "빅데이터분석기사·ADsP·SQLD (직종 우대)",
+                "cond": {
+                  "data": [
+                    "bigdata",
+                    "adsp",
+                    "sqld"
+                  ]
                 }
               }
             ]
@@ -1271,7 +1321,14 @@
         "checks": [
           {
             "kind": "req",
-            "label": "토익 750+ 또는 오픽 IM3+",
+            "label": "학력·연령 무관 블라인드 (면허 보유 우대)",
+            "cond": {
+              "always": true
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "토익 750+ 또는 오픽 IM3+ (서류 정량)",
             "cond": {
               "toeic": 750,
               "or_speak": "IM3"
@@ -1460,7 +1517,14 @@
         "checks": [
           {
             "kind": "req",
-            "label": "CKLU 또는 신체손해사정사(1차/최종)",
+            "label": "방사선사 면허 (신입·경력 지원 가능)",
+            "cond": {
+              "always": true
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "CKLU 또는 신체손해사정사(1차/최종) 우대",
             "cond": {
               "uw": "cklu"
             }
@@ -1626,8 +1690,8 @@
                 }
               },
               {
-                "kind": "req",
-                "label": "의공기사 (장비 전기안전·시험)",
+                "kind": "cut",
+                "label": "의공기사 (장비 전기안전·시험 우대)",
                 "cond": {
                   "flag": "bme"
                 }
@@ -1653,8 +1717,8 @@
                 }
               },
               {
-                "kind": "req",
-                "label": "의료기기 RA전문가 2급 이상",
+                "kind": "cut",
+                "label": "의료기기 RA전문가 2급 이상 (우대)",
                 "cond": {
                   "ra": 2
                 }
@@ -1959,6 +2023,13 @@
             "checks": [
               {
                 "kind": "req",
+                "label": "방사선사 면허·관련 전공 (신입 지원 가능)",
+                "cond": {
+                  "always": true
+                }
+              },
+              {
+                "kind": "cut",
                 "label": "의료기기 RA전문가 2급 이상 (1급 우대)",
                 "cond": {
                   "ra": 2
@@ -1979,16 +2050,43 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "의공기사",
-                "cond": {
-                  "flag": "bme"
-                }
-              },
-              {
-                "kind": "req",
                 "label": "운전면허 (장비 현장 정비)",
                 "cond": {
                   "flag": "drive"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "의공기사 (우대)",
+                "cond": {
+                  "flag": "bme"
+                }
+              }
+            ]
+          },
+          {
+            "name": "영업·마케팅·어플리케이션",
+            "checks": [
+              {
+                "kind": "req",
+                "label": "방사선사 면허·전공 (신입 지원 가능)",
+                "cond": {
+                  "always": true
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "운전면허 (병원 방문·데모)",
+                "cond": {
+                  "flag": "drive"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 750+ 또는 오픽 IM3+ (외국계 우대)",
+                "cond": {
+                  "toeic": 750,
+                  "or_speak": "IM3"
                 }
               }
             ]
@@ -2412,7 +2510,14 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "RI 일반면허 이상 (방사성의약품 생산 핵심)",
+                "label": "방사선사 면허·관련 전공",
+                "cond": {
+                  "always": true
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "RI 일반면허 이상 (핵심 우대·입사 후 취득 가능)",
                 "cond": {
                   "ri": "ri"
                 }
@@ -2501,11 +2606,18 @@
         "exam": "",
         "branches": [
           {
-            "name": "국내 소노그래퍼",
+            "name": "국내 소노그래퍼·수련",
             "checks": [
               {
                 "kind": "req",
-                "label": "초음파 자격 (KSUM·KUST 또는 ARDMS 1+)",
+                "label": "방사선사 면허 (신입 수련·아카데미 지원 가능)",
+                "cond": {
+                  "always": true
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "초음파 자격 (KSUM·KUST 또는 ARDMS 1+ 우대)",
                 "cond": {
                   "us": "ksum"
                 }
@@ -2606,7 +2718,14 @@
         "checks": [
           {
             "kind": "req",
-            "label": "토익 700+ 또는 오픽 IM3+",
+            "label": "학력·경력·RI 무관 (방사선 전공 우대)",
+            "cond": {
+              "always": true
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "토익 700+ 또는 오픽 IM3+ (가산점)",
             "cond": {
               "toeic": 700,
               "or_speak": "IM3"
@@ -2830,16 +2949,16 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "비파괴검사 산업기사 이상 (기사 우대)",
+                "label": "운전면허 (전국 현장 출장 · 무자격 신입 입사 가능)",
                 "cond": {
-                  "ndt": "ind"
+                  "flag": "drive"
                 }
               },
               {
-                "kind": "req",
-                "label": "운전면허 (전국 현장 출장)",
+                "kind": "cut",
+                "label": "비파괴검사 산업기사 이상 (기사 우대)",
                 "cond": {
-                  "flag": "drive"
+                  "ndt": "ind"
                 }
               }
             ]
@@ -2849,23 +2968,23 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "비파괴검사 산업기사 이상",
+                "label": "운전면허 (현장 출장)",
                 "cond": {
-                  "ndt": "ind"
+                  "flag": "drive"
                 }
               },
               {
                 "kind": "req",
-                "label": "RI 일반면허 이상 (RT 필수)",
+                "label": "RI 일반면허 이상 (RT 현장 핵심)",
                 "cond": {
                   "ri": "ri"
                 }
               },
               {
-                "kind": "req",
-                "label": "운전면허",
+                "kind": "cut",
+                "label": "비파괴검사 산업기사 이상 (권장)",
                 "cond": {
-                  "flag": "drive"
+                  "ndt": "ind"
                 }
               }
             ]
@@ -2962,7 +3081,15 @@
             "checks": [
               {
                 "kind": "req",
-                "label": "토익 800+ (기술 외국어 만점 기준)",
+                "label": "어학 최소 기준 (토익 700+ 또는 오픽 IM2+)",
+                "cond": {
+                  "toeic": 700,
+                  "or_speak": "IM3"
+                }
+              },
+              {
+                "kind": "cut",
+                "label": "토익 800+ (외국어 만점 구간)",
                 "cond": {
                   "toeic": 800
                 }
@@ -3371,9 +3498,10 @@
         "checks": [
           {
             "kind": "req",
-            "label": "보건의료기관 임상 경력 2~3년+ (K-MEDI 보통 3년+)",
+            "label": "보건의료기관 임상 경력 2년+ 또는 보건·행정학 석사 (KOIHA)",
             "cond": {
-              "exp": 24
+              "exp": 24,
+              "or_grad": "master"
             }
           },
           {
@@ -3572,6 +3700,136 @@
           }
         ]
       }
+    },
+    {
+      "id": "health_env_inst",
+      "cat": "civil_service",
+      "name": "시·도 보건환경연구원 (환경방사능 검사 연구사 · 7급)",
+      "tagline": "지자체 환경방사능·식품 방사능 정밀 분석 — 최상위 워라밸·정년보장 공공 연구직",
+      "ri_status": "optional",
+      "fresh_ok": false,
+      "elig": [
+        "방사선학·원자력·물리·화학 관련 석사 이상(연구사 경채) 또는 7급 공채/경채",
+        "RI 일반면허·방사선사 면허·환경방사능 분석 경력 우대"
+      ],
+      "cutoff_specs": "지자체별 소수(1~2명) 비정기 경채. 석사 학위 + 감마핵종분석(HPGe)·방사능 계측 실습/경력 + RI 면허 보유 시 서류·면접 압도적 유리.",
+      "salary": "보건·환경연구사(6급 상당 대우) 초봉 약 4,000~4,500만+ · 공무원 연금·정년 60세",
+      "work_style": "전국 17개 시·도 보건환경연구원 주 5일 상근 · 야간/당직 없음",
+      "hiring_season": "지자체별 상·하반기 경력경쟁채용(각 시·도청 시험정보 공고)",
+      "exam_subjects": "경채: 서류 + 필기(2~3과목: 물리·방사선계측·환경방사능 등) 또는 서류+면접",
+      "exam_notes": "서울·경기·부산·강원·경북·전남 등 원전 인접 및 광역시도 보건환경연구원에서 수산물·환경 방사능 감시 인력 지속 선발.",
+      "process": [
+        "1차 원서접수·자격 적부",
+        "2차 필기(또는 서류전형)",
+        "3차 면접시험 → 최종합격"
+      ],
+      "pros": [
+        "병원 교대·당직 없는 주 5일 연구직",
+        "6급 상당 연구사 호봉·정년 60세 보장"
+      ],
+      "cons": [
+        "채용 TO가 적고 비정기적",
+        "연구사 경채는 석사 학위 요구 빈도 높음"
+      ],
+      "eval_spec": {
+        "exam": "연구사 경채(필기/면접)",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "관련 분야 석사 이상(연구사) 또는 4년제+경력",
+            "cond": {
+              "grad": "master"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "RI 일반면허 이상 (핵심 우대)",
+            "cond": {
+              "ri": "ri"
+            }
+          }
+        ]
+      },
+      "urls": [
+        {
+          "label": "사이버국가고시센터",
+          "url": "https://www.gosi.kr"
+        }
+      ]
+    },
+    {
+      "id": "linac_particle_fse",
+      "cat": "private_medtech",
+      "name": "방사선치료(LINAC·양성자·중입자) 어플리케이터 · FSE",
+      "tagline": "Varian · Elekta · Accuray · IBA 글로벌 치료장비 본사 — 최고 연봉 임상·기술 확장 트랙",
+      "ri_status": "optional",
+      "fresh_ok": false,
+      "elig": [
+        "방사선사 면허 필수 · 방사선종양학과 LINAC/토모테라피/입자치료 임상 경력 2년+ 우대",
+        "영어 매뉴얼 독해·본사 트레이닝 커뮤니케이션 가능자 (운전면허 필수)"
+      ],
+      "cutoff_specs": "진단영상(CT/MRI) FSE 대비 인력풀이 매우 희소해 방종 경력 2~3년+ 영어 회화(오픽 IM3~IH) + 운전면허 조합이면 서류 통과율이 높음.",
+      "salary": "글로벌 본사(Varian/Siemens Healthineers·Elekta·IBA) 기준 연 5,500~8,500만+ (법인차·출장비 별도)",
+      "work_style": "전국 대학병원 방종 설치·교육·유지보수(외근·탄력근무, 일부 주말 점검)",
+      "hiring_season": "결원·신규 장비 도입 시 연중 수시 채용(링크드인·사람인·글로벌 커리어)",
+      "exam_subjects": "필기 없음 · 영문 이력서 + 기술/임상 실무면접 + 해외 매니저 영어면접",
+      "exam_notes": "세브란스 중입자·서울대/삼성/암센터 양성자·수도권 대형병원 TrueBeam/Halcyon 도입 확대로 전문 CAS/FSE 수요 꾸준히 증가.",
+      "process": [
+        "1차 영문/국문 서류전형",
+        "2차 한국지사 실무면접",
+        "3차 아시아태평양(APAC) 매니저 영어면접"
+      ],
+      "pros": [
+        "방사선사 경력 기반 최상위 연봉 구간",
+        "글로벌 커리어 및 법인차·복지 최상"
+      ],
+      "cons": [
+        "지방 대학병원 출장 및 주말 PM 작업 발생",
+        "방사선종양학과 실무 경험과 영어 회화 필수"
+      ],
+      "eval_spec": {
+        "exam": "영어·기술 실무면접",
+        "checks": [
+          {
+            "kind": "req",
+            "label": "방사선종양학과 임상 경력 2년+ (권장·핵심)",
+            "cond": {
+              "exp": 24
+            }
+          },
+          {
+            "kind": "req",
+            "label": "운전면허 (전국 병원 현장 지원)",
+            "cond": {
+              "flag": "drive"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "영어 회화 오픽 IM3~IH 이상",
+            "cond": {
+              "speak": "IM3"
+            }
+          },
+          {
+            "kind": "cut",
+            "label": "RI 일반면허 (장비 인허가·안전 우대)",
+            "cond": {
+              "ri": "ri"
+            }
+          }
+        ]
+      },
+      "urls": [
+        {
+          "label": "Siemens Healthineers(Varian)",
+          "url": "https://www.siemens-healthineers.com/kr"
+        },
+        {
+          "label": "Elekta Careers",
+          "url": "https://www.elekta.com/company/careers/"
+        }
+      ]
     }
   ],
   "timetable_2027": [

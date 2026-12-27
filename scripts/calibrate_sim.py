@@ -686,8 +686,58 @@ def run_asserts(params: dict) -> tuple[bool, list[dict]]:
     return all(r["ok"] for r in results), results
 
 
+def apply_sim_overrides(params: dict) -> dict:
+    ov_path = Path(__file__).resolve().parent.parent / "data" / "sim_overrides.json"
+    if not ov_path.exists():
+        return params
+    try:
+        ov = json.loads(ov_path.read_text(encoding="utf-8")).get("hospitals", {})
+    except Exception:
+        return params
+    hosps = params.get("hospitals", {})
+    for name, patch in ov.items():
+        if name in hosps:
+            hosps[name].update(patch)
+        elif "tier" in patch:
+            base = {
+                "tier": patch.get("tier", "공공·의료원"),
+                "region": patch.get("region", ""),
+                "beds": patch.get("beds", 0),
+                "stratum": patch.get("stratum", "public"),
+                "regime": patch.get("regime", "pass_fail_screen"),
+                "data_grade": "티어추정",
+                "sample_n": 0,
+                "official_toeic_cut": 0,
+                "pass_rate_prior": 0.75,
+                "mu_gpa_0": 3.70,
+                "mu_toeic_0": 700.0,
+                "cutoff": -1.60,
+                "contract_offset": -0.30,
+                "w_gpa": 0.30,
+                "w_toeic": 0.20,
+                "sigma_noise": 0.78,
+                "exp_weight": 0.45,
+                "degree3_penalty": 0.0,
+                "kuksi_weight": 0.0,
+                "ri_weights": {"영상": 0.10, "방종": 0.22, "핵의학": 0.55},
+            }
+            base.update(patch)
+            hosps[name] = base
+    by_grade = {}
+    for hp in hosps.values():
+        g = hp.get("data_grade", "티어추정")
+        by_grade[g] = by_grade.get(g, 0) + 1
+    params["summary"] = {
+        "total_hospitals": len(hosps),
+        "by_data_grade": by_grade,
+        "kuksi_hospitals": sum(1 for hp in hosps.values() if (hp.get("kuksi_weight") or 0) > 0),
+        "pass_fail_hospitals": sum(1 for hp in hosps.values() if hp.get("regime") == "pass_fail_screen"),
+    }
+    return params
+
+
 def main() -> int:
-    params = calibrate()
+    params = apply_sim_overrides(calibrate())
     OUT_JSON.write_text(json.dumps(params, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     all_ok, results = run_asserts(params)
     print(f"Wrote {OUT_JSON} ({params['summary']})")
