@@ -69,3 +69,10 @@ bash scripts/build_app.sh
    - `TELEGRAM_BOT_TOKEN`: `@BotFather`에서 발급받은 무료 봇 토큰
    - `TELEGRAM_CHAT_ID`: 본인 텔레그램 Chat ID
 2. *(선택)* **Settings → Pages**에서 `main` 브랜치 `/docs` 폴더를 연결하면 웹 현황판도 자동 배포됩니다.
+
+## 맥 두 대로 개발하기
+
+- 프로젝트 위치는 두 맥 모두 `~/Developer/rad-job-tracker`. 아이클라우드 폴더에는 두지 않는다.
+- 15분 자동 수집·알림은 `data/collector.flag` 파일이 있는 맥(맥미니)에서만 돈다. 맥북에는 만들지 않는다.
+- 맥북 처음 받기: `git clone --depth 1 https://github.com/hannie12338/Khane.git ~/Developer/rad-job-tracker`
+- 고치기 전에 `git pull`, 끝나면 `git push`. 한 번에 한 맥에서만 고친다.

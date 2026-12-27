@@ -7,7 +7,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     private var serverProcess: Process?
     // 엑셀·달력(.ics) 내려받기: WKWebView는 직접 처리해야 저장된다
     private var downloadDests: [ObjectIdentifier: URL] = [:]
-    private let projectDir = NSHomeDirectory() + "/.gemini/antigravity/scratch/rad-job-tracker"
+    // 프로젝트 폴더: 설정(defaults write com.radtracker.desktop projectDir <경로>) → ~/Developer → 예전 위치 순으로 찾는다
+    private let projectDir: String = {
+        let home = NSHomeDirectory()
+        let candidates = [UserDefaults.standard.string(forKey: "projectDir"),
+                          home + "/Developer/rad-job-tracker",
+                          home + "/.gemini/antigravity/scratch/rad-job-tracker"]
+            .compactMap { ($0 as NSString?)?.expandingTildeInPath }
+        return candidates.first { FileManager.default.fileExists(atPath: $0 + "/src/app_server.py") }
+            ?? home + "/Developer/rad-job-tracker"
+    }()
     // 프로젝트 폴더가 없는 맥(맥북 등)에서는 공개 웹 트래커를 연다
     private var isLocal: Bool { FileManager.default.fileExists(atPath: projectDir + "/src/app_server.py") }
     private let webURL = URL(string: "https://hannie12338.github.io/Khane/")!

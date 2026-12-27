@@ -223,6 +223,10 @@ def update_app_folder():
 
 
 def main():
+    # 수집·알림은 본진 맥(맥미니) 한 대만. 다른 맥에서 돌면 같은 공고를 두 번 모으고 두 번 올린다
+    if not (REPO / "data/collector.flag").exists():
+        log("수집 맥이 아니라서 건너뜀 (data/collector.flag 없음)")
+        return
     lock = open(Path(tempfile.gettempdir()) / "rad-tracker-kr.lock", "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
