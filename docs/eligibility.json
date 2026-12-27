@@ -3470,7 +3470,7 @@
       "tv": 2,
       "td": "2099-12-31",
       "gt_srv": 3,
-      "gt": 2
+      "gt": 3
     },
     "a0e583f8e5d9a944": {
       "req": "",
@@ -3640,7 +3640,10 @@
     "946ddd9b0fec9911": {
       "req": "",
       "block": false,
-      "auto": true
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2026-12-30"
     },
     "5a580d22389d819b": {
       "req": "",
@@ -3653,7 +3656,10 @@
     "e9c018d7ca95156e": {
       "req": "",
       "block": false,
-      "auto": true
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-09"
     },
     "dd30fcb94993f055": {
       "req": "",
@@ -3714,7 +3720,10 @@
     "d269260bff2fb960": {
       "req": "",
       "block": false,
-      "auto": true
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-16"
     },
     "3572f6609f5d279d": {
       "req": "",
@@ -4197,7 +4206,7 @@
       "time": "",
       "tv": 2,
       "td": "2026-12-31",
-      "gt": 2
+      "gt": 3
     },
     "7ddd6f1a0e02d747": {
       "req": "",
@@ -4229,7 +4238,7 @@
       "time": "",
       "tv": 2,
       "td": "2027-01-08",
-      "gt": 2
+      "gt": 3
     },
     "4ca029a49bdcf735": {
       "req": "",
@@ -4250,7 +4259,7 @@
       "time": "",
       "tv": 2,
       "td": "2027-01-16",
-      "gt": 2
+      "gt": 3
     },
     "eb1cbf60df788a9f": {
       "req": "",
@@ -4260,7 +4269,7 @@
       "time": "",
       "tv": 2,
       "td": "2027-01-17",
-      "gt": 2
+      "gt": 3
     },
     "c5d54ae969a9fe24": {
       "req": "",
@@ -4292,7 +4301,7 @@
       "time": "",
       "tv": 2,
       "td": "2027-01-22",
-      "gt": 2
+      "gt": 3
     },
     "e2216b1d673a6f91": {
       "req": "",
@@ -4386,7 +4395,7 @@
       "block": false,
       "auto": true,
       "gt_srv": 3,
-      "gt": 2,
+      "gt": 3,
       "time": "",
       "tv": 2,
       "td": "2099-12-31"
@@ -4396,7 +4405,7 @@
       "block": false,
       "auto": true,
       "gt_srv": 3,
-      "gt": 2,
+      "gt": 3,
       "time": "",
       "tv": 2,
       "td": "2099-12-31"
@@ -4420,7 +4429,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "9548c1b259d666a1": {
       "req": "",
@@ -4430,7 +4439,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "75ad7b37a40f9575": {
       "req": "",
@@ -4440,7 +4449,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "68272259caee91a4": {
       "req": "",
@@ -4450,7 +4459,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "ea501e5ca786a090": {
       "req": "",
@@ -4460,7 +4469,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "a67a9fedd833febe": {
       "req": "",
@@ -4470,7 +4479,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "94804004516f5c23": {
       "req": "",
@@ -4490,7 +4499,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "add3485cb691498c": {
       "req": "",
@@ -4500,7 +4509,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "9ab931797ed475eb": {
       "req": "",
@@ -4562,7 +4571,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 1
+      "gt": 2
     },
     "7ba63f57b6c70c66": {
       "req": "공고 경력란: 경력무관",
@@ -4630,6 +4639,222 @@
       "auto": true,
       "grad": false,
       "gv": 3
+    },
+    "b7b31b9b1ba3a8ce": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "09:00",
+      "tv": 2,
+      "td": "2027-01-15"
+    },
+    "fb5eaa92163439ac": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-17"
+    },
+    "14a36759b02e4fe3": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-21"
+    },
+    "59fe761883456087": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-22"
+    },
+    "d066dfa5d49464b1": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-22"
+    },
+    "8bb2ec3a7c8db165": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-23"
+    },
+    "9b6d32bcbbd53fc1": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-23"
+    },
+    "59aa5b2bfefbb44d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-23"
+    },
+    "aee8b1dc67b97512": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-24"
+    },
+    "88b47dbc4d7b2a3e": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-24"
+    },
+    "428b6c3ea3d44e62": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-26"
+    },
+    "bbcbb800d87aa60a": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-27"
+    },
+    "a9f49b2d167ba79a": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-02-14"
+    },
+    "22750eec096fcb4b": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-02-24"
+    },
+    "584f11f0c9dbb441": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-02-24"
+    },
+    "3b009b26811b7969": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-21"
+    },
+    "dd5d017b9db1e979": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-21"
+    },
+    "d4f1ad0d192e74e3": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-22"
+    },
+    "b838f9fb39833548": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-23"
+    },
+    "bd49148f982397f4": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-24"
+    },
+    "dbac8534503e6576": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-24"
+    },
+    "ced9b644c1cec7f6": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-24"
+    },
+    "6919a601795631ae": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-25"
+    },
+    "11e8cb5f4e93e544": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-26"
+    },
+    "7f4cbf95b9c7e666": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-26"
+    },
+    "0ce66aeeb35874a1": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-03-26"
+    },
+    "707f9cf214a41379": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-04-05"
     }
   },
   "wk": {
@@ -4748,6 +4973,26 @@
     "50f8f518b636bb0c": "",
     "8718db89e729e598": "",
     "be7439851472d550": "",
-    "d8d23cf9f667bb85": ""
+    "d8d23cf9f667bb85": "",
+    "cafc37d323149fde": "토·일",
+    "685de5d699377d2c": "토·일",
+    "2ab22b52916b801a": "토",
+    "fa7f18b28ee2da92": "토",
+    "e50331fb773b3df2": "토",
+    "29be0897a865f800": "주말",
+    "4d9b082cc8c0e5c6": "토",
+    "b8546f84bf0b2fa7": "토",
+    "916a32c90f4bbabd": "토",
+    "0b1e7b6cb0c2bb35": "주말",
+    "1e3ec1433a02f99a": "주말",
+    "ab35eb7b014516e8": "토",
+    "4f270496b2bd8711": "토·일",
+    "01ff4f3aa26aff6e": "토",
+    "d00909ef34a73a29": "",
+    "0c56f266317ce8cf": "토",
+    "5ae38266eef6ae92": "주말",
+    "c662b5f6f85c302f": "토",
+    "61b8a6f2d063277e": "",
+    "c874a5f793dca4bd": ""
   }
 }
