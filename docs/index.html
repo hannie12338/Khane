@@ -3260,9 +3260,6 @@ function jobSpecFitBadge(j){
   if (hasToeicCut && userToeic > 0 && userToeic < hp.official_toeic_cut && !altSpeakOk){
     return `<span class="emp-chip spec-no" title="저장된 내 스펙 기준">토익 ${hp.official_toeic_cut}+ 미달</span>`;
   }
-  if (!needsCondition(j) && (hasToeicCut || hasMinExp)){
-    return `<span class="emp-chip spec-ok" title="저장된 내 스펙이 공식 컷 충족">공식 컷 충족</span>`;
-  }
   return "";
 }
 // 아무것도 저장한 적 없는 기기에만 시작 안내를 보여준다
@@ -3961,26 +3958,65 @@ function savePrepChecks(obj, fromSync=false){
   }
 }
 
-function getStarredHospitalNames(){
+function isExpiredPlan(r, job){
+  if (!r || !apBlank(r)) return false;
+  if (job && dleft(job) < 0) return true;
+  if (r.due && /^\d{4}-\d{2}-\d{2}$/.test(r.due) && r.due < apToday()) return true;
+  return false;
+}
+
+// 지원 현황(loadApps) + 마감 전 별표 공고 기준으로 취준 가이드 대상 병원과 실시간 진행 상태를 계산한다
+function getPrepAppTargets(){
   const jobs = APP.docs?.jobs || [];
   const byId = new Map(jobs.map(j => [j.id, j]));
-  const names = new Set();
-  Object.entries(APP.bookmarks || {}).forEach(([id, bm]) => {
-    if (!isBookmarked(bm)) return;
-    const j = byId.get(id);
-    if (!j) return;
-    const m = findHospitalIntel(j.org);
-    names.add(m ? m.name : j.org);
+  const apps = loadApps();
+  // name -> { prog, isPlan, at, cls }
+  const statusMap = new Map();
+  const pickBetter = (name, entry) => {
+    const prev = statusMap.get(name);
+    if (!prev) { statusMap.set(name, entry); return; }
+    // 실제 지원 진행 중 상태가 '지원 예정'보다 우선, 같으면 최근 기록 우선
+    if (prev.isPlan && !entry.isPlan) { statusMap.set(name, entry); return; }
+    if (!prev.isPlan && entry.isPlan) return;
+    if ((entry.at || 0) >= (prev.at || 0)) statusMap.set(name, entry);
+  };
+
+  Object.entries(apps).forEach(([id, r]) => {
+    if (!r || r.del || !r.org) return;
+    const job = id.startsWith("j:") ? byId.get(id.slice(2)) : null;
+    if (isExpiredPlan(r, job)) return;
+    const prog = apProgress(r);
+    if (/탈락|미응시/.test(prog)) return;
+    const m = findHospitalIntel(r.org);
+    const name = m ? m.name : r.org;
+    const isPlan = apBlank(r);
+    const label = isPlan ? "★ 지원 예정" : prog.replace(" 결과 ", " ");
+    const cls = isPlan ? "s-plan" : /합격/.test(prog) ? "s-pass" : "s-applied";
+    pickBetter(name, { prog, label, isPlan, cls, at: apCreatedMs(r) });
   });
-  return [...names];
+
+  // 지원 현황에 아직 반영되지 않은 마감 전 별표 공고도 보완 포함
+  Object.entries(APP.bookmarks || {}).forEach(([id, bm]) => {
+    if (!bm || !bm.starred) return;
+    const j = byId.get(id);
+    if (!j || dleft(j) < 0) return;
+    const key = "j:" + id;
+    if (apps[key] && !apps[key].del) return; // 이미 위에서 처리됨(탈락/미응시 포함)
+    const m = findHospitalIntel(j.org);
+    const name = m ? m.name : j.org;
+    pickBetter(name, { prog: "지원 예정", label: "★ 지원 예정", isPlan: true, cls: "s-plan", at: 0 });
+  });
+
+  return statusMap;
 }
 
 function renderPrepTab(){
   if (APP.intel?.partial){ if ($("pPrep") && !$("pPrep").hidden) ensureIntel().then(() => { if (!APP.intel?.partial) renderPrepTab(); }); return; }
   const hmap = APP.intel?.hospitals || {};
-  const starredHosps = getStarredHospitalNames();
+  const appStatusMap = getPrepAppTargets();
+  const appHosps = [...appStatusMap.keys()].filter(n => hmap[n]);
   const pinnedHosps = loadPrepHosps().filter(n => hmap[n]);
-  const allTargets = [...new Set([...starredHosps, ...pinnedHosps])];
+  const allTargets = [...new Set([...appHosps, ...pinnedHosps])];
 
   const sel = $("prepAddHospSel");
   if (sel && sel.options.length <= 1){
@@ -4000,14 +4036,14 @@ function renderPrepTab(){
       .filter(g => g.hits.length >= 2);
     if (conflicts.length){
       cfBox.className = "prep-conflict has-warn";
-      cfBox.innerHTML = `<strong>중복지원 충돌 경고 (${conflicts.length}건)</strong> — 지원 예정·준비 병원 중 같은 의료원 중복지원 제한이 겹칩니다.
+      cfBox.innerHTML = `<strong>중복지원 충돌 경고 (${conflicts.length}건)</strong> — 지원 예정·진행 중인 병원 중 같은 의료원 중복지원 제한이 겹칩니다.
         <ul>${conflicts.map(c => `<li><b>${esc(c.group)}</b>: ${c.hits.map(esc).join(" + ")} → ${esc(c.rule)}</li>`).join("")}</ul>`;
     } else if (allTargets.length){
       cfBox.className = "prep-conflict";
-      cfBox.innerHTML = `<strong>중복지원 충돌 없음</strong> · 현재 지원 예정·준비 병원 <b>${allTargets.length}곳</b>을 의료원별 중복지원 규정 12개 기준으로 점검했습니다.`;
+      cfBox.innerHTML = `<strong>중복지원 충돌 없음</strong> · 현재 지원 예정·진행 중인 병원 <b>${allTargets.length}곳</b>을 의료원별 중복지원 규정 12개 기준으로 점검했습니다.`;
     } else {
       cfBox.className = "prep-conflict";
-      cfBox.innerHTML = `<strong>중복지원 충돌 검사기 대기 중</strong> · 채용 공고에 별표(★)를 누르거나 아래에서 목표 병원을 추가하면 같은 의료원 중복지원 제한을 자동 점검합니다.`;
+      cfBox.innerHTML = `<strong>중복지원 충돌 검사기 대기 중</strong> · 채용 공고에 별표(★)를 누르거나 지원 현황에 병원을 추가하면 같은 의료원 중복지원 제한을 자동 점검합니다.`;
     }
   }
 
@@ -4017,8 +4053,7 @@ function renderPrepTab(){
     const displayList = allTargets.length ? allTargets : ["서울아산병원", "삼성서울병원", "세브란스병원"].filter(n => hmap[n]);
     const isSample = allTargets.length === 0;
     const pinnedSet = new Set(pinnedHosps);
-    const starSet = new Set(starredHosps);
-    grid.innerHTML = (isSample ? `<div style="grid-column:1/-1;font-size:12px;color:var(--faint)">별표(★)하거나 추가한 병원이 없어 대표 병원 3곳 예시를 표시합니다. 상단에서 목표 병원을 추가하거나 공고에 ★을 눌러보세요.</div>` : "") +
+    grid.innerHTML = (isSample ? `<div style="grid-column:1/-1;font-size:12px;color:var(--faint)">별표(★)하거나 지원 현황에 등록한 병원이 없어 대표 병원 3곳 예시를 표시합니다. 공고에 ★을 누르거나 지원 현황에 추가해 보세요.</div>` : "") +
       displayList.map(name => {
         const h = hmap[name] || {};
         const tm = tierMeta(h.tier || "상급종합");
@@ -4027,14 +4062,15 @@ function renderPrepTab(){
         const cvVals = (h.core_values?.values || []).slice(0, 5).join(" · ");
         const blTxt = h.blind ? `${BLIND_LABEL[h.blind.type] || "블라인드"} — ${h.blind.note || ""}` : "일반 채용 (학교·학점 기재)";
         const am = h.apply_meta || {};
-        const canRm = pinnedSet.has(name) && !starSet.has(name);
+        const stInfo = appStatusMap.get(name);
+        const canRm = pinnedSet.has(name) && !stInfo;
         return `<div class="prep-card">
           <div class="prep-card-top">
             <div>
               <h3>${esc(name)}</h3>
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px">
                 <span class="tier-micro ${tm.cls}">${esc(h.tier || "")}</span>
-                ${starSet.has(name) ? `<span class="stage-pill s-plan">★ 지원 예정</span>` : ""}
+                ${stInfo ? `<span class="stage-pill ${stInfo.cls}">${esc(stInfo.label)}</span>` : ""}
                 ${h.beds ? `<span style="font-size:11px;color:var(--faint)">${h.beds}병상</span>` : ""}
               </div>
             </div>
@@ -4106,6 +4142,7 @@ async function saveBookmark(id, patch, fromSync=false){
     updateSummaryCards();
     drawDeptChips();
     renderJobs();
+    if (typeof renderPrepTab === "function") renderPrepTab();
   } catch (e) { toast("별표 저장에 실패했습니다.", "err"); }
 }
 
@@ -8058,6 +8095,7 @@ function apPut(id, rec){
   const at = isNew ? (Number(rec.at || 0) || now) : (Number(prev.at || rec.at || prev.ts || 0) || now);
   all[id] = { ...rec, at, ts: now };
   storeApps(all); scheduleSyncPush(); renderApps();
+  if (typeof renderPrepTab === "function") renderPrepTab();
   if (String(id).startsWith("j:") && APP.docs?.jobs?.length) try { renderJobs(); } catch (e) {}
 }
 function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
@@ -8151,7 +8189,12 @@ function apProgress(r){
 }
 function renderApps(){
   if (!$("apList")) return;
-  const all = Object.entries(loadApps()).filter(([, r]) => r && !r.del);
+  const all = Object.entries(loadApps()).filter(([id, r]) => {
+    if (!r || r.del) return false;
+    const job = id.startsWith("j:") ? apJob(id.slice(2)) : null;
+    if (isExpiredPlan(r, job)) return false;
+    return true;
+  });
   $("bApps").textContent = all.length;
   const now = apTermOf();
   const terms = [...new Set([now, ...all.map(([, r]) => r.term).filter(Boolean)])].sort().reverse();
@@ -8296,25 +8339,55 @@ function apOnStar(jobId, on){
   else if (!on && cur && !cur.del && apBlank(cur)) apPut(key, { ...cur, del: true, delAt: Date.now() });
 }
 // 이미 별표한 공고를 채워 넣고, 공고 마감일이 바뀌면 따라간다.
+// 별표만 해둔(지원 예정) 공고가 마감되면 자동으로 정리한다 (실제 지원한 기록은 마감 후에도 유지).
 // 자동으로 만든 기록은 ts를 1로 둬서 다른 기기에서 직접 고친 내용이 항상 이긴다
 function apFromStars(){
   const all = loadApps(); let changed = false;
   const live = Object.values(all).filter(r => r && !r.del);
+  const expiredBmIds = [];
   Object.entries(APP.bookmarks || {}).forEach(([id, b]) => {
-    const j = apJob(id), key = "j:" + id;
-    if (!b || !b.starred || !j || all[key] || dleft(j) < 0) return;
+    const j = apJob(id), key = "j:" + id, cur = all[key];
+    if (!b || !b.starred) return;
+    // 공고가 마감됐고 실제 지원 기록이 없다면 별표(지원 예정)를 자동 해제한다
+    if (j && dleft(j) < 0){
+      const applied = cur && !cur.del && !apBlank(cur);
+      if (!applied && !b.memo && (!b.stage || b.stage === "지원예정")){
+        expiredBmIds.push(id);
+      }
+      if (cur && !cur.del && apBlank(cur)){
+        all[key] = { ...cur, del: true, delAt: Date.now(), ts: Date.now() };
+        changed = true;
+      }
+      return;
+    }
+    if (!j || all[key]) return;
     if (live.some(r => r.org === j.org && apDue(j) && r.due === apDue(j))) return;
     all[key] = { ...apNewRec(j), at: Date.parse(String(b.updated || "").replace(" ", "T")) || Date.now(), ts: 1 }; changed = true;
   });
   Object.entries(all).forEach(([id, r]) => {
-    if (!id.startsWith("j:") || r.del) return;
-    const j = apJob(id.slice(2)), due = apDue(j);
+    if (r.del) return;
+    const j = id.startsWith("j:") ? apJob(id.slice(2)) : null;
+    // 별표(지원 예정)만 해두고 공고가 마감된 기록은 자동 정리
+    if (isExpiredPlan(r, j)){
+      all[id] = { ...r, del: true, delAt: Date.now(), ts: Date.now() };
+      if (id.startsWith("j:")){
+        const bm = getBookmark(id.slice(2));
+        if (bm.starred && !bm.memo && (!bm.stage || bm.stage === "지원예정")) expiredBmIds.push(id.slice(2));
+      }
+      changed = true;
+      return;
+    }
+    if (!id.startsWith("j:")) return;
+    const due = apDue(j);
     if (due && r.due !== due){ r.due = due; changed = true; }
     if (!r.at){ r.at = Date.parse(String(APP.bookmarks?.[id.slice(2)]?.updated || "").replace(" ", "T")) || Date.now(); changed = true; }
     // 예전에 공고 제목이 그대로 들어간 기록은 양식 값으로 고친다
     if (j && r.role === j.field){ r.role = apRoleOf(j); r.type = apTypeOf(j) || r.type; changed = true; }
   });
-  if (changed){ storeApps(all); scheduleSyncPush(); renderApps(); }
+  if (changed){ storeApps(all); scheduleSyncPush(); renderApps(); if (typeof renderPrepTab === "function") renderPrepTab(); }
+  if (expiredBmIds.length){
+    [...new Set(expiredBmIds)].forEach(id => saveBookmark(id, { starred: false, stage: "" }));
+  }
 }
 function apFromJob(jobId, stage){
   if (!["지원완료","서류합격","면접"].includes(stage)) return;
@@ -8331,7 +8404,7 @@ function apMerge(remote){
   const all = loadApps(); let changed = false, newer = false;
   Object.entries(remote || {}).forEach(([id, r]) => { if (r && Number(r.ts || 0) > Number(all[id]?.ts || 0)){ all[id] = r; changed = true; } });
   Object.entries(all).forEach(([id, r]) => { if (Number(r.ts || 0) > Number(remote?.[id]?.ts || 0)) newer = true; });
-  if (changed){ storeApps(all); renderApps(); if (APP.docs?.jobs?.length) try { renderJobs(); } catch (e) {} }
+  if (changed){ storeApps(all); renderApps(); if (typeof renderPrepTab === "function") renderPrepTab(); if (APP.docs?.jobs?.length) try { renderJobs(); } catch (e) {} }
   return newer;
 }
 $("tApps").addEventListener("click", () => {
@@ -8427,11 +8500,11 @@ function xlsxSet(xml, ref, value){
 }
 async function apXlsxExport(){
   // 엑셀 내보내기: 기존 순서를 유지하고 새로 추가한 병원이 맨 밑에 오도록 추가 시각(at) 오름차순으로 정렬한다
-  const rows = Object.values(loadApps())
-    .map((r, idx) => [r, idx])
-    .filter(([r]) => r && !r.del && (!AP_TERM || r.term === AP_TERM))
-    .sort((a, b) => (apCreatedMs(a[0]) - apCreatedMs(b[0])) || (a[1] - b[1]))
-    .map(([r]) => r);
+  const rows = Object.entries(loadApps())
+    .map(([id, r], idx) => [id, r, idx])
+    .filter(([id, r]) => r && !r.del && !isExpiredPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null) && (!AP_TERM || r.term === AP_TERM))
+    .sort((a, b) => (apCreatedMs(a[1]) - apCreatedMs(b[1])) || (a[2] - b[2]))
+    .map(([, r]) => r);
   if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }
   const res = await fetch("./apps_template.xlsx", { cache: "no-store" }); if (!res.ok) throw new Error("template");
   const files = zipRead(await res.arrayBuffer());
