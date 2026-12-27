@@ -7176,7 +7176,9 @@ function encodeSyncCode(token, gistId){
   return "RADSYNC1:" + btoa(JSON.stringify({ t: token, g: gistId }));
 }
 function decodeSyncCode(raw){
-  const cleaned = String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "");
+  let cleaned = String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "");
+  // QR 연결 링크를 통째로 붙여넣어도 되게 (%3A 같은 글자를 풀어 준다)
+  if (/%[0-9A-F]{2}/i.test(cleaned)){ try { cleaned = decodeURIComponent(cleaned); } catch (e) {} }
   const m = cleaned.match(/radsync1:([A-Za-z0-9+/=_-]+)/i);
   if (!m) return null;
   let b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
