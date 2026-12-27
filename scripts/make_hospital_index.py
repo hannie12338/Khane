@@ -11,6 +11,7 @@ DST = ROOT / "docs" / "hospital_index.json"
 def main():
     intel = json.loads(SRC.read_text(encoding="utf-8"))
     out = {}
+    MOD_KEYS = ("MRI", "CT", "Angio", "RT", "NM", "US", "Mammo")
     for name, h in (intel.get("hospitals") or {}).items():
         row = {k: h[k] for k in ("tier", "region") if h.get(k)}
         b = h.get("blind")
@@ -18,6 +19,10 @@ def main():
             row["blind"] = {"type": b["type"]}
         if h.get("blind_type"):
             row["blind_type"] = h["blind_type"]
+        ec = h.get("equipment_counts") or {}
+        mods = [k for k in MOD_KEYS if (ec.get(k) or 0) > 0]
+        if mods:
+            row["mods"] = mods
         url = (h.get("photo") or {}).get("url") or ""
         if url.startswith("photos/"):
             row["photo"] = {"url": url}

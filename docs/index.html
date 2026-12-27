@@ -501,6 +501,8 @@
   .emp-chip.full{background:var(--ink);border-color:var(--ink);color:var(--card)}
   .emp-chip.mid{border-color:var(--line-strong);background:var(--surface-2);color:var(--ink)}
   .emp-chip.grad{background:var(--ok);border-color:var(--ok);color:var(--card)}
+  .emp-chip.spec-ok{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
+  .emp-chip.spec-no{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn)}
   .emp-chip.low{border:1px dashed var(--line-strong);color:var(--faint);font-weight:600}
   .job-req{margin-top:4px;font-size:12px;color:var(--warn);font-weight:650}
   .job-note{font-size:12px;color:var(--faint);margin-top:4px;line-height:1.45}
@@ -1711,6 +1713,16 @@
           <option value="grade">블라인드 · 성적·학점 반영</option>
           <option value="nograde">블라인드 · 학점 안 봄</option>
         </select>
+        <select id="fMod" aria-label="보유 장비 필터">
+          <option value="">보유 장비 전체</option>
+          <option value="MRI">MRI 보유</option>
+          <option value="CT">CT 보유</option>
+          <option value="Angio">혈관조영(Angio) 보유</option>
+          <option value="RT">방사선치료(LINAC) 보유</option>
+          <option value="NM">핵의학·PET 보유</option>
+          <option value="US">초음파 보유</option>
+          <option value="Mammo">유방촬영 보유</option>
+        </select>
         <select id="sort">
           <option value="deadline" selected>마감 임박순 (기본)</option>
           <option value="tier">병원 등급순</option>
@@ -2005,6 +2017,16 @@
           <option value="any">블라인드 채용만</option>
           <option value="grade">블라인드 · 성적·학점 반영</option>
           <option value="nograde">블라인드 · 학점 안 봄</option>
+        </select>
+        <select id="ifMod" aria-label="보유 장비 필터">
+          <option value="">보유 장비 전체</option>
+          <option value="MRI">MRI 보유</option>
+          <option value="CT">CT 보유</option>
+          <option value="Angio">혈관조영(Angio) 보유</option>
+          <option value="RT">방사선치료(LINAC) 보유</option>
+          <option value="NM">핵의학·PET 보유</option>
+          <option value="US">초음파 보유</option>
+          <option value="Mammo">유방촬영 보유</option>
         </select>
         <select id="ifCat">
           <option value="">전체 항목</option>
@@ -3165,6 +3187,38 @@ function blindMatch(h, mode){
   if (mode === "grade") return t === "grade" || t === "gpa";
   return mode === "any" || t === mode;
 }
+function modMatch(h, mod){
+  if (!mod) return true;
+  if (!h) return false;
+  if (Array.isArray(h.mods)) return h.mods.includes(mod);
+  return Number((h.equipment_counts || {})[mod] || 0) > 0;
+}
+function jobSpecFitBadge(j){
+  if (!SIM_PARAMS || !j || j.tier === "의원·로컬" || j.left < 0) return "";
+  const im = findHospitalIntel(j.org);
+  const hp = (SIM_PARAMS.hospitals || {})[im ? im.name : j.org] || (SIM_PARAMS.hospitals || {})[j.org];
+  if (!hp) return "";
+  const prof = loadSimProfile();
+  const hasMinExp = (hp.official_min_exp || 0) > 0 || (hp.official_min_exp_dept && Object.keys(hp.official_min_exp_dept).length > 0);
+  const hasToeicCut = (hp.official_toeic_cut || 0) > 0;
+  if (!hasMinExp && !hasToeicCut) return "";
+  const deptKey = j.dept === "방사선종양학과" ? "방종" : j.dept === "핵의학과" ? "핵의학" : "영상";
+  const reqExp = (hp.official_min_exp_dept && hp.official_min_exp_dept[deptKey]) || hp.official_min_exp || 0;
+  const userExp = prof.exp_tier === "무경력" ? 0 : Number(prof.exp_months || 0);
+  if (reqExp > 0 && userExp < reqExp){
+    return `<span class="emp-chip spec-no" title="저장된 내 스펙 기준">경력 ${reqExp}개월+ 미달</span>`;
+  }
+  const nc = normalizeAltCerts(prof);
+  const altSpeakOk = hp.toeic_alt_speak && !hp.toeic_no_speak_alt && SPEAK_RANK[nc.speak] >= SPEAK_RANK[hp.toeic_alt_speak];
+  const userToeic = Number(prof.toeic || 0);
+  if (hasToeicCut && userToeic > 0 && userToeic < hp.official_toeic_cut && !altSpeakOk){
+    return `<span class="emp-chip spec-no" title="저장된 내 스펙 기준">토익 ${hp.official_toeic_cut}+ 미달</span>`;
+  }
+  if (!needsCondition(j) && (hasToeicCut || hasMinExp)){
+    return `<span class="emp-chip spec-ok" title="저장된 내 스펙이 공식 컷 충족">공식 컷 충족</span>`;
+  }
+  return "";
+}
 function renderIntelSheet(){
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
@@ -3290,7 +3344,7 @@ function renderIntelSheet(){
     // (저장된 설정은 그대로 두고 이번 화면에서만 푼다)
     if (JOB_TIERS.size) (APP.docs.jobs || []).forEach(j => { if (dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)) JOB_TIERS.add(j.tier); });
     syncJobTierPills(); $("hideCond").checked = false;
-    $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; $("onlyGrad").checked = false;
+    $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; if ($("fMod")) $("fMod").value = ""; $("onlyGrad").checked = false;
     $("q").value = hospMeta?.name || found.name;
     drawDeptChips();
     renderJobs();
@@ -3688,6 +3742,7 @@ function renderIntelTab(){
     list = list.filter(h => {
       if (tier && h.tier !== tier) return false;
       if (!blindMatch(h, $("ifBlind")?.value)) return false;
+      if (!modMatch(h, $("ifMod")?.value)) return false;
       if (cat && !(h[cat] && h[cat].length)) return false;
       if (q){
         const eqTxt = h.key_equipment ? Object.values(h.key_equipment).flat().join(" ") : "";
@@ -4501,6 +4556,7 @@ function renderJobs(){
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
     if (!alba && typ && typeGroup(j) !== typ) return false;
     if ($("fBlind").value && !blindMatch(findHospitalIntel(j.org)?.data, $("fBlind").value)) return false;
+    if ($("fMod")?.value && !modMatch(findHospitalIntel(j.org)?.data, $("fMod").value)) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
     if ($("onlyGrad").checked && !gradOk(j)) return false;
     if (q){
@@ -4657,7 +4713,7 @@ function renderJobs(){
         </td>
         <td class="col-title">
           <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}</div>
-          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
+          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
@@ -4707,7 +4763,7 @@ function renderJobs(){
   if (!STAR_ONLY && !ongoingList.length && !mainList.length && APP.docs.jobs?.length){
     $("emptyJobs").insertAdjacentHTML("beforeend", ` <button type="button" class="btn sm" id="btnClearFilters" style="margin-left:6px">필터 모두 풀기</button>`);
     $("btnClearFilters").addEventListener("click", () => {
-      ["q","fRegion","fType","fBlind","fDept"].forEach(id => { if ($(id)) $(id).value = ""; });
+      ["q","fRegion","fType","fBlind","fMod","fDept"].forEach(id => { if ($(id)) $(id).value = ""; });
       $("hideCond").checked = false; $("onlyGrad").checked = false;
       try { localStorage.setItem("radHideCond", "0"); } catch (e) {}
       DEPT = ""; JOB_TIERS.clear(); saveJobTiers(); syncJobTierPills();
@@ -4726,71 +4782,91 @@ function renderJobs(){
   }
 
   applyJobView();
+  window._JOB_BY_ID = jobById;
+}
 
-  function bindJobRowActions(container){
-    if (!container) return;
-    container.querySelectorAll("[data-star-id]").forEach(btn => btn.addEventListener("click", async () => {
-      const id = btn.dataset.starId;
-      const cur = getBookmark(id);
-      const nextStar = !cur.starred;
-      const nextStage = nextStar ? (stageOf({ stage: cur.stage }) || "지원예정") : (stageOf({ stage: cur.stage }) === "지원완료" ? "지원완료" : "");
-      await saveBookmark(id, { starred: nextStar, stage: nextStage });
-      apOnStar(id, nextStar);
-      toast(nextStar ? "지원 예정에 담았어요. 지원 현황에도 생겨요." : nextStage === "지원완료" ? "별표를 뺐어요. 지원한 공고라 목록과 지원 현황에는 남겨 둬요." : "별표를 뺐어요. 지원 현황에서도 뺐어요.");
-    }));
-    container.querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
-      const id = btn.dataset.bmOpen;
-      OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
-      renderJobs();
-    }));
-    container.querySelectorAll("[data-bm-dismiss]").forEach(btn => btn.addEventListener("click", async () => {
-      const id = btn.dataset.bmDismiss;
-      try {
-        const res = await api("/api/jobs/dismiss", { id });
-        if (res.ok){
-          OPEN_DRAWER_ID = null;
-          toast("마감된 공고로 숨겼습니다 (재수집 차단).", "ok");
-          await refresh(false);
-        }
-      } catch (e) { toast("마감 처리에 실패했습니다.", "err"); }
-    }));
-    container.querySelectorAll("[data-bm-close]").forEach(btn => btn.addEventListener("click", () => {
-      OPEN_DRAWER_ID = null; renderJobs();
-    }));
-    container.querySelectorAll("[data-bm-save]").forEach(btn => btn.addEventListener("click", async () => {
-      const id = btn.dataset.bmSave;
-      const stage = $("bmStage_" + id)?.value || "";
-      const memo = $("bmMemo_" + id)?.value || "";
-      const cur = getBookmark(id);
-      OPEN_DRAWER_ID = null;
-      const rec = loadApps()["j:" + id];
-      const hasResult = rec && !rec.del && (rec.s || []).some((v, i) => v && !(i === 0 && v === "대기"));
-      if (stage !== "지원완료" && hasResult){
-        // 전형 결과가 적힌 기록은 여기서 되돌리지 않는다
-        await saveBookmark(id, { starred: true, stage: "지원완료", memo });
-        toast("지원 현황에 전형 결과가 있어서 '지원함'으로 뒀어요. 결과는 지원 현황에서 고쳐 주세요.", "ok");
+// Event delegation on #rows & #ongoingRows (avoids O(N) listener rebinding on every render)
+let _JOB_DELEGATED = false;
+function setupJobTableDelegation(){
+  if (_JOB_DELEGATED) return;
+  _JOB_DELEGATED = true;
+  async function saveJobBookmarkRow(id){
+    const stage = $("bmStage_" + id)?.value || "";
+    const memo = $("bmMemo_" + id)?.value || "";
+    OPEN_DRAWER_ID = null;
+    const rec = loadApps()["j:" + id];
+    const hasResult = rec && !rec.del && (rec.s || []).some((v, i) => v && !(i === 0 && v === "대기"));
+    if (stage !== "지원완료" && hasResult){
+      await saveBookmark(id, { starred: true, stage: "지원완료", memo });
+      toast("지원 현황에 전형 결과가 있어서 '지원함'으로 뒀어요. 결과는 지원 현황에서 고쳐 주세요.", "ok");
+      return;
+    }
+    await saveBookmark(id, { starred: !!stage, stage, memo });
+    if (stage === "지원완료") apFromJob(id, stage);
+    else {
+      if (rec && !rec.del && rec.applied) apPut("j:" + id, { ...rec, applied: "", s: ["","","",""], term: apTermOf(rec.due) });
+      apOnStar(id, stage === "지원예정");
+    }
+    toast(stage === "지원완료" ? "지원함으로 저장했어요. 지원 현황에도 반영했어요." : stage === "지원예정" ? "지원 예정으로 저장했어요." : "상태를 비우고 별표를 뺐어요. 지원 현황에서도 뺐어요.", "ok");
+  }
+  ["rows", "ongoingRows"].forEach(cid => {
+    const el = $(cid);
+    if (!el) return;
+    el.addEventListener("click", async e => {
+      const starBtn = e.target.closest("[data-star-id]");
+      if (starBtn){
+        const id = starBtn.dataset.starId;
+        const cur = getBookmark(id);
+        const nextStar = !cur.starred;
+        const nextStage = nextStar ? (stageOf({ stage: cur.stage }) || "지원예정") : (stageOf({ stage: cur.stage }) === "지원완료" ? "지원완료" : "");
+        await saveBookmark(id, { starred: nextStar, stage: nextStage });
+        apOnStar(id, nextStar);
+        toast(nextStar ? "지원 예정에 담았어요. 지원 현황에도 생겨요." : nextStage === "지원완료" ? "별표를 뺐어요. 지원한 공고라 목록과 지원 현황에는 남겨 둬요." : "별표를 뺐어요. 지원 현황에서도 뺐어요.");
         return;
       }
-      await saveBookmark(id, { starred: !!stage, stage, memo });
-      if (stage === "지원완료") apFromJob(id, stage);
-      else {
-        // '지원함'을 되돌리면 지원 현황의 지원일도 비워서 다시 지원 예정으로 만든다
-        if (rec && !rec.del && rec.applied) apPut("j:" + id, { ...rec, applied: "", s: ["","","",""], term: apTermOf(rec.due) });
-        apOnStar(id, stage === "지원예정");
+      const openBtn = e.target.closest("[data-bm-open]");
+      if (openBtn){
+        const id = openBtn.dataset.bmOpen;
+        OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
+        renderJobs();
+        return;
       }
-      toast(stage === "지원완료" ? "지원함으로 저장했어요. 지원 현황에도 반영했어요." : stage === "지원예정" ? "지원 예정으로 저장했어요." : "상태를 비우고 별표를 뺐어요. 지원 현황에서도 뺐어요.", "ok");
-    }));
-    container.querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
-      const job = jobById[btn.dataset.calId];
-      if (job) addJobToCalendar(job);
-    }));
-    container.querySelectorAll("[data-intel-hosp]").forEach(btn => btn.addEventListener("click", () => {
-      openIntelSheet(btn.dataset.intelHosp);
-    }));
-  }
-  bindJobRowActions($("rows"));
-  bindJobRowActions($("ongoingRows"));
+      const dismissBtn = e.target.closest("[data-bm-dismiss]");
+      if (dismissBtn){
+        const id = dismissBtn.dataset.bmDismiss;
+        try {
+          const res = await api("/api/jobs/dismiss", { id });
+          if (res.ok){
+            OPEN_DRAWER_ID = null;
+            toast("마감된 공고로 숨겼습니다 (재수집 차단).", "ok");
+            await refresh(false);
+          }
+        } catch (err) { toast("마감 처리에 실패했습니다.", "err"); }
+        return;
+      }
+      if (e.target.closest("[data-bm-close]")){
+        OPEN_DRAWER_ID = null; renderJobs(); return;
+      }
+      const saveBtn = e.target.closest("[data-bm-save]");
+      if (saveBtn){ await saveJobBookmarkRow(saveBtn.dataset.bmSave); return; }
+      const calBtn = e.target.closest("[data-cal-id]");
+      if (calBtn){
+        const job = (window._JOB_BY_ID || {})[calBtn.dataset.calId];
+        if (job) addJobToCalendar(job);
+        return;
+      }
+      const intelBtn = e.target.closest("[data-intel-hosp]");
+      if (intelBtn){ openIntelSheet(intelBtn.dataset.intelHosp); }
+    });
+    el.addEventListener("keydown", async e => {
+      if (e.key === "Enter" && e.target && e.target.id && e.target.id.startsWith("bmMemo_")){
+        e.preventDefault();
+        await saveJobBookmarkRow(e.target.id.slice("bmMemo_".length));
+      }
+    });
+  });
 }
+setupJobTableDelegation();
 
 function renderHospitals(){
   const q = $("hq").value.trim().toLowerCase();
@@ -5977,14 +6053,14 @@ document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListene
   document.querySelectorAll("#intelModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.imode === INTEL_MODE)));
   renderIntelTab();
 }));
-["ifTier","ifCat","ifBlind"].forEach(id => $(id).addEventListener("input", () => renderIntelTab()));
+["ifTier","ifCat","ifBlind","ifMod"].forEach(id => { if ($(id)) $(id).addEventListener("input", () => renderIntelTab()); });
 $("iq").addEventListener("input", debounced(() => renderIntelTab()));
 $("btnQuickGuide").addEventListener("click", () => setTab("guide"));
 function toggleStarOnly(){
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
   if (STAR_ONLY){
-    DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; $("onlyGrad").checked = false;
+    DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; if ($("fMod")) $("fMod").value = ""; $("onlyGrad").checked = false;
     if ($("sort").value === "salary") $("sort").value = "deadline";
   }
   drawDeptChips(); renderJobs();
@@ -5998,6 +6074,7 @@ function updateMobFilterCount(){
   if ($("fType")?.value) cnt++;
   if (($("sort")?.value || "deadline") !== "deadline") cnt++;
   if ($("fBlind")?.value) cnt++;
+  if ($("fMod")?.value) cnt++;
   badge.textContent = cnt;
   badge.hidden = cnt === 0;
 }
@@ -6025,7 +6102,7 @@ $("btnStaticTheme").addEventListener("click", () => {
 
 try { $("hideCond").checked = localStorage.getItem("radHideCond") === "1"; } catch(e){}
 $("hideCond").addEventListener("change", () => { try { localStorage.setItem("radHideCond", $("hideCond").checked ? "1" : "0"); } catch(e){} });
-["fRegion","fType","fBlind","sort","hideCond","onlyGrad","onlyWk"].forEach(id => $(id).addEventListener("input", () => renderJobs()));
+["fRegion","fType","fBlind","fMod","sort","hideCond","onlyGrad","onlyWk"].forEach(id => { if ($(id)) $(id).addEventListener("input", () => renderJobs()); });
 $("q").addEventListener("input", debounced(() => renderJobs()));
 $("fDept").addEventListener("input", () => {
   STAR_ONLY = false;
@@ -8067,7 +8144,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   });
   fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json", { cache: "no-cache" })
     .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d) { SIM_PARAMS = d; $("bSim").textContent = simEligibleEntries().length; } })
+    .then(d => { if (d) { SIM_PARAMS = d; $("bSim").textContent = simEligibleEntries().length; if (APP.docs?.jobs) renderJobs(); } })
     .catch(() => {});
 })();
 </script>
