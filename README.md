@@ -76,3 +76,11 @@ bash scripts/build_app.sh
 - 15분 자동 수집·알림은 `data/collector.flag` 파일이 있는 맥(맥미니)에서만 돈다. 맥북에는 만들지 않는다.
 - 맥북 처음 받기: `git clone --depth 1 https://github.com/hannie12338/Khane.git ~/Developer/rad-job-tracker`
 - 고치기 전에 `git pull`, 끝나면 `git push`. 한 번에 한 맥에서만 고친다.
+
+## 화면 코드 위치
+
+- `docs/index.html` : 화면과 대부분의 기능
+- `docs/js/sync.js` : 맥·폰 동기화
+- `docs/js/apps.js` : 지원 현황 (화면 연결은 `initApps()`)
+
+동기화·지원 현황을 고칠 때는 `index.html`에 다시 만들지 말고 위 파일을 고친다.

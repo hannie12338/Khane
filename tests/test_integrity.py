@@ -86,7 +86,7 @@ def test_frontend_assets_and_app_server_routes() -> None:
 def test_public_privacy_clean() -> None:
     leak_re = re.compile(r"\[P\d{3}\]|\[전언\]|evidence_quote|private_full_info")
     leaks = []
-    for p in list(DOCS.glob("*.json")) + [DOCS / "index.html"]:
+    for p in list(DOCS.glob("*.json")) + [DOCS / "index.html"] + list((DOCS / "js").glob("*.js")):
         txt = p.read_text(encoding="utf-8", errors="ignore")
         if leak_re.search(txt):
             leaks.append(p.name)

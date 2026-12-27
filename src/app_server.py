@@ -408,6 +408,8 @@ class AppHandler(BaseHTTPRequestHandler):
             "/logos.json": "application/json; charset=utf-8",
             "/manifest.json": "application/manifest+json; charset=utf-8",
             "/sw.js": "application/javascript; charset=utf-8",
+            "/js/sync.js": "application/javascript; charset=utf-8",
+            "/js/apps.js": "application/javascript; charset=utf-8",
             "/geo.json": "application/json; charset=utf-8",
             "/kr_provinces.json": "application/json; charset=utf-8",
             "/kr_sigungu.json": "application/json; charset=utf-8",
