@@ -18194,23 +18194,6 @@
       "ri_hint": "RI 필요/우대"
     },
     {
-      "id": "505e289fb3f53488",
-      "org": "(주)하이스틸",
-      "title": "(주)하이스틸 품질검사원 및 비파괴 검사원(RT, UT) 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55701511",
-      "deadline": "2026-12-30",
-      "days_left": 2,
-      "region": [
-        "충남",
-        "충남 당진시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
       "id": "a13be11f2e583ab1",
       "org": "(주)키스템프그룹",
       "title": "[정규직/성과급] 유명기업 방사선 장비 어플리케이터 채용",
@@ -18602,6 +18585,40 @@
       "ri_hint": ""
     },
     {
+      "id": "0a03ad36525cbc2c",
+      "org": "(주)제이엔디이",
+      "title": "(주)제이엔디이 비파괴검사원 채용 공고",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55936750",
+      "deadline": "2027-01-27",
+      "days_left": 30,
+      "region": [
+        "경기",
+        "경기 평택시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
+      "id": "505e289fb3f53488",
+      "org": "(주)하이스틸",
+      "title": "(주)하이스틸 품질검사원 및 비파괴 검사원(RT, UT) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55701511",
+      "deadline": "2027-01-29",
+      "days_left": 32,
+      "region": [
+        "충남",
+        "충남 당진시"
+      ],
+      "category": "검사·비파괴·안전",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
       "id": "b93326dd81b4e86f",
       "org": "케이엔디이(주)",
       "title": "케이엔디이(주) 비파괴 검사자 채용 공고(함안) 법수 모집합니다",
@@ -18653,5 +18670,5 @@
       "ri_hint": ""
     }
   ],
-  "alt_synced_ts": 1798399771
+  "alt_synced_ts": 1798415739
 }
