@@ -7204,6 +7204,54 @@ function syncFailed(what, e){
   saveSyncConfig(cfg); renderApps();
   if (what === "올리기" && !cfg.err.auth){ clearTimeout(SYNC_PUSH_TIMER); SYNC_PUSH_TIMER = setTimeout(() => { syncPushNow(true); }, 60000); }
 }
+// 토큰을 바꾸면 새 토큰을 옛 토큰으로 잠가 저장소에 남겨 둔다.
+// 옛 토큰을 가진 다른 기기는 다음 동기화 때 이걸 열어 새 토큰으로 스스로 바꾼다 (다시 붙여넣을 필요 없음)
+const SYNC_KEY_FILE = "rad-sync-key.json";
+const b64e = u8 => btoa(String.fromCharCode(...u8));
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function tokDigest(prefix, tok){ return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(prefix + tok))); }
+async function tokTag(tok){ return Array.from((await tokDigest("radsync-tag:", tok)).slice(0, 12), b => b.toString(16).padStart(2, "0")).join(""); }
+async function tokKey(tok){ return crypto.subtle.importKey("raw", await tokDigest("radsync-key:", tok), "AES-GCM", false, ["encrypt", "decrypt"]); }
+async function sealToken(oldTok, newTok){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await tokKey(oldTok), new TextEncoder().encode(newTok)));
+  return { from: await tokTag(oldTok), iv: b64e(iv), ct: b64e(ct), at: Date.now() };
+}
+async function openToken(entry, tok){
+  try { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(entry.iv) }, await tokKey(tok), b64d(entry.ct))); }
+  catch (e) { return ""; }
+}
+// 저장소 읽기. 토큰이 거절되면 토큰 없이 읽고(비밀 Gist는 주소만 알면 읽힘) 다른 기기가 남긴 새 토큰을 찾아본다
+async function gistFetch(cfg){
+  const url = `https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`;
+  const res = await fetch(url, { cache: "no-store", headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json" } });
+  if (res.ok) return { g: await res.json(), token: cfg.token };
+  if (res.status !== 401 && res.status !== 403) throw new Error(`HTTP ${res.status}`);
+  const anon = await fetch(url, { cache: "no-store", headers: { "Accept": "application/vnd.github+json" } });
+  if (!anon.ok) throw new Error(`HTTP ${res.status}`);
+  const g = await anon.json();
+  try {
+    const list = JSON.parse(g?.files?.[SYNC_KEY_FILE]?.content || "[]");
+    let tok = cfg.token;
+    for (let i = 0; i < 6; i++){
+      const tag = await tokTag(tok), e = Array.isArray(list) && list.find(x => x && x.from === tag);
+      const nt = e ? await openToken(e, tok) : "";
+      if (!nt || nt === tok) break;
+      tok = nt;
+    }
+    if (tok !== cfg.token){
+      const r2 = await fetch(url, { cache: "no-store", headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github+json" } });
+      if (r2.ok) return { g: await r2.json(), token: tok, handed: true };
+    }
+  } catch (e) { console.warn("새 토큰 찾기 실패", e); }
+  return { g, token: cfg.token, authBad: true };
+}
+// 다른 기기가 바꾼 토큰을 받아 이 기기에 저장한다
+function adoptHandedToken(token){
+  const cur = loadSyncConfig(); if (!cur || cur.token === token) return;
+  const next = { ...cur, token }; delete next.err; saveSyncConfig(next);
+  toast("다른 기기에서 바꾼 토큰으로 자동으로 다시 연결했어요.", "ok");
+}
 async function readGistFileContent(file, token){
   if (!file) return "";
   if (file.truncated && file.raw_url){
@@ -7253,11 +7301,10 @@ async function syncPushNow(silent=true){
   try {
     // 다른 기기가 먼저 올린 지원 기록을 덮어쓰지 않게, 올리기 직전에 서버 것과 합친다
     {
-      const cur = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`, {
-        cache: "no-store", headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json" },
-      });
-      if (!cur.ok) throw new Error(`HTTP ${cur.status}`);
-      const gCur = await cur.json();
+      const got = await gistFetch(cfg);
+      if (got.authBad) throw new Error("HTTP 401");
+      if (got.handed){ adoptHandedToken(got.token); cfg.token = got.token; }
+      const gCur = got.g;
       const raw = await readGistFileContent(gCur?.files?.[SYNC_GIST_FILE], cfg.token);
       if (raw){
         const remote = JSON.parse(raw);
@@ -7389,16 +7436,11 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
   let uiChanged = false;
   let rawContent = "";
   try {
-    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`, {
-      cache: "no-store",
-      headers: {
-        "Authorization": `Bearer ${cfg.token}`,
-        "Accept": "application/vnd.github+json",
-      },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const g = await res.json();
-    rawContent = await readGistFileContent(g?.files?.[SYNC_GIST_FILE], cfg.token);
+    const got = await gistFetch(cfg);
+    if (got.handed){ adoptHandedToken(got.token); cfg.token = got.token; }
+    const authBad = !!got.authBad;
+    const g = got.g;
+    rawContent = await readGistFileContent(g?.files?.[SYNC_GIST_FILE], authBad ? "" : cfg.token);
     if (!rawContent){
       needPush = true;
     } else {
@@ -7412,8 +7454,10 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     try { remoteApps = JSON.parse(rawContent || "{}").apps || {}; } catch (e) {}
     if (apMerge(remoteApps)) needPush = true;
 
-    try { await syncIntel(cfg, g); } catch (e) { console.warn("병원 후기 동기화 실패", e); }
-    cfg.last_sync = Date.now(); delete cfg.err;
+    if (!authBad){ try { await syncIntel(cfg, g); } catch (e) { console.warn("병원 후기 동기화 실패", e); } }
+    // 토큰이 거절돼도 받아 오기는 됐다. 올리기만 막혀 있다는 표시를 남긴다
+    if (authBad){ cfg.err = { at: Date.now(), what: "올리기", auth: true }; needPush = false; }
+    else { cfg.last_sync = Date.now(); delete cfg.err; }
     saveSyncConfig(cfg);
     renderApps();
     if (uiChanged){
@@ -7463,6 +7507,46 @@ async function createSecretGistAndConnect(token){
     toast("Gist 생성 실패: 토큰에 gist 권한이 있는지 확인하세요.", "err");
   }
 }
+// 페어링 코드로 이 기기를 연결한다 (붙여넣기·QR 링크 둘 다 여기로)
+async function connectSyncCode(parsed){
+  // 먼저 Gist 유효성(토큰·ID·네트워크)을 검증한 뒤에만 설정 저장 및 로컬 기록 이관 수행
+  try {
+    // 예전 코드여도 토큰이 바뀐 기록을 따라가 최신 토큰으로 연결한다
+    const got = await gistFetch(parsed);
+    if (got.authBad) throw new Error("HTTP 401");
+    parsed = { ...parsed, token: got.token };
+  } catch (e) {
+    toast("페어링 코드 또는 토큰 확인 실패: 기존 로컬 기록은 안전하게 유지됩니다.", "err");
+    return false;
+  }
+  const prevCfg = loadSyncConfig();
+  saveSyncConfig({ ...parsed, last_sync: 0 });
+  apAdoptAll(true);
+  const ok = await syncPullAndMerge(true, false);
+  if (!ok){ saveSyncConfig(prevCfg); return false; }
+  apCleanupOldKeys();
+  keepStorage();
+  return true;
+}
+// 브라우저가 저장 공간을 정리할 때 이 사이트 기록(연결 정보 포함)은 남겨 달라고 요청한다
+function keepStorage(){ try { navigator.storage?.persist?.(); } catch (e) {} }
+const PAIR_URL = "https://hannie12338.github.io/Khane/";
+function loadQrLib(){
+  if (window.qrcode) return Promise.resolve(window.qrcode);
+  return new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "./vendor/qrcode.min.js"; sc.onload = () => ok(window.qrcode); sc.onerror = no; document.head.appendChild(sc); });
+}
+// QR을 찍어 들어온 링크(#pair=코드)면 바로 연결하고, 주소창에서 코드를 지운다
+async function handlePairLink(){
+  const m = location.hash.match(/^#pair=(.+)$/); if (!m) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  const parsed = decodeSyncCode(decodeURIComponent(m[1]));
+  if (!parsed){ toast("연결 링크가 잘못됐어요. 맥에서 QR을 다시 띄워 주세요.", "err"); return; }
+  const cur = loadSyncConfig();
+  if (cur && cur.gist_id === parsed.gist_id && cur.token === parsed.token){ toast("이미 같은 코드로 연결돼 있어요.", "ok"); return; }
+  if (cur && cur.gist_id !== parsed.gist_id && !confirm("이 기기는 다른 코드에 연결돼 있어요. QR의 코드로 바꿀까요? (이 기기 기록은 합쳐서 옮겨요)")) return;
+  toast("QR 코드로 연결하는 중…", "ok");
+  if (await connectSyncCode(parsed)) toast("연결했어요. 별표·지원 기록을 맞췄어요.", "ok");
+}
 function openSyncModal(){
   SHEET_HOSP = "";
   const cfg = loadSyncConfig();
@@ -7476,7 +7560,7 @@ function openSyncModal(){
     const code = encodeSyncCode(cfg.token, cfg.gist_id);
     const lastTxt = cfg.last_sync ? new Date(cfg.last_sync).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit" }) : "기록 없음";
     $("sheetBody").innerHTML = `
-      ${cfg.err?.auth ? `<div class="exam-box" style="margin-bottom:12px;border-color:var(--warn)"><div class="exam-box-name" style="color:var(--warn)">GitHub 토큰이 만료됐거나 맞지 않아요</div><div class="exam-box-det">아래 '토큰 바꾸기'에 새 토큰을 넣으면 같은 저장소 그대로 다시 이어져요.</div></div>` : ""}
+      ${cfg.err?.auth ? `<div class="exam-box" style="margin-bottom:12px;border-color:var(--warn)"><div class="exam-box-name" style="color:var(--warn)">GitHub 토큰이 만료됐거나 맞지 않아요</div><div class="exam-box-det">다른 기기 기록은 계속 받아 오고 있어요. 아래 '토큰 바꾸기'에 새 토큰을 넣으면 올리기도 다시 되고, 다른 기기는 다음 동기화 때 새 토큰을 알아서 받아요.</div></div>` : ""}
       <div class="exam-box" style="margin-bottom:12px">
         <div class="exam-box-name">연결 상태</div>
         <div class="exam-box-det">
@@ -7494,13 +7578,19 @@ function openSyncModal(){
           <button type="button" class="btn sm primary" id="btnCopySyncCode">페어링 코드 복사</button>
           <button type="button" class="btn sm" id="btnToggleSyncCode">코드 보기</button>
           <button type="button" class="btn sm" id="btnSyncNow">지금 동기화</button>
+          <button type="button" class="btn sm" id="btnPairQr">폰·아이패드는 QR로 연결</button>
+        </div>
+        <div id="pairQrBox" hidden style="margin-top:10px;text-align:center">
+          <div id="pairQr" style="display:inline-block;background:#fff;padding:10px;border-radius:10px;line-height:0"></div>
+          <div class="exam-box-det" style="margin-top:6px">폰 카메라로 찍으면 트래커가 열리면서 바로 연결돼요. 남에게 보여 주지 마세요.</div>
+          <button type="button" class="btn sm" id="btnCopyPairLink" style="margin-top:6px">연결 링크 복사</button>
         </div>
       </div>
       <details class="exam-box" style="margin-bottom:12px"${cfg.err?.auth ? " open" : ""}>
         <summary class="exam-box-name" style="cursor:pointer">토큰 바꾸기 (같은 저장소·기록 유지)</summary>
         <div class="exam-box-det" style="margin:8px 0">
           <a href="https://github.com/settings/tokens/new?scopes=gist&description=RadTracker-Sync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:650">새 토큰 발급 &#8599;</a> (<code>gist</code>만 체크, Expiration은 <b>No expiration</b>) 후 붙여넣으세요.
-          바꾼 뒤에는 다른 기기에도 새 페어링 코드를 한 번 넣어야 해요.
+          한 기기에서만 바꾸면 돼요. 다른 기기는 다음 동기화 때 새 토큰을 알아서 받아요.
         </div>
         <input type="password" class="input" id="syncNewTokenIn" placeholder="ghp_... 새 토큰" style="width:100%;font-family:monospace;font-size:12px">
         <div style="margin-top:8px"><button type="button" class="btn sm" id="btnReplaceToken">토큰 바꾸기</button></div>
@@ -7516,10 +7606,23 @@ function openSyncModal(){
       try {
         const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}?t=${Date.now()}`, { cache: "no-store", headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github+json" } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const g = await res.json();
+        const oldTok = loadSyncConfig()?.token || "";
+        let handed = false;
+        if (oldTok && oldTok !== tok){
+          try {
+            let list = []; try { list = JSON.parse(g?.files?.[SYNC_KEY_FILE]?.content || "[]"); } catch (e) {}
+            if (!Array.isArray(list)) list = [];
+            const tag = await tokTag(oldTok);
+            list = list.filter(x => x && x.from !== tag).concat([await sealToken(oldTok, tok)]).slice(-6);
+            const w = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}`, { method: "PATCH", headers: { "Authorization": `Bearer ${tok}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" }, body: JSON.stringify({ files: { [SYNC_KEY_FILE]: { content: JSON.stringify(list) } } }) });
+            handed = w.ok;
+          } catch (e) { console.warn("새 토큰 전달 실패", e); }
+        }
         const next = { ...loadSyncConfig(), token: tok }; delete next.err;
         saveSyncConfig(next);
         await syncPullAndMerge(true, true);
-        toast("토큰을 바꿨어요. 다른 기기에는 새 페어링 코드를 넣어 주세요.", "ok");
+        toast(handed ? "토큰을 바꿨어요. 다른 기기는 다음 동기화 때 알아서 새 토큰으로 바뀌어요." : "토큰을 바꿨어요. 다른 기기에는 새 페어링 코드를 넣어 주세요.", "ok");
       } catch (e) {
         toast("이 토큰으로는 저장소를 열 수 없어요. gist 권한과 같은 GitHub 계정인지 확인해 주세요.", "err");
       }
@@ -7551,6 +7654,19 @@ function openSyncModal(){
         inp.type = "text"; inp.focus(); inp.select();
         toast("전체 선택(⌘A) 후 복사(⌘C)해 주세요.", "ok");
       }
+    });
+    const pairLink = PAIR_URL + "#pair=" + encodeURIComponent(code);
+    $("btnPairQr").addEventListener("click", async () => {
+      const box = $("pairQrBox"); box.hidden = !box.hidden; if (box.hidden) return;
+      try {
+        const q = (await loadQrLib())(0, "M"); q.addData(pairLink); q.make();
+        $("pairQr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+        const svg = $("pairQr").querySelector("svg"); if (svg){ svg.style.width = "220px"; svg.style.height = "220px"; }
+      } catch (e) { $("pairQr").textContent = "QR을 만들지 못했어요. 아래 링크를 복사해 보내 주세요."; }
+    });
+    $("btnCopyPairLink").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pairLink); toast("연결 링크를 복사했어요. 폰에서 열면 바로 연결돼요.", "ok"); }
+      catch (e) { toast("복사가 안 됐어요. QR을 찍어 주세요.", "err"); }
     });
     $("btnToggleSyncCode").addEventListener("click", () => {
       const inp = $("syncCodeOut");
@@ -7597,28 +7713,8 @@ function openSyncModal(){
       const parsed = decodeSyncCode($("syncCodeIn").value);
       if (!parsed){ toast("올바른 RADSYNC1:... 페어링 코드가 아닙니다.", "err"); return; }
       $("btnConnectCode").disabled = true;
-      // 먼저 Gist 유효성(토큰·ID·네트워크)을 검증한 뒤에만 설정 저장 및 로컬 기록 이관 수행
-      try {
-        const probe = await fetch(`https://api.github.com/gists/${encodeURIComponent(parsed.gist_id)}?t=${Date.now()}`, {
-          cache: "no-store",
-          headers: { "Authorization": `Bearer ${parsed.token}`, "Accept": "application/vnd.github+json" },
-        });
-        if (!probe.ok) throw new Error(`HTTP ${probe.status}`);
-      } catch (e) {
-        $("btnConnectCode").disabled = false;
-        toast("페어링 코드 또는 토큰 확인 실패: 기존 로컬 기록은 안전하게 유지됩니다.", "err");
-        return;
-      }
-      const prevCfg = loadSyncConfig();
-      saveSyncConfig({ ...parsed, last_sync: 0 });
-      apAdoptAll(true);
-      const ok = await syncPullAndMerge(true, false);
-      if (!ok){
-        saveSyncConfig(prevCfg);
-        $("btnConnectCode").disabled = false;
-      } else {
-        apCleanupOldKeys();
-      }
+      const ok = await connectSyncCode(parsed);
+      if (!ok) $("btnConnectCode").disabled = false;
       openSyncModal();
     });
     $("btnCreateGist").addEventListener("click", async () => {
@@ -7857,7 +7953,7 @@ function renderApps(){
   const synced = c && c.last_sync ? ` · ${new Date(c.last_sync + 9*3600000).toISOString().slice(5,16).replace("-",".").replace("T"," ")} 동기화` : "";
   $("apCode").textContent = c ? `내 코드 ${c.gist_id.slice(0,6)} 에 저장${synced}` : "이 기기에만 저장돼 다른 기기와 안 맞춰져요 (위 '동기화'에서 내 코드 연결)";
   if (c?.err) $("apCode").textContent = c.err.auth
-    ? `⚠ GitHub 토큰이 만료됐거나 맞지 않아요 · 위 '동기화'에서 '토큰 바꾸기'`
+    ? `⚠ 토큰이 만료돼 받아 오기만 돼요 · 한 기기에서 '동기화' → '토큰 바꾸기' 하면 다른 기기는 알아서 따라와요`
     : `⚠ 마지막 ${c.err.what} 실패 (${apWhen(c.err.at)}) · 위 '동기화' → '지금 동기화'`;
   $("apCode").classList.toggle("fail", !!c?.err);
   if (!$("apIo").hidden) renderSafety();
@@ -8195,7 +8291,8 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   catch (e) { $("emptyJobs").textContent = "데이터를 불러오지 못했습니다."; }
   if (PERF){ PERF.ready = true; PERF.summary = "⏱ 공고 목록 " + PERF.firstJobs + "ms · 전부 " + Math.round(performance.now()) + "ms"; document.title = PERF.summary; }
   updateSyncIndicator();
-  if (loadSyncConfig()) syncPullAndMerge(true, true);
+  if (loadSyncConfig()){ keepStorage(); syncPullAndMerge(true, true); }
+  handlePairLink();
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000){
       syncPullAndMerge(true, true);
