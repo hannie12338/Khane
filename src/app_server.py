@@ -372,6 +372,7 @@ class AppHandler(BaseHTTPRequestHandler):
             "/sim_params.json": "application/json; charset=utf-8",
             "/eligibility.json": "application/json; charset=utf-8",
             "/hospital_intel.json": "application/json; charset=utf-8",
+            "/hospital_index.json": "application/json; charset=utf-8",
             "/logos.json": "application/json; charset=utf-8",
             "/manifest.json": "application/manifest+json; charset=utf-8",
             "/sim_worker.js": "application/javascript; charset=utf-8",
