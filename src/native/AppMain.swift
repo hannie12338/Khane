@@ -1,10 +1,12 @@
 import Cocoa
 import WebKit
 
-final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate, NSWindowDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate, NSWindowDelegate, WKDownloadDelegate {
     private var window: NSWindow?
     private var webView: WKWebView?
     private var serverProcess: Process?
+    // 엑셀·달력(.ics) 내려받기: WKWebView는 직접 처리해야 저장된다
+    private var downloadDests: [ObjectIdentifier: URL] = [:]
     private let projectDir = NSHomeDirectory() + "/.gemini/antigravity/scratch/rad-job-tracker"
     // 프로젝트 폴더가 없는 맥(맥북 등)에서는 공개 웹 트래커를 연다
     private var isLocal: Bool { FileManager.default.fileExists(atPath: projectDir + "/src/app_server.py") }
@@ -219,6 +221,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        let ns = error as NSError
+        // 내려받기로 바뀐 요청이나 취소된 요청은 오류 화면을 띄우지 않는다
+        if ns.code == NSURLErrorCancelled || (ns.domain == "WebKitErrorDomain" && ns.code == 102) { return }
+        if !isLocal {
+            webView.loadHTMLString(
+                """
+                <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+                body{margin:0;height:100vh;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;
+                font-family:-apple-system,sans-serif;background:#f2f4f8;color:#334155;font-size:14px}
+                button{padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+                </style></head><body><div>트래커 사이트를 열지 못했습니다. 인터넷 연결을 확인해 주세요.</div>
+                <button onclick="location.href='\(webURL.absoluteString)'">다시 시도</button></body></html>
+                """,
+                baseURL: nil
+            )
+            return
+        }
         webView.loadHTMLString(
             """
             <!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
@@ -238,6 +257,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         decidePolicyFor navigationAction: WKNavigationAction,
         decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
     ) {
+        if navigationAction.shouldPerformDownload {
+            decisionHandler(.download)
+            return
+        }
         if let url = navigationAction.request.url,
            let host = url.host,
            host != "127.0.0.1" && host != "localhost" && !(!isLocal && host == webURL.host) {
@@ -246,6 +269,58 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
             return
         }
         decisionHandler(.allow)
+    }
+
+    // 화면에 띄울 수 없는 파일(엑셀 등)은 내려받는다
+    func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationResponse: WKNavigationResponse,
+        decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void
+    ) {
+        decisionHandler(navigationResponse.canShowMIMEType ? .allow : .download)
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        download.delegate = self
+    }
+
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        download.delegate = self
+    }
+
+    func download(
+        _ download: WKDownload,
+        decideDestinationUsing response: URLResponse,
+        suggestedFilename: String,
+        completionHandler: @escaping (URL?) -> Void
+    ) {
+        let fm = FileManager.default
+        let dir = fm.urls(for: .downloadsDirectory, in: .userDomainMask).first ?? URL(fileURLWithPath: NSHomeDirectory())
+        let name = suggestedFilename.isEmpty ? "download" : suggestedFilename
+        let base = (name as NSString).deletingPathExtension
+        let ext = (name as NSString).pathExtension
+        var dest = dir.appendingPathComponent(name)
+        var n = 2
+        while fm.fileExists(atPath: dest.path) {
+            dest = dir.appendingPathComponent(ext.isEmpty ? "\(base) \(n)" : "\(base) \(n).\(ext)")
+            n += 1
+        }
+        downloadDests[ObjectIdentifier(download)] = dest
+        completionHandler(dest)
+    }
+
+    func downloadDidFinish(_ download: WKDownload) {
+        if let dest = downloadDests.removeValue(forKey: ObjectIdentifier(download)) {
+            NSWorkspace.shared.activateFileViewerSelecting([dest])
+        }
+    }
+
+    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        downloadDests.removeValue(forKey: ObjectIdentifier(download))
+        let alert = NSAlert()
+        alert.messageText = "파일을 저장하지 못했습니다"
+        alert.informativeText = error.localizedDescription
+        alert.runModal()
     }
 }
 

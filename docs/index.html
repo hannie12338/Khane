@@ -1134,6 +1134,7 @@
       -webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;margin-bottom:8px;padding-bottom:2px;
     }
     #fTierPills::-webkit-scrollbar{display:none}
+    #fTierPills .chip{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
     #fTierPills .chip{flex:none;white-space:nowrap;height:29px;padding:0 10px;font-size:12px}
     .tabs{gap:0;justify-content:space-between}
     .tabs button{padding:10px 3px;font-size:12.5px;gap:3px}
@@ -1570,7 +1571,7 @@
       <select class="input" id="apTerm" aria-label="시기"></select>
       <span class="ap-code" id="apCode"></span>
       <button type="button" class="btn sm primary" id="apAdd">+ 지원 추가</button>
-      <button type="button" class="btn sm" id="apXlsx">엑셀로 내보내기</button><button type="button" class="btn sm" id="apIoBtn">백업·휴지통</button>
+      <button type="button" class="btn sm" id="apXlsx">엑셀로 내보내기</button><button type="button" class="btn sm" id="apIoBtn">가져오기·백업·휴지통</button>
     </div>
     <div class="ap-stats" id="apStats"></div>
     <form class="ap-form" id="apForm" hidden>
@@ -1617,15 +1618,15 @@
         <div class="strip-val" id="sHealth">-</div>
         <div class="strip-sub" id="sHealthSub">최근 확인 대기</div>
       </div>
-      <div class="strip-cell clickable" id="cStar" title="관심 공고만 모아보기">
+      <div class="strip-cell clickable" id="cStar" title="★ 지원 예정·지원한 공고만 보기">
         <div class="strip-head">
           <span class="kpi-icon amber" id="iStar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </span>
-          <div class="strip-label">관심 · 지원 현황</div>
+          <div class="strip-label">★ 지원 예정 · 지원</div>
         </div>
         <div class="strip-val" id="sStar">0건</div>
-        <div class="strip-sub" id="sStarSub">별표(★)로 관심·지원 단계 기록</div>
+        <div class="strip-sub" id="sStarSub">별표(★) = 지원 예정</div>
       </div>
       <div class="strip-cell clickable local-only" id="cTg" title="설정에서 텔레그램 알림 연동">
         <div class="strip-head">
@@ -1640,9 +1641,9 @@
     </div>
     <div class="mob-kpi-line" id="mobKpiLine">
       <span>접수 중 <b id="mOpen">-</b> · 3일내 마감 <b class="soon-b" id="mSoon">-</b></span>
-      <button type="button" class="mob-kpi-star" id="mStarBtn" aria-pressed="false">★ 관심 <b id="mStar">0건</b></button>
+      <button type="button" class="mob-kpi-star" id="mStarBtn" aria-pressed="false">★ 지원 예정 <b id="mStar">0건</b></button>
     </div>
-    <div class="chips" id="fTierPills" role="group" aria-label="병원 등급 복수 선택">
+    <div class="chips" id="fTierPills" role="group" aria-label="병원 등급 (누르면 그 등급만, 길게 누르거나 ⇧클릭하면 여러 개)">
       <button type="button" class="chip" data-jtier="" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-jtier="상급종합" aria-pressed="false">상급종합</button>
       <button type="button" class="chip" data-jtier="2차대학" aria-pressed="false">2차대학</button>
@@ -2444,7 +2445,7 @@
         <div class="pref-card">
           <div class="pref-row">
             <div class="pref-info">
-              <div class="pref-label">신규 공고 · 마감 변경 · 관심 공고 D-1 알림</div>
+              <div class="pref-label">신규 공고 · 마감 변경 · 별표(★) 공고 D-1 알림</div>
               <div class="pref-desc">새 공고, 마감일 연장/조기마감, 별표(★) 공고 마감 D-1·당일 리마인드를 전송합니다.</div>
             </div>
             <input type="checkbox" class="switch" id="setAlertNew">
@@ -2548,7 +2549,7 @@
           <div class="pref-row stack">
             <div class="pref-info">
               <div class="pref-label">GitHub 저장소 동기화</div>
-              <div class="pref-desc">설정과 관심 공고(★)를 동기화하면 맥북이 꺼져 있어도 평일 08:00~20:45 매 15분마다 자동 감시 및 D-1 리마인드를 보냅니다.</div>
+              <div class="pref-desc">설정과 별표(★) 공고를 동기화하면 맥북이 꺼져 있어도 평일 08:00~20:45 매 15분마다 자동 감시 및 D-1 리마인드를 보냅니다.</div>
             </div>
             <div class="inline-input-row">
               <input type="text" class="input" id="gitRemote" placeholder="https://github.com/아이디/rad-job-tracker.git">
@@ -2603,7 +2604,7 @@
       </div>
 
       <div class="guide-card">
-        <div class="guide-head"><span class="step-num">1</span><h3>관심 공고(★) · 지원 관리 · Apple 캘린더</h3></div>
+        <div class="guide-head"><span class="step-num">1</span><h3>별표(★) 지원 예정 · 지원 현황 · Apple 캘린더</h3></div>
         <ul>
           <li>공고 좌측의 <strong>별표(★)</strong>를 누르거나 상태 버튼을 클릭해 <code>지원예정 → 지원완료</code> 단계와 메모를 기록할 수 있습니다.</li>
           <li><strong>★ 지원예정</strong> 공고는 마감 전날(D-1)과 당일 아침 텔레그램으로 한 번 더 리마인드해 드립니다. (GitHub 동기화 시 맥북이 꺼져 있어도 발송)</li>
@@ -3778,11 +3779,11 @@ function renderPrepTab(){
       .filter(g => g.hits.length >= 2);
     if (conflicts.length){
       cfBox.className = "prep-conflict has-warn";
-      cfBox.innerHTML = `<strong>중복지원 충돌 경고 (${conflicts.length}건)</strong> — 관심·준비 병원 중 같은 의료원 중복지원 제한이 겹칩니다.
+      cfBox.innerHTML = `<strong>중복지원 충돌 경고 (${conflicts.length}건)</strong> — 지원 예정·준비 병원 중 같은 의료원 중복지원 제한이 겹칩니다.
         <ul>${conflicts.map(c => `<li><b>${esc(c.group)}</b>: ${c.hits.map(esc).join(" + ")} → ${esc(c.rule)}</li>`).join("")}</ul>`;
     } else if (allTargets.length){
       cfBox.className = "prep-conflict";
-      cfBox.innerHTML = `<strong>중복지원 충돌 없음</strong> · 현재 관심·준비 병원 <b>${allTargets.length}곳</b>을 의료원별 중복지원 규정 12개 기준으로 점검했습니다.`;
+      cfBox.innerHTML = `<strong>중복지원 충돌 없음</strong> · 현재 지원 예정·준비 병원 <b>${allTargets.length}곳</b>을 의료원별 중복지원 규정 12개 기준으로 점검했습니다.`;
     } else {
       cfBox.className = "prep-conflict";
       cfBox.innerHTML = `<strong>중복지원 충돌 검사기 대기 중</strong> · 채용 공고에 별표(★)를 누르거나 아래에서 목표 병원을 추가하면 같은 의료원 중복지원 제한을 자동 점검합니다.`;
@@ -3796,7 +3797,7 @@ function renderPrepTab(){
     const isSample = allTargets.length === 0;
     const pinnedSet = new Set(pinnedHosps);
     const starSet = new Set(starredHosps);
-    grid.innerHTML = (isSample ? `<div style="grid-column:1/-1;font-size:12px;color:var(--faint)">관심(★) 또는 추가한 병원이 없어 대표 병원 3곳 예시를 표시합니다. 상단에서 목표 병원을 추가하거나 공고에 ★을 눌러보세요.</div>` : "") +
+    grid.innerHTML = (isSample ? `<div style="grid-column:1/-1;font-size:12px;color:var(--faint)">별표(★)하거나 추가한 병원이 없어 대표 병원 3곳 예시를 표시합니다. 상단에서 목표 병원을 추가하거나 공고에 ★을 눌러보세요.</div>` : "") +
       displayList.map(name => {
         const h = hmap[name] || {};
         const tm = tierMeta(h.tier || "상급종합");
@@ -3812,7 +3813,7 @@ function renderPrepTab(){
               <h3>${esc(name)}</h3>
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px">
                 <span class="tier-micro ${tm.cls}">${esc(h.tier || "")}</span>
-                ${starSet.has(name) ? `<span class="stage-pill s-plan">★ 관심공고</span>` : ""}
+                ${starSet.has(name) ? `<span class="stage-pill s-plan">★ 지원 예정</span>` : ""}
                 ${h.beds ? `<span style="font-size:11px;color:var(--faint)">${h.beds}병상</span>` : ""}
               </div>
             </div>
@@ -3909,7 +3910,7 @@ async function saveBookmark(id, patch, fromSync=false){
     updateSummaryCards();
     drawDeptChips();
     renderJobs();
-  } catch (e) { toast("관심 공고 저장에 실패했습니다.", "err"); }
+  } catch (e) { toast("별표 저장에 실패했습니다.", "err"); }
 }
 
 function downloadIcsBrowser(job){
@@ -4484,7 +4485,7 @@ function renderJobs(){
         lastTier = gk;
         if (gk === "__STAR__"){
           rows.push(
-            `<tr class="tier-group t1"><td colspan="5"><div class="tg-inner"><span class="tg-dot"></span><span class="tg-title">★ 관심 · 지원 공고</span><span class="tg-count">${tierCounts[gk]}건</span><span class="tg-desc">마감 임박순 우선 표시</span></div></td></tr>`
+            `<tr class="tier-group t1"><td colspan="5"><div class="tg-inner"><span class="tg-dot"></span><span class="tg-title">★ 지원 예정 · 지원한 공고</span><span class="tg-count">${tierCounts[gk]}건</span><span class="tg-desc">마감 임박순 우선 표시</span></div></td></tr>`
           );
         } else {
           rows.push(
@@ -4513,8 +4514,13 @@ function renderJobs(){
       displaySpecs(j).forEach(k => {
         if (!metaParts.join(" ").toLowerCase().includes(String(k).toLowerCase())) metaParts.push(k);
       });
-      const stagePill = stageOf(bm)
-        ? `<button type="button" class="stage-pill ${stageClass(stageOf(bm))}" data-bm-open="${esc(j.id)}">${esc(stageOf(bm))}</button>`
+      // 지원 현황에 기록이 있으면 그 진행 상황(서류 결과 대기·서류 합격 등)을 그대로 보여준다
+      const apRec = apSnapshot()["j:" + j.id];
+      const apTxt = apRec && !apRec.del && !apBlank(apRec) ? apProgress(apRec) : "";
+      const stTxt = apTxt || (stageOf(bm) === "지원예정" ? "지원 예정" : stageOf(bm) === "지원완료" ? "지원함" : "");
+      const stCls = apTxt ? (/탈락|미응시/.test(apTxt) ? "s-drop" : /합격/.test(apTxt) ? "s-pass" : "s-applied") : stageClass(stageOf(bm));
+      const stagePill = stTxt
+        ? `<button type="button" class="stage-pill ${stCls}" data-bm-open="${esc(j.id)}">${esc(stTxt)}</button>`
         : "";
       const intelMatch = findHospitalIntel(j.org);
       const orgNameHtml = intelMatch
@@ -4544,7 +4550,7 @@ function renderJobs(){
       rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
         <td class="col-org">
           <div class="org-row">
-            <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="관심 공고 별표">${starSvg}</button>
+            <button type="button" class="star-btn ${bm.starred?"on":""}" data-star-id="${esc(j.id)}" title="별표하면 지원 예정에 담겨요" aria-label="지원 예정 별표">${starSvg}</button>
             <div style="min-width:0">
               <div class="org-head">${orgNameHtml}${nameTier}</div>
               <div class="org-sub">${stagePill}</div>
@@ -4575,7 +4581,7 @@ function renderJobs(){
       </tr>`);
 
       if (OPEN_DRAWER_ID === j.id){
-        const opts = STAGES.map(s => `<option value="${esc(s)}" ${stageOf(bm)===s?"selected":""}>${s || "상태 없음"}</option>`).join("");
+        const opts = STAGES.map(s => `<option value="${esc(s)}" ${stageOf(bm)===s?"selected":""}>${s === "지원예정" ? "지원 예정 (★)" : s === "지원완료" ? "지원함" : "상태 없음 (별표 해제)"}</option>`).join("");
         const dismissBtn = LOCAL_MODE
           ? `<button type="button" class="btn sm danger-ghost" data-bm-dismiss="${esc(j.id)}" title="채용사이트에서 이미 마감·삭제된 공고라면 바로 숨깁니다">이미 마감됨</button>`
           : "";
@@ -4596,11 +4602,11 @@ function renderJobs(){
   JOB_MAP_LIST = list;
   $("rows").innerHTML = buildJobRowsHtml(mainList, grouped);
   $("emptyJobs").textContent = STAR_ONLY
-    ? "별표(★)하거나 상태를 기록한 관심 공고가 없습니다."
+    ? "별표(★)한 지원 예정 공고나 지원한 공고가 없습니다."
     : (ongoingList.length > 0 ? "마감일이 지정된 공고가 없습니다. 아래 상시 채용 공고를 확인하세요." : "조건에 맞는 접수 중 공고가 없습니다.");
   $("emptyJobs").hidden = mainList.length > 0;
   // 필터 때문에 아무것도 안 보일 때 한 번에 풀 수 있게
-  if (!STAR_ONLY && !ongoingList.length && !mainList.length && APP.docs.jobs){
+  if (!STAR_ONLY && !ongoingList.length && !mainList.length && APP.docs.jobs?.length){
     $("emptyJobs").insertAdjacentHTML("beforeend", ` <button type="button" class="btn sm" id="btnClearFilters" style="margin-left:6px">필터 모두 풀기</button>`);
     $("btnClearFilters").addEventListener("click", () => {
       ["q","fRegion","fType","fBlind","fDept"].forEach(id => { if ($(id)) $(id).value = ""; });
@@ -4632,7 +4638,7 @@ function renderJobs(){
       const nextStage = nextStar ? (stageOf({ stage: cur.stage }) || "지원예정") : (stageOf({ stage: cur.stage }) === "지원완료" ? "지원완료" : "");
       await saveBookmark(id, { starred: nextStar, stage: nextStage });
       apOnStar(id, nextStar);
-      toast(nextStar ? "지원 예정에 추가했습니다." : "별표를 해제했습니다.");
+      toast(nextStar ? "지원 예정에 담았어요. 지원 현황에도 생겨요." : nextStage === "지원완료" ? "별표를 뺐어요. 지원한 공고라 목록과 지원 현황에는 남겨 둬요." : "별표를 뺐어요. 지원 현황에서도 뺐어요.");
     }));
     container.querySelectorAll("[data-bm-open]").forEach(btn => btn.addEventListener("click", () => {
       const id = btn.dataset.bmOpen;
@@ -4659,9 +4665,22 @@ function renderJobs(){
       const memo = $("bmMemo_" + id)?.value || "";
       const cur = getBookmark(id);
       OPEN_DRAWER_ID = null;
+      const rec = loadApps()["j:" + id];
+      const hasResult = rec && !rec.del && (rec.s || []).some((v, i) => v && !(i === 0 && v === "대기"));
+      if (stage !== "지원완료" && hasResult){
+        // 전형 결과가 적힌 기록은 여기서 되돌리지 않는다
+        await saveBookmark(id, { starred: true, stage: "지원완료", memo });
+        toast("지원 현황에 전형 결과가 있어서 '지원함'으로 뒀어요. 결과는 지원 현황에서 고쳐 주세요.", "ok");
+        return;
+      }
       await saveBookmark(id, { starred: !!stage, stage, memo });
-      if (stage === "지원완료") apFromJob(id, stage); else apOnStar(id, stage === "지원예정");
-      toast("지원 상태와 메모를 저장했습니다.", "ok");
+      if (stage === "지원완료") apFromJob(id, stage);
+      else {
+        // '지원함'을 되돌리면 지원 현황의 지원일도 비워서 다시 지원 예정으로 만든다
+        if (rec && !rec.del && rec.applied) apPut("j:" + id, { ...rec, applied: "", s: ["","","",""], term: apTermOf(rec.due) });
+        apOnStar(id, stage === "지원예정");
+      }
+      toast(stage === "지원완료" ? "지원함으로 저장했어요. 지원 현황에도 반영했어요." : stage === "지원예정" ? "지원 예정으로 저장했어요." : "상태를 비우고 별표를 뺐어요. 지원 현황에서도 뺐어요.", "ok");
     }));
     container.querySelectorAll("[data-cal-id]").forEach(btn => btn.addEventListener("click", () => {
       const job = jobById[btn.dataset.calId];
@@ -5905,22 +5924,49 @@ $("fDept").addEventListener("input", () => {
   DEPT = $("fDept").value;
   renderJobs();
 });
-document.querySelectorAll("#fTierPills [data-jtier]").forEach(btn => btn.addEventListener("click", () => {
-  const t = btn.dataset.jtier;
-  STAR_ONLY = false; DEPT = "";
-  if (t === ""){
-    JOB_TIERS.clear();
-  } else {
-    if (JOB_TIERS.has(t)) JOB_TIERS.delete(t);
-    else JOB_TIERS.add(t);
-  }
+// 등급 칩: 누르면 그 등급만 보고, 다시 누르면 전체로. 길게 누르거나(폰) ⇧·⌘ 클릭(맥)하면 여러 개를 함께 고른다
+let TIER_HOLD = false;
+function applyTierChange(){
   saveJobTiers();
   syncJobTierPills();
   const clinicOnly = JOB_TIERS.size === 1 && JOB_TIERS.has("의원·로컬");
   if (clinicOnly) $("sort").value = "salary";
   else if (!JOB_TIERS.has("의원·로컬") && $("sort").value === "salary") $("sort").value = "deadline";
   drawDeptChips(); renderJobs();
-}));
+}
+function toggleTier(t){ if (JOB_TIERS.has(t)) JOB_TIERS.delete(t); else JOB_TIERS.add(t); }
+document.querySelectorAll("#fTierPills [data-jtier]").forEach(btn => {
+  let timer = null;
+  btn.addEventListener("click", e => {
+    if (TIER_HOLD){ TIER_HOLD = false; return; }
+    const t = btn.dataset.jtier;
+    STAR_ONLY = false; DEPT = "";
+    if (t === "") JOB_TIERS.clear();
+    else if (e.shiftKey || e.metaKey || e.ctrlKey) toggleTier(t);
+    else if (JOB_TIERS.size === 1 && JOB_TIERS.has(t)) JOB_TIERS.clear();
+    else JOB_TIERS = new Set([t]);
+    applyTierChange();
+    try {
+      if (t && !localStorage.getItem("radTierHint")){
+        localStorage.setItem("radTierHint", "1");
+        toast(matchMedia("(pointer:coarse)").matches ? "등급을 길게 누르면 여러 개를 함께 볼 수 있어요." : "⇧ 누른 채 클릭하면 여러 등급을 함께 볼 수 있어요.", "ok");
+      }
+    } catch (err) {}
+  });
+  btn.addEventListener("pointerdown", () => {
+    if (!btn.dataset.jtier) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      TIER_HOLD = true; STAR_ONLY = false; DEPT = "";
+      toggleTier(btn.dataset.jtier);
+      if (navigator.vibrate) navigator.vibrate(10);
+      applyTierChange();
+    }, 450);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev => btn.addEventListener(ev, () => clearTimeout(timer)));
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+});
+syncJobTierPills();
 ["hfTier","hfStatus","hfRegion"].forEach(id => $(id).addEventListener("input", () => renderHospitals()));
 $("hq").addEventListener("input", debounced(() => renderHospitals()));
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
@@ -5986,7 +6032,7 @@ $("btnAutoOff").addEventListener("click", async () => {
 });
 $("btnGitSync").addEventListener("click", async () => {
   try {
-    setStatusBox("gitStatus", "GitHub 저장소로 설정 및 관심 공고를 동기화하는 중…");
+    setStatusBox("gitStatus", "GitHub 저장소로 설정과 별표 공고를 동기화하는 중…");
     const res = await api("/api/git/sync", { remote_url: $("gitRemote").value.trim() });
     if (res.ok){ setStatusBox("gitStatus", "동기화 완료. 맥북이 꺼져 있어도 15분마다 자동 감시 및 D-1 리마인드가 동작합니다.", "ok"); toast("GitHub 동기화 완료", "ok"); }
     else { setStatusBox("gitStatus", "동기화 실패: " + (res.error || "저장소 주소와 인증을 확인해 주세요."), "warn"); toast("GitHub 동기화 실패", "err"); }
@@ -7158,7 +7204,7 @@ function openSyncModal(){
   $("sheetTitle").textContent = "Mac ↔ 폰 동기화 (비공개 Gist)";
   setSheetLogo("");
   $("sheetSub").innerHTML = cfg
-    ? `<span class="tier-micro t2">연결됨</span><span style="font-size:12px;color:var(--faint)">관심 공고(★)·지원 단계·메모·내 스펙·고정 필터 자동 동기화</span>`
+    ? `<span class="tier-micro t2">연결됨</span><span style="font-size:12px;color:var(--faint)">별표(★)·지원 기록·메모·내 스펙·고정 필터 자동 동기화</span>`
     : `<span class="tier-micro t3">미연결</span><span style="font-size:12px;color:var(--faint)">비공개 GitHub Gist에 개인 데이터만 안전하게 동기화</span>`;
 
   if (cfg){
@@ -7347,6 +7393,9 @@ let AP_EDIT = null, AP_TERM = "", AP_PICK = null;
 function apKey(){ const c = loadSyncConfig(); return c ? "radApps:" + c.gist_id : "radApps"; }
 function apRead(k){ try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
 function loadApps(){ return apRead(apKey()); }
+// 공고 목록을 그릴 때 줄마다 저장소를 다시 읽지 않게, 바뀌었을 때만 다시 읽는다
+let AP_SNAP_RAW = null, AP_SNAP = {};
+function apSnapshot(){ let raw = "{}"; try { raw = localStorage.getItem(apKey()) || "{}"; } catch (e) {} if (raw !== AP_SNAP_RAW){ AP_SNAP_RAW = raw; AP_SNAP = apRead(apKey()); } return AP_SNAP; }
 // 코드 연결 전에 이 기기에 적은 기록은, 연결에 성공한 첫 코드로 옮긴다
 // 코드를 새로 연결하면, 이 기기에 예전 코드로 쌓인 기록도 새 코드로 옮긴다 (기록이 사라진 것처럼 보이지 않게)
 function apAdoptAll(){
@@ -7405,7 +7454,7 @@ function renderSafety(){
   $("errClear")?.addEventListener("click", () => { localStorage.removeItem("radErrors"); renderSafety(); });
 }
 function storeApps(all){ apSnapshot(all); try { localStorage.setItem(apKey(), JSON.stringify(all)); } catch (e) { toast("저장 공간에 쓰지 못했습니다.", "err"); } }
-function apPut(id, rec){ const all = loadApps(); all[id] = { ...rec, ts: Date.now() }; storeApps(all); scheduleSyncPush(); renderApps(); }
+function apPut(id, rec){ const all = loadApps(); all[id] = { ...rec, ts: Date.now() }; storeApps(all); scheduleSyncPush(); renderApps(); if (String(id).startsWith("j:") && APP.docs?.jobs?.length) renderJobs(); }
 function apToday(){ return new Date(Date.now() + 9*3600000).toISOString().slice(0,10); }
 function apTermOf(d){ d = d || apToday(); return d.slice(0,4) + (Number(d.slice(5,7)) <= 6 ? " 상반기" : " 하반기"); }
 // 병원별 실제 전형 단계 조회 (sim_params.json stages 기준, 미등록 시 기본 4단계)
@@ -7639,7 +7688,7 @@ function apMerge(remote){
   const all = loadApps(); let changed = false, newer = false;
   Object.entries(remote || {}).forEach(([id, r]) => { if (r && Number(r.ts || 0) > Number(all[id]?.ts || 0)){ all[id] = r; changed = true; } });
   Object.entries(all).forEach(([id, r]) => { if (Number(r.ts || 0) > Number(remote?.[id]?.ts || 0)) newer = true; });
-  if (changed){ storeApps(all); renderApps(); }
+  if (changed){ storeApps(all); renderApps(); if (APP.docs?.jobs?.length) renderJobs(); }
   return newer;
 }
 $("tApps").addEventListener("click", () => {
@@ -7678,13 +7727,23 @@ $("apForm").addEventListener("submit", e => {
   r.s = [0,1,2,3].map(i => $("apS" + i).value);
   $("apForm").hidden = true;
   apPut(AP_EDIT || "a:" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), r);
+  apSyncStage(AP_EDIT, r);
+  toast("지원 기록을 저장했어요.", "ok");
 });
+// 공고에서 만든 기록(j:)을 지원 현황에서 고치면 공고 목록의 별표·단계도 맞춘다
+function apSyncStage(key, r){
+  if (!key || !key.startsWith("j:")) return;
+  const id = key.slice(2), bm = getBookmark(id), want = r.del ? "" : apBlank(r) ? "지원예정" : "지원완료";
+  if (stageOf(bm) === want) return;
+  saveBookmark(id, { starred: !!want, stage: want }).then(() => renderJobs()).catch(() => {});
+}
 // 맥 앱 창에서는 confirm()이 뜨지 않아서, 한 번 더 누르면 삭제한다
 $("apDel").addEventListener("click", () => {
   if (!AP_EDIT) return;
   const b = $("apDel");
   if (b.dataset.sure !== AP_EDIT){ b.dataset.sure = AP_EDIT; b.textContent = "한 번 더 누르면 삭제"; return; }
   $("apForm").hidden = true; apPut(AP_EDIT, { ...loadApps()[AP_EDIT], del: true, delAt: Date.now() });
+  apSyncStage(AP_EDIT, { del: true }); toast("지원 기록을 지웠어요. 백업·휴지통에서 되살릴 수 있어요.", "ok");
 });
 // 원래 쓰던 엑셀 양식(빈 틀: apps_template.xlsx)에 기록을 채워 내려받는다. 틀은 압축하지 않은 zip이라 라이브러리 없이 고친다
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
