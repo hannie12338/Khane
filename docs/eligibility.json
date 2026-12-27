@@ -1492,98 +1492,6 @@
       "gt": 3,
       "gt_srv": 3
     },
-    "9f6ff290e3f99af0": {
-      "req": "공고 경력란: 신입",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "time_site": true,
-      "grad": false,
-      "gv": 3
-    },
-    "dcb6786bf5b8826d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "time_site": true,
-      "grad": false,
-      "gv": 3
-    },
-    "aebb47868ee1d358": {
-      "req": "공고 경력란: 경력 1년이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "51e2e5f7907923a6": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "grad": false,
-      "gv": 3
-    },
-    "bf7c98429e743041": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "8e2a3602a9b345cf": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "grad": false,
-      "gv": 3
-    },
-    "925fcc5abc14ab50": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "grad": false,
-      "gv": 3
-    },
-    "71a65bf0105be653": {
-      "req": "공고 경력란: 경력",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "grad": true,
-      "gv": 3
-    },
-    "c3748bcda4b2ebbd": {
-      "req": "공고 경력란: 경력 2년이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "grad": false,
-      "gv": 3
-    },
-    "ec6db7fc1d83c227": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "grad": false,
-      "gv": 3
-    },
     "a5098912c814cca3": {
       "req": "원문에서 확인 필요",
       "block": false,
@@ -1596,26 +1504,6 @@
       "gt": 3,
       "gt_srv": 3
     },
-    "14845ffd2974130e": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-05"
-    },
-    "6cfa29bf0fc88483": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-05"
-    },
     "d41a76b7f93d160e": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
@@ -1625,16 +1513,6 @@
       "tv": 2,
       "td": "",
       "deadline": "2027-01-04",
-      "grad": false,
-      "gv": 3
-    },
-    "2bc18c57f22a07b7": {
-      "req": "공고 경력란: 신입·경력",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-05",
       "grad": false,
       "gv": 3
     },
@@ -1677,15 +1555,6 @@
       "time": "24:00",
       "tv": 2,
       "td": "2026-12-30"
-    },
-    "9cbd62ecbf2ee711": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-30",
-      "time_site": true
     },
     "51662b74cbaf1624": {
       "req": "",
@@ -1743,14 +1612,6 @@
       "tv": 2,
       "td": "2026-12-31"
     },
-    "bc5e4d70b84760ff": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
     "6ef8a5b241eae7e3": {
       "req": "",
       "block": false,
@@ -1780,14 +1641,6 @@
       "block": false,
       "auto": true,
       "time": "24:00",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "c857a3d101fb8d42": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
       "tv": 2,
       "td": "2026-12-31"
     },
@@ -1968,22 +1821,6 @@
       "tv": 2,
       "td": "2027-01-09"
     },
-    "8e8cedb72f2ecc0b": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-09"
-    },
-    "2e7094acc1fc27dc": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-09"
-    },
     "9e9a10efe2cbe3cc": {
       "req": "",
       "block": false,
@@ -2007,14 +1844,6 @@
       "time": "",
       "tv": 2,
       "td": "2027-01-15"
-    },
-    "7ff0fbcd86d41323": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-20"
     },
     "84c1fc66998edcd1": {
       "req": "",
@@ -2683,676 +2512,10 @@
       "grad": false,
       "gv": 3
     },
-    "7bdaaf6278fd89f5": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:00",
-      "tv": 2,
-      "td": "2026-12-31",
-      "grad": true,
-      "gv": 3
-    },
-    "a368d768f1b76354": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "19b8e2118ade3082": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-01",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "a4cc6b5a21453fc3": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-02",
-      "grad": false,
-      "gv": 3
-    },
-    "4b32084cc56972ba": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-03",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "a07943a47be12ef4": {
-      "req": "공고 경력란: 경력 1~10년",
-      "block": true,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-03",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "e93272dbbc3aeb3b": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-06",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "11c6dc651ffd63bd": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-06",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "c24c8ec1b003215c": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-08",
-      "grad": true,
-      "gv": 3
-    },
-    "618b4d9df9e2ad9e": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-08",
-      "grad": true,
-      "gv": 3
-    },
-    "635cbabc52b76cff": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-10",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "529bfabea502a768": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-14",
-      "grad": false,
-      "gv": 3
-    },
-    "dc1a4e40ba829e99": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-15",
-      "grad": true,
-      "gv": 3
-    },
-    "a875fa29ca3db807": {
-      "req": "공고 경력란: 경력 1~3년",
-      "block": true,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-15",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "4c36cbe39d19d4e6": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-15",
-      "grad": false,
-      "gv": 3
-    },
-    "43bb075c0d10e5f4": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-15",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "ee9962a6bb9c0a2a": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-15",
-      "grad": false,
-      "gv": 3
-    },
-    "d64fb0ad17e511ec": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-16",
-      "grad": true,
-      "gv": 3
-    },
-    "6cdd4b236c16b5e7": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-17",
-      "grad": true,
-      "gv": 3
-    },
-    "fb1c0014a70fed27": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-20",
-      "grad": true,
-      "gv": 3
-    },
-    "0d97743af2905500": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "6027ff2f617f37cb": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21",
-      "grad": false,
-      "gv": 3
-    },
-    "558e7501986d63bf": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "7fcba38c30013a52": {
-      "req": "공고 경력란: 신입/경력",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-22",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "600be1bc820694a8": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-23",
-      "grad": false,
-      "gv": 3
-    },
-    "ad3dc340a9b94cc7": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-23",
-      "grad": true,
-      "gv": 3
-    },
-    "bf04c9287f10e085": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-31",
-      "grad": false,
-      "gv": 3
-    },
-    "d9dc0a2dd3704d75": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "c448aa1b5e69e898": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-02-12",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "262a7008610f9842": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "grad": false,
-      "gv": 3,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-02-17"
-    },
-    "eb6134748131688c": {
-      "req": "공고 경력란: 경력 1년 이상",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "a5153b83cc27c410": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "d6a9176e59d221ba": {
-      "req": "공고 경력란: 경력",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "c431969bf6498889": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "5fb496403a16f261": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "0a9658145f8b1315": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "a35480dd67b21708": {
-      "req": "공고 경력란: 신입/경력",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "b4da4ab816a01f5d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "cdc524dc0ed555b6": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "ded0481d66898543": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": true,
-      "gv": 3
-    },
-    "1cd3b5187b85708e": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "bd21d439eb0fbefd": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "573c290139319a05": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": true,
-      "gv": 3
-    },
-    "2483268a8918aa7e": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": true,
-      "gv": 3
-    },
     "f3b669289e59ca83": {
       "req": "",
       "block": false,
       "auto": true
-    },
-    "ad5ec967891f611c": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-02-24",
-      "grad": false,
-      "gv": 3
-    },
-    "914486baab23d45d": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "grad": false,
-      "gv": 3,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31",
-      "time_site": true
-    },
-    "6a11f72f563b4757": {
-      "req": "공고 경력란: 경력 1년이상",
-      "block": true,
-      "auto": true,
-      "gt": 3,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-23"
-    },
-    "f1f8aabfbb29b232": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 2,
-      "tries": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "998d87b4bf4bce01": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-01",
-      "grad": false,
-      "gv": 3
-    },
-    "0921904e647e22d3": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-02",
-      "grad": false,
-      "gv": 3
-    },
-    "21cf249070e7e711": {
-      "req": "공고 경력란: 신입/경력",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-06",
-      "grad": false,
-      "gv": 3
-    },
-    "59d1a30d09509fd5": {
-      "req": "공고 경력란: 경력 1~3년",
-      "block": true,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-06",
-      "grad": false,
-      "gv": 3
-    },
-    "f72f1c0f04037547": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-07",
-      "grad": false,
-      "gv": 3
-    },
-    "99a19fed92466a66": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-07",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "f4acc9ece6746056": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-08",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "1e3e4733dbb5635f": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-14",
-      "grad": true,
-      "gv": 3
-    },
-    "d6172e1356f34a23": {
-      "req": "공고 경력란: 경력, 본문엔 신입 가능 표현 있음 (원문 확인)",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-14",
-      "grad": true,
-      "gv": 3
-    },
-    "edb585d6c9afdfa9": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-16",
-      "gt": 3,
-      "gt_srv": 3
-    },
-    "c495fa9fd4cb084a": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-17",
-      "grad": false,
-      "gv": 3
-    },
-    "8540487a4078a666": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-30",
-      "grad": true,
-      "gv": 3
-    },
-    "cd1d626bae3f10f5": {
-      "req": "공고 경력란: 신입",
-      "block": false,
-      "auto": true,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "aa80fba4d7bd8c87": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "be4e061d14441175": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-02-16",
-      "grad": false,
-      "gv": 3
-    },
-    "d399736ba5ca1868": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "91e297301e97c5d7": {
-      "req": "공고 경력란: 경력",
-      "block": true,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt_srv": 3,
-      "gt": 3
-    },
-    "a0e583f8e5d9a944": {
-      "req": "",
-      "block": false,
-      "auto": true
-    },
-    "ac7f0f3dbe235fa6": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-18"
     },
     "de2dcbf080d9fe98": {
       "req": "",
@@ -3370,135 +2533,7 @@
       "tv": 2,
       "td": "2026-12-30"
     },
-    "24ec47711a97662d": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "7da264753576c126": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "06f26e69c3433914": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "0c6b72d2c77abdbd": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "c2a7f5bc2c54e453": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "c70b5260ef7fe40e": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "a9a85162278e0bf3": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "0b7f9bdce19312c9": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "07c63e1a2adaea96": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "21783189c5484ac2": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-31"
-    },
-    "5230a4bcdaf1c71c": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-01"
-    },
-    "cfd6e10570999da4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-02"
-    },
-    "77e248236e02ed9a": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-02"
-    },
-    "9a9d5429815676c6": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-06"
-    },
     "c4a6ffaf0a88110d": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-07"
-    },
-    "07d0903876b4d4a1": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-07"
-    },
-    "78d07b2be95cf2bb": {
       "req": "",
       "block": false,
       "auto": true,
@@ -3610,14 +2645,6 @@
       "tv": 2,
       "td": "2027-01-08"
     },
-    "6f5f32cf846dc573": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-08"
-    },
     "010709d9f4b49c0a": {
       "req": "",
       "block": false,
@@ -3634,14 +2661,6 @@
       "tv": 2,
       "td": "2027-01-09"
     },
-    "8b4242b8b28173ef": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-09"
-    },
     "dd713dbabd639cce": {
       "req": "",
       "block": false,
@@ -3649,38 +2668,6 @@
       "time": "",
       "tv": 2,
       "td": "2027-01-09"
-    },
-    "d822443f3e4b233a": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-10"
-    },
-    "c3099f7621bfd517": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-13"
-    },
-    "62d4433d114fc847": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-13"
-    },
-    "78bf0e5c549620e4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-14"
     },
     "b74e490fac9b7b30": {
       "req": "",
@@ -3706,14 +2693,6 @@
       "tv": 2,
       "td": "2027-01-14"
     },
-    "30f0ec98a6973a3b": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-15"
-    },
     "33579c43c572f9d2": {
       "req": "",
       "block": false,
@@ -3722,87 +2701,7 @@
       "tv": 2,
       "td": "2027-01-16"
     },
-    "d8a726276232f4c3": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-16"
-    },
-    "d57e1fa09eefb4c0": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-16"
-    },
-    "0d2f79a177a0e6fe": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-18"
-    },
-    "a25f79b6986d749a": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-18"
-    },
-    "95f4477323bcdc2a": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-20"
-    },
-    "653ccf2ef94ee31c": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-20"
-    },
-    "1f6b37ceacc358a9": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-20"
-    },
-    "5d041acf5783e628": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-20"
-    },
     "be1e9c22c8c9bd02": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21"
-    },
-    "b4bbc1ac6f14116e": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21"
-    },
-    "0cb588262bbda5f8": {
       "req": "",
       "block": false,
       "auto": true,
@@ -3817,54 +2716,6 @@
       "time": "24:00",
       "tv": 2,
       "td": "2027-01-21"
-    },
-    "8e6aab43b2f36314": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-22"
-    },
-    "82b4674b31023da5": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-22"
-    },
-    "7ab607b52e406c44": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-22"
-    },
-    "cdfcdc0e37613bb1": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-22"
-    },
-    "e6aa867b190464e3": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-23"
-    },
-    "b5d9dd8a3e4dd45b": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-25"
     },
     "d37ccc8e65b6be40": {
       "req": "",
@@ -3882,110 +2733,6 @@
       "tv": 2,
       "td": "2027-01-25"
     },
-    "3afdc52dafa74690": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-26"
-    },
-    "30e4dd083b8f406c": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-30"
-    },
-    "84414835abf0763b": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-31"
-    },
-    "0f30378e54571bb6": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-31"
-    },
-    "604ef6f74682e144": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-01"
-    },
-    "1aa64e2753fd0278": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-06"
-    },
-    "0890928dca2c750b": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-02-10"
-    },
-    "c422d1f1cf2517e4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-13"
-    },
-    "80859e92bf4eaf86": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-14"
-    },
-    "6c6a96c71bba0043": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-20"
-    },
-    "45e7bfd6e32731eb": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-02-20"
-    },
-    "d43176cbc8b887bf": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-21"
-    },
-    "86b5f275d4e7a108": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-21"
-    },
     "32bedd1fea9f02a4": {
       "req": "",
       "block": false,
@@ -3993,22 +2740,6 @@
       "time": "24:00",
       "tv": 2,
       "td": "2027-02-24"
-    },
-    "4f95b738cb1d71fe": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2026-12-29"
-    },
-    "25878ac861a15aa2": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "23:59",
-      "tv": 2,
-      "td": "2027-01-16"
     },
     "6984cb93362b8e7c": {
       "req": "",
@@ -4033,403 +2764,6 @@
       "time": "24:00",
       "tv": 2,
       "td": "2027-01-25"
-    },
-    "89acc51b1c564b45": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-30",
-      "grad": false,
-      "gv": 3
-    },
-    "8f7aa2cf67c424de": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "76cfb47d4aa31e8b": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-31",
-      "gt": 3
-    },
-    "7ddd6f1a0e02d747": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-04",
-      "grad": false,
-      "gv": 3
-    },
-    "3b7ed732c1131d4d": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-07",
-      "grad": false,
-      "gv": 3
-    },
-    "6424b507c318e227": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-08",
-      "gt": 3
-    },
-    "4ca029a49bdcf735": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-15",
-      "grad": true,
-      "gv": 3
-    },
-    "cf8faaa1d1835cf9": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-16",
-      "gt": 3
-    },
-    "eb1cbf60df788a9f": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-17",
-      "gt": 3
-    },
-    "c5d54ae969a9fe24": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-21",
-      "grad": false,
-      "gv": 3
-    },
-    "bb41abd3b69d12d2": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-22",
-      "grad": false,
-      "gv": 3
-    },
-    "327998a978871579": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-22",
-      "gt": 3
-    },
-    "e2216b1d673a6f91": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-22",
-      "grad": false,
-      "gv": 3
-    },
-    "062abcb3340958da": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-22"
-    },
-    "7abc81cf9f358cb4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-26"
-    },
-    "7972afd668868d48": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "grad": true,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-26"
-    },
-    "870f005e0cc72be3": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-02-24"
-    },
-    "9e5c11aa274ae9d3": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "ebfb73a4425d4d34": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "6944fc9fce9df2ec": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "grad": false,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "85011c63d5da8723": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "gt": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "3862a1ecf051771f": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "gt": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "25d0ab00e46f1802": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "22a7744b24142d13": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "9548c1b259d666a1": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "75ad7b37a40f9575": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "68272259caee91a4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "ea501e5ca786a090": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "a67a9fedd833febe": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "94804004516f5c23": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "grad": true,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "228c0ddcd112535f": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "add3485cb691498c": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
-    },
-    "9ab931797ed475eb": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 2,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "077c4053e4b731e7": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "grad": true,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "9280a6b9bc5019a4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 2,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "e707f6cd9825b22e": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "grad": true,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "bfe69ca71c2c6671": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "grad": true,
-      "gv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31"
-    },
-    "c8ad2e86f35d8bbe": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "gt": 3
     },
     "18830abf70ec28e6": {
       "req": "",
@@ -4705,36 +3039,6 @@
       "grad": false,
       "gv": 3
     },
-    "67145810fd7759a9": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": false,
-      "gv": 3
-    },
-    "334f80c2479afafe": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "24:00",
-      "tv": 2,
-      "td": "2027-01-21",
-      "grad": false,
-      "gv": 3
-    },
-    "7ba63f57b6c70c66": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2099-12-31",
-      "grad": true,
-      "gv": 3
-    },
     "a04a47cf9de5f0bc": {
       "req": "원문에서 확인 필요",
       "block": false,
@@ -4746,21 +3050,244 @@
       "td": "2026-12-28",
       "gt_srv": 1
     },
-    "6590b54dfff82af7": {
+    "d26d949b90700331": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2026-12-31",
+      "gt_srv": 1
+    },
+    "931978ae3d18b305": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-01",
+      "gt_srv": 1
+    },
+    "bbc2c8a4b13b3027": {
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "time": "",
       "tv": 2,
       "td": "2027-01-02",
-      "grad": false,
-      "gv": 3
+      "gt_srv": 1
+    },
+    "a0d47969ed9da52b": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-06",
+      "gt_srv": 1
+    },
+    "ec2d87fc139c93c5": {
+      "req": "공고 경력란: 경력1년",
+      "block": true,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-06",
+      "gt_srv": 1
+    },
+    "20afe3ab9cd27d60": {
+      "req": "공고 경력란: 경력1년",
+      "block": true,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-06",
+      "gt_srv": 1
+    },
+    "38d801340c5d6106": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-07",
+      "gt_srv": 1
+    },
+    "207518056514c151": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-07",
+      "gt_srv": 1
+    },
+    "e9858d0362683d46": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-08",
+      "gt_srv": 1
+    },
+    "a41e4ec62ff28799": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-14",
+      "gt_srv": 1
+    },
+    "aff5beab710979c0": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-14",
+      "gt_srv": 1
+    },
+    "d595d39b9e88145d": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-16",
+      "gt_srv": 1
+    },
+    "1e60bbf08a5f9899": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-17",
+      "gt_srv": 1
+    },
+    "805c913baca854dd": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-21",
+      "gt_srv": 1
+    },
+    "e5f4130f941c99d1": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-21",
+      "gt_srv": 1
+    },
+    "eb2bd2826e756381": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-23",
+      "gt_srv": 1
+    },
+    "875e6bb3b4995d5b": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-01-31",
+      "gt_srv": 1
+    },
+    "0642f0df53ddea2e": {
+      "req": "공고 경력란: 신입",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-02-01",
+      "gt_srv": 1
+    },
+    "b3f6aee3c1990885": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-02-15",
+      "gt_srv": 1
+    },
+    "a6030474fb9c3bdd": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-02-16",
+      "gt_srv": 1
+    },
+    "1766b8a014fa38ee": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2027-02-16",
+      "gt_srv": 1
+    },
+    "31e30963dab55615": {
+      "req": "공고 경력란: 경력1년",
+      "block": true,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31",
+      "gt_srv": 1
+    },
+    "110163c62d801644": {
+      "req": "공고 경력란: 경력1년",
+      "block": true,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31",
+      "gt_srv": 1
+    },
+    "ea6c6d9fb2272e92": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31",
+      "gt_srv": 1
+    },
+    "fd64bdff7a5770ff": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31",
+      "gt_srv": 1
+    },
+    "b4e713740dc2ca85": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 2,
+      "td": "2099-12-31",
+      "gt_srv": 1
     }
   },
   "wk": {
     "11a09c3c3caa7dcc": "주말",
     "b3599ea5983b5a96": "일",
-    "1cd3b5187b85708e": "",
     "b8b42dd0e679b224": "",
     "d86ac937687e00e0": "",
     "6ef8a5b241eae7e3": "",
@@ -4770,15 +3297,12 @@
     "4f70e1bb35cde714": "토",
     "9c95fe199d49c51c": "",
     "5639bc3448a1c382": "",
-    "6944fc9fce9df2ec": "토",
-    "228c0ddcd112535f": "토",
     "da3d5d22dad18a38": "",
     "45a06cc16de1b741": "",
     "946ddd9b0fec9911": "토",
     "5a580d22389d819b": "주말",
     "95246521d0af7701": "",
     "e9c018d7ca95156e": "",
-    "c2a7f5bc2c54e453": "",
     "dd30fcb94993f055": "일",
     "ad69afea2745c63f": "토",
     "5cda1e3602b4fa3e": "토",
@@ -4791,12 +3315,10 @@
     "c4a6ffaf0a88110d": "",
     "a83242f2e85dded7": "",
     "e5d3dcca865e9bc4": "",
-    "62d4433d114fc847": "",
     "ef96a0cd32c85219": "",
     "276ef971467d72b0": "",
     "acaa50cad776f764": "",
     "0efe0752319535c7": "",
-    "25878ac861a15aa2": "",
     "03b2e07ce00538e9": "",
     "42ddb62651dab4f5": "토·일",
     "64d70329a9feb4d1": "",
@@ -4890,6 +3412,9 @@
     "b4b3acbe1c2a791a": "토",
     "b4e7752df168f6eb": "주말",
     "16646103412f799f": "토",
-    "a3e9e568db545a97": ""
+    "a3e9e568db545a97": "",
+    "da387fecdfe518a5": "",
+    "524226bc36273746": "",
+    "bd14aa125b8a4fdd": ""
   }
 }
