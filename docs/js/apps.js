@@ -261,14 +261,30 @@ function renderApBoard(all){
   // 결과를 기다리는 곳 (다음 일정이 안 적힌 것만)
   const waiting = all.filter(([, r]) => !apBlank(r) && /대기/.test(apProgress(r)) && !(r.next && dd(r.next) >= 0))
     .map(([id, r]) => ({ id, org: r.org, step: apProgress(r).replace(" 대기", "").replace("결과 ", ""), days: r.applied ? dd(r.applied) * -1 : null }));
-  if (!ev.length && !waiting.length){ box.hidden = true; box.innerHTML = ""; return; }
+  const asks = all.filter(([id, r]) => isAskPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null));
+  if (!ev.length && !waiting.length && !asks.length){ box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
-  box.innerHTML = `<h4>다가오는 일정 (3주)</h4>` + (ev.length ? ev.map(e => {
+  box.innerHTML = (asks.length ? `<h4>마감된 지원 예정, 지원했어?</h4>` + asks.map(([id, r]) =>
+    `<div class="ab-ask"><span class="ab-what"><b>${esc(r.org)}</b>${r.due ? ` <span>· ${esc(r.due.slice(5).replace("-", "."))} 마감</span>` : ""}</span><span class="ab-acts"><button type="button" class="btn sm primary" data-ask-yes="${esc(id)}">지원함</button><button type="button" class="btn sm" data-ask-no="${esc(id)}">안 했어</button></span></div>`
+  ).join("") + `<div class="ab-wait" style="margin-bottom:8px">답이 없으면 마감 ${PLAN_ASK_DAYS}일 뒤 휴지통으로 옮겨요.</div>` : "") + `<h4>다가오는 일정 (3주)</h4>` + (ev.length ? ev.map(e => {
     const n = dd(e.d);
     return `<div class="ab-row" data-ap="${esc(e.id)}"><span class="ab-date">${esc(e.d.slice(5).replace("-", "."))}(${wd(e.d)})</span><span class="ab-d${n <= 2 ? " hot" : ""}">${n === 0 ? "오늘" : "D-" + n}</span><span class="ab-what"><b>${esc(e.org)}</b> ${esc(e.what)}${e.sub ? ` <span>· ${esc(e.sub)}</span>` : ""}</span></div>`;
   }).join("") : `<div class="ab-wait" style="border:none;margin:0;padding:0">3주 안에 잡힌 일정은 없어요. 기록을 열어 '다음 일정'을 적으면 여기에 모여요.</div>`) +
   (waiting.length ? `<div class="ab-wait">결과 기다리는 중: ${waiting.map(w => `${esc(w.org)}(${esc(w.step)}${w.days != null && w.days >= 0 ? ` ${w.days}일째` : ""})`).join(" · ")}</div>` : "");
   box.querySelectorAll("[data-ap]").forEach(el => el.addEventListener("click", () => apOpen(el.dataset.ap)));
+  box.querySelectorAll("[data-ask-yes]").forEach(el => el.addEventListener("click", () => {
+    const id = el.dataset.askYes, r = loadApps()[id]; if (!r) return;
+    const s = [...(r.s || [])]; s[0] = s[0] || "대기";
+    const next = { ...r, applied: r.applied || r.due || apToday(), s };
+    apPut(id, next); apSyncStage(id, next);
+    toast(`${r.org}: 지원함으로 바꿨어요. 지원일이 다르면 기록을 열어 고쳐 주세요.`, "ok");
+  }));
+  box.querySelectorAll("[data-ask-no]").forEach(el => el.addEventListener("click", () => {
+    const id = el.dataset.askNo, r = loadApps()[id]; if (!r) return;
+    const next = { ...r, del: true, delAt: Date.now() };
+    apPut(id, next); apSyncStage(id, next);
+    toast(`${r.org} 기록을 휴지통으로 옮겼어요.`, "ok");
+  }));
 }
 function apOpen(id){
   AP_EDIT = id || null;
@@ -354,8 +370,9 @@ function apFromStars(){
   Object.entries(APP.bookmarks || {}).forEach(([id, b]) => {
     const j = apJob(id), key = "j:" + id, cur = all[key];
     if (!b || !b.starred) return;
-    // 공고가 마감됐고 실제 지원 기록이 없다면 별표(지원 예정)를 자동 해제한다
+    // 공고가 마감됐고 실제 지원 기록이 없다면, 일주일 동안 "지원했어?"를 물은 뒤 별표(지원 예정)를 해제한다
     if (j && dleft(j) < 0){
+      if (planDaysPast(cur || {}, j) <= PLAN_ASK_DAYS) return;
       const applied = cur && !cur.del && !apBlank(cur);
       if (!applied && !b.memo && (!b.stage || b.stage === "지원예정")){
         expiredBmIds.push(id);

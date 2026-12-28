@@ -148,12 +148,12 @@ function renderIntelSheet(){
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
   let html = (mission && !SHEET_CAT) ? `<div class="sheet-mission"><span>미션</span>${esc(mission)}</div>` : "";
-  html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo">${photoPicture(h.photo.url)}<img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="async" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="photoErr(this)">${photoPicture(h.photo.url) ? "</picture>" : ""}<figcaption><a ${h.photo.page ? `href="${esc(h.photo.page)}" target="_blank" rel="noopener"` : ""}>사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
+  html += (h.photo && !SHEET_CAT) ? `<figure class="sheet-photo">${photoPicture(h.photo.url)}<img src="${esc(h.photo.url)}" alt="${esc(found.name)} 전경" width="720" height="405" decoding="async" fetchpriority="high" style="${h.photo.pos?`object-position:${esc(h.photo.pos)};background-position:${esc(h.photo.pos)};`:""}${h.photo.thumb?`background-image:url(data:image/webp;base64,${esc(h.photo.thumb)})`:""}" onerror="photoErr(this)">${photoPicture(h.photo.url) ? "</picture>" : ""}<figcaption><a ${h.photo.page ? `href="${esc(safeUrl(h.photo.page))}" target="_blank" rel="noopener"` : ""}>사진: ${esc(h.photo.credit)} · ${esc(h.photo.license)}</a></figcaption></figure>` : "";
   if (showChat && h.summary) html += `<div class="sheet-sum">${esc(h.summary)}</div>`;
   else if (h.desc) html += `<div class="sheet-sum">${esc(h.desc)}</div>`;
   const bl = h.blind;
   if (bl && (!SHEET_CAT || SHEET_CAT === "_am")) html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${BLIND_LABEL[bl.type]||"블라인드 채용"}</h3>
-    <div class="exam-box"><div class="exam-box-det">${esc(bl.note||"")}</div>${bl.src ? `<div class="exam-box-det" style="margin-top:6px;color:var(--faint)">출처: ${bl.url ? `<a href="${esc(bl.url)}" target="_blank" rel="noopener">${esc(bl.src)}</a>` : esc(bl.src)}</div>` : ""}</div></div>`;
+    <div class="exam-box"><div class="exam-box-det">${esc(bl.note||"")}</div>${bl.src ? `<div class="exam-box-det" style="margin-top:6px;color:var(--faint)">출처: ${bl.url ? `<a href="${esc(safeUrl(bl.url))}" target="_blank" rel="noopener">${esc(bl.src)}</a>` : esc(bl.src)}</div>` : ""}</div></div>`;
   html += `<div class="chips" style="margin-bottom:14px">${catChips.map(([k,l,n]) =>
     `<button type="button" class="chip" data-scat="${k}" aria-pressed="${SHEET_CAT===k}">${l}<span class="n">${n}</span></button>`
   ).join("")}</div>`;
@@ -226,10 +226,10 @@ function renderIntelSheet(){
   const careerHref = hospMeta?.site || h.career_url || "";
   $("sheetFootActs").innerHTML =
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
-    (careerHref ? `<a class="btn sm" style="text-decoration:none" href="${esc(careerHref)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
+    (careerHref ? `<a class="btn sm" style="text-decoration:none" href="${esc(safeUrl(careerHref))}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
   const btnJobs = $("btnSheetJobs");
   if (btnJobs) btnJobs.addEventListener("click", () => {
-    $("intelModal").hidden = true;
+    closeSheetModal(); // 그냥 숨기면 화면 스크롤 잠금이 남는다
     setTab("jobs");
     STAR_ONLY = false; DEPT = "";
     // 일반종합 병원이나 경력 제외가 켜져 있으면 빈 목록이 나와서, 이 병원 공고가 다 보이게 푼다
@@ -700,7 +700,7 @@ function openFutureSheet(name){
   $("sheetTitle").textContent = f.name;
   setSheetLogo("");
   $("sheetSub").innerHTML = `<span class="ri-pill opt">${esc(f.year)}</span><span style="font-size:12px;color:var(--faint)">${esc(f.region)}</span>`;
-  $("sheetBody").innerHTML = `<figure class="sheet-photo to-photo">${photoPicture(img.url)}<img src="${esc(img.url)}" alt="${esc(f.name)} 조감도" decoding="async"${img.thumb ? ` style="background-image:url(data:image/webp;base64,${esc(img.thumb)})"` : ""} onerror="photoErr(this)">${photoPicture(img.url) ? "</picture>" : ""}<figcaption><a href="${esc(img.page)}" target="_blank" rel="noopener">${f.name === "근로복지공단 울산병원" ? "사진" : "조감도"}: ${esc(img.credit)}</a></figcaption></figure>
+  $("sheetBody").innerHTML = `<figure class="sheet-photo to-photo">${photoPicture(img.url)}<img src="${esc(img.url)}" alt="${esc(f.name)} 조감도" decoding="async"${img.thumb ? ` style="background-image:url(data:image/webp;base64,${esc(img.thumb)})"` : ""} onerror="photoErr(this)">${photoPicture(img.url) ? "</picture>" : ""}<figcaption><a href="${esc(safeUrl(img.page))}" target="_blank" rel="noopener">${f.name === "근로복지공단 울산병원" ? "사진" : "조감도"}: ${esc(img.credit)}</a></figcaption></figure>
     <div class="exam-box"><ul style="margin:0;padding-left:17px;font-size:13px;line-height:1.7">${row("규모", f.size)}${row("방사선사 신규(추정)", f.hire)}${row("채용 예상", f.when)}${row("준비", TO_PREP[f.type])}</ul></div>`;
   $("sheetBody").scrollTop = 0;
   $("sheetFootNote").textContent = "조감도는 계획안이라 실제와 다를 수 있음 · 일정은 2026년 12월 보도 기준";

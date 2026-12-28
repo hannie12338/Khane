@@ -209,6 +209,11 @@
   .ap-board .ab-d.hot{background:var(--warn-soft);color:var(--warn)}
   .ap-board .ab-what{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
   .ap-board .ab-what span{color:var(--muted)}
+  .data-fresh{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+  .data-fresh.warn{color:var(--amber)}
+  .data-fresh.err{color:var(--warn);font-weight:650}
+  .ap-board .ab-ask{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+  .ap-board .ab-ask .ab-acts{display:flex;gap:6px;flex-shrink:0}
   .ap-board .ab-wait{margin-top:6px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
   .ap-stats div{background:var(--surface-subtle);border:1px solid transparent;border-radius:var(--r-md);padding:10px 12px;font-size:12px;color:var(--muted)}
   .ap-stats b{display:block;font-size:20px;color:var(--ink)}
@@ -1196,6 +1201,12 @@
     .tabs .badge{font-size:10px;padding:1px 4px;min-width:0}
     .tabs .tab-full{display:none}
     .tabs .tab-short{display:inline}
+    /* 폰: 탭 막대를 아래에 고정해 긴 목록 중간에서도 엄지로 바로 바꾼다 */
+    .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;border-top:1px solid var(--line);border-bottom:none;padding-bottom:env(safe-area-inset-bottom)}
+    .tabs button{padding:12px 3px 11px}
+    .tabs button[aria-selected="true"]::after{top:0;bottom:auto}
+    body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(66px + env(safe-area-inset-bottom)) !important}
     .intel-banner{padding:10px 12px;gap:8px}
     .intel-banner .seg,#altModeSeg{display:flex;width:100%}
     .intel-banner .seg button,#altModeSeg button{flex:1 0 auto;justify-content:center;padding:0 7px;height:30px;font-size:11.5px;gap:3px;white-space:nowrap}
@@ -1737,6 +1748,7 @@
       <span>접수 중 <b id="mOpen">-</b> · 3일내 마감 <b class="soon-b" id="mSoon">-</b></span>
       <button type="button" class="mob-kpi-star" id="mStarBtn" aria-pressed="false">★ 지원 예정 <b id="mStar">0건</b></button>
     </div>
+    <div class="data-fresh" id="dataFresh" hidden></div>
     <div class="chips" id="fTierPills" role="group" aria-label="병원 등급 (누르면 그 등급만, 길게 누르거나 ⇧클릭하면 여러 개)">
       <button type="button" class="chip" data-jtier="" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-jtier="상급종합" aria-pressed="false">상급종합</button>
@@ -1761,7 +1773,8 @@
         <select id="fRegion"><option value="">전체 지역</option></select>
         <select id="fType">
           <option value="">전체 고용형태</option>
-          <option value="정규직">정규직</option>
+          <option value="정규직">정규직 + 형태 안 적힌 공고</option>
+          <option value="정규직!">정규직이라고 적힌 공고만</option>
           <option value="계약직">계약직</option>
           <option value="대체">휴직대체</option>
         </select>
@@ -1805,7 +1818,7 @@
       <div class="jobs-toggles">
         <label class="toggle-chip" id="onlyWkWrap" hidden><input type="checkbox" id="onlyWk"><span>토·일 근무만</span></label>
         <label class="toggle-chip"><input type="checkbox" id="hideCond"><span>경력 필수 공고 제외</span></label>
-        <label class="toggle-chip"><input type="checkbox" id="onlyGrad"><span>졸업예정자 가능만</span></label>
+        <label class="toggle-chip"><input type="checkbox" id="onlyGrad"><span>졸업예정자 안 되는 곳 숨기기</span></label>
       </div>
     </div>
     <div id="jobMapWrap" hidden>
@@ -2873,7 +2886,9 @@ function applyFontSize(sz){
 }
 applyFontSize(localStorage.getItem("radFont") || "normal");
 
-function esc(s){ return String(s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+// 링크에는 http(s) 주소만 넣는다 (javascript: 같은 주소가 섞여 들어와도 눌러서 실행되지 않게)
+function safeUrl(u){ const t = String(u || "").trim(); return /^https?:\/\//i.test(t) ? t : (t.startsWith("/") && !t.startsWith("//") ? t : "#"); }
 function toast(msg, kind=""){
   $("toastMsg").textContent = msg;
   $("toastDot").className = "dot " + (kind === "ok" ? "ok" : kind === "err" ? "err" : "accent");
@@ -2973,7 +2988,8 @@ function jobSpecFitBadge(j){
   const nc = normalizeAltCerts(prof);
   const altSpeakOk = hp.toeic_alt_speak && !hp.toeic_no_speak_alt && SPEAK_RANK[nc.speak] >= SPEAK_RANK[hp.toeic_alt_speak];
   const userToeic = Number(prof.toeic || 0);
-  if (hasToeicCut && userToeic > 0 && userToeic < hp.official_toeic_cut && !altSpeakOk){
+  // 스펙을 넣은 적 없으면 코드 기본 점수로 '미달'을 띄우지 않는다
+  if (hasToeicCut && hasSimProfile() && userToeic > 0 && userToeic < hp.official_toeic_cut && !altSpeakOk){
     return `<span class="emp-chip spec-no" title="저장된 내 스펙 기준">토익 ${hp.official_toeic_cut}+ 미달</span>`;
   }
   return "";
@@ -3057,11 +3073,23 @@ function savePrepChecks(obj, fromSync=false){
   }
 }
 
+// 지원 예정 기록의 마감이 며칠 지났는가 (마감 전이면 0)
+function planDaysPast(r, job){
+  const due = (job && apDue(job)) || (r && r.due) || "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(due)) return Math.max(0, Math.round((Date.parse(apToday()) - Date.parse(due)) / 86400000));
+  return job && dleft(job) < 0 ? 1 : 0;
+}
+const PLAN_ASK_DAYS = 7; // 마감 뒤 이 기간 동안은 "지원했어?"를 묻고, 답이 없으면 그다음에 정리한다
+// 지원 예정만 해 두고 마감된 지 PLAN_ASK_DAYS 일이 지난 기록 (바로 지우면 지원해 놓고 '지원함'을 깜빡한 기록까지 사라진다)
 function isExpiredPlan(r, job){
   if (!r || !apBlank(r)) return false;
-  if (job && dleft(job) < 0) return true;
-  if (r.due && /^\d{4}-\d{2}-\d{2}$/.test(r.due) && r.due < apToday()) return true;
-  return false;
+  return planDaysPast(r, job) > PLAN_ASK_DAYS;
+}
+// 마감은 지났지만 아직 묻는 중인 지원 예정 기록
+function isAskPlan(r, job){
+  if (!r || r.del || !apBlank(r) || r.noApply) return false;
+  const n = planDaysPast(r, job);
+  return n >= 1 && n <= PLAN_ASK_DAYS;
 }
 
 // 지원 현황(loadApps) + 마감 전 별표 공고 기준으로 취준 가이드 대상 병원과 실시간 진행 상태를 계산한다
@@ -3284,7 +3312,7 @@ function renderHospitals(){
         ${histHtml}
       </div>
       <div class="hcard-foot">
-        <a href="${esc(h.site)}" target="_blank" rel="noopener">채용사이트 &#8599;</a>
+        <a href="${esc(safeUrl(h.site))}" target="_blank" rel="noopener">채용사이트 &#8599;</a>
         <div class="hcard-foot-acts">${hIntelBtn}${toggleBtn}</div>
       </div>
     </div>`;
@@ -3404,8 +3432,29 @@ function isStale(h){ return h.status === "kr_only" && !!h.last_ok && h.last_ok.s
 function isLongStale(h){ return ["kr_only","error","warning"].includes(h.status) && !!h.last_ok && (new Date(String(APP.docs.updated||"").slice(0,10)) - new Date(h.last_ok.slice(0,10))) >= 3*86400000; }
 function shortDay(s){ const [, m, d] = String(s).slice(0,10).split("-"); return `${+m}/${+d}`; }
 
+// 공고를 언제 마지막으로 모았는지, 멈춘 곳이 있는지 (폰에서도 보이게)
+function renderDataFresh(){
+  const el = $("dataFresh"); if (!el) return;
+  const s = APP.docs.summary || {}, now = Date.now() + 9*3600000;
+  const age = t => { if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(String(t || ""))) return null; const ms = Date.parse(String(t).slice(0,16).replace(" ", "T") + ":00Z"); return isNaN(ms) ? null : (now - ms) / 3600000; };
+  const upd = APP.docs.updated || "", ua = age(upd);
+  if (ua === null){ el.hidden = true; return; }
+  const kst = new Date(now), h = kst.getUTCHours();
+  const ka = age(s.kr_ping_at), stale = s.stale_hospitals || 0, err = s.error_hospitals || 0;
+  const macDown = ka !== null && (ka >= 8 || (h >= 8 && h < 23 && ka >= 3));
+  const parts = [`${upd.slice(11,16)} 수집`];
+  let level = ua >= 6 ? "err" : ua >= 2 ? "warn" : "";
+  if (ua >= 6) parts.push("수집이 멈춘 것 같아요");
+  if (macDown){ parts.push(`국내 전용 병원(서울대 등)은 ${Math.floor(ka)}시간째 못 받음`); level = level || "warn"; }
+  else if (stale) { parts.push(`${stale}곳은 하루 넘게 못 받음`); level = level || "warn"; }
+  if (err) { parts.push(`오류 ${err}곳`); level = "err"; }
+  el.hidden = false;
+  el.className = "data-fresh" + (level ? " " + level : "");
+  el.textContent = parts.join(" · ");
+}
 function updateSummaryCards(){
   apFromStars();
+  renderDataFresh();
   const s = APP.docs.summary || {};
   const active = s.active_hospitals ?? s.total_hospitals ?? 0;
   const ok = s.ok_hospitals ?? 0;
@@ -3488,6 +3537,20 @@ async function primeFromCache(){
   setTimeout(() => { renderHospitals(); renderIntelTab(); }, 0);
   PRIMED_FROM_CACHE = true;
   return true;
+}
+// 홈 화면 앱처럼 오래 켜 둔 화면이 다시 앞으로 오면, 10분 넘게 지난 공고 목록은 조용히 새로 받는다
+let LAST_REFRESH_MS = Date.now();
+async function refreshIfStale(){
+  if (LOCAL_MODE || Date.now() - LAST_REFRESH_MS < 10 * 60000) return;
+  LAST_REFRESH_MS = Date.now();
+  try {
+    const d = await (await fetch("./jobs.json", { cache: "no-cache" })).json();
+    if (!d.updated || d.updated === APP.docs?.updated){ renderDataFresh(); return; }
+    const before = new Set((APP.docs?.jobs || []).map(j => j.id));
+    await refresh();
+    const added = (APP.docs.jobs || []).filter(j => !before.has(j.id) && dleft(j) >= 0 && j.tier !== "의원·로컬").length;
+    toast(added ? `새 공고 ${added}건이 들어왔어요` : "공고 목록을 새로 받았어요", "ok");
+  } catch (e) {}
 }
 async function refresh(updateForm=false){
   let intelP = null;
@@ -3898,7 +3961,7 @@ function openAltDetail(trackId){
 
   $("sheetFootNote").textContent = "2025~2026 공식 공고 기준 · 지원 전 최신 공고문 확인";
   $("sheetFootActs").innerHTML = (t.official_urls || []).map(u =>
-    `<a class="btn sm primary" style="text-decoration:none" href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.label)} &#8599;</a>`
+    `<a class="btn sm primary" style="text-decoration:none" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">${esc(u.label)} &#8599;</a>`
   ).join("");
   $("intelModal").hidden = false;
 }
@@ -4279,7 +4342,7 @@ function renderAltTab(){
       </div>
       <div class="alt-job-right">
         ${dlBadge}
-        <a class="btn sm primary" style="text-decoration:none" href="${esc(j.url)}" target="_blank" rel="noopener">공고 &#8599;</a>
+        <a class="btn sm primary" style="text-decoration:none" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">공고 &#8599;</a>
       </div>
     </div>`;
   }).join("");
@@ -4287,7 +4350,7 @@ function renderAltTab(){
 
   // 4. Quick portals
   $("altPortalChips").innerHTML = (ALT_DATA.quick_portals || []).map(p =>
-    `<a class="portal-link" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} &#8599;</a>`
+    `<a class="portal-link" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.name)} &#8599;</a>`
   ).join("");
 }
 
@@ -4495,12 +4558,15 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   if (loadSyncConfig()){ keepStorage(); syncPullAndMerge(true, true); }
   handlePairLink();
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000){
+    if (document.hidden) return;
+    refreshIfStale();
+    if (loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000){
       syncPullAndMerge(true, true);
     }
   });
   // 맥 앱은 창을 바꿔도 visibilitychange가 안 올 때가 있어 창이 앞으로 올 때도 맞춘다
   window.addEventListener("focus", () => {
+    refreshIfStale();
     if (loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000) syncPullAndMerge(true, true);
   });
   fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json", { cache: "no-cache" })

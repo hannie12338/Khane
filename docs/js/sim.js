@@ -147,7 +147,19 @@ function writeSimForm(p){
   updateSimExtBadge(nc);
 }
 
+// 내가 스펙을 넣은 적이 있는가 (없으면 코드 기본값이라 '미달' 같은 판정을 보여 주지 않는다)
+function hasSimProfile(){ try { return !!localStorage.getItem(SIM_STORAGE_KEY); } catch(e){ return false; } }
 function saveSimProfile(p, fromSync=false){
+  if (!fromSync){
+    // 탭을 열기만 해도 다시 계산되며 저장되면, 동기화 시각이 '지금'이 돼 다른 기기의 진짜 스펙을 덮는다.
+    // 실제로 바뀌었을 때만, 그리고 처음엔 기본값과 다를 때만 저장한다
+    let prev = null; try { prev = localStorage.getItem(SIM_STORAGE_KEY); } catch(e){}
+    if (prev === JSON.stringify(p)) return;
+    const sameAsDefault = Object.keys(SIM_DEFAULTS).every(k => k === "certs"
+      ? Object.values(p.certs || {}).every(v => !v)
+      : JSON.stringify(p[k]) === JSON.stringify(SIM_DEFAULTS[k]));
+    if (!prev && sameAsDefault) return;
+  }
   try { localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(p)); } catch(e){}
   if (!fromSync){
     markSyncMeta("sim_ts");
@@ -278,7 +290,8 @@ function predictHospital(name, model, hp, profile){
   }
 
   const margin = score - cutoff;
-  const unc = hp.data_grade === "실측앵커" ? 0.18 : (hp.data_grade === "표본보정" ? 0.28 : 0.38);
+  // 표본이 없는 '등급 추정' 병원은 범위를 넓게 잡는다 (좁으면 근거 없는 값이 확실해 보인다)
+  const unc = hp.data_grade === "실측앵커" ? 0.18 : (hp.data_grade === "표본보정" ? 0.28 : 0.6);
   let prob = simNormalCdf(margin / sig) * 100;
   let rLow = simNormalCdf((margin - unc) / sig) * 100;
   let rHigh = simNormalCdf((margin + unc) / sig) * 100;
@@ -752,7 +765,8 @@ function renderSimResults(){
           ${ageHintHtml}
         </div>`;
     }
-    const probText = r.exp_failed ? "경력 미달" : r.pf_pass ? "적부 통과" : simLevelLabel(r.prob, r.cut_failed);
+    const probText = r.exp_failed ? "경력 미달" : r.pf_pass ? "적부 통과"
+      : (r.data_grade === "티어추정" && !r.cut_failed ? "어림 " : "") + simLevelLabel(r.prob, r.cut_failed);
     const gap = r.viz ? (r.viz.myIdx - r.viz.cutIdx) : 0;
     const gapTxt = `컷 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
     const nextLbl = (r.stages || []).includes("필기") ? "필기 중심" : ((r.stages || []).includes("AI·인성") ? "AI·인성 중심" : "면접 중심");

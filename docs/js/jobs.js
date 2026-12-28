@@ -175,6 +175,12 @@ function dedupeJobs(){
   }
   if (drop.size) APP.docs.jobs = list.filter(j => !drop.has(j.id));
 }
+// 졸업예정자(면허 취득예정자)는 안 된다고 공고에 적힌 경우만. 언급이 없으면 숨기지 않는다
+function gradNo(j){
+  const t = String(j.field || "");
+  if (/(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?.{0,10}(?:불가|제외)/.test(t)) return true;
+  return ELIG[j.id]?.gno === true;
+}
 function gradOk(j){
   const t = String(j.field || "");
   if (/(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?.{0,10}(?:불가|제외)/.test(t)) return false;
@@ -190,7 +196,14 @@ function cleanDocTitles(){
     (list || []).forEach(j => { j.field = cleanTitle(j.field); }));
 }
 function sourceRank(j){ const n = j.note || ""; return ["잡코리아 수집","인크루트 수집","사람인 수집","메디잡 수집","고용24 수집","널스잡 수집"].some(k => n.includes(k)) ? 1 : 0; }
-function typeGroup(j){ if ((j.sub||"").includes("대체") || (empKind(j) || [])[0] === "휴직대체") return "대체"; if (j.type === "정규직") return "정규직"; return "계약직"; }
+// 고용형태 필터용 묶음. 형태를 모르는 공고(병원 공고의 2/3)는 '미확인'으로 따로 둔다 (계약직으로 몰면 대형병원 공채가 사라진다)
+function typeGroup(j){
+  const k = (empKind(j) || [])[0] || "";
+  if ((j.sub||"").includes("대체") || k === "휴직대체") return "대체";
+  if (k === "정규직" || k === "정규직전환") return "정규직";
+  if (k === "계약직" || k === "기간제" || k === "임시직" || k === "파트타임") return "계약직";
+  return "미확인";
+}
 function stageClass(st){
   if (st === "지원예정" || st === "관심") return "s-plan";
   if (st === "지원완료") return "s-applied";
@@ -484,7 +497,7 @@ function mapPopupHtml(pin){
   const orgs = [...pin.orgs].map(([org, jobs]) => {
     const rows = jobs.slice(0, 4).map(j => {
       const d = j.left >= 998 ? (j.left === 998 ? "상시" : "") : j.left === 0 ? "오늘 마감" : "D-" + j.left;
-      return `<li><a href="${esc(j.url || j.site)}" target="_blank" rel="noopener">${esc(shortTitle(j))}</a>${d ? ` <b class="${j.left <= 3 ? "soon" : ""}">${d}</b>` : ""}</li>`;
+      return `<li><a href="${esc(safeUrl(j.url || j.site))}" target="_blank" rel="noopener">${esc(shortTitle(j))}</a>${d ? ` <b class="${j.left <= 3 ? "soon" : ""}">${d}</b>` : ""}</li>`;
     }).join("");
     const more = jobs.length > 4 ? `<li>외 ${jobs.length - 4}건</li>` : "";
     return `<div class="map-org"><strong>${esc(org)}</strong><ul>${rows}${more}</ul>
@@ -525,7 +538,7 @@ function renderMapSidebar(pins){
     const jobItems = orgEntries.flatMap(([org, jobs]) => jobs.map(j => ({ org, j }))).slice(0, 4).map(({ org, j }) => {
       const lbl = orgEntries.length > 1 ? `[${org}] ${shortTitle(j)}` : shortTitle(j);
       const d = j.left >= 998 ? (j.left === 998 ? "상시" : "") : j.left === 0 ? "오늘" : "D-" + j.left;
-      return `<li><a href="${esc(j.url || j.site)}" target="_blank" rel="noopener">${esc(lbl)}</a>${d ? `<span class="dday ${j.left <= 3 ? "soon" : ""}" style="font-size:10px;padding:0 5px">${d}</span>` : ""}</li>`;
+      return `<li><a href="${esc(safeUrl(j.url || j.site))}" target="_blank" rel="noopener">${esc(lbl)}</a>${d ? `<span class="dday ${j.left <= 3 ? "soon" : ""}" style="font-size:10px;padding:0 5px">${d}</span>` : ""}</li>`;
     }).join("");
     const extraCnt = Math.max(0, pin.totalJobs - 4);
     const naverQ = orgEntries.length === 1 ? (orgEntries[0][0] + (pin.exact ? "" : " " + pin.place)) : (pin.place + " 병원");
@@ -686,11 +699,15 @@ function renderJobs(){
     }
     if (reg && j.region !== reg) return false;
     if (DEPT && (j.dept||"기타") !== DEPT) return false;
-    if (!alba && typ && typeGroup(j) !== typ) return false;
+    if (!alba && typ){
+      const g = typeGroup(j);
+      // '정규직'은 형태가 안 적힌 공고도 함께 보여 준다 (대형병원 공채는 제목에 형태가 없는 경우가 많다)
+      if (typ === "정규직" ? !(g === "정규직" || g === "미확인") : typ === "정규직!" ? g !== "정규직" : g !== typ) return false;
+    }
     if ($("fBlind").value && !blindMatch(findHospitalIntel(j.org)?.data, $("fBlind").value)) return false;
     if ($("fMod")?.value && !modMatch(findHospitalIntel(j.org)?.data, $("fMod").value)) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
-    if ($("onlyGrad").checked && !gradOk(j)) return false;
+    if ($("onlyGrad").checked && gradNo(j)) return false;
     if (q){
       const hay = `${j.org} ${j.field} ${j.place} ${deptLabel(j.dept)} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${ELIG[j.id]?.info||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -860,9 +877,9 @@ function renderJobs(){
           <div class="link-stack">
             <div class="link-btn-row">
               ${calBtn}${memoBtn}
-              <a class="link-primary" href="${esc(j.url||j.site)}" target="_blank" rel="noopener">공고 &#8599;</a>
+              <a class="link-primary" href="${esc(safeUrl(j.url||j.site))}" target="_blank" rel="noopener">공고 &#8599;</a>
             </div>
-            ${j.site && j.site !== j.url ? `<a class="link-sub" href="${esc(j.site)}" target="_blank" rel="noopener">채용사이트</a>` : ""}
+            ${j.site && j.site !== j.url ? `<a class="link-sub" href="${esc(safeUrl(j.site))}" target="_blank" rel="noopener">채용사이트</a>` : ""}
           </div>
         </td>
       </tr>`);
