@@ -76,6 +76,10 @@ def get_autostart_status() -> Dict[str, Any]:
 
 def set_autostart(enabled: bool, interval_minutes: int) -> Dict[str, Any]:
     interval_sec = max(1, min(1440, int(interval_minutes))) * 60
+    if enabled and not (ROOT / "data" / "collector.flag").exists():
+        st = get_autostart_status()
+        st["error"] = "수집 전용 맥(data/collector.flag)에서만 자동 수집을 켤 수 있습니다."
+        return st
     PLIST_PATH.parent.mkdir(parents=True, exist_ok=True)
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
 
@@ -413,6 +417,8 @@ class AppHandler(BaseHTTPRequestHandler):
             "/js/jobs.js": "application/javascript; charset=utf-8",
             "/js/intel.js": "application/javascript; charset=utf-8",
             "/js/sim.js": "application/javascript; charset=utf-8",
+            "/js/prep.js": "application/javascript; charset=utf-8",
+            "/js/alt.js": "application/javascript; charset=utf-8",
             "/geo.json": "application/json; charset=utf-8",
             "/kr_provinces.json": "application/json; charset=utf-8",
             "/kr_sigungu.json": "application/json; charset=utf-8",

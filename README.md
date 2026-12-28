@@ -59,8 +59,10 @@ python3 src/tracker.py --dry-run --write-docs
 # 2) 로컬 Mac 제어센터 서버 직접 실행
 python3 src/app_server.py
 
-# 3) 바탕화면 Mac 네이티브 앱 재빌드
+# 3) 바탕화면 Mac 네이티브 앱 재빌드 (맥북 배포: --zip 또는 --to user@macbook.local)
 bash scripts/build_app.sh
+bash scripts/build_app.sh --zip
+bash scripts/build_app.sh --to user@macbook.local
 ```
 
 ## GitHub Actions 24시간 무료 알림 설정
@@ -73,14 +75,19 @@ bash scripts/build_app.sh
 ## 맥 두 대로 개발하기
 
 - 프로젝트 위치는 두 맥 모두 `~/Developer/rad-job-tracker`. 아이클라우드 폴더에는 두지 않는다.
-- 15분 자동 수집·알림은 `data/collector.flag` 파일이 있는 맥(맥미니)에서만 돈다. 맥북에는 만들지 않는다.
+- 자동 수집·알림(`scripts/kr_auto.py`, `scripts/kr_sync.sh`, 설정의 자동 수집 켜기)은 `data/collector.flag` 파일이 있는 맥(맥미니)에서만 돈다. 맥북에는 만들지 않는다.
 - 맥북 처음 받기: `git clone --depth 1 https://github.com/hannie12338/Khane.git ~/Developer/rad-job-tracker`
 - 고치기 전에 `git pull`, 끝나면 `git push`. 한 번에 한 맥에서만 고친다.
 
 ## 화면 코드 위치
 
-- `docs/index.html` : 화면과 대부분의 기능
-- `docs/js/sync.js` : 맥·폰 동기화
-- `docs/js/apps.js` : 지원 현황 (화면 연결은 `initApps()`)
+- `docs/index.html` : 레이아웃·스타일·공통 유틸·부팅
+- `docs/js/sync.js` : 맥·폰 동기화 (비공개 Gist)
+- `docs/js/apps.js` : 지원 현황 (`initApps()`)
+- `docs/js/jobs.js` : 공고 목록·지도·필터·별표 (`initJobs()`)
+- `docs/js/intel.js` : 병원 정보·상세 시트·조감도·사진/로고 캐시 (`initIntel()`)
+- `docs/js/sim.js` : 서류 통과 추정 시뮬레이터 (`initSim()`)
+- `docs/js/prep.js` : 취준 가이드·중복지원 충돌 검사 (`initPrep()`)
+- `docs/js/alt.js` : 공공·타직종·해외 이민·자격 진단 (`initAlt()`)
 
-동기화·지원 현황을 고칠 때는 `index.html`에 다시 만들지 말고 위 파일을 고친다.
+각 기능을 고칠 때는 `index.html`에 다시 만들지 말고 해당 `docs/js/` 파일을 고친다.

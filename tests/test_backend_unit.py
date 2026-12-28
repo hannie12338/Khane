@@ -160,6 +160,20 @@ def test_extract_date_range():
     print("PASS test_extract_date_range")
 
 
+def test_autostart_requires_collector_flag():
+    import tempfile
+    import src.app_server as srv
+    orig_root = srv.ROOT
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            srv.ROOT = Path(td)
+            res = srv.set_autostart(True, 15)
+            assert "error" in res and "collector.flag" in res["error"], res
+    finally:
+        srv.ROOT = orig_root
+    print("PASS test_autostart_requires_collector_flag")
+
+
 def main():
     for fn in (
         test_volatile_title_and_job_id_stability,
@@ -171,9 +185,10 @@ def main():
         test_parttime_dates_and_long_failed,
         test_extract_date_range,
         test_review_fixes_1228,
+        test_autostart_requires_collector_flag,
     ):
         fn()
-    print("ALL 9 BACKEND UNIT TESTS PASSED")
+    print("ALL 10 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():

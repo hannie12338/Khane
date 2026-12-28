@@ -165,6 +165,28 @@ with sync_playwright() as p:
     v.locator(".sheet-sec.is-fold .sheet-sec-title").first.click()
     assert v.locator(".sheet-sec .sheet-sec-title[aria-expanded=true]").count() == 1
     print("ok 폰에서는 병원 창 항목이 접혀 있고 누르면 펴진다")
+    v.click("#btnCloseSheet")
+
+    # 메모/단계에서 '지원함' 저장 → 공고 '서류 결과 대기' · 지원 현황(오늘/대기) · 취준 가이드 '서류 대기' 연동
+    v.click("#tJobs"); v.click('#fTierPills [data-jtier=""]')
+    v.wait_for_selector("[data-bm-open]:visible")
+    memo_btn = v.locator("[data-bm-open]:visible").first
+    mjid = memo_btn.get_attribute("data-bm-open")
+    memo_btn.click()
+    v.select_option(f"#bmStage_{mjid}", "지원완료")
+    v.fill(f"#bmMemo_{mjid}", "자소서 제출 완료")
+    v.click(f'[data-bm-save="{mjid}"]')
+    v.wait_for_timeout(400)
+    app_rec = v.evaluate("id => loadApps()['j:' + id]", mjid)
+    today_kst = v.evaluate("apToday()")
+    assert app_rec and app_rec.get("applied") == today_kst and (app_rec.get("s") or [""])[0] == "대기", app_rec
+    pill_txt = v.locator(f'tr.job-row .stage-pill[data-bm-open="{mjid}"]').first.inner_text()
+    assert "서류" in pill_txt and "대기" in pill_txt, pill_txt
+    v.click("#tPrep"); v.wait_for_timeout(300)
+    assert "서류 대기" in v.inner_text("#prepCheatGrid") or "서류" in v.inner_text("#prepCheatGrid")
+    v.click("#tAlt"); v.wait_for_selector("#altTrackGrid .acard", timeout=10000)
+    assert v.locator("#altTrackGrid .acard").count() >= 10
+    print("ok 공고 메모 '지원함' 저장 시 지원 현황·취준 가이드·타직종 탭이 정상 연동된다")
 
     assert not a.errors and not c.errors and not v.errors, (a.errors, c.errors, v.errors)
     b.close()
