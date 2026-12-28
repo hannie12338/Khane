@@ -18821,6 +18821,23 @@
       "ri_hint": "RI 면허 응시 가능"
     },
     {
+      "id": "330a213afa64b56d",
+      "org": "(주)제이엘케이",
+      "title": "[제이엘케이] 의료 AI 세일즈 매니저 부산담당자 채용 (부울경)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55942122",
+      "deadline": "2027-01-14",
+      "days_left": 17,
+      "region": [
+        "서울",
+        "서울 강남구"
+      ],
+      "category": "의료AI·CRO",
+      "source": "사람인",
+      "salary": "",
+      "salary_est": 0,
+      "ri_hint": ""
+    },
+    {
       "id": "61fde9d750803849",
       "org": "(주)제이피아이",
       "title": "본사 비파괴검사원및 방사선 안전관리자(RI) 모집",
@@ -18881,23 +18898,6 @@
       "region": [
         "경기",
         "경기 평택시"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
-      "id": "18edfb7dec144889",
-      "org": "고려공업검사(주)",
-      "title": "비파괴검사원(신입/경력) 고려공업검사(주) 여수사업소",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55587688",
-      "deadline": "2027-01-15",
-      "days_left": 18,
-      "region": [
-        "전남",
-        "전남 여수시"
       ],
       "category": "검사·비파괴·안전",
       "source": "사람인",
@@ -19025,23 +19025,6 @@
       "ri_hint": ""
     },
     {
-      "id": "65e7a464d44828c7",
-      "org": "빔웍스",
-      "title": "(주)빔웍스 마케팅 어플리케이터 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55937382",
-      "deadline": "2027-01-27",
-      "days_left": 30,
-      "region": [
-        "대구",
-        "대구"
-      ],
-      "category": "의료기기·CAS/FSE",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
       "id": "baed5ff283b05121",
       "org": "(주)아이텍기술",
       "title": "[당진현장] 비파괴검사원 정규직 채용",
@@ -19143,5 +19126,6 @@
       "salary_est": 0,
       "ri_hint": ""
     }
-  ]
+  ],
+  "alt_synced_ts": 1798441070
 }
