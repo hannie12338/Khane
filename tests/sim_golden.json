@@ -1,0 +1,122 @@
+{
+  "3yr_low": {
+    "profile": {
+      "degree": "3년제",
+      "gpa": 3.5,
+      "toeic": 650,
+      "exp_tier": "무경력",
+      "exp_months": 0,
+      "dept": "영상",
+      "track": "정규직",
+      "kuksi": "",
+      "age": "",
+      "has_ri": false,
+      "certs": {}
+    },
+    "expected": {
+      "서울아산병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "삼성서울병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "세브란스병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "서울대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false },
+      "고려대학교 안암병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "인천광역시의료원": { "prob": 12.4, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "전북대학교병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false }
+    }
+  },
+  "4yr_mid": {
+    "profile": {
+      "degree": "4년제",
+      "gpa": 3.85,
+      "toeic": 850,
+      "exp_tier": "무경력",
+      "exp_months": 0,
+      "dept": "영상",
+      "track": "정규직",
+      "kuksi": "",
+      "age": "",
+      "has_ri": false,
+      "certs": {}
+    },
+    "expected": {
+      "서울아산병원": { "prob": 15.7, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "삼성서울병원": { "prob": 10.1, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "세브란스병원": { "prob": 43.9, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "서울대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false },
+      "고려대학교 안암병원": { "prob": 39.2, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "인천광역시의료원": { "prob": 54.6, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "전북대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false }
+    }
+  },
+  "4yr_top": {
+    "profile": {
+      "degree": "4년제",
+      "gpa": 4.3,
+      "toeic": 930,
+      "exp_tier": "무경력",
+      "exp_months": 0,
+      "dept": "영상",
+      "track": "정규직",
+      "kuksi": 230,
+      "age": "",
+      "has_ri": true,
+      "certs": {}
+    },
+    "expected": {
+      "서울아산병원": { "prob": 84, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "삼성서울병원": { "prob": 75.4, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "세브란스병원": { "prob": 96, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "서울대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false },
+      "고려대학교 안암병원": { "prob": 94.8, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "인천광역시의료원": { "prob": 99.8, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "전북대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false }
+    }
+  },
+  "exp_2yr": {
+    "profile": {
+      "degree": "4년제",
+      "gpa": 3.6,
+      "toeic": 750,
+      "exp_tier": "대병계약",
+      "exp_months": 24,
+      "dept": "영상",
+      "track": "계약직",
+      "kuksi": "",
+      "age": "",
+      "has_ri": false,
+      "certs": {}
+    },
+    "expected": {
+      "서울아산병원": { "prob": 20.1, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "삼성서울병원": { "prob": 12.5, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "세브란스병원": { "prob": 49, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "서울대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false },
+      "고려대학교 안암병원": { "prob": 88.9, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "인천광역시의료원": { "prob": 57.3, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "전북대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false }
+    }
+  },
+  "pub_com1": {
+    "profile": {
+      "degree": "4년제",
+      "gpa": 3.9,
+      "toeic": 650,
+      "exp_tier": "무경력",
+      "exp_months": 0,
+      "dept": "영상",
+      "track": "정규직",
+      "kuksi": "",
+      "age": "",
+      "has_ri": false,
+      "certs": { "com": 1 }
+    },
+    "expected": {
+      "서울아산병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "삼성서울병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "세브란스병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "서울대학교병원": { "prob": 95, "cut_failed": false, "pf_pass": true, "exp_failed": false },
+      "고려대학교 안암병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false },
+      "인천광역시의료원": { "prob": 55.7, "cut_failed": false, "pf_pass": false, "exp_failed": false },
+      "전북대학교병원": { "prob": 0, "cut_failed": true, "pf_pass": false, "exp_failed": false }
+    }
+  }
+}

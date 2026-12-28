@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 from src.classifier import (
     classify_dept,
     classify_employment,
+    extract_date_range,
     is_radiographer_job,
     make_job_id,
     strip_volatile_title,
@@ -136,6 +137,27 @@ def test_parttime_dates_and_long_failed():
     print("PASS test_parttime_dates_and_long_failed")
 
 
+def test_extract_date_range():
+    # 기본 YYYY.MM.DD ~ YYYY.MM.DD / 시각 포함 / 한글 년월일
+    assert extract_date_range("접수기간 2026.12.21 ~ 2026.12.28") == ("2026-12-21", "2026-12-28")
+    assert extract_date_range("2026-12-21 09:00 ~ 2026-12-31 17:00 마감") == ("2026-12-21", "2026-12-31")
+    assert extract_date_range("2026년 12월 21일 ~ 2027년 1월 5일") == ("2026-12-21", "2027-01-05")
+    # 2자리 연도
+    assert extract_date_range("기간: 26.12.20 ~ 26.12.29") == ("2026-12-20", "2026-12-29")
+    # 종료일 연도 생략 + 연말→연초 롤오버
+    assert extract_date_range("접수: 2026.12.21 ~ 12.28") == ("2026-12-21", "2026-12-28")
+    assert extract_date_range("접수: 2026.12.28 ~ 01.05") == ("2026-12-28", "2027-01-05")
+    # 등록일이 먼저 나오는 3개 날짜 텍스트에서 명시적 범위 우선
+    assert extract_date_range("등록일 2026.12.15 | 접수기간 2026.12.20 ~ 2026.12.29") == ("2026-12-20", "2026-12-29")
+    # "12월 5차" 는 날짜가 아니라 회차로 무시해야 함
+    assert extract_date_range("2026년 12월 5차 정규직 채용 (2026.12.21 ~ 2026.12.28)") == ("2026-12-21", "2026-12-28")
+    # 단일 날짜 / 잘못된 달력 날짜 / 빈 문자열
+    assert extract_date_range("마감일 2026.12.30") == ("2026-12-30", None)
+    assert extract_date_range("2026.02.31 ~ 2026.03.05") == ("2026-03-05", None)
+    assert extract_date_range("") == (None, None)
+    print("PASS test_extract_date_range")
+
+
 def main():
     for fn in (
         test_volatile_title_and_job_id_stability,
@@ -145,9 +167,10 @@ def main():
         test_merge_helpers,
         test_app_server_security_guards,
         test_parttime_dates_and_long_failed,
+        test_extract_date_range,
     ):
         fn()
-    print("ALL 7 BACKEND UNIT TESTS PASSED")
+    print("ALL 8 BACKEND UNIT TESTS PASSED")
 
 
 if __name__ == "__main__":

@@ -103,6 +103,26 @@ with sync_playwright() as p:
     assert not bad, bad
     print("ok 서류 통과 추정: 모든 병원에서 0~100 범위이고 스펙이 오르면 낮아지지 않는다")
 
+    golden = json.loads((pathlib.Path(__file__).resolve().parent / "sim_golden.json").read_text(encoding="utf-8"))
+    drift = a.evaluate("""async (golden) => {
+      const P = await (await fetch('./sim_params.json')).json();
+      const diffs = [];
+      for (const [cid, spec] of Object.entries(golden)) {
+        for (const [hosp, exp] of Object.entries(spec.expected)) {
+          const hp = P.hospitals[hosp];
+          if (!hp) { diffs.push([cid, hosp, 'missing hospital']); continue; }
+          const r = predictHospital(hosp, P.model, hp, spec.profile);
+          const prob = Number(r.prob.toFixed(2));
+          if (Math.abs(prob - exp.prob) > 0.1 || !!r.cut_failed !== exp.cut_failed || !!r.pf_pass !== exp.pf_pass || !!r.exp_failed !== exp.exp_failed) {
+            diffs.push([cid, hosp, { got: { prob, cut_failed: !!r.cut_failed, pf_pass: !!r.pf_pass, exp_failed: !!r.exp_failed }, exp }]);
+          }
+        }
+      }
+      return diffs;
+    }""", golden)
+    assert not drift, f"서류 통과 추정 고정값 변경 감지: {drift}"
+    print("ok 서류 통과 추정: 예시 스펙 5종 고정값 일치")
+
     ctx = b.new_context(service_workers="block", viewport={"width": 390, "height": 800})
     v = ctx.new_page(); v.errors = []
     v.on("pageerror", lambda e: v.errors.append(str(e)))
