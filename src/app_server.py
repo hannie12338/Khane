@@ -411,6 +411,7 @@ class AppHandler(BaseHTTPRequestHandler):
             "/js/sync.js": "application/javascript; charset=utf-8",
             "/js/apps.js": "application/javascript; charset=utf-8",
             "/js/jobs.js": "application/javascript; charset=utf-8",
+            "/js/intel.js": "application/javascript; charset=utf-8",
             "/geo.json": "application/json; charset=utf-8",
             "/kr_provinces.json": "application/json; charset=utf-8",
             "/kr_sigungu.json": "application/json; charset=utf-8",
