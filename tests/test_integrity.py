@@ -42,8 +42,10 @@ def test_hospital_intel_completeness() -> None:
         ph = h.get("photo")
         if isinstance(ph, dict):
             src = ph.get("url") or ph.get("src") or ph.get("file") or ""
-            if src and not src.startswith("http") and not (DOCS / src.lstrip("./")).exists():
-                broken_photos.append((name, src))
+            if src and not src.startswith("http"):
+                # Hospital photos are served from Cloudflare R2 (`photos/<12-hex>.webp`)
+                if not re.fullmatch(r"photos/[0-9a-f]{12}\.webp", src) and not (DOCS / src.lstrip("./")).exists():
+                    broken_photos.append((name, src))
         if (h.get("blind") or {}).get("type") == "unknown":
             unknown_blind.append(name)
         if h.get("tier") == "상급종합":
