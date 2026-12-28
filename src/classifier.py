@@ -96,7 +96,7 @@ def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
 
     if re.search(r"정규직|무기계약|공무직", t) and not re.search(r"비정규직|정규직\s*전환|전환\s*조건", t):
         emp_type = "정규직"
-    elif re.search(r"파트타임|시간제|단시간|아르바이트|오전근무|오후근무", t):
+    elif re.search(r"파트타임|(?<!탄력적근로)(?<!탄력적 근로)(?<!탄력근로)(?<!유연근무)(?<!선택적근로)시간제|단시간|아르바이트|오전근무|오후근무", t):
         emp_type = "파트타임"
     elif re.search(r"임시직", t):
         emp_type = "임시직"

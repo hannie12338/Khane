@@ -280,9 +280,11 @@ def _parse_mmdd_deadline(text: str) -> Optional[str]:
         except ValueError:
             pass
     # Prioritize explicit ~MM.DD end date over start date in ranges like "12.20 ~ 12.28"
-    m = re.search(r"~\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*\([월화수목금토일]\))?(?!\d)", text) or re.search(
-        r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*\([월화수목금토일]\))?(?!\d)", text
-    )
+    # 날짜 뒤에 T·년·천·만·점·%·배 같은 단위가 붙으면 날짜가 아니다 ("1.5T", "2.5년", "3.5 이상")
+    not_unit = r"(?!\d)(?!\s*(?:T\b|t\b|년|천|만|점|%|배|이상|이하|개월|명|kg|cm))"
+    m = re.search(r"~\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*\([월화수목금토일]\))?" + not_unit, text)
+    if not m:
+        m = re.search(r"(?<![\d.])(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*\([월화수목금토일]\))?" + not_unit, text)
     if m:
         mo, day = int(m.group(1)), int(m.group(2))
         if 1 <= mo <= 12 and 1 <= day <= 31:

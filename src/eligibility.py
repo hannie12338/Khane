@@ -33,7 +33,7 @@ MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리�
 REQ_VER = 2  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고를 다시 읽는다.
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
-GRAD_VER = 3  # 졸업예정자 판별 방식이 바뀌면 올린다
+GRAD_VER = 4  # 졸업예정자 판별 방식이 바뀌면 올린다 (4: 불가가 적힌 경우만 gno 로 따로 표시)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
@@ -55,6 +55,12 @@ def grad_ok(text: str) -> bool:
     text = re.sub(r"\s+", " ", (text or "").replace("（", "(").replace("）", ")"))
     text = _GRAD_DOC.sub(" ", text)
     return bool(_GRAD_YES.search(text)) and not _GRAD_NO.search(text) and not _GRAD_MUST.search(text)
+
+def grad_no(text: str) -> bool:
+    """졸업(예정)자·면허 취득예정자는 지원할 수 없다고 적혀 있는가. 언급이 없으면 False(불가로 단정하지 않는다)."""
+    text = re.sub(r"\s+", " ", (text or "").replace("（", "(").replace("）", ")"))
+    text = _GRAD_DOC.sub(" ", text)
+    return bool(_GRAD_NO.search(text) or _GRAD_MUST.search(text))
 
 _SECTION = re.compile(r"응시\s*자격|지원\s*자격|자격\s*요건|자격\s*조건|필수\s*(?:사항|조건)|\[필수\]")
 _EXP = re.compile(
@@ -613,7 +619,7 @@ def update_eligibility(
                 done += 1
                 finish()
                 continue
-        entry.update({"grad": found, "gv": GRAD_VER})
+        entry.update({"grad": found, "gno": (not found) and grad_no(body), "gv": GRAD_VER})
         entries[jid] = entry
         done += 1
         finish()

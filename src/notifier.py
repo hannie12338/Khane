@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import json
+import urllib.error
 import os
 import time
 from typing import Any, Dict, List, Optional
@@ -87,13 +88,19 @@ class TelegramNotifier:
             payload["reply_markup"] = {"inline_keyboard": buttons}
 
         url = f"https://api.telegram.org/bot{self.token}/sendMessage"
-        resp = fetch(
-            url,
-            method="POST",
-            json_bytes=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-            timeout=12,
-            retries=2,
-        )
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        try:
+            resp = fetch(url, method="POST", json_bytes=body, timeout=12, retries=2)
+        except urllib.error.HTTPError as e:
+            # 429(너무 자주 보냄)는 텔레그램이 알려 준 시간만큼 기다렸다가 한 번 더 보낸다
+            if e.code != 429:
+                raise
+            try:
+                wait = int(json.loads(e.read().decode("utf-8", "replace")).get("parameters", {}).get("retry_after", 5))
+            except Exception:
+                wait = 5
+            time.sleep(min(max(wait, 1), 30))
+            resp = fetch(url, method="POST", json_bytes=body, timeout=12, retries=1)
         data = json.loads(resp.text)
         if not data.get("ok"):
             raise RuntimeError(f"Telegram API error: {data}")

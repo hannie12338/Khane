@@ -26,6 +26,7 @@ from statistics import NormalDist
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES_CSV = ROOT / "data" / "spec_samples.csv"
+MIN_SHRINK_N = 5  # 병원별 표본 보정에 필요한 최소 표본 수
 AGGREGATES_JSON = ROOT / "data" / "spec_aggregates.json"
 INTEL_JSON = ROOT / "docs" / "hospital_intel.json"
 OUT_JSON = ROOT / "docs" / "sim_params.json"
@@ -477,6 +478,10 @@ def calibrate() -> dict:
             implied_cs.append((c_imp, w_imp))
 
         n_samples = len(implied_cs)
+        # 표본이 5건 미만이면 병원별로 보정하지 않는다: 공개 파일(sim_params.json)의 병원 평균이
+        # 사실상 한두 사람의 스펙이 되는 것을 막고, 너무 적은 표본으로 결과가 흔들리지 않게 한다
+        if n_samples < MIN_SHRINK_N and data_grade != "실측앵커":
+            n_samples = 0
         if n_samples > 0:
             w_sum = sum(w for _, w in implied_cs)
             c_obs_mean = sum(c * w for c, w in implied_cs) / w_sum

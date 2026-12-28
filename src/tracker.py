@@ -63,8 +63,11 @@ SLOW_EVERY_HOURS = 11.5
 
 
 def _checked_recently(health: Dict[str, Any], now_str: str) -> bool:
+    # 해외 IP 차단(kr_only) 병원은 서버가 매번 '확인 시각'만 갱신하고 실제로는 못 들어간다.
+    # 그 시각을 믿으면 맥도 건너뛰어 아무도 안 긁게 되므로, 실제로 성공한 시각(last_ok)으로 판단한다
+    ref = health.get("last_ok") if health.get("status") == "kr_only" else health.get("last_checked")
     try:
-        last = dt.datetime.strptime(str(health.get("last_checked"))[:16], "%Y-%m-%d %H:%M")
+        last = dt.datetime.strptime(str(ref)[:16], "%Y-%m-%d %H:%M")
         now = dt.datetime.strptime(now_str[:16], "%Y-%m-%d %H:%M")
     except ValueError:
         return False
@@ -609,6 +612,31 @@ def _sanitize_cached_job(
 STALE_DAYS = 3
 
 
+KR_FRESH_HOURS = 24  # 국내 전용 병원은 맥이 이 시간 안에 성공했을 때만 '정상'으로 센다
+
+
+def _hours_since(ts: str, now: dt.datetime) -> float:
+    try:
+        t = dt.datetime.strptime(str(ts)[:16], "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo)
+    except ValueError:
+        return 1e9
+    return (now - t).total_seconds() / 3600
+
+
+def kr_only_stale(h: Dict[str, Any], now: dt.datetime) -> bool:
+    return h.get("status") == "kr_only" and _hours_since(h.get("last_ok") or "", now) > KR_FRESH_HOURS
+
+
+def mac_silent_hours(ping_at: str, now: dt.datetime) -> float:
+    """맥미니(국내 IP 수집기)가 마지막으로 신호를 보낸 뒤 지난 시간. 밤에는 원래 조용하니 낮 기준을 따로 둔다."""
+    return _hours_since(ping_at, now)
+
+
+def mac_down(ping_at: str, now: dt.datetime) -> bool:
+    hrs = mac_silent_hours(ping_at, now)
+    return hrs >= 8 or (8 <= now.hour < 23 and hrs >= 3)
+
+
 def long_failed(statuses: List[Dict[str, Any]], today: dt.date) -> List[Dict[str, Any]]:
     """마지막 성공이 STALE_DAYS일 넘게 지난 병원. 국내 전용은 맥에서 못 받아도 오류가 안 나서 여기서만 드러난다."""
     out = []
@@ -618,6 +646,9 @@ def long_failed(statuses: List[Dict[str, Any]], today: dt.date) -> List[Dict[str
         try:
             last = dt.date.fromisoformat(str(h.get("last_ok") or "")[:10])
         except ValueError:
+            # 한 번도 성공한 적 없는 국내 전용 사이트(메디잡 등)도 '오래됨'으로 본다
+            if h.get("status") == "kr_only":
+                out.append({"name": h["name"], "last_ok": "기록 없음"})
             continue
         if (today - last).days >= STALE_DAYS:
             out.append({"name": h["name"], "last_ok": str(h["last_ok"])[:10]})
@@ -1609,6 +1640,9 @@ def _run_scan_locked(
     # 알림 없는 수집(kr_sync 의 --dry-run)에서 처음 본 공고는 표시를 남겨,
     # 다음 정식 실행에서 텔레그램을 보낸다.
     pending_ids = {p.get("id") for p in (prev_docs.get("jobs") or []) if p.get("unalerted")}
+    # unalerted 값이 숫자면 전송 실패로 다시 보내는 횟수다
+    alert_tries = {p.get("id"): p.get("unalerted") for p in (prev_docs.get("jobs") or [])
+                   if isinstance(p.get("unalerted"), int) and not isinstance(p.get("unalerted"), bool)}
     new_ids = {j["id"] for j in new_jobs}
     for j in all_rad_jobs:
         flagged = bool(j.pop("unalerted", False)) or j["id"] in pending_ids
@@ -1616,11 +1650,17 @@ def _run_scan_locked(
             continue
         if dry_run:
             if flagged or j["id"] in new_ids:
-                j["unalerted"] = True
+                j["unalerted"] = alert_tries.get(j["id"], True)
         elif flagged and j["id"] not in new_ids:
             new_jobs.append(j)
             new_ids.add(j["id"])
 
+    # 공고 주소는 http(s)만 남긴다 (병원 게시판에 javascript: 같은 주소가 섞여도 공개 화면에 그대로 싣지 않는다)
+    for j in all_rad_jobs:
+        for k in ("url", "site"):
+            v = str(j.get(k) or "").strip()
+            if v and not re.match(r"https?://", v, re.I):
+                j[k] = j.get("site") if k == "url" and re.match(r"https?://", str(j.get("site") or ""), re.I) else ""
     all_rad_jobs.sort(key=_job_sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
@@ -1628,7 +1668,11 @@ def _run_scan_locked(
 
     active_statuses = [h for h in hospital_statuses if h["active"]]
     total_active = len(active_statuses)
-    ok_hospitals = sum(1 for h in active_statuses if h["status"] in ("ok", "kr_only"))
+    now_kst = dt.datetime.now(KST)
+    stale_kr = [h for h in active_statuses if kr_only_stale(h, now_kst)]
+    for h in stale_kr:
+        h["stale"] = True
+    ok_hospitals = sum(1 for h in active_statuses if h["status"] in ("ok", "kr_only") and not h.get("stale"))
     warn_hospitals = sum(1 for h in active_statuses if h["status"] == "warning")
     err_hospitals = sum(1 for h in active_statuses if h["status"] == "error")
 
@@ -1649,6 +1693,8 @@ def _run_scan_locked(
             "ok_hospitals": ok_hospitals,
             "warning_hospitals": warn_hospitals,
             "error_hospitals": err_hospitals,
+            "stale_hospitals": len(stale_kr),
+            "kr_ping_at": str(load_json(STATE_PATH.parent / "kr_ping.json", {}).get("at") or ""),
             "open_jobs": len(open_jobs),
             "clinic_open_jobs": len(clinic_open_jobs),
             "alt_open_jobs": len(alt_open_jobs),
@@ -1680,6 +1726,7 @@ def _run_scan_locked(
     alert_on_first = os.environ.get("ALERT_ON_FIRST_RUN", "").lower() in ("1", "true", "yes")
 
     alerts_sent = 0
+    failed_alert_ids: set = set()
     if not dry_run:
         try:
             if settings.get("alert_on_new_job", True):
@@ -1702,14 +1749,20 @@ def _run_scan_locked(
                             try:
                                 if notifier.notify_new_jobs_digest(priority_new, silent=False):
                                     alerts_sent += 1
+                                elif notifier.enabled:
+                                    failed_alert_ids.update(j["id"] for j in priority_new)
                             except Exception as e:
+                                failed_alert_ids.update(j["id"] for j in priority_new)
                                 print(f"[Telegram priority digest error] {e}")
                         else:
                             for j in priority_new:
                                 try:
                                     if notifier.notify_new_job(j, silent=False):
                                         alerts_sent += 1
+                                    elif notifier.enabled:
+                                        failed_alert_ids.add(j["id"])
                                 except Exception as e:
+                                    failed_alert_ids.add(j["id"])
                                     print(f"[Telegram job alert error] {j['org']}: {e}")
 
                     if secondary_new:
@@ -1721,14 +1774,20 @@ def _run_scan_locked(
                                     heading=f"신규 공공·종합병원 공고 {len(secondary_new)}건",
                                 ):
                                     alerts_sent += 1
+                                elif notifier.enabled:
+                                    failed_alert_ids.update(j["id"] for j in secondary_new)
                             except Exception as e:
+                                failed_alert_ids.update(j["id"] for j in secondary_new)
                                 print(f"[Telegram secondary digest error] {e}")
                         else:
                             for j in secondary_new:
                                 try:
                                     if notifier.notify_new_job(j, silent=True):
                                         alerts_sent += 1
+                                    elif notifier.enabled:
+                                        failed_alert_ids.add(j["id"])
                                 except Exception as e:
+                                    failed_alert_ids.add(j["id"])
                                     print(f"[Telegram job alert error] {j['org']}: {e}")
 
             if deadline_changes and was_initialized and settings.get("alert_on_new_job", True):
@@ -1757,6 +1816,25 @@ def _run_scan_locked(
                     except Exception as e:
                         print(f"[Telegram stale alert error] {e}")
                 state["stale_alerted"] = sorted(stale_seen)
+                # 맥미니가 멈추면 국내 전용 병원(서울대 등)이 조용히 안 긁힌다. 서버에서만 지켜본다
+                if os.environ.get("GITHUB_ACTIONS"):
+                    ping_at = str(load_json(STATE_PATH.parent / "kr_ping.json", {}).get("at") or "")
+                    down = bool(ping_at) and mac_down(ping_at, now_kst)
+                    try:
+                        if down and not state.get("mac_down_alerted"):
+                            hrs = int(mac_silent_hours(ping_at, now_kst))
+                            if notifier.send_message(
+                                f"⚠️ 맥미니 국내 수집이 {hrs}시간째 멈춰 있어요 (마지막 신호 {ping_at[5:]}).\n"
+                                "서울대병원 등 국내 IP 전용 병원 공고가 늦게 뜰 수 있어요. 맥미니가 켜져 있는지, 잠자기 상태인지 확인해 주세요."
+                            ):
+                                alerts_sent += 1
+                                state["mac_down_alerted"] = now_str
+                        elif not down and state.get("mac_down_alerted"):
+                            if notifier.send_message("✅ 맥미니 국내 수집이 다시 돌아요.", silent=True):
+                                alerts_sent += 1
+                            state.pop("mac_down_alerted", None)
+                    except Exception as e:
+                        print(f"[Telegram mac heartbeat error] {e}")
                 if recovered_portals:
                     try:
                         if notifier.notify_recoveries(recovered_portals):
@@ -1817,6 +1895,15 @@ def _run_scan_locked(
                 except Exception as e:
                     print(f"[Telegram daily summary error] {e}")
         finally:
+            # 텔레그램 전송에 실패한 새 공고는 '알림 대기'로 남겨 다음 실행에서 다시 보낸다 (최대 5번)
+            if failed_alert_ids:
+                for j in all_rad_jobs:
+                    if j["id"] in failed_alert_ids:
+                        tries = int(alert_tries.get(j["id"], 0)) + 1
+                        if tries <= 5:
+                            j["unalerted"] = tries
+                save_json(DOCS_JOBS_PATH, docs_payload)
+                print(f"[Telegram] 전송 실패 {len(failed_alert_ids)}건을 다음 실행에 다시 보냄")
             open_ids = {j["id"] for j in open_jobs}
             open_fps = {make_job_fingerprint(j["org"], j["field"]) for j in open_jobs}
             state["initialized"] = True

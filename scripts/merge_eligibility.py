@@ -24,6 +24,8 @@ def merge(mine, theirs):
         if old.get("gv", 0) > merged.get("gv", 0):
             merged["grad"] = old.get("grad")
             merged["gv"] = old["gv"]
+            if "gno" in old:
+                merged["gno"] = old["gno"]
         jobs[jid] = merged
     return {**mine, "jobs": jobs, "wk": {**(theirs.get("wk") or {}), **(mine.get("wk") or {})}}
 

@@ -8,6 +8,7 @@ import hashlib
 import hmac
 import json
 import re
+import urllib.error
 import urllib.request
 from typing import Any, Dict
 
@@ -55,13 +56,27 @@ def gist_bookmarks(sync_code: str) -> Dict[str, Any]:
     try:
         cfg = json.loads(base64.b64decode(b64 + "=" * (-len(b64) % 4)))
         token, gist_id = str(cfg["t"]).strip(), str(cfg["g"]).strip()
-        req = urllib.request.Request(
-            f"https://api.github.com/gists/{gist_id}",
-            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            files = json.load(resp).get("files") or {}
-        data = json.loads((files.get(SYNC_FILE) or {}).get("content") or "{}")
+        url = f"https://api.github.com/gists/{gist_id}"
+
+        def get(headers: Dict[str, str]) -> Dict[str, Any]:
+            req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", **headers})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return json.load(resp)
+
+        try:
+            gist = get({"Authorization": f"Bearer {token}"})
+        except urllib.error.HTTPError as e:
+            # 앱에서 토큰을 바꾸면 여기 넣어 둔 옛 토큰은 거절된다. 비밀 Gist 는 주소만 알면 읽히니 토큰 없이 다시 읽는다
+            if e.code not in (401, 403):
+                raise
+            print("[gist bookmarks] 토큰이 거절돼 토큰 없이 읽음 (앱에서 토큰을 바꿨다면 Actions 의 RAD_SYNC_CODE 도 새 코드로 바꾸면 좋아요)")
+            gist = get({})
+        f = (gist.get("files") or {}).get(SYNC_FILE) or {}
+        content = f.get("content") or ""
+        if f.get("truncated") and f.get("raw_url"):
+            with urllib.request.urlopen(urllib.request.Request(f["raw_url"]), timeout=15) as resp:
+                content = resp.read().decode("utf-8", "replace")
+        data = json.loads(content or "{}")
     except Exception as e:  # 코드가 틀리거나 네트워크 문제여도 수집은 계속한다 (값은 출력하지 않음)
         print(f"[gist bookmarks] 읽기 실패: {type(e).__name__}")
         return {}

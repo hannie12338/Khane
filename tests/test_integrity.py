@@ -41,7 +41,7 @@ def test_hospital_intel_completeness() -> None:
     for name, h in hmap.items():
         ph = h.get("photo")
         if isinstance(ph, dict):
-            src = ph.get("src") or ph.get("file") or ""
+            src = ph.get("url") or ph.get("src") or ph.get("file") or ""
             if src and not src.startswith("http") and not (DOCS / src.lstrip("./")).exists():
                 broken_photos.append((name, src))
         if (h.get("blind") or {}).get("type") == "unknown":

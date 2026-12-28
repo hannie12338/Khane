@@ -3,7 +3,7 @@ name: Test
 on:
   push:
     branches: [main]
-    paths: [docs/index.html, docs/sw.js, docs/hospital_intel.json, docs/sim_params.json, docs/alt_careers.json, docs/geo.json, docs/apps_template.xlsx, src/**, scripts/**, data/hospitals.json, data/general_hospitals.json, tests/**, .github/workflows/test.yml]
+    paths: [docs/index.html, docs/js/**, docs/vendor/**, docs/sw.js, docs/hospital_intel.json, docs/sim_params.json, docs/alt_careers.json, docs/geo.json, docs/apps_template.xlsx, src/**, scripts/**, data/hospitals.json, data/general_hospitals.json, tests/**, .github/workflows/test.yml]
   workflow_dispatch:
 
 permissions:

@@ -20,10 +20,9 @@ def merge_jobs(mine: dict, theirs: dict) -> dict:
         if not jid:
             continue
         if jid in by_id:
-            mj = my_jobs[by_id[jid]]
-            # Preserve unalerted flag if remote (Mac kr_auto) added it and mine did not alert it yet
-            if tj.get("unalerted") and not mj.get("closed") and "unalerted" not in mj:
-                mj["unalerted"] = True
+            # 내 쪽(서버)에 이미 있는 공고는 서버가 이번 실행에서 알렸거나(표시 없음) 실패해 다시 보낼 것(표시 있음)이다.
+            # 맥 쪽 '알림 대기' 표시를 다시 붙이면 같은 알림이 두 번 가므로 내 쪽 것을 그대로 둔다
+            continue
         else:
             # Keep open KR-only jobs or clinic jobs pushed by Mac that GHA couldn't reach
             if not tj.get("closed") and (tj.get("site") in my_kr_sites or tj.get("tier") == "의원·로컬"):

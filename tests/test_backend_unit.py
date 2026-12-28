@@ -92,12 +92,14 @@ def test_merge_helpers():
         {"hospitals": [{"site": "https://kr.hosp", "status": "kr_only"}], "jobs": [{"id": "a", "closed": False, "tier": "상급종합"}]},
         {"jobs": [
             {"id": "a", "closed": False, "tier": "상급종합", "unalerted": True},
-            {"id": "b", "closed": False, "tier": "상급종합", "site": "https://kr.hosp"},
+            {"id": "b", "closed": False, "tier": "상급종합", "site": "https://kr.hosp", "unalerted": True},
         ]},
     )
     by_id = {j["id"]: j for j in m_j["jobs"]}
-    assert by_id["a"].get("unalerted") is True
-    assert "b" in by_id
+    # 서버가 이미 알린 a 에 맥의 '알림 대기' 표시를 다시 붙이면 두 번 알림이 간다
+    assert "unalerted" not in by_id["a"]
+    # 서버가 못 본 국내 전용 공고 b 는 표시째로 이어받아 다음 실행에 알린다
+    assert by_id["b"].get("unalerted") is True
     print("PASS test_merge_helpers")
 
 
@@ -168,9 +170,43 @@ def main():
         test_app_server_security_guards,
         test_parttime_dates_and_long_failed,
         test_extract_date_range,
+        test_review_fixes_1228,
     ):
         fn()
-    print("ALL 8 BACKEND UNIT TESTS PASSED")
+    print("ALL 9 BACKEND UNIT TESTS PASSED")
+
+
+def test_review_fixes_1228():
+    import datetime as dt
+    from src.tracker import _checked_recently, long_failed, mac_down, kr_only_stale
+    from src.eligibility import grad_no, grad_ok
+    from src.classifier import classify_employment
+    from src.tracker import KST
+    # R1: 서버가 '확인 시각'만 갱신한 국내 전용 병원은 실제 성공 시각으로 판단해 맥이 건너뛰지 않는다
+    stuck = {"status": "kr_only", "last_checked": "2026-12-28 21:00", "last_ok": "2026-12-27 14:01"}
+    assert not _checked_recently(stuck, "2026-12-28 21:10")
+    fresh = {"status": "kr_only", "last_checked": "2026-12-28 21:00", "last_ok": "2026-12-28 20:00"}
+    assert _checked_recently(fresh, "2026-12-28 21:10")
+    # R2: 한 번도 성공 못 한 국내 전용 사이트도 '오래됨'
+    assert long_failed([{"name": "메디잡", "status": "kr_only", "last_ok": ""}], dt.date(2026, 12, 28))
+    now = dt.datetime(2026, 12, 28, 21, 0, tzinfo=KST)
+    assert kr_only_stale({"status": "kr_only", "last_ok": "2026-12-27 14:01"}, now)
+    assert not kr_only_stale({"status": "kr_only", "last_ok": "2026-12-28 19:00"}, now)
+    # R3: 낮에 3시간, 밤에도 8시간 넘게 맥 신호가 없으면 멈춤
+    assert mac_down("2026-12-28 17:00", now) and not mac_down("2026-12-28 19:30", now)
+    assert not mac_down("2026-12-28 23:40", dt.datetime(2026, 12, 29, 6, 0, tzinfo=KST))
+    assert mac_down("2026-12-28 21:00", dt.datetime(2026, 12, 29, 6, 0, tzinfo=KST))
+    # D1: 1.5T·2.5년·학점은 마감일이 아니다
+    for t in ("MRI 1.5T 경력 우대", "경력 2.5년 이상", "4.5 만점 3.5 이상", "연봉 3.2천"):
+        assert _parse_mmdd_deadline(t) is None, t
+    assert _parse_mmdd_deadline("MRI 1.5T 01/09(금)").endswith("-01-09")
+    # D6: 탄력적근로시간제는 파트타임이 아니다
+    assert classify_employment("[계약직:탄력적근로시간제] 영상의학팀 방사선사")[0] == "계약직"
+    assert classify_employment("시간제 방사선사 모집")[0] == "파트타임"
+    # M4: 졸업예정자 '불가'는 적혀 있을 때만
+    assert grad_no("졸업예정자 지원 불가") and not grad_no("방사선사 면허 소지자")
+    assert grad_ok("면허 취득예정자 지원 가능") and not grad_no("면허 취득예정자 지원 가능")
+    print("PASS test_review_fixes_1228")
 
 
 if __name__ == "__main__":
