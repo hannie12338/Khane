@@ -713,6 +713,36 @@ function warnConflictIfAny(orgName){
   }
 }
 
+// F8: 폰·웹에서 잘못된/이미 마감된 공고 로컬 숨기기
+const HIDDEN_JOBS_KEY = "radHiddenJobs";
+function loadHiddenJobs(){ try { const a = JSON.parse(localStorage.getItem(HIDDEN_JOBS_KEY) || "[]"); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); } }
+function hideJobLocally(id){
+  const s = loadHiddenJobs(); s.add(id);
+  try { localStorage.setItem(HIDDEN_JOBS_KEY, JSON.stringify([...s].slice(-500))); } catch (e) {}
+}
+// D9·B12: 오늘 마감 공고의 시각 판정 (이미 지남 / 3시간 이내 남음)
+function deadlineClockStatus(j, hm){
+  if (j.left !== 0 || !hm || !/^\d{1,2}:\d{2}$/.test(hm)) return null;
+  const [hh, mm] = hm.split(":").map(Number);
+  const nowKst = new Date(Date.now() + 9 * 3600000);
+  const curMin = nowKst.getUTCHours() * 60 + nowKst.getUTCMinutes();
+  const targetMin = hh * 60 + mm;
+  const diff = targetMin - curMin;
+  if (diff <= 0) return { passed: true, hm, label: `마감(${hm} 지남)` };
+  if (diff <= 180) return { passed: false, soon: true, hm, label: diff >= 60 ? `${Math.ceil(diff / 60)}시간 남음` : `${diff}분 남음` };
+  return { passed: false, soon: false, hm, label: "" };
+}
+// D3: 사이트 간 동일 공고 정규화 키 (병원명+핵심제목+마감일)
+function normCrossSiteTitle(field, org){
+  let s = String(field || "").toLowerCase();
+  const ok = normOrgKey(org);
+  s = s.replace(/\[[^\]]*(?:정규|계약|기간|임시|신입|경력|채용|모집|서울|경기|인천|부산|대구|광주|대전|울산)[^\]]*\]/g, " ");
+  s = s.replace(/\([^\)]*(?:정규|계약|기간|임시|신입|경력|전환|대체)[^\)]*\)/g, " ");
+  s = s.replace(/[^가-힣a-z0-9]/g, "");
+  if (ok && s.startsWith(ok)) s = s.slice(ok.length);
+  return s.slice(0, 28);
+}
+
 function renderJobs(){
   const q = $("q").value.trim().toLowerCase();
   const reg = $("fRegion").value;
@@ -742,8 +772,10 @@ function renderJobs(){
 
   renderClinicBanner(JOB_TIERS.has("의원·로컬"));
 
+  const hiddenJobs = loadHiddenJobs();
   list = list.filter(j => {
     const bm = getBookmark(j.id);
+    if (!STAR_ONLY && hiddenJobs.has(j.id)) return false;
     if (STAR_ONLY && !isBookmarked(bm)) return false;
     if (hide && j.left < 0) return false;
     if (!STAR_ONLY && isAlba(j) !== alba) return false;
@@ -775,10 +807,10 @@ function renderJobs(){
     return true;
   });
 
-  // Deduplicate identical (hospital, title, deadline) postings
+  // D3: Deduplicate identical (hospital, normalized title, deadline) postings across sites
   const dedupMap = new Map();
   list.forEach(j => {
-    const key = `${normOrgKey(j.org)}|${String(j.field||"").trim().replace(/\s+/g," ")}|${j.deadline||""}`;
+    const key = `${normOrgKey(j.org)}|${normCrossSiteTitle(j.field, j.org) || String(j.field||"").trim().replace(/\s+/g," ")}|${j.deadline||""}`;
     const prev = dedupMap.get(key);
     if (!prev){
       dedupMap.set(key, { ...j, dupCount: 1 });
@@ -866,8 +898,14 @@ function renderJobs(){
         }
       }
 
+      const timeMatch = String(j.note || "").match(/(\d{1,2}:\d{2}) 마감/);
+      const el = ELIG[j.id];
+      const hmRaw = timeMatch ? timeMatch[1] : (el?.time || "");
+      const clk = deadlineClockStatus(j, hmRaw);
       let badge = "";
       if (j.left < 0) badge = '<span class="dday closed">마감</span>';
+      else if (clk?.passed) badge = `<span class="dday closed">${esc(clk.label)}</span>`;
+      else if (clk?.soon) badge = `<span class="dday today">${esc(clk.label)}</span>`;
       else if (j.left === 998) badge = '<span class="dday muted">상시</span>';
       else if (j.left === 999) badge = "";
       else if (j.left === 0) badge = '<span class="dday today">오늘 마감</span>';
@@ -911,8 +949,6 @@ function renderJobs(){
         ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
-      const timeMatch = String(j.note || "").match(/\d{1,2}:\d{2} 마감/);
-      const el = ELIG[j.id];
       const dlTime = timeMatch ? timeMatch[0]
         : el?.time ? `${el.time} 마감${el.time_site ? " (사이트 기준)" : ""}`
         : el?.tv && /^20[0-8]\d-/.test(j.deadline || "") ? "시각 미기재" : "";
@@ -957,7 +993,7 @@ function renderJobs(){
         const opts = STAGES.map(s => `<option value="${esc(s)}" ${stageOf(bm)===s?"selected":""}>${s === "지원예정" ? "지원 예정 (★)" : s === "지원완료" ? "지원함" : "상태 없음 (별표 해제)"}</option>`).join("");
         const dismissBtn = LOCAL_MODE
           ? `<button type="button" class="btn sm danger-ghost" data-bm-dismiss="${esc(j.id)}" title="채용사이트에서 이미 마감·삭제된 공고라면 바로 숨깁니다">이미 마감됨</button>`
-          : "";
+          : `<button type="button" class="btn sm danger-ghost" data-bm-hide="${esc(j.id)}" title="이 기기 목록에서 공고를 숨깁니다">공고 숨기기</button>`;
         rows.push(`<tr class="bm-drawer"><td colspan="5">
           <div class="bm-bar">
             <select class="input" id="bmStage_${esc(j.id)}">${opts}</select>
@@ -1053,6 +1089,14 @@ function setupJobTableDelegation(){
         OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
         renderJobs();
         window.scrollTo({ top: sy, behavior: "instant" });
+        return;
+      }
+      const hideBtn = e.target.closest("[data-bm-hide]");
+      if (hideBtn){
+        hideJobLocally(hideBtn.dataset.bmHide);
+        OPEN_DRAWER_ID = null;
+        renderJobs();
+        toast("이 기기에서 공고를 숨겼어요.", "ok");
         return;
       }
       const dismissBtn = e.target.closest("[data-bm-dismiss]");

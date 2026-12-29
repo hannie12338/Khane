@@ -340,10 +340,13 @@ class AppHandler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length) if length > 0 else b"{}"
         return json.loads(raw.decode("utf-8") or "{}")
 
+    def _is_safe_local_host(self) -> bool:
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
+        return not host or host in ("127.0.0.1", "localhost")
+
     def _is_safe_local_post(self) -> bool:
         """Guard localhost POST endpoints against cross-site simple POST (CSRF / DNS rebinding)."""
-        host = (self.headers.get("Host") or "").split(":")[0].lower()
-        if host and host not in ("127.0.0.1", "localhost"):
+        if not AppHandler._is_safe_local_host(self):
             return False
         origin = (self.headers.get("Origin") or "").strip().lower()
         if origin and not re.match(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$", origin):
@@ -354,6 +357,9 @@ class AppHandler(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self) -> None:
+        if not self._is_safe_local_host():
+            self._send_json(403, {"ok": False, "error": "Forbidden host"})
+            return
         path = self.path.split("?")[0]
         if path == "/api/health":
             self._send_json(200, {"ok": True, "app": "rad-job-tracker"})

@@ -108,6 +108,8 @@ jobs:
                   python3 scripts/merge_eligibility.py "$out/$f" "$f"  # 맥이 읽어낸 마감일을 지우지 않는다
                 elif [ "$f" = docs/jobs.json ] && [ -f scripts/merge_jobs.py ]; then
                   python3 scripts/merge_jobs.py "$out/$f" "$f"  # 맥이 올린 국내 전용 공고·알림 대기 플래그 보존
+                elif [ "$f" = data/history.json ] || [ "$f" = data/clinic_cache.json ]; then
+                  python3 scripts/merge_data_files.py "$out/$f" "$f"  # 이력·캐시 id 기준 합집합 병합 (R5)
                 else cp "$out/$f" "$f"; fi
                 git add "$f"
               done

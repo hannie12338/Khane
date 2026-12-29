@@ -591,7 +591,13 @@ def _sanitize_cached_job(
     if (not dl or dl >= "2090-01-01") and str(j.get("first_seen") or "")[:10] < carry_cutoff:
         return None
     out = dict(j)
-    out["org"] = alias_display_org(out.get("org", ""))
+    out["org"] = canonicalize_display_org(out.get("org", ""), out.get("field", "")) or alias_display_org(out.get("org", ""))
+    if isinstance(out.get("field"), str):
+        out["field"] = re.sub(r"[\x00-\x1f\x7f]+", " ", out["field"]).strip()
+    if out.get("region") in ("", "전국"):
+        reg2, place2 = _extract_region(f"{out.get('org','')} {out.get('place','')} {out.get('field','')}")
+        if reg2 and reg2 != "전국":
+            out["region"], out["place"] = reg2, place2 or out.get("place", "")
     norm_org = _norm_org(out.get("org", ""))
     if norm_org in known_tier_map:
         out["tier"] = known_tier_map[norm_org]

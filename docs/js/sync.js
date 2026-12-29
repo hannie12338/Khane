@@ -595,7 +595,7 @@ function openSyncModal(){
       <details class="exam-box" style="margin-bottom:12px"${cfg.err?.auth ? " open" : ""}>
         <summary class="exam-box-name" style="cursor:pointer">토큰 바꾸기 (같은 저장소·기록 유지)</summary>
         <div class="exam-box-det" style="margin:8px 0">
-          <a href="https://github.com/settings/tokens/new?scopes=gist&description=RadTracker-Sync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:650">새 토큰 발급 &#8599;</a> (<code>gist</code>만 체크, Expiration은 <b>No expiration</b>) 후 붙여넣으세요.
+          <a href="https://github.com/settings/tokens/new?scopes=gist&description=RadTracker-Sync" target="_blank" rel="noopener" style="color:var(--accent);font-weight:650">새 토큰 발급 &#8599;</a> (<code>gist</code> 권한만 체크, 만료 기간은 <b>90일~1년</b> 권장) 후 붙여넣으세요.
           한 기기에서만 바꾸면 돼요. 다른 기기는 다음 동기화 때 새 토큰을 알아서 받아요.
         </div>
         <input type="password" class="input" id="syncNewTokenIn" placeholder="ghp_... 새 토큰" style="width:100%;font-family:monospace;font-size:12px">

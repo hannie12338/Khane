@@ -697,10 +697,12 @@ function xlsxSet(xml, ref, value){
   });
 }
 async function apXlsxExport(){
-  // 엑셀 내보내기: 지원일(없으면 추가일) 오름차순 정렬 → 기존 순서 유지 & 새로 추가한 병원이 맨 밑에 추가
+  // B6: 화면 목록(inView)과 동일한 기준으로 필터링하고, 지원일 오름차순으로 정렬해 새 기록이 맨 밑에 추가되게 한다
+  const apOpenEnded = r => !apBlank(r) && !/탈락|최종 합격|미응시/.test(apProgress(r));
+  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM) || (apOpenEnded(r) && r.term < AP_TERM)));
   const rows = Object.entries(loadApps())
     .map(([id, r], idx) => [id, r, idx])
-    .filter(([id, r]) => r && !r.del && !isExpiredPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null) && (!AP_TERM || r.term === AP_TERM))
+    .filter(([id, r]) => r && !r.del && !isExpiredPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null) && inView(r))
     .sort((a, b) => apCompareAsc(a[1], b[1], a[2], b[2]))
     .map(([, r]) => r);
   if (!rows.length){ toast("내보낼 지원 기록이 없습니다.", "err"); return; }

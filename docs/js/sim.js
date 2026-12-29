@@ -797,8 +797,8 @@ function renderSimResults(){
           ${ageHintHtml}
         </div>`;
     }
-    const probText = r.exp_failed ? "경력 미달" : r.pf_pass ? "적부 통과"
-      : (r.data_grade === "티어추정" && !r.cut_failed ? "어림 " : "") + simLevelLabel(r.prob, r.cut_failed);
+    const probText = r.exp_failed ? "경력 미달" : r.cut_failed ? "지원 불가" : r.pf_pass ? "적부 통과"
+      : (r.data_grade === "티어추정" ? "어림 " : "") + simLevelLabel(r.prob, r.cut_failed);
     const gap = r.viz ? (r.viz.myIdx - r.viz.cutIdx) : 0;
     const gapTxt = `컷 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
     const nextLbl = (r.stages || []).includes("필기") ? "필기 중심" : ((r.stages || []).includes("AI·인성") ? "AI·인성 중심" : "면접 중심");

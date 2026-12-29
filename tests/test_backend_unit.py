@@ -361,6 +361,18 @@ def test_p1_collection_reliability() -> None:
     assert is_quiet_hours(dt.datetime(2026, 12, 29, 23, 10, tzinfo=KST))
     assert is_quiet_hours(dt.datetime(2026, 12, 29, 5, 30, tzinfo=KST))
     assert not is_quiet_hours(dt.datetime(2026, 12, 29, 9, 0, tzinfo=KST))
+
+    # P3: S3 GET Host 검사 & D2/D7 NUL·앞슬래시 정리
+    from src.adapters.aggregators import canonicalize_display_org
+    from src.app_server import AppHandler
+    assert canonicalize_display_org("/지샘병원") == "지샘병원"
+    assert "\x00" not in canonicalize_display_org("삼성\x00서울병원")
+    h_ok = AppHandler.__new__(AppHandler)
+    h_ok.headers = {"Host": "127.0.0.1:8765"}
+    assert h_ok._is_safe_local_host()
+    h_bad = AppHandler.__new__(AppHandler)
+    h_bad.headers = {"Host": "evil.example.com:8765"}
+    assert not h_bad._is_safe_local_host()
     print("PASS test_p1_collection_reliability")
 
 

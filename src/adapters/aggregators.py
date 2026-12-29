@@ -123,8 +123,9 @@ _NON_HOSPITAL_HEADHUNTERS = frozenset({"가치컨설팅"})
 
 def canonicalize_display_org(org: str, title: str = "") -> str:
     """Resolve proxy/parent/corporate-only org names (e.g. 인재채움뱅크, 근로복지공단, (의)OO의료재단) to clean hospital names."""
-    raw_org = _clean_text(org).lstrip("/· ").strip()
-    raw_title = _clean_text(title)
+    cleaned_in = re.sub(r"[\x00-\x1f\x7f]+", " ", str(org or ""))
+    raw_org = _clean_text(cleaned_in).lstrip("/·\-_| ").strip()
+    raw_title = _clean_text(re.sub(r"[\x00-\x1f\x7f]+", " ", str(title or "")))
     if not raw_org or raw_org in _NON_HOSPITAL_HEADHUNTERS:
         return ""
     if raw_org in _EXTRA_ORG_ALIASES:
