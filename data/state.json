@@ -5775,26 +5775,6 @@
       "first_seen": "2026-12-29 19:30",
       "last_seen": "2026-12-29 22:50"
     },
-    "13edb528999092c4": {
-      "org": "세브란스병원",
-      "field": "[일반-신촌] 의학물리사(정규직전환조건 계약직) 연세암)방사선종양학과 26.12 모집",
-      "deadline": "2027-01-05",
-      "salary": "",
-      "salary_est": 0,
-      "closed": false,
-      "first_seen": "2026-12-30 00:37",
-      "last_seen": "2026-12-30 08:30"
-    },
-    "23b9d093cf83d67d": {
-      "org": "한양대학교병원",
-      "field": "방사선종양학과 의학물리사 (정규직)",
-      "deadline": "2026-11-25",
-      "salary": "",
-      "salary_est": 0,
-      "closed": true,
-      "first_seen": "2026-12-30 00:37",
-      "last_seen": "2026-12-30 08:30"
-    },
     "28952679c07b3553": {
       "org": "부산대학교병원",
       "field": "계약직(보건직,시설직) 공개채용 모집 공고",
@@ -5812,56 +5792,6 @@
       "salary": "",
       "salary_est": 0,
       "closed": false,
-      "first_seen": "2026-12-30 00:37",
-      "last_seen": "2026-12-30 08:30"
-    },
-    "d9068f581c7619d4": {
-      "org": "삼성서울병원",
-      "field": "방사선종양학과 계약직 간호사 채용",
-      "deadline": "2027-01-04",
-      "salary": "연봉 4,900만",
-      "salary_est": 4900,
-      "closed": false,
-      "first_seen": "2026-12-30 00:37",
-      "last_seen": "2026-12-30 08:30"
-    },
-    "3c601baf299b9bd7": {
-      "org": "삼성서울병원",
-      "field": "방사선종양학과 계약직 간호사 채용",
-      "deadline": "2026-12-21",
-      "salary": "",
-      "salary_est": 0,
-      "closed": true,
-      "first_seen": "2026-12-30 00:37",
-      "last_seen": "2026-12-30 08:30"
-    },
-    "e9342272074dc990": {
-      "org": "경희대학교병원",
-      "field": "계약직 신입직원 [방사선종양학과 파트타임 간호사] 공개채용 모집공고",
-      "deadline": "2027-01-04",
-      "salary": "",
-      "salary_est": 0,
-      "closed": false,
-      "first_seen": "2026-12-30 00:37",
-      "last_seen": "2026-12-30 08:21"
-    },
-    "3340b66e210ae4cb": {
-      "org": "경희대학교병원",
-      "field": "마감2026.12.11 00:00~2026.12.20 23:59계약직 신입직원 [방사선종양학과 파트타임 간호사] 공개채용 모집공고",
-      "deadline": "2026-12-20",
-      "salary": "",
-      "salary_est": 0,
-      "closed": true,
-      "first_seen": "2026-12-30 00:37",
-      "last_seen": "2026-12-30 08:21"
-    },
-    "89094d6dcaabb287": {
-      "org": "동남권원자력의학원",
-      "field": "[직원채용] 동남권원자력의학원 박사후 연수연구원(첨단방사선종양연구팀) 공개 채용",
-      "deadline": "2026-12-03",
-      "salary": "",
-      "salary_est": 0,
-      "closed": true,
       "first_seen": "2026-12-30 00:37",
       "last_seen": "2026-12-30 08:30"
     },
@@ -7082,12 +7012,12 @@
       "elapsed_sec": 29.07
     },
     "medijob_daily": {
-      "status": "kr_only",
+      "status": "ok",
       "consecutive_failures": 0,
       "alerted": false,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
       "last_checked": "2026-12-30 06:29",
-      "last_ok": "",
+      "last_ok": "2026-12-30 06:29",
       "total_scanned": 0,
       "elapsed_sec": 0.42
     },
@@ -7108,12 +7038,12 @@
       "last_rad_seen": "2026-12-30"
     },
     "nursejob_daily": {
-      "status": "kr_only",
+      "status": "ok",
       "consecutive_failures": 0,
       "alerted": false,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
       "last_checked": "2026-12-30 06:29",
-      "last_ok": "",
+      "last_ok": "2026-12-30 06:29",
       "total_scanned": 0,
       "elapsed_sec": 89.89
     },

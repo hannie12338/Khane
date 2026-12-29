@@ -278,6 +278,9 @@ def test_p1_collection_reliability() -> None:
     assert is_radiographer_job("2026년도 12월 블라인드 공개채용 계약직 (간호직,보건직,행정직) 모집 공고", BODY_CONFIRMED)
     assert not is_radiographer_job("보건직(임상병리사) 공개채용", BODY_CONFIRMED)
     assert not is_radiographer_job("2027년 동아대학교의료원 진단검사의학실 정규직 임상병리사 공개채용 공고", BODY_CONFIRMED)
+    assert not is_radiographer_job("[일반-신촌] 의학물리사(정규직 전환조건 계약직) 연세암)방사선종양학팀 26.12")
+    assert not is_radiographer_job("방사선종양학과 간호사 채용 공고")
+    assert is_radiographer_job("[일반-용인] 방사선종양학팀 방사선사(계약직) 신규채용 26.12")
     # 이전글/다음글에 방사선사가 있어도 현재 글 본문에 없으면 오탐 금지
     neighbor_html = '<html><body><div class="content">물리치료사 채용</div><table><tr><th>다음글</th><td>방사선종양학과 계약직원(방사선사) 채용 공고</td></tr></table></body></html>'
     assert "방사선사" not in pl_mod._strip_chrome_and_neighbors(neighbor_html)

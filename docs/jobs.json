@@ -11,7 +11,7 @@
     "stale_hospitals": 0,
     "kr_ping_at": "2026-12-30 08:29",
     "remote_alert_status": "unconfigured",
-    "open_jobs": 197,
+    "open_jobs": 194,
     "clinic_open_jobs": 572,
     "alt_open_jobs": 31,
     "new_jobs": 0
@@ -389,32 +389,6 @@
       "beds": 861
     },
     {
-      "id": "e9342272074dc990",
-      "org": "경희대학교병원",
-      "tier": "상급종합",
-      "region": "서울",
-      "place": "서울 동대문구",
-      "field": "계약직 신입직원 [방사선종양학과 파트타임 간호사] 공개채용 모집공고",
-      "dept": "방사선종양학과",
-      "type": "파트타임",
-      "sub": "신입",
-      "specs": [
-        "방사선종양",
-        "신입",
-        "단시간"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-29",
-      "deadline": "2027-01-04",
-      "closed": false,
-      "note": "",
-      "url": "https://recruit.incruit.com/khmc/job/",
-      "site": "https://recruit.incruit.com/khmc/job/",
-      "first_seen": "2026-12-30 00:37",
-      "beds": 822
-    },
-    {
       "id": "5acb3a11154d2a2c",
       "org": "대구가톨릭대학교병원",
       "tier": "상급종합",
@@ -459,30 +433,6 @@
       "site": "https://dcmc.recruiter.co.kr/",
       "first_seen": "2026-12-29 12:07",
       "beds": 838
-    },
-    {
-      "id": "d9068f581c7619d4",
-      "org": "삼성서울병원",
-      "tier": "상급종합",
-      "region": "서울",
-      "place": "서울 강남구",
-      "field": "방사선종양학과 계약직 간호사 채용",
-      "dept": "방사선종양학과",
-      "type": "계약직",
-      "sub": "",
-      "specs": [
-        "방사선종양"
-      ],
-      "salary": "연봉 4,900만",
-      "salary_est": 4900,
-      "start": "2026-12-28",
-      "deadline": "2027-01-04",
-      "closed": false,
-      "note": "",
-      "url": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAB0157&cPage=1",
-      "site": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNotice.do",
-      "first_seen": "2026-12-30 00:37",
-      "beds": 1778
     },
     {
       "id": "60418ca93b131252",
@@ -641,31 +591,6 @@
       "site": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
       "first_seen": "2026-12-29 23:16",
       "beds": 951
-    },
-    {
-      "id": "13edb528999092c4",
-      "org": "세브란스병원",
-      "tier": "상급종합",
-      "region": "서울",
-      "place": "서울 서대문구",
-      "field": "[일반-신촌] 의학물리사(정규직전환조건 계약직) 연세암)방사선종양학과 26.12 모집",
-      "dept": "방사선종양학과",
-      "type": "계약직",
-      "sub": "정규직전환형",
-      "specs": [
-        "방사선종양",
-        "전환형"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-22",
-      "deadline": "2027-01-05",
-      "closed": false,
-      "note": "23:59 마감",
-      "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276026",
-      "site": "https://yuhs.recruiter.co.kr/",
-      "first_seen": "2026-12-30 00:37",
-      "beds": 2189
     },
     {
       "id": "28952679c07b3553",
@@ -18401,30 +18326,6 @@
       "beds": 1268
     },
     {
-      "id": "23b9d093cf83d67d",
-      "org": "한양대학교병원",
-      "tier": "상급종합",
-      "region": "서울",
-      "place": "서울 성동구",
-      "field": "방사선종양학과 의학물리사 (정규직)",
-      "dept": "방사선종양학과",
-      "type": "정규직",
-      "sub": "",
-      "specs": [
-        "방사선종양"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-11-12",
-      "deadline": "2026-11-25",
-      "closed": true,
-      "note": "23:59 마감 · 접수마감",
-      "url": "https://hyumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272310",
-      "site": "https://hyumc.recruiter.co.kr/",
-      "first_seen": "2026-12-30 00:37",
-      "beds": 802
-    },
-    {
       "id": "0b28cb14bed03ff1",
       "org": "한양대학교병원",
       "tier": "상급종합",
@@ -18695,30 +18596,6 @@
       "site": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList",
       "first_seen": "2026-12-21 19:42",
       "beds": 1000
-    },
-    {
-      "id": "3c601baf299b9bd7",
-      "org": "삼성서울병원",
-      "tier": "상급종합",
-      "region": "서울",
-      "place": "서울 강남구",
-      "field": "방사선종양학과 계약직 간호사 채용",
-      "dept": "방사선종양학과",
-      "type": "계약직",
-      "sub": "",
-      "specs": [
-        "방사선종양"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-14",
-      "deadline": "2026-12-21",
-      "closed": true,
-      "note": "",
-      "url": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAB0153&cPage=3",
-      "site": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNotice.do",
-      "first_seen": "2026-12-30 00:37",
-      "beds": 1778
     },
     {
       "id": "e38f45cb0bc1d390",
@@ -19823,30 +19700,6 @@
       "url": "https://diramsjob.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272694",
       "site": "https://diramsjob.recruiter.co.kr/",
       "first_seen": "2026-12-21 13:21",
-      "beds": 254
-    },
-    {
-      "id": "89094d6dcaabb287",
-      "org": "동남권원자력의학원",
-      "tier": "공공·의료원",
-      "region": "부산",
-      "place": "부산 기장군",
-      "field": "[직원채용] 동남권원자력의학원 박사후 연수연구원(첨단방사선종양연구팀) 공개 채용",
-      "dept": "방사선종양학과",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "방사선종양"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-11-24",
-      "deadline": "2026-12-03",
-      "closed": true,
-      "note": "23:59 마감 · 접수마감",
-      "url": "https://diramsjob.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273159",
-      "site": "https://diramsjob.recruiter.co.kr/",
-      "first_seen": "2026-12-30 00:37",
       "beds": 254
     },
     {

@@ -27,9 +27,9 @@ EXCLUDE_OTHER_ROLE_RE = re.compile(
     re.I,
 )
 
-# Explicit radiographer/sonographer title token that overrides EXCLUDE_OTHER_ROLE_RE (e.g. "간호사/임상병리사/방사선사 동시 모집")
+# Explicit radiographer/sonographer ROLE token (NOT bare department names like 방사선종양학팀) that overrides EXCLUDE_OTHER_ROLE_RE
 EXPLICIT_RAD_TITLE_RE = re.compile(
-    r"(?<!비)방사선|소노그래퍼|sonographer|심장초음파사|초음파사",
+    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|소노그래퍼|sonographer|심장초음파사|초음파사|(?:보건직|의료기술직|기술직|진료지원)\s*\([^)]*방사선[^)]*\)",
     re.I,
 )
 

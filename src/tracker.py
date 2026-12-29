@@ -907,18 +907,50 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     }
     save_json(CLINIC_CACHE_PATH, cache_payload)
 
+    # Sync daily clinic/aggregator last_ok into state.json so GHA never reports "마지막 성공 기록 없음"
+    try:
+        st_now = load_json(STATE_PATH, {})
+        st_ph = st_now.setdefault("portal_health", {})
+        st_changed = False
+        for pid_c, ch in cache_health.items():
+            if ch.get("last_ok"):
+                cur_ph = dict(st_ph.get(pid_c) or {})
+                if ch["last_ok"] > str(cur_ph.get("last_ok") or ""):
+                    cur_ph["last_ok"] = ch["last_ok"]
+                    cur_ph["last_checked"] = ch.get("last_checked") or ch["last_ok"]
+                    cur_ph["status"] = ch.get("status") or "ok"
+                    cur_ph["consecutive_failures"] = 0
+                    st_ph[pid_c] = cur_ph
+                    st_changed = True
+        if st_changed:
+            save_json(STATE_PATH, st_now)
+    except Exception:
+        pass
+
     # Merge updated clinics & extra deep general hospitals into existing docs/jobs.json cleanly
     docs = load_json(DOCS_JOBS_PATH, {"updated": now_str, "summary": {}, "jobs": [], "hospitals": []})
-    existing_hosp_jobs = [j for j in (docs.get("jobs") or []) if j.get("tier") != "의원·로컬"]
+    existing_hosp_jobs = [
+        j for j in (docs.get("jobs") or [])
+        if j.get("tier") != "의원·로컬" and not is_excluded_non_radiographer_title(j.get("field", ""))
+    ]
     merged_hosps = list(existing_hosp_jobs)
     for dh in fresh_deep_hosps:
         clean_dh = {k: v for k, v in dh.items() if not k.startswith("_")}
-        if job_matches_settings(clean_dh, settings):
+        if not is_excluded_non_radiographer_title(clean_dh.get("field", "")) and job_matches_settings(clean_dh, settings):
             merged_hosps.append(clean_dh)
     merged_hosps = _merge_duplicate_jobs(merged_hosps)
     added_deep_hosps = max(0, len(merged_hosps) - len(existing_hosp_jobs))
 
-    clean_clinics = [{k: v for k, v in cj.items() if not k.startswith("_")} for cj in fresh_clinics]
+    clean_clinics = [
+        {k: v for k, v in cj.items() if not k.startswith("_")}
+        for cj in fresh_clinics
+        if not is_excluded_non_radiographer_title(cj.get("field", ""))
+    ]
+    for h_doc in docs.get("hospitals") or []:
+        ch = cache_health.get(h_doc.get("portal_id") or "")
+        if ch and ch.get("last_ok") and ch["last_ok"] > str(h_doc.get("last_ok") or ""):
+            h_doc["last_ok"] = ch["last_ok"]
+            h_doc["last_checked"] = ch.get("last_checked") or ch["last_ok"]
     merged_jobs = merged_hosps + clean_clinics
     merged_jobs.sort(key=_job_sort_key)
 
@@ -1114,13 +1146,14 @@ def _run_scan_locked(
             if (is_github_actions and portal.get("geo_restricted_kr")) or auto_kr_block:
                 if is_agg:
                     kr_failed_deep_pids.add(pid)
+                cache_last_ok = str(((active_cache.get("portal_health") or {}).get(pid) or {}).get("last_ok") or "")
                 portal_health[pid] = {
                     "status": "kr_only",
                     "consecutive_failures": 0,
                     "alerted": False,
                     "last_error": err if "시간 초과" in err else "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
                     "last_checked": now_str,
-                    "last_ok": max(prev_h.get("last_ok", ""), kr_ok.get(pid, "")),
+                    "last_ok": max(prev_h.get("last_ok", ""), kr_ok.get(pid, ""), cache_last_ok),
                     "total_scanned": 0,
                     "elapsed_sec": elapsed,
                 }

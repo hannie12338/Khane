@@ -712,10 +712,10 @@ function renderAltTab(){
     specBar.innerHTML = `${unconfNote}
       <div class="alt-spec-left">
         <div class="alt-spec-title">
-          <span>서류 안정 <b>${stableCnt}개</b></span>
-          ${applyCnt ? `<span class="alt-fit-pill apply">지원 가능(필기·경쟁) ${applyCnt}개</span>` : ""}
-          ${boostCnt ? `<span class="alt-fit-pill boost">보강 필요 ${boostCnt}개</span>` : ""}
-          ${ineligCnt ? `<span class="alt-fit-pill inelig">응시 불가 ${ineligCnt}개</span>` : ""}
+          <span class="alt-sum-stat"><i class="ap-dot ok"></i>서류 안정 <b>${stableCnt}</b></span>
+          ${applyCnt ? `<span class="alt-sum-stat"><i class="ap-dot wait"></i>지원 가능 <b>${applyCnt}</b></span>` : ""}
+          ${boostCnt ? `<span class="alt-sum-stat"><i class="ap-dot warn"></i>보강 필요 <b>${boostCnt}</b></span>` : ""}
+          ${ineligCnt ? `<span class="alt-sum-stat"><i class="ap-dot no"></i>응시 불가 <b>${ineligCnt}</b></span>` : ""}
         </div>
         <div class="alt-spec-meta">${esc(userCtx.prof.degree || "4년제")} · 학점 ${userCtx.gpa ? userCtx.gpa.toFixed(2) : "미입력"} · 토익 ${toeicStr} · ${userCtx.isFresh ? "무경력" : `${esc(userCtx.prof.exp_tier)} ${userCtx.expMonths}개월`}${esc(certSummary)}</div>
       </div>

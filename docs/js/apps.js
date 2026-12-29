@@ -302,7 +302,7 @@ function renderApps(){
   renderApBoard(all);
   $("apStats").innerHTML = `<div><b>${rows.length - planned}</b>지원${planned ? ` · 예정 ${planned}` : ""}</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
   $("apOrgs").innerHTML = Object.keys(APP.intel?.hospitals || {}).map(n => `<option value="${esc(n)}">`).join("");
-  const cls = v => v === "합격" ? "ok" : v === "불합격" ? "no" : v === "대기" ? "wait" : "";
+  const cls = v => v === "합격" ? "ok" : v === "불합격" ? "no" : v === "대기" ? "wait" : v === "미응시" ? "skip" : "";
   const essaysAll = loadEssays();
   const todayMs = Date.parse(apToday());
   $("apList").innerHTML = rows.map(([id, r]) => {
@@ -319,35 +319,82 @@ function renderApps(){
     const esCnt = (essaysAll[id]?.items || []).length;
     return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span class="ap-qlinks">${linkedJob?.url ? `<a class="ap-qlink" href="${esc(safeUrl(linkedJob.url))}" target="_blank" rel="noopener" data-stop="1">공고 ↗</a>` : ""}${hasIntel ? `<button type="button" class="ap-qlink" data-ap-intel="${esc(r.org)}">병원 ›</button>` : ""}</span><span>${esc(apProgress(r))}</span></div>
       <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "전형 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (dueLeft > 0 ? ` (D-${dueLeft})` : dueLeft === 0 ? " (오늘)" : " (지남)") : "") : "", evCnt ? `일정 ${evCnt}건` : "", esCnt ? `자소서 ${esCnt}문항` : ""].filter(Boolean).map(esc).join(" · ")}</div>
-      <div class="ap-steps">${activeSlots.map(sl => `<button type="button" class="ap-step clickable ${cls((r.s||[])[sl.idx])}" data-ap-cycle="${esc(id)}" data-sidx="${sl.idx}" title="누르면 상태 바로 변경 (대기→합격→불합격)">${esc(sl.label)} ${esc((r.s||[])[sl.idx] || "-")}</button>`).join("")}${docWarn}</div>
+      <div class="ap-steps">${activeSlots.map(sl => {
+        const curV = (r.s||[])[sl.idx] || "";
+        return `<button type="button" class="ap-step clickable ${cls(curV)}" data-ap-cycle="${esc(id)}" data-sidx="${sl.idx}" aria-haspopup="listbox" aria-expanded="false" title="클릭해서 전형 상태 선택">${esc(sl.label)} ${esc(curV || "-")}<span class="ap-caret" aria-hidden="true">▾</span></button>`;
+      }).join("")}${docWarn}</div>
       ${r.memo ? `<div class="ap-memo">${esc(r.memo)}</div>` : ""}</div>`;
   }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원함"으로 저장하면 여기에 생깁니다.</div>`;
+  closeApStepMenu();
   $("apList").querySelectorAll("[data-stop]").forEach(el => el.addEventListener("click", e => e.stopPropagation()));
   $("apList").querySelectorAll("[data-ap-intel]").forEach(el => el.addEventListener("click", e => {
     e.stopPropagation(); openIntelSheet(el.dataset.apIntel);
   }));
   $("apList").querySelectorAll("[data-ap-cycle]").forEach(el => el.addEventListener("click", e => {
     e.stopPropagation();
-    const id = el.dataset.apCycle, idx = Number(el.dataset.sidx);
-    const r = loadApps()[id]; if (!r) return;
-    const order = ["", "대기", "합격", "불합격"];
-    const s = [...(r.s || ["","","",""])];
-    while (s.length < 4) s.push("");
-    const cur = s[idx] || "";
-    const nextVal = order[(order.indexOf(cur) + 1) % order.length];
-    s[idx] = nextVal;
-    const wasBlank = apBlank(r);
-    const updated = { ...r, s };
-    if (wasBlank && nextVal && !updated.applied){ updated.applied = apToday(); updated.term = apTermOf(updated.applied); }
-    apPut(id, updated); apSyncStage(id, updated);
-    const slotLbl = (apStageSlots(r.org, updated).slots.find(sl => sl.idx === idx) || {}).label || AP_STAGES[idx] || "전형";
-    toast(`${r.org} ${slotLbl}: ${nextVal || "초기화"}`, "ok");
+    openApStepMenu(el, el.dataset.apCycle, Number(el.dataset.sidx));
   }));
   $("apList").querySelectorAll("[data-ap]").forEach(el => {
     el.addEventListener("click", () => apOpen(el.dataset.ap));
     el.addEventListener("keydown", e => { if (e.key === "Enter") apOpen(el.dataset.ap); });
   });
 }
+
+let AP_STEP_MENU = null, AP_STEP_BTN = null;
+function closeApStepMenu(){
+  if (AP_STEP_MENU){ AP_STEP_MENU.remove(); AP_STEP_MENU = null; }
+  if (AP_STEP_BTN){ AP_STEP_BTN.setAttribute("aria-expanded", "false"); AP_STEP_BTN = null; }
+}
+function openApStepMenu(btn, id, idx){
+  if (AP_STEP_BTN === btn){ closeApStepMenu(); return; }
+  closeApStepMenu();
+  const r = loadApps()[id]; if (!r) return;
+  const cur = (r.s || [])[idx] || "";
+  const opts = [
+    ["대기", "대기", "wait"],
+    ["합격", "합격", "ok"],
+    ["불합격", "불합격", "no"],
+    ["미응시", "미응시", "skip"],
+    ["", "미정 (초기화)", "none"],
+  ];
+  const menu = document.createElement("div");
+  menu.className = "ap-step-menu";
+  menu.setAttribute("role", "listbox");
+  menu.innerHTML = opts.map(([val, lbl, k]) =>
+    `<button type="button" class="ap-step-opt${val === cur ? " on" : ""}" data-val="${esc(val)}"><i class="ap-dot ${k}"></i><span>${esc(lbl)}</span>${val === cur ? '<span class="ap-chk">✓</span>' : ""}</button>`
+  ).join("");
+  document.body.appendChild(menu);
+  const rc = btn.getBoundingClientRect();
+  const mw = Math.max(136, menu.offsetWidth || 144);
+  const mh = menu.offsetHeight || 176;
+  const left = Math.min(Math.max(8, rc.left), window.innerWidth - mw - 8);
+  const top = (rc.bottom + 6 + mh > window.innerHeight - 8) ? Math.max(8, rc.top - mh - 6) : rc.bottom + 6;
+  menu.style.left = left + "px";
+  menu.style.top = top + "px";
+  menu.addEventListener("click", e => {
+    e.stopPropagation();
+    const opt = e.target.closest(".ap-step-opt");
+    if (!opt) return;
+    const nextVal = opt.dataset.val;
+    closeApStepMenu();
+    const latest = loadApps()[id]; if (!latest) return;
+    const s = [...(latest.s || ["","","",""])];
+    while (s.length < 4) s.push("");
+    s[idx] = nextVal;
+    const wasBlank = apBlank(latest);
+    const updated = { ...latest, s };
+    if (wasBlank && nextVal && !updated.applied){ updated.applied = apToday(); updated.term = apTermOf(updated.applied); }
+    apPut(id, updated); apSyncStage(id, updated);
+    const slotLbl = (apStageSlots(latest.org, updated).slots.find(sl => sl.idx === idx) || {}).label || AP_STAGES[idx] || "전형";
+    toast(`${latest.org} ${slotLbl}: ${nextVal || "초기화"}`, "ok");
+  });
+  btn.setAttribute("aria-expanded", "true");
+  AP_STEP_MENU = menu;
+  AP_STEP_BTN = btn;
+}
+document.addEventListener("click", closeApStepMenu);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeApStepMenu(); });
+window.addEventListener("scroll", closeApStepMenu, { passive: true, capture: true });
 // 다가오는 일정: 지원 예정 공고의 마감일과, 지원한 곳에 적어 둔 events[] 전체를 날짜순으로 3주치 모아 보여준다
 function renderApBoard(all){
   const box = $("apBoard"); if (!box) return;

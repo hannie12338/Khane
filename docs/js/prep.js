@@ -131,8 +131,6 @@ function renderPrepTab(){
       displayList.map(name => {
         const h = hmap[name] || {};
         const tm = tierMeta(h.tier || "상급종합");
-        const eqCnt = h.equipment_counts ? Object.entries(h.equipment_counts).filter(([,v]) => v > 0).map(([k,v]) => `${k} ${v}`).join(" · ") : "";
-        const eqMod = h.key_equipment ? Object.values(h.key_equipment).flat().slice(0, 4).join(", ") : "";
         const cvVals = (h.core_values?.values || []).slice(0, 5).join(" · ");
         const blTxt = h.blind ? `${BLIND_LABEL[h.blind.type] || "블라인드"} — ${h.blind.note || ""}` : "일반 채용 (학교·학점 기재)";
         const am = h.apply_meta || {};
@@ -156,7 +154,6 @@ function renderPrepTab(){
           <div class="prep-kv-box">
             ${h.core_values?.mission ? `<div class="prep-kv"><b>미션</b>${esc(h.core_values.mission)}</div>` : ""}
             ${cvVals ? `<div class="prep-kv"><b>핵심가치</b>${esc(cvVals)}</div>` : ""}
-            ${(eqCnt || eqMod) ? `<div class="prep-kv"><b>주요장비</b>${esc(eqCnt)}${eqMod ? ` (${esc(eqMod)})` : ""}</div>` : ""}
           </div>
           <div class="prep-kv"><b>블라인드</b>${esc(blTxt)}</div>
           ${am.toeic ? `<div class="prep-kv"><b>어학</b>${esc(am.toeic)}</div>` : ""}
@@ -172,25 +169,44 @@ function renderPrepTab(){
     }));
   }
 
-  // 3. Local-only general chat notes (Mac app only)
-  const gens = hasChatIntel() ? (APP.intel?.general || []) : [];
+  // 3. Local-only general chat notes (Mac app only) — skip empty stubs and cleanly support {tag, text} interview collections
+  const rawGens = hasChatIntel() ? (APP.intel?.general || []) : [];
+  const gens = rawGens.map(g => {
+    if (!g || typeof g !== "object") return null;
+    const cat = String(g.category || (g.tag ? "면접 · 파트별 모음" : "")).trim();
+    const title = String(g.title || (g.tag ? String(g.tag).replace(/^면접\s*·\s*/, "") : "")).trim();
+    const pts = Array.isArray(g.points) ? g.points.filter(Boolean) : [];
+    const txt = String(g.text || "").trim();
+    if (!title && !pts.length && !txt) return null;
+    return { category: cat || "일반", title: title || "공통 정리", date: g.date || "", points: pts, text: txt };
+  }).filter(Boolean);
   const locSec = $("prepLocalSec");
   if (locSec) locSec.hidden = gens.length === 0;
   if (gens.length){
     const cats = [...new Set(gens.map(g => g.category))];
+    if (GEN_CAT && !cats.includes(GEN_CAT)) GEN_CAT = "";
     $("genCatChips").innerHTML = [["","전체",gens.length], ...cats.map(c => [c, c, gens.filter(g => g.category === c).length])].map(([v,l,n]) =>
       `<button type="button" class="chip" data-gc="${esc(v)}" aria-pressed="${GEN_CAT===v}">${esc(l)}<span class="n">${n}</span></button>`
     ).join("");
     $("genCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { GEN_CAT = b.dataset.gc; renderPrepTab(); }));
     const shown = GEN_CAT ? gens.filter(g => g.category === GEN_CAT) : gens;
-    $("genGrid").innerHTML = shown.map(g => `<div class="gcard">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-        <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
-        <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
-      </div>
-      <h3>${esc(g.title)}</h3>
-      <ul>${(g.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-    </div>`).join("");
+    $("genGrid").innerHTML = shown.map(g => {
+      let body = "";
+      if (g.points.length){
+        body = `<ul>${g.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
+      } else if (g.text){
+        const lines = g.text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        body = `<ul>${lines.map(l => `<li>${esc(l.replace(/^[-•·]\s*/, ""))}</li>`).join("")}</ul>`;
+      }
+      return `<div class="gcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
+          <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
+        </div>
+        <h3>${esc(g.title)}</h3>
+        ${body}
+      </div>`;
+    }).join("");
   }
 }
 
