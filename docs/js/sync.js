@@ -393,6 +393,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     if (apMerge(remoteApps)) needPush = true;
 
     if (!authBad){ try { await syncIntel(cfg, g); } catch (e) { console.warn("병원 후기 동기화 실패", e); } }
+    try { await syncIvBank(cfg, g, !authBad); } catch (e) { console.warn("면접 질문 동기화 실패", e); }
     // 토큰이 거절돼도 받아 오기는 됐다. 올리기만 막혀 있다는 표시를 남긴다
     if (authBad){ cfg.err = { at: Date.now(), what: "올리기", auth: true }; needPush = false; }
     else { cfg.last_sync = Date.now(); delete cfg.err; }
