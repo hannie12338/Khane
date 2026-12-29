@@ -19,10 +19,10 @@ from .common import RawJob, _clean_text, _epoch_ms_to_kst_date, _is_closed_text
 # 제목에 '방사선'이 없는 통합 공고(예: '계약보건직_신입')는 본문까지 확인한다.
 # 공고 번호별 결과는 tracker 가 state.json 에 저장해 다시 읽지 않는다.
 BODY_HAS_RAD: Dict[str, bool] = {}
-_GENERIC_TITLE = re.compile(r"보건직|의료기술|의료직|기술직|직원|신입|공개\s*채용|계약직|정규직|기간제|휴직\s*대체|단시간|통합")
+_GENERIC_TITLE = re.compile(r"보건직|의료기술|의료기사|의료직|기술직|직원|신입|공개\s*채용|계약직|정규직|기간제|휴직\s*대체|단시간|통합")
 _OTHER_ONLY = re.compile(r"전문의|전공의|전임의|인턴|교수|간호|사무|연구원|약사|영양|조리|미화|보안|운전")
-_HEALTH_TRACK = re.compile(r"보건직|의료기술|기술직")
-_RAD_IN_BODY = re.compile(r"방\s*사\s*선\s*사")
+_HEALTH_TRACK = re.compile(r"보건직|의료기술|의료기사|기술직")
+_RAD_IN_BODY = re.compile(r"방\s*사\s*선\s*사|방사선직|촬영기사|radiolog", re.I)
 _RAD_IN_OCR = re.compile(r"방\s*사\s*선")  # 그림 판독은 글자가 빠지는 일이 있어 느슨하게
 _JOBFLEX = re.compile(r"/career/jobs/(\d+)")
 # 원문을 눈으로 확인한 공고. 그림 판독이 틀린 경우를 바로잡는다.
@@ -74,6 +74,34 @@ def _body_has_rad(url: str) -> Optional[bool]:
             return None
         started = time.monotonic()
         seen = ocr_images(images, max_images=3)
+        _ocr_spent[0] += time.monotonic() - started
+    return bool(_RAD_IN_OCR.search(seen)) if seen else None
+
+
+def _generic_body_has_rad(url: str) -> Optional[bool]:
+    """일반 홈페이지형 공고의 상세 본문·첨부파일명·이미지에서 방사선사 모집 여부를 확인한다."""
+    from ..eligibility import image_urls, ocr_images, page_text, vision_ocr_binary
+
+    if _body_deadline[0] and time.monotonic() > _body_deadline[0]:
+        return None
+    raw = fetch(url, timeout=10, retries=1).text
+    text = page_text(raw)
+    if _RAD_IN_BODY.search(text):
+        return True
+    # 첨부파일명·링크 텍스트에 방사선사 키워드가 있는 경우
+    for m in re.finditer(r'(?:download|file|attach)[^>]*>([^<]{2,120})<', raw, re.I):
+        if _RAD_IN_BODY.search(m.group(1)):
+            return True
+    images = image_urls(raw, url)
+    if not images or len(text) > 400:
+        return False
+    if not shutil.which("tesseract") and not vision_ocr_binary():
+        return None
+    with _ocr_lock:
+        if _ocr_spent[0] >= OCR_BUDGET_SEC or (_body_deadline[0] and time.monotonic() > _body_deadline[0]):
+            return None
+        started = time.monotonic()
+        seen = ocr_images(images, max_images=2)
         _ocr_spent[0] += time.monotonic() - started
     return bool(_RAD_IN_OCR.search(seen)) if seen else None
 
@@ -325,6 +353,8 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
         body = re.sub(r'\s(?:class|style)="[^"]*"', "", body)
     jobs: List[RawJob] = []
     seen_titles = set()
+    body_budget = 8  # 일반 게시판 한 곳에서 한 번에 새로 여는 통합 공고 본문 수
+    from ..classifier import is_radiographer_job, strip_volatile_title
 
     blocks = re.findall(r"<tr\b[^>]*>.*?</tr>", body, re.S | re.I)
     blocks.extend(re.findall(r"<li\b[^>]*>.*?</li>", body, re.S | re.I))
@@ -359,7 +389,6 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
             else:
                 continue
 
-        from ..classifier import strip_volatile_title
         title = strip_volatile_title(title)
 
         max_age = portal.get("max_age_days")
@@ -390,6 +419,25 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
         if max_age and re.search(r"\[\s*(?:종료|완료|채용\s*완료)\s*\]", title):
             closed = True
 
+        extra_text = text
+        if (
+            not closed
+            and href != portal["site_url"]
+            and _needs_body_check(title)
+            and not is_radiographer_job(title, text)
+        ):
+            key = f"gh:{href}"
+            if key not in BODY_HAS_RAD and body_budget > 0:
+                body_budget -= 1
+                try:
+                    found = _generic_body_has_rad(href)
+                    if found is not None:
+                        BODY_HAS_RAD[key] = found
+                except Exception as e:
+                    print(f"[generic body] {portal.get('id')} {href[:60]}: {e}")
+            if BODY_CHECKED.get(key, BODY_HAS_RAD.get(key)):
+                extra_text = f"{extra_text} {BODY_CONFIRMED}"
+
         seen_titles.add(title)
         jobs.append(
             RawJob(
@@ -399,7 +447,7 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
                 start=start,
                 deadline=deadline,
                 closed=closed,
-                extra_text=text,
+                extra_text=extra_text,
             )
         )
     return jobs

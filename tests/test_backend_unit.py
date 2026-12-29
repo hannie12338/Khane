@@ -186,9 +186,10 @@ def main():
         test_extract_date_range,
         test_review_fixes_1228,
         test_autostart_requires_collector_flag,
+        test_p1_collection_reliability,
     ):
         fn()
-    print("ALL 10 BACKEND UNIT TESTS PASSED")
+    print("ALL 11 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -230,6 +231,114 @@ def test_review_fixes_1228():
     assert not classify_ocr(multi)["block"] and not grad_no(multi)
     assert classify_ocr(multi.replace("[필수] 방사선사 면허 소지자", "[필수] 방사선사 면허 소지자 [필수] 임상 경력 2년 이상인 자"))["block"]
     print("PASS test_review_fixes_1228")
+
+
+def test_p1_collection_reliability() -> None:
+    import datetime as dt, gzip, json
+    from pathlib import Path
+    from src.adapters import ADAPTERS
+    from src.adapters import hospitals as ho_mod
+    from src.adapters import platforms as pl_mod
+    from src import http_client as hc_mod
+    from src.classifier import BODY_CONFIRMED, is_radiographer_job
+    from src.tracker import KST, update_scan_baseline
+    import scripts.kr_auto as kr_auto
+
+    # 1-1: 새 포함 키워드 및 통합 공고 본문 확인
+    assert not is_radiographer_job("2027년도 보건직 신규채용")
+    assert is_radiographer_job("2027년도 보건직 신규채용", "모집분야: 방사선사 2명")
+    assert is_radiographer_job("2027년도 보건직 신규채용", BODY_CONFIRMED)
+    assert is_radiographer_job("종합병원 CT실 야간전담 채용")
+    assert is_radiographer_job("MRI실 정규직 모집")
+    assert is_radiographer_job("X-ray 촬영기사 채용")
+    assert is_radiographer_job("엑스레이 일반촬영 담당자")
+    assert is_radiographer_job("Radiology technologist")
+    assert is_radiographer_job("의료기사 정규직 모집")
+    assert not is_radiographer_job("의료기사(임상병리사) 채용")
+    assert not is_radiographer_job("영상의학과 간호사 채용")
+    assert pl_mod._needs_body_check("2027년도 보건직 신규채용")
+    assert pl_mod._needs_body_check("2027년도 일반직 공개채용")
+    assert not pl_mod._needs_body_check("간호사 신규채용")
+
+    # generic_html 통합 공고 본문 열어 BODY_CONFIRMED 부착 테스트
+    list_html = '<table><tr><td><a href="/view?id=99">2027년도 보건직 신규채용</a></td><td>2026-12-20 ~ 2027-01-10</td></tr></table>'
+    detail_html = '<html><body><div>모집분야: 방사선사 3명 (면허 소지자)</div></body></html>'
+    orig_pl_fetch = pl_mod.fetch
+    orig_bhr = dict(pl_mod.BODY_HAS_RAD)
+    try:
+        pl_mod.BODY_HAS_RAD.clear()
+        def fake_gh_fetch(url, **kw):
+            if "view?id=99" in url:
+                return hc_mod.HttpResponse(200, url, detail_html, {})
+            return hc_mod.HttpResponse(200, url, list_html, {})
+        pl_mod.fetch = fake_gh_fetch
+        gh_jobs = pl_mod.scrape_generic_html({
+            "id": "test_gh",
+            "list_url": "https://example.org/list",
+            "site_url": "https://example.org/list",
+        })
+        assert len(gh_jobs) == 1
+        assert BODY_CONFIRMED in gh_jobs[0].extra_text
+        assert is_radiographer_job(gh_jobs[0].title, gh_jobs[0].extra_text)
+    finally:
+        pl_mod.fetch = orig_pl_fetch
+        pl_mod.BODY_HAS_RAD.clear()
+        pl_mod.BODY_HAS_RAD.update(orig_bhr)
+
+    # 1-2: 7일 중앙값 기준선 급감 경고 테스트
+    prev = {"scan_hist": {"2026-12-24": 20, "2026-12-25": 22, "2026-12-26": 21, "2026-12-27": 19, "2026-12-28": 20}}
+    hist_ok, med_ok, drop_ok = update_scan_baseline(prev, 18, "2026-12-29")
+    assert med_ok == 20.0 and not drop_ok and hist_ok["2026-12-29"] == 18
+    _, med_bad, drop_bad = update_scan_baseline(prev, 2, "2026-12-29")
+    assert med_bad == 20.0 and drop_bad  # 2 < 20 * 0.2 = 4.0
+    _, med_short, drop_short = update_scan_baseline({"scan_hist": {"2026-12-28": 20}}, 0, "2026-12-29")
+    assert med_short is None and not drop_short  # 3일 미만은 경고 보류
+
+    # 1-3: 대표 포털 20곳 HTML/JSON 픽스처 회귀 테스트
+    fix_dir = Path(__file__).resolve().parent / "fixtures" / "portals"
+    manifest = json.loads((fix_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert len(manifest) >= 20, f"Expected >=20 portal fixtures, got {len(manifest)}"
+    orig_hc = hc_mod.fetch
+    orig_pl = pl_mod.fetch
+    orig_ho = ho_mod.fetch
+    orig_nbc = pl_mod._needs_body_check
+    try:
+        pl_mod._needs_body_check = lambda t: False
+        for item in manifest:
+            with gzip.open(fix_dir / item["file"], "rt", encoding="utf-8") as f:
+                data = json.load(f)
+            resps = list(data["responses"])
+            idx = [0]
+            def replay_fetch(url, **kw):
+                i = min(idx[0], len(resps) - 1)
+                idx[0] += 1
+                r = resps[i]
+                return hc_mod.HttpResponse(r["status"], r["final_url"], r["text"], {})
+            hc_mod.fetch = replay_fetch
+            pl_mod.fetch = replay_fetch
+            ho_mod.fetch = replay_fetch
+            parsed = ADAPTERS[item["adapter"]](data["portal"])
+            assert len(parsed) >= item["min_jobs"], f"Fixture {item['id']} parsed {len(parsed)} < {item['min_jobs']}"
+            assert all(j.title and j.url for j in parsed[:3]), f"Fixture {item['id']} missing title/url"
+    finally:
+        hc_mod.fetch = orig_hc
+        pl_mod.fetch = orig_pl
+        ho_mod.fetch = orig_ho
+        pl_mod._needs_body_check = orig_nbc
+
+    # 1-6: 본진/보조 수집기 우선순위 테스트
+    import tempfile
+    now = dt.datetime(2026, 12, 29, 15, 0, tzinfo=KST)
+    with tempfile.TemporaryDirectory() as td:
+        rdir = Path(td)
+        (rdir / "data").mkdir()
+        assert not kr_auto.should_run_collector(rdir, "2026-12-29 14:50", now)[0]
+        (rdir / "data/collector_backup.flag").write_text("1")
+        assert not kr_auto.should_run_collector(rdir, "2026-12-29 14:30", now)[0]  # 본진 정상 -> 보조 대기
+        assert kr_auto.should_run_collector(rdir, "2026-12-29 12:30", now)[0]      # 2.5h 침묵 -> 보조 가동
+        (rdir / "data/collector.flag").write_text("1")
+        assert kr_auto.should_run_collector(rdir, "2026-12-29 14:59", now) == (True, "primary")
+    print("PASS test_p1_collection_reliability")
 
 
 if __name__ == "__main__":

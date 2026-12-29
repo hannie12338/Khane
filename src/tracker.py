@@ -637,6 +637,24 @@ def mac_down(ping_at: str, now: dt.datetime) -> bool:
     return hrs >= 8 or (8 <= now.hour < 23 and hrs >= 3)
 
 
+def update_scan_baseline(prev_h: Dict[str, Any], scanned: int, today_str: str) -> Tuple[Dict[str, int], Optional[float], bool]:
+    """포털별 최근 7일 목록 수 중앙값 기준선을 갱신하고, 오늘 목록 수가 20% 미만으로 급감했는지 판정한다."""
+    hist = {k: int(v) for k, v in (prev_h.get("scan_hist") or {}).items() if isinstance(v, (int, float)) and len(str(k)) == 10}
+    prev_vals = [v for k, v in sorted(hist.items()) if k < today_str and v > 0][-7:]
+    median: Optional[float] = None
+    dropped = False
+    if len(prev_vals) >= 3:
+        s = sorted(prev_vals)
+        n = len(s)
+        median = float(s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2.0)
+        if median >= 5 and scanned < median * 0.2:
+            dropped = True
+    hist[today_str] = max(int(hist.get(today_str, 0)), int(scanned))
+    # 최근 10일치만 유지
+    trimmed = dict(sorted(hist.items())[-10:])
+    return trimmed, median, dropped
+
+
 def long_failed(statuses: List[Dict[str, Any]], today: dt.date) -> List[Dict[str, Any]]:
     """마지막 성공이 STALE_DAYS일 넘게 지난 병원. 국내 전용은 맥에서 못 받아도 오류가 안 나서 여기서만 드러난다."""
     out = []
@@ -736,6 +754,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
         for raw in raw_items:
             if not is_radiographer_job(raw.title, raw.extra_text):
                 continue
+            portal_health[pid]["last_rad_seen"] = today.isoformat()
             hosp = attribute_hospital(portal, raw)
             raw_org = raw.org_override or hosp["name"]
             org_name = canonicalize_display_org(raw_org, raw.title)
@@ -1129,30 +1148,40 @@ def _run_scan_locked(
             recovered_portals.append(
                 {"id": pid, "hospitals": [h["name"] for h in portal["hospitals"] if is_hospital_active(h, settings, is_agg)]}
             )
-        # Track consecutive empty results on generic_html so prolonged silent site redesigns surface a warning
+        # Track consecutive empty results and 7-day median baseline drops so silent site redesigns surface a warning
         prev_empty = int(prev_h.get("consecutive_empty", 0))
         consec_empty = (prev_empty + 1) if len(raw_items) == 0 else 0
         is_generic = portal.get("adapter") == "generic_html"
-        is_legit_empty = len(raw_items) == 0 and (
+        scan_hist, base_med, base_drop = update_scan_baseline(prev_h, len(raw_items), today.isoformat())
+        is_legit_empty = len(raw_items) == 0 and not base_drop and (
             portal.get("adapter") in ("recruiter", "ninehire")
             or (bool(prev_h.get("last_ok")) and (not is_generic or consec_empty < 30))
         )
-        status_val = "ok" if (len(raw_items) > 0 or is_legit_empty) else "warning"
+        status_val = "warning" if base_drop else ("ok" if (len(raw_items) > 0 or is_legit_empty) else "warning")
+        warn_msg = ""
+        if base_drop and base_med is not None:
+            warn_msg = f"목록 급감 (평소 {int(base_med)}건 → {len(raw_items)}건, 개편 점검 필요)"
+        elif status_val != "ok":
+            warn_msg = "목록 장기간 0건 (게시판 개편 점검 필요)" if consec_empty >= 30 else "목록 0건 (동적 페이지 점검 필요)"
         portal_health[pid] = {
             "status": status_val,
             "consecutive_failures": 0,
             "consecutive_empty": consec_empty,
             "alerted": False,
-            "last_error": "" if status_val == "ok" else ("목록 장기간 0건 (게시판 개편 점검 필요)" if consec_empty >= 30 else "목록 0건 (동적 페이지 점검 필요)"),
+            "last_error": warn_msg,
             "last_checked": now_str,
-            "last_ok": now_str if len(raw_items) > 0 else prev_h.get("last_ok", ""),
+            "last_ok": now_str if (len(raw_items) > 0 and not base_drop) else prev_h.get("last_ok", ""),
             "total_scanned": len(raw_items),
             "elapsed_sec": elapsed,
+            "scan_hist": scan_hist,
+            "baseline_median": int(base_med) if base_med is not None else int(prev_h.get("baseline_median") or 0),
+            "last_rad_seen": prev_h.get("last_rad_seen", ""),
         }
 
         for raw in raw_items:
             if not is_radiographer_job(raw.title, raw.extra_text):
                 continue
+            portal_health[pid]["last_rad_seen"] = today.isoformat()
             hosp = attribute_hospital(portal, raw)
             org_name = raw.org_override or hosp["name"]
             if is_agg:
@@ -1536,16 +1565,27 @@ def _run_scan_locked(
     def _history_summary(h_name: str) -> Dict[str, Any]:
         entries = history.get(h_name) or []
         if not entries:
-            return {"total": 0, "regular": 0, "last_month": "", "recent": []}
+            return {"total": 0, "regular": 0, "last_month": "", "by_month": {}, "recent": []}
         reg_cnt = sum(1 for e in entries if e.get("type") == "정규직")
         months = sorted({str(e.get("month") or "") for e in entries if e.get("month")}, reverse=True)
+        by_month: Dict[str, Dict[str, int]] = {}
+        for e in entries:
+            m = str(e.get("month") or "")
+            mm = m[5:7] if len(m) >= 7 else ""
+            if mm.isdigit():
+                slot = by_month.setdefault(mm, {"reg": 0, "other": 0})
+                if e.get("type") == "정규직":
+                    slot["reg"] += 1
+                else:
+                    slot["other"] += 1
         return {
             "total": len(entries),
             "regular": reg_cnt,
             "last_month": months[0] if months else "",
+            "by_month": by_month,
             "recent": [
                 {"month": e.get("month", ""), "field": str(e.get("field", ""))[:46], "type": e.get("type", ""), "dept": e.get("dept", "")}
-                for e in entries[:4]
+                for e in entries[:5]
             ],
         }
 
@@ -1637,6 +1677,17 @@ def _run_scan_locked(
             b = lookup_hospital_beds(h.get("name", ""))
             if b > 0:
                 h["beds"] = b
+        if h.get("active") and h.get("tier") in ("상급종합", "2차대학") and h.get("open_rad_jobs", 0) == 0:
+            ph_h = portal_health.get(h.get("portal_id") or "") or {}
+            last_rad = str(ph_h.get("last_rad_seen") or "")
+            if not last_rad and (h.get("history") or {}).get("last_month"):
+                last_rad = f"{h['history']['last_month']}-28"
+            if last_rad:
+                try:
+                    if (today - dt.date.fromisoformat(last_rad[:10])).days >= 60:
+                        h["zero_rad_60d"] = True
+                except ValueError:
+                    pass
     # 알림 없는 수집(kr_sync 의 --dry-run)에서 처음 본 공고는 표시를 남겨,
     # 다음 정식 실행에서 텔레그램을 보낸다.
     pending_ids = {p.get("id") for p in (prev_docs.get("jobs") or []) if p.get("unalerted")}

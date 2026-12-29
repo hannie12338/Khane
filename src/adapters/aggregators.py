@@ -568,9 +568,13 @@ def _fetch_query_pages(
 
 
 def scrape_alio(portal: Dict[str, Any]) -> List[RawJob]:
-    """잡알리오 (중앙 공공기관 채용정보 — 보훈병원, 산재병원, 일산병원, 국립암센터 등)."""
+    """잡알리오 (중앙 공공기관 채용정보 — 보훈병원, 산재병원, 일산병원, 국립암센터, 지방의료원, 적십자 등)."""
     deep = bool(portal.get("_deep"))
-    qpages = [("방사선", (1, 2)), ("영상의학", (1,))] if deep else [("방사선", (1,)), ("영상의학", (1,))]
+    qpages = (
+        [("방사선", (1, 2)), ("영상의학", (1,)), ("의료원", (1,)), ("보훈", (1,)), ("적십자", (1,)), ("근로복지공단", (1,))]
+        if deep
+        else [("방사선", (1,)), ("영상의학", (1,)), ("의료원", (1,)), ("보훈", (1,)), ("적십자", (1,)), ("근로복지공단", (1,))]
+    )
     responses = _fetch_query_pages(
         qpages,
         lambda kw, pg: f"https://job.alio.go.kr/recruit.do?keyword={urllib.parse.quote(kw)}&pageNo={pg}",

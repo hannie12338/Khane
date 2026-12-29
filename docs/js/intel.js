@@ -91,6 +91,16 @@ function modMatch(h, mod){
   return Number((h.equipment_counts || {})[mod] || 0) > 0;
 }
 
+// 병원 수집 감시 수준: 직접 감시 / 채용 사이트로만 / 미감시
+function hospitalCoverage(name, h){
+  const nk = normOrgKey(name);
+  const tracked = (APP.docs?.hospitals || []).find(x => x.active && normOrgKey(x.name) === nk && !/^(saramin|jobkorea|medijob|nursejob|work24|alio_public|incruit)/.test(x.portal_id || ""));
+  if (tracked) return { code: "direct", label: "직접 감시", cls: "ok", tracked };
+  const inJobs = (APP.docs?.jobs || []).some(j => normOrgKey(j.org) === nk);
+  if (inJobs || h?.tier === "공공·의료원") return { code: "agg", label: "채용 사이트로만", cls: "amber", tracked: null };
+  return { code: "none", label: "미감시", cls: "muted", tracked: null };
+}
+
 // 폰에서는 창이 길어져서, 지원 조건(블라인드·지원 요건)만 펴 두고 나머지는 제목을 눌러 펴게 한다
 function foldSheetSections(){
   if (!matchMedia("(max-width: 640px)").matches) return;
@@ -118,7 +128,10 @@ function renderIntelSheet(){
   $("sheetTitle").textContent = found.name;
   setSheetLogo(found.name);
   if (!LOGOS) loadLogos();
+  const cov = hospitalCoverage(found.name, h);
+  const covStyle = cov.code === "direct" ? "color:var(--ok);border-color:var(--ok-line)" : cov.code === "agg" ? "color:var(--amber);border-color:var(--amber-line)" : "color:var(--faint)";
   $("sheetSub").innerHTML = `<span class="tier-micro ${tm.cls}">${esc(h.tier||"")}</span>` +
+    `<span class="icat-tag" style="${covStyle}">${esc(cov.label)}</span>` +
     (h.beds ? `<span class="bed-pill">병상수 ${Number(h.beds).toLocaleString()}개</span>` : "") +
     (h.place ? `<span style="font-size:12px;color:var(--faint)">${esc(h.place)}</span>` : "") +
     (chatCnt > 0 ? `<span style="font-size:12px;color:var(--faint)">최신 ${esc(h.latest_date||"-")}</span>` : "");
@@ -654,7 +667,9 @@ function renderIntelTab(){
     list.sort((a,b) => (tierOrder(a.tier) - tierOrder(b.tier)) || ((b.beds||0) - (a.beds||0)) || a.name.localeCompare(b.name, "ko"));
     $("intelGrid").innerHTML = list.map(h => {
       const tm = tierMeta(h.tier);
-      const extraBadges = [];
+      const cov = hospitalCoverage(h.name, h);
+      const covStyle = cov.code === "direct" ? "color:var(--ok);border-color:var(--ok-line)" : cov.code === "agg" ? "color:var(--amber);border-color:var(--amber-line)" : "";
+      const extraBadges = [`<span class="icat-tag" style="${covStyle}">${esc(cov.label)}</span>`];
       if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) extraBadges.push('<span class="icat-tag" style="color:var(--accent);border-color:var(--accent-line)">장비</span>');
       if (h.core_values?.mission) extraBadges.push('<span class="icat-tag" style="color:var(--ok);border-color:var(--ok-line)">핵심가치</span>');
       if (h.blind) extraBadges.push(`<span class="icat-tag">${BLIND_LABEL[h.blind.type]||"블라인드"}</span>`);

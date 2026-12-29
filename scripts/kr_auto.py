@@ -5,6 +5,7 @@
 - data/kr_ping.json 을 올리면 GitHub Actions 가 바로 실행된다(예약 실행은 1시간씩 밀려서).
 - rebase 하지 않는다. 올리기가 밀리면 최신 상태에서 처음부터 다시 한다.
 """
+from __future__ import annotations
 import datetime as dt
 import fcntl
 import json
@@ -96,10 +97,10 @@ def cycle(work):
         log(f"중단: 공고가 {open_count(base)} -> {open_count(new)} 건으로 크게 줄었어요")
         return True
 
-    portals = [p for p in read(work / "data/hospitals.json").get("portals") or []
-               if p.get("geo_restricted_kr") and not p.get("is_aggregator")]
+    all_kr_portals = [p for p in read(work / "data/hospitals.json").get("portals") or [] if p.get("geo_restricted_kr")]
+    portals = [p for p in all_kr_portals if not p.get("is_aggregator")]
     sites = {p.get("site_url") for p in portals}
-    ids = {p.get("id") for p in portals}
+    ids = {p.get("id") for p in all_kr_portals}
 
     def geo(d):
         return {j["id"]: j for j in d.get("jobs") or []
@@ -222,11 +223,38 @@ def update_app_folder():
             fcntl.flock(glk, fcntl.LOCK_UN)
 
 
+BACKUP_FAILOVER_HOURS = 2.0  # 맥미니 신호(kr_ping.at)가 이 시간 넘게 멈추면 보조 수집기(맥북)가 이어받는다
+
+
+def should_run_collector(repo: Path, ping_at: str, now: dt.datetime) -> tuple[bool, str]:
+    """수집 권한 판정: 본진(collector.flag) 우선, 보조(collector_backup.flag)는 본진 신호가 2시간 넘게 끊겼을 때만."""
+    if (repo / "data/collector.flag").exists():
+        return True, "primary"
+    if (repo / "data/collector_backup.flag").exists():
+        from src.tracker import mac_silent_hours
+        hrs = mac_silent_hours(ping_at, now)
+        if hrs >= BACKUP_FAILOVER_HOURS:
+            return True, f"backup ({hrs:.1f}h silent)"
+        return False, f"backup-standby ({hrs:.1f}h < {BACKUP_FAILOVER_HOURS:.0f}h)"
+    return False, "disabled"
+
+
 def main():
-    # 수집·알림은 본진 맥(맥미니) 한 대만. 다른 맥에서 돌면 같은 공고를 두 번 모으고 두 번 올린다
-    if not (REPO / "data/collector.flag").exists():
-        log("수집 맥이 아니라서 건너뜀 (data/collector.flag 없음)")
+    # 수집·알림은 본진 맥(맥미니) 한 대만. 보조 맥(collector_backup.flag)은 본진 신호가 2시간 넘게 없을 때만 대신 수집한다.
+    ping_at = ""
+    if not (REPO / "data/collector.flag").exists() and (REPO / "data/collector_backup.flag").exists():
+        try:
+            git("fetch", "-q", "origin", "main")
+            raw = git("show", "origin/main:data/kr_ping.json", check=False).stdout
+            ping_at = str(json.loads(raw).get("at") or "") if raw else ""
+        except Exception:
+            ping_at = ""
+    allowed, reason = should_run_collector(REPO, ping_at, dt.datetime.now(KST))
+    if not allowed:
+        log(f"수집 건너뜀 ({reason})")
         return
+    if reason.startswith("backup"):
+        log(f"보조 수집기 가동: {reason}")
     lock = open(Path(tempfile.gettempdir()) / "rad-tracker-kr.lock", "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

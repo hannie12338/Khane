@@ -1,0 +1,142 @@
+[
+  {
+    "id": "snuh",
+    "adapter": "generic_html",
+    "file": "snuh.json.gz",
+    "min_jobs": 1,
+    "sample_count": 12
+  },
+  {
+    "id": "yuhs",
+    "adapter": "recruiter",
+    "file": "yuhs.json.gz",
+    "min_jobs": 1,
+    "sample_count": 50
+  },
+  {
+    "id": "kuh",
+    "adapter": "generic_html",
+    "file": "kuh.json.gz",
+    "min_jobs": 1,
+    "sample_count": 21
+  },
+  {
+    "id": "ajoumc",
+    "adapter": "recruiter",
+    "file": "ajoumc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 50
+  },
+  {
+    "id": "gilhospital",
+    "adapter": "recruiter",
+    "file": "gilhospital.json.gz",
+    "min_jobs": 1,
+    "sample_count": 50
+  },
+  {
+    "id": "eumc",
+    "adapter": "generic_html",
+    "file": "eumc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 9
+  },
+  {
+    "id": "pnuh",
+    "adapter": "recruiter",
+    "file": "pnuh.json.gz",
+    "min_jobs": 1,
+    "sample_count": 50
+  },
+  {
+    "id": "cnuh",
+    "adapter": "recruiter",
+    "file": "cnuh.json.gz",
+    "min_jobs": 1,
+    "sample_count": 50
+  },
+  {
+    "id": "knuh",
+    "adapter": "generic_html",
+    "file": "knuh.json.gz",
+    "min_jobs": 1,
+    "sample_count": 15
+  },
+  {
+    "id": "dsmc",
+    "adapter": "generic_html",
+    "file": "dsmc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 6
+  },
+  {
+    "id": "jbuh",
+    "adapter": "recruiter",
+    "file": "jbuh.json.gz",
+    "min_jobs": 1,
+    "sample_count": 50
+  },
+  {
+    "id": "cbnuh",
+    "adapter": "recruiter",
+    "file": "cbnuh.json.gz",
+    "min_jobs": 1,
+    "sample_count": 50
+  },
+  {
+    "id": "wkuh_web",
+    "adapter": "generic_html",
+    "file": "wkuh_web.json.gz",
+    "min_jobs": 1,
+    "sample_count": 12
+  },
+  {
+    "id": "kbsmc",
+    "adapter": "ninehire",
+    "file": "kbsmc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 23
+  },
+  {
+    "id": "smc",
+    "adapter": "smc",
+    "file": "smc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 30
+  },
+  {
+    "id": "amc",
+    "adapter": "amc",
+    "file": "amc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 40
+  },
+  {
+    "id": "cmc",
+    "adapter": "cmc",
+    "file": "cmc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 45
+  },
+  {
+    "id": "hallym",
+    "adapter": "hallym",
+    "file": "hallym.json.gz",
+    "min_jobs": 1,
+    "sample_count": 17
+  },
+  {
+    "id": "yumc",
+    "adapter": "yumc",
+    "file": "yumc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 33
+  },
+  {
+    "id": "schmc",
+    "adapter": "schmc",
+    "file": "schmc.json.gz",
+    "min_jobs": 1,
+    "sample_count": 60
+  }
+]

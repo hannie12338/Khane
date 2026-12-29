@@ -35,6 +35,14 @@ STRICT_SSL_CTX = ssl.create_default_context()
 _STRICT_SSL_HOSTS = frozenset({"api.telegram.org", "api.github.com"})
 
 
+class _Redirect308Handler(urllib.request.HTTPRedirectHandler):
+    http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
+
+
+_OPENER = urllib.request.build_opener(_Redirect308Handler, urllib.request.HTTPSHandler(context=SSL_CTX))
+_STRICT_OPENER = urllib.request.build_opener(_Redirect308Handler, urllib.request.HTTPSHandler(context=STRICT_SSL_CTX))
+
+
 @dataclass
 class HttpResponse:
     status: int
@@ -84,8 +92,8 @@ def fetch(
         try:
             req = urllib.request.Request(url, data=payload, headers=req_headers, method=method)
             host = urllib.parse.urlsplit(url).hostname or ""
-            ctx = STRICT_SSL_CTX if host in _STRICT_SSL_HOSTS else SSL_CTX
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+            opener = _STRICT_OPENER if host in _STRICT_SSL_HOSTS else _OPENER
+            with opener.open(req, timeout=timeout) as resp:
                 raw = resp.read()
                 ct = resp.headers.get("Content-Type", "")
                 text = _decode_bytes(raw, ct)

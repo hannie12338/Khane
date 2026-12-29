@@ -3,7 +3,7 @@
 # 내 로컬 설정과 섞이지 않게 임시 복사본에서 돌린다. 텔레그램 알림은 보내지 않는다.
 set -e
 cd "$(dirname "$0")/.."
-if [ ! -f "data/collector.flag" ] && [ "${1:-}" != "--force" ]; then
+if [ ! -f "data/collector.flag" ] && [ ! -f "data/collector_backup.flag" ] && [ "${1:-}" != "--force" ]; then
   echo "중단: 수집 전용 맥(data/collector.flag)이 아닙니다. 맥북에서는 코드 수정만 해 주세요. (강제 실행: bash scripts/kr_sync.sh --force)"
   exit 1
 fi
