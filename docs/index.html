@@ -749,25 +749,45 @@
   .eq-chip{cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s,color .12s}
   .eq-chip:hover{border-color:var(--accent-line);color:var(--ink)}
   .eq-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}
-  .eq-explain{margin-top:8px;padding:11px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--ink-2)}
-  .eq-exp-grid{display:grid;grid-template-columns:188px minmax(0,1fr);gap:12px;align-items:start}
+  .eq-explain{margin-top:8px;padding:12px 13px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+  .eq-exp-grid{display:grid;grid-template-columns:196px minmax(0,1fr);gap:13px;align-items:start}
   .eq-exp-media{display:flex;flex-direction:column;gap:4px}
   .eq-exp-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--card);border:1px solid var(--line);display:block}
+  .eq-exp-photo.eq-exp-studio{background:#fff;object-fit:contain;padding:6px}
   .eq-exp-credit{font-size:10px;color:var(--faint);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .eq-exp-credit:hover{text-decoration:underline}
-  .eq-explain-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-  .eq-explain-head b{font-size:13px;color:var(--ink)}
-  .eq-specs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 7px}
-  .eq-spec-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--ink-2)}
+  .eq-exp-body{min-width:0}
+  .eq-explain-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+  .eq-explain-head b{font-size:13.5px;color:var(--ink)}
+  .eq-specs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+  .eq-spec-chip{display:inline-flex;align-items:center;gap:4px;padding:2.5px 7.5px;border-radius:6px;background:var(--card);border:1px solid var(--line);font-size:11px;color:var(--ink-2)}
   .eq-spec-chip span{color:var(--faint);font-weight:600}
-  .eq-explain-tip{margin-top:6px;padding:6px 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:600;line-height:1.45}
-  .eq-kws{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-  .eq-kw{font-size:10.5px;font-weight:650;padding:1.5px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line-strong);color:var(--muted)}
+  .eq-exp-desc{margin:0;color:var(--ink-2)}
+  .icard,.sim-row{content-visibility:auto;contain-intrinsic-size:auto 76px}
+  .job-row{contain:layout style}
   @media (max-width:600px){
     .eq-exp-grid{grid-template-columns:1fr}
-    .eq-exp-photo{aspect-ratio:16/10;max-height:200px}
+    .eq-exp-photo{aspect-ratio:16/10;max-height:210px}
   }
   .iv-src-note{font-size:11.5px;color:var(--faint);padding:6px 10px;border-radius:8px;background:var(--surface-2);margin-bottom:8px;line-height:1.45}
+  .iv-item{padding:0;overflow:hidden}
+  .iv-item > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.4}
+  .iv-item > summary::-webkit-details-marker{display:none}
+  .iv-item > summary::after{content:"›";margin-left:auto;color:var(--faint);font-size:14px;transition:transform .14s;flex:none}
+  .iv-item[open] > summary::after{transform:rotate(90deg)}
+  .iv-item[open] > summary{border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .iv-sum-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .iv-sum-cnt{font-size:11px;font-weight:650;color:var(--accent);background:var(--accent-soft);padding:1px 6px;border-radius:999px;flex:none;white-space:nowrap}
+  .iv-sum-date{font-size:11px;font-weight:500;color:var(--faint);flex:none;white-space:nowrap}
+  .iv-body{padding:10px 12px 11px;display:flex;flex-direction:column;gap:8px}
+  .iv-ctx-list{margin:0;padding:7px 10px;list-style:none;border-radius:8px;background:var(--surface-2);font-size:12px;color:var(--ink-2);line-height:1.5;display:flex;flex-direction:column;gap:2px}
+  .iv-q-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .iv-q-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink);line-height:1.52}
+  .iv-q-num{flex:none;min-width:24px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;background:var(--accent-soft);color:var(--accent);font-size:10.5px;font-weight:750;font-variant-numeric:tabular-nums;margin-top:1px}
+  .iv-q-sub{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;padding-top:4px;border-top:1px dashed var(--line)}
+  .iv-q-sub:first-child{padding-top:0;border-top:none}
+  .iv-note-box{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--muted);line-height:1.52}
+  .iv-note-lbl{font-size:10.5px;font-weight:700;color:var(--faint);margin-bottom:2px}
   .sim-subsec{font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:.02em;margin:10px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
   .sim-subsec:first-child{margin-top:0;padding-top:0;border-top:none}
   .hist-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:74px;padding:6px 4px 2px}
@@ -3057,7 +3077,15 @@ function toast(msg, kind=""){
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove("show"), 3400);
 }
-function kstTodayMs(){ const n = new Date(Date.now() + 9*3600000); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); }
+let _KST_TODAY_TS = 0, _KST_TODAY_VAL = 0;
+function kstTodayMs(){
+  const now = Date.now();
+  if (now - _KST_TODAY_TS < 30000 && _KST_TODAY_VAL) return _KST_TODAY_VAL;
+  const n = new Date(now + 9*3600000);
+  _KST_TODAY_TS = now;
+  _KST_TODAY_VAL = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+  return _KST_TODAY_VAL;
+}
 function dayMs(s){ if (!s || s.length < 10) return null; const [y,m,d] = s.slice(0,10).split("-").map(Number); return Date.UTC(y, m-1, d); }
 function isOngoing(j){ return (j.deadline || "") >= "2090-01-01"; }
 function dleft(j){ if (j.closed) return -1; if (isOngoing(j)) return 998; const dm = dayMs(j.deadline); return dm === null ? 999 : Math.round((dm - kstTodayMs()) / DAY); }
@@ -3120,22 +3148,29 @@ function setTab(name){
   }
 }
 
+const NORM_ORG_CACHE = new Map();
 function normOrgKey(s){
-  return String(s||"")
+  const raw = String(s||"");
+  const hit = NORM_ORG_CACHE.get(raw);
+  if (hit !== undefined) return hit;
+  const v = raw
     .replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]|【[^】]*】|〔[^〕]*〕|\s+/g,"")
     .replace(/^(?:의료법인|학교법인|사회복지법인|재단법인|사단법인|주식회사|유한회사)/,"")
     .replace(/의료법인|학교법인|사회복지법인|재단법인|사단법인|주식회사|[가-힣]{1,8}(?:의료재단|유지재단|공익재단|사회복지재단|사회복지회|장학재단|재단|학원)|한국원자력의학원|한국보훈복지의료공단|가톨릭대학교|가톨릭대|한림대학교|한림대|인제대학교|인제대|가톨릭관동대학교|차의과학대학교부속|차의과학대학교|국립|서울특별시|부산광역시|인천광역시|경기도|강원특별자치도|충청북도|충청남도|전라북도|전라남도|경상북도|경상남도|제주특별자치도/g,"")
     .replace("국민건강보험공단","국민건강보험").replace("이화여자대학교의과대학부속","이대").replace("이화여자대","이대")
     .replace("대학교의과대학부속","대").replace("대학교부속","대").replace(/대학교(?!병원)/g,"대")
     .replace("대학교병원","대병원").replace("대학교의료원","대병원").replace("대학의료원","대병원");
+  if (NORM_ORG_CACHE.size > 4000) NORM_ORG_CACHE.clear();
+  NORM_ORG_CACHE.set(raw, v);
+  return v;
 }
 
-function jobSpecFitBadge(j){
+function jobSpecFitBadge(j, profArg){
   if (!SIM_PARAMS || !j || j.tier === "의원·로컬" || j.left < 0) return "";
   const im = findHospitalIntel(j.org);
   const hp = (SIM_PARAMS.hospitals || {})[im ? im.name : j.org] || (SIM_PARAMS.hospitals || {})[j.org];
   if (!hp) return "";
-  const prof = loadSimProfile();
+  const prof = profArg || loadSimProfile();
   const hasMinExp = (hp.official_min_exp || 0) > 0 || (hp.official_min_exp_dept && Object.keys(hp.official_min_exp_dept).length > 0);
   const hasToeicCut = (hp.official_toeic_cut || 0) > 0;
   if (!hasMinExp && !hasToeicCut) return "";
@@ -3421,6 +3456,7 @@ function updateSummaryCards(){
   }
   if ($("guideHospCnt")) $("guideHospCnt").textContent = active;
   if ($("guideIntelCnt")) $("guideIntelCnt").textContent = intelCnt;
+  if ($("bIntel") && intelCnt) $("bIntel").textContent = intelCnt;
 
   const openIds = new Set((APP.docs.jobs || []).filter(j => dleft(j) >= 0).map(j => j.id));
   const openBms = Object.entries(APP.bookmarks || {}).filter(([id, b]) => openIds.has(id) && isBookmarked(b)).map(([, b]) => b);
@@ -3478,7 +3514,6 @@ async function primeFromCache(){
   APP = { docs, settings:{}, bookmarks: localBms, intel: withPrivIntel(intel || { hospitals:{}, general:[], stats:{} }), all_hospitals: docs.hospitals || [] };
   cleanDocTitles(); applyEligDeadlines(); dedupeJobs();
   fillRegionSelects(); syncJobTierPills(); updateSummaryCards(); drawDeptChips(); renderJobs();
-  setTimeout(() => { renderHospitals(); renderIntelTab(); }, 0);
   PRIMED_FROM_CACHE = true;
   return true;
 }
@@ -3498,10 +3533,13 @@ async function refreshIfStale(){
 }
 async function refresh(updateForm=false){
   let intelP = null;
+  const simP = SIM_PARAMS ? Promise.resolve(SIM_PARAMS)
+    : fetch(LOCAL_MODE ? "/sim_params.json" : "./sim_params.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (LOCAL_MODE){
-    APP = await api("/api/state");
+    const [stateData, , simData] = await Promise.all([api("/api/state"), loadEligibility(), simP]);
+    APP = stateData;
+    if (simData && !SIM_PARAMS){ SIM_PARAMS = simData; $("bSim").textContent = simEligibleEntries().length; }
     cleanDocTitles();
-    await loadEligibility();
     applyEligDeadlines();
     dedupeJobs();
   } else {
@@ -3511,14 +3549,19 @@ async function refresh(updateForm=false){
     const wantFull = APP.intel && !APP.intel.partial && Object.keys(APP.intel.hospitals || {}).length > 0;
     intelP = (wantFull ? Promise.resolve(null) : fetch("./hospital_index.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null))
       .then(idx => idx || fetch("./hospital_intel.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null));
-    const docs = await (await fetch("./jobs.json", { cache: "no-cache" })).json();
+    const [docs, , simData] = await Promise.all([
+      fetch("./jobs.json", { cache: "no-cache" }).then(r => r.json()),
+      eligP,
+      simP,
+    ]);
+    if (simData && !SIM_PARAMS){ SIM_PARAMS = simData; $("bSim").textContent = simEligibleEntries().length; }
     if (PRIMED_FROM_CACHE && docs.updated && docs.updated === APP.docs?.updated){
       // 캐시와 같은 파일이면 다시 그리지 않는다 (응시조건·병원 정보만 새로 반영)
       PRIMED_FROM_CACHE = false;
-      await eligP; applyEligDeadlines();
+      applyEligDeadlines();
       const hadIntel = Object.keys(APP.intel?.hospitals || {}).length > 0;
       const intel = await intelP;
-      if (intel && !(intel.partial && APP.intel && !APP.intel.partial && hadIntel)){ APP.intel = withPrivIntel(intel); if (!hadIntel){ renderJobs(); renderIntelTab(); } }
+      if (intel && !(intel.partial && APP.intel && !APP.intel.partial && hadIntel)){ APP.intel = withPrivIntel(intel); updateSummaryCards(); if (!hadIntel) renderJobs(); if (!$("pIntel").hidden) renderIntelTab(); }
       return;
     }
     PRIMED_FROM_CACHE = false;
@@ -3527,7 +3570,6 @@ async function refresh(updateForm=false){
     const intel = APP.intel && Object.keys(APP.intel.hospitals || {}).length ? APP.intel : { hospitals:{}, general:[], stats:{} };
     APP = { docs, settings:{}, bookmarks: localBms, intel, all_hospitals: docs.hospitals || [] };
     cleanDocTitles();
-    await eligP;
     applyEligDeadlines();
     dedupeJobs();
   }
@@ -3536,12 +3578,19 @@ async function refresh(updateForm=false){
   updateSummaryCards();
   drawDeptChips();
   renderJobs();
-  // 다른 탭은 첫 화면이 그려진 다음에 채운다
-  setTimeout(() => { renderAltTab(); renderHospitals(); renderIntelTab(); }, 0);
+  // 현재 열려 있는 탭만 즉시 갱신 (숨겨진 탭은 클릭 시 지연 렌더링으로 첫 로딩 속도 극대화)
+  if (!$("pHosp").hidden) renderHospitals();
+  if (!$("pIntel").hidden) renderIntelTab();
+  if (!$("pAlt").hidden) renderAltTab();
   if (updateForm && LOCAL_MODE) renderSettingsForm();
   if (intelP){
     const intel = await intelP;
-    if (intel && !(intel.partial && APP.intel && !APP.intel.partial && Object.keys(APP.intel.hospitals || {}).length)){ APP.intel = withPrivIntel(intel); updateSummaryCards(); renderJobs(); renderIntelTab(); }
+    if (intel && !(intel.partial && APP.intel && !APP.intel.partial && Object.keys(APP.intel.hospitals || {}).length)){
+      APP.intel = withPrivIntel(intel);
+      updateSummaryCards();
+      renderJobs();
+      if (!$("pIntel").hidden) renderIntelTab();
+    }
   }
   prefetchPhotos();
 }
@@ -3578,7 +3627,7 @@ async function runScanNow(mode="fast"){
 function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 
 // Navigation & Filters
-$("tHosp").addEventListener("click", () => setTab("hosp"));
+$("tHosp").addEventListener("click", () => { setTab("hosp"); renderHospitals(); });
 $("btnHospBack").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tGuide").addEventListener("click", () => setTab("guide"));
@@ -3746,10 +3795,6 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
     refreshIfStale();
     if (loadSyncConfig() && Date.now() - SYNC_LAST_PULL_MS > 30000) syncPullAndMerge(true, true);
   });
-  fetch(LOCAL_MODE ? "/sim_params.json?t=" + Date.now() : "./sim_params.json", { cache: "no-cache" })
-    .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d) { SIM_PARAMS = d; $("bSim").textContent = simEligibleEntries().length; if (APP.docs?.jobs) renderJobs(); } })
-    .catch(() => {});
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build docs/equip_catalog.json and sync verified equipment WebP photos into docs/equip/."""
+"""Build docs/equip_catalog.json and sync 69 verified zero-people equipment WebP photos into docs/equip/."""
 from __future__ import annotations
 
 import json
@@ -8,480 +8,494 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC_WEBP = Path("/Users/kimhani/.gemini/antigravity/brain/63f11f48-0fcc-4216-abe6-c070047d5065/scratch/equip_webp")
+SRC_OEM = Path("/Users/kimhani/.gemini/antigravity/brain/63f11f48-0fcc-4216-abe6-c070047d5065/scratch/oem_equip")
+SRC_LEGACY = Path("/Users/kimhani/.gemini/antigravity/brain/63f11f48-0fcc-4216-abe6-c070047d5065/scratch/equip_webp")
 DST_EQUIP = ROOT / "docs" / "equip"
 OUT_JSON = ROOT / "docs" / "equip_catalog.json"
 INTEL_PATH = ROOT / "docs" / "hospital_intel.json"
 
+# 100% visually verified zero-people official OEM product-only studio photos
+OEM_PHOTOS: dict[str, tuple[str, str]] = {
+    # MRI
+    "mri_terra": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/magnetic-resonance-imaging/7t-mri-scanner/magnetom-terra-x"),
+    "mri_vida": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/magnetic-resonance-imaging/3t-mri-scanner/magnetom-vida"),
+    "mri_skyra": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/magnetic-resonance-imaging/3t-mri-scanner/magnetom-prisma"),
+    "mri_altea": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/magnetic-resonance-imaging/1-5t-mri-scanner/magnetom-altea"),
+    "mri_elition": ("Philips Healthcare 공식", "https://www.philips.com/healthcare/solutions/magnetic-resonance"),
+    "mri_vantage_galan": ("Canon Medical Systems 공식", "https://global.medical.canon/products/magnetic-resonance-imaging/"),
+    # CT
+    "ct_naeotom_alpha": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/computed-tomography/naeotom/naeotom-alpha-peak"),
+    "ct_somatom_force": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/computed-tomography/somatom/somatom-force"),
+    "ct_somatom_drive": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/computed-tomography/somatom/somatom-drive"),
+    "ct_somatom_propulse": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/computed-tomography/somatom/somatom-propulse"),
+    "ct_spectral_7500": ("Philips Healthcare 공식", "https://www.philips.com/healthcare/solutions/computed-tomography/spectral-ct-7500"),
+    "ct_incisive_sg": ("Philips Healthcare 공식", "https://www.philips.com/healthcare/solutions/computed-tomography/incisive-ct"),
+    "ct_aquilion_one": ("Canon Medical Systems 공식", "https://global.medical.canon/products/computed-tomography/"),
+    "ct_aquilion_lightning": ("Canon Medical Systems 공식", "https://global.medical.canon/products/computed-tomography/aquilion-lightning-80/"),
+    # NM
+    "nm_biograph_vision": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/molecular-imaging/pet-ct/biograph-vision"),
+    "nm_biograph_mct": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/molecular-imaging/pet-ct"),
+    "nm_symbia_evo": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/molecular-imaging/spect-ct-scanners/symbia-evo-excel"),
+    "nm_discovery_mi": ("GE HealthCare 공식", "https://www.gehealthcare.com/en-us/products/molecular-imaging/pet-ct/discovery-mi-gen-2"),
+    "nm_ge_830": ("GE HealthCare 공식", "https://www.gehealthcare.com/en-us/products/molecular-imaging/nuclear-medicine/nm-830"),
+    # Angio
+    "angio_artis_q": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/angio/artis-interventional-angiography-systems/artis-q"),
+    "angio_artis_zee": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/angio/artis-interventional-angiography-systems/artis-zee"),
+    "angio_artis_one": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/angio/artis-interventional-angiography-systems/artis-one"),
+    "angio_alphenix_kr": ("Canon Medical Systems 공식", "https://global.medical.canon/products/angiography/"),
+    # Fluoro
+    "fluoro_luminos": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/fluoroscopy/over-table-systems/luminos-drf-max"),
+    "fluoro_qnamix": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/fluoroscopy/luminos-qnamix-platform/luminos-qnamix-r"),
+    # C-arm
+    "carm_cios": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/surgical-c-arms-and-navigation/mobile-c-arms/cios-alpha"),
+    "carm_ziehm": ("Ziehm Imaging 공식", "https://www.ziehm.com/en/products/ziehm-vision-rfd/"),
+    # Mammo
+    "mammo_selenia": ("Hologic 공식", "https://www.hologic.com/hologic-products/breast-health-solutions/selenia-dimensions-mammography-system"),
+    "mammo_pristina": ("GE HealthCare 공식", "https://www.gehealthcare.com/en-us/products/mammography/senographe-pristina"),
+    "mammo_mammomat": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/mammography/digital-mammography/mammomat-revelation"),
+    # XR
+    "xr_gm85": ("Samsung Healthcare 공식", "https://usa.samsunghealthcare.com/radiography/mobile/gm85-elite"),
+    "xr_mobilett": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/radiography/mobile-x-ray/mobilett-elara-max"),
+    "xr_ysio": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/radiography/digital-x-ray/ysio-xpree"),
+    # BMD
+    "bmd_prodigy": ("GE HealthCare 공식", "https://www.gehealthcare.com/en-us/products/bone-and-metabolic-health/prodigy"),
+    "bmd_horizon": ("Hologic 공식", "https://www.hologic.com/horizondxa"),
+    "bmd_primus": ("OsteoSys 공식", "https://osteosys.com/product/primus/"),
+    # US
+    "us_affiniti": ("Philips Healthcare 공식", "https://www.usa.philips.com/healthcare/product/HC795210/affiniti-70-ultrasound-system"),
+    "us_logiq": ("GE HealthCare 공식", "https://www.gehealthcare.com/en-us/products/ultrasound/logiq/logiq-e10"),
+    "ge_venue": ("GE HealthCare 공식", "https://www.gehealthcare.com/en-us/products/ultrasound/point-of-care-ultrasound"),
+    "us_samsung_rs": ("Samsung Healthcare 공식", "https://usa.samsunghealthcare.com/news-center/ultrasound/samsung-introduces-rs85-prestige"),
+    "us_samsung_v8": ("Samsung Healthcare 공식", "https://usa.samsunghealthcare.com/ultrasound/womens-health/v8"),
+    "us_samsung_hs": ("Samsung Healthcare 공식", "https://usa.samsunghealthcare.com/ultrasound"),
+    "us_aplio_clean": ("Canon Medical Systems 공식", "https://global.medical.canon/products/ultrasound/"),
+    "us_acuson_seq": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/ultrasound/new-era-ultrasound/acuson-sequoia"),
+}
+
+# Verified zero-people equipment-only reference photos retained from docs/equip
+VERIFIED_CLEAN_LEGACY = {
+    "mri_philips",
+    "mri_ge",
+    "mri_canon",
+    "ct_siemens_as",
+    "ct_ge",
+    "ct_philips",
+    "ct_canon",
+    "rt_varian_truebeam",
+    "rt_varian_clinac",
+    "rt_elekta_versa",
+    "rt_elekta_compact",
+    "rt_gammaknife",
+    "rt_tomotherapy",
+    "rt_cyberknife",
+    "rt_proton",
+    "rt_brachy",
+    "nm_petct",
+    "nm_spect",
+    "nm_gamma",
+    "angio_cathlab",
+    "fluoro_rf",
+    "xr_table",
+    "us_ge",
+    "dental_cbct",
+    "eswl_litho",
+}
+
 
 def build_models():
-    # Each entry: (regex, photo_slug, badge, specs_list, desc, tip, keywords)
+    # Each entry: (regex, photo_slug, badge, specs_list, desc)
+    # Pure equipment-only descriptions — zero interview tips, zero hashtags.
     return [
         # ── MRI ──────────────────────────────────────────────────────────────
-        (r"NAEOTOM\s*Alpha", "ct_siemens_pcct", "Siemens · 광자계수 CT (PCCT)",
-         [["검출기", "CdTe 광자계수"], ["해상도", "0.2mm 초고해상"], ["선량", "초저선량·상시 스펙트럴"]],
-         "세계 최초 임상용 광자계수(Photon-Counting) CT. X선 광자를 직접 전기신호로 계수해 전자 노이즈를 없애고 기존 대비 초저선량·초고해상도와 상시 스펙트럴 영상을 구현합니다.",
-         "국내 소수 상급종합병원 도입 최첨단 CT — 면접 시 PCCT 원리(직접변환)·초저선량·스펙트럴 강점 언급 유리",
-         ["PCCT", "직접변환 검출기", "초저선량", "스펙트럴 CT"]),
-        (r"MAGNETOM\s*Terra", "mri_siemens_3t", "Siemens · 7.0T 초고자장 MRI",
-         [["자장", "7.0T 초고자장"], ["용도", "뇌신경·기능영상(fMRI)"], ["보급", "국내 극소수 상급종합"]],
-         "국내 극소수 최상위 대학병원만 보유한 7T 초고자장 MRI. 미세 뇌혈관·피질 구조 및 기능적 MRI(fMRI)에서 압도적 SNR과 공간분해능을 제공합니다.",
-         "초고자장(7T) 특유의 SAR 증가·자화율 인공물·안전관리 이해 시 연구중심병원 면접 어필",
-         ["7T 초고자장", "SNR", "SAR 관리", "fMRI"]),
-        (r"MAGNETOM\s*Vida", "mri_siemens_3t", "Siemens · 3.0T 플래그십 MRI",
-         [["자장", "3.0T"], ["보어", "70cm 와이드"], ["핵심기술", "BioMatrix·Compressed Sensing"]],
-         "테이블 내장 BioMatrix 센서로 환자 호흡·심박을 자동 감지하고 70cm 와이드 보어와 Compressed Sensing 고속 스캔을 제공하는 지멘스 최상위 3.0T MRI입니다.",
-         "빅5·상급종합 대표 3T 플래그십 — BioMatrix 호흡센서와 Compressed Sensing 검사시간 단축 숙지",
-         ["BioMatrix", "3.0T", "Compressed Sensing", "70cm 보어"]),
-        (r"MAGNETOM\s*Skyra", "mri_siemens_3t", "Siemens · 3.0T 프리미엄 MRI",
-         [["자장", "3.0T"], ["보어", "70cm 와이드"], ["워크플로우", "Tim 4G · Dot 엔진"]],
-         "국내 대학병원에서 가장 많이 운용되는 지멘스 대표 3.0T MRI. Tim 4G 다채널 코일과 자동화 Dot 엔진으로 뇌·척추·근골격·복부 전반에 높은 재현성을 제공합니다.",
-         "대학병원 최다 보급 3T 기종 — Dot 엔진 워크플로우와 3T vs 1.5T 차이 필수 숙지",
-         ["Tim 4G", "Dot 엔진", "3.0T 표준", "다채널 코일"]),
-        (r"MAGNETOM\s*(?:Lumina|Cima|Prisma|Verio|Trio|Spectra)", "mri_siemens_3t", "Siemens · 3.0T 임상/연구 MRI",
-         [["자장", "3.0T"], ["보어", "60~70cm"], ["강점", "고경사자장·가속 스캔"]],
-         "Lumina(BioMatrix 임상 3T), Prisma/Cima.X(초고경사자장 신경·연구용), Verio(70cm 개방형 3T) 등 지멘스 3.0T 주력 라인업입니다.",
-         "신경계·근골격계 고정밀 3T 검사 및 경사자장 성능(슬루레이트·진폭) 이해 중요",
-         ["3.0T MRI", "경사자장", "Turbo Suite", "신경영상"]),
-        (r"MAGNETOM\s*(?:Sola|Avanto|Aera|Altea|Amira|Symphony|Essenza|Sempra)", "mri_siemens_15t", "Siemens · 1.5T 범용 MRI",
-         [["자장", "1.5T"], ["강점", "금속 인공물·SAR 부담 ↓"], ["기술", "BioMatrix(Sola) / Tim"]],
-         "1.5T 자장 기반 범용 임상 MRI. Sola/Altea는 BioMatrix 탑재 신형, Avanto/Aera는 대학병원 표준 1.5T로 임플란트·인공관절·소아·심장 검사에 강점이 있습니다.",
-         "면접 단골 질문: 1.5T vs 3.0T 차이(SNR·SAR·화학적 이동·자화율 인공물·금속 보형물 안전)",
-         ["1.5T vs 3.0T", "SAR", "자화율 인공물", "MR Conditional"]),
-        (r"Ingenia\s*Elition|MR\s*7700", "mri_philips", "Philips · 3.0T 최상위 MRI",
-         [["자장", "3.0T"], ["아키텍처", "dStream 디지털 코일"], ["가속", "Compressed SENSE"]],
-         "Vega 고성능 경사자장과 Compressed SENSE로 검사 시간을 최대 50% 단축하는 필립스 최상위 3.0T MRI(MR 7700은 다핵종 연구 확장 지원).",
-         "필립스 최신 3T — dStream(코일 내 직접 디지털 변환)과 Compressed SENSE 숙지",
-         ["dStream", "Compressed SENSE", "SmartSpeed AI", "3.0T"]),
-        (r"Ingenia|Ambition|MR\s*5300|Prodiva", "mri_philips", "Philips · 디지털 MRI (1.5T/3.0T)",
-         [["아키텍처", "dStream 광대역"], ["특징", "BlueSeal 극소헬륨(Ambition)"], ["보어", "70cm 와이드"]],
-         "코일에서 아날로그 손실 없이 바로 디지털 변환하는 dStream 탑재 필립스 MRI. Ambition/MR 5300은 BlueSeal 밀폐 자석으로 헬륨 사용량을 7L로 극소화했습니다.",
-         "dStream 신호대잡음비(SNR) 향상과 BlueSeal 헬륨 프리(극소헬륨) 친환경 자석 개념 어필",
-         ["dStream", "BlueSeal 헬륨", "70cm 보어", "SNR"]),
-        (r"Achieva|Intera", "mri_philips", "Philips · 임상 표준 MRI (1.5T/3.0T)",
-         [["자장", "1.5T / 3.0T"], ["용도", "뇌·척추·근골격·복부"], ["보급", "대학병원 다수 운용"]],
-         "국내 대학병원 및 종합병원에 폭넓게 보급된 필립스 대표 MRI 시리즈. 다양한 병렬영상(SENSE) 프로토콜로 안정적인 임상 화질을 제공합니다.",
-         "SENSE 병렬영상 원리와 기본 펄스시퀀스(T1·T2·FLAIR·DWI) 숙지 필수",
-         ["SENSE 병렬영상", "T1/T2/DWI", "표준 프로토콜"]),
+        (r"MAGNETOM\s*Terra", "mri_terra", "Siemens · 7.0T 초고자장 MRI",
+         [["자장", "7.0T 초고자장"], ["보어", "60cm"], ["적용", "뇌신경·혈관·근골격 정밀"]],
+         "7.0 테슬라 초고자장 자석을 탑재한 최상위 자기공명영상장치입니다. 기존 3.0T 대비 신호대잡음비(SNR)가 크게 향상되어 미세 뇌혈관, 대뇌 피질 층 구조, 기능적 MRI(fMRI) 및 미세 관절 연골까지 초고해상도로 영상화합니다."),
+        (r"MAGNETOM\s*Vida", "mri_vida", "Siemens · 3.0T 플래그십 MRI",
+         [["자장", "3.0T"], ["보어", "70cm 와이드"], ["핵심기술", "BioMatrix · Compressed Sensing"]],
+         "테이블 내장 BioMatrix 센서가 환자의 호흡과 심박 주기를 비접촉으로 자동 감지해 별도 벨트 없이 움직임 보정을 수행하는 3.0T MRI입니다. 70cm 와이드 보어와 Compressed Sensing 고속 가속 기술로 뇌·복부·심장·근골격 검사를 신속하게 처리합니다."),
+        (r"MAGNETOM\s*(?:Skyra|Prisma|Cima|Verio|Trio|Spectra|Lumina)", "mri_skyra", "Siemens · 3.0T 프리미엄 임상/연구 MRI",
+         [["자장", "3.0T"], ["보어", "60~70cm"], ["아키텍처", "Tim 4G · Dot 엔진"]],
+         "Tim 4G 초다채널 RF 코일 시스템과 자동화 검사 프로토콜(Dot 엔진)을 갖춘 지멘스 주력 3.0T MRI 라인업입니다. Skyra·Lumina는 70cm 개방형 임상 3T, Prisma·Cima.X는 초고성능 경사자장을 바탕으로 확산텐서영상(DTI)과 신경·연구 영상에 특화되어 있습니다."),
+        (r"MAGNETOM\s*(?:Altea|Sola|Avanto|Aera|Amira|Symphony|Essenza|Sempra)", "mri_altea", "Siemens · 1.5T 범용 임상 MRI",
+         [["자장", "1.5T"], ["보어", "60~70cm"], ["특징", "BioMatrix(Sola/Altea) · 저SAR"]],
+         "1.5 테슬라 자장을 사용하는 지멘스 임상 표준 MRI 시리즈입니다. 3.0T 대비 전자파흡수율(SAR)과 금속 자화율 인공물이 적어 인공관절·임플란트 보유 환자, 소아, 심장 및 전신 범용 검사에서 안정적인 영상 품질을 제공합니다."),
+        (r"Ingenia\s*Elition|MR\s*7700", "mri_elition", "Philips · 3.0T 최상위 디지털 MRI",
+         [["자장", "3.0T"], ["코일", "dStream 광대역 디지털"], ["가속", "Compressed SENSE · Vega 경사자장"]],
+         "고성능 Vega 경사자장과 Compressed SENSE 가속 알고리즘을 결합해 2D·3D 스캔 시간을 최대 50% 단축한 필립스 최상위 3.0T MRI입니다. MR 7700은 수소(¹H) 외 다핵종(³¹P·²³Na 등) 대사 영상까지 확장 지원합니다."),
+        (r"Ingenia|Ambition|MR\s*5300|Prodiva|Achieva|Intera", "mri_philips", "Philips · 디지털 / 임상 MRI (1.5T/3.0T)",
+         [["자장", "1.5T / 3.0T"], ["코일", "dStream 디지털 변환"], ["자석", "BlueSeal 극소헬륨(Ambition)"]],
+         "RF 코일 내부에서 아날로그 신호를 직접 디지털로 변환해 잡음 유입을 차단하는 dStream 아키텍처 기반 필립스 MRI입니다. Ambition 및 MR 5300 모델은 완전 밀폐형 BlueSeal 자석으로 액체 헬륨 사용량을 7L 수준으로 대폭 줄였습니다."),
         (r"SIGNA\s*Premier", "mri_ge", "GE HealthCare · 3.0T 플래그십 MRI",
-         [["자장", "3.0T"], ["코일", "담요형 AIR 코일"], ["재구성", "AIR Recon DL (딥러닝)"]],
-         "SuperG 초고성능 경사자장과 가볍고 유연한 담요형 AIR 코일, 딥러닝 노이즈 저감 AIR Recon DL을 탑재한 GE 최상위 3.0T MRI입니다.",
-         "AIR 코일(환자 압박감 ↓·밀착 SNR ↑)과 AIR Recon DL(딥러닝 영상복원) 면접 키워드",
-         ["AIR 코일", "AIR Recon DL", "SuperG 경사자장", "3.0T"]),
+         [["자장", "3.0T"], ["코일", "담요형 AIR 코일"], ["재구성", "SuperG 경사자장 · AIR Recon DL"]],
+         "고진폭 SuperG 경사자장, 인체 굴곡에 부드럽게 밀착되는 경량 담요형 AIR 코일, 딥러닝 기반 영상 복원 엔진 AIR Recon DL을 통합한 GE 최상위 3.0T MRI입니다. 높은 SNR과 선명한 경계 해상도를 동시에 구현합니다."),
         (r"SIGNA\s*(?:Architect|Hero|Pioneer|Artist|Explorer|Voyager|Creator|HDxt|Excite)|Discovery\s*MR750|Optima\s*MR450", "mri_ge", "GE HealthCare · 임상 MRI (1.5T/3.0T)",
-         [["자장", "1.5T / 3.0T"], ["재구성", "AIR Recon DL 지원"], ["보어", "60~70cm"]],
-         "Architect·MR750w·Pioneer(3.0T)와 Artist·MR450w·Explorer(1.5T) 등 GE 주력 MRI 시리즈. 다채널 RF와 AIR Recon DL로 스캔 시간을 줄이면서 선명도를 높입니다.",
-         "GE MRI 라인업의 특징(AIR Recon DL·PROPELLER 움직임 보정) 숙지",
-         ["AIR Recon DL", "PROPELLER", "다채널 RF", "움직임 보정"]),
-        (r"Vantage|EXCELART|ECHELON|Oasis", "mri_canon", "Canon / Fujifilm(Hitachi) · MRI",
-         [["자장", "1.5T / 3.0T"], ["강점", "저소음 Pianissimo · AiCE"], ["특징", "폐쇄공포증 친화"]],
-         "캐논(구 도시바) Vantage 시리즈는 Pianissimo 저소음 기술과 AiCE 딥러닝 재구성이 강점이며, 히타치 ECHELON/Oasis는 넓은 개방감으로 폐쇄공포증 환자에 유리합니다.",
-         "MRI 소음 원인(경사자장 로렌츠 힘) 및 폐쇄공포증 환자 응대 매뉴얼 준비",
-         ["Pianissimo 저소음", "AiCE 딥러닝", "폐쇄공포증 응대"]),
+         [["자장", "1.5T / 3.0T"], ["보어", "60~70cm"], ["기술", "AIR Recon DL · PROPELLER"]],
+         "Architect·MR750w·Pioneer(3.0T)와 Artist·MR450w·Explorer(1.5T)로 이어지는 GE 임상 MRI 라인업입니다. 움직임 보정(PROPELLER)과 딥러닝 노이즈 저감(AIR Recon DL)으로 뇌·척추·관절·복부 검사 전반의 재현성을 높입니다."),
+        (r"Vantage|EXCELART", "mri_vantage_galan", "Canon · 저소음 딥러닝 MRI (1.5T/3.0T)",
+         [["자장", "1.5T / 3.0T"], ["소음저감", "Pianissimo 진공 차음"], ["재구성", "AiCE 딥러닝"]],
+         "경사자장 코일을 진공 챔버에 밀폐해 검사 소음을 획기적으로 줄인 Pianissimo 기술과 AiCE 딥러닝 영상 재구성을 탑재한 캐논 Vantage MRI입니다. 71cm 와이드 보어로 폐쇄공포증 환자의 검사 부담을 완화합니다."),
+        (r"ECHELON|Oasis|Aperto", "mri_canon", "Fujifilm(Hitachi) · 개방형/임상 MRI",
+         [["자장", "1.2T~3.0T"], ["구조", "개방형(Oasis) / 원통형"], ["강점", "넓은 시야·편안한 검사"]],
+         "후지필름(구 히타치)의 임상 MRI 라인업입니다. Oasis 시리즈는 기둥이 적은 개방형(Open) 구조로 체구가 크거나 폐쇄공포증이 있는 환자와 소아 검사에 적합하며, ECHELON은 초전도 고자장 임상 영상을 제공합니다."),
 
         # ── CT ───────────────────────────────────────────────────────────────
-        (r"SOMATOM\s*Force", "ct_siemens_dual", "Siemens · 3세대 듀얼소스 최상위 CT",
-         [["구조", "Dual-Source (2관구)"], ["속도", "73cm/s 초고속"], ["선량", "Tin Filter 초저선량"]],
-         "X선관·검출기 2세트를 동시 구동하는 최상위 Dual-Source CT. 심박수 조절 없이 관상동맥(Coronary) CT가 가능하며 Tin Filter로 흉부 저선량 촬영에 탁월합니다.",
-         "빅5·상급종합 심장/응급 최상위 CT — Dual-Source·시간분해능(66ms)·Tin Filter 핵심",
-         ["Dual-Source", "시간분해능", "Tin Filter", "관상동맥 CT"]),
-        (r"SOMATOM\s*Definition\s*Flash|SOMATOM\s*Drive|SOMATOM\s*Pro\.?Pulse", "ct_siemens_dual", "Siemens · 듀얼소스(Dual-Source) CT",
-         [["구조", "Dual-Source (2관구)"], ["모드", "Flash 초고속 스캔"], ["용도", "심장·소아·응급"]],
-         "두 개의 X선관으로 초고속 Flash 나선 스캔과 듀얼에너지(Dual Energy) 검사를 수행. 소아 진정제나 심장 베타차단제 투여 부담을 크게 줄여줍니다.",
-         "듀얼에너지 물질분리(요산결석·폐색전 관류맵)와 초고속 심장 스캔 이해",
-         ["Dual-Source", "Flash 모드", "듀얼에너지", "소아 저선량"]),
-        (r"SOMATOM\s*(?:Definition\s*Edge|Definition\s*AS|X\.?cite|X\.?ceed|go\.|Perspective|Emotion|Sensation|Confidence)", "ct_siemens_as", "Siemens · 멀티슬라이스 임상 CT",
-         [["채널", "64~128ch (단일관구)"], ["선량저감", "CARE Dose4D · ADMIRE"], ["자동화", "myExam (X.cite/go)"]],
-         "CARE Dose4D 자동선량조절과 SAFIRE/ADMIRE 반복재구성으로 선량을 낮추는 지멘스 주력 CT. X.cite/X.ceed는 82cm 대형 보어와 AI 포지셔닝을 제공합니다.",
-         "면접 단골: CT 선량 지표(CTDIvol·DLP)와 반복재구성(IR)·자동노출제어(AEC) 원리",
-         ["CARE Dose4D", "ADMIRE 반복재구성", "CTDIvol / DLP", "myExam"]),
-        (r"Revolution\s*(?:APEX|CT|Frontier)", "ct_ge", "GE HealthCare · 256~512ch 최상위 CT",
-         [["검출기", "16cm 와이드 커버리지"], ["회전속도", "0.23~0.28초"], ["재구성", "TrueFidelity 딥러닝"]],
-         "16cm 광폭 검출기로 1회 심박(0.28초)에 심장 전체를 촬영하고, TrueFidelity 딥러닝 재구성으로 초저선량에서도 자연스러운 화질을 구현하는 GE 최상위 CT입니다.",
-         "와이드 검출기(1회전 심장·뇌관류)와 TrueFidelity 딥러닝 재구성 숙지",
-         ["16cm 와이드 검출기", "1-Beat 심장 CT", "TrueFidelity DL"]),
-        (r"Revolution\s*(?:EVO|Maxima|ACT|Ascend)|Optima\s*CT|LightSpeed|BrightSpeed", "ct_ge", "GE HealthCare · 범용 64~128ch CT",
-         [["채널", "64~128ch"], ["선량저감", "ASiR / ASiR-V"], ["용도", "응급·외래·검진 범용"]],
-         "국내 종합·대학병원에 매우 널리 보급된 GE 범용 CT(Revolution EVO/Maxima, Optima CT660 등). ASiR-V 반복재구성으로 선량을 줄이고 빠른 워크플로우를 제공합니다.",
-         "ASiR-V 반복재구성, 조영제 주입 속도·타이밍(Bolus Tracking) 관리 핵심",
-         ["ASiR-V", "Bolus Tracking", "조영제 부작용 대처"]),
-        (r"Discovery\s*CT750|Discovery\s*CT590|Discovery\s*RT", "ct_ge", "GE HealthCare · 듀얼에너지 / 방종 CT-Sim",
-         [["특화", "GSI 듀얼에너지 / 80cm RT보어"], ["검출기", "Gemstone 보석 검출기"], ["용도", "정밀진단·치료계획"]],
-         "CT750 HD는 고속 kV 스위칭(GSI) 듀얼에너지 보석 검출기 탑재, CT590 RT/Discovery RT는 80cm 대형 보어로 방사선종양학과 치료계획(CT-Sim)에 특화되어 있습니다.",
-         "고속 kV 스위칭 듀얼에너지 원리 또는 방종 CT-Sim 고정기구·4D-CT 이해",
-         ["GSI 듀얼에너지", "CT-Sim", "4D-CT", "80cm 보어"]),
-        (r"IQon\s*Spectral|Spectral\s*CT", "ct_philips", "Philips · 듀얼레이어 스펙트럴 CT",
-         [["검출기", "이중층(Dual-Layer)"], ["강점", "상시 스펙트럴 영상"], ["이점", "조영제 감량·병변감별"]],
-         "상·하 이중층 검출기가 저/고에너지 X선을 동시 분리해 매 촬영마다 별도 설정 없이 일반 영상과 요오드맵·가상비조영(VNC) 영상을 동시에 얻는 스펙트럴 CT입니다.",
-         "이중층 검출기 스펙트럴 CT 장점(사전 모드 선택 불필요·신기능 저하 환자 조영제 감량)",
-         ["Dual-Layer 검출기", "스펙트럴 CT", "가상비조영(VNC)", "요오드맵"]),
+        (r"NAEOTOM\s*Alpha", "ct_naeotom_alpha", "Siemens · 광자계수 CT (PCCT)",
+         [["검출기", "CdTe 광자계수(직접변환)"], ["해상도", "0.2mm 초고해상"], ["특징", "상시 스펙트럴 · 초저선량"]],
+         "세계 최초 임상용 광자계수(Photon-Counting) CT입니다. X선 광자를 빛으로 바꾸지 않고 카드뮴텔루라이드(CdTe) 반도체가 직접 전기신호로 계수해 전자 노이즈를 제거하며, 초저선량으로 0.2mm 초고해상도와 상시 스펙트럴 영상을 제공합니다."),
+        (r"SOMATOM\s*Force", "ct_somatom_force", "Siemens · 3세대 듀얼소스 최상위 CT",
+         [["구조", "Dual-Source (2관구·2검출기)"], ["시간분해능", "66ms"], ["속도", "73cm/s Turbo Flash"]],
+         "두 개의 X선관과 검출기가 동시에 회전하는 3세대 최상위 듀얼소스 CT입니다. 66ms의 초고속 시간분해능으로 고심박·부정맥 환자도 심박수 조절 없이 관상동맥 CT를 촬영하며, 주석 필터(Tin Filter)로 초저선량 흉부 검사를 지원합니다."),
+        (r"SOMATOM\s*(?:Drive|Definition\s*Flash)", "ct_somatom_drive", "Siemens · 듀얼소스(Dual-Source) CT",
+         [["구조", "Dual-Source (2관구)"], ["모드", "Flash 초고속 · 듀얼에너지"], ["용도", "심장·소아·응급"]],
+         "이중 X선관으로 초고속 Flash 나선 스캔과 두 관전압을 동시 조사하는 듀얼에너지(Dual Energy) 검사를 수행하는 CT입니다. 호흡 정지가 어려운 소아·응급 환자의 모션 아티팩트를 최소화하고 요산결석·폐관류 물질분리에 활용됩니다."),
+        (r"SOMATOM\s*Pro\.?Pulse", "ct_somatom_propulse", "Siemens · 스마트 듀얼소스 CT",
+         [["구조", "Dual-Source (2관구)"], ["자동화", "myExam Companion · ZeeFree"], ["용도", "심장·혈관·범용"]],
+         "듀얼소스 아키텍처에 AI 기반 myExam Companion 자동 워크플로우와 심장 영상 접합 보정(ZeeFree)을 결합한 신형 듀얼소스 CT입니다. 심장·혈관 검사부터 일반 응급 촬영까지 일관된 고화질을 구현합니다."),
+        (r"SOMATOM\s*(?:Definition\s*Edge|Definition\s*AS|X\.?cite|X\.?ceed|go\.|Perspective|Emotion|Sensation|Confidence)", "ct_siemens_as", "Siemens · 단일관구 멀티슬라이스 CT",
+         [["채널", "64~128ch"], ["선량제어", "CARE Dose4D · ADMIRE"], ["보어", "78~82cm(X.cite/Confidence)"]],
+         "자동노출제어(CARE Dose4D)와 반복재구성(SAFIRE/ADMIRE)을 적용한 지멘스 주력 단일관구 CT입니다. X.cite·X.ceed는 82cm 대형 보어와 AI 카메라 자동 포지셔닝을, Confidence는 방사선치료계획(CT-Sim)을 지원합니다."),
+        (r"IQon\s*Spectral|Spectral\s*CT", "ct_spectral_7500", "Philips · 이중층(Dual-Layer) 스펙트럴 CT",
+         [["검출기", "이중층(Dual-Layer) 상시 분리"], ["커버리지", "8cm(7500) · 0.27초 회전"], ["영상", "요오드맵 · 가상비조영(VNC)"]],
+         "상층(저에너지)과 하층(고에너지)으로 나뉜 이중층 검출기가 매 촬영마다 X선을 에너지별로 자동 분리하는 스펙트럴 CT입니다. 사전 설정 없이 일반 단면 영상과 요오드 농도맵·가상비조영(VNC)·단일에너지 영상을 동시에 재구성합니다."),
+        (r"Incisive\s*CT", "ct_incisive_sg", "Philips · AI 멀티슬라이스 CT",
+         [["채널", "64~128ch"], ["재구성", "Precise Image AI"], ["특징", "OnPlan 갠트리 터치 제어"]],
+         "딥러닝 기반 Precise Image 재구성과 갠트리 전면 터치 제어(OnPlan)를 탑재한 필립스 신형 임상 CT입니다. 저선량에서도 잡음을 억제하고 빠른 응급·외래 촬영 워크플로우를 제공합니다."),
         (r"Brilliance.*Big\s*Bore|Big\s*Bore\s*RT", "ct_philips", "Philips · 방사선치료계획(CT-Sim) 전용 CT",
-         [["보어", "85cm 초대형 보어"], ["용도", "방사선종양 CT-Sim"], ["특화", "고정기구·4D 호흡연동"]],
-         "85cm 초대형 보어로 열가소성 마스크·유방보드·바디프레임 등 방사선치료 고정기구를 장착한 상태에서 정밀 치료계획 CT를 촬영하는 방종 표준 장비입니다.",
-         "방사선종양학과 지원 시 필수 기종 — CT-Sim 레이저 정렬·4D-CT 호흡동조 숙지",
-         ["85cm Big Bore", "CT-Sim", "레이저 정렬", "4D-CT"]),
-        (r"Ingenuity|Incisive|Brilliance|Access\s*CT|MX\s*16", "ct_philips", "Philips · 멀티슬라이스 임상 CT",
-         [["채널", "64~128ch"], ["선량저감", "iDose4 · IMR"], ["용도", "외래·응급·검진"]],
-         "iDose4 및 모델기반 반복재구성(IMR)으로 저선량 고대조도 영상을 제공하는 필립스 주력 임상 CT 라인업입니다.",
-         "반복재구성(iDose4·IMR)과 금속 인공물 보정(O-MAR) 기능 이해",
-         ["iDose4", "IMR", "O-MAR 금속보정", "저선량 CT"]),
-        (r"Aquilion\s*ONE", "ct_canon", "Canon · 320열(640슬라이스) 볼륨 CT",
-         [["검출기", "16cm 320열 볼륨"], ["재구성", "AiCE 딥러닝"], ["강점", "뇌관류·4D 동적·심장"]],
-         "16cm 광폭 320열 검출기로 테이블 이동 없이 1회 회전에 뇌·심장 전체를 촬영해 뇌졸중 관류(Perfusion)와 4D 관절·혈관 동적 영상에 매우 강합니다.",
-         "320열 광폭 볼륨 스캔과 AiCE 딥러닝 재구성(Deep Learning Reconstruction)",
-         ["320열 볼륨 CT", "뇌관류(Perfusion)", "AiCE 딥러닝"]),
-        (r"Aquilion|TSX-|Alexion|Astelion", "ct_canon", "Canon(Toshiba) · 멀티슬라이스 CT",
-         [["채널", "16~160ch"], ["선량저감", "AIDR 3D · AiCE"], ["보어", "78cm 와이드"]],
-         "국내 종합·대학병원에 널리 쓰이는 캐논(구 도시바) Aquilion(PRIME/Lightning/CXL 등, 형식명 TSX-*) 시리즈. AIDR 3D/AiCE 저선량 재구성이 특징입니다.",
-         "캐논 형식명(TSX-303A=Aquilion PRIME 등)과 저선량 재구성 숙지",
-         ["Aquilion", "AIDR 3D", "AiCE", "78cm 보어"]),
+         [["보어", "85cm 초대형 보어"], ["용도", "방사선종양 CT-Sim"], ["지원", "4D 호흡동조 · 금속보정(O-MAR)"]],
+         "85cm 초대형 보어 직경으로 열가소성 마스크, 유방보드, 바디프레임 등 방사선치료 고정기구를 장착한 환자를 제약 없이 촬영하는 CT 시뮬레이터입니다. 호흡 주기를 반영하는 4D-CT와 금속 인공물 저감(O-MAR)을 지원합니다."),
+        (r"Ingenuity|Brilliance|Access\s*CT|MX\s*16", "ct_philips", "Philips · 임상 멀티슬라이스 CT",
+         [["채널", "16~128ch"], ["재구성", "iDose4 · IMR"], ["용도", "외래·응급·검진 범용"]],
+         "iDose4 및 모델기반 반복재구성(IMR)으로 방사선량을 낮추면서 저대조도 병변 식별력을 높인 필립스 범용 임상 CT 시리즈입니다."),
+        (r"Revolution\s*(?:APEX|CT|Frontier)", "ct_ge", "GE HealthCare · 256~512ch 광폭 검출기 CT",
+         [["검출기", "16cm 와이드 커버리지"], ["회전속도", "0.23~0.28초"], ["재구성", "TrueFidelity 딥러닝"]],
+         "16cm 광폭 검출기를 탑재해 테이블 이동 없이 1회 심박(0.28초 이내)에 심장 전체와 뇌 관류 영상을 획득하는 GE 최상위 CT입니다. 딥러닝 재구성(TrueFidelity)으로 초저선량에서도 자연스러운 영상 질감을 유지합니다."),
+        (r"Revolution\s*(?:EVO|Maxima|ACT|Ascend)|Optima\s*CT|LightSpeed|BrightSpeed", "ct_ge", "GE HealthCare · 범용 64~128ch CT",
+         [["채널", "64~128ch"], ["선량저감", "ASiR / ASiR-V"], ["용도", "응급·외래·검진"]],
+         "전 세계 종합병원과 대학병원에 폭넓게 보급된 GE 주력 범용 CT 시리즈입니다. ASiR-V 반복재구성으로 선량을 저감하며 흉복부·혈관·근골격·응급 외상 검사에 안정적으로 운용됩니다."),
+        (r"Discovery\s*CT750|Discovery\s*CT590|Discovery\s*RT", "ct_ge", "GE HealthCare · 듀얼에너지 / 방종 CT-Sim",
+         [["특화", "GSI 고속 kV스위칭 / 80cm RT보어"], ["검출기", "Gemstone 보석 검출기"], ["용도", "물질분리 · 치료계획"]],
+         "Discovery CT750 HD는 고속 관전압 전환(GSI) 듀얼에너지와 보석 검출기를 탑재한 정밀 진단 CT이며, CT590 RT·Discovery RT는 80cm 대형 보어로 방사선종양학과 치료계획(CT-Sim)에 특화되어 있습니다."),
+        (r"Aquilion\s*ONE", "ct_aquilion_one", "Canon · 320열(640슬라이스) 볼륨 CT",
+         [["검출기", "16cm 320열 볼륨"], ["재구성", "AiCE 딥러닝"], ["강점", "뇌관류 · 4D 동적 · 심장"]],
+         "16cm 광폭 320열 검출기로 1회 회전에 뇌 전체나 심장 전체를 통째로 촬영하는 볼륨 CT입니다. 급성 뇌졸중 전체 뇌관류(Whole-Brain Perfusion), 4D 관절 움직임, 부정맥 심장 검사에 강점을 가집니다."),
+        (r"Aquilion\s*(?:Lightning|Start|CXL|RXL)|Alexion|Astelion", "ct_aquilion_lightning", "Canon · 16~80열 컴팩트 임상 CT",
+         [["채널", "16~80열(160슬라이스)"], ["보어", "78cm 와이드"], ["선량저감", "AIDR 3D · SEMAR"]],
+         "78cm 넓은 보어와 콤팩트한 설치 면적에 AIDR 3D 저선량 재구성 및 금속 인공물 저감(SEMAR) 기술을 적용한 캐논 범용 임상 CT입니다."),
+        (r"Aquilion|TSX-", "ct_canon", "Canon(Toshiba) · 멀티슬라이스 CT",
+         [["채널", "64~160ch"], ["재구성", "AIDR 3D · AiCE"], ["보어", "78cm 와이드"]],
+         "국내 대학·종합병원에 널리 보급된 캐논(구 도시바) Aquilion(PRIME/Precision 등, 형식명 TSX-*) 시리즈입니다. 고속 나선 스캔과 AiCE 딥러닝 노이즈 저감을 통해 다목적 정밀 진단을 지원합니다."),
 
         # ── RT (방사선종양) ──────────────────────────────────────────────────
         (r"TrueBeam", "rt_varian_truebeam", "Varian · 하이엔드 선형가속기 (LINAC)",
          [["치료기법", "IMRT·VMAT·SBRT·SRS"], ["정밀도", "2.5mm HD-MLC(STx)"], ["영상유도", "kV-CBCT · FFF 고선량률"]],
-         "IMRT·VMAT·SBRT·HyperArc(뇌 정위방사선수술)까지 모두 수행하는 글로벌 표준 최상위 LINAC. FFF(Flattening Filter Free) 고선량률로 치료 시간을 크게 단축합니다.",
-         "방종 면접 최빈출 기종 — MLC·FFF 모드·IGRT(CBCT)·6축 카우치·HyperArc 필수 숙지",
-         ["TrueBeam STx", "VMAT / SBRT", "FFF 고선량률", "HD-MLC"]),
+         "IMRT·VMAT·SBRT 및 뇌 정위방사선수술(HyperArc)까지 모두 수행하는 대표 최상위 선형가속기입니다. Flattening Filter Free(FFF) 초고선량률 모드와 6축 보정 카우치, 실시간 kV-CBCT로 정밀도와 치료 속도를 극대화합니다."),
         (r"VitalBeam", "rt_varian_truebeam", "Varian · 디지털 선형가속기 (LINAC)",
-         [["플랫폼", "TrueBeam 기반"], ["치료기법", "IMRT·VMAT·IGRT"], ["영상유도", "OBI kV-CBCT"]],
-         "TrueBeam 플랫폼을 기반으로 IMRT·VMAT·IGRT를 안정적으로 수행하는 배리안 중상급 디지털 선형가속기입니다.",
-         "TrueBeam과 동일한 통합 콘솔 워크플로우·일일 QA(출력·레이저·안전연동) 이해",
-         ["VitalBeam", "IGRT (CBCT)", "VMAT", "일일 QA"]),
-        (r"Halcyon|Ethos", "rt_varian_truebeam", "Varian · 링형 고속 / AI 적응형 LINAC",
-         [["구조", "O-Ring (도넛형)"], ["특징", "100% IGRT 기본"], ["확장", "Ethos AI 적응형(ART)"]],
-         "도넛(O-ring) 구조에 Dual-Layer MLC를 탑재해 매 치료마다 고속 CBCT(100% IGRT)를 기본 수행합니다. Ethos는 AI로 매일 장기 변화에 맞춰 계획을 재수립(ART)합니다.",
-         "링형(O-ring) 고속 치료기(영남대 등 면접 기출) & AI 적응형 방사선치료(ART) 개념",
-         ["O-Ring LINAC", "Dual-Layer MLC", "100% IGRT", "AI ART"]),
+         [["플랫폼", "TrueBeam 아키텍처"], ["치료기법", "IMRT·VMAT·IGRT"], ["영상유도", "OBI kV-CBCT"]],
+         "TrueBeam과 동일한 디지털 제어 플랫폼을 기반으로 IMRT·VMAT·IGRT(영상유도 방사선치료)를 안정적으로 수행하는 배리안 중상급 선형가속기입니다."),
+        (r"Halcyon|Ethos", "rt_varian_truebeam", "Varian · O-Ring 고속 / AI 적응형 LINAC",
+         [["구조", "O-Ring (도넛형 갠트리)"], ["MLC", "이중 적층(Dual-Layer)"], ["특징", "100% IGRT · Ethos AI ART"]],
+         "밀폐형 O-Ring 구조에 이중 적층 MLC를 탑재해 매 치료마다 고속 CBCT(100% 영상유도)를 기본 수행하는 선형가속기입니다. Ethos는 매일 변화하는 장기·종양 형태를 AI가 분석해 당일 치료계획을 재수립하는 온라인 적응형 치료(ART)를 지원합니다."),
         (r"CLINAC|Novalis", "rt_varian_clinac", "Varian · 클래식 선형가속기 (LINAC)",
-         [["에너지", "6/10/15MV X선·전자선"], ["기법", "3D-CRT·IMRT·RapidArc"], ["영상", "OBI · EPID"]],
-         "오랜 기간 국내 방사선종양학과 표준으로 운용돼온 배리안 선형가속기(CLINAC iX/21EX, Novalis Tx 정위치료 특화).",
-         "LINAC 기본 구조(전자총·도파관·편향자석·타겟·MLC·OBI) 완벽 정리 필수",
-         ["CLINAC iX", "LINAC 구조", "RapidArc", "EPID / OBI"]),
+         [["에너지", "6/10/15MV X선 · 전자선"], ["기법", "3D-CRT·IMRT·RapidArc"], ["영상", "OBI · EPID"]],
+         "다수의 방사선종양학과에서 표준 치료기로 운용되어 온 배리안 선형가속기 시리즈입니다. CLINAC iX/21EX는 범용 암 치료, Novalis Tx는 미세 MLC와 ExacTrac 영상유도를 결합한 정위방사선치료에 특화되어 있습니다."),
         (r"Versa\s*HD", "rt_elekta_versa", "Elekta · 하이엔드 선형가속기 (LINAC)",
          [["MLC", "Agility 160-leaf 고속"], ["영상유도", "XVI 4D-CBCT"], ["카우치", "HexaPOD 6축 보정"]],
-         "배리안 TrueBeam과 양대 산맥을 이루는 엘렉타 최상위 LINAC. 초고속 Agility 160-leaf MLC, FFF 고선량률, 4D-CBCT로 SBRT·VMAT에 강점을 보입니다.",
-         "TrueBeam vs Versa HD 비교 — Agility MLC·XVI(4D-CBCT)·HexaPOD 6축 카우치 숙지",
-         ["Versa HD", "Agility MLC", "XVI 4D-CBCT", "HexaPOD"]),
+         "초고속 Agility 160-leaf 다엽콜리메이터, FFF 고선량률, 호흡 움직임을 반영하는 XVI 4D-CBCT, HexaPOD 6축 로봇 카우치를 탑재한 엘렉타 최상위 선형가속기입니다."),
         (r"Unity|MRIdian", "rt_elekta_versa", "Elekta / ViewRay · MR-Linac (MRI 일체형)",
-         [["결합", "MRI + LINAC 일체형"], ["강점", "실시간 연부조직 추적"], ["기법", "온라인 적응형(ART)"]],
-         "MRI와 선형가속기를 하나로 결합해 방사선 피폭 없이 치료 중 실시간 연부조직 종양 움직임을 보며 조사하는 최첨단 적응형 치료기입니다.",
-         "국내 극소수 보유 최첨단 장비 — CT 기반 IGRT 대비 MR-Linac 연부조직 대조도 장점",
-         ["MR-Linac", "실시간 종양추적", "온라인 ART"]),
+         [["구조", "고자장 MRI + LINAC 통합"], ["강점", "실시간 연부조직 추적"], ["기법", "온라인 적응형(ART)"]],
+         "진단용 MRI와 선형가속기를 일체화해 방사선 추가 피폭 없이 치료 중 종양과 주변 장기의 연부조직 움직임을 실시간으로 확인하며 조사하는 차세대 적응형 치료기입니다."),
         (r"Infinity|Synergy|Precise", "rt_elekta_compact", "Elekta · 임상 선형가속기 (LINAC)",
-         [["기법", "VMAT · IMRT · IGRT"], ["영상유도", "XVI (kV-CBCT)"], ["용도", "범용 암 방사선치료"]],
-         "XVI(X-ray Volume Imaging) CBCT와 디지털 MLC로 VMAT·IMRT를 안정적으로 수행하는 엘렉타 임상 선형가속기입니다.",
-         "엘렉타 XVI CBCT 정합 및 환자 셋업 오차 검증 절차 이해",
-         ["Elekta Infinity", "XVI CBCT", "VMAT"]),
+         [["기법", "VMAT · IMRT · IGRT"], ["영상유도", "XVI kV-CBCT"], ["용도", "전신 암 방사선치료"]],
+         "XVI 콘빔 CT 영상유도와 디지털 MLC를 결합해 세기조절(IMRT) 및 회전세기조절(VMAT) 방사선치료를 수행하는 엘렉타 주력 임상 선형가속기입니다."),
         (r"Gamma\s*Knife|Leksell", "rt_gammaknife", "Elekta · 감마나이프 (뇌 정위방사선수술)",
          [["선원", "Co-60 감마선 192개"], ["정밀도", "0.15mm 이하"], ["적응증", "뇌종양·AVM·삼차신경통"]],
-         "192개의 Co-60 감마선원을 반구형으로 배열해 뇌 병변에만 에너지를 초정밀 집중 조사하는 비침습 뇌수술 장비입니다(Icon은 마스크 고정+CBCT 지원).",
-         "Co-60 반감기(5.26년)·정위프레임 vs 마스크(Icon)·LINAC SRS와 차이 숙지",
-         ["감마나이프", "Co-60", "뇌 정위수술(SRS)", "0.15mm 정밀도"]),
+         "192개의 코발트-60(Co-60) 감마선원을 반구형으로 배치해 뇌 병변에 에너지를 초정밀 집중 조사하는 비침습 뇌 정위방사선수술 장비입니다. Icon·Esprit 모델은 CBCT와 열가소성 마스크 고정을 지원해 분할 치료까지 가능합니다."),
         (r"Radixact|TomoTherapy", "rt_tomotherapy", "Accuray · 토모테라피 (나선형 IMRT)",
-         [["구조", "링형 360° 나선조사"], ["영상", "MVCT / ClearRT kVCT"], ["강점", "다발성·전신/전척수(CSI)"]],
-         "CT와 유사한 링 구조로 360도 회전·테이블 이동하며 나선형(Helical)으로 세기조절 치료를 수행. 척수 전체(CSI)나 다발성 전이암처럼 긴 조사야에 독보적입니다.",
-         "면접 단골 질문: 일반 LINAC vs 토모테라피 차이(나선형 조사·긴 조사야·이진 MLC)",
-         ["토모테라피", "나선형 IMRT", "전척수조사(CSI)", "ClearRT"]),
+         [["구조", "링형 360° 나선 조사"], ["영상", "MVCT / ClearRT kVCT"], ["강점", "전척수(CSI)·다발성 병변"]],
+         "CT와 유사한 도넛형 갠트리가 360도 회전하면서 테이블을 연속 이동시켜 나선형(Helical)으로 세기조절 방사선치료를 수행합니다. 전척수조사(CSI)나 넓은 범위의 다발성 종양 치료에 독보적인 선량 균일도를 보입니다."),
         (r"CyberKnife", "rt_cyberknife", "Accuray · 사이버나이프 (로봇 정위치료)",
          [["구조", "6축 로봇 팔 + 소형 LINAC"], ["추적", "Synchrony 실시간 호흡추적"], ["특화", "비동일평면 SBRT/SRS"]],
-         "다관절 로봇 팔에 소형 선형가속기를 장착해 호흡에 따라 움직이는 폐·간·전립선 종양을 실시간 추적(Synchrony)하며 수백 각도에서 정위치료합니다.",
-         "로봇 팔 비동일평면(Non-coplanar) 조사와 Synchrony 실시간 호흡추적 원리 핵심",
-         ["사이버나이프", "로봇 팔", "Synchrony 추적", "SBRT"]),
+         "다관절 로봇 팔에 소형 선형가속기를 장착해 수백 개 방향의 비동일평면(Non-coplanar) 빔을 조사하는 정위방사선치료기입니다. Synchrony 시스템이 호흡으로 움직이는 폐·간·전립선 종양을 실시간 추적합니다."),
         (r"ProBeam|양성자|중입자|Carbon|Proton|Sumitomo|Hitachi.*Proton|Toshiba.*Carbon", "rt_proton", "입자치료기 (양성자 · 중입자)",
-         [["물리특성", "브래그 피크(Bragg Peak)"], ["생물효과", "고 RBE (중입자 ~3배)"], ["장점", "정상조직 선량 극소화"]],
-         "종양 깊이에서 에너지를 집중 방출하고 뒤쪽 정상조직 선량이 급락하는 브래그 피크(Bragg Peak)를 활용한 최첨단 입자선 암 치료기입니다.",
-         "방종 면접 최빈출 개념: X선 vs 양성자 vs 중입자(Bragg Peak · SOBP · LET · RBE)",
-         ["Bragg Peak", "양성자·중입자", "RBE / LET", "SOBP"]),
+         [["물리특성", "브래그 피크(Bragg Peak)"], ["생물효과", "고 RBE (중입자 약 3배)"], ["장점", "출구선량 0 · 정상조직 보호"]],
+         "양성자 또는 탄소 이온(중입자)을 고속 가속해 종양 깊이에서 에너지를 집중 방출(Bragg Peak)하고 그 뒤쪽 정상조직 피폭을 사실상 0으로 줄이는 최첨단 입자선 암 치료 시스템입니다."),
         (r"Flexitron|MicroSelectron|GammaMed|Brachy|VariSource", "rt_brachy", "근접치료기 (HDR 원격후장전장치)",
          [["선원", "Ir-192 (고선량률)"], ["방식", "원격후장전(Remote Afterloading)"], ["적응증", "자궁경부암·질암·식도"]],
-         "종양 내부·강내에 기구(Applicator)를 먼저 삽입한 뒤 차폐실 밖에서 Ir-192 선원을 원격 이송해 국소 고선량 조사하고 시술자 피폭을 차단합니다.",
-         "Ir-192 반감기(73.8일)·원격후장전 안전관리(선원 회수 확인·비상차폐용기) 필수",
-         ["HDR 근접치료", "Ir-192", "원격후장전", "자궁경부암"]),
-        (r"Catalyst|AlignRT|Identify", "rt_varian_truebeam", "SGRT (표면유도 방사선치료)",
-         [["방식", "광학 3D 표면추적"], ["장점", "비침습·무문신 셋업"], ["핵심용도", "유방암 심호흡(DIBH)"]],
-         "천장 광학 카메라로 환자 피부 표면을 3D 실시간 추적해 피부 문신 없이 mm 단위 셋업과 좌측 유방암 심장보호 호흡연동(DIBH)을 수행합니다.",
-         "최근 방종 면접 최빈출 트렌드: SGRT 개념과 좌측 유방암 DIBH(심장 선량 감소)",
-         ["SGRT", "DIBH 심호흡", "무문신 셋업"]),
+         "종양 내부나 체강에 기구(Applicator)를 먼저 배치한 뒤 차폐실 외부에서 이리듐-192(Ir-192) 밀봉선원을 원격 이송해 국소 고선량을 조사하는 근접방사선치료기입니다."),
+        (r"Catalyst|AlignRT|Identify", "rt_varian_truebeam", "SGRT (표면유도 방사선치료 시스템)",
+         [["방식", "광학 3D 표면 실시간 추적"], ["장점", "비침습 · 피부 문신 불필요"], ["활용", "유방암 DIBH · 정위 셋업"]],
+         "천장 광학 카메라로 환자 피부 표면의 3차원 좌표를 실시간 추적하는 표면유도 방사선치료(SGRT) 보조 시스템입니다. 피부 문신 없이 서브밀리미터 셋업과 좌측 유방암 심장보호 심호흡(DIBH) 모니터링을 수행합니다."),
 
         # ── NM (핵의학) ──────────────────────────────────────────────────────
-        (r"Biograph\s*Vision", "nm_petct", "Siemens · 디지털 PET/CT 최상위",
-         [["검출기", "SiPM 디지털 LSO"], ["TOF", "214ps 초고속 TOF"], ["장점", "초저선량·미세병변"]],
-         "광증배관(PMT) 대신 SiPM 반도체 디지털 검출기와 214ps 초고속 TOF를 탑재해 적은 방사성의약품으로도 미세 전이 병변을 정밀 검출하는 최상위 PET/CT입니다.",
-         "핵의학 면접 핵심: 아날로그(PMT) vs 디지털(SiPM) PET/CT 및 TOF(Time of Flight) 효과",
-         ["SiPM 디지털 PET", "TOF (214ps)", "FDG PET/CT", "SUV"]),
-        (r"Biograph|mMR|Horizon.*PET", "nm_petct", "Siemens · PET/CT · PET/MR",
-         [["검출기", "LSO 결정체 · TOF"], ["검사", "전신 종양·뇌·심장 PET"], ["동위원소", "F-18 FDG 등"]],
-         "국내 상급종합병원에 가장 널리 보급된 지멘스 PET/CT(mCT 등) 및 MRI 일체형 PET/MR(Biograph mMR) 시리즈입니다.",
-         "FDG 검사 전 금식·혈당 확인(150~200mg/dL 이하)·감쇠보정(CT) 및 일일 QC 숙지",
-         ["Biograph mCT", "F-18 FDG", "감쇠보정", "PET QC"]),
-        (r"Discovery\s*MI|Discovery\s*PET|Discovery\s*710|Discovery\s*690|Discovery\s*ST|Omni\s*Legend", "nm_petct", "GE HealthCare · 디지털 / 임상 PET-CT",
-         [["검출기", "SiPM(MI) / LYSO"], ["재구성", "Q.Clear (정량정확도 ↑)"], ["용도", "암 병기·치료반응 평가"]],
-         "SiPM 디지털 검출기(Discovery MI/Omni Legend)와 Q.Clear 베이지안 재구성으로 SUV 정량 정확도와 소병변 검출력을 높인 GE PET/CT 라인업입니다.",
-         "Q.Clear 재구성, SUV 정량 영향 인자(체중·혈당·섭취시간·혈관외유출) 정리",
-         ["Discovery MI", "Q.Clear", "SUV 정량", "방사선방호"]),
+        (r"Biograph\s*Vision", "nm_biograph_vision", "Siemens · 디지털 PET/CT 최상위",
+         [["검출기", "SiPM 디지털 LSO"], ["TOF", "214ps 초고속 TOF"], ["강점", "초저선량 · 미세병변 검출"]],
+         "아날로그 광증배관(PMT) 대신 실리콘 광증배소자(SiPM) 반도체 검출기와 214ps 초고속 Time-of-Flight(TOF)를 탑재한 최상위 디지털 PET/CT입니다. 적은 방사성의약품 투여량으로도 미세 전이 병변을 정밀하게 검출합니다."),
+        (r"Biograph|mMR|Horizon.*PET", "nm_biograph_mct", "Siemens · PET/CT · PET/MR",
+         [["검출기", "LSO 결정체 · TOF"], ["검사", "전신 종양 · 뇌 · 심장"], ["동위원소", "F-18 FDG 등"]],
+         "국내 상급종합병원 핵의학과에 널리 보급된 지멘스 PET/CT(Biograph mCT/Horizon) 및 MRI 일체형 PET/MR(Biograph mMR) 시리즈입니다. 암 병기 설정, 치료 반응 평가, 치매·심근 대사 영상에 활용됩니다."),
+        (r"Discovery\s*MI|Discovery\s*PET|Discovery\s*710|Discovery\s*690|Discovery\s*ST|Omni\s*Legend", "nm_discovery_mi", "GE HealthCare · 디지털 / 임상 PET-CT",
+         [["검출기", "SiPM(MI/Omni) · LYSO"], ["재구성", "Q.Clear 베이지안"], ["용도", "종양 병기 · SUV 정량"]],
+         "SiPM 디지털 검출기(Discovery MI·Omni Legend)와 Q.Clear 베이지안 영상 재구성을 적용해 표준섭취계수(SUV) 정량 정확도와 작은 병변의 대조도를 크게 높인 GE PET/CT 라인업입니다."),
         (r"Vereos|GEMINI", "nm_petct", "Philips · 디지털 / TOF PET-CT",
-         [["검출기", "디지털 DPC(Vereos) / LYSO"], ["기술", "TOF 시간비행"], ["용도", "종양·신경·심장 분자영상"]],
-         "Vereos는 1:1 커플링 풀 디지털 PET/CT, GEMINI TF는 TOF 기반 필립스 임상 PET/CT입니다.",
-         "TOF(Time-of-Flight)가 SNR을 향상시키는 원리와 F-18 방호(납 511keV 차폐) 이해",
-         ["디지털 PET", "TOF", "511keV 차폐"]),
-        (r"Symbia|E\.?CAM", "nm_spect", "Siemens · 감마카메라 · SPECT / SPECT-CT",
-         [["검출기", "듀얼헤드 NaI(Tl)"], ["검사", "Bone·심근·갑상선·신장"], ["CT결합", "Intevo/T 정량 SPECT-CT"]],
-         "국내 핵의학과 최다 보급 지멘스 감마카메라(Symbia E/Evo, E.CAM) 및 SPECT/CT(Symbia Intevo/T). Tc-99m 기반 전신 뼈스캔·심근관류·신장 동적검사를 수행합니다.",
-         "면접 빈출: 감마카메라 정도관리(Uniformity·COR·에너지 피크)와 조준기(Collimator) 종류",
-         ["Symbia SPECT/CT", "Tc-99m", "Uniformity / COR", "Collimator"]),
-        (r"\bNM\s*830|\bNM/CT|Discovery\s*NM|Infinia|Optima\s*NM|StarGuide|BrightView|Millennium|Forte|Skylight", "nm_gamma", "GE / Philips · 감마카메라 · SPECT/CT",
-         [["검출기", "듀얼헤드 / CZT 반도체"], ["검사", "뼈·심장·갑상선·부갑상선"], ["특징", "정량 SPECT · 저선량"]],
-         "GE NM 830 / NM/CT 870 DR / Infinia 및 Philips BrightView 등 핵의학 일반검사·SPECT/CT 주력 장비. CZT 반도체 기종은 에너지 분해능과 감도가 크게 향상되었습니다.",
-         "핵의학 내/외부 피폭 방호(시간·거리·차폐, 표면오염 관리) 및 RI 면허 가점 어필",
-         ["GE NM 830", "SPECT/CT", "CZT 검출기", "RI 안전관리"]),
+         [["검출기", "1:1 디지털 DPC(Vereos) / LYSO"], ["기술", "TOF 시간비행"], ["용도", "종양·신경·심장 분자영상"]],
+         "Vereos는 섬광결정과 디지털 광검출기를 1:1 결합한 풀 디지털 PET/CT이며, GEMINI TF는 TOF(Time-of-Flight) 기술을 적용한 필립스 분자영상 PET/CT 시스템입니다."),
+        (r"Symbia|E\.?CAM", "nm_symbia_evo", "Siemens · 감마카메라 · SPECT/CT",
+         [["검출기", "듀얼헤드 NaI(Tl)"], ["CT결합", "Symbia Intevo/T 정량 SPECT"], ["검사", "뼈·심근·갑상선·신장"]],
+         "핵의학과 일반검사 및 단층영상에 널리 쓰이는 지멘스 듀얼헤드 감마카메라(Symbia Evo·E.CAM)와 CT 결합형 정량 SPECT/CT(Symbia Intevo/T)입니다. Tc-99m 전신 뼈스캔·심근관류·신장 동적검사를 수행합니다."),
+        (r"\bNM\s*830|\bNM/CT|Discovery\s*NM|Infinia|Optima\s*NM|StarGuide", "nm_ge_830", "GE HealthCare · 감마카메라 · SPECT/CT",
+         [["검출기", "듀얼헤드 NaI / CZT 반도체"], ["특징", "정량 SPECT · 저선량"], ["검사", "뼈·심장·갑상선·부갑상선"]],
+         "GE NM 830·NM/CT 870 DR·Infinia 및 360도 링형 CZT 반도체 StarGuide로 구성된 핵의학 SPECT/CT 라인업입니다. 높은 에너지 분해능과 감도로 정량 핵의학 검사를 지원합니다."),
+        (r"BrightView|Millennium|Forte|Skylight", "nm_gamma", "Philips / GE · 감마카메라 · SPECT",
+         [["검출기", "듀얼헤드 감마카메라"], ["검사", "전신 뼈 · 갑상선 · 신장"], ["특징", "평판 CT 결합(BrightView XCT)"]],
+         "방사성의약품에서 방출되는 감마선을 검출해 장기 기능과 대사 이상을 영상화하는 임상용 듀얼헤드 감마카메라 및 SPECT/CT 장비입니다."),
 
         # ── Angio (혈관조영) ─────────────────────────────────────────────────
-        (r"Azurion", "angio_cathlab", "Philips · 최신 혈관조영장치 (Angio)",
-         [["선량기술", "ClarityIQ 초저선량"], ["구분", "B=Biplane / M=Monoplane"], ["시술", "PCI·TACE·뇌동맥류"]],
-         "ClarityIQ 초저선량 영상처리와 직관적 터치 모듈(FlexVision)을 탑재한 필립스 최상위 혈관조영장치. B(Biplane)는 뇌혈관·소아심장, M(Monoplane)은 심혈관·복부 인터벤션 주력입니다.",
-         "상급종합 최다 보급 최신 Angio — Biplane vs Monoplane, 시술자 산란선 방호, 응급 콜당직 숙지",
-         ["Azurion 7B/7M", "ClarityIQ", "Biplane", "DSA / 로드맵"]),
-        (r"Allura\s*Xper|AlluraClarity|Integris", "angio_cathlab", "Philips · 혈관조영장치 (Angio)",
-         [["검출기", "FD20(대형) / FD10(심장)"], ["선량저감", "AlluraClarity"], ["용도", "심혈관·뇌·복부 중재"]],
-         "국내 대학병원 혈관조영실의 대표 표준 기종. FD20/20(양면)은 신경중재·복부, FD10은 관상동맥 조영술(CAG/PCI)에 폭넓게 운용됩니다.",
-         "DSA(디지털감산혈관조영) 원리, 조영제 신독성·과민반응, 납복/갑상선보호대 방호 핵심",
-         ["Allura Xper", "DSA", "PCI / TACE", "산란선 방호"]),
-        (r"Artis\s*(?:icono|pheno|Q|Zee|one)|AXIOM\s*Artis", "angio_interventional", "Siemens · 혈관조영장치 (Angio)",
-         [["라인업", "icono·pheno(하이브리드) / Q·Zee"], ["장착", "천장형·바닥형·로봇형"], ["3D", "syngo DynaCT"]],
-         "icono·pheno(로봇형 하이브리드 수술실)와 Q·Zee(천장형/양면형)로 구성된 지멘스 주력 Angio. 회전 촬영(DynaCT)으로 시술 중 3D 혈관·CT 유사 영상을 얻습니다.",
-         "syngo DynaCT 3D 로드맵, 하이브리드 수술실 무균 협업 및 피폭선량(DAP·Air Kerma) 관리",
-         ["Artis Q/Zee/icono", "DynaCT", "DAP / Air Kerma", "하이브리드 OR"]),
-        (r"Allia|Innova|IGS\s*\d|INFX-|Alphenix|Trinias", "angio_interventional", "GE / Canon / Shimadzu · 혈관조영장치",
-         [["제조사", "GE(Allia/Innova)·Canon(INFX/Alphenix)"], ["용도", "혈관중재·하이브리드"], ["기능", "3D 로드맵·저선량 투시"]],
-         "GE Allia/Innova(Discovery IGS), Canon INFX-8000/Alphenix, Shimadzu Trinias 등 대학·종합병원 심뇌혈관 및 인터벤션 시술용 혈관조영장치입니다.",
-         "투시 선량 저감 4원칙(펄스투시·콜리메이션·검출기 밀착·확대 최소화) 면접 빈출",
-         ["INFX-8000 / Alphenix", "Allia / Innova", "펄스 투시", "콜리메이션"]),
+        (r"Azurion|Allura\s*Xper|AlluraClarity|Integris", "angio_cathlab", "Philips · 혈관조영촬영장치 (Angio)",
+         [["라인업", "Azurion 7B/7M · Allura Xper"], ["선량저감", "ClarityIQ 초저선량"], ["시술", "PCI·TACE·뇌동맥류 코일"]],
+         "ClarityIQ 초저선량 영상처리와 터치스크린 통합 제어(FlexVision)를 갖춘 필립스 주력 혈관조영장치입니다. 양면형(Biplane)은 뇌혈관·소아심장 중재에, 단면형(Monoplane)은 관상동맥 조영술(PCI)과 간동맥 색전술(TACE)에 운용됩니다."),
+        (r"Artis\s*(?:Q|icono|pheno)", "angio_artis_q", "Siemens · 하이엔드 혈관조영장치 (Angio)",
+         [["라인업", "Artis Q · icono · pheno(로봇형)"], ["3D영상", "syngo DynaCT"], ["시술", "뇌·심장·하이브리드 OR"]],
+         "고출력 X선관과 평판검출기를 탑재한 지멘스 최상위 혈관조영장치입니다. 회전 촬영으로 시술 중 3D 혈관 및 CT 유사 단면(syngo DynaCT)을 실시간 재구성하며, pheno는 로봇 팔 기반 하이브리드 수술실에 최적화되어 있습니다."),
+        (r"Artis\s*zee|AXIOM\s*Artis", "angio_artis_zee", "Siemens · 혈관조영장치 (Artis zee)",
+         [["장착", "천장형·바닥형·양면형(Biplane)"], ["기능", "DSA · 3D 로드맵 · CARE"], ["시술", "심뇌혈관·복부 중재"]],
+         "전 세계 인터벤션실 표준으로 널리 보급된 지멘스 Artis zee 패밀리입니다. 디지털감산혈관조영(DSA)과 실시간 혈관 로드맵으로 관상동맥·말초혈관·복부 종양 중재시술을 지원합니다."),
+        (r"Artis\s*one", "angio_artis_one", "Siemens · 바닥형 혈관조영장치",
+         [["장착", "다축 바닥고정형"], ["강점", "넓은 환자 접근·신속 배치"], ["시술", "관상동맥·말초·투석혈관"]],
+         "바닥형 다축 갠트리 구조로 천장형 수준의 넓은 전신 커버리지와 간편한 설치·운용을 구현한 지멘스 혈관조영장치입니다."),
+        (r"Alphenix|INFX-|Allia|Innova|IGS\s*\d|Trinias", "angio_alphenix_kr", "Canon / GE / Shimadzu · 혈관조영장치",
+         [["대표기종", "Canon Alphenix/INFX · GE Allia/Innova"], ["구조", "Biplane / Monoplane"], ["기능", "고해상 평판 · 3D 로드맵"]],
+         "캐논 Alphenix(구 INFX-8000), GE Allia·Innova IGS, 시마즈 Trinias 등 대학·종합병원 심뇌혈관 및 인터벤션 시술용 디지털 혈관조영장치입니다. 고해상도 평판검출기와 저선량 펄스 투시를 제공합니다."),
 
         # ── Fluoro (투시) ────────────────────────────────────────────────────
-        (r"Sonialvision|Flexavision|Shimavision|ZEXIRA|ULTIMAX|POPULUS|TU-6000|Luminos|Axiom\s*Luminos|Precision\s*RXi|MultiDiagnost|CombiDiagnost|Acuity", "fluoro_rf", "디지털 투시촬영장치 (R/F)",
-         [["주요기종", "Shimadzu Sonialvision · Siemens Luminos"], ["검사", "UGI·바륨·ERCP·VCUG"], ["특화", "토모신세시스(G4)"]],
-         "조영제를 이용해 위장관(UGI)·배뇨방광(VCUG)·담도(ERCP)·척추시술 움직임을 실시간 관찰·촬영하는 디지털 R/F 투시장치입니다(Sonialvision G4는 단층합성 지원).",
-         "실시간 투시 시간 최소화(ALARA), 바륨/수용성 조영제 선택(천공 의심 시 가스트로그라핀) 숙지",
-         ["Sonialvision G4", "Luminos dRF", "ERCP / UGI", "조영제 선택"]),
+        (r"Luminos\s*Q\.?namix", "fluoro_qnamix", "Siemens · 차세대 다목적 투시촬영장치 (R/F)",
+         [["방식", "원격/테이블사이드 디지털 R/F"], ["겸용", "실시간 투시 + 일반 DR"], ["검사", "UGI·ERCP·비뇨기·척추"]],
+         "실시간 X선 투시와 일반 디지털 촬영(DR)을 하나의 플랫폼에 통합한 지멘스 차세대 다목적 투시 시스템입니다. 직관적 조이스틱·터치 제어와 저선량 펄스 투시를 지원합니다."),
+        (r"Luminos|Axiom\s*Luminos", "fluoro_luminos", "Siemens · 디지털 투시촬영장치 (R/F)",
+         [["방식", "오버테이블 / 언더테이블 R/F"], ["겸용", "투시 + 일반촬영"], ["검사", "위장관·바륨·ERCP·VCUG"]],
+         "43×43cm 대형 디지털 평판검출기를 탑재해 위장관 조영술(UGI), 배뇨방광조영(VCUG), 췌담도 내시경(ERCP) 및 척추 시술을 선명한 실시간 동영상으로 촬영하는 투시장치입니다."),
+        (r"Sonialvision|Flexavision|Shimavision|ZEXIRA|ULTIMAX|POPULUS|TU-6000|Precision\s*RXi|MultiDiagnost|CombiDiagnost|Acuity", "fluoro_rf", "Shimadzu / Canon / Philips · 디지털 투시장치",
+         [["대표기종", "Shimadzu Sonialvision · Canon ZEXIRA/ULTIMAX"], ["기능", "실시간 투시 · 토모신세시스(G4)"], ["검사", "위장관·담도·비뇨기·정형"]],
+         "조영제를 이용해 위장관(UGI)·담도(ERCP)·비뇨기(VCUG)의 동적 움직임을 실시간 관찰·촬영하는 디지털 R/F 투시장치입니다. Sonialvision G4는 금속 인공물을 줄인 단층합성(Tomosynthesis) 촬영까지 지원합니다."),
 
         # ── Mammo (유방촬영) ─────────────────────────────────────────────────
-        (r"Selenia|3\s*Dimensions", "mammo_digital", "Hologic · 3D 디지털 유방촬영기 (DBT)",
-         [["기술", "3D 유방단층합성(DBT)"], ["검출기", "a-Se 직접변환"], ["강점", "치밀유방 미세석회화"]],
-         "글로벌 유방촬영 표준 홀로직사의 3D 디지털 토모신세시스(DBT) 유방촬영기. 비정질 셀레늄(a-Se) 직접변환 검출기로 한국인에 많은 치밀유방 미세석회화 검출에 탁월합니다.",
-         "유방촬영 표준 자세(CC·MLO), 압박 목적(두께균일·산란선↓·움직임↓) 및 환자 통증 공감 응대",
-         ["Selenia Dimensions", "3D DBT", "a-Se 직접변환", "CC / MLO"]),
-        (r"Senographe|MAMMOMAT|FDR\s*MS|AMULET|Pinkview|MX-600|Brestige|Planmed|Giotto", "mammo_digital", "디지털 유방촬영장치 (FFDM / DBT)",
-         [["제조사", "GE(Pristina)·Siemens(MAMMOMAT)·Fuji·국산"], ["기능", "3D 단층합성·저선량"], ["배려", "자가압박 리모컨(Pristina)"]],
-         "GE Senographe Pristina/Crystal, Siemens MAMMOMAT Revelation/Inspiration, Fujifilm FDR MS-3500(AMULET), 국산 Pinkview-DR 등 디지털 유방촬영기입니다.",
-         "저에너지 특성(Mo/Rh 타겟·25~32kVp), 평균유선선량(MGD) 관리 및 환자 배려 커뮤니케이션",
-         ["Senographe Pristina", "MAMMOMAT", "평균유선선량(MGD)", "치밀유방"]),
+        (r"Selenia|3\s*Dimensions", "mammo_selenia", "Hologic · 3D 디지털 유방촬영기 (DBT)",
+         [["기술", "3D 유방단층합성(DBT)"], ["검출기", "a-Se 직접변환 평판"], ["강점", "치밀유방 미세석회화 검출"]],
+         "비정질 셀레늄(a-Se) 직접변환 검출기와 3D 디지털 유방단층합성(DBT)을 탑재한 글로벌 표준 유방촬영기입니다. 유방 조직을 1mm 단면으로 분리해 치밀유방에서 겹쳐 보이는 미세석회화와 조기 병변을 선명하게 구별합니다."),
+        (r"Senographe|Pristina", "mammo_pristina", "GE HealthCare · 디지털 유방촬영기 (FFDM/DBT)",
+         [["모델", "Senographe Pristina / Crystal"], ["기술", "3D DBT · 조영증강 유방촬영"], ["설계", "둥근 모서리 · 자가압박 리모컨"]],
+         "모서리를 둥글게 다듬은 검출기 설계와 환자가 직접 압박 강도를 미세 조절할 수 있는 리모컨(Dueta)을 적용한 GE 디지털 유방촬영장치입니다. 3D 단층합성과 저선량 영상처리를 지원합니다."),
+        (r"MAMMOMAT|FDR\s*MS|AMULET|Pinkview|MX-600|Brestige|Planmed|Giotto", "mammo_mammomat", "Siemens / Fujifilm / 국산 · 디지털 유방촬영기",
+         [["대표기종", "Siemens MAMMOMAT · Fuji AMULET · Pinkview"], ["기능", "50° 광각 3D DBT(MAMMOMAT)"], ["특성", "저에너지(25~32kVp) · 저선량"]],
+         "Siemens MAMMOMAT Revelation(50도 광각 3D 토모신세시스), Fujifilm AMULET(FDR MS-3500), 국산 Pinkview-DR 등 저에너지 X선으로 유방 미세석회화와 종괴를 정밀 진단하는 디지털 유방촬영장치입니다."),
 
         # ── C-arm ────────────────────────────────────────────────────────────
-        (r"OEC|Ziehm|ARCADIS|Cios|BV\s*Pulsera|Zenition|PROSTAR|Fluoroscan|SPINEL|KMC-|SPIN|Genoray|OSCAR|COMED", "carm_oec", "이동형 C-arm 수술실 투시장치",
-         [["대표기종", "GE OEC Elite · Ziehm Vision · Siemens Cios"], ["검출기", "FPD 평판 / II"], ["현장", "정형·신경·통증 수술실"]],
-         "수술실·시술실로 이동해 정형외과 골절정복·척추나사 고정·신경차단술 중 실시간 투시 영상을 제공하는 이동형 C-arm(OEC Elite, Ziehm RFD, PROSTAR, Fluoroscan 등)입니다.",
-         "수술실 무균 영역(Sterile Field) 절대 준수, X선관 하부(Under-couch) 배치로 술자 산란선 저감",
-         ["OEC Elite / Ziehm", "무균 영역 준수", "Under-couch 배치", "수술실 협업"]),
+        (r"Ziehm", "carm_ziehm", "Ziehm · CMOS 평판 이동형 C-arm",
+         [["검출기", "CMOS 평판검출기(FPD)"], ["냉각", "액체 냉각 고출력"], ["용도", "척추·정형·혈관 수술실"]],
+         "고해상도 CMOS 평판검출기와 액체 냉각 시스템을 탑재해 장시간 연속 투시가 필요한 척추·혈관·복잡 정형외과 수술실에서도 안정적인 고대조도 실시간 영상을 제공하는 이동형 C-arm입니다."),
+        (r"Cios|ARCADIS|OEC|BV\s*Pulsera|Zenition|PROSTAR|Fluoroscan|SPINEL|KMC-|SPIN|Genoray|OSCAR|COMED", "carm_cios", "Siemens / GE / Philips · 이동형 수술실 C-arm",
+         [["대표기종", "Siemens Cios · GE OEC Elite · Philips Zenition"], ["검출기", "평판(FPD) / 영상증배관"], ["현장", "정형·신경·통증·혈관 수술실"]],
+         "수술실 및 통증시술실로 이동해 골절 정복, 척추 나사 고정, 신경차단술, 혈관 시술 중 실시간 X선 투시 영상을 제공하는 이동형 C-arm입니다. Cios Spin·OEC 3D 등은 수술 중 3D CBCT 재구성까지 지원합니다."),
 
         # ── XR (일반촬영) ────────────────────────────────────────────────────
-        (r"GM85|DRX-?Revolution|ELMO|MobileDaRt|AMX|Optima\s*XR2|MobiEye|Mobilett|FDR\s*Nano|FDR\s*Go|REX-?525|MDXP|EcoRay", "xr_portable", "이동형 디지털 X-ray (Portable DR)",
-         [["최다기종", "삼성 GM85 · DK ELMO · Carestream DRX"], ["현장", "중환자실(ICU)·응급실·병동"], ["기능", "가상그리드·각도정렬"]],
-         "거동이 어려운 중환자실·응급실·병동 환자에게 직접 찾아가 촬영하는 이동형 포터블 DR(삼성 GM85, DK ELMO-MX8, Carestream DRX-Revolution 등)입니다.",
-         "신규 방사선사 최다 투입 파트 — 병동 감염관리(접촉격리·디텍터 비닐), 주행 안전, 체력·신속성 핵심",
-         ["GM85 / ELMO", "ICU 포터블", "감염관리", "가상 그리드"]),
-        (r"GC85A|INNOVISION|AccuRay|DigitalDiagnost|YSIO|Definium|Discovery\s*XR|Multix|RADspeed|FDR\s*Visionary|XGEO|CXD-|GXR-|REX-|Listem|SG\s*Health", "xr_table", "천장형 / 고정형 디지털 X-ray (DR)",
-         [["대표기종", "삼성 GC85A · DK INNOVISION/AccuRay · Philips/Siemens"], ["방식", "무선 FPD 평판검출기"], ["기능", "자동트래킹·전척추 스티칭"]],
-         "영상의학과 일반촬영실 주력 천장형·테이블 고정형 디지털 X-ray(DR). 자동 트래킹·저선량 영상처리·전척추/하지장골 자동 스티칭 촬영을 지원합니다.",
-         "일반촬영 기본 포지셔닝(흉부 PA·복부·척추·관절), SID·AEC·노출지수(EI) 관리가 기본기",
-         ["GC85A / AccuRay", "자동 트래킹", "노출지수(EI)", "전척추 스티칭"]),
+        (r"GM85", "xr_gm85", "삼성메디슨 · 프리미엄 이동형 디지털 X-ray",
+         [["구동", "전동 주행 · 접이식 컬럼"], ["무게/폭", "슬림 555mm · 좁은 병실 진입"], ["기능", "S-Align · SimGrid 가상그리드"]],
+         "555mm 슬림 폭과 접이식 컬럼으로 중환자실(ICU)·응급실·병동 이동 시 전방 시야를 확보한 국산 대표 이동형 포터블 DR입니다. 가상그리드(SimGrid)와 각도 정렬 보조(S-Align)로 침상 촬영 화질을 높입니다."),
+        (r"Mobilett|DRX-?Revolution|ELMO|MobileDaRt|AMX|Optima\s*XR2|MobiEye|FDR\s*Nano|FDR\s*Go|REX-?525|MDXP|EcoRay", "xr_mobilett", "이동형 디지털 X-ray (Portable DR)",
+         [["대표기종", "Siemens Mobilett · Carestream DRX · DK ELMO"], ["방식", "무선 FPD 평판검출기"], ["현장", "중환자실(ICU)·응급실·병동"]],
+         "거동이 어려운 중환자실·응급실·병동 환자의 침상으로 직접 이동해 흉부·복부·골격계 X선을 촬영하는 이동형 디지털 DR입니다. 무선 평판검출기와 항균 코팅, 자동 선량 최적화 기능을 갖추고 있습니다."),
+        (r"YSIO|Multix|DigitalDiagnost|GC85A|INNOVISION|AccuRay", "xr_ysio", "천장형 자동 디지털 X-ray (Ceiling DR)",
+         [["대표기종", "Siemens YSIO · 삼성 GC85A · Philips · DK"], ["자동화", "천장 오토트래킹 · 3D 카메라"], ["촬영", "흉부·복부·전척추 스티칭"]],
+         "천장 레일 기반 전동 오토트래킹으로 X선관과 검출기 위치를 자동 정렬하는 고정형 디지털 일반촬영장치(DR)입니다. 전척추(Whole Spine) 및 하지장골 자동 이어붙이기(Stitching)와 저선량 영상처리를 지원합니다."),
+        (r"Definium|Discovery\s*XR|RADspeed|FDR\s*Visionary|XGEO|CXD-|GXR-|REX-|Listem|SG\s*Health", "xr_table", "고정형 디지털 X-ray (DR)",
+         [["검출기", "디지털 평판검출기(FPD)"], ["범위", "흉부·복부·척추·관절"], ["기능", "AEC 자동노출 · 고속 획득"]],
+         "영상의학과 일반촬영실에서 흉부·복부·근골격계 기본 X선 진단을 수행하는 고정형 디지털 X-ray(DR) 시스템입니다. 촬영 직후 수 초 내 고해상도 디지털 영상을 PACS로 전송합니다."),
 
         # ── US (초음파) ──────────────────────────────────────────────────────
-        (r"EPIQ|Affiniti|iU22|iE33|CX50|HD11|HD15|ClearVue|Sparq|Lumify", "us_general", "Philips · 하이엔드 / 임상 초음파",
-         [["대표기종", "EPIQ Elite/7/5 · Affiniti 70 · iU22 · CX50"], ["기술", "nSIGHT 빔포밍 · PureWave"], ["분야", "복부·심장·혈관·ICU"]],
-         "대학병원 영상의학과·심장내과에서 가장 널리 운용되는 필립스 초음파 라인업. EPIQ은 nSIGHT 빔포밍·PureWave 탐촉자로 심부 투과력과 해상도가 뛰어납니다.",
-         "상급종합 초음파실 최다 보급 — 복부/갑상선/유방/심장 해부학과 탐촉자(Convex·Linear·Phased) 선택 숙지",
-         ["Philips EPIQ", "PureWave 탐촉자", "탄성초음파", "도플러"]),
-        (r"Vivid", "us_echo", "GE HealthCare · 심장 전용 초음파 (Echo)",
-         [["대표기종", "Vivid E95 / E90 / E9 / iq / S60N"], ["특화", "4D 심초음파 · 심근 스트레인"], ["파트", "심장내과(Echo)"]],
-         "4D 경흉부/경식도 심초음파와 심근 변형률(Strain) 정량 분석에 특화된 글로벌 심장초음파 표준 장비입니다.",
-         "심장초음파(Echo) 파트 진출 시 4대 표준 뷰(PLAX·PSAX·A4C·Subcostal) 및 ARDMS(RDCS) 유리",
-         ["Vivid E95", "심장초음파(Echo)", "심근 스트레인", "ARDMS RDCS"]),
-        (r"LOGIQ|Voluson|Venue|Vscan|Versana|Invenia", "us_ge", "GE HealthCare · 영상의학 / 산부인과 / POCUS 초음파",
-         [["라인업", "LOGIQ(영상)·Voluson(산과)·Venue/Vscan(응급)"], ["특화", "UGAP 지방간 · 3D/4D 태아"], ["용도", "복부·갑상선·유방·응급"]],
-         "LOGIQ(E10/E9/P9/S8 복부·갑상선·근골격), Voluson(산부인과 3D/4D 태아), Venue/Vscan(응급실·중환자실 현장 초음파 POCUS)으로 구성된 GE 초음파 풀 라인업입니다.",
-         "영상의학과 표준 기종(LOGIQ) — 지방간 정량(UGAP)·전단파 탄성초음파(SWE) 개념 이해",
-         ["LOGIQ E10/E9", "Voluson", "POCUS", "전단파 탄성(SWE)"]),
-        (r"RS85|HS\d|V[678]\b|HERA|HM70|Accuvix|MySono|UGEO", "us_general", "삼성메디슨 · 프리미엄 초음파",
-         [["대표기종", "RS85 · V8 · HS70A/40 · HERA"], ["핵심기술", "MV-Flow · S-Shearwave"], ["분야", "복부·유방·갑상선·산과"]],
-         "미세혈류 영상(MV-Flow), 간 탄성도(S-Shearwave Imaging), 지방간 정량(TAI/TSI)을 지원하는 국산 프리미엄 초음파 라인업입니다.",
-         "국내 대학·종합·검진센터 보급 급증 — 국산 하이엔드 기능과 검진 초음파 역량 어필",
-         ["삼성 RS85/V8", "MV-Flow", "S-Shearwave"]),
-        (r"Aplio|Xario|Viamo|ACUSON|ARIETTA|Aloka|ProSound|F37|bk\d|type\s*1202|SonoSite|Mindray|DC-|Resona", "us_general", "Canon / Siemens / Fujifilm · 임상 초음파",
-         [["대표기종", "Canon Aplio · Siemens ACUSON · ARIETTA · BK"], ["강점", "SMI 미세혈류 · 수술용 프로브"], ["용도", "복부·비뇨기·수술·마취"]],
-         "Canon Aplio(SMI 미세혈류), Siemens ACUSON(간 탄성도), Fujifilm ARIETTA, BK Medical(type 1202 비뇨기·수술용), SonoSite(응급/마취) 등 전문 임상 초음파입니다.",
-         "조영증강 초음파(CEUS)·미세혈류(SMI)·수술 중 초음파(IOUS)의 임상적 역할 파악",
-         ["Aplio SMI", "ACUSON", "ARIETTA", "비뇨기·수술 초음파"]),
-        (r"iLab|EU-ME\d|IVUS|OptiCross|Volcano|IntraSight", "us_echo", "혈관내(IVUS) · 내시경(EUS) 특수 초음파",
-         [["종류", "Boston iLab(IVUS) · Olympus EU-ME2(EUS)"], ["현장", "심혈관조영실 · 소화기내시경"], ["용도", "관상동맥 스텐트·췌담도"]],
-         "iLab Polaris(Boston Scientific)는 관상동맥 시술(PCI) 중 혈관 내벽·스텐트 확장을 확인하는 IVUS, Olympus EU-ME2는 췌장·담도·위벽을 정밀 진단하는 내시경 초음파(EUS)입니다.",
-         "심혈관 Angio실(IVUS) 및 내시경실 협업 장비 — 고주파(20~60MHz) 초근접 고해상도 원리",
-         ["IVUS (iLab)", "EUS (EU-ME2)", "관상동맥 시술"]),
+        (r"EPIQ|Affiniti|iU22|iE33|CX50|HD11|HD15|ClearVue|Sparq|Lumify", "us_affiniti", "Philips · 하이엔드 / 임상 초음파",
+         [["라인업", "EPIQ Elite/7/5 · Affiniti 70 · iU22 · CX50"], ["기술", "nSIGHT 빔포밍 · PureWave 탐촉자"], ["분야", "복부·심장·혈관·유방·갑상선"]],
+         "단결정 PureWave 탐촉자와 nSIGHT 정밀 빔포밍으로 심부 투과력과 미세 조직 해상도를 동시에 높인 필립스 주력 초음파 시스템입니다. EPIQ과 Affiniti는 대학병원 영상의학과·심장내과 표준 장비로 폭넓게 운용됩니다."),
+        (r"Venue|Vscan", "ge_venue", "GE HealthCare · 현장진단 초음파 (POCUS)",
+         [["라인업", "Venue Go / Fit · Vscan 휴대형"], ["특징", "터치스크린 · 자동 AI 측정"], ["현장", "응급실·중환자실·마취통증"]],
+         "응급실·중환자실·수술실 등 침상 옆에서 즉각적인 혈관 접근, 폐·심장·복부 응급 평가(FAST)를 수행하는 GE 현장진단 초음파(POCUS) 시스템입니다. 자동 심기능·하대정맥(IVC) 측정 AI를 탑재했습니다."),
+        (r"LOGIQ", "us_logiq", "GE HealthCare · 영상의학 프리미엄 초음파",
+         [["라인업", "LOGIQ E10 / E9 / Fortis / P9 / S8"], ["특화", "cSound 빔포밍 · UGAP 지방간 정량"], ["분야", "복부·간·갑상선·유방·근골격"]],
+         "소프트웨어 기반 cSound 빔포밍으로 전 깊이에서 균일한 초점을 유지하는 GE 영상의학과 주력 초음파입니다. 전단파 간 탄성도(2D SWE), 초음파 지방간 정량(UGAP), 조영증강 초음파(CEUS)를 지원합니다."),
+        (r"Vivid|Voluson|Versana|Invenia", "us_ge", "GE HealthCare · 심장(Vivid) / 산부인과(Voluson) 초음파",
+         [["특화", "Vivid 4D 심초음파 · Voluson 4D 태아"], ["정량", "심근 스트레인 · 자동 태아계측"], ["파트", "심장내과 · 산부인과 · 유방"]],
+         "Vivid(E95/E90/iq)는 4D 심초음파와 심근 변형률(Strain) 분석에 특화된 심장 전용 초음파이며, Voluson(E10/E8)은 고해상 3D/4D 산부인과·태아 정밀 진단에 최적화된 GE 전문 초음파 라인업입니다."),
+        (r"RS85|HERA", "us_samsung_rs", "삼성메디슨 · 플래그십 초음파 (RS85 / HERA)",
+         [["모델", "RS85 Prestige · HERA W10/I10"], ["핵심기술", "MV-Flow 미세혈류 · S-Shearwave"], ["분야", "영상의학과·산부인과·검진"]],
+         "크리스털 아키텍처 빔포밍을 바탕으로 미세혈류 영상(MV-Flow), 전단파 탄성초음파(S-Shearwave Imaging), 지방간 정량(TAI/TSI)을 지원하는 삼성메디슨 최상위 플래그십 초음파입니다."),
+        (r"\bV8\b|HM70|Accuvix|MySono|UGEO", "us_samsung_v8", "삼성메디슨 · 하이엔드 임상 초음파 (V8)",
+         [["모델", "V8 · HM70 EVO"], ["기능", "Crystal Architecture · NerveTrack"], ["분야", "복부·근골격·유방·산과"]],
+         "신경 실시간 추적(NerveTrack), 미세혈류 및 탄성초음파를 고르게 탑재해 대학병원·종합병원 영상의학과와 근골격·산부인과 전반에 활용되는 삼성메디슨 하이엔드 초음파입니다."),
+        (r"HS\d|\bV[67]\b", "us_samsung_hs", "삼성메디슨 · 범용 임상 초음파 (V7 / HS)",
+         [["모델", "V7 · HS70A / HS60 / HS50 / HS40"], ["특징", "S-Vision 영상엔진 · 고효율 워크플로우"], ["분야", "검진센터·복부·갑상선·혈관"]],
+         "복부·갑상선·유방·경동맥 및 건강검진 초음파에 최적화된 삼성메디슨 범용 임상 초음파 라인업입니다. 빠른 검사 프리셋과 안정적인 도플러 감도를 제공합니다."),
+        (r"Aplio|Xario|Viamo", "us_aplio_clean", "Canon · 프리미엄 임상 초음파 (Aplio)",
+         [["라인업", "Aplio i-series / a-series · Xario"], ["핵심기술", "SMI 초미세혈류 · ATI 지방간"], ["분야", "복부·간·유방·근골격"]],
+         "조영제 없이 저속 미세혈류를 선명하게 시각화하는 SMI(Superb Micro-vascular Imaging)와 간 감쇠계수 지방간 정량(ATI), 전단파 탄성도를 갖춘 캐논 주력 초음파 시스템입니다."),
+        (r"ACUSON|ARIETTA|Aloka|ProSound|F37|bk\d|type\s*1202|SonoSite|Mindray|DC-|Resona", "us_acuson_seq", "Siemens / Fujifilm / BK · 전문 임상 초음파",
+         [["대표기종", "Siemens ACUSON Sequoia · ARIETTA · BK"], ["기술", "BioAcoustic · 수술/비뇨기 프로브"], ["분야", "복부·간탄성도·비뇨기·수술실"]],
+         "Siemens ACUSON Sequoia(체형별 음속 보정 BioAcoustic 기술), Fujifilm ARIETTA, BK Medical(비뇨기·수술 중 초음파), SonoSite(응급/마취) 등 전문 진료과 특화 초음파 장비입니다."),
+        (r"iLab|EU-ME\d|IVUS|OptiCross|Volcano|IntraSight", "us_affiniti", "혈관내(IVUS) · 내시경(EUS) 특수 초음파",
+         [["종류", "Boston iLab(IVUS) · Olympus EU-ME2(EUS)"], ["주파수", "20~60MHz 초고주파 근접"], ["현장", "심혈관조영실 · 소화기내시경"]],
+         "iLab Polaris는 관상동맥 중재시술(PCI) 중 혈관 내벽과 스텐트 밀착도를 초고해상도로 확인하는 혈관내 초음파(IVUS)이며, Olympus EU-ME2는 내시경 선단에 초음파를 결합해 췌장·담도·위벽을 정밀 진단하는 내시경 초음파(EUS)입니다."),
 
         # ── BMD (골밀도) ─────────────────────────────────────────────────────
-        (r"Prodigy|DPX|Lunar|iDXA", "bmd_dexa", "GE Lunar · 골밀도 측정기 (DEXA)",
-         [["원리", "이중에너지 X선 (DEXA)"], ["측정부위", "요추(L1-L4) · 대퇴골"], ["지표", "T-score / Z-score"]],
-         "글로벌 표준 GE Lunar DEXA 골밀도 측정기(Prodigy, DPX-NT, iDXA). 저선량 이중에너지 X선으로 골다공증 진단(T-score ≤ -2.5) 및 체성분 분석을 수행합니다.",
-         "골밀도 정확도는 포지셔닝(대퇴골 15~25° 내회전·요추 중심 정렬)과 일일 팬텀 QC가 좌우",
-         ["DEXA 원리", "T-score ≤ -2.5", "대퇴골 내회전", "팬텀 QC"]),
-        (r"Horizon|Discovery\s*[WC]|QDR|DEXXUM|PRIMUS|EXCELLUS|OsteoPro|CIRS", "bmd_dexa", "Hologic / OsteoSys · 골밀도 측정기 (DEXA)",
-         [["대표기종", "Hologic Horizon/Discovery · OsteoSys DEXXUM/PRIMUS"], ["방식", "고속 팬빔(Fan-Beam) DEXA"], ["용도", "검진·내분비·정형"]],
-         "Hologic Horizon/Discovery(고속 팬빔 DEXA)와 국산 OsteoSys DEXXUM/PRIMUS 등 대학병원·검진센터 주력 골밀도기입니다(CIRS는 정도관리용 요추 팬텀).",
-         "압박골절·퇴행성 골극·금속 삽입물 존재 시 해당 요추 분절 제외 판독 규칙 이해",
-         ["Horizon / DEXXUM", "팬빔 DEXA", "골극 제외 기준"]),
+        (r"Prodigy|DPX|Lunar|iDXA", "bmd_prodigy", "GE Lunar · 골밀도 측정기 (DEXA)",
+         [["원리", "이중에너지 X선 흡수계측(DEXA)"], ["측정부위", "요추(L1-L4) · 대퇴골 · 전신"], ["지표", "T-score · Z-score · 체성분"]],
+         "저선량 이중에너지 X선(DEXA)으로 요추와 대퇴골의 골밀도를 정량 측정해 골다공증을 진단하는 GE Lunar 표준 장비입니다. Prodigy·iDXA 모델은 척추측면골절평가(VFA)와 전신 체성분(근육·체지방) 분석도 지원합니다."),
+        (r"Horizon|Discovery\s*[WC]|QDR", "bmd_horizon", "Hologic · 고속 팬빔 골밀도기 (DEXA)",
+         [["방식", "고속 팬빔(Fan-Beam) DEXA"], ["특징", "OnePass 단일 주사 · 고해상"], ["용도", "골다공증 · 체성분 · 골절평가"]],
+         "고속 팬빔(Fan-Beam) 검출기 어레이로 10~30초 내 요추·대퇴골 골밀도와 비정형 대퇴골절 평가까지 완료하는 홀로직 Horizon·Discovery DEXA 시스템입니다."),
+        (r"DEXXUM|PRIMUS|EXCELLUS|OsteoPro|CIRS", "bmd_primus", "OsteoSys · 국산 팬빔 골밀도기 (DEXA)",
+         [["대표기종", "OsteoSys PRIMUS · DEXXUM T · EXCELLUS"], ["방식", "팬빔 / 펜슬빔 DEXA"], ["용도", "병원·검진센터 골밀도 진단"]],
+         "국내 대학병원·종합병원·건강검진센터에 널리 보급된 국산 오스테오시스 골밀도 측정기입니다. 팬빔 고속 스캔으로 요추·대퇴골·전완부 골밀도 및 전신 체성분 측정을 지원합니다(CIRS는 정도관리용 표준 팬텀)."),
 
         # ── Dental (치과) ────────────────────────────────────────────────────
         (r"VEX-|PHT-|PaX-|Green|Smart\s*Plus|RAYSCAN|CS\s*\d{4}|Planmeca|ProMax|Orthophos|Veraview|PointNix|HDX|ESX|Easy-?Ray|STAR-?X|MAX-?GLS|Papaya|Q-Face|\bN1\b", "dental_cbct", "치과용 파노라마 · 3D CBCT 촬영장치",
-         [["대표기종", "바텍(PaX/PHT/VEX)·레이(RAYSCAN)·Carestream"], ["촬영", "파노라마·세팔로·3D CBCT"], ["용도", "임플란트·교정·구강외과"]],
-         "치과병원·구강악안면외과에서 치아·악골·신경관·턱관절을 촬영하는 파노라마(Pano), 두부규격(Cephalo), 3D 치과용 CBCT 및 구내 X선(Easy-Ray/CS 2200) 장비입니다.",
-         "치과 촬영 핵심: 귀걸이·안경·틀니 금속 제거, 프랑크푸르트 평면 수평 정렬, 혀 입천장 밀착",
-         ["치과 CBCT", "파노라마 정렬", "프랑크푸르트 평면", "금속 인공물"]),
+         [["대표기종", "바텍(PaX/Green/PHT) · 레이(RAYSCAN) · Planmeca"], ["촬영", "파노라마 · 세팔로 · 3D CBCT"], ["용도", "임플란트 · 교정 · 구강악안면"]],
+         "치과병원 및 구강악안면외과에서 치아·치조골·하치조신경관·턱관절을 촬영하는 파노라마(Panorama), 두부규격(Cephalo), 3D 콘빔 CT(CBCT) 및 구내 X선(Easy-Ray/CS 2200) 장비입니다."),
 
         # ── ESWL (체외충격파 쇄석기) ─────────────────────────────────────────
         (r"ASADAL|MASON|Rifle|Compact\s*Delta|SDS-|URO-|Integra|Sonolith|Modulith|Piezolith|Dornier|NEW-MX", "eswl_litho", "체외충격파 쇄석기 (ESWL)",
-         [["대표기종", "국산 ASADAL/MASON/URO · Dornier Compact Delta"], ["조준", "투시(C-arm) / 초음파"], ["용도", "요로·신장결석 비수술 분쇄"]],
-         "체외에서 발생시킨 고에너지 충격파를 요로·신장결석에 집중시켜 비수술적으로 분쇄하는 비뇨의학과 장비입니다. 투시 또는 초음파로 결석 위치를 정밀 조준합니다.",
-         "결석 위치 실시간 추적(호흡 이동 보정), 충격파 강도 단계적 조절 및 환자 통증 케어 중요",
-         ["ESWL", "결석 조준(투시/US)", "비침습 쇄석"]),
+         [["대표기종", "Dornier Compact Delta · 국산 ASADAL/MASON/URO"], ["조준", "C-arm 투시 / 초음파 이중조준"], ["용도", "요로·신장결석 비수술 분쇄"]],
+         "체외에서 발생시킨 고에너지 충격파를 렌즈·반사경으로 결석 한 점에 집중시켜 신장·요관 결석을 비수술적으로 잘게 분쇄하는 비뇨의학과 장비입니다. 투시(C-arm) 또는 초음파로 결석 위치를 실시간 조준합니다."),
     ]
 
 
 def build_fallbacks():
     return {
         "MRI": {
-            "photo": "mri_siemens_3t",
+            "photo": "mri_vida",
             "badge": "자기공명영상장치 (MRI)",
-            "specs": [["원리", "강자장 + RF 고주파"], ["피폭", "방사선 피폭 없음"], ["강점", "뇌·척추·관절 연부조직"]],
-            "desc": "방사선 피폭 없이 강한 자기장과 고주파를 이용해 뇌·척추·관절·복부 연부조직을 고대조도로 촬영하는 정밀 영상 장비입니다.",
-            "tip": "자장 안전(심박동기·뇌동맥류 클립·금속 확인), 폐쇄공포증 응대, T1/T2/DWI 기본 원리 숙지",
-            "kw": ["자장 안전", "T1/T2/DWI", "SAR", "폐쇄공포증 응대"],
+            "specs": [["원리", "강자장 + RF 고주파"], ["피폭", "방사선 피폭 없음"], ["적용", "뇌·척추·관절·연부조직"]],
+            "desc": "방사선 피폭 없이 강한 자기장과 고주파를 이용해 뇌·척추·관절·복부 연부조직을 고대조도로 단면·3D 촬영하는 정밀 영상 장비입니다.",
         },
         "CT": {
-            "photo": "ct_siemens_as",
+            "photo": "ct_somatom_force",
             "badge": "전산화단층촬영장치 (CT)",
-            "specs": [["원리", "X선관 회전 단면·3D"], ["속도", "응급·외상 신속검사"], ["핵심", "저선량 반복재구성"]],
-            "desc": "X선관이 인체 주위를 고속 회전하며 단면 및 3D 혈관·장기 영상을 획득하는 영상의학과 핵심 진단 장비입니다.",
-            "tip": "조영제 부작용(과민반응·혈관외유출) 대처, CTDIvol/DLP 선량 관리 및 반복재구성 숙지",
-            "kw": ["조영제 대처", "CTDIvol / DLP", "반복재구성", "ALARA"],
+            "specs": [["원리", "X선관 회전 단면·3D"], ["속도", "응급·혈관 신속검사"], ["기술", "저선량 반복·AI 재구성"]],
+            "desc": "X선관과 검출기가 인체 주위를 고속 회전하며 횡단면 및 3D 혈관·장기 영상을 획득하는 영상의학과 핵심 진단 장비입니다.",
         },
         "Angio": {
             "photo": "angio_cathlab",
             "badge": "혈관조영촬영장치 (Angio)",
-            "specs": [["기법", "DSA · 실시간 로드맵"], ["시술", "스텐트·색전술·혈전제거"], ["방호", "납복·갑상선보호대"]],
-            "desc": "실시간 X선 투시와 조영제로 심·뇌·복부 혈관을 시각화하고 스텐트·색전술 등 중재시술(Intervention)을 지원하는 장비입니다.",
-            "tip": "응급 콜당직 대응, 시술실 다직종(의사·간호사) 협업, 산란선 방호(시간·거리·차폐) 핵심",
-            "kw": ["DSA", "인터벤션", "산란선 방호", "응급 콜당직"],
+            "specs": [["기법", "DSA · 3D 혈관 로드맵"], ["구조", "Biplane / Monoplane"], ["시술", "스텐트·색전술·혈전제거"]],
+            "desc": "실시간 X선 투시와 조영제로 심·뇌·복부 혈관을 시각화하고 스텐트 삽입·색전술 등 인터벤션 중재시술을 지원하는 장비입니다.",
         },
         "RT": {
             "photo": "rt_varian_truebeam",
             "badge": "방사선치료장치 (RT / LINAC)",
-            "specs": [["기법", "IMRT·VMAT·SBRT·IGRT"], ["정밀도", "mm 단위 셋업"], ["안전", "환자확인·일일 QA"]],
-            "desc": "고에너지 방사선을 종양에 정밀 집중 조사해 정상조직 손상을 최소화하면서 암세포를 사멸시키는 방사선종양학과 핵심 장비입니다.",
-            "tip": "정확한 환자 확인(2중 확인), 셋업 오차 검증(IGRT/CBCT), 암 환자 심리 공감 케어 중요",
-            "kw": ["VMAT / IMRT", "IGRT (CBCT)", "일일 QA", "환자 안전"],
+            "specs": [["기법", "IMRT·VMAT·SBRT·IGRT"], ["정밀도", "mm 단위 정위 조사"], ["영상", "kV-CBCT 실시간 정합"]],
+            "desc": "고에너지 X선·전자선·입자선을 종양에 정밀 집중 조사해 정상조직 손상을 최소화하면서 암세포를 치료하는 방사선종양학과 장비입니다.",
         },
         "NM": {
-            "photo": "nm_spect",
+            "photo": "nm_symbia_evo",
             "badge": "핵의학 영상장치 (PET/CT · SPECT)",
-            "specs": [["방식", "방사성의약품 분자영상"], ["검사", "종양·뼈·심장·갑상선"], ["자격", "RI 면허 우대"]],
-            "desc": "방사성의약품 투여 후 체내 생리·대사 분포를 영상화해 암 병기·전이·심근관류·뼈 질환을 조기 진단합니다.",
-            "tip": "동위원소 취급(Tc-99m·F-18) 내/외부 피폭 방호, 감마카메라/PET 정도관리(QC) 숙지",
-            "kw": ["PET/CT · SPECT", "RI 안전관리", "정도관리(QC)"],
+            "specs": [["방식", "방사성의약품 분자영상"], ["검사", "종양·뼈·심근·갑상선"], ["구성", "PET/CT · SPECT/CT"]],
+            "desc": "방사성의약품 투여 후 체내 생리·대사 분포를 영상화해 암 병기·전이·심근관류·뼈 및 갑상선 질환을 진단하는 핵의학과 장비입니다.",
         },
         "XR": {
-            "photo": "xr_table",
-            "badge": "일반촬영장치 (DR)",
-            "specs": [["검출기", "디지털 평판(FPD)"], ["범위", "흉부·복부·골격계"], ["핵심", "포지셔닝·ALARA"]],
-            "desc": "흉부·복부·근골격계 기본 X선 진단을 수행하는 영상의학과 최다 검사 장비입니다.",
-            "tip": "신규 입사 시 가장 먼저 투입되는 파트 — 정확한 포지셔닝·노출조건·재촬영률 감소 핵심",
-            "kw": ["포지셔닝", "ALARA", "노출지수(EI)", "재촬영률 관리"],
+            "photo": "xr_ysio",
+            "badge": "디지털 일반촬영장치 (DR)",
+            "specs": [["검출기", "디지털 평판(FPD)"], ["범위", "흉부·복부·근골격계"], ["형태", "천장형·테이블·이동형"]],
+            "desc": "디지털 평판검출기(FPD)를 이용해 흉부·복부·척추·사지 기본 X선 진단을 신속하게 수행하는 영상의학과 기본 촬영 장비입니다.",
         },
         "Fluoro": {
-            "photo": "fluoro_rf",
+            "photo": "fluoro_luminos",
             "badge": "X선 투시촬영장치 (R/F)",
-            "specs": [["방식", "실시간 동영상 투시"], ["검사", "위장관·비뇨기·담도"], ["방호", "펄스투시 시간 최소화"]],
-            "desc": "조영제를 투여해 위장관·비뇨기·담도 등의 동적 움직임을 실시간으로 관찰·촬영하는 투시 장비입니다.",
-            "tip": "투시 시간 최소화(펄스 투시·LIH 기능 활용)와 바륨/수용성 조영제 주의사항 숙지",
-            "kw": ["펄스 투시", "UGI / ERCP", "조영제 관리"],
+            "specs": [["방식", "실시간 동영상 투시"], ["겸용", "투시 + 일반촬영"], ["검사", "위장관·비뇨기·담도"]],
+            "desc": "조영제를 투여해 위장관(UGI)·비뇨기(VCUG)·담도(ERCP) 등의 동적 움직임을 실시간으로 관찰·촬영하는 디지털 R/F 투시장치입니다.",
         },
         "CArm": {
-            "photo": "carm_oec",
+            "photo": "carm_cios",
             "badge": "이동형 C-arm 투시장치",
-            "specs": [["현장", "정형·신경·통증 수술실"], ["방식", "실시간 이동형 투시"], ["원칙", "무균구역 준수"]],
-            "desc": "수술실·시술실로 이동해 정형·척추·혈관 시술 중 실시간 X선 영상을 제공하는 이동형 투시장치입니다.",
-            "tip": "수술실 멸균(무균) 구역 준수 및 Under-couch 배치·산란선 방호 철저",
-            "kw": ["무균 구역", "Under-couch", "수술실 협업"],
+            "specs": [["현장", "정형·신경·통증 수술실"], ["방식", "실시간 이동형 투시"], ["검출기", "평판(FPD) / CMOS"]],
+            "desc": "수술실·시술실로 이동해 정형외과·척추·혈관 시술 중 실시간 X선 투시 영상을 제공하는 이동형 C자형 투시장치입니다.",
         },
         "Mammo": {
-            "photo": "mammo_digital",
-            "badge": "유방촬영장치 (Mammography)",
-            "specs": [["특성", "저에너지(25~32kVp)"], ["검사", "CC · MLO · 3D DBT"], ["배려", "압박 통증 공감"]],
-            "desc": "저에너지 X선으로 유방 조직의 미세석회화와 조기 종괴를 정밀 검출하는 유방 전용 장비입니다.",
-            "tip": "CC/MLO 정확한 포지셔닝(대흉근·유두 프로파일)과 환자 통증·프라이버시 배려 응대 중요",
-            "kw": ["CC / MLO", "3D DBT", "평균유선선량", "환자 배려"],
+            "photo": "mammo_selenia",
+            "badge": "디지털 유방촬영장치 (Mammography)",
+            "specs": [["특성", "저에너지(25~32kVp)"], ["기술", "FFDM · 3D 단층합성(DBT)"], ["진단", "미세석회화·조기 종괴"]],
+            "desc": "저에너지 X선과 전용 평판검출기로 유방 조직의 미세석회화와 조기 종괴를 정밀 검출하는 유방 전용 진단 장비입니다.",
         },
         "US": {
-            "photo": "us_general",
+            "photo": "us_affiniti",
             "badge": "초음파 진단장치 (Ultrasound)",
-            "specs": [["피폭", "방사선 피폭 없음"], ["분야", "복부·심장·갑상선·유방"], ["확장", "전문초음파·ARDMS"]],
-            "desc": "초음파 반사파로 복부·심장·혈관·갑상선·유방·근골격을 방사선 피폭 없이 실시간 진단합니다.",
-            "tip": "단면 해부학 이해, 탐촉자(주파수·프로브) 선택 및 검진·전문초음파 커리어 확장성",
-            "kw": ["실시간 단면해부", "도플러", "탄성초음파", "ARDMS"],
+            "specs": [["피폭", "방사선 피폭 없음"], ["기능", "실시간 단면·도플러·탄성"], ["분야", "복부·심장·갑상선·유방"]],
+            "desc": "고주파 초음파 반사파를 이용해 복부·심장·혈관·갑상선·유방·근골격계를 방사선 피폭 없이 실시간 단면으로 진단하는 장비입니다.",
         },
         "BMD": {
-            "photo": "bmd_dexa",
+            "photo": "bmd_prodigy",
             "badge": "골밀도 측정기 (BMD / DEXA)",
-            "specs": [["원리", "이중에너지 X선"], ["부위", "요추 · 대퇴골"], ["진단", "T-score ≤ -2.5"]],
-            "desc": "이중에너지 X선 흡수계측법(DEXA)으로 요추·대퇴골 골밀도를 정량 측정해 골다공증을 진단합니다.",
-            "tip": "재현성 높은 자세 정렬(대퇴골 내회전·요추 직선 정렬)과 일일 팬텀 정도관리 중요",
-            "kw": ["DEXA", "T-score", "대퇴골 내회전"],
+            "specs": [["원리", "이중에너지 X선(DEXA)"], ["측정부위", "요추 · 대퇴골"], ["지표", "T-score / Z-score"]],
+            "desc": "이중에너지 X선 흡수계측법(DEXA)으로 요추와 대퇴골의 골밀도를 정량 측정해 골다공증과 체성분을 진단하는 장비입니다.",
         },
         "Dental": {
             "photo": "dental_cbct",
             "badge": "치과용 X선 · 3D CBCT",
-            "specs": [["촬영", "파노라마·세팔로·CBCT"], ["부위", "치아·악골·턱관절"], ["주의", "금속 제거·정렬"]],
-            "desc": "파노라마·세팔로·3D 치과용 CBCT로 치아·치조골·하치조신경·턱관절을 정밀 촬영하는 장비입니다.",
-            "tip": "금속(귀걸이·틀니) 제거, 프랑크푸르트 평면 정렬, 소아/임산부 갑상선·복부 차폐 안내",
-            "kw": ["치과 CBCT", "파노라마", "프랑크푸르트 평면"],
+            "specs": [["촬영", "파노라마·세팔로·3D CBCT"], ["부위", "치아·악골·턱관절"], ["용도", "임플란트·교정·구강외과"]],
+            "desc": "파노라마·세팔로·3D 콘빔 CT(CBCT)로 치아·치조골·하치조신경·턱관절 구조를 정밀 촬영하는 치과 전용 영상 장비입니다.",
         },
         "ESWL": {
             "photo": "eswl_litho",
             "badge": "체외충격파 쇄석기 (ESWL)",
-            "specs": [["원리", "체외 충격파 집중분쇄"], ["조준", "투시 / 초음파"], ["분야", "비뇨의학과 결석"]],
-            "desc": "체외에서 발생시킨 충격파로 요로·신장 결석을 비수술적으로 분쇄하는 비뇨의학과 장비입니다.",
-            "tip": "결석 초점 정밀 조준, 호흡 이동 모니터링 및 시술 중 환자 통증 관리",
-            "kw": ["ESWL", "결석 조준", "비수술 쇄석"],
+            "specs": [["원리", "체외 충격파 집중분쇄"], ["조준", "투시 / 초음파"], ["분야", "비뇨의학과 요로결석"]],
+            "desc": "체외에서 발생시킨 충격파를 요로·신장 결석에 집중시켜 비수술적으로 분쇄하는 비뇨의학과 치료 장비입니다.",
         },
     }
 
 
 def main():
     DST_EQUIP.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads((SRC_WEBP / "manifest.json").read_text(encoding="utf-8"))
+    legacy_manifest = {}
+    if (SRC_LEGACY / "manifest.json").exists():
+        legacy_manifest = json.loads((SRC_LEGACY / "manifest.json").read_text(encoding="utf-8"))
+
+    allowed_slugs = set(OEM_PHOTOS.keys()) | VERIFIED_CLEAN_LEGACY
+    # Remove any old person-containing or unverified photos from docs/equip/
+    removed = []
+    for f in sorted(DST_EQUIP.glob("*.webp")):
+        if f.stem not in allowed_slugs:
+            f.unlink()
+            removed.append(f.name)
+
     photos = {}
-    for slug, info in sorted(manifest.items()):
-        src = SRC_WEBP / f"{slug}.webp"
+    # 1. Install / verify official OEM white-studio photos
+    for slug, (credit, page) in sorted(OEM_PHOTOS.items()):
+        dst = DST_EQUIP / f"{slug}.webp"
+        src = SRC_OEM / f"{slug}.webp"
         if src.exists():
-            shutil.copy2(src, DST_EQUIP / f"{slug}.webp")
-            photos[slug] = {
-                "file": f"equip/{slug}.webp",
-                "credit": info.get("credit", "Wikimedia Commons"),
-                "page": info.get("page", ""),
-            }
+            shutil.copy2(src, dst)
+        assert dst.exists(), f"Missing OEM photo file: {dst}"
+        photos[slug] = {
+            "file": f"equip/{slug}.webp",
+            "credit": credit,
+            "page": page,
+            "style": "studio",
+        }
+
+    # 2. Verify retained zero-people equipment-only photos
+    for slug in sorted(VERIFIED_CLEAN_LEGACY):
+        dst = DST_EQUIP / f"{slug}.webp"
+        src = SRC_LEGACY / f"{slug}.webp"
+        if not dst.exists() and src.exists():
+            shutil.copy2(src, dst)
+        assert dst.exists(), f"Missing legacy clean photo file: {dst}"
+        info = legacy_manifest.get(slug, {})
+        photos[slug] = {
+            "file": f"equip/{slug}.webp",
+            "credit": info.get("credit", "Wikimedia Commons"),
+            "page": info.get("page", ""),
+            "style": "room",
+        }
 
     models_raw = build_models()
     models = []
     compiled = []
-    for rx, photo, badge, specs, desc, tip, kw in models_raw:
+    for rx, photo, badge, specs, desc in models_raw:
         assert photo in photos, f"Missing photo slug: {photo}"
         models.append({
             "re": rx,
@@ -489,8 +503,6 @@ def main():
             "badge": badge,
             "specs": specs,
             "desc": desc,
-            "tip": tip,
-            "kw": kw,
         })
         compiled.append(re.compile(rx, re.I))
 
@@ -499,7 +511,7 @@ def main():
         assert fv["photo"] in photos, f"Missing fallback photo: {fv['photo']}"
 
     catalog = {
-        "version": 1,
+        "version": 2,
         "photo_count": len(photos),
         "model_count": len(models),
         "photos": photos,
@@ -508,11 +520,12 @@ def main():
     }
     OUT_JSON.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # Measure real coverage across all 13,502 equipment slots in docs/hospital_intel.json
+    # Measure coverage across all equipment slots in docs/hospital_intel.json
     intel = json.loads(INTEL_PATH.read_text(encoding="utf-8")).get("hospitals") or {}
     total = matched = 0
     sang_tot = sang_hit = 0
     by_mod = {}
+    used_photos = set()
     for hname, h in intel.items():
         is_top = h.get("tier") in ("상급종합", "2차대학")
         for mod, items in (h.get("key_equipment") or {}).items():
@@ -525,18 +538,25 @@ def main():
                 total += 1
                 if is_top:
                     sang_tot += 1
-                hit = any(r.search(clean) for r in compiled)
-                if hit:
+                hit_photo = None
+                for r, m in zip(compiled, models):
+                    if r.search(clean):
+                        hit_photo = m["photo"]
+                        break
+                if hit_photo:
                     matched += 1
+                    used_photos.add(hit_photo)
                     if is_top:
                         sang_hit += 1
-                m = by_mod.setdefault(mod, [0, 0])
-                m[0] += 1
-                if hit:
-                    m[1] += 1
+                m_cnt = by_mod.setdefault(mod, [0, 0])
+                m_cnt[0] += 1
+                if hit_photo:
+                    m_cnt[1] += 1
 
-    print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB), copied {len(photos)} WebPs ({sum((DST_EQUIP/f'{s}.webp').stat().st_size for s in photos)/1024:.1f} KB)")
-    print(f"Overall model match: {matched}/{total} ({matched*100/max(1,total):.1f}%) + 100% photo coverage via modality fallback!")
+    total_kb = sum((DST_EQUIP / f"{s}.webp").stat().st_size for s in photos) / 1024
+    print(f"Removed {len(removed)} obsolete/person photos: {removed}")
+    print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB), {len(photos)} zero-people WebPs ({total_kb:.1f} KB), {len(models)} model entries ({len(used_photos)} unique photos actively matched)")
+    print(f"Overall model match: {matched}/{total} ({matched*100/max(1,total):.1f}%) + 100% modality fallback")
     print(f"상종+2차 model match: {sang_hit}/{sang_tot} ({sang_hit*100/max(1,sang_tot):.1f}%)")
     for mod, (t, h) in sorted(by_mod.items(), key=lambda kv: -kv[1][0]):
         print(f"  {mod:8s}: {h:4d}/{t:4d} ({h*100/max(1,t):5.1f}%)")

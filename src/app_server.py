@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import base64
 import fcntl
+import gzip
 import json
 import os
 import plistlib
@@ -41,7 +42,27 @@ DEFAULT_PORT = 8765
 SCAN_LOCK = threading.Lock()
 GIT_LOCK = threading.Lock()
 DATA_LOCK = threading.Lock()
+CACHE_LOCK = threading.Lock()
+_FILE_CACHE: Dict[str, tuple[int, bytes, bytes]] = {}
+_INTEL_CACHE: Dict[str, Any] = {"key": None, "raw": b"", "gz": b""}
 SCAN_STATE: Dict[str, Any] = {"running": False, "mode": "", "last_error": "", "last_result": None}
+
+
+def _read_cached_file(fpath: Path, compressible: bool = True) -> tuple[bytes, bytes]:
+    """Return (raw_bytes, gzip_bytes) cached by file mtime_ns."""
+    key = str(fpath)
+    mtime_ns = fpath.stat().st_mtime_ns
+    with CACHE_LOCK:
+        hit = _FILE_CACHE.get(key)
+        if hit and hit[0] == mtime_ns:
+            return hit[1], hit[2]
+    raw = fpath.read_bytes()
+    gz = gzip.compress(raw, compresslevel=5) if (compressible and len(raw) >= 1024) else b""
+    with CACHE_LOCK:
+        if len(_FILE_CACHE) > 128:
+            _FILE_CACHE.clear()
+        _FILE_CACHE[key] = (mtime_ns, raw, gz)
+    return raw, gz
 
 
 def get_autostart_status() -> Dict[str, Any]:
@@ -324,14 +345,33 @@ class AppHandler(BaseHTTPRequestHandler):
         # Quiet console logging
         pass
 
-    def _send_json(self, code: int, payload: Any) -> None:
-        raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    def _accepts_gzip(self) -> bool:
+        return "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
+
+    def _send_bytes(
+        self,
+        code: int,
+        raw: bytes,
+        content_type: str,
+        cache_control: str = "no-store",
+        gz: bytes = b"",
+    ) -> None:
+        use_gz = bool(gz) and self._accepts_gzip()
+        body = gz if use_gz else raw
         self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", cache_control)
+        if use_gz:
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(raw)
+        self.wfile.write(body)
+
+    def _send_json(self, code: int, payload: Any) -> None:
+        raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        gz = gzip.compress(raw, compresslevel=5) if (len(raw) >= 1024 and self._accepts_gzip()) else b""
+        self._send_bytes(code, raw, "application/json; charset=utf-8", "no-store", gz=gz)
 
     def _read_json(self, max_bytes: int = 262144) -> Dict[str, Any]:
         length = int(self.headers.get("Content-Length", "0"))
@@ -365,13 +405,8 @@ class AppHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"ok": True, "app": "rad-job-tracker"})
             return
         if path in ("/", "/index.html"):
-            html_bytes = APP_UI_PATH.read_bytes()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", str(len(html_bytes)))
-            self.end_headers()
-            self.wfile.write(html_bytes)
+            raw, gz = _read_cached_file(APP_UI_PATH, compressible=True)
+            self._send_bytes(200, raw, "text/html; charset=utf-8", "no-store", gz=gz)
             return
 
         photo = re.fullmatch(r"/photos/((?:m/)?[0-9a-f]{12}\.(webp|avif))", path)
@@ -416,11 +451,20 @@ class AppHandler(BaseHTTPRequestHandler):
                 return
 
         if path == "/jobs.json":
-            self._send_json(200, load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []}))
+            if DOCS_JOBS_PATH.is_file():
+                raw, gz = _read_cached_file(DOCS_JOBS_PATH, compressible=True)
+                self._send_bytes(200, raw, "application/json; charset=utf-8", "no-store", gz=gz)
+            else:
+                self._send_json(200, {"updated": "", "summary": {}, "jobs": [], "hospitals": []})
             return
 
         if path == "/alt_careers.json":
-            self._send_json(200, load_json(ROOT / "docs" / "alt_careers.json", {}))
+            ap = ROOT / "docs" / "alt_careers.json"
+            if ap.is_file():
+                raw, gz = _read_cached_file(ap, compressible=True)
+                self._send_bytes(200, raw, "application/json; charset=utf-8", "no-store", gz=gz)
+            else:
+                self._send_json(200, {})
             return
 
         static_docs = {
@@ -456,17 +500,30 @@ class AppHandler(BaseHTTPRequestHandler):
         if path in static_docs:
             fpath = ROOT / "docs" / path.lstrip("/")
             if fpath.is_file():
-                raw = fpath.read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", static_docs[path])
-                self.send_header("Cache-Control", "no-store")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
+                ctype = static_docs[path]
+                compressible = ctype.startswith(("application/json", "application/javascript", "application/manifest", "text/"))
+                raw, gz = _read_cached_file(fpath, compressible=compressible)
+                self._send_bytes(200, raw, ctype, "no-store", gz=gz)
                 return
 
         if path == "/api/intel":
-            self._send_json(200, load_app_intel())
+            lp = ROOT / "data" / "hospital_intel.json"
+            pp = ROOT / "docs" / "hospital_intel.json"
+            key = (lp.stat().st_mtime_ns if lp.is_file() else 0, pp.stat().st_mtime_ns if pp.is_file() else 0)
+            with CACHE_LOCK:
+                if _INTEL_CACHE["key"] == key and _INTEL_CACHE["raw"]:
+                    raw, gz = _INTEL_CACHE["raw"], _INTEL_CACHE["gz"]
+                else:
+                    raw = b""
+                    gz = b""
+            if not raw:
+                raw = json.dumps(load_app_intel(), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                gz = gzip.compress(raw, compresslevel=5) if len(raw) >= 1024 else b""
+                with CACHE_LOCK:
+                    _INTEL_CACHE["key"] = key
+                    _INTEL_CACHE["raw"] = raw
+                    _INTEL_CACHE["gz"] = gz
+            self._send_bytes(200, raw, "application/json; charset=utf-8", "no-store", gz=gz)
             return
 
         if path == "/api/state":

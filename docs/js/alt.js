@@ -1016,7 +1016,7 @@ function renderAltTab(){
 
 
 function initAlt(){
-$("tAlt").addEventListener("click", () => { setTab("alt"); renderAltTab(); if (!ALT_LOADED) loadAltCareers(); });
+$("tAlt").addEventListener("click", () => { setTab("alt"); if (typeof loadLogos === "function" && !LOGOS) loadLogos(); renderAltTab(); if (!ALT_LOADED) loadAltCareers(); });
 document.querySelectorAll("#altModeSeg button").forEach(b => b.addEventListener("click", () => {
   ALT_MODE = b.dataset.amode;
   document.querySelectorAll("#altModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.amode === ALT_MODE)));

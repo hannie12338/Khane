@@ -772,20 +772,20 @@ function isNewSinceVisit(j){
   if (!PREV_VISIT_AT || !j?.first_seen) return false;
   return String(j.first_seen) > PREV_VISIT_AT;
 }
-function jobEligibilityScore(j){
+function jobEligibilityScore(j, profArg){
   let pen = 0;
   if (ELIG[j.id]?.block) pen += 100;
   if (needsCondition(j)) pen += 40;
   if (gradNo(j)) pen += 30;
-  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : null;
+  const prof = profArg !== undefined ? profArg : ((typeof loadSimProfile === "function") ? loadSimProfile() : null);
   if (prof && !prof.license_date && /면허\s*소지자/.test(`${j.field||""} ${ELIG[j.id]?.info||""}`) && !gradOk(j)) pen += 20;
   return pen;
 }
-function jobDateCertChips(j){
-  if (typeof loadSimProfile !== "function") return "";
-  const prof = loadSimProfile();
+function jobDateCertChips(j, profArg, toeicInfoArg){
+  const prof = profArg !== undefined ? profArg : ((typeof loadSimProfile === "function") ? loadSimProfile() : null);
+  if (!prof) return "";
   let out = "";
-  const ti = (typeof toeicExpiryInfo === "function") ? toeicExpiryInfo(prof.toeic_date) : null;
+  const ti = toeicInfoArg !== undefined ? toeicInfoArg : ((typeof toeicExpiryInfo === "function") ? toeicExpiryInfo(prof.toeic_date) : null);
   const intel = findHospitalIntel(j.org)?.data;
   const needsToeic = !!(intel?.apply_meta?.toeic && /\d{3}/.test(intel.apply_meta.toeic));
   if (ti && needsToeic){
@@ -853,10 +853,6 @@ function renderJobs(){
   $("albaCnt").textContent = list.filter(j => j.left >= 0 && isAlba(j)).length;
   $("onlyWkWrap").hidden = !alba;
   const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬" && !isAlba(j));
-  if ($("gradOkCnt")){
-    const gCnt = openHospList.filter(gradOk).length;
-    $("gradOkCnt").textContent = gCnt > 0 ? String(gCnt) : "";
-  }
   const newSinceCnt = PREV_VISIT_AT ? openHospList.filter(isNewSinceVisit).length : 0;
   if ($("onlyNewWrap")) $("onlyNewWrap").hidden = newSinceCnt === 0;
   if ($("newSinceCnt")) $("newSinceCnt").textContent = newSinceCnt;
@@ -899,7 +895,6 @@ function renderJobs(){
     if ($("fBlind").value && !blindMatch(findHospitalIntel(j.org)?.data, $("fBlind").value)) return false;
     if ($("fMod")?.value && !modMatch(findHospitalIntel(j.org)?.data, $("fMod").value)) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
-    if ($("onlyGrad").checked && !gradOk(j)) return false;
     if ($("onlyNew")?.checked && !isNewSinceVisit(j)) return false;
     if ($("onlyFav")?.checked && !favSet.has(normOrgKey(j.org))) return false;
     if (q){
@@ -929,6 +924,18 @@ function renderJobs(){
   });
   list = [...dedupMap.values()];
 
+  const gradMatchList = list.filter(gradOk);
+  if ($("gradOkCnt")) $("gradOkCnt").textContent = String(gradMatchList.length);
+  if ($("onlyGrad").checked) list = gradMatchList;
+
+  const simProf = (typeof loadSimProfile === "function") ? loadSimProfile() : null;
+  const simToeicInfo = (simProf && typeof toeicExpiryInfo === "function") ? toeicExpiryInfo(simProf.toeic_date) : null;
+  const liveMap = apLiveMap();
+  const liveByOrgDue = new Map();
+  Object.values(liveMap).forEach(r => {
+    if (r && !r.del && r.org && r.due) liveByOrgDue.set(normOrgKey(r.org) + "|" + r.due, r);
+  });
+
   list.sort((a,b) => {
     const ac = a.left < 0 ? 1 : 0, bc = b.left < 0 ? 1 : 0;
     if (ac !== bc) return ac - bc;
@@ -945,7 +952,7 @@ function renderJobs(){
     const bf = favSet.has(normOrgKey(b.org)) ? 0 : 1;
     if (af !== bf) return af - bf;
     if (sort === "eligible"){
-      const ea = jobEligibilityScore(a), eb = jobEligibilityScore(b);
+      const ea = jobEligibilityScore(a, simProf), eb = jobEligibilityScore(b, simProf);
       if (ea !== eb) return ea - eb;
       if (deadlineBucket(a) !== deadlineBucket(b)) return deadlineBucket(a) - deadlineBucket(b);
       return a.left - b.left;
@@ -1029,8 +1036,8 @@ function renderJobs(){
         if (!metaParts.join(" ").toLowerCase().includes(String(k).toLowerCase())) metaParts.push(k);
       });
       // 지원 현황에 기록이 있으면 그 진행 상황(서류 결과 대기·서류 합격 등)을 그대로 보여준다
-      const liveMap = apLiveMap();
-      const apRec = liveMap["j:" + j.id] || Object.values(liveMap).find(r => r && !r.del && normOrgKey(r.org) === normOrgKey(j.org) && apDue(j) && r.due === apDue(j));
+      const dueKey = apDue(j);
+      const apRec = liveMap["j:" + j.id] || (dueKey ? liveByOrgDue.get(normOrgKey(j.org) + "|" + dueKey) : null);
       const apTxt = apRec && !apRec.del && !apBlank(apRec) ? apProgress(apRec) : "";
       const stTxt = apTxt || (stageOf(bm) === "지원예정" ? "지원 예정" : stageOf(bm) === "지원완료" ? "서류 결과 대기" : "");
       const stCls = apTxt ? (/탈락|미응시/.test(apTxt) ? "s-drop" : /합격/.test(apTxt) ? "s-pass" : "s-applied") : stageClass(stageOf(bm));
@@ -1072,7 +1079,7 @@ function renderJobs(){
         </td>
         <td class="col-title">
           <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}${isNewSinceVisit(j) && !newBadge ? '<span class="badge-new">새</span>' : ""}</div>
-          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j)}${jobDateCertChips(j)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
+          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j, simProf)}${jobDateCertChips(j, simProf, simToeicInfo)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}

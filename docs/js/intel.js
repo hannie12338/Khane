@@ -90,11 +90,11 @@ function lookupLogo(key){
   return LOGOS_NORM[String(key).replace(/\s+/g, "")] || null;
 }
 async function loadLogos(){
-  if (logosLoading) return;
+  if (LOGOS || logosLoading) return;
   logosLoading = true;
   try {
     const r = await fetch("./logos.json", { cache: "no-cache" });
-    if (r.ok){ LOGOS = (await r.json()).logos || {}; LOGOS_NORM = null; prefetchLogos(); if (!$("intelModal").hidden && SHEET_HOSP) setSheetLogo(SHEET_HOSP); if (!$("pAlt").hidden) renderAltTab(); }
+    if (r.ok){ LOGOS = (await r.json()).logos || {}; LOGOS_NORM = null; if (!$("intelModal").hidden && SHEET_HOSP) setSheetLogo(SHEET_HOSP); if (!$("pAlt").hidden) renderAltTab(); }
   } catch(e){}
   logosLoading = false;
 }
@@ -253,19 +253,19 @@ function loadEquipCatalog(){
 }
 
 const EQ_MOD_FALLBACK = {
-  XR: ["일반촬영장치 (DR/CR)", "흉부·복부·골격계 기본 X선 진단을 수행하는 영상의학과 핵심 장비입니다.", "신규 입사 시 가장 먼저 투입되는 파트 — 포지셔닝·ALARA 선량 저감 중요"],
-  CT: ["전산화단층촬영장치 (CT)", "X선관 회전으로 인체 단면 및 3D 혈관·장기 영상을 신속하게 획득하는 진단 장비입니다.", "조영제 부작용 대처·관전압/관전류 조절·선량 저감(반복재구성) 숙지"],
-  MRI: ["자기공명영상장치 (MRI)", "방사선 피폭 없이 강한 자기장과 고주파로 뇌·척추·관절·연부조직을 고대조도로 촬영합니다.", "자장 안전(금속·심박동기 확인)·폐쇄공포증 응대·T1/T2 원리 숙지"],
-  Angio: ["혈관조영촬영장치 (Angio)", "실시간 X선 투시와 조영제로 심·뇌·복부 혈관을 시각화하고 중재시술(스텐트·색전술)을 지원합니다.", "응급 콜당직·납복 피폭 방호·다직종(의사·간호사) 협업이 핵심"],
-  Fluoro: ["X선 투시촬영장치 (Fluoroscopy)", "조영제를 이용해 위장관·비뇨기·담도 등의 움직임을 실시간 동영상으로 관찰·촬영합니다.", "실시간 투시 시간 최소화(펄스 투시)·조영제 관리 중요"],
-  CArm: ["이동형 C-arm 투시장치", "수술실·시술실로 이동해 정형·척추·혈관 시술 중 실시간 X선 영상을 제공합니다.", "수술실 멸균 구역 준수·산란선 방호(거리·차폐) 중요"],
-  Mammo: ["유방촬영장치 (Mammography)", "저에너지 X선으로 유방 조직의 미세석회화와 종괴를 조기 발견하는 전용 장비입니다.", "CC/MLO 포지셔닝 정확도와 압박 통증에 대한 환자 공감 응대 중요"],
-  US: ["초음파 진단장치 (Ultrasound)", "방사선 없이 초음파 반사파로 복부·심장·혈관·갑상선·근골격 등을 실시간 검사합니다.", "해부학·실시간 스캔 숙련도 및 검진·전문초음파 확장성"],
-  BMD: ["골밀도 측정기 (BMD / DEXA)", "이중에너지 X선으로 요추·대퇴골의 골밀도를 정량 측정해 골다공증을 진단합니다.", "재현성 높은 자세 정렬(대퇴골 내회전 등)이 중요"],
-  RT: ["방사선치료장치 (RT / LINAC)", "고에너지 방사선을 종양에 정밀 조사해 암세포를 사멸시키는 방사선종양학과 핵심 장비입니다.", "환자 확인·셋업 오차(mm 단위) 검증·환자 심리 케어 중요"],
-  NM: ["핵의학 영상장치 (PET/CT · SPECT)", "방사성의약품 투여 후 체내 대사·기능 분포를 영상화해 암·심장·뼈 질환을 진단합니다.", "동위원소 취급(RI)·내/외부 피폭 방호·장비 정도관리(QC) 중요"],
-  Dental: ["치과용 X선 · CBCT 촬영장치", "파노라마·세팔로·3D 치과용 CBCT로 치아·악골·턱관절을 정밀 촬영합니다.", "금속 제거·교합 정렬·임산부/소아 차폐 안내 중요"],
-  ESWL: ["체외충격파 쇄석기 (ESWL)", "체외에서 발생시킨 충격파로 요로·신장 결석을 비수술적으로 분쇄합니다.", "결석 초점 정렬·실시간 투시 모니터링"],
+  XR: ["일반촬영장치 (DR/CR)", "흉부·복부·골격계 기본 X선 진단을 수행하는 영상의학과 기본 촬영 장비입니다."],
+  CT: ["전산화단층촬영장치 (CT)", "X선관 회전으로 인체 단면 및 3D 혈관·장기 영상을 신속하게 획득하는 진단 장비입니다."],
+  MRI: ["자기공명영상장치 (MRI)", "방사선 피폭 없이 강한 자기장과 고주파로 뇌·척추·관절·연부조직을 고대조도로 촬영합니다."],
+  Angio: ["혈관조영촬영장치 (Angio)", "실시간 X선 투시와 조영제로 심·뇌·복부 혈관을 시각화하고 중재시술(스텐트·색전술)을 지원합니다."],
+  Fluoro: ["X선 투시촬영장치 (Fluoroscopy)", "조영제를 이용해 위장관·비뇨기·담도 등의 움직임을 실시간 동영상으로 관찰·촬영합니다."],
+  CArm: ["이동형 C-arm 투시장치", "수술실·시술실로 이동해 정형·척추·혈관 시술 중 실시간 X선 영상을 제공합니다."],
+  Mammo: ["유방촬영장치 (Mammography)", "저에너지 X선으로 유방 조직의 미세석회화와 조기 종괴를 검출하는 유방 전용 장비입니다."],
+  US: ["초음파 진단장치 (Ultrasound)", "방사선 없이 초음파 반사파로 복부·심장·혈관·갑상선·근골격 등을 실시간 단면 검사합니다."],
+  BMD: ["골밀도 측정기 (BMD / DEXA)", "이중에너지 X선(DEXA)으로 요추·대퇴골의 골밀도를 정량 측정해 골다공증을 진단합니다."],
+  RT: ["방사선치료장치 (RT / LINAC)", "고에너지 방사선을 종양에 정밀 조사해 암세포를 치료하는 방사선종양학과 핵심 장비입니다."],
+  NM: ["핵의학 영상장치 (PET/CT · SPECT)", "방사성의약품 투여 후 체내 대사·기능 분포를 영상화해 암·심장·뼈 질환을 진단합니다."],
+  Dental: ["치과용 X선 · CBCT 촬영장치", "파노라마·세팔로·3D 치과용 CBCT로 치아·악골·턱관절을 정밀 촬영합니다."],
+  ESWL: ["체외충격파 쇄석기 (ESWL)", "체외에서 발생시킨 충격파로 요로·신장 결석을 비수술적으로 분쇄합니다."],
 };
 function describeEquipment(modKey, rawLabel){
   const clean = String(rawLabel || "").replace(/\s*\([^)]*대[^)]*\)\s*$/, "").trim();
@@ -273,7 +273,7 @@ function describeEquipment(modKey, rawLabel){
   if (EQUIP_COMPILED){
     for (const m of EQUIP_COMPILED){
       if (m.rx.test(clean)){
-        return { name: clean, badge: m.badge, specs: m.specs || [], desc: m.desc, tip: m.tip, kw: m.kw || [], photo: photos[m.photo] || null };
+        return { name: clean, badge: m.badge, specs: m.specs || [], desc: m.desc, photo: photos[m.photo] || null };
       }
     }
   }
@@ -301,31 +301,100 @@ function describeEquipment(modKey, rawLabel){
   const catFb = EQUIP_CAT?.fallbacks?.[modKey];
   if (catFb){
     const badge = [mfg, catFb.badge, ...specHints].filter(Boolean).join(" · ");
-    return { name: clean, badge, specs: catFb.specs || [], desc: catFb.desc, tip: catFb.tip, kw: catFb.kw || [], photo: photos[catFb.photo] || null };
+    return { name: clean, badge, specs: catFb.specs || [], desc: catFb.desc, photo: photos[catFb.photo] || null };
   }
-  const fb = EQ_MOD_FALLBACK[modKey] || ["의료영상장비", "해당 진료과·검사실에서 운용 중인 방사선·영상 진단 장비입니다.", "장비 특성과 환자 안전·정도관리 기본기를 확인하세요."];
+  const fb = EQ_MOD_FALLBACK[modKey] || ["의료영상장비", "해당 진료과·검사실에서 운용 중인 방사선·영상 진단 장비입니다."];
   const badge = [mfg, fb[0], ...specHints].filter(Boolean).join(" · ");
-  return { name: clean, badge, specs: [], desc: fb[1], tip: fb[2], kw: [], photo: null };
+  return { name: clean, badge, specs: [], desc: fb[1], photo: null };
 }
 
 function renderEquipExplainHtml(info){
   const p = info.photo;
+  const photoCls = p?.style === "studio" ? "eq-exp-photo eq-exp-studio" : "eq-exp-photo";
   const mediaHtml = p ? `<div class="eq-exp-media">
-    <img class="eq-exp-photo" src="${esc((LOCAL_MODE ? "/" : "./") + p.file)}" alt="${esc(info.name)} 장비 참고 사진" loading="lazy" onerror="this.closest('.eq-exp-media').remove()">
-    ${p.page ? `<a class="eq-exp-credit" href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">참고 사진 · ${esc(p.credit || "Wikimedia Commons")}</a>` : `<span class="eq-exp-credit">참고 사진 · ${esc(p.credit || "")}</span>`}
+    <img class="${photoCls}" src="${esc((LOCAL_MODE ? "/" : "./") + p.file)}" alt="${esc(info.name)} 장비 사진" loading="lazy" onerror="this.closest('.eq-exp-media').remove()">
+    ${p.page ? `<a class="eq-exp-credit" href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">${esc(p.credit || "공식 제품 사진")}</a>` : `<span class="eq-exp-credit">${esc(p.credit || "")}</span>`}
   </div>` : "";
   const specsHtml = (info.specs || []).length
     ? `<div class="eq-specs">${info.specs.map(([k, v]) => `<span class="eq-spec-chip"><span>${esc(k)}</span> ${esc(v)}</span>`).join("")}</div>` : "";
-  const kwHtml = (info.kw || []).length
-    ? `<div class="eq-kws">${info.kw.map(k => `<span class="eq-kw">#${esc(k)}</span>`).join("")}</div>` : "";
-  const bodyHtml = `<div>
+  const bodyHtml = `<div class="eq-exp-body">
     <div class="eq-explain-head"><b>${esc(info.name)}</b><span class="icat-tag">${esc(info.badge)}</span></div>
     ${specsHtml}
-    <div>${esc(info.desc)}</div>
-    <div class="eq-explain-tip">면접·실무 포인트 · ${esc(info.tip)}</div>
-    ${kwHtml}
+    <p class="eq-exp-desc">${esc(info.desc)}</p>
   </div>`;
   return mediaHtml ? `<div class="eq-exp-grid">${mediaHtml}${bodyHtml}</div>` : bodyHtml;
+}
+
+// 면접 질문 원문은 건드리지 않고 형태(전형 정보 / 번호 질문 리스트 / 분위기 메모)만 깔끔히 정리
+function parseInterviewStructure(rawText){
+  const lines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n").map(s => s.trim()).filter(Boolean);
+  const ctx = [], qBlocks = [], notes = [];
+  let seenQ = false;
+  let qCount = 0;
+  const isSubHead = s => /^(?:\[?\s*(?:공통\s*질문|개별\s*질문|개인\s*질문|직무\s*질문|전공\s*질문|인성\s*질문|실무\s*면접|최종\s*면접|1차\s*면접|2차\s*면접|면접\s*질문|꼬리\s*질문)\s*\]?\s*:?)$/.test(s);
+  const isQLine = s => /^(?:\d{1,2}\s*[.)]\s*|[Qq]\d*\s*[.:)]\s*|[-•·▪○●]\s+)/.test(s);
+  const isNoteLine = s => /^(?:※|Tmi\)|tmi\)|참고\)|분위기|면접관|면접\s*(?:대상자|응시자|인원|시간|방식)|기억나는|굉장히|전체적|마무리\s*멘트|주차증|합격\s*후기|꿀팁)/i.test(s);
+  for (const raw of lines){
+    // 내용 없는 빈 번호줄(예: "3.")은 형태만 정리하며 건너뜀
+    if (/^\d{1,2}\s*[.)]\s*$/.test(raw)) continue;
+    if (isSubHead(raw)){
+      seenQ = true;
+      qBlocks.push({ type: "sub", text: raw.replace(/^\[|\]$|:$/g, "").trim() });
+      continue;
+    }
+    if (isQLine(raw)){
+      const cleaned = raw.replace(/^(?:\d{1,2}\s*[.)]\s*|[Qq]\d*\s*[.:)]\s*|[-•·▪○●]\s+)/, "").trim();
+      if (!cleaned) continue;
+      seenQ = true;
+      qCount++;
+      qBlocks.push({ type: "q", num: qCount, text: cleaned });
+      continue;
+    }
+    if (!seenQ){
+      ctx.push(raw.replace(/^※\s*/, ""));
+    } else if (isNoteLine(raw) || raw.length > 42 && !/[?？]$/.test(raw)){
+      notes.push(raw.replace(/^※\s*/, ""));
+    } else if (/[?？]$/.test(raw) || /질문|이유|경험|장단점|포부|자기소개/.test(raw)){
+      qCount++;
+      qBlocks.push({ type: "q", num: qCount, text: raw });
+    } else {
+      notes.push(raw.replace(/^※\s*/, ""));
+    }
+  }
+  return { ctx, qBlocks, notes, qCount };
+}
+
+function renderFormattedInterviewItem(it, metaRight){
+  const { ctx, qBlocks, notes, qCount } = parseInterviewStructure(it.text);
+  const firstQ = qBlocks.find(x => x.type === "q")?.text || "";
+  const titleSrc = ctx[0] || firstQ || String(it.text || "").split("\n")[0] || "면접 후기";
+  const summaryTitle = titleSrc.length > 62 ? titleSrc.slice(0, 62) + "…" : titleSrc;
+  const shortDate = (it.date && it.date !== "엑셀 정리본" && it.date !== "면접모음") ? it.date : "";
+
+  const ctxHtml = ctx.length
+    ? `<ul class="iv-ctx-list">${ctx.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
+  const qHtml = qBlocks.length
+    ? `<ol class="iv-q-list">${qBlocks.map(b => b.type === "sub"
+        ? `<li class="iv-q-sub">${esc(b.text)}</li>`
+        : `<li class="iv-q-row"><span class="iv-q-num">Q${b.num}</span><span>${esc(b.text)}</span></li>`
+      ).join("")}</ol>` : "";
+  const noteHtml = notes.length
+    ? `<div class="iv-note-box"><div class="iv-note-lbl">진행 · 분위기 메모</div>${notes.map(n => `<div>${esc(n)}</div>`).join("")}</div>` : "";
+  const fallbackHtml = (!ctxHtml && !qHtml && !noteHtml)
+    ? `<div class="iv-text">${esc(it.text || "")}</div>` : "";
+
+  return `<details class="sheet-item iv-item">
+    <summary>
+      ${it.tag ? `<span class="sheet-tag">${esc(it.tag)}</span>` : ""}
+      <span class="iv-sum-txt">${esc(summaryTitle)}</span>
+      ${qCount ? `<span class="iv-sum-cnt">질문 ${qCount}</span>` : ""}
+      ${shortDate ? `<span class="iv-sum-date">${esc(shortDate)}</span>` : ""}
+    </summary>
+    <div class="iv-body">
+      ${ctxHtml}${qHtml}${noteHtml}${fallbackHtml}
+      <div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag || "면접질문")}</span><span>${esc(metaRight)}</span></div>
+    </div>
+  </details>`;
 }
 
 function renderIntelSheet(){
@@ -443,8 +512,7 @@ function renderIntelSheet(){
       const txt = String(it.text || "");
       const metaRight = [it.date, it.src && !String(it.date || "").includes("엑셀") ? (it.src.includes("엑셀") ? "채팅방 엑셀" : "채팅방") : ""].filter(Boolean).join(" · ");
       if (k === "interview" && (txt.includes("\n") || it.src || it.date === "엑셀 정리본" || it.date === "면접모음")){
-        const firstLine = (txt.split(/\n/).map(s => s.trim()).find(s => /^\d+\s*[.)]/.test(s)) || txt.split(/\n/).map(s => s.trim()).find(Boolean) || "").slice(0, 65);
-        html += `<details class="sheet-item iv-item"><summary>${it.tag ? `<span class="sheet-tag">${esc(it.tag)}</span> ` : ""}${esc(firstLine)}</summary><div class="iv-text">${esc(txt)}</div><div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"면접질문")}</span><span>${esc(metaRight)}</span></div></details>`;
+        html += renderFormattedInterviewItem(it, metaRight);
       } else {
         html += `<div class="sheet-item">${esc(txt)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(metaRight)}</span></div></div>`;
       }
@@ -991,18 +1059,6 @@ function openFutureSheet(name){
 }
 
 
-// 로고는 다 합쳐 5MB쯤이라, 공개 사이트에서는 한 번 받아 폰에 저장해 둔다 (데이터 절약 모드·2G 제외)
-async function prefetchLogos(){
-  const net = navigator.connection;
-  if (LOCAL_MODE || !window.caches || !navigator.serviceWorker?.controller || net?.saveData || /2g/.test(net?.effectiveType || "")) return;
-  try {
-    const cache = await caches.open("rad-photos-v1");
-    const urls = [...new Set(Object.values(LOGOS || {}).map(v => v.url))];
-    for (let i = 0; i < urls.length; i += 6){
-      await Promise.all(urls.slice(i, i + 6).map(async u => { if (!(await cache.match(u))) await cache.add(u); }).map(p => p.catch(() => null)));
-    }
-  } catch(e){}
-}
 // 병원 버튼에 손이 닿는 순간 사진과 로고를 먼저 받아, 창이 열릴 때 바로 보이게 한다
 function warmHospital(e){
   const b = e.target.closest?.("[data-intel-hosp],[data-prep-intel],[data-sim-intel]");
@@ -1141,9 +1197,8 @@ function setSheetLogos(keys, fallbackKey){
 function initIntel(){
 document.addEventListener("pointerdown", warmHospital, { passive: true });
 document.addEventListener("pointerover", warmHospital, { passive: true });
-setTimeout(() => { if (!LOGOS) loadLogos(); }, 1500);
 
-$("tIntel").addEventListener("click", () => { setTab("intel"); renderIntelTab(); });
+$("tIntel").addEventListener("click", () => { setTab("intel"); if (!LOGOS) loadLogos(); renderIntelTab(); });
 $("btnCloseSheet").addEventListener("click", closeSheetModal);
 $("intelModal").addEventListener("click", e => { if (e.target === $("intelModal")) closeSheetModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("intelModal").hidden) closeSheetModal(); });
