@@ -1092,6 +1092,7 @@
     {
       "id": "uemc",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://www.uemc.ac.kr/info/info_pg06_04.jsp",
       "site_url": "https://www.uemc.ac.kr/info/info_pg06_04.jsp",
       "default_hospital": "의정부을지대학교병원",

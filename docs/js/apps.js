@@ -391,7 +391,7 @@ function renderApBoard(all){
 function apRenderEventsForm(){
   const box = $("apEventsList"); if (!box) return;
   if (!AP_FORM_EVENTS.length){
-    box.innerHTML = `<div style="font-size:12px;color:var(--faint)">등록된 일정이 없어요. '+ 일정 추가'로 면접·필기·발표일을 여러 개 기록할 수 있어요.</div>`;
+    box.innerHTML = `<div style="font-size:12px;color:var(--faint)">등록된 일정이 없습니다.</div>`;
     return;
   }
   box.innerHTML = AP_FORM_EVENTS.map((ev, i) => `<div class="ap-ev-row" data-ev-idx="${i}">
@@ -484,6 +484,12 @@ function apSetFormMode(applied){
   if ($("apModeApplied")) $("apModeApplied").setAttribute("aria-pressed", String(!!applied));
 }
 function apOpen(id){
+  // 이미 열려 있는 같은 기록(또는 신규 폼)을 한 번 더 누르면 바로 닫는다
+  if (!$("apForm").hidden && AP_EDIT === (id || null)){
+    $("apForm").hidden = true;
+    AP_EDIT = null;
+    return;
+  }
   AP_EDIT = id || null;
   const r = id ? loadApps()[id] : { term: AP_TERM || apTermOf(), applied: "", s: [] };
   AP_FIELDS.forEach((f, i) => {

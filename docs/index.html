@@ -202,7 +202,7 @@
   .ap-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
   .ap-board{background:var(--elevated);border:1px solid var(--line-strong);border-radius:var(--r-lg);padding:12px 15px;margin-bottom:12px}
   .ap-board h4{margin:0 0 6px;font-size:13px;font-weight:750;color:var(--ink)}
-  .ap-board .ab-row{display:grid;grid-template-columns:76px 52px minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px;cursor:pointer}
+  .ap-board .ab-row{display:grid;grid-template-columns:76px 52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px;cursor:pointer}
   .ap-board .ab-row:first-of-type{border-top:none}
   .ap-board .ab-date{color:var(--muted);font-variant-numeric:tabular-nums}
   .ap-board .ab-d{font-weight:750;font-size:12px;text-align:center;border-radius:999px;padding:2px 0;background:var(--accent-soft);color:var(--accent)}
@@ -712,13 +712,13 @@
   .iv-item summary::-webkit-details-marker{display:none}
   .iv-item[open] summary{margin-bottom:6px}
   .iv-text{white-space:pre-wrap;line-height:1.55}
-  .ap-mode{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+  .ap-mode{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line)}
   .ap-mode .btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .ap-ev-wrap{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface-2)}
-  .ap-ev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--ink-2)}
+  .ap-ev-wrap{grid-column:1/-1;border-top:1px solid var(--line);padding:11px 0 2px}
+  .ap-ev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12.5px;font-weight:700;color:var(--ink)}
   .ap-ev-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
   .ap-ev-row .input{font-size:12px;padding:4px 7px;min-height:30px}
-  .ap-extra{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--surface-2)}
+  .ap-extra{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 0 2px}
   .ap-extra summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}
   .ap-extra summary::-webkit-details-marker{display:none}
   .ap-doc-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -726,7 +726,7 @@
   .ap-doc-chip.need{border-color:var(--amber-line);color:var(--amber);background:var(--amber-soft)}
   .ap-doc-chip.ready{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
   .ap-doc-chip.done{border-color:var(--ok-line);color:var(--ok);background:var(--ok-soft)}
-  .ap-essay-card{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);margin-top:8px}
+  .ap-essay-card{border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--surface);margin-top:8px}
   .ap-essay-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--faint);margin-top:4px}
   .ap-essay-meta .over{color:var(--danger);font-weight:700}
   .ap-cv-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
@@ -737,6 +737,16 @@
   .ap-qlinks{display:inline-flex;gap:6px;margin-left:auto;align-items:center}
   .ap-qlink{font-size:11px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--surface)}
   .ap-qlink:hover{border-color:var(--accent-line)}
+  .eq-chip{cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s,color .12s}
+  .eq-chip:hover{border-color:var(--accent-line);color:var(--ink)}
+  .eq-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}
+  .eq-explain{margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--ink-2)}
+  .eq-explain-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .eq-explain-head b{font-size:12.5px;color:var(--ink)}
+  .eq-explain-tip{margin-top:4px;font-size:11.5px;color:var(--accent)}
+  .iv-src-note{font-size:11.5px;color:var(--faint);padding:6px 10px;border-radius:8px;background:var(--surface-2);margin-bottom:8px;line-height:1.45}
+  .sim-subsec{font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:.02em;margin:10px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+  .sim-subsec:first-child{margin-top:0;padding-top:0;border-top:none}
   .hist-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:74px;padding:6px 4px 2px}
   .hist-col{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
   .hist-stk{width:100%;max-width:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;border-radius:3px;overflow:hidden;min-height:2px;background:var(--line)}
@@ -1726,18 +1736,18 @@
       <label>필기 유형<select class="input" id="apExam"><option value="">선택</option><option>인적성</option><option>NCS</option><option>전공필기</option><option>논술</option><option>AI역량검사</option><option>인성</option><option>직무적성</option><option>없음</option></select></label>
       <label><span id="apS0Lbl">서류</span><select class="input" id="apS0"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label><label><span id="apS1Lbl">필기</span><select class="input" id="apS1"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label><span id="apS2Lbl">1차 면접</span><select class="input" id="apS2"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option><option>없음</option></select></label><label><span id="apS3Lbl">최종 면접</span><select class="input" id="apS3"><option value="">-</option><option>합격</option><option>불합격</option><option>대기</option><option>미응시</option></select></label>
       <label>지원일<input class="input" id="apApplied" type="date" ></label><label>마감일<input class="input" id="apDue" type="date" ></label>
-      <label>다음 일정<select class="input" id="apNextWhat"><option value="">선택</option><option>서류 발표</option><option>필기</option><option>필기 발표</option><option>1차 면접</option><option>최종 면접</option><option>최종 발표</option><option>서류 제출</option><option>기타</option></select></label><label>그 날짜<input class="input" id="apNext" type="date" ></label>
+      <label hidden>다음 일정<select class="input" id="apNextWhat"><option value="">선택</option><option>서류 발표</option><option>필기</option><option>필기 발표</option><option>1차 면접</option><option>최종 면접</option><option>최종 발표</option><option>서류 제출</option><option>기타</option></select></label><label hidden>그 날짜<input class="input" id="apNext" type="date" ></label>
       <div class="ap-ev-wrap" id="apEventsWrap">
-        <div class="ap-ev-head"><span>전형 일정 목록 (D-1 저녁 · 당일 아침 텔레그램 알림 + 캘린더)</span><button type="button" class="btn sm" id="apEventAdd">+ 일정 추가</button></div>
+        <div class="ap-ev-head"><span>전형 일정</span><button type="button" class="btn sm" id="apEventAdd">+ 일정 추가</button></div>
         <div id="apEventsList"></div>
       </div>
       <details class="ap-extra" id="apDocsSec">
-        <summary><span>제출서류 체크 (클릭: 필요 → 준비됨 → 제출)</span><span id="apDocsCnt" style="font-size:11.5px;color:var(--faint);font-weight:500"></span></summary>
+        <summary><span>제출서류</span><span id="apDocsCnt" style="font-size:11.5px;color:var(--faint);font-weight:500"></span></summary>
         <div class="ap-doc-list" id="apDocsList"></div>
-        <div style="display:flex;gap:6px;margin-top:8px"><input type="text" class="input" id="apDocNew" placeholder="서류 항목 추가 (예: 경력증명서)" style="flex:1;font-size:12px"><button type="button" class="btn sm" id="apDocAddBtn">추가</button></div>
+        <div style="display:flex;gap:6px;margin-top:8px"><input type="text" class="input" id="apDocNew" placeholder="서류 추가 (예: 경력증명서)" style="flex:1;font-size:12px"><button type="button" class="btn sm" id="apDocAddBtn">추가</button></div>
       </details>
       <details class="ap-extra" id="apEssaySec">
-        <summary><span>자소서 문항 작성 (글자수 · 핵심가치 점검 · 비공개 동기화)</span><span id="apEssayCnt" style="font-size:11.5px;color:var(--faint);font-weight:500"></span></summary>
+        <summary><span>자소서</span><span id="apEssayCnt" style="font-size:11.5px;color:var(--faint);font-weight:500"></span></summary>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center">
           <button type="button" class="btn sm primary" id="apEssayAdd">+ 문항 추가</button>
           <select class="input" id="apEssayCopyFrom" style="font-size:12px;max-width:220px"><option value="">다른 병원 자소서 불러오기…</option></select>
@@ -2218,8 +2228,11 @@
   <section id="pSim" hidden>
     <div class="sim-panel">
       <div class="sim-head">
-        <h2>서류 통과 추정</h2>
-        <span class="sim-meta" id="simMeta">입력 변경 시 자동 계산 · 생존자편향 보정</span>
+        <h2>내 스펙</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="sim-meta" id="simMeta">병원·공공·타직종 전체에 자동 반영</span>
+          <button type="button" class="btn sm" id="btnResetSim">초기화</button>
+        </div>
       </div>
       <div class="sim-form">
         <div class="sim-field">
@@ -2237,8 +2250,12 @@
           <input type="number" id="simGpa" inputmode="decimal" min="2.0" max="4.5" step="0.01" value="3.85">
         </div>
         <div class="sim-field">
-          <label for="simToeic">토익 점수 (0~990)</label>
+          <label for="simToeic">토익 (0~990)</label>
           <input type="number" id="simToeic" inputmode="numeric" min="0" max="990" step="5" value="800" placeholder="필수 입력">
+        </div>
+        <div class="sim-field">
+          <label for="simKuksi">국시 점수</label>
+          <input type="number" id="simKuksi" inputmode="numeric" min="0" max="250" step="1" placeholder="선택 (예: 225)">
         </div>
         <div class="sim-field">
           <label for="simExpTier">경력 구분</label>
@@ -2250,7 +2267,7 @@
           </select>
         </div>
         <div class="sim-field">
-          <label for="simExpMonths">경력 개월 수</label>
+          <label for="simExpMonths">경력 개월</label>
           <input type="number" id="simExpMonths" inputmode="numeric" min="0" max="120" step="1" value="0">
         </div>
         <div class="sim-field">
@@ -2268,69 +2285,28 @@
             <option value="계약직">계약직</option>
           </select>
         </div>
-        <div class="sim-field">
-          <label for="simKuksi">국시 점수 (선택)</label>
-          <input type="number" id="simKuksi" inputmode="numeric" min="0" max="250" step="1" placeholder="미입력 (예: 225)">
-        </div>
-        <div class="sim-field">
-          <label for="simAge">만 나이 (선택)</label>
-          <input type="number" id="simAge" inputmode="numeric" min="18" max="60" step="1" placeholder="미입력 (예: 27)">
-        </div>
-        <div class="sim-field">
-          <label for="simRiLevel">방사선 안전면허 (RI·SRI)</label>
-          <select id="simRiLevel">
-            <option value="">미보유</option>
-            <option value="ri">RI 일반면허</option>
-            <option value="sri">SRI 감독자면허</option>
-          </select>
-        </div>
-        <div class="sim-field">
-          <label for="simToeicDate">토익 응시일 (선택 · 2년 유효)</label>
-          <input type="date" id="simToeicDate">
-        </div>
-        <div class="sim-field">
-          <label for="simLicenseDate">면허 발급일 (미발급 시 비움)</label>
-          <input type="date" id="simLicenseDate">
-        </div>
       </div>
       <div id="simExpiryNote" style="font-size:12px;margin:6px 0 2px;color:var(--faint)" hidden></div>
 
       <details class="sim-ext-box" id="simExtDetails">
         <summary>
-          <span>공공·타직종 상세 자격 · 어학 스펙 <span class="badge" id="simExtCnt" style="margin-left:5px">0개 입력</span></span>
+          <span>자격증 · 어학 · 날짜 <span class="badge" id="simExtCnt" style="margin-left:5px">미입력</span></span>
         </summary>
         <div class="sim-ext-inner">
+          <div class="sim-subsec">어학 · 유효기간 · 기본</div>
           <div class="sim-form">
             <div class="sim-field">
-              <label for="simHist">한국사능력검정 (한능검)</label>
-              <select id="simHist">
-                <option value="">미보유</option>
-                <option value="4">4급 (군무원 9급 대체)</option>
-                <option value="3">3급 (건보·군무원 7급)</option>
-                <option value="2">2급</option>
-                <option value="1">1급</option>
-              </select>
-            </div>
-            <div class="sim-field">
-              <label for="simCom">컴퓨터활용능력 (컴활)</label>
-              <select id="simCom">
-                <option value="">미보유</option>
-                <option value="2">2급</option>
-                <option value="1">1급 (공기업 만점)</option>
-              </select>
-            </div>
-            <div class="sim-field">
-              <label for="simSpeak">영어 스피킹 (오픽·토스)</label>
+              <label for="simSpeak">영어 스피킹</label>
               <select id="simSpeak">
                 <option value="">미보유</option>
                 <option value="IM1">IM1 ~ IM2</option>
                 <option value="IM3">IM3 (건보·CBCT)</option>
                 <option value="IH">IH (CAS·CRO·한수원)</option>
-                <option value="AL">AL (최상위)</option>
+                <option value="AL">AL</option>
               </select>
             </div>
             <div class="sim-field">
-              <label for="simGtelp">지텔프 (Level 2)</label>
+              <label for="simGtelp">지텔프 (Lv.2)</label>
               <select id="simGtelp">
                 <option value="">미보유</option>
                 <option value="32">32점+ (군무원 9급)</option>
@@ -2339,41 +2315,87 @@
               </select>
             </div>
             <div class="sim-field">
-              <label for="simGrad">대학원 학위</label>
-              <select id="simGrad">
-                <option value="">해당 없음 (학사 이하)</option>
-                <option value="master">석사 (방사선·보건·의학물리)</option>
-                <option value="phd">박사</option>
+              <label for="simToeicDate">토익 응시일</label>
+              <input type="date" id="simToeicDate">
+            </div>
+            <div class="sim-field">
+              <label for="simLicenseDate">면허 발급일</label>
+              <input type="date" id="simLicenseDate">
+            </div>
+            <div class="sim-field">
+              <label for="simAge">만 나이</label>
+              <input type="number" id="simAge" inputmode="numeric" min="18" max="60" step="1" placeholder="선택">
+            </div>
+          </div>
+
+          <div class="sim-subsec">공통 · 안전 자격</div>
+          <div class="sim-form">
+            <div class="sim-field">
+              <label for="simRiLevel">RI · SRI 면허</label>
+              <select id="simRiLevel">
+                <option value="">미보유</option>
+                <option value="ri">RI 일반면허</option>
+                <option value="sri">SRI 감독자면허</option>
               </select>
             </div>
             <div class="sim-field">
-              <label for="simNcsEdu">NCS 직업교육 이수</label>
-              <select id="simNcsEdu">
-                <option value="">미이수</option>
-                <option value="1">1 ~ 4개</option>
-                <option value="5">5개 이상 (건보 만점)</option>
+              <label for="simHist">한국사 (한능검)</label>
+              <select id="simHist">
+                <option value="">미보유</option>
+                <option value="4">4급 (군무원 9급)</option>
+                <option value="3">3급 (건보·7급)</option>
+                <option value="2">2급</option>
+                <option value="1">1급</option>
               </select>
             </div>
             <div class="sim-field">
-              <label for="simDataCert">데이터 · IT 자격</label>
+              <label for="simCom">컴퓨터활용능력</label>
+              <select id="simCom">
+                <option value="">미보유</option>
+                <option value="2">2급</option>
+                <option value="1">1급</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simDataCert">데이터 · IT</label>
               <select id="simDataCert">
                 <option value="">미보유</option>
                 <option value="sajo">사회조사분석사 2급</option>
-                <option value="adsp">ADsP (데이터분석 준전문가)</option>
+                <option value="adsp">ADsP</option>
                 <option value="sqld">SQLD</option>
-                <option value="eip">정보처리기사 · 네트워크관리사</option>
+                <option value="eip">정보처리기사 · 네관사</option>
               </select>
             </div>
+            <div class="sim-field">
+              <label for="simNcsEdu">NCS 직업교육</label>
+              <select id="simNcsEdu">
+                <option value="">미이수</option>
+                <option value="1">1 ~ 4개</option>
+                <option value="5">5개 이상</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simGrad">대학원 학위</label>
+              <select id="simGrad">
+                <option value="">학사 이하</option>
+                <option value="master">석사</option>
+                <option value="phd">박사</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sim-subsec">전문 · 분야별 자격</div>
+          <div class="sim-form">
             <div class="sim-field">
               <label for="simNdt">비파괴검사 (NDT)</label>
               <select id="simNdt">
                 <option value="">미보유</option>
-                <option value="ind">비파괴검사 산업기사</option>
-                <option value="eng">비파괴검사 기사</option>
+                <option value="ind">산업기사</option>
+                <option value="eng">기사</option>
               </select>
             </div>
             <div class="sim-field">
-              <label for="simRa">의료기기 RA전문가</label>
+              <label for="simRa">의료기기 RA</label>
               <select id="simRa">
                 <option value="">미보유</option>
                 <option value="2">RA전문가 2급</option>
@@ -2384,38 +2406,33 @@
               <label for="simUs">초음파 자격</label>
               <select id="simUs">
                 <option value="">미보유</option>
-                <option value="ksum">KSUM · KUST (국내)</option>
+                <option value="ksum">KSUM · KUST</option>
                 <option value="ardms1">ARDMS 1과목</option>
-                <option value="ardms2">ARDMS 2과목+ (해외)</option>
+                <option value="ardms2">ARDMS 2과목+</option>
               </select>
             </div>
             <div class="sim-field">
-              <label for="simUw">보험심사 · 손해사정</label>
+              <label for="simUw">보험심사 · 손사</label>
               <select id="simUw">
                 <option value="">미보유</option>
-                <option value="cklu">CKLU (보험심사역)</option>
-                <option value="adj1">신체손해사정사 1차</option>
-                <option value="adj2">신체손해사정사 최종</option>
+                <option value="cklu">CKLU</option>
+                <option value="adj1">신체손사 1차</option>
+                <option value="adj2">신체손사 최종</option>
               </select>
             </div>
           </div>
           <div class="sim-ext-flags" role="group" aria-label="추가 보유 자격">
-            <label class="sim-ext-flag"><input type="checkbox" id="simFlagDrive"> 운전면허 (실운전)</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagDrive"> 운전면허</label>
             <label class="sim-ext-flag"><input type="checkbox" id="simFlagNuc"> 원자력기사</label>
             <label class="sim-ext-flag"><input type="checkbox" id="simFlagRpe"> 방사선관리기술사</label>
             <label class="sim-ext-flag"><input type="checkbox" id="simFlagBme"> 의공기사</label>
-            <label class="sim-ext-flag"><input type="checkbox" id="simFlagCro"> KoNECT 교육 수료</label>
-            <label class="sim-ext-flag"><input type="checkbox" id="simFlagKor"> KBS 한국어·실용글쓰기</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagCro"> KoNECT</label>
+            <label class="sim-ext-flag"><input type="checkbox" id="simFlagKor"> KBS 한국어</label>
           </div>
-          <div style="font-size:11.5px;color:var(--faint)">컴활·정처기(근로복지공단·소방·적십자) 및 오픽·토스(어학 컷 대체 병원)는 병원 시뮬레이터에도 자동 반영되며, 전체 상세 자격은 「공공·타직종」 진단에 실시간 반영되고 기기 간 자동 동기화됩니다.</div>
         </div>
       </details>
 
       <div class="sim-valid-warn" id="simValidWarn" hidden></div>
-      <div class="sim-actions">
-        <button type="button" class="btn sm" id="btnResetSim">기본값 초기화</button>
-        <span style="font-size:11.5px;color:var(--faint)">입력값은 브라우저에 자동 저장 · 병원 클릭 시 스펙을 바꾸면 비교</span>
-      </div>
     </div>
 
     <div class="sim-stage" id="simStage">

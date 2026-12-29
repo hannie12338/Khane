@@ -224,6 +224,142 @@ function foldSheetSections(){
   });
 }
 
+// 장비 클릭 시 간단 설명 (주요 임상 모델 사전 + 제조사/모달리티 자동 분석)
+const EQ_MODELS = [
+  // MRI
+  [/NAEOTOM\s*Alpha/i, "Siemens · 광자계수 CT (PCCT)", "세계 최초 임상용 광자계수(Photon-Counting) CT. 기존 대비 초저선량·초고해상도(0.2mm)와 상시 스펙트럴 영상 구현.", "최신 하이엔드 CT 도입 병원 — 면접 시 초저선량·스펙트럴 강점 언급 유리"],
+  [/MAGNETOM\s*Terra/i, "Siemens · 7.0T 초고자장 MRI", "국내 소수 상급종합병원만 보유한 7T 연구·정밀 뇌신경 전용 MRI. 미세 해부학·기능적 MRI(fMRI) 최상위 해상도.", "최첨단 뇌신경 연구 인프라 보유 병원"],
+  [/MAGNETOM\s*Vida/i, "Siemens · 3.0T 플래그십 MRI", "BioMatrix 호흡·심박 자동 감지 센서와 70cm 와이드 보어를 탑재한 지멘스 주력 3.0T MRI. 복부·심장 검사 효율이 높음.", "빅5·상급종합 대표 3T 기종 — BioMatrix·Compressed Sensing 숙지"],
+  [/MAGNETOM\s*Skyra/i, "Siemens · 3.0T 프리미엄 MRI", "70cm 와이드 보어 + Tim 4G/Dot 워크플로우 엔진 탑재. 국내 대학병원에서 가장 폭넓게 쓰이는 대표 3.0T 기종.", "가장 흔한 대학병원 3T 기종 — Dot 엔진 워크플로우 강점"],
+  [/MAGNETOM\s*Lumina/i, "Siemens · 3.0T BioMatrix MRI", "70cm 와이드 보어와 BioMatrix·Turbo Suite 가속 스캔을 탑재한 차세대 임상 3.0T MRI.", "스캔 시간 단축·환자 편의 중심 3T 기종"],
+  [/MAGNETOM\s*(?:Sola|Avanto)/i, "Siemens · 1.5T MRI", "1.5T 자장 기반 범용 MRI. Sola는 BioMatrix 탑재 신형, Avanto는 Tim 코일 기반의 대표적 1.5T 기종으로 금속 인공물(임플란트) 부담이 적음.", "1.5T vs 3.0T 차이(SNR·SAR·인공물) 면접 단골 질문"],
+  [/MAGNETOM\s*(?:Verio|Prisma|Trio|Cima)/i, "Siemens · 3.0T MRI", "70cm 개방형(Verio) 또는 초고경사자장 연구·임상용(Prisma/Cima.X) 3.0T MRI.", "신경계·근골격계 고정밀 3T 검사 주력"],
+  [/Ingenia\s*Elition/i, "Philips · 3.0T 플래그십 MRI", "Compressed SENSE로 검사 시간을 최대 50% 단축하고 Vega 경사자장 코일로 초고해상도를 구현한 필립스 최상위 3T.", "필립스 최신 3T — Compressed SENSE 고속촬영 언급 시 어필"],
+  [/Ingenia/i, "Philips · 디지털 광대역 MRI (1.5T/3.0T)", "코일에서 바로 디지털 신호로 변환하는 dStream 아키텍처 탑재. SNR 향상과 70cm 와이드 보어가 특징.", "dStream 디지털 코일 기반 — 상급종합 다수 운용"],
+  [/Achieva/i, "Philips · 1.5T/3.0T MRI", "국내 대학병원에 다수 보급된 필립스 주력 MRI 시리즈. 뇌·척추·근골격 전반에 안정적 화질 제공.", "표준 임상 MRI — 1.5T/3.0T 프로토콜 기본기 중요"],
+  [/SIGNA\s*Premier/i, "GE HealthCare · 3.0T 최상위 MRI", "SuperG 고성능 경사자장과 가벼운 담요형 AIR 코일, AIR Recon DL(딥러닝 영상복원)을 탑재한 GE 최상위 3T.", "AIR 코일(환자 편의)·AIR Recon DL(딥러닝 노이즈 저감) 핵심"],
+  [/SIGNA\s*Architect/i, "GE HealthCare · 3.0T 프리미엄 MRI", "70cm 와이드 보어 + 128ch RF 채널 + AIR 코일/DL 호환의 상급병원 주력 3.0T MRI.", "GE 3T 주력 기종 — 다채널 코일·딥러닝 복원 강점"],
+  [/SIGNA\s*(?:Hero|Pioneer|Artist|Explorer|HDxt)/i, "GE HealthCare · MRI", "AIR Recon DL을 지원하는 3.0T(Hero·Pioneer) 또는 1.5T(Artist·Explorer) 임상 MRI 시리즈.", "GE MRI 라인업 — AIR Recon DL 고속·고화질 재구성"],
+  [/Vantage|EXCELART/i, "Canon(Toshiba) · MRI", "저소음 Pianissimo 기술과 AiCE 딥러닝 재구성을 지원하는 캐논(구 도시바) MRI.", "저소음 검사·폐쇄공포증 환자 친화적 특성"],
+  // CT
+  [/SOMATOM\s*Force/i, "Siemens · 듀얼소스 최상위 CT", "X선관·검출기 2세트를 동시 구동하는 3세대 Dual-Source CT. 초당 73cm 초고속 촬영으로 심박수 조절 없이 관상동맥(Coronary) CT 가능.", "국내 상급종합 최상위 심장·응급 CT — Dual-Source·저선량·Tin Filter 핵심"],
+  [/SOMATOM\s*Definition\s*Flash/i, "Siemens · 듀얼소스 CT", "2세대 Dual-Source CT. 초고속 Flash 모드로 소아·응급·심장 CT에서 진정제나 베타차단제 없이 저선량 촬영.", "심장·소아 초고속 Dual-Source CT 대표 모델"],
+  [/SOMATOM\s*(?:Definition\s*Edge|Definition\s*AS|X\.?cite|X\.?ceed|Pro\.?Pulse|Drive|go\.)/i, "Siemens · 멀티슬라이스 CT", "SAFIRE/ADMIRE 반복재구성과 CARE Dose4D 자동 선량조절을 갖춘 지멘스 임상 CT. X.cite/X.ceed는 myExam 자동화 워크플로우 탑재.", "선량 저감(CARE Dose4D·반복재구성) 면접 포인트"],
+  [/Revolution\s*(?:APEX|CT|Frontier)/i, "GE HealthCare · 256~512ch 최상위 CT", "16cm 와이드 커버리지 검출기로 심장 전체를 단 1회 심박(0.28초)에 촬영. TrueFidelity 딥러닝 재구성 탑재.", "1회전 심장 촬영·TrueFidelity 딥러닝 저선량 핵심"],
+  [/Revolution\s*(?:EVO|Maxima|ACT)/i, "GE HealthCare · 64~128ch CT", "ASiR-V 저선량 반복재구성과 AI 자동 포지셔닝(Maxima)을 갖춘 GE 주력 범용 CT.", "ASiR-V 저선량·응급/외래 다목적 CT"],
+  [/Discovery\s*CT750|Discovery\s*CT590/i, "GE HealthCare · 고해상도/RT-Sim CT", "CT750 HD는 듀얼에너지(GSI) 보석 검출기 탑재, CT590 RT는 방사선종양학과 치료계획(CT-Sim) 전용 와이드 보어 CT.", "듀얼에너지(GSI) 또는 방종 CT-Sim 전용 기종"],
+  [/IQon\s*Spectral|Spectral\s*CT/i, "Philips · 듀얼레이어 스펙트럴 CT", "매 촬영마다 별도 설정 없이 일반 영상과 스펙트럴(물질분리·요오드맵) 영상을 동시에 얻는 검출기 기반 스펙트럴 CT.", "상시 스펙트럴 영상으로 조영제 감량·병변 감별 강점"],
+  [/Brilliance.*Big\s*Bore/i, "Philips · 방사선치료계획(CT-Sim) 전용 CT", "85cm 대형 보어로 방사선종양학과 고정기구(마스크·보디프레임) 장착 상태의 치료계획 CT 시뮬레이션에 특화.", "방사선종양학과 CT-Sim 필수 대표 장비"],
+  [/Ingenuity|Incisive|Brilliance/i, "Philips · 멀티슬라이스 CT", "iDose4/IMR 반복재구성으로 피폭을 줄이는 필립스 임상 CT(64~128ch).", "반복재구성(iDose4·IMR) 기반 저선량 CT"],
+  [/Aquilion\s*ONE/i, "Canon · 320열(640슬라이스) 볼륨 CT", "16cm 광폭 검출기로 1회 회전에 뇌·심장 전체를 촬영하고 관류(Perfusion)·4D 동적 영상에 특화.", "320열 광폭 검출기·AiCE 딥러닝 재구성"],
+  [/Aquilion/i, "Canon · 멀티슬라이스 CT", "AIDR 3D/AiCE 저선량 재구성을 탑재한 캐논(도시바) 임상 CT(80~160ch).", "저선량·고속 스캔 범용 CT"],
+  // RT (방사선종양)
+  [/TrueBeam/i, "Varian · 하이엔드 선형가속기(LINAC)", "IMRT·VMAT·SBRT·SRS(HyperArc)까지 모두 수행하는 세계 표준 최상위 LINAC. STx는 2.5mm 초미세 HD-MLC 탑재로 뇌·척추 정위방사선수술 특화.", "방종 면접 최빈출 기종 — FFF 고선량률·IGRT·HyperArc 숙지"],
+  [/VitalBeam/i, "Varian · 범용 디지털 LINAC", "TrueBeam 플랫폼 기반으로 IMRT·VMAT·IGRT를 안정적으로 수행하는 중상급 선형가속기.", "TrueBeam 계열 호환 워크플로우"],
+  [/Halcyon/i, "Varian · 링형 고속 LINAC", "O-ring(도넛형) 구조로 100% IGRT(CBCT)를 기본 수행하며 셋업·치료 속도가 기존 LINAC 대비 매우 빠름.", "링형(O-ring) 고속 치료기 — 영남대 등 면접 기출 모델"],
+  [/Ethos/i, "Varian · AI 적응형 방사선치료(ART)", "Halcyon 기반에 AI를 결합해 매일 변하는 종양·장기 모양에 맞춰 치료계획을 실시간 재수립하는 적응형 치료기.", "최신 AI Adaptive Radiotherapy(ART) 장비"],
+  [/CLINAC/i, "Varian · 클래식 선형가속기(LINAC)", "오랜 기간 국내 방종 표준으로 쓰여온 배리안 선형가속기(3D-CRT·IMRT·RapidArc).", "LINAC 기본 구조(Gantry·MLC·OBI) 이해 필수"],
+  [/Versa\s*HD/i, "Elekta · 하이엔드 선형가속기(LINAC)", "Agility 160-leaf 고속 MLC와 FFF 고선량률, 4D-CBCT를 갖춘 엘렉타 최상위 LINAC. SBRT·VMAT에 강점.", "TrueBeam과 양대 산맥 — Agility MLC·HexaPOD 6축 카우치"],
+  [/Unity/i, "Elekta · MR-Linac (MRI 일체형 치료기)", "1.5T MRI와 LINAC을 결합해 치료 중 실시간 연부조직 종양 움직임을 보며 조사하는 최첨단 적응형 치료기.", "국내 극소수 보유 최첨단 MR-Linac"],
+  [/Infinity|Synergy/i, "Elekta · 선형가속기(LINAC)", "VMAT·IGRT(XVI CBCT)를 수행하는 엘렉타 임상 선형가속기.", "엘렉타 XVI(CBCT)·MLC 기반 치료"],
+  [/Gamma\s*Knife|Leksell/i, "Elekta · 감마나이프 (뇌 정위방사선수술)", "Co-60 감마선을 다방향에서 뇌 병변에 초정밀 집중 조사하는 비침습 뇌수술 장비.", "뇌종양·혈관기형 SRS 전용 장비"],
+  [/Radixact|TomoTherapy/i, "Accuray · 토모테라피 (나선형 IMRT)", "CT와 유사한 링 구조로 360도 회전·테이블 이동하며 나선형(Helical)으로 세기조절 방사선치료를 수행. 다발성·긴 부위(CSI) 치료에 강점.", "면접 단골: 일반 LINAC vs 토모테라피 차이 숙지"],
+  [/CyberKnife/i, "Accuray · 사이버나이프 (로봇 정위치료)", "로봇 팔에 소형 LINAC을 장착해 호흡에 따라 움직이는 종양을 실시간 추적(Synchrony)하며 비동일평면 정위방사선치료(SBRT/SRS).", "로봇 팔·실시간 호흡추적(Synchrony)이 핵심"],
+  [/ProBeam|양성자|중입자|Carbon|Proton/i, "입자치료기 (양성자·중입자)", "브래그 피크(Bragg Peak) 특성으로 종양에만 에너지를 집중하고 정상조직 선량을 극소화하는 최첨단 암 치료기.", "면접 빈출: X선 vs 입자치료(Bragg Peak·RBE) 차이"],
+  [/Flexitron|MicroSelectron|GammaMed|Brachy/i, "근접치료기 (HDR Brachytherapy)", "Ir-192 등 고선량률 동위원소를 종양 내부·인접 강내로 원격 삽입해 국소 고선량 조사(자궁경부암 등).", "HDR 원격후장전장치·방사선안전관리 중요"],
+  [/Catalyst|AlignRT/i, "SGRT (표면유도 방사선치료)", "광학 카메라로 환자 피부 표면을 3D 실시간 추적해 문신(타투) 없이 정밀 셋업·호흡연동(DIBH) 수행.", "면접 빈출 최신 트렌드: SGRT 개념 숙지"],
+  // NM (핵의학)
+  [/Biograph\s*Vision/i, "Siemens · 디지털 PET/CT 최상위", "SiPM 디지털 검출기와 초고속 TOF(214ps)를 갖춘 지멘스 최상위 PET/CT. 소량 방사성의약품으로 미세 병변 검출.", "핵의학 최상위 디지털 PET/CT — TOF·SiPM 강점"],
+  [/Biograph\s*mCT/i, "Siemens · PET/CT", "LSO 결정체 기반 TOF PET/CT로 국내 상급병원에 가장 널리 보급된 주력 모델.", "FDG PET/CT 표준 프로토콜·정도관리(QC) 숙지"],
+  [/Symbia/i, "Siemens · SPECT / SPECT-CT", "감마카메라(Symbia E/Evo) 및 CT 결합형(Symbia Intevo/T)으로 Bone scan, 심근관류, 갑상선 등 핵의학 일반검사 주력.", "Bone scan·감마카메라 QC 면접 기출"],
+  [/Discovery\s*MI/i, "GE HealthCare · 디지털 PET/CT", "SiPM 디지털 검출기와 Q.Clear 재구성을 결합한 GE 최상위 PET/CT.", "디지털 PET/CT·저선량 고감도 영상"],
+  [/Discovery\s*PET|Discovery\s*NM|NM\/CT|Infinia|Optima\s*NM/i, "GE HealthCare · 핵의학 감마카메라 / PET-CT", "전신 뼈스캔·심장·종양 핵의학 영상 진단용 GE 감마카메라 및 SPECT/CT·PET/CT 라인업.", "핵의학 정도관리(Uniformity·COR)·피폭방호 숙지"],
+  [/GEMINI|Vereos|BrightView/i, "Philips · PET/CT · SPECT", "Vereos는 풀 디지털 PET/CT, GEMINI TF는 TOF PET/CT, BrightView는 감마카메라/SPECT.", "핵의학 분자영상 진단 장비"],
+  // Angio
+  [/Azurion/i, "Philips · 최신 혈관조영장치 (Angio)", "ClarityIQ 초저선량 기술과 직관적 터치 모듈(FlexVision)을 갖춘 필립스 주력 인터벤션/심혈관 조영장치. B=Biplane(양면), M=Monoplane.", "심혈관·뇌혈관 중재시술(PCI·TACE·코일색전술) 주력"],
+  [/Allura\s*Xper/i, "Philips · 혈관조영장치 (Angio)", "국내 대학병원 혈관조영실에 널리 보급된 필립스 대표 Angio 시리즈(FD20/FD10). Clarity 버전은 대폭 선량 저감.", "인터벤션 표준 기종 — Biplane(뇌혈관)·Monoplane(복부/심장)"],
+  [/Artis\s*(?:icono|Q|Zee|pheno)/i, "Siemens · 혈관조영장치 (Angio)", "icono/pheno는 최신 하이브리드·뇌심혈관 최상위 기종, Q/Zee는 대학병원 주력 Angio. 천장형(Ceiling)·바닥형·양면형(Biplane)으로 구분.", "지멘스 인터벤션 주력 — 납복 착용·콜당직·시술 협업 중요"],
+  [/Allia|Innova/i, "GE HealthCare · 혈관조영장치 (Angio)", "자유로운 갠트리 이동(Allia/Discovery IGS)과 저선량 투시·3D 로드맵을 지원하는 GE 인터벤션 장비.", "하이브리드 수술실·혈관중재 특화"],
+  // Fluoro
+  [/Sonialvision|Flexavision|Shimavision/i, "Shimadzu · 디지털 투시촬영장치 (R/F)", "위장관 조영·배뇨방광조영·ERCP·척추시술 및 토모신세시스(Sonialvision G4)를 지원하는 대표 디지털 투시장치.", "투시검사(UGI·Barium·ERCP) 및 조영제 관리"],
+  [/Luminos\s*dRF/i, "Siemens · 디지털 투시/일반촬영 겸용(R/F)", "투시검사와 일반촬영을 한 대에서 수행하는 2-in-1 디지털 R/F 시스템.", "투시+일반촬영 겸용 워크플로우"],
+  // Mammo
+  [/Selenia|3\s*Dimensions/i, "Hologic · 3D 디지털 유방촬영기 (DBT)", "세계 유방촬영 표준 홀로직사의 3D 단층합성(Tomosynthesis) 유방촬영장치. 치밀유방 미세석회화 검출에 탁월.", "유방촬영(CC·MLO)·환자 통증 공감 응대 면접 빈출"],
+  [/Senographe\s*(?:Pristina|Crystal|Essential)/i, "GE HealthCare · 디지털 유방촬영기", "Pristina는 둥근 모서리·환자 자가압박 리모컨으로 통증을 줄인 프리미엄 3D 맘모, Crystal은 국내 보급형 디지털 맘모.", "치밀유방 3D 토모신세시스·환자 배려 설계"],
+  [/MAMMOMAT/i, "Siemens · 디지털 유방촬영기", "50도 광각 토모신세시스(Revelation)와 부드러운 압박(SoftSpeed)을 갖춘 지멘스 유방촬영기.", "광각 3D 유방단층촬영 강점"],
+  // C-arm
+  [/OEC\s*(?:Elite|9900|9800|Fluorostar)/i, "GE HealthCare · 이동형 C-arm", "수술실(정형외과·신경외과·통증클리닉)에서 실시간 투시 가이드를 제공하는 글로벌 표준 이동형 C-arm.", "수술실 무균 영역 유지·산란선 피폭 방호 중요"],
+  [/Ziehm/i, "Ziehm · 이동형 C-arm", "독일 전문 C-arm 제조사. Vision RFD는 평판디텍터(FPD) 기반으로 왜곡 없는 고화질 수술 중 투시·3D 영상 지원.", "정형·척추·혈관 수술실 FPD C-arm"],
+  [/ARCADIS|Cios/i, "Siemens · 이동형 C-arm", "수술실·응급시술용 지멘스 이동형 투시장치.", "수술실 협업·저선량 펄스 투시"],
+  [/BV\s*Pulsera|Zenition/i, "Philips · 이동형 C-arm", "정형·혈관 수술실용 필립스 이동형 C-arm.", "수술실 실시간 투시"],
+  // XR
+  [/GM85/i, "삼성메디슨 · 이동형 디지털 X-ray (Portable)", "콤팩트한 본체와 슬림 컬럼, S-Align(각도 정렬)·SimGrid(가상 그리드)를 갖춘 국내 병동 포터블 DR 최다 보급 기종.", "신규 방사선사 병동 포터블 주력 장비 — 감염관리·체력 핵심"],
+  [/GC85A/i, "삼성메디슨 · 천장형 디지털 X-ray (DR)", "S-Vue 영상처리·자동 트래킹·저선량 촬영을 지원하는 국내 대학병원 대표 천장형 고정 DR.", "일반촬영실 주력 — 자동 트래킹·고화질 DR"],
+  [/ELMO|INNOVISION/i, "DK메디칼솔루션 · 디지털 X-ray (DR)", "국내 병원에 매우 폭넓게 보급된 천장형(INNOVISION)·이동형(ELMO) 디지털 일반촬영장치.", "국내 일반촬영실 핵심 보급 기종"],
+  [/DRX-?Revolution/i, "Carestream · 이동형 디지털 X-ray (Portable)", "접이식 컬럼으로 이동 시 시야가 넓고 파워 어시스트 주행이 강점인 프리미엄 병동 포터블 DR.", "중환자실·병동 포터블 대표 외산 기종"],
+  [/DigitalDiagnost/i, "Philips · 천장형 디지털 X-ray (DR)", "UNIQUE 영상처리와 높은 내구성을 갖춘 필립스 주력 고정형 DR.", "대형병원 일반촬영실 다수 운용"],
+  [/YSIO/i, "Siemens · 천장형 디지털 X-ray (DR)", "자동 위치 이동(MAX align)과 무선 검출기를 갖춘 지멘스 고정형 DR.", "자동화 일반촬영 워크플로우"],
+  // US (초음파)
+  [/EPIQ/i, "Philips · 하이엔드 초음파 (복부·심장·혈관)", "nSIGHT 빔포밍과 PureWave 트랜스듀서를 탑재한 필립스 최상위 초음파. 대학병원 영상의학과·심장내과 주력.", "상급종합 초음파실 대표 하이엔드 기종"],
+  [/Affiniti|iU22|iE33|CX50/i, "Philips · 임상/심장/이동형 초음파", "iU22(복부/범용)·iE33(심장)·Affiniti(중상급 범용)·CX50(이동형) 등 병원 표준 필립스 초음파.", "복부·심장·중환자실 초음파 주력"],
+  [/LOGIQ/i, "GE HealthCare · 영상의학과 범용 초음파", "E9/E10/P9 등 복부·갑상선·유방·근골격 진단에 폭넓게 쓰이는 GE 대표 영상의학과 초음파.", "복부·갑상선·근골격 표준 초음파"],
+  [/Vivid/i, "GE HealthCare · 심장 전용 초음파", "E95/E9 등 4D 심초음파(Echocardiography)와 심근 스트레인 분석에 특화된 심장내과 최상위 기종.", "심장초음파(Echo) 파트 대표 장비"],
+  [/Voluson/i, "GE HealthCare · 산부인과 전용 초음파", "태아 3D/4D 정밀초음파의 글로벌 표준 기종.", "산부인과 초음파 전문 기종"],
+  [/RS85|HS\d|V[78]\b|HERA/i, "삼성메디슨 · 프리미엄 초음파", "MV-Flow·S-Shearwave(간탄성도) 등 최신 영상 기능을 갖춘 국산 프리미엄 초음파.", "복부·유방·갑상선·근골격 진단"],
+  [/Aplio/i, "Canon · 하이엔드 초음파", "SMI(미세혈류 영상)와 간 탄성도 측정에 강한 캐논(구 도시바) 최상위 초음파.", "미세혈류(SMI)·간초음파 강점"],
+  [/ACUSON/i, "Siemens · 임상 초음파", "Sequoia·Juniper 등 간 탄성도·복부·심장 진단에 쓰이는 지멘스 초음파.", "간 탄성도·복부/심장 진단"],
+  // BMD & ESWL
+  [/Prodigy|DPX/i, "GE Lunar · 골밀도 측정기 (DEXA)", "이중에너지 X선 흡수계측법(DEXA)으로 요추·대퇴골 골밀도(T-score)를 측정하는 글로벌 표준 기종.", "골다공증 진단(T-score ≤ -2.5)·포지셔닝 정확도 중요"],
+  [/Horizon|Discovery\s*[WC]/i, "Hologic · 골밀도 측정기 (DEXA)", "빠른 팬빔(Fan-Beam) 스캔과 체성분 분석까지 지원하는 홀로직 대표 DEXA 골밀도기.", "검진·내분비내과 주력 DEXA"],
+  [/DEXXUM|PRIMUS/i, "OsteoSys · 국산 골밀도 측정기 (DEXA)", "국내 병·의원 및 검진센터에 널리 보급된 국산 DEXA 골밀도 측정기.", "검진센터·정형외과 다수 운용"],
+  [/ASADAL|Compact\s*Delta|SDS-|URO-|Integra/i, "체외충격파 쇄석기 (ESWL)", "요로결석·신장결석에 체외 충격파를 집중해 비수술적으로 분쇄하는 비뇨의학과 장비(C-arm/초음파 가이드 병행).", "결석 위치 조준(투시·초음파)·환자 통증 케어"],
+];
+const EQ_MOD_FALLBACK = {
+  XR: ["일반촬영장치 (DR/CR)", "흉부·복부·골격계 기본 X선 진단을 수행하는 영상의학과 핵심 장비입니다.", "신규 입사 시 가장 먼저 투입되는 파트 — 포지셔닝·ALARA 선량 저감 중요"],
+  CT: ["전산화단층촬영장치 (CT)", "X선관 회전으로 인체 단면 및 3D 혈관·장기 영상을 신속하게 획득하는 진단 장비입니다.", "조영제 부작용 대처·관전압/관전류 조절·선량 저감(반복재구성) 숙지"],
+  MRI: ["자기공명영상장치 (MRI)", "방사선 피폭 없이 강한 자기장과 고주파로 뇌·척추·관절·연부조직을 고대조도로 촬영합니다.", "자장 안전(금속·심박동기 확인)·폐쇄공포증 응대·T1/T2 원리 숙지"],
+  Angio: ["혈관조영촬영장치 (Angio)", "실시간 X선 투시와 조영제로 심·뇌·복부 혈관을 시각화하고 중재시술(스텐트·색전술)을 지원합니다.", "응급 콜당직·납복 피폭 방호·다직종(의사·간호사) 협업이 핵심"],
+  Fluoro: ["X선 투시촬영장치 (Fluoroscopy)", "조영제를 이용해 위장관·비뇨기·담도 등의 움직임을 실시간 동영상으로 관찰·촬영합니다.", "실시간 투시 시간 최소화(펄스 투시)·조영제 관리 중요"],
+  CArm: ["이동형 C-arm 투시장치", "수술실·시술실로 이동해 정형·척추·혈관 시술 중 실시간 X선 영상을 제공합니다.", "수술실 멸균 구역 준수·산란선 방호(거리·차폐) 중요"],
+  Mammo: ["유방촬영장치 (Mammography)", "저에너지 X선으로 유방 조직의 미세석회화와 종괴를 조기 발견하는 전용 장비입니다.", "CC/MLO 포지셔닝 정확도와 압박 통증에 대한 환자 공감 응대 중요"],
+  US: ["초음파 진단장치 (Ultrasound)", "방사선 없이 초음파 반사파로 복부·심장·혈관·갑상선·근골격 등을 실시간 검사합니다.", "해부학·실시간 스캔 숙련도 및 검진·전문초음파 확장성"],
+  BMD: ["골밀도 측정기 (BMD / DEXA)", "이중에너지 X선으로 요추·대퇴골의 골밀도를 정량 측정해 골다공증을 진단합니다.", "재현성 높은 자세 정렬(대퇴골 내회전 등)이 중요"],
+  RT: ["방사선치료장치 (RT / LINAC)", "고에너지 방사선을 종양에 정밀 조사해 암세포를 사멸시키는 방사선종양학과 핵심 장비입니다.", "환자 확인·셋업 오차(mm 단위) 검증·환자 심리 케어 중요"],
+  NM: ["핵의학 영상장치 (PET/CT · SPECT)", "방사성의약품 투여 후 체내 대사·기능 분포를 영상화해 암·심장·뼈 질환을 진단합니다.", "동위원소 취급(RI)·내/외부 피폭 방호·장비 정도관리(QC) 중요"],
+  Dental: ["치과용 X선 · CBCT 촬영장치", "파노라마·세팔로·3D 치과용 CBCT로 치아·악골·턱관절을 정밀 촬영합니다.", "금속 제거·교합 정렬·임산부/소아 차폐 안내 중요"],
+  ESWL: ["체외충격파 쇄석기 (ESWL)", "체외에서 발생시킨 충격파로 요로·신장 결석을 비침습적으로 분쇄합니다.", "결석 초점 정렬·실시간 투시 모니터링"],
+};
+function describeEquipment(modKey, rawLabel){
+  const clean = String(rawLabel || "").replace(/\s*\([^)]*대[^)]*\)\s*$/, "").trim();
+  for (const [re, badge, desc, tip] of EQ_MODELS){
+    if (re.test(clean)) return { name: clean, badge, desc, tip };
+  }
+  const mfg = /지멘스|siemens/i.test(clean) ? "Siemens"
+    : /필립스|philips/i.test(clean) ? "Philips"
+    : /\bGE\b|지이|lunar|oec/i.test(clean) ? "GE HealthCare"
+    : /캐논|canon|toshiba|도시바/i.test(clean) ? "Canon"
+    : /배리안|varian/i.test(clean) ? "Varian"
+    : /엘렉타|elekta/i.test(clean) ? "Elekta"
+    : /삼성|samsung/i.test(clean) ? "삼성메디슨"
+    : /시마즈|shimadzu/i.test(clean) ? "Shimadzu"
+    : /홀로직|hologic/i.test(clean) ? "Hologic"
+    : /후지|fuji|fdr/i.test(clean) ? "Fujifilm"
+    : /dk|innovision|elmo/i.test(clean) ? "DK메디칼"
+    : /ziehm/i.test(clean) ? "Ziehm"
+    : /바텍|vatech|rayscan|포인트닉스|hdv/i.test(clean) ? "치과영상 전문"
+    : "";
+  const specHints = [];
+  if (/3\.?0\s*T|3T\b/i.test(clean)) specHints.push("3.0T 고자장");
+  else if (/1\.?5\s*T|1\.5T\b/i.test(clean)) specHints.push("1.5T");
+  if (/biplane|양면/i.test(clean)) specHints.push("양면(Biplane)");
+  if (/portable|mobile|이동/i.test(clean)) specHints.push("이동형(Portable)");
+  if (/hdr/i.test(clean)) specHints.push("고선량률(HDR)");
+  if (/cbct|3d/i.test(clean)) specHints.push("3D 영상");
+  const fb = EQ_MOD_FALLBACK[modKey] || ["의료영상장비", "해당 진료과·검사실에서 운용 중인 방사선·영상 진단 장비입니다.", "장비 특성과 환자 안전·정도관리 기본기를 확인하세요."];
+  const badge = [mfg, fb[0], ...specHints].filter(Boolean).join(" · ");
+  return { name: clean, badge, desc: fb[1], tip: fb[2] };
+}
+
 function renderIntelSheet(){
   const found = findHospitalIntel(SHEET_HOSP);
   if (!found) return;
@@ -285,9 +421,9 @@ function renderIntelSheet(){
     const eqRows = EQ_LABELS.map(([k,lbl]) => {
       const arr = ke[k] || [];
       if (!arr.length) return "";
-      return `<details class="eq-acc"${k==="XR"?" open":""}><summary>${lbl}<b>${ec[k] > 0 ? ec[k] + "대" : ""}</b></summary><div class="eq-vals">${arr.map(x => `<span class="eq-chip">${esc(x)}</span>`).join("")}</div></details>`;
+      return `<details class="eq-acc"${k==="XR"?" open":""}><summary>${lbl}<b>${ec[k] > 0 ? ec[k] + "대" : ""}</b></summary><div class="eq-vals">${arr.map(x => `<button type="button" class="eq-chip" data-eq-mod="${k}" data-eq-name="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join("")}</div><div class="eq-explain" hidden></div></details>`;
     }).join("");
-    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 장비 <span style="color:var(--faint);font-weight:500">(누르면 모델 보기)</span></h3><div class="exam-box">${eqRows}</div></div>`;
+    html += `<div class="sheet-sec"><h3 class="sheet-sec-title">보유 장비 <span style="color:var(--faint);font-weight:500">(장비 클릭 시 설명)</span></h3><div class="exam-box">${eqRows}</div></div>`;
   }
   if (hasCv && (!SHEET_CAT || SHEET_CAT === "_cv")){
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${cvTitle} <span style="color:var(--faint);font-weight:500">(자소서·면접용)</span></h3>
@@ -329,18 +465,36 @@ function renderIntelSheet(){
     const items = h[k] || [];
     if (!items.length) return;
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${label} <span style="color:var(--faint);font-weight:500">(${items.length})</span></h3>`;
+    if (k === "interview"){
+      const im = APP.intel?.interview_meta;
+      const srcLine = im ? `출처: ${im.source} · 수집 기간 ${im.period}` : "출처: 비공개 면접 기출 모음 · 수집 기간 2025.09.29 ~ 2026.12.20";
+      html += `<div class="iv-src-note">${esc(srcLine)}</div>`;
+    }
     items.forEach(it => {
       const txt = String(it.text || "");
-      if (k === "interview" && (txt.includes("\n") || it.date === "면접모음")){
+      const metaRight = [it.date, it.src && !String(it.date || "").includes("엑셀") ? (it.src.includes("엑셀") ? "채팅방 엑셀" : "채팅방") : ""].filter(Boolean).join(" · ");
+      if (k === "interview" && (txt.includes("\n") || it.src || it.date === "엑셀 정리본" || it.date === "면접모음")){
         const firstLine = (txt.split(/\n/).map(s => s.trim()).find(s => /^\d+\s*[.)]/.test(s)) || txt.split(/\n/).map(s => s.trim()).find(Boolean) || "").slice(0, 65);
-        html += `<details class="sheet-item iv-item"><summary>${it.tag ? `<span class="sheet-tag">${esc(it.tag)}</span> ` : ""}${esc(firstLine)}</summary><div class="iv-text">${esc(txt)}</div><div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"면접질문")}</span><span>${esc(it.date||"")}</span></div></details>`;
+        html += `<details class="sheet-item iv-item"><summary>${it.tag ? `<span class="sheet-tag">${esc(it.tag)}</span> ` : ""}${esc(firstLine)}</summary><div class="iv-text">${esc(txt)}</div><div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"면접질문")}</span><span>${esc(metaRight)}</span></div></details>`;
       } else {
-        html += `<div class="sheet-item">${esc(txt)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(it.date||"")}</span></div></div>`;
+        html += `<div class="sheet-item">${esc(txt)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(metaRight)}</span></div></div>`;
       }
     });
     html += `</div>`;
   });
   $("sheetBody").innerHTML = html;
+  $("sheetBody").querySelectorAll(".eq-chip[data-eq-name]").forEach(btn => btn.addEventListener("click", () => {
+    const acc = btn.closest(".eq-acc");
+    const box = acc?.querySelector(".eq-explain");
+    if (!box) return;
+    const wasOn = btn.getAttribute("aria-pressed") === "true";
+    acc.querySelectorAll(".eq-chip").forEach(x => x.setAttribute("aria-pressed", "false"));
+    if (wasOn){ box.hidden = true; box.innerHTML = ""; return; }
+    btn.setAttribute("aria-pressed", "true");
+    const info = describeEquipment(btn.dataset.eqMod, btn.dataset.eqName);
+    box.innerHTML = `<div class="eq-explain-head"><b>${esc(info.name)}</b><span class="icat-tag">${esc(info.badge)}</span></div><div>${esc(info.desc)}</div><div class="eq-explain-tip">포인트 · ${esc(info.tip)}</div>`;
+    box.hidden = false;
+  }));
   if (!SHEET_CAT) foldSheetSections();
   $("sheetBody").querySelectorAll("[data-scat]").forEach(b => b.addEventListener("click", () => {
     SHEET_CAT = b.dataset.scat; renderIntelSheet();

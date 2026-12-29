@@ -138,8 +138,11 @@ function validateAndReadSimForm(){
 function updateSimExtBadge(nc){
   const el = $("simExtCnt");
   if (!el) return;
-  const cnt = summarizeHeldCerts(nc).filter(x => !x.startsWith("RI ") && !x.startsWith("SRI ")).length;
-  el.textContent = cnt ? `${cnt}개 보유` : "미입력";
+  let cnt = summarizeHeldCerts(nc).length;
+  if (($("simToeicDate")?.value || "").trim()) cnt++;
+  if (($("simLicenseDate")?.value || "").trim()) cnt++;
+  if (($("simAge")?.value || "").trim()) cnt++;
+  el.textContent = cnt ? `${cnt}개 입력` : "미입력";
 }
 
 function writeSimForm(p){

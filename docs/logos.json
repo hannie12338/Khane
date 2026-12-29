@@ -2348,6 +2348,20 @@
    "page": "https://kara-campus.or.kr",
    "from": "https://kara-campus.or.kr/common/image/ci.svg",
    "algo": 2
+  },
+  "HCPC": {
+   "url": "logos/hcpc_uk.png",
+   "src": "https://www.hcpc-uk.org/Static/images/logo@2x.png",
+   "page": "https://www.hcpc-uk.org/",
+   "from": "www.hcpc-uk.org",
+   "algo": 2
+  },
+  "DHA": {
+   "url": "logos/dha_me.svg",
+   "src": "https://www.dha.gov.ae/",
+   "page": "https://www.dha.gov.ae/",
+   "from": "www.dha.gov.ae",
+   "algo": 2
   }
  },
  "failed": {

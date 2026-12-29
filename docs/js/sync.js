@@ -46,7 +46,7 @@ function buildPrivIntel(){
     PRIV_FIELDS.forEach(k => { if (h[k] !== undefined) keep[k] = h[k]; });
     if (Object.keys(keep).length) hospitals[name] = keep;
   });
-  return { v: 1, hospitals, general: APP.intel?.general || [] };
+  return { v: 1, hospitals, general: APP.intel?.general || [], interview_meta: APP.intel?.interview_meta || null };
 }
 function withPrivIntel(intel){
   if (LOCAL_MODE || !PRIV_INTEL || !intel) return intel;
@@ -55,6 +55,7 @@ function withPrivIntel(intel){
     if (hospitals[name]) hospitals[name] = { ...hospitals[name], ...extra };
   });
   const out = { ...intel, hospitals, general: PRIV_INTEL.general || intel.general };
+  if (PRIV_INTEL.interview_meta) out.interview_meta = PRIV_INTEL.interview_meta;
   return out;
 }
 function setPrivIntel(obj){

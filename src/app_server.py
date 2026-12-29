@@ -388,7 +388,7 @@ class AppHandler(BaseHTTPRequestHandler):
                 self.wfile.write(raw)
                 return
 
-        logo = re.fullmatch(r"/logos/([0-9a-f]{12})\.(png|svg)", path)
+        logo = re.fullmatch(r"/logos/([0-9a-z_-]{3,40})\.(png|svg)", path)
         if logo:
             fpath = ROOT / "docs" / "logos" / f"{logo.group(1)}.{logo.group(2)}"
             if fpath.is_file():
