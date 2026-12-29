@@ -5084,14 +5084,14 @@
       "block": false,
       "auto": true,
       "gt": 2,
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "e9342272074dc990": {
       "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
       "rv": 3,
-      "tries": 2,
+      "tries": 3,
       "time": "23:59",
       "tv": 2,
       "td": "2027-01-04"
@@ -5125,7 +5125,7 @@
       "block": false,
       "auto": true,
       "rv": 3,
-      "tries": 2,
+      "tries": 3,
       "time": "08:00",
       "tv": 2,
       "td": "2027-01-08",
