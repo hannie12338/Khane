@@ -4737,25 +4737,25 @@
       "req": "이미지 공고 — 원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "",
       "tv": 2,
       "td": "2027-01-04",
       "grad": false,
-      "gno": true,
-      "gv": 4
+      "gno": false,
+      "gv": 5
     },
     "af36e36aa10d7b6d": {
-      "req": "경력 3년 이상인 자 필요 (이미지 자동 판독)",
-      "block": true,
+      "req": "다른 직종만 경력 조건 있음, 방사선사 칸은 안 보임 (원문도 확인)",
+      "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "",
       "tv": 2,
       "td": "2027-01-04",
       "grad": false,
-      "gno": true,
-      "gv": 4
+      "gno": false,
+      "gv": 5
     },
     "80931739f905e92c": {
       "req": "공고 경력란: 경력무관",

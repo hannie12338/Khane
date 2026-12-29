@@ -221,6 +221,14 @@ def test_review_fixes_1228():
     # M4: 졸업예정자 '불가'는 적혀 있을 때만
     assert grad_no("졸업예정자 지원 불가") and not grad_no("방사선사 면허 소지자")
     assert grad_ok("면허 취득예정자 지원 가능") and not grad_no("면허 취득예정자 지원 가능")
+    # 여러 직종 공고: 간호사 칸의 '임상 경력 3년'·조리사 칸의 '고등학교 졸업자'를 방사선사 조건으로 읽지 않는다
+    from src.eligibility import classify_ocr
+    multi = ("■ 채용정보 응시 부문 지원 자격 업무 내용\n"
+             "[필수] 전문학사 학위 이상 소지자 간호처 간호사 (진료지원)\n[필수] 간호사 면허 소지자\n[필수] 임상 경력 3년 이상인 자\n"
+             "[필수] 전문학사 학위 이상 소지자 진료처 방사선사 [필수] 최종학력 평점 3.0 이상인 자\n[필수] 방사선사 면허 소지자\n"
+             "[필수] 고등학교 이상 졸업자 조리사 [필수] 한식 조리사 면허 소지자\n")
+    assert not classify_ocr(multi)["block"] and not grad_no(multi)
+    assert classify_ocr(multi.replace("[필수] 방사선사 면허 소지자", "[필수] 방사선사 면허 소지자 [필수] 임상 경력 2년 이상인 자"))["block"]
     print("PASS test_review_fixes_1228")
 
 

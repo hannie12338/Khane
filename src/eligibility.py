@@ -30,10 +30,11 @@ MAX_TRIES = 3
 # 그림 마감일 시도 횟수는 맥(Vision)과 서버(tesseract)를 따로 센다. 서버가 못 읽어도 맥은 계속 시도한다.
 DL_TRIES_KEY = "dl_tries" if sys.platform == "darwin" else "dl_tries_srv"
 MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리면 더 읽지 않는다
-REQ_VER = 2  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고를 다시 읽는다.
+REQ_VER = 3  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고와 그림에서 읽은 제외 조건을 다시 읽는다.
+# 3: 여러 직종을 한 번에 뽑는 공고에서 다른 직종(간호사 등) 칸의 조건을 방사선사 것으로 읽지 않는다
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
-GRAD_VER = 4  # 졸업예정자 판별 방식이 바뀌면 올린다 (4: 불가가 적힌 경우만 gno 로 따로 표시)
+GRAD_VER = 5  # 졸업예정자 판별 방식이 바뀌면 올린다 (4: 불가가 적힌 경우만 gno 로 따로 표시, 5: 다른 직종 칸의 조건은 빼고 본다)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
@@ -50,17 +51,52 @@ _GRAD_DOC = re.compile(r"(?:졸업|취득)\s*\(?\s*예\s*정\s*\)?\s*(?:증\s*�
 _GRAD_MUST = re.compile(r"졸업\s*자\s*\(\s*필\s*수\s*\)|\[\s*필수\s*\][^\[■○●▪※]{0,30}?졸업\s*자(?!\s*(?:및|또는|/|·))")
 
 
+# 여러 직종을 함께 뽑는 공고에서, 조건이 어느 직종 칸에 붙어 있는지 가장 가까운 직종 이름으로 가린다
+_RAD_JOB = re.compile(r"방사선사|방사선\s*(?:과|팀|파트)|영상의학|방사선종양|핵의학")
+_OTHER_JOB = re.compile(
+    r"간호\s*조무사|간호사|전산\s*직|전산|조리\s*(?:사|원)|임상\s*병리|물리\s*치료|작업\s*치료|약사|영양사|사회\s*복지사"
+    r"|치과\s*위생사|의무\s*기록|보건\s*의료\s*정보|행정\s*직|사무\s*직|원무|시설\s*직|미화|보안\s*직|운전\s*원|응급\s*구조사"
+    r"|언어\s*재활|연구\s*원|전공의|의사(?!\s*(?:소통|결정|록|표현))"
+)
+NEAR_JOB = 150
+
+
+def multi_job(text: str) -> bool:
+    """방사선사와 다른 직종을 한 공고에서 같이 뽑는가."""
+    return bool(_RAD_JOB.search(text or "")) and bool(_OTHER_JOB.search(text or ""))
+
+
+def other_job_span(text: str, start: int, end: int) -> bool:
+    """text[start:end] 에 가장 가까운 직종 이름이 방사선사가 아닌 다른 직종이면 True."""
+    best, other = NEAR_JOB + 1, False
+    for rx, is_other in ((_RAD_JOB, False), (_OTHER_JOB, True)):
+        for m in rx.finditer(text, max(0, start - NEAR_JOB), min(len(text), end + NEAR_JOB)):
+            d = start - m.end() if m.end() <= start else (m.start() - end if m.start() >= end else 0)
+            if d < best or (d == best and not is_other):
+                best, other = d, is_other
+    return other
+
+
+def _grad_hits(text: str):
+    multi = multi_job(text)
+    for rx in (_GRAD_NO, _GRAD_MUST):
+        for m in rx.finditer(text):
+            if multi and other_job_span(text, m.start(), m.end()):
+                continue
+            yield m
+
+
 def grad_ok(text: str) -> bool:
     """졸업(예정)자·면허 취득예정자도 지원할 수 있다고 적혀 있는가. 안 적혀 있으면 False."""
     text = re.sub(r"\s+", " ", (text or "").replace("（", "(").replace("）", ")"))
     text = _GRAD_DOC.sub(" ", text)
-    return bool(_GRAD_YES.search(text)) and not _GRAD_NO.search(text) and not _GRAD_MUST.search(text)
+    return bool(_GRAD_YES.search(text)) and next(_grad_hits(text), None) is None
 
 def grad_no(text: str) -> bool:
     """졸업(예정)자·면허 취득예정자는 지원할 수 없다고 적혀 있는가. 언급이 없으면 False(불가로 단정하지 않는다)."""
     text = re.sub(r"\s+", " ", (text or "").replace("（", "(").replace("）", ")"))
     text = _GRAD_DOC.sub(" ", text)
-    return bool(_GRAD_NO.search(text) or _GRAD_MUST.search(text))
+    return next(_grad_hits(text), None) is not None
 
 _SECTION = re.compile(r"응시\s*자격|지원\s*자격|자격\s*요건|자격\s*조건|필수\s*(?:사항|조건)|\[필수\]")
 _EXP = re.compile(
@@ -269,6 +305,8 @@ def classify_ocr(text: str, title: str = "") -> Optional[Dict[str, Any]]:
     if result["block"]:
         return {"req": result["req"] + " (이미지 자동 판독)", "block": True}
     bed = _BED.search(text)
+    if bed and multi_job(text) and other_job_span(text, bed.start(), bed.end()):
+        bed = None
     if bed:
         return {"req": f"{bed.group(1)}병상 이상 병원 경력 조건 (이미지 자동 판독, 원문 확인)", "block": True}
     return {"req": "이미지 공고 — 원문에서 확인 필요", "block": False}
@@ -310,7 +348,12 @@ def classify(text: str, title: str = "") -> Dict[str, Any]:
     if not start or not re.search(r"면허|자격증", text[start.start():start.start() + 1200]):
         return {"req": " · ".join(conds) or UNKNOWN, "block": bool(conds)}
     area = text[start.start():start.start() + 1200]
+    multi = multi_job(text)
+    other_only = False
     for m in _EXP.finditer(area):
+        if multi and other_job_span(area, m.start(), m.end()):  # 간호사 등 다른 직종 칸의 경력 조건
+            other_only = True
+            continue
         before = area[:m.start()]
         last_pref = max((x.end() for x in _PREFER.finditer(before)), default=-1)
         last_req = max((x.end() for x in _REQUIRE.finditer(before)), default=-1)
@@ -320,6 +363,8 @@ def classify(text: str, title: str = "") -> Dict[str, Any]:
         break
     if conds:
         return {"req": " · ".join(conds), "block": True}
+    if other_only:
+        return {"req": "다른 직종만 경력 조건 있음, 방사선사 칸은 안 보임 (원문도 확인)", "block": False}
     return {"req": "필수 경력 조건 안 보임 (원문도 확인)", "block": False}
 
 
@@ -504,7 +549,8 @@ def update_eligibility(
             done += 1
             finish()
             continue
-        recheck = bool(old and old.get("auto") and not old.get("block") and old.get("rv", 0) < REQ_VER
+        recheck = bool(old and old.get("auto") and old.get("rv", 0) < REQ_VER
+                       and (not old.get("block") or "이미지 자동 판독" in str(old.get("req", "")))
                        and j.get("tier") in TIERS and j.get("tier") != "일반종합")
         retry = retry or recheck
         if old and not retry and "time" in old and not stale_time:
@@ -568,7 +614,10 @@ def update_eligibility(
                 if result["req"] == UNKNOWN:
                     result = classify_ocr(ocr_images(image_urls(raw, url), image_getter), title) or result
             if recheck and result["req"] == UNKNOWN:
-                result = {"req": old.get("req", UNKNOWN), "block": False}
+                if old.get("block"):  # 그림을 다시 못 읽었으면 예전 제외 판정을 그대로 둔다
+                    result = {"req": old.get("req", UNKNOWN), "block": True}
+                else:
+                    result = {"req": old.get("req", UNKNOWN), "block": False}
             entry = {**result, "auto": True, "rv": REQ_VER}
             if result["req"] == UNKNOWN:
                 entry["tries"] = (old or {}).get("tries", 0) + 1
