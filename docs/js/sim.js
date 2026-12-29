@@ -1,7 +1,34 @@
 // 서류 통과 추정 시뮬레이터. 화면 연결은 index.html 이 initSim()을 부를 때 한다.
 // === Pass Probability Simulator (Web Worker 10,000-iter Monte Carlo) ===
 const SIM_STORAGE_KEY = "radSimProfile";
-const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", age:"", has_ri:false, certs:{} };
+const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", age:"", has_ri:false, toeic_date:"", license_date:"", certs:{} };
+
+// 토익 2년 유효기간 계산 (만료일 및 남은 일수)
+function toeicExpiryInfo(toeicDateStr){
+  if (!toeicDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(toeicDateStr)) return null;
+  const [y, m, d] = toeicDateStr.split("-").map(Number);
+  const exp = new Date(Date.UTC(y + 2, m - 1, d));
+  const expStr = exp.toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const leftDays = Math.round((Date.parse(expStr) - Date.parse(today)) / 86400000);
+  return { expStr, leftDays, expired: leftDays < 0, soon: leftDays >= 0 && leftDays <= 30 };
+}
+function renderSimExpiryNote(prof){
+  const box = $("simExpiryNote"); if (!box) return;
+  const parts = [];
+  const ti = toeicExpiryInfo(prof?.toeic_date);
+  if (ti){
+    if (ti.expired) parts.push(`<span style="color:var(--danger);font-weight:700">⚠ 토익 만료됨 (${ti.expStr})</span>`);
+    else if (ti.soon) parts.push(`<span style="color:var(--amber);font-weight:700">⚠ 토익 만료 임박 (${ti.expStr}, D-${ti.leftDays})</span>`);
+    else parts.push(`토익 만료일 ${ti.expStr} (D-${ti.leftDays})`);
+  }
+  const lic = prof?.license_date || "";
+  if (lic) parts.push(`면허 발급일 ${lic}`);
+  else parts.push(`면허 미발급 상태 (국시 합격 발표 2027-01-08 기준 — '면허 소지자' 공고에 주의 칩 표시)`);
+  if (!ti && !lic){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = parts.join(" · ");
+}
 let SIM_PARAMS = null;
 let SIM_RESULTS = [];
 let SIM_BAND = "";
@@ -101,6 +128,8 @@ function validateAndReadSimForm(){
       kuksi,
       age,
       has_ri: riLevel === "ri" || riLevel === "sri",
+      toeic_date: ($("simToeicDate")?.value || "").trim(),
+      license_date: ($("simLicenseDate")?.value || "").trim(),
       certs,
     },
   };
@@ -126,6 +155,9 @@ function writeSimForm(p){
   $("simTrack").value = v.track;
   $("simKuksi").value = v.kuksi === "" || v.kuksi == null ? "" : v.kuksi;
   if ($("simAge")) $("simAge").value = v.age === "" || v.age == null ? "" : v.age;
+  if ($("simToeicDate")) $("simToeicDate").value = v.toeic_date || "";
+  if ($("simLicenseDate")) $("simLicenseDate").value = v.license_date || "";
+  renderSimExpiryNote(v);
   if ($("simRiLevel")) $("simRiLevel").value = nc.ri_level;
   if ($("simHist")) $("simHist").value = nc.hist ? String(nc.hist) : "";
   if ($("simCom")) $("simCom").value = nc.com ? String(nc.com) : "";
@@ -843,12 +875,23 @@ $("simExpTier").addEventListener("change", () => {
   if (isNone) $("simExpMonths").value = 0;
   else if (Number($("simExpMonths").value || 0) === 0) $("simExpMonths").value = 12;
 });
-["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simAge","simRiLevel"].forEach(id => {
+["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simAge","simRiLevel","simToeicDate","simLicenseDate"].forEach(id => {
+  if (!$(id)) return;
   $(id).addEventListener("input", () => {
     clearTimeout(SIM_DEBOUNCE);
-    SIM_DEBOUNCE = setTimeout(runSimAll, 120);
+    SIM_DEBOUNCE = setTimeout(() => {
+      const check = validateAndReadSimForm();
+      if (check.ok) renderSimExpiryNote(check.profile);
+      runSimAll();
+      if (typeof renderJobs === "function" && APP.docs?.jobs?.length) renderJobs();
+    }, 120);
   });
-  $(id).addEventListener("change", runSimAll);
+  $(id).addEventListener("change", () => {
+    const check = validateAndReadSimForm();
+    if (check.ok) renderSimExpiryNote(check.profile);
+    runSimAll();
+    if (typeof renderJobs === "function" && APP.docs?.jobs?.length) renderJobs();
+  });
 });
 ["simHist","simCom","simSpeak","simGtelp","simGrad","simNcsEdu","simDataCert","simNdt","simRa","simUs","simUw","simFlagDrive","simFlagNuc","simFlagRpe","simFlagBme","simFlagCro","simFlagKor"].forEach(id => {
   const el = $(id);

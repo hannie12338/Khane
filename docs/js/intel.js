@@ -39,21 +39,35 @@ function findHospitalIntel(orgName){
 let HI_CACHE = { map: null, norm: null, hit: null };
 
 let LAST_SHEET_FOCUS = null;
+let INTEL_CMP = []; // 2-10: 병원 2~3곳 비교 목록
+let _SHEET_PUSHED_STATE = false;
 function showSheetModal(){
   LAST_SHEET_FOCUS = document.activeElement;
   $("intelModal").hidden = false;
   document.body.style.overflow = "hidden";
   if ($("sheetBody")) $("sheetBody").scrollTop = 0;
+  if (!_SHEET_PUSHED_STATE){
+    try { history.pushState({ radSheet: 1 }, ""); _SHEET_PUSHED_STATE = true; } catch (e) {}
+  }
   setTimeout(() => { try { $("btnCloseSheet")?.focus(); } catch (e) {} }, 20);
 }
-function closeSheetModal(){
+function closeSheetModal(fromPop=false){
   $("intelModal").hidden = true;
   document.body.style.overflow = "";
+  if (!fromPop && _SHEET_PUSHED_STATE){
+    _SHEET_PUSHED_STATE = false;
+    try { if (history.state && history.state.radSheet) history.back(); } catch (e) {}
+  } else {
+    _SHEET_PUSHED_STATE = false;
+  }
   if (LAST_SHEET_FOCUS && typeof LAST_SHEET_FOCUS.focus === "function"){
     try { LAST_SHEET_FOCUS.focus(); } catch (e) {}
   }
   LAST_SHEET_FOCUS = null;
 }
+window.addEventListener("popstate", () => {
+  if ($("intelModal") && !$("intelModal").hidden) closeSheetModal(true);
+});
 
 async function openIntelSheet(orgName, initialCat=""){
   if (APP.intel?.partial) await ensureIntel();
@@ -99,6 +113,98 @@ function hospitalCoverage(name, h){
   const inJobs = (APP.docs?.jobs || []).some(j => normOrgKey(j.org) === nk);
   if (inJobs || h?.tier === "공공·의료원") return { code: "agg", label: "채용 사이트로만", cls: "amber", tracked: null };
   return { code: "none", label: "미감시", cls: "muted", tracked: null };
+}
+
+// 2-2: 병원 채용 이력 (jobs.json hospitals[].history)
+function hospitalHistory(name){
+  const nk = normOrgKey(name);
+  const matches = (APP.docs?.hospitals || []).filter(x => normOrgKey(x.name) === nk && x.history && x.history.total > 0);
+  if (!matches.length) return null;
+  matches.sort((a, b) => (b.history.total || 0) - (a.history.total || 0));
+  return matches[0].history;
+}
+function historyPeakLine(hist){
+  if (!hist || !hist.total) return "";
+  const counts = {};
+  if (hist.by_month && Object.keys(hist.by_month).length){
+    Object.entries(hist.by_month).forEach(([mm, v]) => { counts[Number(mm)] = (v.reg || 0) + (v.other || 0); });
+  } else {
+    (hist.recent || []).forEach(r => { const mm = Number(String(r.month || "").slice(5, 7)); if (mm) counts[mm] = (counts[mm] || 0) + 1; });
+  }
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([m]) => Number(m)).sort((a, b) => a - b);
+  if (top.length) return `보통 ${top.join("·")}월 채용 (누적 ${hist.total}건${hist.regular ? ` · 정규 ${hist.regular}` : ""})`;
+  return hist.last_month ? `최근 ${hist.last_month} 채용 (누적 ${hist.total}건)` : `누적 ${hist.total}건`;
+}
+function renderHistorySection(hist){
+  if (!hist || !hist.total) return "";
+  const bm = {};
+  if (hist.by_month && Object.keys(hist.by_month).length){
+    Object.entries(hist.by_month).forEach(([mm, v]) => { bm[Number(mm)] = { reg: v.reg || 0, other: v.other || 0 }; });
+  } else {
+    (hist.recent || []).forEach(r => {
+      const mm = Number(String(r.month || "").slice(5, 7));
+      if (!mm) return;
+      bm[mm] = bm[mm] || { reg: 0, other: 0 };
+      if (r.type === "정규직") bm[mm].reg++; else bm[mm].other++;
+    });
+  }
+  const maxV = Math.max(1, ...Array.from({ length: 12 }, (_, i) => (bm[i+1]?.reg || 0) + (bm[i+1]?.other || 0)));
+  const bars = Array.from({ length: 12 }, (_, i) => {
+    const m = i + 1, reg = bm[m]?.reg || 0, oth = bm[m]?.other || 0, tot = reg + oth;
+    const hPx = tot ? Math.max(8, Math.round(tot / maxV * 48)) : 2;
+    const regPx = tot ? Math.round(reg / tot * hPx) : 0;
+    const othPx = tot ? Math.max(0, hPx - regPx) : 0;
+    return `<div class="hist-col" title="${m}월: 정규 ${reg}건 · 계약/기타 ${oth}건"><div class="hist-stk" style="height:${hPx}px">${regPx ? `<div class="hist-reg" style="height:${regPx}px"></div>` : ""}${othPx ? `<div class="hist-oth" style="height:${othPx}px"></div>` : ""}</div><span class="hist-m">${m}</span></div>`;
+  }).join("");
+  const rec = (hist.recent || []).slice(0, 5);
+  return `<div class="sheet-sec"><h3 class="sheet-sec-title">채용 이력 <span style="color:var(--faint);font-weight:500">(누적 ${hist.total}건 · 정규 ${hist.regular || 0}건)</span></h3>
+    <div class="exam-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--faint);margin-bottom:4px">
+        <span>${esc(historyPeakLine(hist))}</span>
+        <span><span style="color:var(--accent)">■</span> 정규 · <span style="color:var(--amber)">■</span> 계약/기타</span>
+      </div>
+      <div class="hist-bars">${bars}</div>
+      ${rec.length ? `<ul class="hist-rec">${rec.map(r => `<li><b>${esc(r.month || "-")}</b> ${r.type ? `[${esc(r.type)}] ` : ""}${esc(r.field || "")}</li>`).join("")}</ul>` : ""}
+    </div></div>`;
+}
+
+// 2-10: 병원 2~3곳 나란히 비교 모달
+function openHospitalCompare(){
+  if (INTEL_CMP.length < 2){ toast("비교할 병원을 2~3곳 선택해 주세요."); return; }
+  SHEET_HOSP = "";
+  const items = INTEL_CMP.map(nm => ({ name: nm, h: (APP.intel?.hospitals || {})[nm] || {} }));
+  $("sheetTitle").textContent = `병원 비교 (${items.length}곳)`;
+  setSheetLogo("");
+  $("sheetSub").innerHTML = items.map(x => `<span class="icat-tag">${esc(x.name)}</span>`).join("");
+  const row = (lbl, fn) => `<tr><th>${lbl}</th>${items.map(x => `<td>${fn(x)}</td>`).join("")}</tr>`;
+  $("sheetBody").innerHTML = `<div style="overflow-x:auto"><table class="cmp-tbl">
+    <thead><tr><th>항목</th>${items.map(x => `<td><b>${esc(x.name)}</b></td>`).join("")}</tr></thead>
+    <tbody>
+      ${row("등급·병상", x => `${esc(x.h.tier || "-")}${x.h.beds ? ` · ${Number(x.h.beds).toLocaleString()}병상` : ""}`)}
+      ${row("위치", x => esc(x.h.place || x.h.region || "-"))}
+      ${row("블라인드", x => esc(x.h.blind ? (BLIND_LABEL[x.h.blind.type] || "블라인드") : "일반/미기재"))}
+      ${row("공인영어", x => esc(x.h.apply_meta?.toeic || "-"))}
+      ${row("필기·역검", x => esc(x.h.apply_meta?.test || "-"))}
+      ${row("국시 반영", x => esc(x.h.apply_meta?.kuksi || "-"))}
+      ${row("중복지원", x => esc(x.h.group_policy || "특이사항 없음"))}
+      ${row("채용 이력", x => esc(historyPeakLine(hospitalHistory(x.name)) || "-"))}
+      ${row("보유 장비", x => { const ec = x.h.equipment_counts || {}; return ["MRI","CT","Angio","RT","NM"].filter(k => ec[k] > 0).map(k => `${k} ${ec[k]}`).join(" · ") || "-"; })}
+    </tbody></table></div>`;
+  $("sheetFootNote").textContent = "병원 최대 3곳 나란히 비교";
+  $("sheetFootActs").innerHTML = `<button type="button" class="btn sm" id="btnClearCmp">선택 비우기</button>`;
+  $("btnClearCmp")?.addEventListener("click", () => { INTEL_CMP = []; closeSheetModal(); renderIntelTab(); });
+  showSheetModal();
+}
+function renderIntelCmpBar(){
+  const bar = $("intelCmpBar"); if (!bar) return;
+  if (!INTEL_CMP.length){ bar.hidden = true; bar.innerHTML = ""; return; }
+  bar.hidden = false;
+  bar.innerHTML = `<span style="font-size:12px;font-weight:700">비교 선택 (${INTEL_CMP.length}/3):</span>` +
+    INTEL_CMP.map(nm => `<span class="icat-tag">${esc(nm)}</span>`).join("") +
+    `<button type="button" class="btn sm primary" id="btnRunCmp" style="margin-left:auto"${INTEL_CMP.length < 2 ? " disabled" : ""}>나란히 비교</button>` +
+    `<button type="button" class="btn sm" id="btnResetCmp">초기화</button>`;
+  $("btnRunCmp")?.addEventListener("click", openHospitalCompare);
+  $("btnResetCmp")?.addEventListener("click", () => { INTEL_CMP = []; renderIntelTab(); });
 }
 
 // 폰에서는 창이 길어져서, 지원 조건(블라인드·지원 요건)만 펴 두고 나머지는 제목을 눌러 펴게 한다
@@ -156,6 +262,8 @@ function renderIntelSheet(){
   if (hasCv) webChips.push(["_cv", vision ? "핵심가치·비전" : "핵심가치", (cv.values||[]).length + (vision ? 1 : 0)]);
   if (issues.length) webChips.push(["_is", "주요 이슈", issues.length]);
   if (upcoming.length) webChips.push(["_up", "도입예정", upcoming.length]);
+  const hospHist = hospitalHistory(found.name);
+  if (hospHist && hospHist.total > 0) webChips.push(["_hist", "채용 이력", hospHist.total]);
   if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
 
@@ -189,6 +297,7 @@ function renderIntelSheet(){
       <div class="exam-box"><ul style="margin:0;padding-left:17px;font-size:12.5px;color:var(--ink-2);line-height:1.55">${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
   if (issues.length && (!SHEET_CAT || SHEET_CAT === "_is")) html += listSec("주요 이슈", issues);
   if (upcoming.length && (!SHEET_CAT || SHEET_CAT === "_up")) html += listSec("도입예정", upcoming);
+  if (hospHist && hospHist.total > 0 && (!SHEET_CAT || SHEET_CAT === "_hist")) html += renderHistorySection(hospHist);
   if (hasAm && (!SHEET_CAT || SHEET_CAT === "_am")){
     const am = h.apply_meta || {};
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">지원 요건 · 자소서 · 중복지원 규정</h3>
@@ -243,20 +352,33 @@ function renderIntelSheet(){
     ? "공식 공개 정보(장비·가치·규정) + 로컬 참고 후기"
     : "공식 공개 정보 (의료장비 현황 · 논문 · 병원 공식 공고·핵심가치)";
   const careerHref = hospMeta?.site || h.career_url || "";
+  const isFav = typeof loadFavHospitals === "function" && loadFavHospitals().includes(found.name);
   $("sheetFootActs").innerHTML =
+    `<button type="button" class="btn sm${isFav ? " primary" : ""}" id="btnSheetFav">${isFav ? "🔔 찜함 · 공고 알림 켜짐" : "🔔 이 병원 공고 알림"}</button>` +
     (openCnt > 0 ? `<button type="button" class="btn sm primary" id="btnSheetJobs">접수 중 공고 ${openCnt}건 보기</button>` : "") +
     (careerHref ? `<a class="btn sm" style="text-decoration:none" href="${esc(safeUrl(careerHref))}" target="_blank" rel="noopener">채용사이트 &#8599;</a>` : "");
+  $("btnSheetFav")?.addEventListener("click", () => {
+    if (typeof loadFavHospitals !== "function") return;
+    const cur = new Set(loadFavHospitals());
+    if (cur.has(found.name)){ cur.delete(found.name); toast(`${found.name} 공고 알림을 껐어요.`); }
+    else { cur.add(found.name); toast(`${found.name} 찜 완료! 새 공고 시 소리 알림 & 목록 상단에 표시돼요.`, "ok"); }
+    saveFavHospitals([...cur]);
+    renderIntelSheet();
+    renderIntelTab();
+    if (typeof renderJobs === "function") renderJobs();
+  });
   const btnJobs = $("btnSheetJobs");
   if (btnJobs) btnJobs.addEventListener("click", () => {
-    closeSheetModal(); // 그냥 숨기면 화면 스크롤 잠금이 남는다
+    closeSheetModal();
     setTab("jobs");
     STAR_ONLY = false; DEPT = "";
-    // 일반종합 병원이나 경력 제외가 켜져 있으면 빈 목록이 나와서, 이 병원 공고가 다 보이게 푼다
-    // (저장된 설정은 그대로 두고 이번 화면에서만 푼다)
     if (JOB_TIERS.size) (APP.docs.jobs || []).forEach(j => { if (dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name)) JOB_TIERS.add(j.tier); });
     syncJobTierPills(); $("hideCond").checked = false;
     $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; if ($("fMod")) $("fMod").value = ""; $("onlyGrad").checked = false;
-    $("q").value = hospMeta?.name || found.name;
+    if ($("onlyNew")) $("onlyNew").checked = false;
+    if ($("onlyFav")) $("onlyFav").checked = false;
+    const matchedJob = (APP.docs.jobs || []).find(j => dleft(j) >= 0 && normOrgKey(j.org) === normOrgKey(found.name));
+    $("q").value = matchedJob?.org || hospMeta?.name || found.name;
     drawDeptChips();
     renderJobs();
   });
@@ -669,7 +791,11 @@ function renderIntelTab(){
       const tm = tierMeta(h.tier);
       const cov = hospitalCoverage(h.name, h);
       const covStyle = cov.code === "direct" ? "color:var(--ok);border-color:var(--ok-line)" : cov.code === "agg" ? "color:var(--amber);border-color:var(--amber-line)" : "";
+      const isFav = typeof loadFavHospitals === "function" && loadFavHospitals().includes(h.name);
+      const histLine = historyPeakLine(hospitalHistory(h.name));
+      const inCmp = INTEL_CMP.includes(h.name);
       const extraBadges = [`<span class="icat-tag" style="${covStyle}">${esc(cov.label)}</span>`];
+      if (isFav) extraBadges.unshift('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">🔔 찜함</span>');
       if (h.key_equipment && Object.values(h.key_equipment).some(a => a && a.length)) extraBadges.push('<span class="icat-tag" style="color:var(--accent);border-color:var(--accent-line)">장비</span>');
       if (h.core_values?.mission) extraBadges.push('<span class="icat-tag" style="color:var(--ok);border-color:var(--ok-line)">핵심가치</span>');
       if (h.blind) extraBadges.push(`<span class="icat-tag">${BLIND_LABEL[h.blind.type]||"블라인드"}</span>`);
@@ -681,16 +807,27 @@ function renderIntelTab(){
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
           <h3>${esc(h.name)}</h3>
+          <button type="button" class="icard-cmp" data-cmp-hosp="${esc(h.name)}" aria-pressed="${inCmp}">${inCmp ? "비교중" : "+ 비교"}</button>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           <span class="tier-micro ${tm.cls}">${esc(h.tier)}</span>
           <span style="font-size:11.5px;color:var(--faint)">${esc(h.place||h.region||"")}${(showChat && h.latest_date) ? ` · 최신 ${esc(h.latest_date)}` : ""}</span>
         </div>
+        ${histLine ? `<div style="font-size:11.5px;color:var(--accent);font-weight:600;margin-top:2px">${esc(histLine)}</div>` : ""}
         <p class="icard-sum">${esc(subSummary)}</p>
         <div class="icard-tags">${tags}</div>
       </div>`;
     }).join("");
+    $("intelGrid").querySelectorAll("[data-cmp-hosp]").forEach(btn => btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const nm = btn.dataset.cmpHosp;
+      if (INTEL_CMP.includes(nm)) INTEL_CMP = INTEL_CMP.filter(x => x !== nm);
+      else if (INTEL_CMP.length >= 3) { toast("최대 3곳까지 비교할 수 있어요."); return; }
+      else INTEL_CMP.push(nm);
+      renderIntelTab();
+    }));
     $("intelGrid").querySelectorAll("[data-intel-hosp]").forEach(el => el.addEventListener("click", () => openIntelSheet(el.dataset.intelHosp)));
+    renderIntelCmpBar();
     $("emptyIntel").hidden = list.length > 0;
   } else if (INTEL_MODE === "future"){
     const row = (k,v) => `<li><strong>${k}</strong> ${esc(v)}</li>`;

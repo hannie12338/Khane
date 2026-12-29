@@ -737,6 +737,19 @@
   .ap-qlinks{display:inline-flex;gap:6px;margin-left:auto;align-items:center}
   .ap-qlink{font-size:11px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--surface)}
   .ap-qlink:hover{border-color:var(--accent-line)}
+  .hist-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:74px;padding:6px 4px 2px}
+  .hist-col{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+  .hist-stk{width:100%;max-width:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;border-radius:3px;overflow:hidden;min-height:2px;background:var(--line)}
+  .hist-reg{background:var(--accent);width:100%}
+  .hist-oth{background:var(--amber);width:100%}
+  .hist-m{font-size:10px;color:var(--faint)}
+  .hist-rec{margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--ink-2);line-height:1.55}
+  .cmp-bar{position:sticky;bottom:14px;z-index:20;margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--accent-line);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .cmp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .cmp-tbl th,.cmp-tbl td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .cmp-tbl th{color:var(--faint);font-weight:600;white-space:nowrap;width:88px}
+  .icard-cmp{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);cursor:pointer}
+  .icard-cmp[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
   .sheet-item{
     background:var(--surface-subtle);border:1px solid var(--line);border-radius:var(--r-md);
     padding:10px 12px;margin-bottom:7px;font-size:13px;color:var(--ink);line-height:1.52;
@@ -1848,6 +1861,7 @@
         </select>
         <select id="sort">
           <option value="deadline" selected>마감 임박순 (기본)</option>
+          <option value="eligible">지원 가능 우선</option>
           <option value="tier">병원 등급순</option>
           <option value="salary">급여순 (의원·로컬)</option>
           <option value="seen">최근 발견순</option>
@@ -1868,6 +1882,8 @@
         <button type="button" data-jkind="alba" aria-pressed="false">알바 <span id="albaCnt"></span></button>
       </div>
       <div class="jobs-toggles">
+        <label class="toggle-chip" id="onlyNewWrap" hidden><input type="checkbox" id="onlyNew"><span>새 공고 <b id="newSinceCnt">0</b></span></label>
+        <label class="toggle-chip" id="onlyFavWrap" hidden><input type="checkbox" id="onlyFav"><span>찜한 병원만</span></label>
         <label class="toggle-chip" id="onlyWkWrap" hidden><input type="checkbox" id="onlyWk"><span>토·일 근무만</span></label>
         <label class="toggle-chip"><input type="checkbox" id="hideCond"><span>경력 필수 공고 제외</span></label>
         <label class="toggle-chip"><input type="checkbox" id="onlyGrad"><span>졸업예정자 안 되는 곳 숨기기</span></label>
@@ -2162,6 +2178,7 @@
         </select>
       </div>
       <div class="intel-grid" id="intelGrid"></div>
+      <div class="cmp-bar" id="intelCmpBar" hidden></div>
       <div class="empty" id="emptyIntel" hidden>조건에 맞는 병원이 없습니다.</div>
     </div>
 
@@ -2267,7 +2284,16 @@
             <option value="sri">SRI 감독자면허</option>
           </select>
         </div>
+        <div class="sim-field">
+          <label for="simToeicDate">토익 응시일 (선택 · 2년 유효)</label>
+          <input type="date" id="simToeicDate">
+        </div>
+        <div class="sim-field">
+          <label for="simLicenseDate">면허 발급일 (미발급 시 비움)</label>
+          <input type="date" id="simLicenseDate">
+        </div>
       </div>
+      <div id="simExpiryNote" style="font-size:12px;margin:6px 0 2px;color:var(--faint)" hidden></div>
 
       <details class="sim-ext-box" id="simExtDetails">
         <summary>

@@ -660,6 +660,59 @@ function applyJobView(){
   if (map){ $("ongoingFold").hidden = true; drawJobMap(); }
 }
 
+// 2-6: 지난번 방문 이후 새 공고 판별용 시각 (기기별)
+const LAST_VISIT_KEY = "radLastSeenAt";
+let PREV_VISIT_AT = "";
+try { PREV_VISIT_AT = localStorage.getItem(LAST_VISIT_KEY) || ""; } catch (e) {}
+function markVisitNow(){
+  try {
+    const now = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 16).replace("T", " ");
+    localStorage.setItem(LAST_VISIT_KEY, now);
+  } catch (e) {}
+}
+function isNewSinceVisit(j){
+  if (!PREV_VISIT_AT || !j?.first_seen) return false;
+  return String(j.first_seen) > PREV_VISIT_AT;
+}
+function jobEligibilityScore(j){
+  let pen = 0;
+  if (ELIG[j.id]?.block) pen += 100;
+  if (needsCondition(j)) pen += 40;
+  if (gradNo(j)) pen += 30;
+  const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : null;
+  if (prof && !prof.license_date && /면허\s*소지자/.test(`${j.field||""} ${ELIG[j.id]?.info||""}`) && !gradOk(j)) pen += 20;
+  return pen;
+}
+function jobDateCertChips(j){
+  if (typeof loadSimProfile !== "function") return "";
+  const prof = loadSimProfile();
+  let out = "";
+  const ti = (typeof toeicExpiryInfo === "function") ? toeicExpiryInfo(prof.toeic_date) : null;
+  const intel = findHospitalIntel(j.org)?.data;
+  const needsToeic = !!(intel?.apply_meta?.toeic && /\d{3}/.test(intel.apply_meta.toeic));
+  if (ti && needsToeic){
+    const dl = j.deadline && j.deadline < "2090" ? j.deadline.slice(0, 10) : "";
+    if (ti.expired || (dl && ti.expStr < dl)) out += `<span class="emp-chip" style="border-color:var(--danger);color:var(--danger)">토익 만료</span>`;
+    else if (ti.soon) out += `<span class="emp-chip" style="border-color:var(--amber-line);color:var(--amber)">토익 만료 예정</span>`;
+  }
+  const reqTxt = `${j.field || ""} ${j.note || ""} ${ELIG[j.id]?.info || ""} ${ELIG[j.id]?.req || ""}`;
+  if (!prof.license_date && /면허\s*소지자|면허증\s*소지/.test(reqTxt) && !gradOk(j)){
+    out += `<span class="emp-chip" style="border-color:var(--amber-line);color:var(--amber)" title="내 스펙에 면허 발급일이 비어 있어 면허 소지자 조건을 확인해 주세요">면허 소지 확인</span>`;
+  }
+  return out;
+}
+function warnConflictIfAny(orgName){
+  if (typeof PREP_CONFLICT_GROUPS === "undefined" || !orgName) return;
+  const k = normOrgKey(orgName);
+  const hitGroup = PREP_CONFLICT_GROUPS.find(g => g.members.some(m => normOrgKey(m) === k));
+  if (!hitGroup) return;
+  const apps = typeof loadApps === "function" ? loadApps() : {};
+  const activeOther = Object.values(apps).find(r => r && !r.del && normOrgKey(r.org) !== k && hitGroup.members.some(m => normOrgKey(m) === normOrgKey(r.org)) && !/탈락|미응시/.test(apProgress(r)));
+  if (activeOther){
+    toast(`⚠ 중복지원 주의 (${hitGroup.group}): 이미 '${activeOther.org}' 지원/예정 중 — ${hitGroup.rule}`, "err");
+  }
+}
+
 function renderJobs(){
   const q = $("q").value.trim().toLowerCase();
   const reg = $("fRegion").value;
@@ -672,6 +725,11 @@ function renderJobs(){
   $("albaCnt").textContent = list.filter(j => j.left >= 0 && isAlba(j)).length;
   $("onlyWkWrap").hidden = !alba;
   const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬" && !isAlba(j));
+  const newSinceCnt = PREV_VISIT_AT ? openHospList.filter(isNewSinceVisit).length : 0;
+  if ($("onlyNewWrap")) $("onlyNewWrap").hidden = newSinceCnt === 0;
+  if ($("newSinceCnt")) $("newSinceCnt").textContent = newSinceCnt;
+  const favSet = new Set((typeof loadFavHospitals === "function" ? loadFavHospitals() : []).map(normOrgKey));
+  if ($("onlyFavWrap")) $("onlyFavWrap").hidden = favSet.size === 0;
   const soonCount = openHospList.filter(j => j.left <= 3).length;
   $("sOpen").textContent = openHospList.length + "건";
   $("sOpenSub").textContent = soonCount > 0 ? `3일내 마감 ${soonCount}건` : "접수 중";
@@ -708,6 +766,8 @@ function renderJobs(){
     if ($("fMod")?.value && !modMatch(findHospitalIntel(j.org)?.data, $("fMod").value)) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
     if ($("onlyGrad").checked && gradNo(j)) return false;
+    if ($("onlyNew")?.checked && !isNewSinceVisit(j)) return false;
+    if ($("onlyFav")?.checked && !favSet.has(normOrgKey(j.org))) return false;
     if (q){
       const hay = `${j.org} ${j.field} ${j.place} ${deptLabel(j.dept)} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${ELIG[j.id]?.info||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -744,6 +804,15 @@ function renderJobs(){
       if (a.left !== b.left) return a.left - b.left;
       if (tierOrder(a.tier) !== tierOrder(b.tier)) return tierOrder(a.tier) - tierOrder(b.tier);
       return a.org.localeCompare(b.org, "ko");
+    }
+    const af = favSet.has(normOrgKey(a.org)) ? 0 : 1;
+    const bf = favSet.has(normOrgKey(b.org)) ? 0 : 1;
+    if (af !== bf) return af - bf;
+    if (sort === "eligible"){
+      const ea = jobEligibilityScore(a), eb = jobEligibilityScore(b);
+      if (ea !== eb) return ea - eb;
+      if (deadlineBucket(a) !== deadlineBucket(b)) return deadlineBucket(a) - deadlineBucket(b);
+      return a.left - b.left;
     }
     if (sort === "salary"){
       const sa = Number(a.salary_est||0), sb = Number(b.salary_est||0);
@@ -862,8 +931,8 @@ function renderJobs(){
           </div>
         </td>
         <td class="col-title">
-          <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}</div>
-          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
+          <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}${isNewSinceVisit(j) && !newBadge ? '<span class="new-badge">새</span>' : ""}</div>
+          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j)}${jobDateCertChips(j)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
@@ -953,6 +1022,7 @@ function setupJobTableDelegation(){
     }
     const prevStage = stageOf(getBookmark(id));
     await saveBookmark(id, { starred: !!stage, stage, memo });
+    if (stage === "지원완료" || stage === "지원예정") warnConflictIfAny((window._JOB_BY_ID || {})[id]?.org);
     if (stage === "지원완료") apFromJob(id, stage, prevStage !== "지원완료");
     else {
       if (rec && !rec.del && rec.applied) apPut("j:" + id, { ...rec, applied: "", s: ["","","",""], term: apTermOf(rec.due) });
@@ -971,15 +1041,18 @@ function setupJobTableDelegation(){
         const nextStar = !cur.starred;
         const nextStage = nextStar ? (stageOf({ stage: cur.stage }) || "지원예정") : (stageOf({ stage: cur.stage }) === "지원완료" ? "지원완료" : "");
         await saveBookmark(id, { starred: nextStar, stage: nextStage });
+        if (nextStar) warnConflictIfAny((window._JOB_BY_ID || {})[id]?.org);
         apOnStar(id, nextStar);
         toast(nextStar ? "지원 예정에 담았어요. 지원 현황에도 생겨요." : nextStage === "지원완료" ? "별표를 뺐어요. 지원한 공고라 목록과 지원 현황에는 남겨 둬요." : "별표를 뺐어요. 지원 현황에서도 뺐어요.");
         return;
       }
       const openBtn = e.target.closest("[data-bm-open]");
       if (openBtn){
+        const sy = window.scrollY;
         const id = openBtn.dataset.bmOpen;
         OPEN_DRAWER_ID = (OPEN_DRAWER_ID === id) ? null : id;
         renderJobs();
+        window.scrollTo({ top: sy, behavior: "instant" });
         return;
       }
       const dismissBtn = e.target.closest("[data-bm-dismiss]");
@@ -1100,7 +1173,9 @@ if ($("btnMobFilter")) $("btnMobFilter").addEventListener("click", () => {
 });
 try { $("hideCond").checked = localStorage.getItem("radHideCond") === "1"; } catch(e){}
 $("hideCond").addEventListener("change", () => { try { localStorage.setItem("radHideCond", $("hideCond").checked ? "1" : "0"); } catch(e){} });
-["fRegion","fType","fBlind","fMod","sort","hideCond","onlyGrad","onlyWk"].forEach(id => { if ($(id)) $(id).addEventListener("input", () => renderJobs()); });
+["fRegion","fType","fBlind","fMod","sort","hideCond","onlyGrad","onlyWk","onlyNew","onlyFav"].forEach(id => { if ($(id)) $(id).addEventListener("input", () => renderJobs()); });
+window.addEventListener("pagehide", markVisitNow);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") markVisitNow(); });
 $("q").addEventListener("input", debounced(() => renderJobs()));
 $("fDept").addEventListener("input", () => {
   STAR_ONLY = false;
