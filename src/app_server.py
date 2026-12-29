@@ -401,6 +401,20 @@ class AppHandler(BaseHTTPRequestHandler):
                 self.wfile.write(raw)
                 return
 
+        equip_img = re.fullmatch(r"/equip/([0-9a-z_-]{3,40})\.(webp|jpg|png)", path)
+        if equip_img:
+            fpath = ROOT / "docs" / "equip" / f"{equip_img.group(1)}.{equip_img.group(2)}"
+            if fpath.is_file():
+                raw = fpath.read_bytes()
+                ctype = "image/webp" if equip_img.group(2) == "webp" else ("image/png" if equip_img.group(2) == "png" else "image/jpeg")
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
         if path == "/jobs.json":
             self._send_json(200, load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []}))
             return
@@ -415,6 +429,7 @@ class AppHandler(BaseHTTPRequestHandler):
             "/eligibility.json": "application/json; charset=utf-8",
             "/hospital_intel.json": "application/json; charset=utf-8",
             "/hospital_index.json": "application/json; charset=utf-8",
+            "/equip_catalog.json": "application/json; charset=utf-8",
             "/logos.json": "application/json; charset=utf-8",
             "/manifest.json": "application/manifest+json; charset=utf-8",
             "/sw.js": "application/javascript; charset=utf-8",

@@ -23,11 +23,15 @@ def test_json_files_valid() -> None:
         "kr_sigungu.json",
         "sim_params.json",
         "alt_careers.json",
+        "equip_catalog.json",
     ]
     for fname in required:
         p = DOCS / fname
         assert p.exists(), f"Missing required docs file: {fname}"
         json.loads(p.read_text(encoding="utf-8"))
+    ec = json.loads((DOCS / "equip_catalog.json").read_text(encoding="utf-8"))
+    for slug, meta in (ec.get("photos") or {}).items():
+        assert (DOCS / meta["file"]).is_file(), f"Missing equip photo: {meta['file']}"
 
 
 def test_hospital_intel_completeness() -> None:
