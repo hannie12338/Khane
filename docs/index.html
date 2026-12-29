@@ -1562,8 +1562,22 @@
     font-size:10px;font-weight:600;color:#64748b;letter-spacing:-0.02em;
     text-shadow:0 1px 2px rgba(255,255,255,0.92);white-space:nowrap;text-align:center;
   }
+  .kr-sgg-lbl.has-jobs{color:#1d4ed8;font-weight:750;font-size:10.5px}
   :root[data-theme="dark"] .kr-sgg-lbl{
     color:#94a3b8;text-shadow:0 1px 2px rgba(0,0,0,0.95);
+  }
+  :root[data-theme="dark"] .kr-sgg-lbl.has-jobs{color:#93c5fd}
+  .kr-cluster{
+    display:flex;align-items:center;justify-content:center;border-radius:999px;
+    background:rgba(49,130,246,0.90);color:#fff;font-size:11.5px;font-weight:800;
+    font-variant-numeric:tabular-nums;
+    box-shadow:0 3px 10px rgba(15,23,42,0.30),0 0 0 4px rgba(49,130,246,0.26);
+    transition:transform .12s ease;
+  }
+  .kr-cluster:hover{transform:scale(1.1)}
+  .kr-cluster.is-soon{
+    background:rgba(240,68,82,0.92);
+    box-shadow:0 3px 10px rgba(15,23,42,0.32),0 0 0 4px rgba(240,68,82,0.28);
   }
   .kr-pin-lbl{
     position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);

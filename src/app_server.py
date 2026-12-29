@@ -430,6 +430,8 @@ class AppHandler(BaseHTTPRequestHandler):
             "/kr_sigungu.json": "application/json; charset=utf-8",
             "/vendor/leaflet.js": "application/javascript; charset=utf-8",
             "/vendor/leaflet.css": "text/css; charset=utf-8",
+            "/vendor/leaflet.markercluster.js": "application/javascript; charset=utf-8",
+            "/vendor/MarkerCluster.css": "text/css; charset=utf-8",
             "/vendor/qrcode.min.js": "application/javascript; charset=utf-8",
             "/icon-192.png": "image/png",
             "/icon-512.png": "image/png",
