@@ -57,7 +57,7 @@ const RI_RANK    = { "": 0, ri: 1, sri: 2 };
 const NDT_RANK   = { "": 0, ind: 1, eng: 2 };
 const US_RANK    = { "": 0, ksum: 1, ardms1: 2, ardms2: 3 };
 const UW_RANK    = { "": 0, cklu: 1, adj1: 2, adj2: 3 };
-const DATA_LABEL = { sajo: "사조사 2급", adsp: "ADsP", sqld: "SQLD", eip: "정처기·네트워크" };
+const DATA_LABEL = { sajo: "사조사 2급", adsp: "ADsP", sqld: "SQLD", bigdata: "빅데이터분석기사", eip: "정처기·네트워크" };
 const US_LABEL   = { ksum: "KSUM·KUST", ardms1: "ARDMS 1과목", ardms2: "ARDMS 2과목+" };
 const UW_LABEL   = { cklu: "CKLU", adj1: "손해사정 1차", adj2: "손해사정 최종" };
 const NDT_LABEL  = { ind: "비파괴 산업기사", eng: "비파괴 기사" };
@@ -360,7 +360,7 @@ function openAltDetail(trackId){
   $("sheetFootActs").innerHTML = (t.official_urls || []).map(u =>
     `<a class="btn sm primary" style="text-decoration:none" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">${esc(u.label)} &#8599;</a>`
   ).join("");
-  $("intelModal").hidden = false;
+  showSheetModal();
 }
 
 // 후기 칸에 맥에만 있는 메모(data/abroad_private.json)를 섞는다. 공개 웹에는 데이터가 없어 블로그 후기만 보인다

@@ -16,6 +16,7 @@
     --bg:#ffffff;
     --bg-glow:none;
     --card:#ffffff;
+    --surface:#ffffff;
     --elevated:#ffffff;
     --surface-2:#f2f4f6;
     --surface-subtle:#f9fafb;
@@ -45,6 +46,7 @@
     --ok-line:rgba(12,166,120,0.25);
 
     --warn:#f04452;
+    --danger:var(--warn);
     --warn-fill:#f04452;
     --warn-soft:rgba(240,68,82,0.10);
     --warn-wash:none;
@@ -82,6 +84,7 @@
     --bg:#17171c;
     --bg-glow:none;
     --card:#17171c;
+    --surface:#1e1e25;
     --elevated:#1e1e25;
     --surface-2:#23232c;
     --surface-subtle:#1d1d24;
@@ -111,6 +114,7 @@
     --ok-line:rgba(52,211,153,0.28);
 
     --warn:#ff6b72;
+    --danger:var(--warn);
     --warn-fill:#f04452;
     --warn-soft:rgba(255,107,114,0.14);
     --warn-wash:none;
@@ -288,6 +292,11 @@
   .tabs button[aria-selected="true"]::after{
     content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;
     background:var(--ink);border-radius:2px 2px 0 0;
+  }
+  .badge{
+    display:inline-flex;align-items:center;font-size:11px;font-weight:650;
+    padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);
+    white-space:nowrap;
   }
   .tabs .badge{
     font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;
@@ -545,7 +554,7 @@
   .place-txt{font-size:13px;color:var(--muted);font-weight:500}
   .dl-main{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap}
   .dl-time{margin-top:3px;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .dday{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--ink-2);border:none}
+  .dday{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums;background:var(--surface-2);color:var(--ink-2);border:none;white-space:nowrap;flex-shrink:0;line-height:1.35}
   .dday.today{background:var(--warn-soft);color:var(--warn);border:none;box-shadow:none}
   .dday.soon{background:var(--warn-soft);color:var(--warn);border:none}
   .dday.muted{background:transparent;border:none;padding-left:0;padding-right:0;color:var(--muted);font-weight:500}
@@ -1250,7 +1259,12 @@
     .tabs{gap:0;justify-content:space-between}
     .tabs button{padding:10px 3px;font-size:12.5px;gap:3px}
     .tabs button[aria-selected="true"]::after{left:0;right:0}
-    .tabs .badge{font-size:10px;padding:1px 4px;min-width:0}
+    .badge{
+    display:inline-flex;align-items:center;font-size:11px;font-weight:650;
+    padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);
+    white-space:nowrap;
+  }
+  .tabs .badge{font-size:10px;padding:1px 4px;min-width:0}
     .tabs .tab-full{display:none}
     .tabs .tab-short{display:inline}
     /* 폰: 탭 막대를 아래에 고정해 긴 목록 중간에서도 엄지로 바로 바꾼다 */
@@ -1354,6 +1368,11 @@
     .link-stack{align-items:flex-end}
   }
   /* 탭 옆 숫자 숨김 */
+  .badge{
+    display:inline-flex;align-items:center;font-size:11px;font-weight:650;
+    padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);
+    white-space:nowrap;
+  }
   .tabs .badge{display:none}
   /* 가이드는 상단 버튼만 사용 */
   #tGuide{display:none !important}
@@ -1612,12 +1631,12 @@
     background:var(--card);transition:border-color .12s,background .12s;cursor:pointer;
   }
   .map-card:hover,.map-card.is-sel{border-color:var(--accent-line);background:var(--row-hover)}
-  .map-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .map-card-org{font-size:13px;font-weight:700;color:var(--ink)}
+  .map-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .map-card-org{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .map-card-place{font-size:11px;color:var(--faint)}
   .map-card-jobs{margin:5px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
   .map-card-jobs li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
-  .map-card-jobs a{color:var(--ink-2);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .map-card-jobs a{flex:1 1 auto;min-width:0;color:var(--ink-2);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .map-card-jobs a:hover{color:var(--accent);text-decoration:underline}
   .map-card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;padding-top:5px;border-top:1px dashed var(--line)}
   .map-naver{font-size:11.5px;font-weight:600;color:var(--accent);text-decoration:none}
@@ -1896,7 +1915,7 @@
         <label class="toggle-chip" id="onlyFavWrap" hidden><input type="checkbox" id="onlyFav"><span>찜한 병원만</span></label>
         <label class="toggle-chip" id="onlyWkWrap" hidden><input type="checkbox" id="onlyWk"><span>토·일 근무만</span></label>
         <label class="toggle-chip"><input type="checkbox" id="hideCond"><span>경력 필수 공고 제외</span></label>
-        <label class="toggle-chip"><input type="checkbox" id="onlyGrad"><span>졸업예정자 안 되는 곳 숨기기</span></label>
+        <label class="toggle-chip"><input type="checkbox" id="onlyGrad"><span>졸업예정자 가능만 <b id="gradOkCnt"></b></span></label>
       </div>
     </div>
     <div id="jobMapWrap" hidden>
@@ -2310,7 +2329,7 @@
               <select id="simGtelp">
                 <option value="">미보유</option>
                 <option value="32">32점+ (군무원 9급)</option>
-                <option value="43">43점+ (군무원 7급)</option>
+                <option value="47">47점+ (군무원 7급)</option>
                 <option value="65">65점+</option>
               </select>
             </div>
@@ -2363,6 +2382,7 @@
                 <option value="sajo">사회조사분석사 2급</option>
                 <option value="adsp">ADsP</option>
                 <option value="sqld">SQLD</option>
+                <option value="bigdata">빅데이터분석기사</option>
                 <option value="eip">정보처리기사 · 네관사</option>
               </select>
             </div>

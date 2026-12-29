@@ -1,8 +1,8 @@
 // 지원 현황. 화면 연결은 index.html 이 initApps()를 부를 때 한다.
 // ===== 지원 현황: 페어링 코드별로 따로 저장 =====
 const AP_STAGES = ["서류","필기","1차 면접","최종 면접"];
-const AP_FIELDS = ["apOrg","apTermIn","apSize","apRole","apType","apExam","apApplied","apDue","apMemo","apNextWhat","apNext"];
-const AP_KEYS = ["org","term","size","role","type","exam","applied","due","memo","nextWhat","next"];
+const AP_FIELDS = ["apOrg","apTermIn","apSize","apRole","apType","apExam","apApplied","apDue","apMemo"];
+const AP_KEYS = ["org","term","size","role","type","exam","applied","due","memo"];
 // AP_PICK: null = 오늘이 속한 반기 자동, "" = 전체, 그 외 = 직접 고른 시기
 let AP_EDIT = null, AP_TERM = "", AP_PICK = null;
 function apKey(){ const c = loadSyncConfig(); return c ? "radApps:" + c.gist_id : "radApps"; }
@@ -812,15 +812,13 @@ $("apForm").addEventListener("submit", e => {
   const r = { ...(prev || {}) }; AP_FIELDS.forEach((f, i) => { r[AP_KEYS[i]] = $(f).value.trim(); });
   if (!r.org) return;
   r.s = [0,1,2,3].map(i => $("apS" + i).value);
-  // 다중 일정 events[] 정리 및 구 next/nextWhat 동기화
-  const evs = AP_FORM_EVENTS.filter(ev => ev.date || ev.kind).filter(ev => ev.date);
-  if (r.next && r.nextWhat && !evs.some(ev => ev.date === r.next && ev.kind === r.nextWhat)){
-    evs.unshift({ kind: r.nextWhat, date: r.next, time: "", place: "" });
-  }
+  // 다중 일정 events[] 정리 및 구 next/nextWhat 동기화 (AP_FORM_EVENTS만 단일 소스)
+  const evs = AP_FORM_EVENTS.filter(ev => ev.date && ev.kind);
   evs.sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.time || "").localeCompare(b.time || ""));
   r.events = evs;
   const firstUpcoming = evs.find(ev => ev.date >= apToday()) || evs[0];
   if (firstUpcoming){ r.next = firstUpcoming.date; r.nextWhat = firstUpcoming.kind; }
+  else { r.next = ""; r.nextWhat = ""; }
   r.docs = AP_FORM_DOCS.filter(d => d && d.name);
   // 지원 예정에서 전형 상태(예: 서류 대기)만 바꾼 경우 지원일을 오늘로 자동 기록한다
   if (prev && apBlank(prev) && !r.applied && r.s.some(Boolean)) r.applied = apToday();

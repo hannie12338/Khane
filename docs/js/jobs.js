@@ -170,12 +170,27 @@ function dedupeJobs(){
     });
     if (same){
       drop.add(j.id);
-      if (ELIG[j.id]?.block && !ELIG[same.job.id]?.block) ELIG[same.job.id] = ELIG[j.id];
+      mergeEligEntry(same.job.id, j.id);
     } else if (org.length >= 1) kept.push({ job: j, org, title, region: j.region, url: j.url });
   }
   if (drop.size) APP.docs.jobs = list.filter(j => !drop.has(j.id));
 }
-// 졸업예정자(면허 취득예정자)는 안 된다고 공고에 적힌 경우만. 언급이 없으면 숨기지 않는다
+function mergeEligEntry(winId, loseId){
+  const a = ELIG[winId], b = ELIG[loseId];
+  if (!b) return;
+  if (!a){ ELIG[winId] = { ...b }; return; }
+  ELIG[winId] = {
+    ...b, ...a,
+    grad: a.grad === true || b.grad === true,
+    gno: !(a.grad === true || b.grad === true) && (a.gno === true || b.gno === true),
+    block: !!(a.block || b.block),
+    req: a.req || b.req || "",
+    info: a.info || b.info || "",
+    time: a.time || b.time || "",
+    deadline: a.deadline || b.deadline || "",
+  };
+}
+// 졸업예정자(면허 취득예정자) 판별: 엄격 필터("졸업예정자 가능만")는 명시적으로 가능한 공고만 통과
 function gradNo(j){
   const t = String(j.field || "");
   if (/(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?.{0,10}(?:불가|제외)/.test(t)) return true;
@@ -184,7 +199,7 @@ function gradNo(j){
 function gradOk(j){
   const t = String(j.field || "");
   if (/(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?.{0,10}(?:불가|제외)/.test(t)) return false;
-  return ELIG[j.id]?.grad === true || /졸업\s*\(?\s*예정|취득\s*\(?\s*예정/.test(t);
+  return ELIG[j.id]?.grad === true || /졸예\s*가능|졸업\s*\(?\s*예정|취득\s*\(?\s*예정|(?:소지|보유)\s*\(\s*예정\s*\)/.test(t);
 }
 function needsCondition(j){ return !!(ELIG[j.id] && ELIG[j.id].block) || isExperiencedOnly(j); }
 function displaySpecs(j){
@@ -538,7 +553,8 @@ function renderMapSidebar(pins){
     const jobItems = orgEntries.flatMap(([org, jobs]) => jobs.map(j => ({ org, j }))).slice(0, 4).map(({ org, j }) => {
       const lbl = orgEntries.length > 1 ? `[${org}] ${shortTitle(j)}` : shortTitle(j);
       const d = j.left >= 998 ? (j.left === 998 ? "상시" : "") : j.left === 0 ? "오늘" : "D-" + j.left;
-      return `<li><a href="${esc(safeUrl(j.url || j.site))}" target="_blank" rel="noopener">${esc(lbl)}</a>${d ? `<span class="dday ${j.left <= 3 ? "soon" : ""}" style="font-size:10px;padding:0 5px">${d}</span>` : ""}</li>`;
+      const dCls = j.left >= 998 ? "muted" : j.left === 0 ? "today" : j.left <= 3 ? "soon" : "";
+      return `<li><a href="${esc(safeUrl(j.url || j.site))}" target="_blank" rel="noopener" title="${esc(lbl)}">${esc(lbl)}</a>${d ? `<span class="dday ${dCls}" style="font-size:10.5px;padding:1px 6px">${d}</span>` : ""}</li>`;
     }).join("");
     const extraCnt = Math.max(0, pin.totalJobs - 4);
     const naverQ = orgEntries.length === 1 ? (orgEntries[0][0] + (pin.exact ? "" : " " + pin.place)) : (pin.place + " 병원");
@@ -755,6 +771,10 @@ function renderJobs(){
   $("albaCnt").textContent = list.filter(j => j.left >= 0 && isAlba(j)).length;
   $("onlyWkWrap").hidden = !alba;
   const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬" && !isAlba(j));
+  if ($("gradOkCnt")){
+    const gCnt = openHospList.filter(gradOk).length;
+    $("gradOkCnt").textContent = gCnt > 0 ? String(gCnt) : "";
+  }
   const newSinceCnt = PREV_VISIT_AT ? openHospList.filter(isNewSinceVisit).length : 0;
   if ($("onlyNewWrap")) $("onlyNewWrap").hidden = newSinceCnt === 0;
   if ($("newSinceCnt")) $("newSinceCnt").textContent = newSinceCnt;
@@ -797,7 +817,7 @@ function renderJobs(){
     if ($("fBlind").value && !blindMatch(findHospitalIntel(j.org)?.data, $("fBlind").value)) return false;
     if ($("fMod")?.value && !modMatch(findHospitalIntel(j.org)?.data, $("fMod").value)) return false;
     if ($("hideCond").checked && needsCondition(j)) return false;
-    if ($("onlyGrad").checked && gradNo(j)) return false;
+    if ($("onlyGrad").checked && !gradOk(j)) return false;
     if ($("onlyNew")?.checked && !isNewSinceVisit(j)) return false;
     if ($("onlyFav")?.checked && !favSet.has(normOrgKey(j.org))) return false;
     if (q){
@@ -819,6 +839,8 @@ function renderJobs(){
       const curBm = isBookmarked(getBookmark(j.id));
       const preferCur = (curBm && !prevBm) || (!prevBm && sourceRank(j) < sourceRank(prev));
       const winner = preferCur ? { ...j } : { ...prev };
+      const loser = preferCur ? prev : j;
+      mergeEligEntry(winner.id, loser.id);
       winner.dupCount = (prev.dupCount || 1) + 1;
       dedupMap.set(key, winner);
     }
@@ -967,7 +989,7 @@ function renderJobs(){
           </div>
         </td>
         <td class="col-title">
-          <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}${isNewSinceVisit(j) && !newBadge ? '<span class="new-badge">새</span>' : ""}</div>
+          <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}${isNewSinceVisit(j) && !newBadge ? '<span class="badge-new">새</span>' : ""}</div>
           <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j)}${jobDateCertChips(j)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}

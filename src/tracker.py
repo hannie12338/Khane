@@ -719,7 +719,8 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     settings = load_settings()
     known_tier_map = _build_known_tier_map(portals)
     now_str = kst_now_str()
-    carry_cutoff = (kst_today() - dt.timedelta(days=5)).isoformat()
+    today = kst_today()
+    carry_cutoff = (today - dt.timedelta(days=5)).isoformat()
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     state_for_dismiss = load_json(STATE_PATH, {})
     dismissed_ids = set((state_for_dismiss.get("dismissed_jobs") or {}).keys())
@@ -760,7 +761,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
         for raw in raw_items:
             if not is_radiographer_job(raw.title, raw.extra_text):
                 continue
-            portal_health[pid]["last_rad_seen"] = today.isoformat()
+            cache_health[pid]["last_rad_seen"] = today.isoformat()
             hosp = attribute_hospital(portal, raw)
             raw_org = raw.org_override or hosp["name"]
             org_name = canonicalize_display_org(raw_org, raw.title)
@@ -1057,9 +1058,10 @@ def _run_scan_locked(
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     geo_carried_jobs: List[Dict[str, Any]] = []
     kr_ok = load_json(STATE_PATH.parent / "kr_ping.json", {}).get("ok") or {}
-    carry_cutoff = (kst_today() - dt.timedelta(days=5)).isoformat()
+    today = kst_today()
+    carry_cutoff = (today - dt.timedelta(days=5)).isoformat()
     dismissed_map: Dict[str, str] = dict(state.get("dismissed_jobs") or {})
-    dismiss_cutoff = (kst_today() - dt.timedelta(days=30)).isoformat()
+    dismiss_cutoff = (today - dt.timedelta(days=30)).isoformat()
     dismissed_map = {k: v for k, v in dismissed_map.items() if str(v)[:10] >= dismiss_cutoff}
     dismissed_ids = set(dismissed_map.keys())
 

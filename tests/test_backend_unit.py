@@ -373,6 +373,28 @@ def test_p1_collection_reliability() -> None:
     h_bad = AppHandler.__new__(AppHandler)
     h_bad.headers = {"Host": "evil.example.com:8765"}
     assert not h_bad._is_safe_local_host()
+
+    # Phase 1 회귀: tracker.py 스코프 검사 + eligibility 졸예 확장 + alt_careers 스키마 무결성
+    import inspect
+    from src import tracker as tr_mod
+    from src.eligibility import grad_ok as _grad_ok
+    for fn_name in ("_run_scan_locked", "_run_clinic_sweep_locked"):
+        src_code = inspect.getsource(getattr(tr_mod, fn_name))
+        assert "today = kst_today()" in src_code, f"{fn_name} must define today"
+    assert "portal_health[pid]" not in inspect.getsource(tr_mod._run_clinic_sweep_locked)
+    assert _grad_ok("방사선사 면허 소지(예정)자")
+    assert _grad_ok("2027년 2월 졸업예정자 및 면허 발급예정자")
+    assert _grad_ok("졸예 가능")
+    assert not _grad_ok("방사선사 면허 소지자 (졸업예정자 지원 불가)")
+    assert not _grad_ok("제출서류: 졸업예정증명서 1부")
+    alt_doc = json.loads((Path(__file__).resolve().parent.parent / "docs" / "alt_careers.json").read_text(encoding="utf-8"))
+    cat_ids = {c["id"] for c in alt_doc.get("categories") or []}
+    for tr in alt_doc.get("tracks") or []:
+        assert tr.get("category") in cat_ids, f"Invalid category in alt track {tr.get('id')}"
+        assert isinstance(tr.get("eligibility"), list), f"eligibility must be list in {tr.get('id')}"
+        assert isinstance(tr.get("exam_subjects"), list), f"exam_subjects must be list in {tr.get('id')}"
+        assert isinstance((tr.get("pros_cons") or {}).get("pros"), list), f"pros_cons.pros must be list in {tr.get('id')}"
+        assert isinstance(tr.get("official_urls"), list), f"official_urls must be list in {tr.get('id')}"
     print("PASS test_p1_collection_reliability")
 
 

@@ -34,14 +34,18 @@ REQ_VER = 3  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음
 # 3: 여러 직종을 한 번에 뽑는 공고에서 다른 직종(간호사 등) 칸의 조건을 방사선사 것으로 읽지 않는다
 TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
-GRAD_VER = 5  # 졸업예정자 판별 방식이 바뀌면 올린다 (4: 불가가 적힌 경우만 gno 로 따로 표시, 5: 다른 직종 칸의 조건은 빼고 본다)
+GRAD_VER = 6  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강 및 본문 재시도 완화)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
 _GRAD_NO = re.compile(r"(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?[^.■○●▪※]{0,15}?(?:불가|제외|지원\s*할\s*수\s*없)")
 _GRAD_YES = re.compile(
-    r"졸\s*업\s*\(\s*예\s*정\s*\)|졸업\s*예정\s*(?:인\s*)?자|졸업\s*(?:및|또는|/|·)\s*(?:졸업\s*)?예정"
+    r"졸\s*업\s*\(\s*예\s*정\s*\)|졸업\s*예정(?:\s*(?:인\s*)?자|(?![\s]*(?:증명|확인|일)))"
+    r"|졸업\s*(?:및|또는|/|·)\s*(?:졸업\s*)?예정"
+    r"|졸예(?:자|\s*가능)?"
     r"|취득\s*\(\s*예정\s*\)|취득\s*예정\s*(?:인\s*)?자|(?:졸업|취득)\s*자?\s*(?:및|또는|/|·)\s*(?:취득\s*)?예정자"
+    r"|(?:소지|보유)\s*\(\s*예정\s*\)\s*자?"
+    r"|면허\s*발급\s*예정자?|국시\s*합격\s*예정자?"
 )
 
 
@@ -662,7 +666,7 @@ def update_eligibility(
                 body = ""
             found = grad_ok(body)
             checked += 1
-            if not found and "면허" not in body:  # 못 읽었으면 '없음'으로 단정하지 않는다
+            if not found and not re.search(r"면허|자격요건|자격조건|응시자격|지원자격", body):  # 못 읽었으면 '없음'으로 단정하지 않는다
                 entry[GRAD_TRIES_KEY] = entry.get(GRAD_TRIES_KEY, 0) + 1
                 entries[jid] = entry
                 done += 1

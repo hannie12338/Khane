@@ -266,11 +266,12 @@ async function syncPushNow(silent=true){
   SYNC_BUSY = true;
   try {
     // 다른 기기가 먼저 올린 지원 기록을 덮어쓰지 않게, 올리기 직전에 서버 것과 합친다
+    let gCur = null;
     {
       const got = await gistFetch(cfg);
       if (got.authBad) throw new Error("HTTP 401");
       if (got.handed){ adoptHandedToken(got.token); cfg.token = got.token; }
-      const gCur = got.g;
+      gCur = got.g;
       const raw = await readGistFileContent(gCur?.files?.[SYNC_GIST_FILE], cfg.token);
       if (raw){
         const remote = JSON.parse(raw);
@@ -292,6 +293,7 @@ async function syncPushNow(silent=true){
       }),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    try { await syncEssays(cfg, gCur, true); } catch (e) { console.warn("자소서 동기화 실패", e); }
     cfg.last_sync = Date.now(); delete cfg.err;
     saveSyncConfig(cfg); renderApps();
     if (!silent) toast("비공개 Gist에 저장했습니다.", "ok");

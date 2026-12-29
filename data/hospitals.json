@@ -3710,6 +3710,7 @@
     {
       "id": "dumc_gj",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://www.dumc.or.kr/gj/board/commBoardRecruitList.do",
       "site_url": "https://www.dumc.or.kr/gj/board/commBoardRecruitList.do",
       "strict": true,
@@ -3874,6 +3875,7 @@
     {
       "id": "comwel_incheon",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://www.comwel.or.kr/incheon/info/rcrt.jsp",
       "site_url": "https://www.comwel.or.kr/incheon/info/rcrt.jsp",
       "strict": true,
@@ -3892,6 +3894,7 @@
     {
       "id": "comwel_daejeon",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://www.comwel.or.kr/daejeon/info/rcrt.jsp",
       "site_url": "https://www.comwel.or.kr/daejeon/info/rcrt.jsp",
       "strict": true,
@@ -3910,6 +3913,7 @@
     {
       "id": "comwel_donghae",
       "adapter": "generic_html",
+      "geo_restricted_kr": true,
       "list_url": "https://www.comwel.or.kr/donghae/info/rcrt.jsp",
       "site_url": "https://www.comwel.or.kr/donghae/info/rcrt.jsp",
       "strict": true,

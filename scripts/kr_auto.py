@@ -100,7 +100,8 @@ def cycle(work):
     all_kr_portals = [p for p in read(work / "data/hospitals.json").get("portals") or [] if p.get("geo_restricted_kr")]
     portals = [p for p in all_kr_portals if not p.get("is_aggregator")]
     sites = {p.get("site_url") for p in portals}
-    ids = {p.get("id") for p in all_kr_portals}
+    base_kr_ids = {h.get("portal_id") for h in base.get("hospitals") or [] if h.get("status") == "kr_only" and h.get("portal_id")}
+    ids = {p.get("id") for p in all_kr_portals} | base_kr_ids
 
     def geo(d):
         return {j["id"]: j for j in d.get("jobs") or []
