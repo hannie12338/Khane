@@ -338,6 +338,29 @@ def test_p1_collection_reliability() -> None:
         assert kr_auto.should_run_collector(rdir, "2026-12-29 12:30", now)[0]      # 2.5h 침묵 -> 보조 가동
         (rdir / "data/collector.flag").write_text("1")
         assert kr_auto.should_run_collector(rdir, "2026-12-29 14:59", now) == (True, "primary")
+
+    # 2-1 / A3: 지원 일정 D-1 저녁·D-0 아침 리마인드 및 조용한 시간
+    from src.reminders import extract_app_events
+    from src.notifier import is_quiet_hours
+    sample_apps = {
+        "a:1": {
+            "org": "세브란스병원",
+            "role": "방사선사(영상)",
+            "events": [
+                {"kind": "1차 면접", "date": "2026-12-30", "time": "10:00", "place": "신촌 본관"},
+                {"kind": "최종 발표", "date": "2027-01-05", "time": "", "place": ""},
+            ],
+        },
+        "a:2": {"org": "서울아산병원", "next": "2026-12-29", "nextWhat": "필기"},
+        "a:del": {"org": "삭제병원", "del": True, "next": "2026-12-30", "nextWhat": "면접"},
+    }
+    ev_eve = extract_app_events(sample_apps, dt.datetime(2026, 12, 29, 18, 0, tzinfo=KST))
+    assert len(ev_eve) == 1 and ev_eve[0]["org"] == "세브란스병원" and ev_eve[0]["days_left"] == 1
+    ev_morn = extract_app_events(sample_apps, dt.datetime(2026, 12, 29, 8, 30, tzinfo=KST))
+    assert len(ev_morn) == 1 and ev_morn[0]["org"] == "서울아산병원" and ev_morn[0]["days_left"] == 0
+    assert is_quiet_hours(dt.datetime(2026, 12, 29, 23, 10, tzinfo=KST))
+    assert is_quiet_hours(dt.datetime(2026, 12, 29, 5, 30, tzinfo=KST))
+    assert not is_quiet_hours(dt.datetime(2026, 12, 29, 9, 0, tzinfo=KST))
     print("PASS test_p1_collection_reliability")
 
 

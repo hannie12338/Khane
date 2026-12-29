@@ -46,7 +46,7 @@ from src.classifier import (
 )
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.notifier import TelegramNotifier
-from src.reminders import gist_bookmarks, reminder_key, remote_bookmark
+from src.reminders import bookmarks_from_sync, extract_app_events, gist_sync_payload, reminder_key, remote_bookmark
 from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
@@ -1734,6 +1734,8 @@ def _run_scan_locked(
     )
 
     alt_open_jobs = active_cache.get("alt_jobs") or []
+    sync_code_env = os.environ.get("RAD_SYNC_CODE", "")
+    sync_payload, remote_alert_status = gist_sync_payload(sync_code_env) if sync_code_env else ({}, "unconfigured")
     docs_payload = {
         "updated": now_str,
         "summary": {
@@ -1746,6 +1748,7 @@ def _run_scan_locked(
             "error_hospitals": err_hospitals,
             "stale_hospitals": len(stale_kr),
             "kr_ping_at": str(load_json(STATE_PATH.parent / "kr_ping.json", {}).get("at") or ""),
+            "remote_alert_status": remote_alert_status,
             "open_jobs": len(open_jobs),
             "clinic_open_jobs": len(clinic_open_jobs),
             "alt_open_jobs": len(alt_open_jobs),
@@ -1792,8 +1795,15 @@ def _run_scan_locked(
                     sound_tiers = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
                     digest_threshold = max(2, int(settings.get("digest_threshold") or 4))
 
-                    priority_new = [j for j in new_jobs if j.get("tier") in sound_tiers]
-                    secondary_new = [j for j in new_jobs if j.get("tier") not in sound_tiers]
+                    fav_norms = {_norm_org(x) for x in (sync_payload.get("fav_hospitals") or []) if isinstance(x, str) and x.strip()}
+                    priority_new = []
+                    secondary_new = []
+                    for j in new_jobs:
+                        is_fav = _norm_org(j.get("org", "")) in fav_norms
+                        if is_fav or j.get("tier") in sound_tiers:
+                            priority_new.append({**j, "note": f"⭐ 찜한 병원 · {j.get('note', '')}".strip(" ·")} if is_fav else j)
+                        else:
+                            secondary_new.append(j)
 
                     if priority_new:
                         if len(priority_new) >= digest_threshold:
@@ -1899,10 +1909,34 @@ def _run_scan_locked(
             remote_keys = set(load_json(ROOT / "data" / "reminders.json", {}).get("keys") or [])
             # 올라온 표식이 실제 공고와 맞는지 개수만 남긴다(토큰이 맞는지 확인용)
             state["reminder_match"] = [sum(bool(remote_bookmark(j["id"], remote_keys, token)) for j in open_jobs + clinic_open_jobs), len(remote_keys)]
-            # 폰 별표(비공개 Gist)는 맥이 꺼져 있어도 Actions 가 직접 읽는다
-            phone_bms = gist_bookmarks(os.environ.get("RAD_SYNC_CODE", "")) if os.environ.get("RAD_SYNC_CODE") else {}
+            # 폰 별표·지원일정(비공개 Gist)은 맥이 꺼져 있어도 Actions 가 직접 읽는다
+            phone_bms = bookmarks_from_sync(sync_payload)
             if phone_bms:
                 print(f"[reminders] 폰 별표 {len(phone_bms)}건 읽음")
+            if remote_alert_status == "error" and os.environ.get("GITHUB_ACTIONS") and state.get("remote_alert_err_date") != today_iso:
+                try:
+                    if notifier.send_message(
+                        "⚠️ 원격 동기화(폰 별표·일정)를 읽지 못했어요.\n"
+                        "GitHub Actions 의 RAD_SYNC_CODE 비밀값을 확인해 주세요."
+                    ):
+                        alerts_sent += 1
+                        state["remote_alert_err_date"] = today_iso
+                except Exception as e:
+                    print(f"[Telegram remote alert err warning] {e}")
+
+            # 지원 기록 일정(events[]) D-1 저녁 / 당일 아침 텔레그램 리마인드 (2-1)
+            reminded_evs: Dict[str, str] = dict(state.get("reminded_app_events") or {})
+            due_evs = [ev for ev in extract_app_events(sync_payload.get("apps") or {}, now_kst) if ev["key"] not in reminded_evs]
+            if due_evs and settings.get("alert_on_new_job", True):
+                try:
+                    if notifier.notify_app_events(due_evs):
+                        alerts_sent += 1
+                        for ev in due_evs:
+                            reminded_evs[ev["key"]] = now_str
+                except Exception as e:
+                    print(f"[Telegram app event reminder error] {e}")
+            ev_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
+            state["reminded_app_events"] = {k: v for k, v in reminded_evs.items() if str(v)[:10] >= ev_cutoff}
             if settings.get("alert_on_new_job", True) and (bookmarks or remote_keys or phone_bms) and (daily_summary or kst_hour >= 8):
                 due_reminders: List[Dict[str, Any]] = []
                 for j in open_jobs + clinic_open_jobs:
@@ -1945,6 +1979,23 @@ def _run_scan_locked(
                         state["last_daily_summary_date"] = today_iso
                 except Exception as e:
                     print(f"[Telegram daily summary error] {e}")
+
+            # 일요일 저녁 주간 요약 브리핑 (2-10)
+            week_key = f"{now_kst.isocalendar()[0]}-W{now_kst.isocalendar()[1]:02d}"
+            if (
+                bool(os.environ.get("GITHUB_ACTIONS"))
+                and now_kst.weekday() == 6
+                and kst_hour >= 18
+                and state.get("last_weekly_summary") != week_key
+            ):
+                week_ago = (kst_today() - dt.timedelta(days=7)).isoformat()
+                new_week_cnt = sum(1 for j in open_jobs if str(j.get("first_seen") or "")[:10] >= week_ago)
+                try:
+                    if notifier.notify_weekly_summary(open_jobs, new_week_cnt):
+                        alerts_sent += 1
+                        state["last_weekly_summary"] = week_key
+                except Exception as e:
+                    print(f"[Telegram weekly summary error] {e}")
         finally:
             # 텔레그램 전송에 실패한 새 공고는 '알림 대기'로 남겨 다음 실행에서 다시 보낸다 (최대 5번)
             if failed_alert_ids:

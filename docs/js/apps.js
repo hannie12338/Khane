@@ -63,9 +63,74 @@ function apRestore(at){
   if (n){ storeApps(all); scheduleSyncPush(); renderApps(); }
   toast(n ? `${n}건을 그때 내용으로 되살렸습니다.` : "지금과 다른 내용이 없습니다.", "ok");
 }
+const AP_EV_KINDS = ["서류 발표","필기","AI·역검","필기 발표","1차 면접","최종 면접","최종 발표","서류 제출","신체검사","기타"];
+const AP_DEFAULT_DOCS = ["졸업(예정)증명서","성적증명서","공인어학성적표","면허증·합격확인서","자기소개서"];
+const AP_DOC_CYCLE = ["필요","준비됨","제출"];
+let AP_FORM_EVENTS = [];
+let AP_FORM_DOCS = [];
+let AP_FORM_ESSAYS = [];
+
+// 자소서 별도 저장소(비공개 Gist rad_tracker_essays.json 으로 분리 동기화)
+function esKey(){ const c = loadSyncConfig(); return c ? "radEssays:" + c.gist_id : "radEssays"; }
+function loadEssays(){ try { return JSON.parse(localStorage.getItem(esKey()) || "{}") || {}; } catch (e) { return {}; } }
+function saveEssays(all, fromSync=false){
+  try { localStorage.setItem(esKey(), JSON.stringify(all)); } catch (e) { toast("자소서 저장 공간이 부족해요.", "err"); }
+  if (!fromSync) scheduleSyncPush();
+}
+function esMerge(remote){
+  const local = loadEssays(); let changed = false, newer = false;
+  Object.entries(remote || {}).forEach(([id, entry]) => {
+    if (entry && Number(entry.ts || 0) > Number(local[id]?.ts || 0)){ local[id] = entry; changed = true; }
+  });
+  Object.entries(local).forEach(([id, entry]) => {
+    if (Number(entry?.ts || 0) > Number(remote?.[id]?.ts || 0)) newer = true;
+  });
+  if (changed) saveEssays(local, true);
+  return newer;
+}
+
+// 기존 단일 next/nextWhat 를 events[] 로 안전하게 호환 읽기
+function apGetEvents(r){
+  if (!r) return [];
+  if (Array.isArray(r.events) && r.events.length) return r.events.filter(e => e && (e.date || e.kind)).map(e => ({ kind: e.kind || "기타", date: e.date || "", time: e.time || "", place: e.place || "" }));
+  if (r.next && r.nextWhat) return [{ kind: r.nextWhat, date: r.next, time: "", place: "" }];
+  return [];
+}
+function apDownloadEventIcs(org, ev){
+  if (!ev?.date) return;
+  const d = ev.date.replace(/-/g, "");
+  const tm = /^\d{2}:\d{2}$/.test(ev.time || "") ? ev.time.replace(":", "") + "00" : "";
+  const dtStart = tm ? `DTSTART;TZID=Asia/Seoul:${d}T${tm}` : `DTSTART;VALUE=DATE:${d}`;
+  const dtEnd = tm ? `DTEND;TZID=Asia/Seoul:${d}T${String(Math.min(23, Number(tm.slice(0,2)) + 1)).padStart(2,"0")}${tm.slice(2)}` : `DTEND;VALUE=DATE:${d}`;
+  const summary = `${org} ${ev.kind || "일정"}`.replace(/[\r\n,;]/g, " ");
+  const loc = (ev.place || "").replace(/[\r\n,;]/g, " ");
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RadTracker//KR","BEGIN:VEVENT",
+    `UID:rad-${d}-${Date.now()}@radtracker`,
+    dtStart, dtEnd, `SUMMARY:${summary}`,
+    loc ? `LOCATION:${loc}` : "",
+    "BEGIN:VALARM","TRIGGER:-PT12H","ACTION:DISPLAY",`DESCRIPTION:${summary}`,"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"
+  ].filter(Boolean).join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${org}_${ev.kind || "일정"}_${ev.date}.ics`.replace(/[\\/:*?"<>|]/g, "_");
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+  toast("캘린더 일정(.ics)을 저장했어요.", "ok");
+}
+function apDocsSummary(r){
+  const docs = Array.isArray(r?.docs) ? r.docs : [];
+  const need = docs.filter(d => d && d.st === "필요").length;
+  const ready = docs.filter(d => d && d.st === "준비됨").length;
+  const done = docs.filter(d => d && d.st === "제출").length;
+  return { total: docs.length, need, ready, done };
+}
+
 function renderSafety(){
   const box = $("apSafe"); if (!box) return;
-  const gone = Object.entries(loadApps()).filter(([, r]) => r && r.del && r.org && !apBlank(r)).sort((a, b) => (b[1].delAt || 0) - (a[1].delAt || 0));
+  const gone = Object.entries(loadApps()).filter(([id, r]) => r && r.del && r.org && !(id.startsWith("j:") && apBlank(r))).sort((a, b) => (b[1].delAt || 0) - (a[1].delAt || 0));
   const row = (text, attr) => `<div class="ap-row"><span>${esc(text)}</span><button type="button" class="btn sm" ${attr}>되살리기</button></div>`;
   const errs = errList();
   box.innerHTML = `<h4>휴지통</h4>` + (gone.map(([id, r]) => row([r.org, r.role, r.delAt ? `${apWhen(r.delAt)} 삭제` : ""].filter(Boolean).join(" · "), `data-undel="${esc(id)}"`)).join("") || `<p>비어 있습니다.</p>`)
@@ -232,21 +297,51 @@ function renderApps(){
   $("apStats").innerHTML = `<div><b>${rows.length - planned}</b>지원${planned ? ` · 예정 ${planned}` : ""}</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
   $("apOrgs").innerHTML = Object.keys(APP.intel?.hospitals || {}).map(n => `<option value="${esc(n)}">`).join("");
   const cls = v => v === "합격" ? "ok" : v === "불합격" ? "no" : v === "대기" ? "wait" : "";
+  const essaysAll = loadEssays();
+  const todayMs = Date.parse(apToday());
   $("apList").innerHTML = rows.map(([id, r]) => {
-    const days = r.applied ? Math.round((Date.parse(apToday()) - Date.parse(r.applied)) / 86400000) : null;
+    const days = r.applied ? Math.round((todayMs - Date.parse(r.applied)) / 86400000) : null;
+    const dueLeft = r.due ? Math.round((Date.parse(r.due) - todayMs) / 86400000) : null;
     const { slots } = apStageSlots(r.org, r);
     const activeSlots = slots.filter(sl => sl.active);
-    return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span>${esc(apProgress(r))}</span></div>
-      <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "전형 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (d => d > 0 ? ` (D-${d})` : d === 0 ? " (오늘)" : " (지남)")(Math.round((Date.parse(r.due) - Date.parse(apToday())) / 86400000)) : "") : ""].filter(Boolean).map(esc).join(" · ")}</div>
-      <div class="ap-steps">${activeSlots.map(sl => `<span class="ap-step ${cls((r.s||[])[sl.idx])}">${esc(sl.label)} ${esc((r.s||[])[sl.idx] || "-")}</span>`).join("")}</div>
+    const linkedJob = id.startsWith("j:") ? apJob(id.slice(2)) : null;
+    const hasIntel = !!findHospitalIntel(r.org);
+    const docS = apDocsSummary(r);
+    const docWarn = (apBlank(r) && docS.need > 0 && dueLeft !== null && dueLeft >= 0 && dueLeft <= 3)
+      ? `<span class="ap-step" style="border-color:var(--amber-line);color:var(--amber);background:var(--amber-soft)">서류 ${docS.need}건 미준비 (D-${dueLeft})</span>` : "";
+    const evCnt = apGetEvents(r).filter(e => e.date >= apToday()).length;
+    const esCnt = (essaysAll[id]?.items || []).length;
+    return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span class="ap-qlinks">${linkedJob?.url ? `<a class="ap-qlink" href="${esc(safeUrl(linkedJob.url))}" target="_blank" rel="noopener" data-stop="1">공고 ↗</a>` : ""}${hasIntel ? `<button type="button" class="ap-qlink" data-ap-intel="${esc(r.org)}">병원 ›</button>` : ""}</span><span>${esc(apProgress(r))}</span></div>
+      <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "전형 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (dueLeft > 0 ? ` (D-${dueLeft})` : dueLeft === 0 ? " (오늘)" : " (지남)") : "") : "", evCnt ? `일정 ${evCnt}건` : "", esCnt ? `자소서 ${esCnt}문항` : ""].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="ap-steps">${activeSlots.map(sl => `<button type="button" class="ap-step clickable ${cls((r.s||[])[sl.idx])}" data-ap-cycle="${esc(id)}" data-sidx="${sl.idx}" title="누르면 상태 바로 변경 (대기→합격→불합격)">${esc(sl.label)} ${esc((r.s||[])[sl.idx] || "-")}</button>`).join("")}${docWarn}</div>
       ${r.memo ? `<div class="ap-memo">${esc(r.memo)}</div>` : ""}</div>`;
   }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원완료"로 저장하면 여기에 생깁니다.</div>`;
+  $("apList").querySelectorAll("[data-stop]").forEach(el => el.addEventListener("click", e => e.stopPropagation()));
+  $("apList").querySelectorAll("[data-ap-intel]").forEach(el => el.addEventListener("click", e => {
+    e.stopPropagation(); openIntelSheet(el.dataset.apIntel);
+  }));
+  $("apList").querySelectorAll("[data-ap-cycle]").forEach(el => el.addEventListener("click", e => {
+    e.stopPropagation();
+    const id = el.dataset.apCycle, idx = Number(el.dataset.sidx);
+    const r = loadApps()[id]; if (!r) return;
+    const order = ["", "대기", "합격", "불합격"];
+    const s = [...(r.s || ["","","",""])];
+    while (s.length < 4) s.push("");
+    const cur = s[idx] || "";
+    const nextVal = order[(order.indexOf(cur) + 1) % order.length];
+    s[idx] = nextVal;
+    const wasBlank = apBlank(r);
+    const updated = { ...r, s };
+    if (wasBlank && nextVal && !updated.applied){ updated.applied = apToday(); updated.term = apTermOf(updated.applied); }
+    apPut(id, updated); apSyncStage(id, updated);
+    toast(`${r.org} ${AP_STAGES[idx] || "전형"}: ${nextVal || "초기화"}`, "ok");
+  }));
   $("apList").querySelectorAll("[data-ap]").forEach(el => {
     el.addEventListener("click", () => apOpen(el.dataset.ap));
     el.addEventListener("keydown", e => { if (e.key === "Enter") apOpen(el.dataset.ap); });
   });
 }
-// 다가오는 일정: 지원 예정 공고의 마감일과, 지원한 곳에 적어 둔 '다음 일정'을 날짜순으로 3주치 모아 보여준다
+// 다가오는 일정: 지원 예정 공고의 마감일과, 지원한 곳에 적어 둔 events[] 전체를 날짜순으로 3주치 모아 보여준다
 function renderApBoard(all){
   const box = $("apBoard"); if (!box) return;
   const today = apToday(), dayMs = 86400000;
@@ -254,23 +349,30 @@ function renderApBoard(all){
   const wd = d => "일월화수목금토"[new Date(d + "T12:00:00Z").getUTCDay()];
   const ev = [];
   all.forEach(([id, r]) => {
-    if (apBlank(r) && r.due && dd(r.due) >= 0 && dd(r.due) <= 21) ev.push({ id, d: r.due, what: "지원 마감", org: r.org, sub: r.role || "" });
-    if (r.next && r.nextWhat && dd(r.next) >= 0 && dd(r.next) <= 21) ev.push({ id, d: r.next, what: r.nextWhat, org: r.org, sub: r.role || "" });
+    if (apBlank(r) && r.due && dd(r.due) >= 0 && dd(r.due) <= 21) ev.push({ id, d: r.due, time: "", place: "", what: "지원 마감", org: r.org, sub: r.role || "" });
+    apGetEvents(r).forEach(e => {
+      if (e.date && e.kind && dd(e.date) >= 0 && dd(e.date) <= 21) ev.push({ id, d: e.date, time: e.time || "", place: e.place || "", what: e.kind, org: r.org, sub: [e.time, e.place, r.role].filter(Boolean).join(" · ") });
+    });
   });
-  ev.sort((a, b) => a.d.localeCompare(b.d) || a.org.localeCompare(b.org));
-  // 결과를 기다리는 곳 (다음 일정이 안 적힌 것만)
-  const waiting = all.filter(([, r]) => !apBlank(r) && /대기/.test(apProgress(r)) && !(r.next && dd(r.next) >= 0))
+  ev.sort((a, b) => a.d.localeCompare(b.d) || (a.time || "").localeCompare(b.time || "") || a.org.localeCompare(b.org));
+  // 결과를 기다리는 곳 (다가오는 일정이 안 적힌 것만)
+  const waiting = all.filter(([, r]) => !apBlank(r) && /대기/.test(apProgress(r)) && !apGetEvents(r).some(e => e.date && dd(e.date) >= 0))
     .map(([id, r]) => ({ id, org: r.org, step: apProgress(r).replace(" 대기", "").replace("결과 ", ""), days: r.applied ? dd(r.applied) * -1 : null }));
   const asks = all.filter(([id, r]) => isAskPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null));
   if (!ev.length && !waiting.length && !asks.length){ box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
   box.innerHTML = (asks.length ? `<h4>마감된 지원 예정, 지원했어?</h4>` + asks.map(([id, r]) =>
     `<div class="ab-ask"><span class="ab-what"><b>${esc(r.org)}</b>${r.due ? ` <span>· ${esc(r.due.slice(5).replace("-", "."))} 마감</span>` : ""}</span><span class="ab-acts"><button type="button" class="btn sm primary" data-ask-yes="${esc(id)}">지원함</button><button type="button" class="btn sm" data-ask-no="${esc(id)}">안 했어</button></span></div>`
-  ).join("") + `<div class="ab-wait" style="margin-bottom:8px">답이 없으면 마감 ${PLAN_ASK_DAYS}일 뒤 휴지통으로 옮겨요.</div>` : "") + `<h4>다가오는 일정 (3주)</h4>` + (ev.length ? ev.map(e => {
+  ).join("") + `<div class="ab-wait" style="margin-bottom:8px">답이 없으면 마감 ${PLAN_ASK_DAYS}일 뒤 휴지통으로 옮겨요.</div>` : "") + `<h4>다가오는 일정 (3주)</h4>` + (ev.length ? ev.map((e, i) => {
     const n = dd(e.d);
-    return `<div class="ab-row" data-ap="${esc(e.id)}"><span class="ab-date">${esc(e.d.slice(5).replace("-", "."))}(${wd(e.d)})</span><span class="ab-d${n <= 2 ? " hot" : ""}">${n === 0 ? "오늘" : "D-" + n}</span><span class="ab-what"><b>${esc(e.org)}</b> ${esc(e.what)}${e.sub ? ` <span>· ${esc(e.sub)}</span>` : ""}</span></div>`;
-  }).join("") : `<div class="ab-wait" style="border:none;margin:0;padding:0">3주 안에 잡힌 일정은 없어요. 기록을 열어 '다음 일정'을 적으면 여기에 모여요.</div>`) +
+    return `<div class="ab-row" data-ap="${esc(e.id)}"><span class="ab-date">${esc(e.d.slice(5).replace("-", "."))}(${wd(e.d)})</span><span class="ab-d${n <= 2 ? " hot" : ""}">${n === 0 ? "오늘" : "D-" + n}</span><span class="ab-what"><b>${esc(e.org)}</b> ${esc(e.what)}${e.sub ? ` <span>· ${esc(e.sub)}</span>` : ""}</span><button type="button" class="btn sm" style="margin-left:auto;padding:2px 7px;font-size:11px" data-ev-ics="${i}" title="캘린더에 추가">.ics</button></div>`;
+  }).join("") : `<div class="ab-wait" style="border:none;margin:0;padding:0">3주 안에 잡힌 일정은 없어요. 기록을 열어 일정을 추가하면 여기에 모여요.</div>`) +
   (waiting.length ? `<div class="ab-wait">결과 기다리는 중: ${waiting.map(w => `${esc(w.org)}(${esc(w.step)}${w.days != null && w.days >= 0 ? ` ${w.days}일째` : ""})`).join(" · ")}</div>` : "");
+  box.querySelectorAll("[data-ev-ics]").forEach(el => el.addEventListener("click", e => {
+    e.stopPropagation();
+    const item = ev[Number(el.dataset.evIcs)];
+    if (item) apDownloadEventIcs(item.org, { kind: item.what, date: item.d, time: item.time, place: item.place });
+  }));
   box.querySelectorAll("[data-ap]").forEach(el => el.addEventListener("click", () => apOpen(el.dataset.ap)));
   box.querySelectorAll("[data-ask-yes]").forEach(el => el.addEventListener("click", () => {
     const id = el.dataset.askYes, r = loadApps()[id]; if (!r) return;
@@ -286,9 +388,104 @@ function renderApBoard(all){
     toast(`${r.org} 기록을 휴지통으로 옮겼어요.`, "ok");
   }));
 }
+function apRenderEventsForm(){
+  const box = $("apEventsList"); if (!box) return;
+  if (!AP_FORM_EVENTS.length){
+    box.innerHTML = `<div style="font-size:12px;color:var(--faint)">등록된 일정이 없어요. '+ 일정 추가'로 면접·필기·발표일을 여러 개 기록할 수 있어요.</div>`;
+    return;
+  }
+  box.innerHTML = AP_FORM_EVENTS.map((ev, i) => `<div class="ap-ev-row" data-ev-idx="${i}">
+    <select class="input" data-ev-f="kind">${AP_EV_KINDS.map(k => `<option${k === ev.kind ? " selected" : ""}>${esc(k)}</option>`).join("")}</select>
+    <input class="input" type="date" data-ev-f="date" value="${esc(ev.date || "")}">
+    <input class="input" type="time" data-ev-f="time" value="${esc(ev.time || "")}" aria-label="시각">
+    <input class="input" type="text" data-ev-f="place" value="${esc(ev.place || "")}" placeholder="장소/링크" style="flex:1;min-width:100px">
+    <button type="button" class="btn sm" data-ev-dl="${i}" title="캘린더(.ics) 저장">.ics</button>
+    <button type="button" class="btn sm" data-ev-rm="${i}" aria-label="일정 삭제">×</button>
+  </div>`).join("");
+  box.querySelectorAll("[data-ev-f]").forEach(el => el.addEventListener("input", () => {
+    const i = Number(el.closest("[data-ev-idx]").dataset.evIdx);
+    AP_FORM_EVENTS[i][el.dataset.evF] = el.value;
+  }));
+  box.querySelectorAll("[data-ev-dl]").forEach(el => el.addEventListener("click", () => {
+    const ev = AP_FORM_EVENTS[Number(el.dataset.evDl)];
+    apDownloadEventIcs($("apOrg").value.trim() || "병원", ev);
+  }));
+  box.querySelectorAll("[data-ev-rm]").forEach(el => el.addEventListener("click", () => {
+    AP_FORM_EVENTS.splice(Number(el.dataset.evRm), 1);
+    apRenderEventsForm();
+  }));
+}
+function apRenderDocsForm(){
+  const box = $("apDocsList"); if (!box) return;
+  const need = AP_FORM_DOCS.filter(d => d.st === "필요").length;
+  const done = AP_FORM_DOCS.filter(d => d.st === "제출").length;
+  if ($("apDocsCnt")) $("apDocsCnt").textContent = AP_FORM_DOCS.length ? `제출 ${done}/${AP_FORM_DOCS.length}${need ? ` · 미준비 ${need}` : ""}` : "";
+  const stCls = st => st === "제출" ? "done" : st === "준비됨" ? "ready" : "need";
+  box.innerHTML = AP_FORM_DOCS.map((d, i) => `<button type="button" class="ap-doc-chip ${stCls(d.st)}" data-doc-i="${i}">${esc(d.name)} · <b>${esc(d.st)}</b></button>`).join("");
+  box.querySelectorAll("[data-doc-i]").forEach(el => el.addEventListener("click", () => {
+    const d = AP_FORM_DOCS[Number(el.dataset.docI)];
+    d.st = AP_DOC_CYCLE[(AP_DOC_CYCLE.indexOf(d.st) + 1) % AP_DOC_CYCLE.length];
+    apRenderDocsForm();
+  }));
+}
+function apEssayStatsHtml(ans, maxLen, org){
+  const withSp = ans.length;
+  const noSp = ans.replace(/\s+/g, "").length;
+  const bytes = new TextEncoder().encode(ans).length;
+  const over = maxLen > 0 && withSp > maxLen;
+  const intel = findHospitalIntel(org)?.data;
+  const vals = (intel?.core_values?.values || []).slice(0, 6);
+  const cvHtml = vals.length ? `<div class="ap-cv-row">${vals.map(v => {
+    const kw = String(v).split(/[:(\-·]/)[0].trim();
+    const hit = kw.length >= 2 && ans.includes(kw);
+    return `<span class="ap-cv-pill${hit ? " hit" : ""}">${hit ? "✓ " : ""}${esc(kw)}</span>`;
+  }).join("")}</div>` : "";
+  return `<div class="ap-essay-meta"><span class="${over ? "over" : ""}">공백 포함 <b>${withSp}</b>${maxLen ? "/" + maxLen : ""}자</span><span>공백 제외 <b>${noSp}</b>자</span><span>${bytes} bytes</span>${over ? `<span class="over">(${withSp - maxLen}자 초과)</span>` : ""}</div>${cvHtml}`;
+}
+function apRenderEssayForm(){
+  const box = $("apEssayBox"); if (!box) return;
+  const org = $("apOrg")?.value?.trim() || "";
+  if ($("apEssayCnt")) $("apEssayCnt").textContent = AP_FORM_ESSAYS.length ? `${AP_FORM_ESSAYS.length}문항` : "";
+  const copySel = $("apEssayCopyFrom");
+  if (copySel){
+    const allEs = loadEssays(), apps = loadApps();
+    const opts = Object.entries(allEs).filter(([id, e]) => id !== AP_EDIT && (e?.items || []).length).map(([id, e]) => {
+      const nm = apps[id]?.org || e.org || id;
+      return `<option value="${esc(id)}">${esc(nm)} (${e.items.length}문항)</option>`;
+    });
+    copySel.innerHTML = `<option value="">다른 병원 자소서 불러오기…</option>` + opts.join("");
+  }
+  if (!AP_FORM_ESSAYS.length){
+    box.innerHTML = `<div style="font-size:12px;color:var(--faint);margin-top:8px">문항을 추가해 작성하면 글자수(공백 포함·제외·바이트)와 병원 핵심가치 포함 여부를 바로 확인할 수 있어요.</div>`;
+    return;
+  }
+  box.innerHTML = AP_FORM_ESSAYS.map((q, i) => `<div class="ap-essay-card" data-eq-i="${i}">
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+      <input class="input" type="text" data-eq-f="q" value="${esc(q.q || "")}" placeholder="문항 제목 (예: 지원동기 및 입사 후 포부)" style="flex:1;font-size:12px">
+      <input class="input" type="number" data-eq-f="max" value="${esc(q.max || "")}" placeholder="글자제한" style="width:82px;font-size:12px">
+      <button type="button" class="btn sm" data-eq-rm="${i}">×</button>
+    </div>
+    <textarea class="input" rows="4" data-eq-f="a" placeholder="답변 작성..." style="width:100%;font-size:12.5px;line-height:1.55">${esc(q.a || "")}</textarea>
+    <div class="ap-essay-stat">${apEssayStatsHtml(q.a || "", Number(q.max || 0), org)}</div>
+  </div>`).join("");
+  box.querySelectorAll("[data-eq-f]").forEach(el => el.addEventListener("input", () => {
+    const card = el.closest("[data-eq-i]"), i = Number(card.dataset.eqI);
+    AP_FORM_ESSAYS[i][el.dataset.eqF] = el.dataset.eqF === "max" ? Number(el.value || 0) : el.value;
+    const st = card.querySelector(".ap-essay-stat");
+    if (st) st.innerHTML = apEssayStatsHtml(AP_FORM_ESSAYS[i].a || "", Number(AP_FORM_ESSAYS[i].max || 0), $("apOrg").value.trim());
+  }));
+  box.querySelectorAll("[data-eq-rm]").forEach(el => el.addEventListener("click", () => {
+    AP_FORM_ESSAYS.splice(Number(el.dataset.eqRm), 1);
+    apRenderEssayForm();
+  }));
+}
+function apSetFormMode(applied){
+  if ($("apModePlan")) $("apModePlan").setAttribute("aria-pressed", String(!applied));
+  if ($("apModeApplied")) $("apModeApplied").setAttribute("aria-pressed", String(!!applied));
+}
 function apOpen(id){
   AP_EDIT = id || null;
-  const r = id ? loadApps()[id] : { term: AP_TERM || apTermOf(), applied: apToday(), s: [] };
+  const r = id ? loadApps()[id] : { term: AP_TERM || apTermOf(), applied: "", s: [] };
   AP_FIELDS.forEach((f, i) => {
     const el = $(f), v = r[AP_KEYS[i]] || "";
     if (el.tagName === "SELECT"){
@@ -301,6 +498,20 @@ function apOpen(id){
   });
   [0,1,2,3].forEach(i => { $("apS" + i).value = (r.s || [])[i] || ""; });
   apSyncFormLabels(r.org || "", r);
+  apSetFormMode(!apBlank(r));
+  AP_FORM_EVENTS = apGetEvents(r);
+  AP_FORM_DOCS = Array.isArray(r.docs) && r.docs.length ? r.docs.map(d => ({ ...d })) : AP_DEFAULT_DOCS.map(name => ({ name, st: "필요" }));
+  AP_FORM_ESSAYS = (id && loadEssays()[id]?.items ? loadEssays()[id].items.map(x => ({ ...x })) : []);
+  apRenderEventsForm();
+  apRenderDocsForm();
+  apRenderEssayForm();
+  if ($("apFormLinks")){
+    const linkedJob = id && id.startsWith("j:") ? apJob(id.slice(2)) : null;
+    const intelHit = r.org ? findHospitalIntel(r.org) : null;
+    $("apFormLinks").innerHTML = (linkedJob?.url ? `<a class="btn sm" href="${esc(safeUrl(linkedJob.url))}" target="_blank" rel="noopener">원래 공고 ↗</a>` : "") +
+      (intelHit ? `<button type="button" class="btn sm" id="apOpenIntelBtn">병원 상세 ›</button>` : "");
+    $("apOpenIntelBtn")?.addEventListener("click", () => openIntelSheet(r.org));
+  }
   $("apDel").hidden = !id;
   $("apDel").textContent = "삭제"; delete $("apDel").dataset.sure;
   $("apForm").hidden = false;
@@ -551,6 +762,41 @@ $("apTerm").addEventListener("change", () => { const v = $("apTerm").value; AP_P
 // 지원일(없으면 마감일)을 고치면 시기도 날짜에 맞춘다
 ["apApplied","apDue"].forEach(f => $(f).addEventListener("change", () => { const d = $("apApplied").value || $("apDue").value; if (d) $("apTermIn").value = apTermOf(d); }));
 $("apAdd").addEventListener("click", () => apOpen(null));
+$("apModePlan")?.addEventListener("click", () => {
+  apSetFormMode(false);
+  $("apApplied").value = "";
+  if ($("apS0").value === "대기") $("apS0").value = "";
+});
+$("apModeApplied")?.addEventListener("click", () => {
+  apSetFormMode(true);
+  if (!$("apApplied").value) $("apApplied").value = apToday();
+  if (!$("apS0").value) $("apS0").value = "대기";
+  $("apTermIn").value = apTermOf($("apApplied").value);
+});
+$("apEventAdd")?.addEventListener("click", () => {
+  AP_FORM_EVENTS.push({ kind: "1차 면접", date: "", time: "", place: "" });
+  apRenderEventsForm();
+});
+$("apDocAddBtn")?.addEventListener("click", () => {
+  const nm = ($("apDocNew")?.value || "").trim(); if (!nm) return;
+  AP_FORM_DOCS.push({ name: nm, st: "필요" });
+  $("apDocNew").value = "";
+  apRenderDocsForm();
+});
+$("apEssayAdd")?.addEventListener("click", () => {
+  AP_FORM_ESSAYS.push({ q: "", max: 500, a: "" });
+  apRenderEssayForm();
+});
+$("apEssayCopyFrom")?.addEventListener("change", () => {
+  const srcId = $("apEssayCopyFrom").value; if (!srcId) return;
+  const src = loadEssays()[srcId];
+  if (src?.items?.length){
+    src.items.forEach(it => AP_FORM_ESSAYS.push({ ...it }));
+    apRenderEssayForm();
+    toast(`${src.items.length}개 문항을 불러왔어요.`, "ok");
+  }
+  $("apEssayCopyFrom").value = "";
+});
 $("apCancel").addEventListener("click", () => { $("apForm").hidden = true; });
 $("apForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -558,12 +804,30 @@ $("apForm").addEventListener("submit", e => {
   const r = { ...(prev || {}) }; AP_FIELDS.forEach((f, i) => { r[AP_KEYS[i]] = $(f).value.trim(); });
   if (!r.org) return;
   r.s = [0,1,2,3].map(i => $("apS" + i).value);
+  // 다중 일정 events[] 정리 및 구 next/nextWhat 동기화
+  const evs = AP_FORM_EVENTS.filter(ev => ev.date || ev.kind).filter(ev => ev.date);
+  if (r.next && r.nextWhat && !evs.some(ev => ev.date === r.next && ev.kind === r.nextWhat)){
+    evs.unshift({ kind: r.nextWhat, date: r.next, time: "", place: "" });
+  }
+  evs.sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.time || "").localeCompare(b.time || ""));
+  r.events = evs;
+  const firstUpcoming = evs.find(ev => ev.date >= apToday()) || evs[0];
+  if (firstUpcoming){ r.next = firstUpcoming.date; r.nextWhat = firstUpcoming.kind; }
+  r.docs = AP_FORM_DOCS.filter(d => d && d.name);
   // 지원 예정에서 전형 상태(예: 서류 대기)만 바꾼 경우 지원일을 오늘로 자동 기록한다
   if (prev && apBlank(prev) && !r.applied && r.s.some(Boolean)) r.applied = apToday();
   r.term = r.term || apTermOf(r.applied || r.due);
   if (prev && apBlank(prev) && !apBlank(r)) r.at = Date.now();
+  const saveId = AP_EDIT || "a:" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  // 자소서 별도 저장소(rad_tracker_essays.json) 갱신
+  const cleanEs = AP_FORM_ESSAYS.filter(x => (x.q || "").trim() || (x.a || "").trim());
+  const allEs = loadEssays();
+  if (cleanEs.length || allEs[saveId]){
+    allEs[saveId] = { org: r.org, items: cleanEs, ts: Date.now() };
+    saveEssays(allEs, true);
+  }
   $("apForm").hidden = true;
-  apPut(AP_EDIT || "a:" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), r);
+  apPut(saveId, r);
   apSyncStage(AP_EDIT, r);
   toast("지원 기록을 저장했어요.", "ok");
 });

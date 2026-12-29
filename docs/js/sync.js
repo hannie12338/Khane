@@ -3,6 +3,31 @@
 const SYNC_CFG_KEY = "radSyncConfig";
 const SYNC_META_KEY = "radSyncMeta";
 const SYNC_GIST_FILE = "rad_tracker_sync.json";
+const SYNC_ESSAYS_FILE = "rad_tracker_essays.json";
+const FAV_HOSPS_KEY = "radFavHospitals";
+function loadFavHospitals(){ try { const a = JSON.parse(localStorage.getItem(FAV_HOSPS_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function saveFavHospitals(arr, fromSync=false){
+  safeLsSet(FAV_HOSPS_KEY, JSON.stringify([...new Set(arr.filter(Boolean))]));
+  if (!fromSync){
+    const meta = loadSyncMeta(); meta.fav_ts = Date.now(); saveSyncMeta(meta);
+    scheduleSyncPush();
+  }
+}
+async function syncEssays(cfg, gist, canWrite){
+  if (typeof loadEssays !== "function") return;
+  const raw = await readGistFileContent(gist?.files?.[SYNC_ESSAYS_FILE], canWrite ? cfg.token : "");
+  let remote = {};
+  try { if (raw) remote = JSON.parse(raw) || {}; } catch (e) {}
+  const newer = esMerge(remote);
+  if (canWrite && newer){
+    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}`, {
+      method: "PATCH",
+      headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+      body: JSON.stringify({ files: { [SYNC_ESSAYS_FILE]: { content: JSON.stringify(loadEssays()) } } }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  }
+}
 let SYNC_PUSH_TIMER = null;
 let SYNC_BUSY = false;
 let SYNC_LAST_PULL_MS = 0;
@@ -83,10 +108,10 @@ function loadSyncMeta(){
     const raw = localStorage.getItem(SYNC_META_KEY);
     if (raw){
       const m = JSON.parse(raw);
-      return { bm_ts: (m && m.bm_ts) || {}, sim_ts: Number(m?.sim_ts || 0), tiers_ts: Number(m?.tiers_ts || 0) };
+      return { bm_ts: (m && m.bm_ts) || {}, sim_ts: Number(m?.sim_ts || 0), tiers_ts: Number(m?.tiers_ts || 0), prep_ts: Number(m?.prep_ts || 0), fav_ts: Number(m?.fav_ts || 0) };
     }
   } catch (e) {}
-  return { bm_ts: {}, sim_ts: 0, tiers_ts: 0 };
+  return { bm_ts: {}, sim_ts: 0, tiers_ts: 0, prep_ts: 0, fav_ts: 0 };
 }
 function saveSyncMeta(m){
   try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(m)); } catch (e) {}
@@ -228,6 +253,8 @@ function buildSyncPayload(){
     prep_hosps: loadPrepHosps(),
     prep_checks: loadPrepChecks(),
     prep_ts: meta.prep_ts || 0,
+    fav_hospitals: loadFavHospitals(),
+    fav_ts: meta.fav_ts || 0,
   };
 }
 async function syncPushNow(silent=true){
@@ -362,6 +389,16 @@ async function mergeRemoteSync(remote){
     needPush = true;
   }
 
+  // Merge favorite hospitals (2-7)
+  const remFavTs = Number(remote.fav_ts || 0);
+  if (remFavTs > (meta.fav_ts || 0) && Array.isArray(remote.fav_hospitals)){
+    saveFavHospitals(remote.fav_hospitals, true);
+    meta.fav_ts = remFavTs;
+    uiChanged = true;
+  } else if ((meta.fav_ts || 0) > remFavTs){
+    needPush = true;
+  }
+
   saveSyncMeta(meta);
   return { needPush, uiChanged };
 }
@@ -393,6 +430,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     if (apMerge(remoteApps)) needPush = true;
 
     if (!authBad){ try { await syncIntel(cfg, g); } catch (e) { console.warn("병원 후기 동기화 실패", e); } }
+    try { await syncEssays(cfg, g, !authBad); } catch (e) { console.warn("자소서 동기화 실패", e); }
     // 토큰이 거절돼도 받아 오기는 됐다. 올리기만 막혀 있다는 표시를 남긴다
     if (authBad){ cfg.err = { at: Date.now(), what: "올리기", auth: true }; needPush = false; }
     else { cfg.last_sync = Date.now(); delete cfg.err; }
@@ -520,6 +558,11 @@ function openSyncModal(){
         </div>
         <button type="button" class="btn sm primary" id="btnIosCopyHandoff">페어링 코드 복사 (홈 화면 앱용)</button>
       </div>` : "";
+    const remSt = APP.docs?.summary?.remote_alert_status || "";
+    const remTxt = remSt === "ok" ? "<b style='color:var(--ok)'>정상 연결</b> (Actions가 폰 별표·일정 직접 읽음)"
+      : remSt === "fallback" ? "<b style='color:var(--amber)'>토큰 없이 읽기 중</b> (Actions 비밀값 RAD_SYNC_CODE 갱신 권장)"
+      : remSt === "error" ? "<b style='color:var(--danger)'>끊김</b> (Actions 비밀값 RAD_SYNC_CODE 확인 필요)"
+      : "미설정 (GitHub Actions RAD_SYNC_CODE 없음)";
     $("sheetBody").innerHTML = `
       ${iosHandoffBox}
       ${cfg.err?.auth ? `<div class="exam-box" style="margin-bottom:12px;border-color:var(--warn)"><div class="exam-box-name" style="color:var(--warn)">GitHub 토큰이 만료됐거나 맞지 않아요</div><div class="exam-box-det">다른 기기 기록은 계속 받아 오고 있어요. 아래 '토큰 바꾸기'에 새 토큰을 넣으면 올리기도 다시 되고, 다른 기기는 다음 동기화 때 새 토큰을 알아서 받아요.</div></div>` : ""}
@@ -528,8 +571,9 @@ function openSyncModal(){
         <div class="exam-box-det">
           · 비공개 Gist ID: <code>${esc(cfg.gist_id.slice(0, 10))}…</code><br>
           · 마지막 동기화: <b>${esc(lastTxt)}</b><br>
-          · 별표(★)·스펙·등급 필터 변경 시 자동 저장되며, 다른 기기에서 열면 자동 병합됩니다.<br>
-          · 병원 후기 요약: ${LOCAL_MODE ? "이 맥에서 비공개 Gist 로 보냅니다" : (PRIV_INTEL ? `맥에서 받음 (${Object.keys(PRIV_INTEL.hospitals || {}).length}곳)` : "아직 못 받음 — 맥 앱을 한 번 켠 뒤 지금 동기화")}
+          · 원격 알림 상태: ${remTxt}<br>
+          · 별표(★)·지원 기록·자소서·찜한 병원·스펙 변경 시 자동 동기화됩니다.<br>
+          · 병원 후기·면접 질문: ${LOCAL_MODE ? "이 맥에서 비공개 Gist 로 보냅니다" : (PRIV_INTEL ? `맥에서 받음 (${Object.keys(PRIV_INTEL.hospitals || {}).length}곳)` : "아직 못 받음 — 맥 앱을 한 번 켠 뒤 지금 동기화")}
         </div>
       </div>
       <div class="exam-box" style="margin-bottom:12px">

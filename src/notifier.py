@@ -1,6 +1,7 @@
 """Telegram Bot notifier for clean editorial job alerts, grouped digests, failure alerts, and daily summaries."""
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 import urllib.error
@@ -8,8 +9,14 @@ import os
 import time
 from typing import Any, Dict, List, Optional
 
-from .classifier import days_left
+from .classifier import KST, days_left
 from .http_client import fetch
+
+
+def is_quiet_hours(now_kst: Optional[dt.datetime] = None) -> bool:
+    """밤 조용한 시간(22:00~06:59 KST)에는 텔레그램 알림을 무음으로 보낸다."""
+    h = (now_kst or dt.datetime.now(KST)).hour
+    return h >= 22 or h < 7
 
 
 def _format_deadline_short(deadline: str) -> str:
@@ -72,8 +79,9 @@ class TelegramNotifier:
         buttons: Optional[List[List[Dict[str, str]]]] = None,
         silent: bool = False,
     ) -> bool:
+        eff_silent = bool(silent) or is_quiet_hours()
         if not self.enabled:
-            mode = "silent" if silent else "sound"
+            mode = "silent" if eff_silent else "sound"
             print(f"[Telegram disabled - dry output ({mode})]\n" + text + "\n---")
             return False
 
@@ -82,7 +90,7 @@ class TelegramNotifier:
             "text": text,
             "parse_mode": "HTML",
             "disable_web_page_preview": True,
-            "disable_notification": bool(silent),
+            "disable_notification": eff_silent,
         }
         if buttons:
             payload["reply_markup"] = {"inline_keyboard": buttons}
@@ -315,3 +323,51 @@ class TelegramNotifier:
             sub = f"  <code>{stage}</code>" + (f" · {memo}" if memo else "")
             lines.append(f"• <b>[{badge}]</b> {link}\n{sub}")
         return self.send_message("\n".join(lines), silent=False)
+
+    def notify_app_events(self, events: List[Dict[str, Any]]) -> bool:
+        """전형 일정(면접·필기·발표 등) D-1 저녁 / 당일 아침 텔레그램 리마인드."""
+        if not events:
+            return False
+        lines = [f"<b>[전형 일정 리마인드] {len(events)}건</b>", ""]
+        for ev in events[:10]:
+            badge = "오늘" if ev.get("days_left") == 0 else "내일 (D-1)"
+            org = html.escape(str(ev.get("org") or ""))
+            kind = html.escape(str(ev.get("kind") or "일정"))
+            tm = html.escape(str(ev.get("time") or ""))
+            pl = html.escape(str(ev.get("place") or ""))
+            extra = " · ".join(x for x in (tm, pl) if x)
+            lines.append(f"• <b>[{badge}] {org}</b> — {kind}" + (f"\n  {extra}" if extra else ""))
+        return self.send_message("\n".join(lines), silent=False)
+
+    def notify_weekly_summary(self, open_jobs: List[Dict[str, Any]], new_week_count: int) -> bool:
+        """일요일 저녁 주간 요약 브리핑."""
+        t1 = sum(1 for j in open_jobs if j.get("tier") == "상급종합")
+        t2 = sum(1 for j in open_jobs if j.get("tier") == "2차대학")
+        t3 = sum(1 for j in open_jobs if j.get("tier") == "공공·의료원")
+        next_week = []
+        for j in open_jobs:
+            dl = j.get("deadline") or ""
+            if dl and dl < "2090-01-01":
+                lf = days_left(dl)
+                if lf is not None and 0 <= lf <= 7:
+                    next_week.append((lf, j))
+        next_week.sort(key=lambda x: x[0])
+        lines = [
+            "<b>주간 방사선사 채용 요약</b>",
+            f"현재 접수 중 <b>{len(open_jobs)}건</b> (상급 {t1} · 2차대학 {t2} · 공공 {t3})",
+            f"최근 7일 신규 공고 <b>{new_week_count}건</b> · 다음 주 마감 <b>{len(next_week)}건</b>",
+        ]
+        if next_week:
+            lines.append("")
+            lines.append("<b>이번 주 마감 주요 공고</b>")
+            for lf, j in next_week[:8]:
+                badge = "오늘" if lf == 0 else f"D-{lf}"
+                org = html.escape(j["org"])
+                fld = html.escape(j["field"][:34])
+                url = j.get("url") or j.get("site") or ""
+                if url:
+                    lines.append(f"• <b>[{badge}]</b> <a href=\"{html.escape(url, quote=True)}\">{org} — {fld}</a>")
+                else:
+                    lines.append(f"• <b>[{badge}]</b> {org} — {fld}")
+        buttons = [[{"text": "전체 현황판 열기 ↗", "url": self.dashboard_url}]] if self.dashboard_url.startswith(("http://", "https://")) else None
+        return self.send_message("\n".join(lines), buttons=buttons, silent=False)
