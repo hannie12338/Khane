@@ -37,11 +37,27 @@ function openAbroadDetail(id){
   $("sheetSub").innerHTML = `<span class="icat-tag">해외 이민</span><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "경력·현지요건 필요"}</span>`;
   const box = document.createElement("div");
   box.className = "guide-card in-sheet";
+  const ctx = getAltUserCtx();
+  const abEv = evaluateAbroadTrack(c, ctx);
+  const abPillCls = altStatusClass(abEv.status);
+  const abDiagHtml = `<div class="alt-diag-box">
+    <div class="alt-diag-head">
+      <h5>내 스펙 대조 진단</h5>
+      <span class="alt-fit-pill${abPillCls}">${esc(abEv.label)}</span>
+    </div>
+    <ul class="alt-diag-list">${abEv.items.map(it => {
+      const cls = it.ok ? "ok" : it.kind === "req" ? "req-no" : "cut-no";
+      const ic = it.ok ? "✓" : it.kind === "req" ? "✗" : "△";
+      const tag = it.ok ? "" : it.kind === "req" ? `<span class="alt-diag-tag req">필수</span>` : `<span class="alt-diag-tag cut">권장·필요</span>`;
+      const cur = it.curNote ? ` <span style="color:var(--faint);font-size:11.5px">(${esc(it.curNote)})</span>` : "";
+      return `<li class="alt-diag-item ${cls}"><span class="alt-diag-ic">${ic}</span><span>${esc(it.label)}${cur}${tag}</span></li>`;
+    }).join("")}</ul>
+  </div>`;
   const heroReq = (c.elig || c.cut) ? `<div class="alt-hero-req">
     ${c.elig ? `<div class="alt-hero-req-sec"><h5>응시자격 · 핵심 요건</h5><p>${esc(c.elig)}</p></div>` : ""}
     ${c.cut ? `<div class="alt-hero-req-sec cut"><h5>영어 · 시험 · 경력 컷</h5><p>${esc(c.cut)}</p></div>` : ""}
   </div>` : "";
-  box.innerHTML = heroReq + c.el.innerHTML;
+  box.innerHTML = abDiagHtml + heroReq + c.el.innerHTML;
   box.querySelector(".guide-head").remove();
   renderAbroadPrivate(box);
   $("sheetBody").replaceChildren(box);
@@ -70,6 +86,7 @@ function normalizeAltCerts(prof){
   const com  = Number(c.com  || (c.com1  || c.com === true  ? 1 : 0)) || 0;
   const speak = typeof c.speak === "string" ? c.speak : (c.speak ? "IH" : "");
   const gtelp = Number(c.gtelp === true ? 32 : (c.gtelp || 0)) || 0;
+  const ielts = typeof c.ielts === "string" ? c.ielts : "";
   const grad = typeof c.grad === "string" ? c.grad : (c.grad ? "master" : "");
   const ncs  = Number(c.ncs || (c.ncs_edu ? 5 : 0)) || 0;
   const data = typeof c.data === "string" ? c.data : (c.data ? "sajo" : "");
@@ -78,7 +95,7 @@ function normalizeAltCerts(prof){
   const us   = typeof c.us === "string" ? c.us : (c.us ? "ksum" : "");
   const uw   = typeof c.uw === "string" ? c.uw : (c.uw ? "cklu" : "");
   return {
-    ri_level: riLevel, hist, com, speak, gtelp, grad, ncs, data, ndt, ra, us, uw,
+    ri_level: riLevel, hist, com, speak, gtelp, ielts, grad, ncs, data, ndt, ra, us, uw,
     drive: !!c.drive, nuc: !!c.nuc, rpe: !!c.rpe, bme: !!c.bme, cro: !!c.cro, kor: !!c.kor,
   };
 }
@@ -91,6 +108,7 @@ function summarizeHeldCerts(nc){
   if (nc.com) out.push(`컴활 ${nc.com}급`);
   if (nc.speak) out.push(`오픽·토스 ${nc.speak}`);
   if (nc.gtelp) out.push(`지텔프 ${nc.gtelp}+`);
+  if (nc.ielts) out.push(nc.ielts === "70" ? "IELTS 7.0+·PTE 63+" : "IELTS 6.5·PTE 58+");
   if (nc.grad) out.push(nc.grad === "phd" ? "박사" : "석사");
   if (nc.ncs) out.push(nc.ncs >= 5 ? "NCS교육 5+" : "NCS교육 1~4");
   if (nc.data) out.push(DATA_LABEL[nc.data] || nc.data);
@@ -103,13 +121,19 @@ function summarizeHeldCerts(nc){
 }
 
 function getAltUserCtx(){
+  const configured = (typeof hasSimProfile === "function") ? hasSimProfile() : false;
   const prof = (typeof loadSimProfile === "function") ? loadSimProfile() : { ...SIM_DEFAULTS };
   const certs = normalizeAltCerts(prof);
   const expMonths = prof.exp_tier === "무경력" ? 0 : Math.max(0, Number(prof.exp_months || 0));
+  const ti = (typeof toeicExpiryInfo === "function") ? toeicExpiryInfo(prof.toeic_date) : null;
+  const toeicExpired = !!(ti && ti.expired);
+  const rawToeic = Number(prof.toeic || 0);
   return {
-    prof, certs, expMonths,
+    configured, prof, certs, expMonths,
     isFresh: expMonths < 6,
-    toeic: Number(prof.toeic || 0),
+    toeic: toeicExpired ? 0 : rawToeic,
+    rawToeic, toeicExpired,
+    licenseDate: String(prof.license_date || "").trim(),
     gpa: Number(prof.gpa || 0),
     age: Number(prof.age || 0) || 0,
     is3Yr: String(prof.degree || "").startsWith("3년"),
@@ -143,7 +167,8 @@ function evalSingleCond(cond, ctx){
     const ok = ctx.toeic >= cond.toeic || !!speakOk || !!gtelpOk;
     const altLbl = cond.or_gtelp ? `/지텔프${cond.or_gtelp}+` : cond.or_speak ? `/${cond.or_speak}+` : "";
     const curParts = [];
-    if (ctx.toeic) curParts.push(`토익 ${ctx.toeic}`);
+    if (ctx.toeicExpired && ctx.rawToeic) curParts.push(`토익 ${ctx.rawToeic} 만료됨`);
+    else if (ctx.toeic) curParts.push(`토익 ${ctx.toeic}`);
     if (c.speak) curParts.push(c.speak);
     if (c.gtelp) curParts.push(`지텔프 ${c.gtelp}+`);
     return { ok, missType: "miss", shortMiss: `토익 ${cond.toeic}+${altLbl}`, curNote: !ok && curParts.length ? `현재 ${curParts.join("·")}` : "" };
@@ -205,60 +230,269 @@ function evalSingleCond(cond, ctx){
   return { ok: true, missType: "", shortMiss: "", curNote: "" };
 }
 
-function evalCheckList(checks, exam, ctx){
+// 4단계 정직 판정: stable(서류 안정) / apply(지원 가능·필기·경계) / boost(보강 필요) / inelig(응시 불가)
+const ALT_EXAM_GATE_IDS = new Set([
+  "customs_xray", "military_civil_rad", "local_medtech_9", "military_medic_nco", "health_env_inst"
+]);
+const ALT_LIC_STRICT_IDS = new Set(["nhis_health", "public_health_contract", "comwel"]);
+function altStatusClass(st){
+  return st === "stable" ? "" : st === "apply" ? " apply" : st === "boost" ? " boost" : " inelig";
+}
+function altStatusRank(st){
+  return st === "stable" ? 0 : st === "apply" ? 1 : st === "boost" ? 2 : 3;
+}
+
+// 주요 정량 공기업 점수 계산기 (65점/100점/55점 체계)
+function evalQuantScore(trackId, ctx, branchName=""){
+  const c = ctx.certs;
+  if (trackId === "nhis_health"){
+    const pts = [];
+    pts.push({ label: "방사선사 면허 (기본)", got: 15, max: 15, ok: true });
+    const comP = c.com === 1 ? 10 : c.com === 2 ? 5 : 0;
+    pts.push({ label: "컴활 1급(10) / 2급(5)", got: comP, max: 10, ok: comP >= 10, miss: comP < 10 ? "컴활 1급" : "" });
+    const histP = (c.hist > 0 && c.hist <= 3) ? 5 : 0;
+    pts.push({ label: "한능검 3급 이상(5)", got: histP, max: 5, ok: histP >= 5, miss: histP < 5 ? "한능검 3급+" : "" });
+    const engP = (ctx.toeic >= 800 || SPEAK_RANK[c.speak] >= SPEAK_RANK.IM3) ? 10 : (ctx.toeic >= 700 ? 5 : 0);
+    pts.push({ label: "토익 800+ 또는 오픽 IM3+(10)", got: engP, max: 10, ok: engP >= 10, miss: engP < 10 ? (ctx.toeicExpired ? "토익 갱신" : "토익 800+") : "" });
+    const dataP = ["sajo","adsp","sqld","bigdata"].includes(c.data) ? 10 : 0;
+    pts.push({ label: "사조사2·ADsP·SQLD(10)", got: dataP, max: 10, ok: dataP >= 10, miss: dataP < 10 ? "데이터 자격" : "" });
+    const ncsP = c.ncs >= 5 ? 15 : c.ncs >= 1 ? 8 : 0;
+    pts.push({ label: "NCS 직업교육 5개+(15)", got: ncsP, max: 15, ok: ncsP >= 15, miss: ncsP < 15 ? "NCS교육 5+" : "" });
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    const max = 65, safe = 60, border = 48;
+    const missing = pts.filter(p => p.miss).map(p => p.miss);
+    return { score, max, safe, border, missing, pts, note: "2026 공고 기준 63점+ 안정권 (면허번호 발급 완료 필수)" };
+  }
+  if (trackId === "comwel"){
+    const gpaP = ctx.gpa >= 4.0 ? 28 : ctx.gpa >= 3.5 ? 24 : ctx.gpa >= 3.0 ? 20 : ctx.gpa > 0 ? 15 : 0;
+    const expP = ctx.expMonths >= 24 ? 30 : ctx.expMonths >= 12 ? 22 : ctx.expMonths >= 6 ? 15 : 10;
+    const comP = (c.com === 1 || c.data === "eip") ? 20 : c.com === 2 ? 14 : 0;
+    const proP = (c.ri_level || c.us || (ctx.toeic >= 750 && c.hist > 0 && c.hist <= 3)) ? 18 : (ctx.toeic >= 700 || c.hist > 0 ? 10 : 0);
+    const pts = [
+      { label: "학교성적(30)", got: gpaP, max: 30, ok: gpaP >= 24, miss: gpaP < 24 ? "학점 3.5+" : "" },
+      { label: "직무경력(30)", got: expP, max: 30, ok: expP >= 22, miss: expP < 22 ? "경력 1년+" : "" },
+      { label: "전산자격 컴활1·정처기(20)", got: comP, max: 20, ok: comP >= 20, miss: comP < 20 ? "컴활 1급" : "" },
+      { label: "전문자격·어학/한국사(20)", got: proP, max: 20, ok: proP >= 18, miss: proP < 18 ? "RI·전문자격" : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 100, safe: 72, border: 56, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "소속병원 의료직 정량 100점 체계 (학점30·경력30·전산20·전문20)" };
+  }
+  if (trackId === "hira_review" && /행정/.test(branchName)){
+    const engP = (ctx.toeic >= 800 || SPEAK_RANK[c.speak] >= SPEAK_RANK.IM3) ? 15 : ctx.toeic >= 700 ? 8 : 0;
+    const comP = c.com === 1 ? 10 : c.com === 2 ? 5 : 0;
+    const histP = (c.hist > 0 && c.hist <= 3) ? 5 : 0;
+    const dataP = ["sajo","adsp","sqld","bigdata","eip"].includes(c.data) ? 10 : 0;
+    const ncsP = c.ncs >= 5 ? 15 : c.ncs >= 1 ? 8 : 0;
+    const pts = [
+      { label: "토익 800+ / 오픽 IM3+(15)", got: engP, max: 15, ok: engP >= 15, miss: engP < 15 ? "토익 800+" : "" },
+      { label: "컴활 1급(10)", got: comP, max: 10, ok: comP >= 10, miss: comP < 10 ? "컴활 1급" : "" },
+      { label: "한능검 3급+(5)", got: histP, max: 5, ok: histP >= 5, miss: histP < 5 ? "한능검 3급+" : "" },
+      { label: "데이터·IT 자격(10)", got: dataP, max: 10, ok: dataP >= 10, miss: dataP < 10 ? "데이터·IT 자격" : "" },
+      { label: "NCS 교육 5+(15)", got: ncsP, max: 15, ok: ncsP >= 15, miss: ncsP < 15 ? "NCS교육 5+" : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 55, safe: 45, border: 30, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "심평원 행정직 서류 정량 가점 환산" };
+  }
+  return null;
+}
+
+function evalCheckList(checks, exam, ctx, trackId="", branchName=""){
   const items = (checks || []).map(ch => {
     const r = evalSingleCond(ch.cond, ctx);
     return { ...ch, ok: r.ok, missType: r.missType, shortMiss: r.shortMiss, curNote: r.curNote };
   });
   const missReq = items.filter(x => x.kind === "req" && !x.ok);
   const missCut = items.filter(x => x.kind === "cut" && !x.ok);
-  let status = "fit", label = exam ? `안정권 · ${exam}` : "서류 안정권";
+  const quant = evalQuantScore(trackId, ctx, branchName);
+  const isExamGate = ALT_EXAM_GATE_IDS.has(trackId) || (trackId === "nuclear_big4");
+  const licWarn = ctx.configured && !ctx.licenseDate && ALT_LIC_STRICT_IDS.has(trackId);
+
+  let status = "stable", label = "서류 안정";
   if (missReq.length){
-    status = missReq.some(x => x.missType === "miss") && !missReq.some(x => x.missType === "extra") ? "miss" : "extra";
-    label = missReq.slice(0, 2).map(x => x.shortMiss).join("·") + " 필요";
-  } else if (missCut.length){
-    status = "part";
-    label = missCut.length === 1
-      ? `도전 가능 · ${missCut[0].shortMiss} 보완`
-      : `도전 가능 · 가점 ${missCut.length}개 보완`;
+    status = "inelig";
+    label = `응시 불가 · ${missReq.slice(0, 2).map(x => x.shortMiss).join("·")}`;
+  } else if (quant){
+    const missShort = quant.missing.slice(0, 2).join("·");
+    if (quant.score >= quant.safe){
+      status = isExamGate ? "apply" : "stable";
+      label = isExamGate
+        ? `지원 가능 · ${quant.score}/${quant.max}점 (${exam || "필기 승부"})`
+        : `서류 안정 · ${quant.score}/${quant.max}점${licWarn ? " (면허발급 필수)" : ""}`;
+    } else if (quant.score >= quant.border){
+      status = "apply";
+      label = `지원 가능 · ${quant.score}/${quant.max}점${missShort ? ` (${missShort})` : ""}`;
+    } else {
+      status = "boost";
+      label = `보강 필요 · ${quant.score}/${quant.max}점${missShort ? ` (${missShort})` : ""}`;
+    }
+  } else if (isExamGate){
+    if (missCut.length >= 2){
+      status = "boost";
+      label = `보강 필요 · ${missCut.slice(0, 2).map(x => x.shortMiss).join("·")}`;
+    } else {
+      status = "apply";
+      label = missCut.length === 1
+        ? `지원 가능 · 필기 승부 (${missCut[0].shortMiss} 가점)`
+        : `지원 가능 · ${exam ? exam.split("(")[0].trim() : "필기 승부"}`;
+    }
+  } else if (missCut.length === 0){
+    const onlyAlways = items.length > 0 && items.every(x => x.cond && x.cond.always);
+    if (onlyAlways){
+      status = "apply";
+      label = exam ? `지원 가능 · ${exam}` : `지원 가능 · 면접·경쟁${licWarn ? " (면허발급 필수)" : ""}`;
+    } else {
+      status = "stable";
+      label = exam ? `서류 안정 · ${exam}` : `서류 안정${licWarn ? " (면허발급 필수)" : ""}`;
+    }
+  } else if (missCut.length === 1){
+    status = "apply";
+    label = `지원 가능 · ${missCut[0].shortMiss} 보완`;
+  } else {
+    status = "boost";
+    label = `보강 필요 · ${missCut.slice(0, 2).map(x => x.shortMiss).join("·")}`;
   }
-  return { status, label, exam: exam || "", items, missReq, missCut };
+  return { status, label, exam: exam || "", items, missReq, missCut, quant, licWarn };
 }
 
 function evaluateAltTrack(t, ctx){
   ctx = ctx || getAltUserCtx();
   const sp = t.eval_spec || {};
   if (sp.branches && sp.branches.length){
-    const brs = sp.branches.map(b => ({ name: b.name, ...evalCheckList(b.checks, b.exam || sp.exam, ctx) }));
-    const rank = s => s === "fit" ? 0 : s === "part" ? 1 : s === "extra" ? 2 : 3;
-    const sorted = [...brs].sort((a, b) => rank(a.status) - rank(b.status) || a.missReq.length - b.missReq.length || a.missCut.length - b.missCut.length);
+    const brs = sp.branches.map(b => ({ name: b.name, ...evalCheckList(b.checks, b.exam || sp.exam, ctx, t.id, b.name) }));
+    const sorted = [...brs].sort((a, b) => altStatusRank(a.status) - altStatusRank(b.status) || a.missReq.length - b.missReq.length || a.missCut.length - b.missCut.length);
     const best = sorted[0];
-    const allFit = brs.every(b => b.status === "fit");
+    const primary = brs[0];
+    const allStable = brs.every(b => b.status === "stable");
     let status = best.status, label = "";
-    if (allFit){
-      status = "fit";
-      label = best.exam ? `전 트랙 안정권 · ${best.exam}` : "전 트랙 서류 안정권";
-    } else if (best.status === "fit"){
-      status = "fit";
-      label = best.exam ? `${best.name} 충족 · ${best.exam}` : `${best.name} 충족`;
-    } else if (best.status === "part"){
-      status = "part";
-      label = best.missCut.length === 1
-        ? `${best.name} 도전 · ${best.missCut[0].shortMiss} 보완`
-        : `${best.name} 도전 · 가점 ${best.missCut.length}개 보완`;
+    if (allStable){
+      status = "stable";
+      label = best.exam ? `전 트랙 서류 안정 · ${best.exam}` : "전 트랙 서류 안정";
+    } else if (primary.status === "inelig" && (best.status === "stable" || best.status === "apply")){
+      // 본 트랙(예: 정규교직원·심사직)이 미충족인데 하위 트랙(조교·행정직)만 되면 '서류 안정'으로 부풀리지 않는다
+      status = "apply";
+      label = `${best.name} 가능 · ${primary.name} 미충족`;
+    } else if (best.status === "stable"){
+      status = "stable";
+      label = `${best.name} 안정`;
+    } else if (best.status === "apply"){
+      status = "apply";
+      label = best.quant
+        ? `${best.name} 가능 · ${best.quant.score}/${best.quant.max}점`
+        : `${best.name} 지원 가능`;
+    } else if (best.status === "boost"){
+      status = "boost";
+      label = `${best.name} 보강 필요`;
     } else {
-      status = best.status;
+      status = "inelig";
       label = `${best.name}: ${best.label}`;
     }
-    return { status, label, branches: brs, items: null };
+    return { status, label, branches: brs, items: null, quant: best.quant || null };
   }
-  return { ...evalCheckList(sp.checks || [], sp.exam, ctx), branches: null };
+  return { ...evalCheckList(sp.checks || [], sp.exam, ctx, t.id, ""), branches: null };
+}
+
+// 해외 이민 6개국 정직 판정
+function evaluateAbroadTrack(c, ctx){
+  ctx = ctx || getAltUserCtx();
+  const id = c.id, ielts = ctx.certs.ielts || "", exp = ctx.expMonths;
+  const has70 = ielts === "70", has65 = ielts === "65" || ielts === "70";
+  const curIelts = has70 ? "IELTS 7.0+·PTE 63+" : has65 ? "IELTS 6.5·PTE 58+" : "미보유";
+  const curExp = exp ? `현재 ${exp}개월` : "무경력";
+  if (id === "us"){
+    return {
+      status: "inelig", label: "응시 불가 · 미국 인정 학과 필수",
+      items: [
+        { kind: "req", ok: false, label: "ARRT 인정 미국 현지 방사선 학과 졸업 필수 (한국 학위 단독 불가)", curNote: "현지 학과 재입학 필요" },
+        { kind: "cut", ok: has70, label: "현지 취업비자·영어(IELTS/TOEFL)", curNote: curIelts },
+      ],
+    };
+  }
+  if (id === "sg"){
+    return {
+      status: "boost", label: "보강 필요 · 현지 오퍼 선행",
+      items: [
+        { kind: "req", ok: false, label: "싱가포르 현지 병원 채용 제안서(Job Offer) + 지도감독자 확약 선확보", curNote: "한국 대학 미인정" },
+        { kind: "cut", ok: exp >= 12, label: "임상 경력 1년+ (현지 채용 경쟁력)", curNote: curExp },
+        { kind: "cut", ok: has65, label: "영어 커뮤니케이션 (IELTS 6.5+)", curNote: curIelts },
+      ],
+    };
+  }
+  if (id === "me"){
+    const uaeOk = exp >= 24, saudiOk = exp >= 12;
+    const status = uaeOk ? "apply" : saudiOk ? "apply" : "inelig";
+    const label = uaeOk ? "지원 가능 · DataFlow·Prometric" : saudiOk ? "사우디 가능 · UAE 경력 2년 필요" : "응시 불가 · 임상 경력 1~2년 필수";
+    return {
+      status, label,
+      items: [
+        { kind: "req", ok: saudiOk, label: "졸업 후 임상 경력 (사우디 1년+ / UAE 2년+)", curNote: curExp },
+        { kind: "cut", ok: uaeOk, label: "UAE(두바이 DHA·아부다비 DOH) 기준 임상 경력 2년+", curNote: curExp },
+        { kind: "cut", ok: has65 || SPEAK_RANK[ctx.certs.speak] >= SPEAK_RANK.IM3, label: "영어 면접·Prometric CBT 독해", curNote: curIelts },
+      ],
+    };
+  }
+  if (id === "au"){
+    const status = has70 ? "apply" : "boost";
+    const label = has70
+      ? (exp >= 24 ? "지원 가능 · AHPRA·ASMIRT 시험" : "AHPRA 면허 도전 · 이민 경력 2년")
+      : "보강 필요 · IELTS 7.0/PTE 63 필요";
+    return {
+      status, label,
+      items: [
+        { kind: "req", ok: true, label: "방사선학 학위 + 국내 방사선사 면허 (AHPRA 신졸 심사 가능)", curNote: ctx.prof.degree },
+        { kind: "cut", ok: has70, label: "IELTS Academic 7.0 (쓰기 6.5) 또는 PTE 63+", curNote: curIelts },
+        { kind: "cut", ok: exp >= 24, label: "ASMIRT 기술이민 권장 임상 경력 2년+", curNote: curExp },
+      ],
+    };
+  }
+  if (id === "ca"){
+    const status = has65 ? "apply" : "boost";
+    const label = has65
+      ? (exp >= 12 ? "지원 가능 · WES·CAMRT 시험" : "CAMRT 면허 도전 · 영주권 경력 1년")
+      : "보강 필요 · 영어·불어 성적 필요";
+    return {
+      status, label,
+      items: [
+        { kind: "req", ok: true, label: "방사선학 학위(WES 평가) + 과목별 영문 강의계획서", curNote: ctx.prof.degree },
+        { kind: "cut", ok: has65, label: "영어(IELTS/CELPIP)·불어 공인성적", curNote: curIelts },
+        { kind: "cut", ok: exp >= 12, label: "영주권(Express Entry) 경력 1년+", curNote: curExp },
+      ],
+    };
+  }
+  // uk
+  const status = has70 ? "apply" : "boost";
+  const label = has70
+    ? (exp >= 12 ? "지원 가능 · HCPC 등록·NHS" : "HCPC 등록 도전 · NHS 경력 우대")
+    : "보강 필요 · IELTS 7.0/OET 필요";
+  return {
+    status, label,
+    items: [
+      { kind: "req", ok: true, label: "방사선학 학위 + 국내 면허 (HCPC 국제 등록 심사)", curNote: ctx.prof.degree },
+      { kind: "cut", ok: has70, label: "IELTS 7.0(각 6.5+) 또는 OET B+", curNote: curIelts },
+      { kind: "cut", ok: exp >= 12, label: "임상 경력 1년+ (NHS 비자 스폰서 채용 유리)", curNote: curExp },
+    ],
+  };
+}
+
+function renderQuantHtml(q){
+  if (!q) return "";
+  const pct = Math.min(100, Math.round(q.score / q.max * 100));
+  const cls = q.score >= q.safe ? " ok" : q.score < q.border ? " low" : "";
+  const rows = q.pts.map(p => `<li class="alt-diag-item ${p.ok ? "ok" : "cut-no"}"><span class="alt-diag-ic">${p.ok ? "✓" : "△"}</span><span>${esc(p.label)} — <b>${p.got}/${p.max}점</b></span></li>`).join("");
+  return `<div style="margin:8px 0 10px;padding:8px 10px;border-radius:8px;background:var(--surface-subtle);border:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink)">
+      <span>정량 환산 점수</span>
+      <span>${q.score} / ${q.max}점 (안정 ${q.safe}+ · 경계 ${q.border}+)</span>
+    </div>
+    <div class="alt-qscore"><div class="alt-qscore-bar${cls}"><i style="width:${pct}%"></i></div></div>
+    <div style="font-size:11px;color:var(--faint);margin-top:4px">${esc(q.note)}</div>
+    <ul class="alt-diag-list" style="margin-top:6px">${rows}</ul>
+  </div>`;
 }
 
 function renderAltDiagHtml(t){
   const ctx = getAltUserCtx();
   const ev = evaluateAltTrack(t, ctx);
-  const pillCls = ev.status === "fit" ? "" : ev.status === "part" ? " part" : ev.status === "extra" ? " extra" : " miss";
+  const pillCls = altStatusClass(ev.status);
   const renderItems = list => `<ul class="alt-diag-list">${list.map(it => {
     const cls = it.ok ? "ok" : it.kind === "req" ? "req-no" : "cut-no";
     const ic = it.ok ? "✓" : it.kind === "req" ? "✗" : "△";
@@ -270,19 +504,20 @@ function renderAltDiagHtml(t){
   }).join("")}</ul>`;
   const body = ev.branches
     ? ev.branches.map(b => {
-        const bCls = b.status === "fit" ? "" : b.status === "part" ? " part" : b.status === "extra" ? " extra" : " miss";
+        const bCls = altStatusClass(b.status);
         return `<div class="alt-diag-branch">
           <div class="alt-diag-bname"><span>${esc(b.name)}</span><span class="alt-fit-pill${bCls}">${esc(b.label)}</span></div>
-          ${renderItems(b.items)}
+          ${b.quant ? renderQuantHtml(b.quant) : renderItems(b.items)}
         </div>`;
       }).join("")
-    : renderItems(ev.items || []);
+    : (ev.quant ? renderQuantHtml(ev.quant) : renderItems(ev.items || []));
+  const licNote = ev.licWarn ? `<div style="font-size:11.5px;color:var(--amber);margin-top:6px">※ 면허 발급일이 미입력 상태입니다. 접수 마감일 기준 면허번호 발급 완료가 필수인 공고입니다.</div>` : "";
   return `<div class="alt-diag-box">
     <div class="alt-diag-head">
       <h5>내 스펙 대조 진단</h5>
       <span class="alt-fit-pill${pillCls}">${esc(ev.label)}</span>
     </div>
-    ${body}
+    ${body}${licNote}
   </div>`;
 }
 
@@ -455,28 +690,37 @@ function renderAltTab(){
 
 
 
-  // 1.5. Clean Summary Banner (spec & graded certs are unified inside '서류 통과 추정')
+  // 1.5. Clean 4-Tier Summary Banner (domestic 36 + abroad 6)
   const userCtx = getAltUserCtx();
   const evalCache = new Map(tracks.map(t => [t.id, evaluateAltTrack(t, userCtx)]));
   const evalTrackFit = t => evalCache.get(t.id) || evaluateAltTrack(t, userCtx);
-  const fitNowCnt = tracks.filter(t => evalTrackFit(t).status === "fit").length;
-  const partCnt = tracks.filter(t => evalTrackFit(t).status === "part").length;
-  const needMoreCnt = tracks.length - fitNowCnt - partCnt;
+  const abroadEvalCache = new Map(abroad.map(c => [c.id, evaluateAbroadTrack(c, userCtx)]));
+  const evalAbroadFit = c => abroadEvalCache.get(c.id) || evaluateAbroadTrack(c, userCtx);
+  const allSt = [...tracks.map(t => evalTrackFit(t).status), ...abroad.map(c => evalAbroadFit(c).status)];
+  const stableCnt = allSt.filter(s => s === "stable").length;
+  const applyCnt = allSt.filter(s => s === "apply").length;
+  const boostCnt = allSt.filter(s => s === "boost").length;
+  const ineligCnt = allSt.filter(s => s === "inelig").length;
   const specBar = $("altSpecBar");
   if (specBar){
     const heldList = summarizeHeldCerts(userCtx.certs);
     const certSummary = heldList.length ? ` · ${heldList.join(" · ")}` : " · 추가 자격 미입력";
-    specBar.innerHTML = `
+    const toeicStr = userCtx.toeicExpired ? `${userCtx.rawToeic}(만료)` : (userCtx.toeic || "미입력");
+    const unconfNote = !userCtx.configured
+      ? `<div class="alt-profile-warn">아직 내 스펙이 입력되지 않아 기본 예시(4년제 · 3.85 · 토익 800)로 표시 중입니다. 오른쪽 <b>내 스펙·자격 수정</b>에서 본인 스펙을 입력하세요.</div>`
+      : "";
+    specBar.innerHTML = `${unconfNote}
       <div class="alt-spec-left">
         <div class="alt-spec-title">
-          <span>서류 안정권 <b>${fitNowCnt}개</b></span>
-          ${partCnt ? `<span class="alt-fit-pill part">도전·가점 보완 ${partCnt}개</span>` : ""}
-          ${needMoreCnt ? `<span class="alt-fit-pill extra">필수 요건 미충족 ${needMoreCnt}개</span>` : ""}
+          <span>서류 안정 <b>${stableCnt}개</b></span>
+          ${applyCnt ? `<span class="alt-fit-pill apply">지원 가능(필기·경쟁) ${applyCnt}개</span>` : ""}
+          ${boostCnt ? `<span class="alt-fit-pill boost">보강 필요 ${boostCnt}개</span>` : ""}
+          ${ineligCnt ? `<span class="alt-fit-pill inelig">응시 불가 ${ineligCnt}개</span>` : ""}
         </div>
-        <div class="alt-spec-meta">${esc(userCtx.prof.degree || "4년제")} · 학점 ${userCtx.gpa ? userCtx.gpa.toFixed(2) : "미입력"} · 토익 ${userCtx.toeic || "미입력"} · ${userCtx.isFresh ? "무경력" : `${esc(userCtx.prof.exp_tier)} ${userCtx.expMonths}개월`}${esc(certSummary)}</div>
+        <div class="alt-spec-meta">${esc(userCtx.prof.degree || "4년제")} · 학점 ${userCtx.gpa ? userCtx.gpa.toFixed(2) : "미입력"} · 토익 ${toeicStr} · ${userCtx.isFresh ? "무경력" : `${esc(userCtx.prof.exp_tier)} ${userCtx.expMonths}개월`}${esc(certSummary)}</div>
       </div>
       <div class="alt-spec-acts">
-        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">지원 가능만 (${fitNowCnt + partCnt})</button>
+        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">지원 가능만 (${stableCnt + applyCnt})</button>
         <button type="button" class="btn sm primary" id="btnAltGoSim">내 스펙·자격 수정 &#8594;</button>
       </div>`;
     $("btnAltFitOnly").addEventListener("click", () => { ALT_FIT_ONLY = !ALT_FIT_ONLY; renderAltTab(); });
@@ -602,7 +846,7 @@ function renderAltTab(){
 
   const shownTracks = tracks.filter(t => {
     if (ALT_CAT !== "all" && t.category !== ALT_CAT) return false;
-    if (ALT_FIT_ONLY && !["fit","part"].includes(evalTrackFit(t).status)) return false;
+    if (ALT_FIT_ONLY && !["stable","apply"].includes(evalTrackFit(t).status)) return false;
     if (riOnly && t.ri_status !== "none") return false;
     if (freshOnly && !t.fresh_ok) return false;
     if (q){
@@ -620,11 +864,16 @@ function renderAltTab(){
   const renderCard = t => {
     const insCnt = LOCAL_MODE ? (t.insider_notes || []).length : 0;
     const fitInfo = evalTrackFit(t);
-    const fitCls = fitInfo.status === "fit" ? "" : fitInfo.status === "part" ? " part" : fitInfo.status === "extra" ? " extra" : " miss";
+    const fitCls = altStatusClass(fitInfo.status);
     const live = trackLiveInfo(t);
     const inCmp = ALT_CMP_IDS.includes(t.id);
     const eligTxt = t.elig_short || (t.eligibility || [])[0] || "";
     const cutTxt = t.cutoff_short || t.cutoff_specs || "";
+    const qBar = fitInfo.quant ? (() => {
+      const pct = Math.min(100, Math.round(fitInfo.quant.score / fitInfo.quant.max * 100));
+      const bCls = fitInfo.quant.score >= fitInfo.quant.safe ? " ok" : fitInfo.quant.score < fitInfo.quant.border ? " low" : "";
+      return `<div class="alt-qscore"><span>정량 ${fitInfo.quant.score}/${fitInfo.quant.max}점</span><div class="alt-qscore-bar${bCls}"><i style="width:${pct}%"></i></div></div>`;
+    })() : "";
     return `<div class="acard" data-alt-track="${esc(t.id)}">
       <div class="acard-top">
         <h3>${esc(t.name)}</h3>
@@ -636,6 +885,7 @@ function renderAltTab(){
         ${live.count > 0 ? `<button type="button" class="alt-live-btn" data-alt-live="${esc(live.cat)}">공고 ${live.count}건 &#8599;</button>` : ""}
         ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}
       </div>
+      ${qBar}
       <div class="acard-req">
         <div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(eligTxt)}</span></div>
         <div class="acard-req-row"><span class="rk cut">서류컷</span><span class="rv">${esc(cutTxt)}</span></div>
@@ -644,16 +894,29 @@ function renderAltTab(){
       <div class="acard-sub">채용 ${esc(t.hiring_season)}</div>
     </div>`;
   };
-  const renderAbroad = c => `<div class="acard" data-abroad="${c.id}">
+  const renderAbroad = c => {
+    const abEv = evalAbroadFit(c);
+    const abCls = altStatusClass(abEv.status);
+    return `<div class="acard" data-abroad="${c.id}">
       <div class="acard-top"><h3>${esc(c.name)}</h3></div>
-      <div class="acard-badges"><span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "경력·현지요건 필요"}</span></div>
+      <div class="acard-badges">
+        <span class="alt-fit-pill${abCls}">${esc(abEv.label)}</span>
+        <span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "경력·현지요건 필요"}</span>
+      </div>
       ${(c.elig || c.cut) ? `<div class="acard-req">
         ${c.elig ? `<div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(c.elig)}</span></div>` : ""}
         ${c.cut ? `<div class="acard-req-row"><span class="rk cut">영어·컷</span><span class="rv">${esc(c.cut)}</span></div>` : ""}
       </div>` : ""}
       <p class="acard-tag">${esc(c.tag)}</p>
     </div>`;
-  const shownAbroad = abroad.filter(c => (ALT_CAT === "all" || ALT_CAT === "abroad") && !(freshOnly && !c.fresh) && (!q || `해외 이민 ${c.el.textContent}`.toLowerCase().includes(q)));
+  };
+  const shownAbroad = abroad.filter(c => {
+    if (ALT_CAT !== "all" && ALT_CAT !== "abroad") return false;
+    if (ALT_FIT_ONLY && !["stable","apply"].includes(evalAbroadFit(c).status)) return false;
+    if (freshOnly && !c.fresh) return false;
+    if (q && !`해외 이민 ${c.el.textContent}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
   const abroadHtml = shownAbroad.length
     ? `<div class="alt-sec-head"><h3>해외 이민</h3><span class="badge">${shownAbroad.length}</span></div>` +
       (q ? "" : `<div class="guide-note">${$("abroadNote").innerHTML}</div>`) +

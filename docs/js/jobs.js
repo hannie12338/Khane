@@ -1041,7 +1041,7 @@ function renderJobs(){
     $("emptyJobs").insertAdjacentHTML("beforeend", ` <button type="button" class="btn sm" id="btnClearFilters" style="margin-left:6px">필터 모두 풀기</button>`);
     $("btnClearFilters").addEventListener("click", () => {
       ["q","fRegion","fType","fBlind","fMod","fDept"].forEach(id => { if ($(id)) $(id).value = ""; });
-      $("hideCond").checked = false; $("onlyGrad").checked = false;
+      ["hideCond","onlyGrad","onlyNew","onlyFav","onlyWk"].forEach(id => { if ($(id)) $(id).checked = false; });
       try { localStorage.setItem("radHideCond", "0"); } catch (e) {}
       DEPT = ""; JOB_TIERS.clear(); saveJobTiers(); syncJobTierPills();
       drawDeptChips(); renderJobs();
@@ -1161,7 +1161,8 @@ function toggleStarOnly(){
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
   if (STAR_ONLY){
-    DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; if ($("fMod")) $("fMod").value = ""; $("onlyGrad").checked = false;
+    DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; if ($("fMod")) $("fMod").value = "";
+    ["hideCond","onlyGrad","onlyNew","onlyFav","onlyWk"].forEach(id => { if ($(id)) $(id).checked = false; });
     if ($("sort").value === "salary") $("sort").value = "deadline";
   }
   drawDeptChips(); renderJobs();

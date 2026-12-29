@@ -14,29 +14,6 @@ const PREP_CONFLICT_GROUPS = [
   { group: "연세의료원", rule: "신촌·강남·용인 정규직 합격자·대기자 중복지원 원칙적 제한", members: ["세브란스병원","강남세브란스병원","용인세브란스병원"] },
 ];
 
-const PREP_CHECKLIST_DEF = [
-  { group: "서류 준비", items: [
-    { id: "doc_toeic", text: "토익·공인어학 유효기간(2년) 확인 및 700~850+ 확보" },
-    { id: "doc_cert", text: "방사선사 면허증·성적증명서·졸업(예정)증명서 PDF 스캔" },
-    { id: "doc_blind", text: "블라인드 병원 지원 시 학교명·지역·가족관계 기재 금지 점검" },
-  ]},
-  { group: "AI역검 · 인성", items: [
-    { id: "ai_env", text: "잡다(JOBDA)·신역검 웹캠·마이크·조명 환경 사전 점검" },
-    { id: "ai_game", text: "전략게임(N-back·도형·공무게 등) 튜토리얼 1회 이상 숙지" },
-    { id: "ai_intro", text: "1분 자기소개·지원동기·장단점 일관된 키워드 정리" },
-  ]},
-  { group: "필기 · 전공", items: [
-    { id: "ex_kuksi", text: "국시 핵심(영상해부·CT/MRI/초음파·방사선관리학) 오답 정리" },
-    { id: "ex_ncs", text: "국공립·공공병원 지원 시 NCS(의사소통·문제해결·수리) 기출 점검" },
-    { id: "ex_gsat", text: "삼성서울 지원 시 GSAT(수리·추리) 시간 배분 모의풀이" },
-  ]},
-  { group: "면접 대비", items: [
-    { id: "iv_val", text: "지원 병원 핵심가치·미션·최근 이슈(신축·장비 도입) 1줄 요약" },
-    { id: "iv_eq", text: "지원 병원 보유 주력 장비(3T MRI·Force CT·LINAC 등) 파악" },
-    { id: "iv_case", text: "임상실습/업무 중 협업·환자 안전·돌발상황 해결 사례 2개 준비" },
-  ]},
-];
-
 const PREP_HOSPS_KEY = "radPrepHosps";
 const PREP_CHKS_KEY = "radPrepChecks";
 

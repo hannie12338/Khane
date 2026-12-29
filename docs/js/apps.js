@@ -99,9 +99,15 @@ function apGetEvents(r){
 function apDownloadEventIcs(org, ev){
   if (!ev?.date) return;
   const d = ev.date.replace(/-/g, "");
+  const nextDayStr = (() => {
+    const dt = new Date(ev.date + "T12:00:00Z");
+    if (isNaN(dt.getTime())) return d;
+    dt.setUTCDate(dt.getUTCDate() + 1);
+    return dt.toISOString().slice(0, 10).replace(/-/g, "");
+  })();
   const tm = /^\d{2}:\d{2}$/.test(ev.time || "") ? ev.time.replace(":", "") + "00" : "";
   const dtStart = tm ? `DTSTART;TZID=Asia/Seoul:${d}T${tm}` : `DTSTART;VALUE=DATE:${d}`;
-  const dtEnd = tm ? `DTEND;TZID=Asia/Seoul:${d}T${String(Math.min(23, Number(tm.slice(0,2)) + 1)).padStart(2,"0")}${tm.slice(2)}` : `DTEND;VALUE=DATE:${d}`;
+  const dtEnd = tm ? `DTEND;TZID=Asia/Seoul:${d}T${String(Math.min(23, Number(tm.slice(0,2)) + 1)).padStart(2,"0")}${tm.slice(2)}` : `DTEND;VALUE=DATE:${nextDayStr}`;
   const summary = `${org} ${ev.kind || "일정"}`.replace(/[\r\n,;]/g, " ");
   const loc = (ev.place || "").replace(/[\r\n,;]/g, " ");
   const ics = [
@@ -315,7 +321,7 @@ function renderApps(){
       <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "전형 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (dueLeft > 0 ? ` (D-${dueLeft})` : dueLeft === 0 ? " (오늘)" : " (지남)") : "") : "", evCnt ? `일정 ${evCnt}건` : "", esCnt ? `자소서 ${esCnt}문항` : ""].filter(Boolean).map(esc).join(" · ")}</div>
       <div class="ap-steps">${activeSlots.map(sl => `<button type="button" class="ap-step clickable ${cls((r.s||[])[sl.idx])}" data-ap-cycle="${esc(id)}" data-sidx="${sl.idx}" title="누르면 상태 바로 변경 (대기→합격→불합격)">${esc(sl.label)} ${esc((r.s||[])[sl.idx] || "-")}</button>`).join("")}${docWarn}</div>
       ${r.memo ? `<div class="ap-memo">${esc(r.memo)}</div>` : ""}</div>`;
-  }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원완료"로 저장하면 여기에 생깁니다.</div>`;
+  }).join("") || `<div class="ap-item">아직 기록이 없습니다. "+ 지원 추가"를 누르거나, 공고의 메모에서 단계를 "지원함"으로 저장하면 여기에 생깁니다.</div>`;
   $("apList").querySelectorAll("[data-stop]").forEach(el => el.addEventListener("click", e => e.stopPropagation()));
   $("apList").querySelectorAll("[data-ap-intel]").forEach(el => el.addEventListener("click", e => {
     e.stopPropagation(); openIntelSheet(el.dataset.apIntel);
@@ -334,7 +340,8 @@ function renderApps(){
     const updated = { ...r, s };
     if (wasBlank && nextVal && !updated.applied){ updated.applied = apToday(); updated.term = apTermOf(updated.applied); }
     apPut(id, updated); apSyncStage(id, updated);
-    toast(`${r.org} ${AP_STAGES[idx] || "전형"}: ${nextVal || "초기화"}`, "ok");
+    const slotLbl = (apStageSlots(r.org, updated).slots.find(sl => sl.idx === idx) || {}).label || AP_STAGES[idx] || "전형";
+    toast(`${r.org} ${slotLbl}: ${nextVal || "초기화"}`, "ok");
   }));
   $("apList").querySelectorAll("[data-ap]").forEach(el => {
     el.addEventListener("click", () => apOpen(el.dataset.ap));

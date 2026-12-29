@@ -47,6 +47,7 @@ function readSimCertsFromDom(){
     com: Number($("simCom")?.value || 0) || 0,
     speak: $("simSpeak")?.value || "",
     gtelp: Number($("simGtelp")?.value || 0) || 0,
+    ielts: $("simIelts")?.value || "",
     grad: $("simGrad")?.value || "",
     ncs: Number($("simNcsEdu")?.value || 0) || 0,
     data: $("simDataCert")?.value || "",
@@ -166,6 +167,7 @@ function writeSimForm(p){
   if ($("simCom")) $("simCom").value = nc.com ? String(nc.com) : "";
   if ($("simSpeak")) $("simSpeak").value = nc.speak || "";
   if ($("simGtelp")) $("simGtelp").value = nc.gtelp ? String(nc.gtelp) : "";
+  if ($("simIelts")) $("simIelts").value = nc.ielts || "";
   if ($("simGrad")) $("simGrad").value = nc.grad || "";
   if ($("simNcsEdu")) $("simNcsEdu").value = nc.ncs ? String(nc.ncs) : "";
   if ($("simDataCert")) $("simDataCert").value = nc.data || "";
@@ -870,7 +872,17 @@ function renderSimResults(){
 
 function initSim(){
 $("tSim").addEventListener("click", () => { setTab("sim"); ensureSimLoaded(); });
-$("btnResetSim").addEventListener("click", () => { writeSimForm(SIM_DEFAULTS); runSimAll(); });
+$("btnResetSim").addEventListener("click", () => {
+  try { localStorage.removeItem(SIM_STORAGE_KEY); } catch (e) {}
+  writeSimForm(SIM_DEFAULTS);
+  renderSimExpiryNote(SIM_DEFAULTS);
+  markSyncMeta("sim_ts");
+  scheduleSyncPush();
+  runSimAll();
+  if (ALT_DATA && ALT_DATA.tracks) renderAltTab();
+  if (typeof renderJobs === "function" && APP.docs?.jobs?.length) renderJobs();
+  toast("내 스펙을 초기값으로 되돌렸어요.", "ok");
+});
 $("simFocusSel").addEventListener("change", () => focusSimHospital($("simFocusSel").value));
 $("simExpTier").addEventListener("change", () => {
   const isNone = $("simExpTier").value === "무경력";
@@ -884,19 +896,27 @@ $("simExpTier").addEventListener("change", () => {
     clearTimeout(SIM_DEBOUNCE);
     SIM_DEBOUNCE = setTimeout(() => {
       const check = validateAndReadSimForm();
-      if (check.ok) renderSimExpiryNote(check.profile);
+      if (check.ok){
+        renderSimExpiryNote(check.profile);
+        updateSimExtBadge(normalizeAltCerts(check.profile));
+      }
       runSimAll();
+      if (ALT_DATA && ALT_DATA.tracks) renderAltTab();
       if (typeof renderJobs === "function" && APP.docs?.jobs?.length) renderJobs();
     }, 120);
   });
   $(id).addEventListener("change", () => {
     const check = validateAndReadSimForm();
-    if (check.ok) renderSimExpiryNote(check.profile);
+    if (check.ok){
+      renderSimExpiryNote(check.profile);
+      updateSimExtBadge(normalizeAltCerts(check.profile));
+    }
     runSimAll();
+    if (ALT_DATA && ALT_DATA.tracks) renderAltTab();
     if (typeof renderJobs === "function" && APP.docs?.jobs?.length) renderJobs();
   });
 });
-["simHist","simCom","simSpeak","simGtelp","simGrad","simNcsEdu","simDataCert","simNdt","simRa","simUs","simUw","simFlagDrive","simFlagNuc","simFlagRpe","simFlagBme","simFlagCro","simFlagKor"].forEach(id => {
+["simHist","simCom","simSpeak","simGtelp","simIelts","simGrad","simNcsEdu","simDataCert","simNdt","simRa","simUs","simUw","simFlagDrive","simFlagNuc","simFlagRpe","simFlagBme","simFlagCro","simFlagKor"].forEach(id => {
   const el = $(id);
   if (!el) return;
   el.addEventListener("change", () => {

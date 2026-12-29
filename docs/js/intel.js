@@ -79,13 +79,22 @@ async function openIntelSheet(orgName, initialCat=""){
   showSheetModal();
 }
 
-let LOGOS = null, logosLoading = false;
+let LOGOS = null, LOGOS_NORM = null, logosLoading = false;
+function lookupLogo(key){
+  if (!LOGOS || !key) return null;
+  if (LOGOS[key]) return LOGOS[key];
+  if (!LOGOS_NORM){
+    LOGOS_NORM = {};
+    Object.entries(LOGOS).forEach(([k, v]) => { LOGOS_NORM[k.replace(/\s+/g, "")] = v; });
+  }
+  return LOGOS_NORM[String(key).replace(/\s+/g, "")] || null;
+}
 async function loadLogos(){
   if (logosLoading) return;
   logosLoading = true;
   try {
     const r = await fetch("./logos.json", { cache: "no-cache" });
-    if (r.ok){ LOGOS = (await r.json()).logos || {}; prefetchLogos(); if (!$("intelModal").hidden && SHEET_HOSP) setSheetLogo(SHEET_HOSP); if (!$("pAlt").hidden) renderAltTab(); }
+    if (r.ok){ LOGOS = (await r.json()).logos || {}; LOGOS_NORM = null; prefetchLogos(); if (!$("intelModal").hidden && SHEET_HOSP) setSheetLogo(SHEET_HOSP); if (!$("pAlt").hidden) renderAltTab(); }
   } catch(e){}
   logosLoading = false;
 }
@@ -1147,7 +1156,7 @@ function showLogo(img, url){
   raw.src = url;
 }
 function setSheetLogo(key){
-  const el = $("sheetLogo"), bar = $("sheetLogos"), logo = (LOGOS || {})[key];
+  const el = $("sheetLogo"), bar = $("sheetLogos"), logo = lookupLogo(key);
   if (bar){ bar.innerHTML = ""; bar.hidden = true; }
   el.hidden = !logo;
   if (logo){ el.onerror = () => { el.hidden = true; }; showLogo(el, logo.url); el.alt = key + " 로고"; }
@@ -1155,7 +1164,7 @@ function setSheetLogo(key){
 }
 // 1개 로고는 헤더 우측 상단, 2개 이상은 헤더 하단 1줄 로고 바로 통일
 function setSheetLogos(keys, fallbackKey){
-  const resolved = (keys || []).filter(k => (LOGOS || {})[k]);
+  const resolved = (keys || []).filter(k => lookupLogo(k));
   if (resolved.length <= 1){
     setSheetLogo(resolved[0] || fallbackKey || "");
     return;
@@ -1164,7 +1173,7 @@ function setSheetLogos(keys, fallbackKey){
   const bar = $("sheetLogos");
   if (!bar) return;
   bar.innerHTML = resolved.map(k => `<img alt="${esc(k)} 로고" onerror="this.remove()">`).join("");
-  [...bar.children].forEach((img, i) => showLogo(img, LOGOS[resolved[i]].url));
+  [...bar.children].forEach((img, i) => showLogo(img, lookupLogo(resolved[i]).url));
   bar.hidden = false;
 }
 

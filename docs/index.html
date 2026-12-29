@@ -232,7 +232,7 @@
   .ap-note{margin-top:14px}
   .ap-item{cursor:pointer}
   .ap-item:hover{background:var(--row-hover)}
-  .ap-h{display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .ap-h{display:flex;justify-content:space-between;gap:6px 10px;align-items:center;flex-wrap:wrap}
   .ap-h b{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .ap-h span{flex:none;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--muted)}
   .ap-sub{font-size:12px;color:var(--muted);margin-top:3px}
@@ -1220,6 +1220,8 @@
     background:var(--ink);border-color:transparent;color:var(--bg);
   }
   .sim-wif-btn .d{color:var(--ok);font-variant-numeric:tabular-nums;font-weight:700}
+  .sim-wif-btn[aria-pressed="true"] .d{color:#6ee7b7}
+  :root[data-theme="dark"] .sim-wif-btn[aria-pressed="true"] .d{color:#047857}
   .sim-foot-note{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
 
   [hidden]{display:none !important}
@@ -1259,12 +1261,11 @@
     .tabs{gap:0;justify-content:space-between}
     .tabs button{padding:10px 3px;font-size:12.5px;gap:3px}
     .tabs button[aria-selected="true"]::after{left:0;right:0}
-    .badge{
-    display:inline-flex;align-items:center;font-size:11px;font-weight:650;
-    padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);
-    white-space:nowrap;
-  }
-  .tabs .badge{font-size:10px;padding:1px 4px;min-width:0}
+    .tabs .badge{font-size:10px;padding:1px 4px;min-width:0}
+    .cmp-bar{bottom:calc(62px + env(safe-area-inset-bottom));z-index:45;padding:8px 10px}
+    #pIntel .controls,#pSim .sim-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    #pIntel .controls .search-wrap,#pSim .sim-controls .search-wrap{grid-column:1 / -1}
+    #pIntel .controls select,#pSim .sim-controls select{width:100%;min-width:0}
     .tabs .tab-full{display:none}
     .tabs .tab-short{display:inline}
     /* 폰: 탭 막대를 아래에 고정해 긴 목록 중간에서도 엄지로 바로 바꾼다 */
@@ -1443,9 +1444,15 @@
   .alt-spec-meta{font-size:12px;color:var(--muted);line-height:1.45}
   .alt-spec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
   .alt-fit-pill{font-size:10.5px;font-weight:700;padding:1.5px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);white-space:nowrap}
-  .alt-fit-pill.part{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
-  .alt-fit-pill.extra{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
-  .alt-fit-pill.miss{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+  .alt-fit-pill.apply,.alt-fit-pill.part{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+  .alt-fit-pill.boost,.alt-fit-pill.extra{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+  .alt-fit-pill.inelig,.alt-fit-pill.miss{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+  .alt-qscore{margin-top:6px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+  .alt-qscore-bar{flex:1;height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden;min-width:64px}
+  .alt-qscore-bar > i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+  .alt-qscore-bar.ok > i{background:var(--ok)}
+  .alt-qscore-bar.low > i{background:var(--amber)}
+  .alt-profile-warn{margin-bottom:8px;padding:8px 11px;border-radius:8px;background:var(--amber-soft);border:1px solid var(--amber-line);font-size:12px;color:var(--ink-2);line-height:1.45}
   .alt-diag-box{
     background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r-md);
     padding:11px 13px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;
@@ -2331,6 +2338,14 @@
                 <option value="32">32점+ (군무원 9급)</option>
                 <option value="47">47점+ (군무원 7급)</option>
                 <option value="65">65점+</option>
+              </select>
+            </div>
+            <div class="sim-field">
+              <label for="simIelts">해외 영어 (IELTS·PTE·OET)</label>
+              <select id="simIelts">
+                <option value="">미보유</option>
+                <option value="65">IELTS 6.5 / PTE 58+</option>
+                <option value="70">IELTS 7.0+ / PTE 63+ / OET B+</option>
               </select>
             </div>
             <div class="sim-field">
