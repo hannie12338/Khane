@@ -708,7 +708,6 @@
     font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 8px;
     display:flex;align-items:center;gap:6px;
   }
-  .iv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:12.5px;color:var(--faint)}
   .iv-item summary{cursor:pointer;list-style:none;font-weight:600;line-height:1.45}
   .iv-item summary::-webkit-details-marker{display:none}
   .iv-item[open] summary{margin-bottom:6px}
@@ -2114,7 +2113,6 @@
           <option value="tips">채용 팁 있음</option>
         </select>
       </div>
-      <div class="iv-bar"><button type="button" class="btn sm" id="btnIvImport">면접 질문 엑셀 가져오기</button><span id="ivInfo"></span><input type="file" id="ivFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div>
       <div class="intel-grid" id="intelGrid"></div>
       <div class="empty" id="emptyIntel" hidden>조건에 맞는 병원이 없습니다.</div>
     </div>
@@ -3536,7 +3534,6 @@ document.querySelectorAll("#fontSeg button").forEach(b => b.addEventListener("cl
 $("btnSyncModal").addEventListener("click", openSyncModal);
 initJobs();
 initIntel();
-initIv();
 initSim();
 initPrep();
 initAlt();

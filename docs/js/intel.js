@@ -145,8 +145,6 @@ function renderIntelSheet(){
   if (upcoming.length) webChips.push(["_up", "도입예정", upcoming.length]);
   if (hasAm) webChips.push(["_am", "지원·중복규정", 1]);
   if (hasInf) webChips.push(["_inf", "기숙사·연금", 1]);
-  const ivN = ivFor(found.name).length;
-  if (ivN) webChips.push(["_iv", "면접 질문", ivN]);
 
   const catChips = [["","전체", chatCnt + webChips.length], ...webChips, ...(showChat ? INTEL_CATS.map(([k,l]) => [k, l, (h[k]||[]).length]).filter(x => x[2] > 0) : [])];
   let html = (mission && !SHEET_CAT) ? `<div class="sheet-mission"><span>미션</span>${esc(mission)}</div>` : "";
@@ -210,11 +208,16 @@ function renderIntelSheet(){
     if (!items.length) return;
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${label} <span style="color:var(--faint);font-weight:500">(${items.length})</span></h3>`;
     items.forEach(it => {
-      html += `<div class="sheet-item">${esc(it.text)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(it.date||"")}</span></div></div>`;
+      const txt = String(it.text || "");
+      if (k === "interview" && (txt.includes("\n") || it.date === "면접모음")){
+        const firstLine = (txt.split(/\n/).map(s => s.trim()).find(s => /^\d+\s*[.)]/.test(s)) || txt.split(/\n/).map(s => s.trim()).find(Boolean) || "").slice(0, 65);
+        html += `<details class="sheet-item iv-item"><summary>${it.tag ? `<span class="sheet-tag">${esc(it.tag)}</span> ` : ""}${esc(firstLine)}</summary><div class="iv-text">${esc(txt)}</div><div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"면접질문")}</span><span>${esc(it.date||"")}</span></div></details>`;
+      } else {
+        html += `<div class="sheet-item">${esc(txt)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(it.date||"")}</span></div></div>`;
+      }
     });
     html += `</div>`;
   });
-  if (!SHEET_CAT || SHEET_CAT === "_iv") html += ivSheetSection(found.name);
   $("sheetBody").innerHTML = html;
   if (!SHEET_CAT) foldSheetSections();
   $("sheetBody").querySelectorAll("[data-scat]").forEach(b => b.addEventListener("click", () => {
@@ -621,9 +624,7 @@ function renderIntelTab(){
   const hasChatCats = showChat && Object.values(hmap).some(h => (h.total_items || 0) > 0);
   if ($("btnIntelFuture")) $("btnIntelFuture").hidden = !hasFuture;
   if ($("intelModeSeg")) $("intelModeSeg").hidden = !hasFuture;
-  const ivIdx = ivIndex();
-  if ($("ifCat")) $("ifCat").hidden = !hasChatCats && !ivIdx.by.size;
-  if ($("ivInfo")) $("ivInfo").textContent = ivInfoText();
+  if ($("ifCat")) $("ifCat").hidden = !hasChatCats;
   if (INTEL_MODE !== "future" || !hasFuture) INTEL_MODE = "hosp";
 
   $("bIntel").textContent = totalHosps;
@@ -640,12 +641,12 @@ function renderIntelTab(){
       if (tier && h.tier !== tier) return false;
       if (!blindMatch(h, $("ifBlind")?.value)) return false;
       if (!modMatch(h, $("ifMod")?.value)) return false;
-      if (cat && !(h[cat] && h[cat].length) && !(cat === "interview" && ivIdx.by.has(h.name))) return false;
+      if (cat && !(h[cat] && h[cat].length)) return false;
       if (q){
         const eqTxt = h.key_equipment ? Object.values(h.key_equipment).flat().join(" ") : "";
         const cvTxt = h.core_values ? `${h.core_values.mission||""} ${(h.core_values.values||[]).join(" ")} ${(h.core_values.issues||[]).join(" ")}` : "";
         const amTxt = `${h.blind ? BLIND_LABEL[h.blind.type] : ""} ${h.group_policy||""} ${Object.values(h.apply_meta||{}).join(" ")} ${Object.values(h.infra||{}).join(" ")}`;
-        const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + (h.desc||"") + " " + eqTxt + " " + cvTxt + " " + amTxt + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ") + " " + (ivIdx.by.get(h.name) || []).map(x => `${x.dept} ${x.text}`).join(" ")).toLowerCase();
+        const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + (h.desc||"") + " " + eqTxt + " " + cvTxt + " " + amTxt + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -660,7 +661,7 @@ function renderIntelTab(){
       if (h.apply_meta) extraBadges.push('<span class="icat-tag">지원요건</span>');
       if (h.group_policy) extraBadges.push('<span class="icat-tag" style="color:var(--amber);border-color:var(--amber-line)">중복규정</span>');
       if (showChat && (h.infra?.dorm || h.infra?.pension)) extraBadges.push('<span class="icat-tag">기숙사·연금</span>');
-      const tags = extraBadges.join("") + (showChat ? INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("") : "") + (ivIdx.by.has(h.name) ? `<span class="icat-tag" style="color:var(--accent);border-color:var(--accent-line)">면접 질문 ${ivIdx.by.get(h.name).length}</span>` : "");
+      const tags = extraBadges.join("") + (showChat ? INTEL_CATS.filter(([k]) => (h[k]||[]).length > 0).map(([k,l]) => `<span class="icat-tag">${l} ${h[k].length}</span>`).join("") : "");
       const subSummary = (showChat && h.summary?.length >= 60 && h.summary) || h.desc || h.core_values?.mission || (h.apply_meta?.toeic ? `어학: ${h.apply_meta.toeic}` : "클릭하여 장비·핵심가치·지원규정을 확인하세요.");
       return `<div class="icard" data-intel-hosp="${esc(h.name)}">
         <div class="icard-top">
@@ -875,173 +876,6 @@ document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListene
   document.querySelectorAll("#intelModeSeg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.imode === INTEL_MODE)));
   renderIntelTab();
 }));
-["ifTier","ifCat","ifBlind","ifMod"].forEach(id => { if ($(id)) $(id).addEventListener("input", () => renderIntelTab()); });
-$("iq").addEventListener("input", debounced(() => renderIntelTab()));
-}
-
-// ===== 면접 질문 모음: 내가 가진 엑셀을 폰·맥에서 가져와 병원별로 붙인다 =====
-// 공개 파일(docs/)에는 넣지 않는다. 이 기기에 두고, 동기화가 켜져 있으면 내 비공개 Gist 로만 다른 기기에 보낸다.
-const IV_KEY = "radIvBank";
-const SYNC_IV_FILE = "rad_tracker_interviews.json";
-const IV_ALIAS = {
-  "신촌세브란스병원": "세브란스병원", "삼성창원병원": "성균관대학교 삼성창원병원", "대전충남대병원": "충남대학교병원",
-  "관동대국제성모병원": "가톨릭관동대학교 국제성모병원", "원주세브란스기독병원": "연세대학교 원주세브란스기독병원",
-};
-let IV_BANK = null;
-let IV_CACHE = { bank: null, map: null, by: new Map(), miss: [] };
-function ivLoad(){
-  if (IV_BANK) return IV_BANK;
-  try { IV_BANK = JSON.parse(localStorage.getItem(IV_KEY) || "null"); } catch (e) {}
-  if (!IV_BANK || !Array.isArray(IV_BANK.items)) IV_BANK = { v: 1, items: [], files: [] };
-  return IV_BANK;
-}
-function ivSave(bank){
-  IV_BANK = bank;
-  try { localStorage.setItem(IV_KEY, JSON.stringify(bank)); } catch (e) { toast("기기 저장 공간이 부족해 면접 질문을 저장하지 못했어요"); }
-}
-function ivHash(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
-function ivMerge(a, b){
-  const items = [...(a.items || [])], seen = new Set(items.map(x => x.id));
-  (b.items || []).forEach(x => { if (x && x.id && !seen.has(x.id)){ seen.add(x.id); items.push(x); } });
-  const files = [...(a.files || [])], fseen = new Set(files.map(f => f.name + "|" + f.modified));
-  (b.files || []).forEach(f => { const k = f.name + "|" + f.modified; if (!fseen.has(k)){ fseen.add(k); files.push(f); } });
-  return { v: 1, items, files };
-}
-function ivResolve(org){
-  const first = String(org || "").split(/\n/)[0].trim();
-  const alias = IV_ALIAS[first] || IV_ALIAS[String(org || "").replace(/\s+/g, "")];
-  const hit = (alias && findHospitalIntel(alias)) || findHospitalIntel(first);
-  return hit ? hit.name : "";
-}
-function ivIndex(){
-  const bank = ivLoad(), map = APP.intel?.hospitals || null;
-  if (IV_CACHE.bank === bank && IV_CACHE.map === map && IV_CACHE.n === bank.items.length) return IV_CACHE;
-  const by = new Map(), miss = [];
-  bank.items.forEach(x => { const k = map ? ivResolve(x.org) : ""; if (!k){ miss.push(x); return; } if (!by.has(k)) by.set(k, []); by.get(k).push(x); });
-  IV_CACHE = { bank, map, n: bank.items.length, by, miss };
-  return IV_CACHE;
-}
-function ivFor(name){ return ivIndex().by.get(name) || []; }
-
-// xlsx(zip) 를 라이브러리 없이 읽는다. 압축은 브라우저 내장 DecompressionStream 으로 푼다
-async function ivUnzip(buf){
-  const u8 = new Uint8Array(buf), dv = new DataView(buf);
-  let eocd = -1;
-  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
-  if (eocd < 0) throw new Error("엑셀(xlsx) 파일이 아니에요");
-  const n = dv.getUint16(eocd + 10, true);
-  let p = dv.getUint32(eocd + 16, true);
-  const dec = new TextDecoder(), out = {};
-  for (let k = 0; k < n; k++){
-    if (dv.getUint32(p, true) !== 0x02014b50) break;
-    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
-    const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
-    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
-    p += 46 + nl + el + cl;
-    if (!/^(xl\/sharedStrings\.xml|xl\/worksheets\/sheet\d+\.xml|docProps\/core\.xml)$/.test(name)) continue;
-    const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
-    const raw = u8.subarray(start, start + csize);
-    if (method === 0) out[name] = dec.decode(raw);
-    else if (method === 8){
-      const stream = new Response(raw).body.pipeThrough(new DecompressionStream("deflate-raw"));
-      out[name] = dec.decode(await new Response(stream).arrayBuffer());
-    }
-  }
-  return out;
-}
-function ivColNum(ref){ const m = /^([A-Z]+)/.exec(ref || ""); let n = 0; for (const c of (m ? m[1] : "")) n = n * 26 + c.charCodeAt(0) - 64; return n; }
-async function ivParseXlsx(buf, fileName){
-  const files = await ivUnzip(buf);
-  const xml = s => new DOMParser().parseFromString(s, "application/xml");
-  const allText = el => Array.from(el.getElementsByTagName("t")).map(t => t.textContent).join("");
-  const shared = files["xl/sharedStrings.xml"] ? Array.from(xml(files["xl/sharedStrings.xml"]).getElementsByTagName("si")).map(allText) : [];
-  const sheetName = Object.keys(files).filter(k => k.startsWith("xl/worksheets/")).sort()[0];
-  if (!sheetName) throw new Error("시트를 찾지 못했어요");
-  const rows = Array.from(xml(files[sheetName]).getElementsByTagName("row")).map(r => {
-    const cells = {};
-    Array.from(r.getElementsByTagName("c")).forEach(c => {
-      const t = c.getAttribute("t"), v = c.getElementsByTagName("v")[0];
-      const val = t === "s" ? (shared[Number(v?.textContent)] || "") : t === "inlineStr" ? allText(c) : (v?.textContent || "");
-      if (String(val).trim()) cells[ivColNum(c.getAttribute("r"))] = String(val);
-    });
-    return cells;
-  });
-  // 머리글 줄: '병원'이 든 칸과 '면접'·'내용'·'질문'이 든 칸
-  let hi = -1, cH = 0, cD = 0, cT = 0;
-  for (let i = 0; i < Math.min(rows.length, 30) && hi < 0; i++){
-    const ent = Object.entries(rows[i]);
-    const h = ent.find(([, v]) => /병원/.test(v) && v.length <= 12), t = ent.find(([, v]) => /면접|내용|질문|후기/.test(v) && v.length <= 14 && !/모음|정리/.test(v));
-    if (h && t){ hi = i; cH = +h[0]; cT = +t[0]; const d = ent.find(([, v]) => /분과|부서|과$|직종|파트/.test(v) && v.length <= 8); cD = d ? +d[0] : 0; }
-  }
-  if (hi < 0) throw new Error("'병원'·'면접 내용' 머리글을 찾지 못했어요");
-  const core = files["docProps/core.xml"] || "";
-  const mod = (/<dcterms:modified[^>]*>([^<]+)</.exec(core) || [])[1] || "";
-  const modified = mod ? new Date(new Date(mod).getTime() + 9 * 3600000).toISOString().slice(0, 10) : "";
-  const src = { name: String(fileName || "엑셀").replace(/^TalkFile_/, "").slice(0, 60), modified, imported: apToday() };
-  const items = [];
-  let lastOrg = "";
-  rows.slice(hi + 1).forEach(r => {
-    const org = (r[cH] || "").trim() || lastOrg, text = (r[cT] || "").replace(/\r/g, "").trim();
-    if (r[cH]) lastOrg = r[cH].trim();
-    if (!org || text.length < 8) return;
-    const dept = cD ? (r[cD] || "").replace(/\s*\n\s*/g, " ").trim() : "";
-    items.push({ id: ivHash(org.replace(/\s+/g, "") + "|" + text.replace(/\s+/g, "")), org, dept, text: text.slice(0, 4000), src: src.modified || src.imported });
-  });
-  return { items, file: { ...src, count: items.length } };
-}
-async function ivImportFile(file){
-  if (!file) return;
-  try {
-    if (typeof DecompressionStream === "undefined") throw new Error("이 브라우저는 엑셀 압축을 못 풀어요. iOS 16.4 이상이나 맥에서 해 주세요");
-    const { items, file: meta } = await ivParseXlsx(await file.arrayBuffer(), file.name);
-    if (!items.length) throw new Error("면접 내용 줄을 찾지 못했어요");
-    const before = ivLoad().items.length;
-    ivSave(ivMerge(ivLoad(), { items, files: [meta] }));
-    const added = ivLoad().items.length - before;
-    const miss = ivIndex().miss.length;
-    toast(`면접 질문 ${added}건 추가 (중복 ${items.length - added}건 건너뜀${miss ? ` · 병원 못 찾은 ${miss}건` : ""})`);
-    renderIntelTab();
-    if (loadSyncConfig()) syncPullAndMerge(true, true);
-  } catch (e) {
-    toast(e?.message || "엑셀을 읽지 못했어요");
-  } finally {
-    if ($("ivFile")) $("ivFile").value = "";
-  }
-}
-// 동기화: 양쪽을 합쳐 내 기기에 두고, 내 쪽에만 있는 게 있으면 Gist 에도 올린다
-async function syncIvBank(cfg, gist, canWrite){
-  const raw = await readGistFileContent(gist?.files?.[SYNC_IV_FILE], canWrite ? cfg.token : "");
-  let remote = { items: [], files: [] };
-  try { if (raw) remote = JSON.parse(raw); } catch (e) {}
-  const local = ivLoad(), merged = ivMerge(local, remote);
-  if (merged.items.length !== local.items.length || merged.files.length !== (local.files || []).length){ ivSave(merged); renderIntelTab(); }
-  if (canWrite && (merged.items.length !== (remote.items || []).length || merged.files.length !== (remote.files || []).length)){
-    const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gist_id)}`, {
-      method: "PATCH",
-      headers: { "Authorization": `Bearer ${cfg.token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
-      body: JSON.stringify({ files: { [SYNC_IV_FILE]: { content: JSON.stringify(merged) } } }),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  }
-}
-function ivInfoText(){
-  const b = ivLoad();
-  if (!b.items.length) return "가진 면접 후기 엑셀을 넣으면 병원별로 붙어요. 공개 사이트에는 안 올라가요.";
-  const last = [...(b.files || [])].sort((x, y) => String(y.modified).localeCompare(String(x.modified)))[0];
-  return `면접 질문 ${b.items.length}건 · 병원 ${ivIndex().by.size}곳${last?.modified ? ` · 가장 최근 파일 ${last.modified.slice(2).replace(/-/g, ".")} 저장본` : ""}`;
-}
-function ivSheetSection(name){
-  const items = ivFor(name);
-  if (!items.length) return "";
-  let html = `<div class="sheet-sec"><h3 class="sheet-sec-title">면접 질문 모음 <span style="color:var(--faint);font-weight:500">(${items.length})</span></h3>`;
-  items.forEach(it => {
-    const firstQ = (it.text.split(/\n/).map(s => s.trim()).find(s => /^\d+\s*[.)]/.test(s)) || it.text.split(/\n/).map(s => s.trim()).find(Boolean) || "").slice(0, 60);
-    html += `<details class="sheet-item iv-item"><summary>${it.dept ? `<span class="sheet-tag">${esc(it.dept)}</span> ` : ""}${esc(firstQ)}</summary><div class="iv-text">${esc(it.text)}</div><div class="sheet-item-meta"><span class="sheet-tag">내 엑셀</span><span>${esc(it.src ? it.src + " 저장본" : "")}</span></div></details>`;
-  });
-  return html + `</div>`;
-}
-function initIv(){
-  if (!$("btnIvImport")) return;
-  $("btnIvImport").addEventListener("click", () => $("ivFile").click());
-  $("ivFile").addEventListener("change", e => ivImportFile(e.target.files && e.target.files[0]));
+  ["ifTier","ifCat","ifBlind","ifMod"].forEach(id => { if ($(id)) $(id).addEventListener("input", () => renderIntelTab()); });
+  $("iq").addEventListener("input", debounced(() => renderIntelTab()));
 }
