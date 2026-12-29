@@ -1,5 +1,5 @@
 // Network-First Service Worker for 방사선사 채용 트래커 PWA
-const CACHE_NAME = "rad-tracker-v169";
+const CACHE_NAME = "rad-tracker-v170";
 // 병원 사진은 한 번 받으면 다시 받지 않는다 (앱 업데이트에도 유지)
 const PHOTO_CACHE = "rad-photos-v1";
 // 공고·병원 자료(.json)는 앱 업데이트와 상관없이 남겨서, 다음에 열 때 바로 그린다
@@ -45,7 +45,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.hostname === "thumb.wikimedia.org" || url.hostname === "upload.wikimedia.org" ||
       url.hostname === "pub-923fb9671195458d956e7dadc57bc7f5.r2.dev" ||
-      (url.origin === self.location.origin && /\/(photos|logos|equip)\//.test(url.pathname))) {
+      (url.origin === self.location.origin && /\/(photos|logos)\//.test(url.pathname))) {
     event.respondWith(
       caches.open(PHOTO_CACHE).then((cache) =>
         cache.match(req).then((hit) => hit || fetch(req).then((res) => {

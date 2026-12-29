@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""Build docs/equip_catalog.json and sync 69 verified zero-people equipment WebP photos into docs/equip/."""
+"""Build lean text-only docs/equip_catalog.json (pure equipment specs & introductions, zero photos)."""
 from __future__ import annotations
 
 import json
 import re
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC_OEM = Path("/Users/kimhani/.gemini/antigravity/brain/63f11f48-0fcc-4216-abe6-c070047d5065/scratch/oem_equip")
-SRC_LEGACY = Path("/Users/kimhani/.gemini/antigravity/brain/63f11f48-0fcc-4216-abe6-c070047d5065/scratch/equip_webp")
 DST_EQUIP = ROOT / "docs" / "equip"
 OUT_JSON = ROOT / "docs" / "equip_catalog.json"
 INTEL_PATH = ROOT / "docs" / "hospital_intel.json"
@@ -449,72 +446,26 @@ def build_fallbacks():
 
 
 def main():
-    DST_EQUIP.mkdir(parents=True, exist_ok=True)
-    legacy_manifest = {}
-    if (SRC_LEGACY / "manifest.json").exists():
-        legacy_manifest = json.loads((SRC_LEGACY / "manifest.json").read_text(encoding="utf-8"))
-
-    allowed_slugs = set(OEM_PHOTOS.keys()) | VERIFIED_CLEAN_LEGACY
-    # Remove any old person-containing or unverified photos from docs/equip/
-    removed = []
-    for f in sorted(DST_EQUIP.glob("*.webp")):
-        if f.stem not in allowed_slugs:
-            f.unlink()
-            removed.append(f.name)
-
-    photos = {}
-    # 1. Install / verify official OEM white-studio photos
-    for slug, (credit, page) in sorted(OEM_PHOTOS.items()):
-        dst = DST_EQUIP / f"{slug}.webp"
-        src = SRC_OEM / f"{slug}.webp"
-        if src.exists():
-            shutil.copy2(src, dst)
-        assert dst.exists(), f"Missing OEM photo file: {dst}"
-        photos[slug] = {
-            "file": f"equip/{slug}.webp",
-            "credit": credit,
-            "page": page,
-            "style": "studio",
-        }
-
-    # 2. Verify retained zero-people equipment-only photos
-    for slug in sorted(VERIFIED_CLEAN_LEGACY):
-        dst = DST_EQUIP / f"{slug}.webp"
-        src = SRC_LEGACY / f"{slug}.webp"
-        if not dst.exists() and src.exists():
-            shutil.copy2(src, dst)
-        assert dst.exists(), f"Missing legacy clean photo file: {dst}"
-        info = legacy_manifest.get(slug, {})
-        photos[slug] = {
-            "file": f"equip/{slug}.webp",
-            "credit": info.get("credit", "Wikimedia Commons"),
-            "page": info.get("page", ""),
-            "style": "room",
-        }
-
     models_raw = build_models()
     models = []
     compiled = []
-    for rx, photo, badge, specs, desc in models_raw:
-        assert photo in photos, f"Missing photo slug: {photo}"
+    for rx, _photo, badge, specs, desc in models_raw:
         models.append({
             "re": rx,
-            "photo": photo,
             "badge": badge,
             "specs": specs,
             "desc": desc,
         })
         compiled.append(re.compile(rx, re.I))
 
-    fallbacks = build_fallbacks()
-    for mk, fv in fallbacks.items():
-        assert fv["photo"] in photos, f"Missing fallback photo: {fv['photo']}"
+    fallbacks = {
+        mk: {k: v for k, v in fv.items() if k != "photo"}
+        for mk, fv in build_fallbacks().items()
+    }
 
     catalog = {
-        "version": 2,
-        "photo_count": len(photos),
+        "version": 3,
         "model_count": len(models),
-        "photos": photos,
         "models": models,
         "fallbacks": fallbacks,
     }
@@ -523,11 +474,7 @@ def main():
     # Measure coverage across all equipment slots in docs/hospital_intel.json
     intel = json.loads(INTEL_PATH.read_text(encoding="utf-8")).get("hospitals") or {}
     total = matched = 0
-    sang_tot = sang_hit = 0
-    by_mod = {}
-    used_photos = set()
     for hname, h in intel.items():
-        is_top = h.get("tier") in ("상급종합", "2차대학")
         for mod, items in (h.get("key_equipment") or {}).items():
             if not isinstance(items, list):
                 continue
@@ -536,30 +483,10 @@ def main():
                 if not clean:
                     continue
                 total += 1
-                if is_top:
-                    sang_tot += 1
-                hit_photo = None
-                for r, m in zip(compiled, models):
-                    if r.search(clean):
-                        hit_photo = m["photo"]
-                        break
-                if hit_photo:
+                if any(r.search(clean) for r in compiled):
                     matched += 1
-                    used_photos.add(hit_photo)
-                    if is_top:
-                        sang_hit += 1
-                m_cnt = by_mod.setdefault(mod, [0, 0])
-                m_cnt[0] += 1
-                if hit_photo:
-                    m_cnt[1] += 1
 
-    total_kb = sum((DST_EQUIP / f"{s}.webp").stat().st_size for s in photos) / 1024
-    print(f"Removed {len(removed)} obsolete/person photos: {removed}")
-    print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB), {len(photos)} zero-people WebPs ({total_kb:.1f} KB), {len(models)} model entries ({len(used_photos)} unique photos actively matched)")
-    print(f"Overall model match: {matched}/{total} ({matched*100/max(1,total):.1f}%) + 100% modality fallback")
-    print(f"상종+2차 model match: {sang_hit}/{sang_tot} ({sang_hit*100/max(1,sang_tot):.1f}%)")
-    for mod, (t, h) in sorted(by_mod.items(), key=lambda kv: -kv[1][0]):
-        print(f"  {mod:8s}: {h:4d}/{t:4d} ({h*100/max(1,t):5.1f}%)")
+    print(f"Wrote lean text-only {OUT_JSON} ({OUT_JSON.stat().st_size/1024:.1f} KB), {len(models)} model entries, match {matched}/{total} ({matched*100/max(1,total):.1f}%)")
 
 
 if __name__ == "__main__":

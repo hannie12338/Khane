@@ -436,20 +436,6 @@ class AppHandler(BaseHTTPRequestHandler):
                 self.wfile.write(raw)
                 return
 
-        equip_img = re.fullmatch(r"/equip/([0-9a-z_-]{3,40})\.(webp|jpg|png)", path)
-        if equip_img:
-            fpath = ROOT / "docs" / "equip" / f"{equip_img.group(1)}.{equip_img.group(2)}"
-            if fpath.is_file():
-                raw = fpath.read_bytes()
-                ctype = "image/webp" if equip_img.group(2) == "webp" else ("image/png" if equip_img.group(2) == "png" else "image/jpeg")
-                self.send_response(200)
-                self.send_header("Content-Type", ctype)
-                self.send_header("Cache-Control", "public, max-age=31536000, immutable")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-
         if path == "/jobs.json":
             if DOCS_JOBS_PATH.is_file():
                 raw, gz = _read_cached_file(DOCS_JOBS_PATH, compressible=True)

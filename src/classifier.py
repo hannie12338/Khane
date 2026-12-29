@@ -17,13 +17,26 @@ INCLUDE_RE = re.compile(
 
 # Strict explicit radiographer role keywords
 DIRECT_ROLE_RE = re.compile(
-    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|소노그래퍼|sonographer|(?:보건직|의료기술직|기술직|진료지원)\s*\([^)]*방사선[^)]*\)|(?<!비)방사선(?=\s*[\)/,·]|분야|파트|업무)",
+    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|소노그래퍼|sonographer|심장초음파사|초음파사|(?:보건직|의료기술직|기술직|진료지원)\s*\([^)]*방사선[^)]*\)|(?<!비)방사선(?=\s*[\)/,·]|분야|파트|업무)",
     re.I,
 )
 
-# Roles to exclude unless explicitly also hiring radiographers (avoid dropping 청년인턴/체험형 인턴)
+# Roles to exclude unless the title itself explicitly includes radiographer / sonographer
 EXCLUDE_OTHER_ROLE_RE = re.compile(
-    r"간호|임상병리사|물리치료사|도수치료사|작업치료사|치과위생사|치기공사|피부관리사|상담실장|약사|의사|전문의|전공의|교수|교원|레지던트|임상강사|진료교수|수련의|연구원|행정직|사무직|원무|진료접수|수납|사회복지사|영양사|조리|미화|보안|시설|기사장|응급구조사|의무기록사|보건의료정보|안경사|언어재활|임상심리|의학물리|물리학자|도짐|선량|코디네이터|전산|개발자|주차|이송|보조사원|보조원|안내",
+    r"간호|임상병리|물리치료|도수치료|작업치료|치과위생|치위생|치기공|피부관리|상담실장|총괄\s*실장|중간\s*관리자|약사|약무|의사|촉탁의|전문의|전공의|교수|교원|레지던트|임상강사|진료교수|수련의|연구원|행정직|사무직|원무|진료접수|수납|사회복지|영양사|영양직|조리|배식|미화|보안|경비|시설|기사장|응급구조|의무기록|보건의료정보|안경사|언어재활|언어치료|청능사|임상심리|의학물리|물리학자|특수전문학자|전문학자|초빙|도짐|선량|코디네이터|전산|개발자|주차|이송|보조사원|보조원|초음파\s*보조|의료지원직|업무지원직|안내|운전|의공|보철",
+    re.I,
+)
+
+# Explicit radiographer/sonographer title token that overrides EXCLUDE_OTHER_ROLE_RE (e.g. "간호사/임상병리사/방사선사 동시 모집")
+EXPLICIT_RAD_TITLE_RE = re.compile(
+    r"(?<!비)방사선|소노그래퍼|sonographer|심장초음파사|초음파사",
+    re.I,
+)
+
+# Multi-track omnibus hospital hiring titles (e.g. "계약직(보건직,시설직)" or "(간호직,보건직,행정직)")
+# Allowed to proceed to BODY_CONFIRMED verification UNLESS 보건직 itself is explicitly qualified as another role.
+OMNIBUS_HEALTH_RE = re.compile(
+    r"(?:보건직|의료기술직)(?!\s*\([^)]*(?:임상병리|물리치료|작업치료|치과위생|치위생|치기공|언어재활|응급구조|임상심리|영양|약사|의무기록|보건의료정보|안경사)[^)]*\))",
     re.I,
 )
 
@@ -44,22 +57,29 @@ def is_result_notice(title: str) -> bool:
     return bool(RESULT_NOTICE_RE.search(title or ""))
 
 
+def is_excluded_non_radiographer_title(title: str) -> bool:
+    """Return True if the title explicitly targets a non-radiographer role and does NOT mention radiographer or omnibus 보건직."""
+    s = title or ""
+    if not s:
+        return False
+    if EXPLICIT_RAD_TITLE_RE.search(s) or OMNIBUS_HEALTH_RE.search(s):
+        return False
+    return bool(EXCLUDE_OTHER_ROLE_RE.search(s))
+
+
 def is_radiographer_job(title: str, extra_text: str = "") -> bool:
     """Return True if the posting is for a radiographer (방사선사)."""
     t = f"{title} {extra_text}".strip()
     if not t or is_result_notice(title):
         return False
-    if BODY_CONFIRMED in extra_text or DIRECT_ROLE_RE.search(title):
+    # Hard title-level exclusion BEFORE BODY_CONFIRMED / extra_text so sibling posts or site menus can never leak other roles
+    if is_excluded_non_radiographer_title(title):
+        return False
+    if DIRECT_ROLE_RE.search(title) or BODY_CONFIRMED in extra_text:
         return True
     if DIRECT_ROLE_RE.search(extra_text):
-        # e.g., title is "2026년 12월 직원 공개채용" and extra mentions 방사선사
-        if EXCLUDE_OTHER_ROLE_RE.search(title) and "방사선" not in title:
-            return False
         return True
-    # Only department mentioned (e.g. "영상의학과 계약직 모집" vs "영상의학과 간호사 모집")
     if INCLUDE_RE.search(title) or INCLUDE_RE.search(extra_text):
-        if EXCLUDE_OTHER_ROLE_RE.search(title):
-            return False
         return True
     return False
 

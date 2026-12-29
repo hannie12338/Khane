@@ -256,6 +256,31 @@ def test_p1_collection_reliability() -> None:
     assert is_radiographer_job("의료기사 정규직 모집")
     assert not is_radiographer_job("의료기사(임상병리사) 채용")
     assert not is_radiographer_job("영상의학과 간호사 채용")
+    # 비방사선사 직종은 BODY_CONFIRMED(이전글·다음글 오탐 등)가 붙더라도 무조건 차단해야 한다
+    for bad_title in (
+        "재활의학과 계약직원(언어재활사) 채용 공고",
+        "응급의학과 계약직원(응급구조사) 채용 공고",
+        "[서울병원] 국가검진센터 계약직 임상병리사 공개채용 공고",
+        "기간제(물리치료사) 채용공고",
+        "조건부정규직 의료업무보조(전산처리사) 모집공고",
+        "핵의학과 특수전문학자 초빙",
+        "[부산] 초음파실 초음파 보조(업무지원직) 모집",
+        "영상의학팀 의료지원직(계약직) 모집",
+        "서울송파정형외과 총괄 실장 채용",
+    ):
+        assert not is_radiographer_job(bad_title, BODY_CONFIRMED), f"Should reject: {bad_title}"
+        assert not is_radiographer_job(bad_title, "방사선사"), f"Should reject with extra: {bad_title}"
+        assert not pl_mod._needs_body_check(bad_title), f"Should skip body check: {bad_title}"
+    # 방사선사가 제목에 명시된 동시채용 공고 및 다직종 보건직 통합 공고(본문 확인)는 정상 통과
+    assert is_radiographer_job("특수검진 출장팀 채용 - 간호사/임상병리사/방사선사/프런트")
+    assert is_radiographer_job("심장초음파사(경력) 채용")
+    assert is_radiographer_job("계약직(보건직,시설직) 공개채용 모집 공고", BODY_CONFIRMED)
+    assert is_radiographer_job("2026년도 12월 블라인드 공개채용 계약직 (간호직,보건직,행정직) 모집 공고", BODY_CONFIRMED)
+    assert not is_radiographer_job("보건직(임상병리사) 공개채용", BODY_CONFIRMED)
+    assert not is_radiographer_job("2027년 동아대학교의료원 진단검사의학실 정규직 임상병리사 공개채용 공고", BODY_CONFIRMED)
+    # 이전글/다음글에 방사선사가 있어도 현재 글 본문에 없으면 오탐 금지
+    neighbor_html = '<html><body><div class="content">물리치료사 채용</div><table><tr><th>다음글</th><td>방사선종양학과 계약직원(방사선사) 채용 공고</td></tr></table></body></html>'
+    assert "방사선사" not in pl_mod._strip_chrome_and_neighbors(neighbor_html)
     assert pl_mod._needs_body_check("2027년도 보건직 신규채용")
     assert pl_mod._needs_body_check("2027년도 일반직 공개채용")
     assert not pl_mod._needs_body_check("간호사 신규채용")

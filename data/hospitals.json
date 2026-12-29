@@ -3819,8 +3819,8 @@
     {
       "id": "smed",
       "adapter": "generic_html",
-      "list_url": "https://www.jjsmc.or.kr/bbs/board.php?bo_table=4_7_1_1",
-      "site_url": "https://www.jjsmc.or.kr/bbs/board.php?bo_table=4_7_1_1",
+      "list_url": "https://www.jjsmc.or.kr/bbs/board.php?bo_table=4_5_1_1",
+      "site_url": "https://www.jjsmc.or.kr/bbs/board.php?bo_table=4_5_1_1",
       "strict": true,
       "max_age_days": 60,
       "default_hospital": "제주특별자치도 서귀포의료원",

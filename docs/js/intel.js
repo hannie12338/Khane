@@ -269,11 +269,10 @@ const EQ_MOD_FALLBACK = {
 };
 function describeEquipment(modKey, rawLabel){
   const clean = String(rawLabel || "").replace(/\s*\([^)]*대[^)]*\)\s*$/, "").trim();
-  const photos = EQUIP_CAT?.photos || {};
   if (EQUIP_COMPILED){
     for (const m of EQUIP_COMPILED){
       if (m.rx.test(clean)){
-        return { name: clean, badge: m.badge, specs: m.specs || [], desc: m.desc, photo: photos[m.photo] || null };
+        return { name: clean, badge: m.badge, specs: m.specs || [], desc: m.desc };
       }
     }
   }
@@ -301,28 +300,21 @@ function describeEquipment(modKey, rawLabel){
   const catFb = EQUIP_CAT?.fallbacks?.[modKey];
   if (catFb){
     const badge = [mfg, catFb.badge, ...specHints].filter(Boolean).join(" · ");
-    return { name: clean, badge, specs: catFb.specs || [], desc: catFb.desc, photo: photos[catFb.photo] || null };
+    return { name: clean, badge, specs: catFb.specs || [], desc: catFb.desc };
   }
   const fb = EQ_MOD_FALLBACK[modKey] || ["의료영상장비", "해당 진료과·검사실에서 운용 중인 방사선·영상 진단 장비입니다."];
   const badge = [mfg, fb[0], ...specHints].filter(Boolean).join(" · ");
-  return { name: clean, badge, specs: [], desc: fb[1], photo: null };
+  return { name: clean, badge, specs: [], desc: fb[1] };
 }
 
 function renderEquipExplainHtml(info){
-  const p = info.photo;
-  const photoCls = p?.style === "studio" ? "eq-exp-photo eq-exp-studio" : "eq-exp-photo";
-  const mediaHtml = p ? `<div class="eq-exp-media">
-    <img class="${photoCls}" src="${esc((LOCAL_MODE ? "/" : "./") + p.file)}" alt="${esc(info.name)} 장비 사진" loading="lazy" onerror="this.closest('.eq-exp-media').remove()">
-    ${p.page ? `<a class="eq-exp-credit" href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">${esc(p.credit || "공식 제품 사진")}</a>` : `<span class="eq-exp-credit">${esc(p.credit || "")}</span>`}
-  </div>` : "";
   const specsHtml = (info.specs || []).length
     ? `<div class="eq-specs">${info.specs.map(([k, v]) => `<span class="eq-spec-chip"><span>${esc(k)}</span> ${esc(v)}</span>`).join("")}</div>` : "";
-  const bodyHtml = `<div class="eq-exp-body">
+  return `<div class="eq-exp-body">
     <div class="eq-explain-head"><b>${esc(info.name)}</b><span class="icat-tag">${esc(info.badge)}</span></div>
     ${specsHtml}
     <p class="eq-exp-desc">${esc(info.desc)}</p>
   </div>`;
-  return mediaHtml ? `<div class="eq-exp-grid">${mediaHtml}${bodyHtml}</div>` : bodyHtml;
 }
 
 // 면접 질문 원문은 건드리지 않고 형태(전형 정보 / 번호 질문 리스트 / 분위기 메모)만 깔끔히 정리

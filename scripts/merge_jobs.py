@@ -2,10 +2,16 @@
 """Safe merge for docs/jobs.json on track.yml push-retry: preserves KR-only open jobs & unalerted flags pushed by kr_auto.py."""
 import json
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.classifier import is_excluded_non_radiographer_title
 
 
 def merge_jobs(mine: dict, theirs: dict) -> dict:
-    my_jobs = list(mine.get("jobs") or [])
+    my_jobs = [j for j in (mine.get("jobs") or []) if not is_excluded_non_radiographer_title(j.get("field", ""))]
     by_id = {j.get("id"): idx for idx, j in enumerate(my_jobs) if j.get("id")}
 
     # Determine portals that failed/blocked as kr_only in mine
@@ -17,7 +23,7 @@ def merge_jobs(mine: dict, theirs: dict) -> dict:
 
     for tj in theirs.get("jobs") or []:
         jid = tj.get("id")
-        if not jid:
+        if not jid or is_excluded_non_radiographer_title(tj.get("field", "")):
             continue
         if jid in by_id:
             # 내 쪽(서버)에 이미 있는 공고는 서버가 이번 실행에서 알렸거나(표시 없음) 실패해 다시 보낼 것(표시 있음)이다.

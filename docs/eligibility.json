@@ -997,13 +997,6 @@
       "time": "",
       "tv": 2
     },
-    "2da8338b1d3d2c8f": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2
-    },
     "b70dfbd972e913b8": {
       "req": "",
       "block": false,
@@ -2165,13 +2158,6 @@
       "gv": 6,
       "gno": false
     },
-    "5907d6f59e0dd672": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt": 3,
-      "gt_srv": 3
-    },
     "63234c9edfc07419": {
       "req": "",
       "block": false,
@@ -2642,22 +2628,6 @@
       "time": "",
       "tv": 2,
       "td": "2027-03-22"
-    },
-    "b838f9fb39833548": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-03-23"
-    },
-    "bd49148f982397f4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 2,
-      "td": "2027-03-24"
     },
     "dbac8534503e6576": {
       "req": "",
@@ -4662,18 +4632,6 @@
       "gno": false,
       "gv": 6
     },
-    "a688ff76e0c0d14e": {
-      "req": "이미지 공고 — 원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2027-01-08",
-      "grad": true,
-      "gno": false,
-      "gv": 6
-    },
     "47b787c83b76bb1b": {
       "req": "원문에서 확인 필요",
       "block": false,
@@ -4685,55 +4643,6 @@
       "td": "2026-12-29",
       "gt_srv": 3,
       "gt": 3
-    },
-    "9515ea3d6501e3a7": {
-      "req": "이미지 공고 — 원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-29",
-      "grad": false,
-      "gno": false,
-      "gv": 6
-    },
-    "aa4063f9b5f65135": {
-      "req": "1년 이상~ 3년 이하 경력자 필요 (이미지 자동 판독)",
-      "block": true,
-      "auto": true,
-      "rv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "2026-12-29",
-      "grad": false,
-      "gno": false,
-      "gv": 6
-    },
-    "4a0e7cfa96e7c3d2": {
-      "req": "필수 경력 조건 안 보임 (원문도 확인)",
-      "block": false,
-      "auto": true,
-      "rv": 3,
-      "time": "17:00",
-      "tv": 2,
-      "td": "2027-01-04",
-      "grad": false,
-      "gno": false,
-      "gv": 6
-    },
-    "d07874b6f07d7a66": {
-      "req": "필수 경력 조건 안 보임 (원문도 확인)",
-      "block": false,
-      "auto": true,
-      "rv": 3,
-      "time": "",
-      "tv": 2,
-      "td": "",
-      "dl_tries": 3,
-      "grad": false,
-      "gno": false,
-      "gv": 6
     },
     "e4763525df1ff67d": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -4884,7 +4793,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 3
     },
     "94804004516f5c23": {
@@ -4905,7 +4814,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 3
     },
     "add3485cb691498c": {
@@ -4981,7 +4890,7 @@
       "time": "",
       "tv": 2,
       "td": "2099-12-31",
-      "gt": 2,
+      "gt": 3,
       "gt_srv": 3
     },
     "a5d53557d37e1316": {
@@ -5247,7 +5156,54 @@
       "req": "",
       "block": false,
       "auto": true,
-      "gt": 1
+      "gt": 2
+    },
+    "e9342272074dc990": {
+      "req": "원문에서 확인 필요",
+      "block": false,
+      "auto": true,
+      "rv": 3,
+      "tries": 1,
+      "time": "23:59",
+      "tv": 2,
+      "td": "2027-01-04"
+    },
+    "d9068f581c7619d4": {
+      "req": "다른 직종만 경력 조건 있음, 방사선사 칸은 안 보임 (원문도 확인)",
+      "block": false,
+      "auto": true,
+      "rv": 3,
+      "time": "09:00",
+      "tv": 2,
+      "td": "2027-01-04",
+      "grad": false,
+      "gno": false,
+      "gv": 6
+    },
+    "13edb528999092c4": {
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "block": false,
+      "auto": true,
+      "rv": 3,
+      "time": "23:59",
+      "tv": 2,
+      "td": "2027-01-05",
+      "grad": true,
+      "gno": false,
+      "gv": 6
+    },
+    "6daa4c3cabe57045": {
+      "req": "원문에서 확인 필요",
+      "block": false,
+      "auto": true,
+      "rv": 3,
+      "tries": 1,
+      "time": "08:00",
+      "tv": 2,
+      "td": "2027-01-08",
+      "grad": false,
+      "gno": false,
+      "gv": 6
     }
   },
   "wk": {
@@ -5381,6 +5337,7 @@
     "25a9ace5ec4c7aad": "토",
     "6944fc9fce9df2ec": "토",
     "228c0ddcd112535f": "토",
-    "4299ec56b7778bfe": "토"
+    "4299ec56b7778bfe": "토",
+    "e9342272074dc990": "주말"
   }
 }

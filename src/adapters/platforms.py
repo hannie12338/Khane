@@ -11,7 +11,7 @@ import time
 import urllib.parse
 from typing import Any, Dict, List, Optional
 
-from ..classifier import BODY_CONFIRMED, extract_date_range, kst_today, parse_date_str
+from ..classifier import BODY_CONFIRMED, extract_date_range, is_excluded_non_radiographer_title, kst_today, parse_date_str
 from ..http_client import fetch
 from .common import RawJob, _clean_text, _epoch_ms_to_kst_date, _is_closed_text
 
@@ -78,6 +78,14 @@ def _body_has_rad(url: str) -> Optional[bool]:
     return bool(_RAD_IN_OCR.search(seen)) if seen else None
 
 
+def _strip_chrome_and_neighbors(raw: str) -> str:
+    """Remove nav/header/footer/aside and 이전글·다음글 blocks so sibling postings never poison body checks."""
+    s = re.sub(r"<(nav|header|footer|aside)\b[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+    # Remove common Korean board prev/next post rows/list items (이전글 / 다음글)
+    s = re.sub(r"<(tr|li|div|dl|p)\b[^>]*>(?:(?!</\1>).){0,300}?(?:이전\s*글|다음\s*글)(?:(?!</\1>).){0,500}?</\1>", " ", s, flags=re.S | re.I)
+    return s
+
+
 def _generic_body_has_rad(url: str) -> Optional[bool]:
     """일반 홈페이지형 공고의 상세 본문·첨부파일명·이미지에서 방사선사 모집 여부를 확인한다."""
     from ..eligibility import image_urls, ocr_images, page_text, vision_ocr_binary
@@ -85,14 +93,15 @@ def _generic_body_has_rad(url: str) -> Optional[bool]:
     if _body_deadline[0] and time.monotonic() > _body_deadline[0]:
         return None
     raw = fetch(url, timeout=10, retries=1).text
-    text = page_text(raw)
+    cleaned_raw = _strip_chrome_and_neighbors(raw)
+    text = page_text(cleaned_raw)
     if _RAD_IN_BODY.search(text):
         return True
     # 첨부파일명·링크 텍스트에 방사선사 키워드가 있는 경우
-    for m in re.finditer(r'(?:download|file|attach)[^>]*>([^<]{2,120})<', raw, re.I):
+    for m in re.finditer(r'(?:download|file|attach)[^>]*>([^<]{2,120})<', cleaned_raw, re.I):
         if _RAD_IN_BODY.search(m.group(1)):
             return True
-    images = image_urls(raw, url)
+    images = image_urls(cleaned_raw, url)
     if not images or len(text) > 400:
         return False
     if not shutil.which("tesseract") and not vision_ocr_binary():
@@ -108,6 +117,8 @@ def _generic_body_has_rad(url: str) -> Optional[bool]:
 
 def _needs_body_check(title: str) -> bool:
     if "방사선" in title or "영상의학" in title or not _GENERIC_TITLE.search(title):
+        return False
+    if is_excluded_non_radiographer_title(title):
         return False
     return bool(_HEALTH_TRACK.search(title)) or not _OTHER_ONLY.search(title)
 

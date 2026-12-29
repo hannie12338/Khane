@@ -38,6 +38,7 @@ from src.classifier import (
     classify_employment,
     days_left,
     extract_job_specs,
+    is_excluded_non_radiographer_title,
     is_radiographer_job,
     is_result_notice,
     kst_now_str,
@@ -1332,7 +1333,10 @@ def _run_scan_locked(
     today_iso = kst_today().isoformat()
     sound_tiers_cfg = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
 
-    candidates = [j for j in candidates if not is_result_notice(j["field"])]  # 이어받은 예전 항목 포함
+    candidates = [
+        j for j in candidates
+        if not is_result_notice(j["field"]) and not is_excluded_non_radiographer_title(j["field"])
+    ]  # 이어받은 예전 항목 포함
 
     # 그림 공고처럼 자동으로 못 읽는 마감일은 eligibility.json 의 손 입력 항목(auto=false)을 쓴다
     manual = load_json(DOCS_JOBS_PATH.parent / "eligibility.json", {}).get("jobs") or {}
@@ -1720,6 +1724,8 @@ def _run_scan_locked(
             v = str(j.get(k) or "").strip()
             if v and not re.match(r"https?://", v, re.I):
                 j[k] = j.get("site") if k == "url" and re.match(r"https?://", str(j.get("site") or ""), re.I) else ""
+    # 최종 방어선: 과거 캐시·병합 경로로 들어온 비방사선사 공고가 절대 공개 JSON에 남지 않게 필터링
+    all_rad_jobs = [j for j in all_rad_jobs if not is_excluded_non_radiographer_title(j.get("field", ""))]
     all_rad_jobs.sort(key=_job_sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
