@@ -94,7 +94,7 @@
       "emp": "계약직",
       "time": "23:59",
       "grad": false,
-      "gv": 4,
+      "gv": 5,
       "gno": false
     },
     "ab7854aaf48381dd": {
@@ -1162,23 +1162,19 @@
       "req": "이미지 공고 — 원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "17:00",
       "tv": 2,
-      "grad": false,
-      "gv": 4,
-      "gno": false
+      "td": "2026-12-29"
     },
     "5149890d1ee36aea": {
       "req": "이미지 공고 — 원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "17:00",
       "tv": 2,
-      "grad": true,
-      "gv": 4,
-      "gno": false
+      "td": "2026-12-30"
     },
     "28952679c07b3553": {
       "req": "방사선사 1명(방사선종양학과·휴직대체) · 경력 조건 없음",
@@ -1216,12 +1212,11 @@
       "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
-      "tries": 3,
+      "rv": 3,
+      "tries": 4,
       "time": "",
       "tv": 2,
-      "gt": 3,
-      "gt_srv": 3
+      "td": "2027-01-03"
     },
     "fc29c33736d504a8": {
       "req": "원문에서 확인 필요",
@@ -1247,12 +1242,10 @@
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "",
       "tv": 2,
-      "grad": false,
-      "gv": 4,
-      "gno": false
+      "td": "2099-12-31"
     },
     "ba7bf86a173d8792": {
       "req": "원문에서 확인 필요",
@@ -1263,7 +1256,8 @@
       "time": "10:00",
       "grad": false,
       "gv": 4,
-      "gno": false
+      "gno": false,
+      "gt_srv": 1
     },
     "a82ad1cdef2135ea": {
       "req": "",
@@ -1370,13 +1364,11 @@
       "req": "원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
-      "tries": 3,
+      "rv": 3,
+      "tries": 4,
       "time": "13:00",
       "tv": 2,
-      "td": "2026-12-30",
-      "gt": 3,
-      "gt_srv": 3
+      "td": "2026-12-30"
     },
     "d41a76b7f93d160e": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -2131,13 +2123,10 @@
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "17:00",
       "tv": 2,
-      "td": "2026-12-30",
-      "grad": true,
-      "gv": 4,
-      "gno": false
+      "td": "2026-12-30"
     },
     "66c48053578d62d5": {
       "req": "",
@@ -2788,13 +2777,10 @@
       "req": "이미지 공고 — 원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "",
       "tv": 2,
-      "td": "2026-12-29",
-      "grad": false,
-      "gv": 4,
-      "gno": true
+      "td": "2026-12-29"
     },
     "f1f8aabfbb29b232": {
       "req": "원문에서 확인 필요",
@@ -3250,13 +3236,10 @@
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "09:00",
       "tv": 2,
-      "td": "2027-01-03",
-      "grad": true,
-      "gv": 4,
-      "gno": false
+      "td": "2027-01-03"
     },
     "76eec794f8711eee": {
       "req": "이미지 공고 — 원문에서 확인 필요",
@@ -3335,13 +3318,10 @@
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "14:00",
       "tv": 2,
-      "td": "2027-01-04",
-      "grad": false,
-      "gv": 4,
-      "gno": false
+      "td": "2027-01-04"
     },
     "998d87b4bf4bce01": {
       "req": "공고 경력란: 경력무관",
@@ -3444,13 +3424,10 @@
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "",
       "tv": 2,
-      "td": "2027-01-03",
-      "grad": false,
-      "gv": 4,
-      "gno": false
+      "td": "2027-01-03"
     },
     "914486baab23d45d": {
       "req": "공고 경력란: 경력무관",
@@ -3576,25 +3553,19 @@
       "req": "이미지 공고 — 원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "",
       "tv": 2,
-      "td": "2027-01-11",
-      "grad": false,
-      "gv": 4,
-      "gno": false
+      "td": "2027-01-11"
     },
     "87d6bfaea1365630": {
       "req": "이미지 공고 — 원문에서 확인 필요",
       "block": false,
       "auto": true,
-      "rv": 2,
+      "rv": 3,
       "time": "",
       "tv": 2,
-      "td": "2027-01-11",
-      "grad": false,
-      "gv": 4,
-      "gno": false
+      "td": "2027-01-11"
     },
     "541256161fb919fd": {
       "req": "공고 경력란: 경력무관",
@@ -4846,6 +4817,15 @@
       "block": false,
       "auto": true,
       "gt_srv": 1
+    },
+    "5f686e355ec3c00d": {
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "block": false,
+      "auto": true,
+      "rv": 3,
+      "time": "09:00",
+      "tv": 2,
+      "td": "2027-01-07"
     }
   },
   "wk": {
