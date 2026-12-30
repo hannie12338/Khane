@@ -3065,70 +3065,82 @@
       "gv": 7
     },
     "456c17d2d8549fde": {
-      "req": "",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2099-12-31"
+      "td": "2099-12-31",
+      "lic": true,
+      "roll": true
     },
     "63234c9edfc07419": {
-      "req": "",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2099-12-31"
+      "td": "2099-12-31",
+      "lic": true,
+      "roll": true
     },
     "503516fbdaadfa8b": {
       "req": "",
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2099-12-31"
+      "td": "2099-12-31",
+      "lic": true,
+      "roll": true
     },
     "204a9b554a13eda4": {
       "req": "",
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2099-12-31"
+      "td": "2099-12-31",
+      "lic": false,
+      "roll": true
     },
     "3efb08512ea10c86": {
-      "req": "",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2099-12-31"
+      "td": "2099-12-31",
+      "lic": true,
+      "roll": true
     },
     "8752d5d20ca3416d": {
-      "req": "",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2099-12-31"
+      "td": "2099-12-31",
+      "lic": true,
+      "roll": true
     },
     "e26ed4faa7b57f02": {
       "req": "",
@@ -4130,10 +4142,12 @@
       "auto": true,
       "grad": false,
       "gno": false,
-      "gv": 6,
+      "gv": 7,
       "time": "",
       "tv": 3,
-      "td": "2099-12-31"
+      "td": "2099-12-31",
+      "lic": true,
+      "roll": true
     },
     "6daa4c3cabe57045": {
       "req": "원문에서 확인 필요",
@@ -4153,28 +4167,6 @@
       "sver": 1,
       "sd_for": "2027-01-08",
       "lic": false
-    },
-    "521e10cd3f191a9a": {
-      "req": "원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 3,
-      "tries": 3,
-      "time": "14:00",
-      "tv": 3,
-      "td": "2026-12-31",
-      "grad": false,
-      "gno": false,
-      "gv": 6,
-      "sdl": "2026-12-31",
-      "time_site": false,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55875639",
-      "sver": 1,
-      "sd_for": "2026-12-31",
-      "gt": 3,
-      "gtd": "2026-12-30",
-      "gt_srv": 2,
-      "gtd_srv": "2026-12-30"
     },
     "f1f8aabfbb29b232": {
       "req": "원문에서 확인 필요",
@@ -4321,7 +4313,7 @@
       "sd_for": "2027-01-06",
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-30"
     },
     "11c6dc651ffd63bd": {
@@ -4341,7 +4333,7 @@
       "sd_for": "2027-01-06",
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-30"
     },
     "c24c8ec1b003215c": {
@@ -4465,7 +4457,7 @@
       "sd_for": "2027-01-15",
       "gt_srv": 1,
       "gtd_srv": "2026-12-30",
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-30"
     },
     "4c36cbe39d19d4e6": {
@@ -4833,7 +4825,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55902103",
       "sver": 1,
       "sd_for": "2027-01-21",
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-30"
     },
     "bb41abd3b69d12d2": {
@@ -5054,7 +5046,7 @@
       "grad": false,
       "gno": false,
       "gv": 6,
-      "gt": 1,
+      "gt": 2,
       "gtd": "2026-12-30"
     },
     "ad5ec967891f611c": {
@@ -5072,7 +5064,7 @@
       "grad": false,
       "gno": false,
       "gv": 6,
-      "gt": 1,
+      "gt": 2,
       "gtd": "2026-12-30"
     },
     "870f005e0cc72be3": {
@@ -5119,11 +5111,12 @@
       "td": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 6,
+      "gv": 7,
       "sdl": "2099-12-31",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3794214",
       "sver": 1,
-      "sd_for": "2099-12-31"
+      "sd_for": "2099-12-31",
+      "lic": false
     },
     "85011c63d5da8723": {
       "req": "공고 경력란: 경력무관",
@@ -5134,11 +5127,13 @@
       "td": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 6,
+      "gv": 7,
       "sdl": "2099-12-31",
       "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1183360",
       "sver": 1,
-      "sd_for": "2099-12-31"
+      "sd_for": "2099-12-31",
+      "lic": false,
+      "roll": true
     },
     "bcd4de87501d6efd": {
       "req": "공고 경력란: 경력 1년이상",
@@ -5164,12 +5159,13 @@
       "time": "",
       "tv": 3,
       "td": "2099-12-31",
-      "gt": 3,
+      "gt": 4,
       "sdl": "2099-12-31",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800069",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 3
+      "gt_srv": 3,
+      "gtd": "2026-12-30"
     },
     "ef60911fa3566067": {
       "req": "공고 경력란: 경력 1년 이상",
@@ -5184,7 +5180,9 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "gt": 1,
+      "gtd": "2026-12-30"
     },
     "a5153b83cc27c410": {
       "req": "공고 경력란: 경력무관",
@@ -5199,7 +5197,9 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "gt": 1,
+      "gtd": "2026-12-30"
     },
     "80931739f905e92c": {
       "req": "공고 경력란: 경력무관",
@@ -5214,7 +5214,9 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "gt": 1,
+      "gtd": "2026-12-30"
     },
     "c431969bf6498889": {
       "req": "공고 경력란: 경력무관",
@@ -7123,7 +7125,8 @@
       "tv": 3,
       "td": "2099-12-31",
       "gt_srv": 3,
-      "gt": 3
+      "gt": 4,
+      "gtd": "2026-12-30"
     },
     "b066aaf7cdccd871": {
       "req": "",
@@ -7157,7 +7160,7 @@
       "grad": false,
       "gno": false,
       "gv": 6,
-      "gt": 1,
+      "gt": 2,
       "gtd": "2026-12-30"
     },
     "14845ffd2974130e": {
@@ -7302,7 +7305,7 @@
       "gv": 6,
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-30"
     },
     "f4acc9ece6746056": {
@@ -7322,7 +7325,7 @@
       "gv": 6,
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-30"
     },
     "6cfa29bf0fc88483": {
@@ -7460,7 +7463,7 @@
       "grad": false,
       "gno": false,
       "gv": 6,
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-30"
     },
     "56c6afd81cb233ae": {
@@ -7544,7 +7547,8 @@
       "time": "",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "lic": true
     },
     "be4e061d14441175": {
       "req": "",
@@ -7561,7 +7565,7 @@
       "grad": false,
       "gno": false,
       "gv": 6,
-      "gt": 1,
+      "gt": 2,
       "gtd": "2026-12-30"
     },
     "3bbe0b0c3ca69afc": {
@@ -7578,10 +7582,12 @@
       "td": "2027-02-28",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "gt": 1,
+      "gtd": "2026-12-30"
     },
     "6b1a980c8d4f63e7": {
-      "req": "",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
       "sdl": "2099-12-31",
@@ -7593,7 +7599,9 @@
       "time": "",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "lic": true,
+      "roll": true
     },
     "72b2ecde63bdcfab": {
       "req": "",
@@ -7608,7 +7616,9 @@
       "time": "",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "gt": 1,
+      "gtd": "2026-12-30"
     },
     "d399736ba5ca1868": {
       "req": "",
@@ -7982,8 +7992,9 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "gt": 3,
-      "gt_srv": 1
+      "gt": 4,
+      "gt_srv": 1,
+      "gtd": "2026-12-30"
     },
     "07a43ea92d89834e": {
       "req": "",
@@ -12462,6 +12473,488 @@
       "auto": true,
       "sdl": "2099-12-31",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808070",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "40a8dc586fa9f4fd": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3422267",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "69ad3f3ff959106c": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3807863",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "07fccfe54b635991": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3775679",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "d2233644981f3f50": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3798322",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "146adb705ad7efdd": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1215569",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "7b98b62448c72d68": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802427",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "66db7894081de786": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1176921",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "d65ca0073cd83878": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3780925",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "23bbb0342996db26": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808835",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "1d10269b0ad75127": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3789780",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "27b2916137838e6d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3801929",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "c69965d152874d5d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799061",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "f83d38e24bbb8a5c": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3674660",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "7f2d4c26999bda97": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3807914",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "5253d10aa66fa29f": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3796312",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "37a29737065bb0d8": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3767145",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "a00125d0cd2088cd": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=732196",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "a71a573cf67ce864": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1184504",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "67543ef3c47be1fc": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1243117",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "320025e307811218": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3671627",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "6689110d0d7b24b3": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2026-12-30",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50451990",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2026-12-30"
+    },
+    "f848500e5c905bfb": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-10",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50520807",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2027-01-10"
+    },
+    "cfc30bb2d611e7e5": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3773216",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "84fdb41642d7c680": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3807888",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "748e1f56a873fa98": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3772531",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "eb0ae8441a18a8fc": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3803710",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "378ccf14341d9fb3": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3795743",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "c26bdde1828823d1": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808329",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "d1d761a9028d425b": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3460391",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "9a9238114a61270d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800034",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "2f0d6e600db4ecaa": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=987247",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "f3992f4d7777ee97": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799575",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "607265061176a27d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3578655",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "1697d119dc97a088": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3792203",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "85dbb18d97db4b0d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3602835",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "864c1e1431ee8701": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3719104",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "7b63ea8148c8a878": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802626",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "b004c76131aa018c": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800695",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "3fde4d24992f1b7f": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804785",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "7bdd647c010d3e02": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799556",
       "sver": 1,
       "sd_for": "2099-12-31",
       "tv": 3,
