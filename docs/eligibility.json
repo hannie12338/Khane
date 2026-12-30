@@ -2988,7 +2988,8 @@
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2026-12-31"
+      "td": "2026-12-31",
+      "roll": true
     },
     "9faa09686e0cb2ed": {
       "req": "",
@@ -3000,7 +3001,8 @@
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2026-12-31"
+      "td": "2026-12-31",
+      "roll": true
     },
     "0f4243aed7d4045f": {
       "req": "",
@@ -3012,7 +3014,8 @@
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2026-12-31"
+      "td": "2026-12-31",
+      "roll": true
     },
     "6bc7868e9a75c5df": {
       "req": "",
@@ -3024,7 +3027,8 @@
       "gno": false,
       "time": "",
       "tv": 3,
-      "td": "2026-12-31"
+      "td": "2026-12-31",
+      "roll": true
     },
     "0c4d82787d468452": {
       "req": "",
@@ -4776,7 +4780,8 @@
       "sdl": "2027-01-22",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3803971",
       "sver": 1,
-      "sd_for": "2027-01-22"
+      "sd_for": "2027-01-22",
+      "roll": true
     },
     "062abcb3340958da": {
       "req": "공고 경력란: 경력무관",
@@ -4791,7 +4796,8 @@
       "sdl": "2027-01-22",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3803929",
       "sver": 1,
-      "sd_for": "2027-01-22"
+      "sd_for": "2027-01-22",
+      "roll": true
     },
     "7fcba38c30013a52": {
       "req": "공고 경력란: 신입/경력",
@@ -6116,12 +6122,17 @@
       "time": ""
     },
     "4d16f7769216841b": {
-      "req": "",
+      "req": "졸업(예정)자·방사선사 면허 소지자·병역필/면제. 심혈관조영 경력은 우대",
       "block": false,
-      "auto": true,
+      "auto": false,
       "time": "",
       "tv": 3,
-      "td": "2027-01-17"
+      "td": "2027-01-17",
+      "gm": true,
+      "gv": 7,
+      "grad": true,
+      "gno": false,
+      "lic": false
     },
     "dae0f336ba246ecb": {
       "req": "",
@@ -6940,12 +6951,17 @@
       "lic": true
     },
     "165f6f773c8e58cd": {
-      "req": "",
-      "block": false,
-      "auto": true,
+      "req": "초음파 해당업무 3년 이상 경력. 게시판은 ~12/31, 공고 그림은 ~1/15로 서로 다름",
+      "block": true,
+      "auto": false,
       "time": "",
       "tv": 3,
-      "td": "2026-12-31"
+      "td": "2026-12-31",
+      "gm": true,
+      "gv": 7,
+      "grad": false,
+      "gno": true,
+      "lic": false
     },
     "507540edf51230bf": {
       "req": "",
@@ -7003,7 +7019,8 @@
       "td": "2026-12-30",
       "time": "",
       "gt": 3,
-      "gt_srv": 3
+      "gt_srv": 3,
+      "roll": true
     },
     "1190825f06196cac": {
       "req": "",
@@ -7070,11 +7087,11 @@
       "gv": 6
     },
     "0e647a65535aeab9": {
-      "req": "",
+      "req": "접수 마감(1/5 17:00)까지 면허증 소지해야 지원 가능 (병원 원문)",
       "block": false,
-      "auto": true,
+      "auto": false,
       "rv": 3,
-      "time": "",
+      "time": "17:00",
       "tv": 3,
       "td": "2027-01-05",
       "gt_srv": 3,
@@ -7083,7 +7100,12 @@
       "sver": 1,
       "sd_for": "2027-01-05",
       "gt": 4,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gm": true,
+      "gv": 7,
+      "grad": false,
+      "gno": true,
+      "lic": true
     },
     "21cf249070e7e711": {
       "req": "",

@@ -447,13 +447,22 @@ def apply_site_dates(jobs: List[Dict[str, Any]], entries: Dict[str, Any]) -> Non
             j["closed"] = True
 
 
+_ROLL = re.compile(r"채용\s*(?:(?:완료\s*)?시\s*(?:까지|마감|조기\s*마감)|될\s*때\s*까지)")
+
+
+def rolling_close(text: str) -> bool:
+    """'채용 시 마감'처럼 마감일 전에도 닫힐 수 있는 공고."""
+    return bool(_ROLL.search(text or ""))
+
+
 def find_time(info: Dict[str, str], deadline: str) -> Dict[str, Any]:
     """본문 → 페이지 머리글 → 페이지 데이터 순서로 마감 시각을 찾는다."""
     found = parse_time(info.get("body", ""), deadline) or parse_time(info.get("head", ""), deadline)
     if found:
         return {"time": found, "tv": TIME_VER, "td": deadline}
     found = site_time(info.get("page", ""), deadline) or medijob_time(info.get("page", ""), deadline)
-    return {"time": found, "tv": TIME_VER, "td": deadline, **({"time_site": True} if found else {})}
+    roll = {"roll": True} if not found and rolling_close(info.get("body", "")) else {}
+    return {"time": found, "tv": TIME_VER, "td": deadline, **roll, **({"time_site": True} if found else {})}
 
 
 def _keep_time(entry: Dict[str, Any], old: Optional[Dict[str, Any]]) -> None:
@@ -909,6 +918,8 @@ def update_eligibility(
                 continue
         no = (not found) and grad_no(body)
         entry.update({"grad": found, "gno": no, "lic": (not found) and license_only(body), "gv": GRAD_VER})
+        if rolling_close(body):
+            entry["roll"] = True
         if body and entry.get("auto") and entry.get("req") in ("", UNKNOWN, None):  # 읽은 김에 경력 조건도
             result = classify(body, title)
             if result["req"] != UNKNOWN:

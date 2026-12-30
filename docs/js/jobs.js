@@ -1111,9 +1111,11 @@ function renderJobs(){
         ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
-      const dlTime = timeMatch ? timeMatch[0]
-        : el?.time ? `${el.time} 마감${el.time_site ? " (사이트 기준)" : ""}`
-        : el?.tv && /^20[0-8]\d-/.test(j.deadline || "") ? "시각 미기재" : "";
+      const roll = !!el?.roll || /채용\s*시\s*마감/.test(j.note || "");
+      const clockText = timeMatch ? timeMatch[0]
+        : el?.time ? `${el.time} 마감${el.time_site ? " (사이트 기준)" : ""}` : "";
+      const dlTime = roll ? (clockText ? `${clockText} · 채용 시 조기마감` : "채용 시 마감 (일찍 닫힐 수 있음)")
+        : clockText || (el?.tv && /^20[0-8]\d-/.test(j.deadline || "") ? "시각 미기재" : "");
       const dlSrc = j.left !== 999 ? dateSourceMeta(j) : null;
       // 수집 출처·'채용시 마감'(마감일 칸에 이미 표시)은 숨기고 나머지 메모만 보여준다
       const noteText = String(j.note || "").split("·").map(x => x.trim())
