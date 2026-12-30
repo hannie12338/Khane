@@ -6957,7 +6957,7 @@
       "td": "2026-12-30",
       "time": "",
       "gt": 3,
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "1190825f06196cac": {
       "req": "",
@@ -7031,7 +7031,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-05",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "sdl": "2027-01-05",
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612230000082",
       "sver": 1,
@@ -7755,7 +7755,8 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "gt": 3
+      "gt": 3,
+      "gt_srv": 1
     },
     "07a43ea92d89834e": {
       "req": "",
@@ -7768,7 +7769,8 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "gt": 3
+      "gt": 3,
+      "gt_srv": 1
     },
     "659a9932792c5d44": {
       "req": "",
@@ -8384,7 +8386,10 @@
       "auto": true,
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612230001110",
       "sver": 1,
-      "sd_for": "2027-01-22"
+      "sd_for": "2027-01-22",
+      "time": "",
+      "tv": 3,
+      "td": "2027-01-22"
     },
     "5505c0de7dc00be6": {
       "req": "",
@@ -10151,6 +10156,122 @@
       "auto": true,
       "sdl": "2099-12-31",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3774712",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "921a1d43f98ce356": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55755317",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "587b9d174d5259ac": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002173",
+      "sver": 1,
+      "sd_for": "2099-12-31"
+    },
+    "9c4ae91d75d74ca0": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55715999",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "3dd59aca41d71c9a": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55917486",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "7f01e6fd52aad68b": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55919419",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "a61754dc44eb48bc": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55789111",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "99f11e98214979b4": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55864882",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "e8b14d59aab08ee2": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55953458",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "ad27b9f76f11ea87": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55924662",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "7fc55a81edf77cc5": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55666923",
       "sver": 1,
       "sd_for": "2099-12-31",
       "tv": 3,
