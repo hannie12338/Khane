@@ -192,6 +192,7 @@ def _norm_org(name: str) -> str:
         s,
     )
     s = s.replace("국민건강보험공단", "국민건강보험").replace("이화여자대학교의과대학부속", "이대").replace("이화여자대", "이대")
+    s = s.replace("순천향대학교부속", "순천향대").replace("순천향대학교", "순천향대")  # "구미병원"·"부속 구미병원" 은 같은 곳
     s = s.replace("대학교의과대학부속", "대").replace("대학교부속", "대").replace("대학교병원", "대병원").replace("대학교의료원", "대병원").replace("대학의료원", "대병원")
     if not s:
         s = re.sub(r"[^가-힣a-zA-Z0-9]", "", raw)

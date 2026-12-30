@@ -2687,10 +2687,10 @@
       "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
     },
     {
-      "id": "of-f7b87965f5a0b",
+      "id": "of-05dca65abc31e",
       "month": "2026-12",
-      "field": "산부인과 정규직",
-      "type": "정규직",
+      "field": "산부인과",
+      "type": "채용공고",
       "dept": "산부인과",
       "deadline": "",
       "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
@@ -3771,14 +3771,6 @@
   ],
   "제주대학교병원": [
     {
-      "id": "8281c623f86a491e",
-      "month": "2026-12",
-      "field": "제주대학교병원 휴직대체 계약직(방사선사) 모집공고",
-      "type": "계약직",
-      "dept": "기타",
-      "deadline": "2026-12-14"
-    },
-    {
       "id": "47b84de1797dd628",
       "month": "2023-11",
       "field": "조리원 또는 배식원, 간호조무사, 업무지원직(세탁), 휴직대체 계약직(방사선사, 간호사, 병동보조), 계약직(사업인력) 블라인드 모집공고",
@@ -3801,6 +3793,87 @@
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2023-05-02"
+    },
+    {
+      "id": "of-04d3c36194a49",
+      "month": "2026-12",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-3d4bd2a2fe42d",
+      "month": "2026-11",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-abfd9b38c486f",
+      "month": "2026-11",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-2512ce1c3c01b",
+      "month": "2026-11",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-5e41ef11b0cf3",
+      "month": "2026-10",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-1bad23f144c5e",
+      "month": "2026-09",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-f09d30731b385",
+      "month": "2026-07",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-03ee2828d7787",
+      "month": "2026-05",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "of-360cff8f63a59",
+      "month": "2025-12",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
     }
   ],
   "서울특별시 보라매병원": [

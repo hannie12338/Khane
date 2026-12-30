@@ -199,10 +199,21 @@
    "advice": "토익 500만 넘으면 돼요. 전공 필기 준비가 핵심이에요."
   },
   "강원대학교병원": {
-   "type": "unknown"
+   "type": "written",
+   "stage": "서류(적부) → 필기 → 면접",
+   "text": "서류는 자격 충족과 작성 성실성만 봐요. 필기는 NCS 50문항 60분, 4배수 선발, 40점 미만 탈락. 면접 100점(60점 미만 탈락)으로 최종 선발하고 앞 단계 점수는 이어지지 않아요. 이 공고에는 방사선사 모집이 없어서 물리치료사 기준이에요.",
+   "source_label": "2027-03호 일반직·원무직 공식 공고(물리치료사 모집분)",
+   "source": "https://knuh.fairyhr.com/announcement/detail/141",
+   "advice": "서류는 자격만 맞으면 통과예요. NCS 필기로 4배수에 드는 게 먼저예요."
   },
   "제주대학교병원": {
-   "type": "unknown"
+   "type": "written",
+   "stage": "지원서 접수 → 필기 50% → 1차·2차 면접 50%",
+   "text": "방사선사 계약직 기준: 토익 600 이상(최근 2년). 필기는 NCS, 40점 이상 중 5배수 선발. 면접은 1차 40%·2차 60%, 총점 60점 미만 탈락.",
+   "source_label": "2026-358호 방사선사 공식 공고문",
+   "source": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/view.do?rcrutPbancNo=2667",
+   "min_toeic": 600,
+   "advice": "토익 600을 먼저 넘기고 NCS를 준비하세요. 필기와 면접이 반반이에요."
   },
   "양산부산대학교병원": {
    "type": "written",

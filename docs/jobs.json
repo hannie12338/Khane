@@ -33691,12 +33691,12 @@
       "open_rad_jobs": 1,
       "history": {
         "total": 28,
-        "regular": 1,
+        "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
-            "reg": 1,
-            "other": 4
+            "reg": 0,
+            "other": 5
           },
           "10": {
             "reg": 0,
@@ -33755,8 +33755,8 @@
           },
           {
             "month": "2026-12",
-            "field": "산부인과 정규직",
-            "type": "정규직",
+            "field": "산부인과",
+            "type": "채용공고",
             "dept": "산부인과",
             "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           },
@@ -37209,11 +37209,31 @@
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 1,
+        "total": 9,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
+            "reg": 0,
+            "other": 2
+          },
+          "11": {
+            "reg": 0,
+            "other": 3
+          },
+          "10": {
+            "reg": 0,
+            "other": 1
+          },
+          "09": {
+            "reg": 0,
+            "other": 1
+          },
+          "07": {
+            "reg": 0,
+            "other": 1
+          },
+          "05": {
             "reg": 0,
             "other": 1
           }
@@ -37221,10 +37241,66 @@
         "recent": [
           {
             "month": "2026-12",
-            "field": "제주대학교병원 휴직대체 계약직(방사선사) 모집공고",
+            "field": "방사선사 계약직",
             "type": "계약직",
-            "dept": "기타",
-            "src": ""
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2026-11",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2026-11",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2026-11",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2026-10",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2026-09",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2026-07",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2026-05",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+          },
+          {
+            "month": "2025-12",
+            "field": "방사선사 계약직",
+            "type": "계약직",
+            "dept": "방사선사",
+            "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
           }
         ]
       },
