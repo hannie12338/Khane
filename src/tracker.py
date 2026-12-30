@@ -1530,8 +1530,8 @@ def _run_scan_locked(
                     "deadline": clean_job.get("deadline") or "",
                 },
             )
-            if len(h_list) > 40:
-                history[h_org] = sorted(h_list, key=lambda e: str(e.get("month") or ""), reverse=True)[:40]
+            if len(h_list) > 100:
+                history[h_org] = sorted(h_list, key=lambda e: str(e.get("month") or ""), reverse=True)[:100]
 
         fp_all = make_job_fingerprint(clean_job["org"], clean_job["field"])
         seen_fps[fp_all] = now_str

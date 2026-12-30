@@ -20498,33 +20498,37 @@
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
-        "total": 23,
+        "total": 45,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
             "reg": 0,
-            "other": 4
+            "other": 6
           },
           "11": {
             "reg": 0,
-            "other": 2
+            "other": 3
           },
           "10": {
             "reg": 0,
-            "other": 1
+            "other": 4
+          },
+          "09": {
+            "reg": 0,
+            "other": 2
           },
           "08": {
             "reg": 0,
-            "other": 1
+            "other": 6
           },
           "07": {
             "reg": 0,
-            "other": 1
+            "other": 4
           },
           "06": {
             "reg": 0,
-            "other": 2
+            "other": 3
           },
           "05": {
             "reg": 0,
@@ -20532,7 +20536,7 @@
           },
           "04": {
             "reg": 0,
-            "other": 2
+            "other": 4
           },
           "03": {
             "reg": 0,
@@ -20540,11 +20544,11 @@
           },
           "02": {
             "reg": 0,
-            "other": 2
+            "other": 3
           },
           "01": {
             "reg": 0,
-            "other": 4
+            "other": 6
           }
         },
         "recent": [
@@ -20591,102 +20595,102 @@
             "src": ""
           },
           {
-            "month": "2026-10",
-            "field": "방사선종양학과 계약직 (정규직 전환)",
+            "month": "2026-11",
+            "field": "치과 계약직",
             "type": "계약직",
+            "dept": "치과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-10",
+            "field": "방사선종양학과 정규직 전환형",
+            "type": "정규직 전환형",
             "dept": "방사선종양학과",
-            "src": ""
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-10",
+            "field": "산부인과 계약직",
+            "type": "계약직",
+            "dept": "산부인과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-10",
+            "field": "산부인과 계약직",
+            "type": "계약직",
+            "dept": "산부인과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-09",
+            "field": "영상의학과 정규직 전환형",
+            "type": "정규직 전환형",
+            "dept": "영상의학과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-09",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "심장혈관센터 계약직",
+            "type": "계약직",
+            "dept": "심장혈관센터",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "핵의학과 계약직",
+            "type": "계약직",
+            "dept": "핵의학과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-08",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "방사선종양학과 정규직 전환형",
+            "type": "정규직 전환형",
+            "dept": "방사선종양학과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "신경외과 계약직",
+            "type": "계약직",
+            "dept": "신경외과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-07",
-            "field": "영상의학과 계약직",
+            "field": "치과 계약직",
             "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-06",
-            "field": "핵의학과 계약직",
-            "type": "계약직",
-            "dept": "핵의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-06",
-            "field": "산부인과 계약직 (단기)",
-            "type": "계약직",
-            "dept": "산부인과",
-            "src": ""
-          },
-          {
-            "month": "2026-05",
-            "field": "방사선종양학과 계약직",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-05",
-            "field": "영상의학과 계약직 (대체)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-05",
-            "field": "영상의학과 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-04",
-            "field": "방사선종양학과 의학물리 계약직 (정규직 전환)",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-04",
-            "field": "영상의학과 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-03",
-            "field": "영상의학과 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-02",
-            "field": "영상의학팀 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2602230001662"
-          },
-          {
-            "month": "2026-02",
-            "field": "방사선종양학과 계약직",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-01",
-            "field": "영상의학팀 계약직 (탄력근무) 3명",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=240986"
+            "dept": "치과",
+            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
           }
         ]
       },
@@ -20945,8 +20949,8 @@
       "total_scanned": 75,
       "open_rad_jobs": 1,
       "history": {
-        "total": 17,
-        "regular": 3,
+        "total": 16,
+        "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
@@ -20955,27 +20959,23 @@
           },
           "11": {
             "reg": 0,
+            "other": 4
+          },
+          "10": {
+            "reg": 0,
             "other": 1
           },
-          "09": {
-            "reg": 1,
-            "other": 0
-          },
-          "05": {
-            "reg": 0,
-            "other": 5
-          },
           "04": {
-            "reg": 1,
-            "other": 0
-          },
-          "02": {
             "reg": 0,
             "other": 2
           },
-          "01": {
-            "reg": 1,
+          "03": {
+            "reg": 0,
             "other": 1
+          },
+          "02": {
+            "reg": 0,
+            "other": 3
           }
         },
         "recent": [
@@ -21019,84 +21019,77 @@
             "field": "핵의학과 계약직",
             "type": "계약직",
             "dept": "핵의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
-            "month": "2026-09",
-            "field": "영상의학과 정규직",
-            "type": "정규직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-05",
-            "field": "영상의학과 계약직 (대체)",
+            "month": "2026-11",
+            "field": "핵의학과 계약직",
             "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
+            "dept": "핵의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
-            "month": "2026-05",
-            "field": "영상의학과 CT 계약직 (대체)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-05",
+            "month": "2026-11",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
-            "month": "2026-05",
-            "field": "산부인과 계약직",
+            "month": "2026-11",
+            "field": "건강증진센터 계약직",
             "type": "계약직",
-            "dept": "산부인과",
-            "src": ""
+            "dept": "건강증진센터",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
-            "month": "2026-05",
-            "field": "심혈관 EP 계약직",
+            "month": "2026-10",
+            "field": "건강증진센터 계약직",
             "type": "계약직",
-            "dept": "심혈관",
-            "src": ""
+            "dept": "건강증진센터",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
             "month": "2026-04",
-            "field": "영상의학과 정규직",
-            "type": "정규직",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-04",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-03",
+            "field": "핵의학과 계약직",
+            "type": "계약직",
+            "dept": "핵의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
             "month": "2026-02",
-            "field": "영상의학과 CT·초음파 계약직",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
             "month": "2026-02",
-            "field": "영상의학과 MR 계약직",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
-            "month": "2026-01",
-            "field": "산부인과 정규직",
-            "type": "정규직",
-            "dept": "산부인과",
-            "src": ""
-          },
-          {
-            "month": "2026-01",
-            "field": "영상의학과 계약직 (대체)",
+            "month": "2026-02",
+            "field": "영상의학 계약직",
             "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
+            "dept": "영상의학",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           }
         ]
       },
@@ -21119,37 +21112,53 @@
       "total_scanned": 75,
       "open_rad_jobs": 0,
       "history": {
-        "total": 14,
-        "regular": 5,
+        "total": 31,
+        "regular": 1,
         "last_month": "2026-12",
         "by_month": {
           "12": {
-            "reg": 2,
-            "other": 1
+            "reg": 1,
+            "other": 2
           },
           "11": {
             "reg": 0,
-            "other": 2
+            "other": 1
           },
-          "09": {
-            "reg": 1,
-            "other": 0
+          "10": {
+            "reg": 0,
+            "other": 4
+          },
+          "08": {
+            "reg": 0,
+            "other": 1
           },
           "07": {
             "reg": 0,
             "other": 2
           },
+          "06": {
+            "reg": 0,
+            "other": 5
+          },
           "05": {
+            "reg": 0,
+            "other": 5
+          },
+          "04": {
+            "reg": 0,
+            "other": 1
+          },
+          "03": {
+            "reg": 0,
+            "other": 2
+          },
+          "02": {
             "reg": 0,
             "other": 3
           },
-          "02": {
-            "reg": 1,
-            "other": 1
-          },
           "01": {
-            "reg": 1,
-            "other": 0
+            "reg": 0,
+            "other": 4
           }
         },
         "recent": [
@@ -21169,87 +21178,129 @@
           },
           {
             "month": "2026-12",
-            "field": "방사선종양학과 정규직 신입",
-            "type": "정규직",
-            "dept": "방사선종양학과",
-            "src": "https://freehire.me/jobs/goryeodaehaggyoyiryoweon-gurobyeongweon-sinibgyojigweon-jeonggyujig-mojib-bangsaseonjongyanghaggwa-bangsaseonsa-kumc-recruiter-co-kr-sxp3nrjm"
-          },
-          {
-            "month": "2026-11",
-            "field": "영상의학과 일반촬영 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "영상의학과 계약직 (단기)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-09",
-            "field": "방사선종양학과 정규직",
-            "type": "정규직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-07",
-            "field": "영상의학과 일반촬영 계약직 (대체)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://www.meducalcampus.com/recruitment"
-          },
-          {
-            "month": "2026-07",
-            "field": "영상의학과 MRI 계약직 (대체)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://www.meducalcampus.com/recruitment"
-          },
-          {
-            "month": "2026-05",
-            "field": "영상의학과 계약직 (대체)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-05",
-            "field": "영상의학과 MR 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-05",
-            "field": "영상의학과 일반촬영 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-02",
-            "field": "핵의학과 정규직",
-            "type": "정규직",
-            "dept": "핵의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-02",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
-            "month": "2026-01",
-            "field": "영상의학과 정규직",
-            "type": "정규직",
+            "month": "2026-11",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-10",
+            "field": "건강증진센터 계약직",
+            "type": "계약직",
+            "dept": "건강증진센터",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-10",
+            "field": "방사선종양학과 계약직",
+            "type": "계약직",
+            "dept": "방사선종양학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-08",
+            "field": "건강증진센터 계약직",
+            "type": "계약직",
+            "dept": "건강증진센터",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-07",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-07",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-06",
+            "field": "핵의학과 계약직",
+            "type": "계약직",
+            "dept": "핵의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-06",
+            "field": "핵의학과 계약직",
+            "type": "계약직",
+            "dept": "핵의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-06",
+            "field": "치과 계약직",
+            "type": "계약직",
+            "dept": "치과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-06",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-06",
+            "field": "건강증진센터 계약직",
+            "type": "계약직",
+            "dept": "건강증진센터",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-05",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-05",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-05",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-05",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           }
         ]
       },
@@ -21273,20 +21324,20 @@
       "open_rad_jobs": 0,
       "history": {
         "total": 8,
-        "regular": 3,
+        "regular": 0,
         "last_month": "2026-11",
         "by_month": {
           "11": {
             "reg": 0,
-            "other": 1
+            "other": 2
+          },
+          "10": {
+            "reg": 0,
+            "other": 2
           },
           "09": {
-            "reg": 1,
-            "other": 1
-          },
-          "08": {
-            "reg": 1,
-            "other": 0
+            "reg": 0,
+            "other": 2
           },
           "07": {
             "reg": 0,
@@ -21295,72 +21346,64 @@
           "06": {
             "reg": 0,
             "other": 1
-          },
-          "02": {
-            "reg": 0,
-            "other": 1
-          },
-          "01": {
-            "reg": 1,
-            "other": 0
           }
         },
         "recent": [
           {
             "month": "2026-11",
-            "field": "영상의학과 CT 계약직 (육아휴직 대체)",
+            "field": "방사선종양학과 계약직",
             "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://freehire.me/jobs/yeongsangyihaggwa-gyeyagjigbangsaseonsa-mojib-yugahyujigdaece-goryeodaebusogansanbyeongweon-3ay6uzzs"
-          },
-          {
-            "month": "2026-09",
-            "field": "방사선종양학과 정규직",
-            "type": "정규직",
             "dept": "방사선종양학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-11",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-10",
+            "field": "방사선종양학과 계약직",
+            "type": "계약직",
+            "dept": "방사선종양학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
             "month": "2026-09",
-            "field": "영상의학과 MR·일반촬영 계약직",
+            "field": "영상의학 계약직",
             "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
+            "dept": "영상의학",
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
-            "month": "2026-08",
-            "field": "영상의학과 정규직 신입",
-            "type": "정규직",
+            "month": "2026-09",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://www.meducalcampus.com/recruitment"
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
             "month": "2026-07",
-            "field": "영상의학과 MRI 계약직",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://m.jobkorea.co.kr/company/47123676/Recruit"
+            "src": "https://kumc.recruiter.co.kr/career/career"
           },
           {
             "month": "2026-06",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://m.jobkorea.co.kr/company/47123676/Recruit"
-          },
-          {
-            "month": "2026-02",
-            "field": "영상의학과 MR 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-01",
-            "field": "핵의학과 정규직",
-            "type": "정규직",
-            "dept": "핵의학과",
-            "src": ""
+            "src": "https://kumc.recruiter.co.kr/career/career"
           }
         ]
       },
@@ -21450,7 +21493,7 @@
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 10,
+        "total": 12,
         "regular": 2,
         "last_month": "2026-12",
         "by_month": {
@@ -21461,6 +21504,10 @@
           "11": {
             "reg": 0,
             "other": 1
+          },
+          "10": {
+            "reg": 0,
+            "other": 2
           },
           "08": {
             "reg": 0,
@@ -21512,6 +21559,20 @@
             "type": "계약직",
             "dept": "초음파",
             "src": ""
+          },
+          {
+            "month": "2026-10",
+            "field": "산부인과 계약직",
+            "type": "계약직",
+            "dept": "산부인과",
+            "src": "https://caumc.recruiter.co.kr/career/job"
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://caumc.recruiter.co.kr/career/job"
           },
           {
             "month": "2026-08",
@@ -21583,7 +21644,7 @@
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 6,
+        "total": 8,
         "regular": 5,
         "last_month": "2026-11",
         "by_month": {
@@ -21595,9 +21656,17 @@
             "reg": 1,
             "other": 0
           },
+          "08": {
+            "reg": 0,
+            "other": 1
+          },
           "06": {
             "reg": 1,
             "other": 0
+          },
+          "03": {
+            "reg": 0,
+            "other": 1
           },
           "01": {
             "reg": 1,
@@ -21634,11 +21703,25 @@
             "src": ""
           },
           {
+            "month": "2026-08",
+            "field": "심장혈관센터",
+            "type": "채용공고",
+            "dept": "심장혈관센터",
+            "src": "https://hyumc.recruiter.co.kr/career/job"
+          },
+          {
             "month": "2026-06",
             "field": "방사선종양학과 정규직",
             "type": "정규직",
             "dept": "방사선종양학과",
             "src": ""
+          },
+          {
+            "month": "2026-03",
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://hyumc.recruiter.co.kr/career/job"
           },
           {
             "month": "2026-01",
@@ -21835,7 +21918,7 @@
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 17,
+        "total": 20,
         "regular": 4,
         "last_month": "2026-12",
         "by_month": {
@@ -21847,9 +21930,13 @@
             "reg": 2,
             "other": 2
           },
-          "08": {
+          "09": {
             "reg": 0,
             "other": 1
+          },
+          "08": {
+            "reg": 0,
+            "other": 3
           },
           "07": {
             "reg": 0,
@@ -21914,87 +22001,108 @@
           },
           {
             "month": "2026-11",
-            "field": "영상의학과 정규직",
+            "field": "영상의학 정규직",
             "type": "정규직",
+            "dept": "영상의학",
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-09",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=271964"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-08",
             "field": "핵의학과 계약직",
             "type": "계약직",
             "dept": "핵의학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=263118"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "방사선종양학과 계약직",
+            "type": "계약직",
+            "dept": "방사선종양학과",
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-07",
-            "field": "영상의학과 계약직 (대체)",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=261574"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-06",
             "field": "핵의학과 계약직",
             "type": "계약직",
             "dept": "핵의학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=258364"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-04",
             "field": "방사선종양학과 계약직",
             "type": "계약직",
             "dept": "방사선종양학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=251213"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-03",
-            "field": "영상의학과 정규직",
-            "type": "정규직",
-            "dept": "영상의학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=246861"
-          },
-          {
-            "month": "2026-03",
-            "field": "영상의학과 심초음파 계약직",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=247154"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-03",
+            "field": "영상의학 정규직",
+            "type": "정규직",
+            "dept": "영상의학",
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-02",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-02",
-            "field": "영상의학과 계약직 (대체)",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-01",
-            "field": "방사선종양학과 계약직",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=239325"
-          },
-          {
-            "month": "2026-01",
-            "field": "방사선종양학과 정규직",
-            "type": "정규직",
-            "dept": "방사선종양학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=240242"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-01",
             "field": "핵의학과 계약직",
             "type": "계약직",
             "dept": "핵의학과",
-            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=241887"
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-01",
+            "field": "영상의학 정규직",
+            "type": "정규직",
+            "dept": "영상의학",
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-01",
+            "field": "방사선종양학과 계약직",
+            "type": "계약직",
+            "dept": "방사선종양학과",
+            "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
           }
         ]
       },
@@ -22023,17 +22131,13 @@
         "by_month": {
           "12": {
             "reg": 0,
-            "other": 1
+            "other": 2
           },
           "10": {
             "reg": 0,
-            "other": 1
-          },
-          "09": {
-            "reg": 0,
             "other": 2
           },
-          "05": {
+          "09": {
             "reg": 0,
             "other": 1
           },
@@ -22055,11 +22159,25 @@
             "src": ""
           },
           {
+            "month": "2026-12",
+            "field": "심장혈관센터",
+            "type": "채용공고",
+            "dept": "심장혈관센터",
+            "src": "https://inhauh.recruiter.co.kr/career/job"
+          },
+          {
             "month": "2026-10",
             "field": "심장내과 심방세동부정맥센터(EP실) 방사선사 채용공고",
             "type": "채용공고",
             "dept": "기타",
             "src": ""
+          },
+          {
+            "month": "2026-10",
+            "field": "심장혈관센터",
+            "type": "채용공고",
+            "dept": "심장혈관센터",
+            "src": "https://inhauh.recruiter.co.kr/career/job"
           },
           {
             "month": "2026-09",
@@ -22069,32 +22187,18 @@
             "src": ""
           },
           {
-            "month": "2026-09",
-            "field": "영상의학과 방사선사",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": "https://inhauh.recruiter.co.kr/"
-          },
-          {
-            "month": "2026-05",
+            "month": "2026-03",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-03",
-            "field": "영상의학과 계약직 (정규직 전환)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
+            "src": "https://inhauh.recruiter.co.kr/career/job"
           },
           {
             "month": "2026-01",
-            "field": "영상의학과 계약직 (정규직 전환)",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": ""
+            "src": "https://inhauh.recruiter.co.kr/career/job"
           }
         ]
       },
@@ -22260,21 +22364,33 @@
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 14,
-        "regular": 5,
+        "total": 25,
+        "regular": 4,
         "last_month": "2026-11",
         "by_month": {
           "11": {
-            "reg": 2,
+            "reg": 1,
             "other": 0
+          },
+          "10": {
+            "reg": 0,
+            "other": 2
+          },
+          "09": {
+            "reg": 0,
+            "other": 1
+          },
+          "08": {
+            "reg": 0,
+            "other": 2
           },
           "07": {
             "reg": 0,
-            "other": 3
+            "other": 4
           },
           "06": {
             "reg": 1,
-            "other": 0
+            "other": 1
           },
           "04": {
             "reg": 0,
@@ -22282,18 +22398,18 @@
           },
           "03": {
             "reg": 0,
-            "other": 2
+            "other": 3
           },
           "02": {
             "reg": 1,
-            "other": 2
+            "other": 4
           },
           "01": {
-            "reg": 1,
-            "other": 0
+            "reg": 0,
+            "other": 2
           },
           "12": {
-            "reg": 0,
+            "reg": 1,
             "other": 1
           }
         },
@@ -22306,95 +22422,137 @@
             "src": ""
           },
           {
-            "month": "2026-11",
-            "field": "영상의학과 정규직",
-            "type": "정규직",
+            "month": "2026-10",
+            "field": "영상의학 계약직",
+            "type": "계약직",
+            "dept": "영상의학",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://zighang.com/recruitment/c303e45f-7e61-440e-a97a-410d2ce135a5"
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
-            "month": "2026-07",
-            "field": "방사선종양학과 계약직 (대체)",
+            "month": "2026-09",
+            "field": "영상의학 계약직",
             "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=260058"
+            "dept": "영상의학",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
-            "month": "2026-07",
-            "field": "심혈관 계약직",
+            "month": "2026-08",
+            "field": "건강증진센터",
+            "type": "채용공고",
+            "dept": "건강증진센터",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-08",
+            "field": "영상의학 계약직",
             "type": "계약직",
-            "dept": "심혈관",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=260413"
+            "dept": "영상의학",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-07",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=261022"
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-07",
+            "field": "영상의학 계약직",
+            "type": "계약직",
+            "dept": "영상의학",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-07",
+            "field": "영상의학 계약직",
+            "type": "계약직",
+            "dept": "영상의학",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-07",
+            "field": "방사선종양학과 계약직",
+            "type": "계약직",
+            "dept": "방사선종양학과",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-06",
             "field": "영상의학과 정규직",
             "type": "정규직",
             "dept": "영상의학과",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=257340"
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-06",
+            "field": "건강증진센터",
+            "type": "채용공고",
+            "dept": "건강증진센터",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-04",
-            "field": "건강증진센터 시간제 계약직",
+            "field": "건강증진센터 계약직",
             "type": "계약직",
             "dept": "건강증진센터",
-            "src": "https://job.incruit.com/jobdb_list/searchjob.asp?ct=1&ty=3&cd=11260"
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-03",
-            "field": "영상의학과 계약직 (대체)",
+            "field": "영상의학 계약직",
+            "type": "계약직",
+            "dept": "영상의학",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-03",
+            "field": "건강증진센터",
+            "type": "채용공고",
+            "dept": "건강증진센터",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-03",
+            "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=246970"
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
-            "month": "2026-03",
-            "field": "건강검진 계약직",
+            "month": "2026-02",
+            "field": "영상의학 계약직",
             "type": "계약직",
-            "dept": "건강검진",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=247290"
+            "dept": "영상의학",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-02",
+            "field": "영상의학과 계약직",
+            "type": "계약직",
+            "dept": "영상의학과",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-02",
+            "field": "건강증진센터 계약직",
+            "type": "계약직",
+            "dept": "건강증진센터",
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           },
           {
             "month": "2026-02",
             "field": "영상의학과 정규직",
             "type": "정규직",
             "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-02",
-            "field": "건강검진 계약직 (대체)",
-            "type": "계약직",
-            "dept": "건강검진",
-            "src": ""
-          },
-          {
-            "month": "2026-02",
-            "field": "영상의학과 계약직 (대체)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=243206"
-          },
-          {
-            "month": "2026-01",
-            "field": "핵의학과 정규직",
-            "type": "정규직",
-            "dept": "핵의학과",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=238694"
-          },
-          {
-            "month": "2025-12",
-            "field": "건강검진 계약직",
-            "type": "계약직",
-            "dept": "건강검진",
-            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=238437"
+            "src": "https://ajoumc.recruiter.co.kr/app/jobnotice/list"
           }
         ]
       },
@@ -22687,13 +22845,17 @@
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 2,
-        "regular": 0,
+        "total": 4,
+        "regular": 2,
         "last_month": "2026-10",
         "by_month": {
           "10": {
-            "reg": 0,
+            "reg": 1,
             "other": 2
+          },
+          "04": {
+            "reg": 1,
+            "other": 0
           }
         },
         "recent": [
@@ -22710,6 +22872,20 @@
             "type": "기간제",
             "dept": "방사선종양학과",
             "src": ""
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과 정규직",
+            "type": "정규직",
+            "dept": "영상의학과",
+            "src": "https://jbuh.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-04",
+            "field": "영상의학과 정규직",
+            "type": "정규직",
+            "dept": "영상의학과",
+            "src": "https://jbuh.recruiter.co.kr/app/jobnotice/list"
           }
         ]
       },
@@ -24927,8 +25103,8 @@
       "total_scanned": 40,
       "open_rad_jobs": 1,
       "history": {
-        "total": 22,
-        "regular": 2,
+        "total": 30,
+        "regular": 1,
         "last_month": "2026-12",
         "by_month": {
           "12": {
@@ -24941,23 +25117,27 @@
           },
           "10": {
             "reg": 0,
-            "other": 2
+            "other": 3
           },
           "09": {
             "reg": 0,
-            "other": 4
+            "other": 5
           },
           "08": {
-            "reg": 1,
-            "other": 1
+            "reg": 0,
+            "other": 2
+          },
+          "07": {
+            "reg": 0,
+            "other": 2
           },
           "06": {
             "reg": 0,
-            "other": 1
+            "other": 3
           },
           "04": {
             "reg": 0,
-            "other": 1
+            "other": 3
           },
           "03": {
             "reg": 0,
@@ -25009,7 +25189,7 @@
             "field": "산부인과 정규직",
             "type": "정규직",
             "dept": "산부인과",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5596&scheduleno=20260476&pageIndex=1&codeFirst=&codeTwo=&codeThree=&searchKeyword="
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           },
           {
             "month": "2026-11",
@@ -25020,94 +25200,94 @@
           },
           {
             "month": "2026-10",
-            "field": "영상의학팀 방사선사",
+            "field": "영상의학과",
             "type": "채용공고",
             "dept": "영상의학과",
             "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           },
           {
             "month": "2026-10",
-            "field": "산부인과 산과 초음파 계약직",
-            "type": "계약직",
-            "dept": "산부인과",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5516&scheduleno=20260401&pageIndex=1&codeFirst=&codeTwo=&codeThree=&searchKeyword="
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
+          },
+          {
+            "month": "2026-10",
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           },
           {
             "month": "2026-09",
-            "field": "영상의학팀 방사선사",
+            "field": "영상의학과",
             "type": "채용공고",
             "dept": "영상의학과",
-            "src": "https://www.meducalcampus.com/recruitment"
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
+          },
+          {
+            "month": "2026-09",
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
+          },
+          {
+            "month": "2026-09",
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
+          },
+          {
+            "month": "2026-09",
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           },
           {
             "month": "2026-09",
             "field": "핵의학과 계약직",
             "type": "계약직",
             "dept": "핵의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-09",
-            "field": "영상의학과 초음파 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-09",
-            "field": "영상의학과 CT 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": ""
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           },
           {
             "month": "2026-08",
-            "field": "2027년 신입 보건직 공채",
-            "type": "정규직",
-            "dept": "",
-            "src": "https://www.meducalcampus.com/recruitment"
-          },
-          {
-            "month": "2026-08",
-            "field": "방사선종양팀 기간제",
+            "field": "방사선종양학과 계약직",
             "type": "계약직",
             "dept": "방사선종양학과",
-            "src": "https://www.meducalcampus.com/recruitment"
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
+          },
+          {
+            "month": "2026-08",
+            "field": "방사선종양학과 계약직",
+            "type": "계약직",
+            "dept": "방사선종양학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
+          },
+          {
+            "month": "2026-07",
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
+          },
+          {
+            "month": "2026-07",
+            "field": "영상의학과",
+            "type": "채용공고",
+            "dept": "영상의학과",
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           },
           {
             "month": "2026-06",
             "field": "영상의학과 계약직",
             "type": "계약직",
             "dept": "영상의학과",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5313&scheduleno=20260208&pageIndex=1&codeFirst=&codeTwo=&codeThree=&searchKeyword="
-          },
-          {
-            "month": "2026-04",
-            "field": "핵의학과 계약직 (단기)",
-            "type": "계약직",
-            "dept": "핵의학과",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5238&scheduleno=20260140&pageIndex=1&codeFirst=&codeTwo=&codeThree=&searchKeyword="
-          },
-          {
-            "month": "2026-03",
-            "field": "영상의학과 계약직 (단기)",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5206&scheduleno=20260112&pageIndex=1&codeFirst=&codeTwo=&codeThree=&searchKeyword="
-          },
-          {
-            "month": "2026-03",
-            "field": "영상의학과 CT 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5214&scheduleno=20260120&pageIndex=1&codeFirst=&codeTwo=&codeThree=&searchKeyword="
-          },
-          {
-            "month": "2026-01",
-            "field": "건강검진 계약직",
-            "type": "계약직",
-            "dept": "건강검진",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5095&scheduleno=20260011&pageIndex=1&codeFirst=T04005&codeTwo=&codeThree=&searchKeyword="
+            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           }
         ]
       },

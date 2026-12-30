@@ -74,6 +74,36 @@ def add_roundup(hist):
         added += 1
     return added
 
+def apply_official(hist):
+    """data/history_official.json(병원 공식 채용게시판에서 확인한 목록) 반영.
+    1년치가 다 남아 있는 게시판(full)은 톡방·검색 보강분을 공식 목록으로 바꾸고, 일부만 남는 곳은 모자란 만큼만 더한다."""
+    rows = json.loads((ROOT/"data"/"history_official.json").read_text(encoding="utf-8"))
+    since = "2025-12"
+    orgs = {r["org"]: r["full"] for r in rows}
+    added = 0
+    for org, full in orgs.items():
+        lst = [x for x in hist.get(org, []) if not str(x.get("id", "")).startswith("of-")]
+        dropped = []
+        if full:
+            dropped = [x for x in lst if str(x.get("id", "")).startswith(("ru-", "bf-")) and str(x.get("month")) >= since]
+            lst = [x for x in lst if x not in dropped]
+        have = list(lst)
+        seq = {}
+        for r in (r for r in rows if r["org"] == org):
+            same = [x for x in have if x.get("month") == r["month"] and (not full or x.get("dept") == r["dept"])]
+            if same:
+                have.remove(same[0])
+                continue
+            typ = r["type"] or next((x.get("type") for x in dropped if x.get("month") == r["month"] and x.get("dept") == r["dept"]), "") or "채용공고"
+            key = f"{org}|{r['month']}|{r['dept']}|{typ}"
+            seq[key] = seq.get(key, 0) + 1
+            hid = "of-" + hashlib.sha1(f"{key}|{seq[key]}".encode()).hexdigest()[:13]
+            field = f"{r['dept']} {typ}" if typ != "채용공고" else r["dept"]
+            lst.append({"id": hid, "month": r["month"], "field": field, "type": typ, "dept": r["dept"], "deadline": "", "src": r["src"]})
+            added += 1
+        hist[org] = lst
+    return added
+
 def main():
     hp, jp = ROOT/"data"/"history.json", ROOT/"docs"/"jobs.json"
     hist = json.loads(hp.read_text(encoding="utf-8"))
@@ -86,6 +116,7 @@ def main():
         lst.append({"id": hid, "month": month, "field": field, "type": typ, "dept": dept, "deadline": "", "src": url})
         added += 1
     added += add_roundup(hist)
+    added += apply_official(hist)
     hp.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     jobs = json.loads(jp.read_text(encoding="utf-8"))
     for h in jobs.get("hospitals", []):
