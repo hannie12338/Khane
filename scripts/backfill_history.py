@@ -40,7 +40,39 @@ ROWS = [
  ("아주대학교병원","2026-04","건강증진센터 시간제 계약직",C,"건강증진센터","https://job.incruit.com/jobdb_list/searchjob.asp?ct=1&ty=3&cd=11260"),
  ("아주대학교병원","2026-11","영상의학과 정규직",R,"영상의학과","https://zighang.com/recruitment/c303e45f-7e61-440e-a97a-410d2ce135a5"),
  ("인하대학교병원","2026-09","영상의학과 방사선사",P,"영상의학과","https://inhauh.recruiter.co.kr/"),
+ ("성균관대학교 삼성창원병원","2026-09","영상의학과 계약직",C,"영상의학과","https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=54932514"),
+ ("전남대학교병원","2026-09","영상의학 방사선사 계약직 (대체)",C,"","https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=54939537"),
+ ("원광대학교병원","2025-12","상반기 공채 (영상의학과·방사선종양학과) 인턴",C,"영상의학과","https://jasoseol.com/recruit/101750"),
+ ("원광대학교병원","2026-06","하반기 공채 (영상의학과·방사선종양학과) 인턴",C,"영상의학과","https://jasoseol.com/recruit/104754"),
+ ("양산부산대학교병원","2026-08","일반직 신입 공채 (방사선사 포함) 정규직",R,"","https://m.catch.co.kr/NCS/RecruitInfoDetails/567833"),
+ ("창원경상국립대학교병원","2026-01","계약직 채용 (방사선사 포함)",C,"","https://m.catch.co.kr/NCS/RecruitInfoDetails/536254"),
 ]
+
+def add_roundup(hist):
+    """data/history_roundup.json(병원·부서·고용형태·올라온 날만 정리한 목록) 병합. 같은 달·부서·구분이 이미 있으면 그만큼 건너뛴다."""
+    rows = json.loads((ROOT/"data"/"history_roundup.json").read_text(encoding="utf-8"))
+    key = lambda org, month, dept, typ: (org, month, dept, typ == "정규직")
+    have = {}
+    for org, lst in hist.items():
+        for x in lst:
+            if not str(x.get("id", "")).startswith("ru-"):
+                k = key(org, x.get("month"), x.get("dept"), x.get("type"))
+                have[k] = have.get(k, 0) + 1
+    ids = {x.get("id") for lst in hist.values() for x in lst}
+    added = 0
+    for r in rows:
+        k = key(r["org"], r["date"][:7], r["dept"], r["type"])
+        if have.get(k, 0) > 0:
+            have[k] -= 1
+            continue
+        hid = "ru-" + hashlib.sha1(f"{r['org']}|{r['date']}|{r['field']}".encode()).hexdigest()[:13]
+        if hid in ids:
+            continue
+        ids.add(hid)
+        hist.setdefault(r["org"], []).append({"id": hid, "month": r["date"][:7], "field": r["field"], "type": r["type"],
+                                              "dept": r["dept"], "deadline": "", "src": r.get("src", "")})
+        added += 1
+    return added
 
 def main():
     hp, jp = ROOT/"data"/"history.json", ROOT/"docs"/"jobs.json"
@@ -53,6 +85,7 @@ def main():
             continue
         lst.append({"id": hid, "month": month, "field": field, "type": typ, "dept": dept, "deadline": "", "src": url})
         added += 1
+    added += add_roundup(hist)
     hp.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     jobs = json.loads(jp.read_text(encoding="utf-8"))
     for h in jobs.get("hospitals", []):
