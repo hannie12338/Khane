@@ -9212,67 +9212,6 @@
       "gno": false,
       "gv": 6
     },
-    "1766b8a014fa38ee": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "sdl": "2099-12-31",
-      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K160012612170036&infoTypeCd=VALIDATION",
-      "sver": 1,
-      "sd_for": "2026-12-31",
-      "tv": 3,
-      "td": "2099-12-31",
-      "time": "",
-      "gt_srv": 1
-    },
-    "207518056514c151": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 3,
-      "td": "2027-01-07",
-      "gt_srv": 1
-    },
-    "b9bb1f43df1ac289": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 3,
-      "td": "2027-01-27",
-      "gt_srv": 1
-    },
-    "0dc5f772f9cf2073": {
-      "req": "공고 경력란: 신입",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 3,
-      "td": "2099-12-31",
-      "gt_srv": 1
-    },
-    "00e02c484ac30acd": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 3,
-      "td": "2099-12-31",
-      "gt_srv": 1
-    },
-    "bbc2c8a4b13b3027": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 1
-    },
-    "0ed4c14ad98ec111": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "gt_srv": 1
-    },
     "3bbe0b0c3ca69afc": {
       "req": "",
       "block": false,
@@ -9380,7 +9319,7 @@
       "tv": 3,
       "td": "2027-01-20",
       "gt_srv": 1,
-      "gt": 1
+      "gt": 2
     },
     "161072225c91a01a": {
       "req": "",
@@ -9393,7 +9332,7 @@
       "tv": 3,
       "td": "2099-12-31",
       "gt_srv": 1,
-      "gt": 1
+      "gt": 2
     },
     "3429833de8245b35": {
       "req": "",
