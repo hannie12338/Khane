@@ -48,7 +48,14 @@ from src.classifier import (
 from src.config import job_matches_settings, load_secrets, load_settings
 from src.eligibility import apply_site_dates
 from src.notifier import TelegramNotifier
-from src.reminders import bookmarks_from_sync, extract_app_events, gist_sync_payload, reminder_key, remote_bookmark
+from src.reminders import (
+    bookmarks_from_sync,
+    collect_due_bookmark_reminders,
+    extract_app_events,
+    gist_sync_payload,
+    reminder_key,
+    remote_bookmark,
+)
 from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
 
 HOSPITALS_PATH = ROOT / "data" / "hospitals.json"
@@ -1995,25 +2002,18 @@ def _run_scan_locked(
                     print(f"[Telegram app event reminder error] {e}")
             ev_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
             state["reminded_app_events"] = {k: v for k, v in reminded_evs.items() if str(v)[:10] >= ev_cutoff}
-            if settings.get("alert_on_new_job", True) and (bookmarks or remote_keys or phone_bms) and (daily_summary or kst_hour >= 8):
-                due_reminders: List[Dict[str, Any]] = []
-                for j in open_jobs + clinic_open_jobs:
-                    bm = bookmarks.get(j["id"]) or phone_bms.get(j["id"]) or remote_bookmark(j["id"], remote_keys, token)
-                    if not isinstance(bm, dict):
-                        continue
-                    stage = bm.get("stage") or ""
-                    if not bm.get("starred") and stage not in ("관심", "지원예정"):
-                        continue
-                    if stage in ("지원완료", "서류합격", "면접", "불합격"):
-                        continue
-                    dl = j.get("deadline") or ""
-                    if not dl or dl >= "2090-01-01":
-                        continue
-                    lf = days_left(dl)
-                    mark = reminder_key(j["id"], "sent", token) if token else j["id"]
-                    rkey = f"{mark}:{today_iso}"
-                    if lf is not None and 0 <= lf <= 1 and rkey not in reminded_map:
-                        due_reminders.append({"job": j, "rkey": rkey, "days_left": lf, "stage": stage or "관심", "memo": bm.get("memo") or ""})
+            if settings.get("alert_on_new_job", True) and (bookmarks or remote_keys or phone_bms):
+                due_reminders = collect_due_bookmark_reminders(
+                    open_jobs + clinic_open_jobs,
+                    bookmarks,
+                    phone_bms,
+                    remote_keys,
+                    token,
+                    manual,
+                    reminded_map,
+                    now_kst,
+                    daily_summary=daily_summary,
+                )
                 if due_reminders:
                     try:
                         if notifier.notify_bookmark_reminders(due_reminders):

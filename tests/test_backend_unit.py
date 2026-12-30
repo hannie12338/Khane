@@ -188,6 +188,7 @@ def main():
         test_autostart_requires_collector_flag,
         test_p1_collection_reliability,
         test_site_dates_and_times,
+        test_closing_time_reminders,
     ):
         fn()
     print("ALL 12 BACKEND UNIT TESTS PASSED")
@@ -451,7 +452,74 @@ def test_site_dates_and_times() -> None:
     # 잡코리아 목록 카드가 태그 중간에서 잘려도 class="px-2.5" 를 2월 5일로 읽지 않는다
     card = 'data-sentry-component="CardJob" https://www.jobkorea.co.kr/Recruit/GI_Read/9 ' + "x" * 3900 + '<button class="h-[32px] px-2.5 rounded">'
     assert a._parse_mmdd_deadline(a._clean_text(re.sub(r"<[^<>]*$", "", card[:4000]))) is None
+
+    # 메디잡·인크루트·널스잡·고용24 상세 마감일·시각 대조
+    mj = "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=1"
+    r = e.site_dates('<div>접수기간/방법 남은시간 시작일 2026.12.01 (화) 마감일 2027.01.08 (금) 지원방법 메디잡 온라인 접수</div>calcRecDeadline("20270108000000")', mj, "2026-12-30")
+    assert r == {"sdl": "2027-01-08", "time": "23:59", "time_site": True}, r
+    r = e.site_dates('<div>접수기간/방법 남은시간 채용 시 마감 시작일 2026.12.01 마감일 채용 시 마감</div>', mj, "2026-12-30")
+    assert r == {"sdl": "2099-12-31"}, r
+
+    inc = "https://job.incruit.com/jobdb_info/jobpost.asp?job=1"
+    r = e.site_dates('<div>접수기간 및 방법 남은 기간 : 시작 2026.12.24 (목) 00:00 마감 2027.01.03 (일) 17:30</div>', inc, "2026-12-30")
+    assert r == {"sdl": "2027-01-03", "time": "17:30", "time_site": False}, r
+
+    nj = "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1"
+    r = e.site_dates('<div>접수기간/방법 구직자 현황</div><div>접수기간/방법 시작일 2026-12-20 마감일 2027-01-25</div>', nj, "2026-12-30")
+    assert r == {"sdl": "2027-01-25"}, r
+    r = e.site_dates('<div>접수기간/방법 이 채용공고는 인재 채용 시 마감되는 채용공고로서 별도의 마감일이 없습니다.</div>', nj, "2026-12-30")
+    assert r == {"sdl": "2099-12-31"}, r
+
+    w24 = "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180012612290018&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
+    r = e.site_dates('<div>접수 마감일 2027.01.05 (화) 24:00 접수 방법</div>', w24, "2026-12-30")
+    assert r == {"sdl": "2027-01-05", "time": "23:59", "time_site": True}, r
+    r = e.site_dates('<div>접수 기간 2026.12.29 (화) ~ 2027.01.26 (화) 마감일까지</div>', w24, "2026-12-30")
+    assert r == {"sdl": "2027-01-26"}, r
+    r = e.site_dates('<div>접수 마감일 채용시까지 (마감시간 : 24시)</div>', w24, "2026-12-30")
+    assert r == {"sdl": "2099-12-31"}, r
+    assert e.site_dates("<script>var msgStr = '구인정보를 확인할 수 없습니다.';</script>", w24, "2026-12-30") == {}
+    assert e._work24_fetch_url("https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K160012612170036&infoTypeCd=VALIDATION").endswith("infoTypeGroup=tb_workinfoworknet")
+    assert e._work24_fetch_url("https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=19395106&infoTypeCd=VALIDATION") == ""
     print("PASS test_site_dates_and_times")
+
+
+def test_closing_time_reminders() -> None:
+    import datetime as dt
+    from src.reminders import collect_due_bookmark_reminders, extract_closing_time, format_deadline_short_with_time
+    from src.notifier import TelegramNotifier
+
+    KST = dt.timezone(dt.timedelta(hours=9))
+    jobs = [
+        {"id": "donga", "org": "동아대학교병원", "field": "방사선사 채용", "deadline": "2027-01-08", "note": "", "url": "https://donga.example/1"},
+        {"id": "gachon", "org": "가천대 길병원", "field": "핵의학팀 채용", "deadline": "2027-01-08", "note": "17:00 마감", "url": "https://gil.example/1"},
+    ]
+    elig = {"donga": {"time": "08:00"}}
+    bms = {"donga": {"starred": True, "stage": "지원예정"}, "gachon": {"starred": True, "stage": "관심"}}
+
+    assert extract_closing_time(jobs[0], elig) == "08:00"
+    assert extract_closing_time(jobs[1], elig) == "17:00"
+    assert format_deadline_short_with_time("2027-01-08", "08:00") == "1/8 08:00"
+
+    # 1) D-1 저녁 18:00: 오전 조기마감(동아대 08:00)은 전날 저녁 조기마감 알림이 떠야 한다(이미 아침 알림을 받았어도)
+    reminded = {"donga:2027-01-07": "2027-01-07 08:00", "gachon:2027-01-07": "2027-01-07 08:00"}
+    eve = collect_due_bookmark_reminders(jobs, bms, {}, set(), "", elig, reminded, dt.datetime(2027, 1, 7, 18, 10, tzinfo=KST))
+    assert len(eve) == 1 and eve[0]["job"]["id"] == "donga" and eve[0]["kind"] == "early_eve" and eve[0]["close_time"] == "08:00", eve
+
+    # 2) D-0 06:30: 오전 조기마감(동아대 08:00)은 8시 전이라도 미리 알림, 오후 마감(가천 17:00)은 아직 대기
+    early_d0 = collect_due_bookmark_reminders(jobs, bms, {}, set(), "", elig, {}, dt.datetime(2027, 1, 8, 6, 30, tzinfo=KST))
+    assert len(early_d0) == 1 and early_d0[0]["job"]["id"] == "donga", early_d0
+
+    # 3) D-0 08:05: 동아대(08:00)는 이미 지나 알림 제외, 가천(17:00)만 알림
+    late_d0 = collect_due_bookmark_reminders(jobs, bms, {}, set(), "", elig, {}, dt.datetime(2027, 1, 8, 8, 5, tzinfo=KST))
+    assert len(late_d0) == 1 and late_d0[0]["job"]["id"] == "gachon" and late_d0[0]["close_time"] == "17:00", late_d0
+
+    # 4) 텔레그램 메시지에 "1/8 08:00" 시각 및 "내일 조기마감" 표기가 들어가는지 확인
+    sent_msgs = []
+    n = TelegramNotifier(token="t", chat_id="c")
+    n.send_message = lambda text, **kw: (sent_msgs.append(text), True)[1]
+    assert n.notify_bookmark_reminders(eve)
+    assert "내일 조기마감" in sent_msgs[0] and "1/8 08:00" in sent_msgs[0], sent_msgs[0]
+    print("PASS test_closing_time_reminders")
 
 
 if __name__ == "__main__":

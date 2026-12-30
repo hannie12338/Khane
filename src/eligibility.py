@@ -34,9 +34,10 @@ REQ_VER = 3  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음
 # 3: 여러 직종을 한 번에 뽑는 공고에서 다른 직종(간호사 등) 칸의 조건을 방사선사 것으로 읽지 않는다
 TIME_VER = 3  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 # 3: 병원 홈페이지·그림 공고·메디잡에서도 시각을 읽는다
-SITE_VER = 1  # 사람인·잡코리아 상세 페이지에서 마감일·시각을 확인하는 방식
-SITE_LIMIT = 25  # 한 번 실행에서 새로 확인하는 공고 수
-TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
+SITE_VER = 1  # 채용사이트 상세 페이지에서 마감일·시각을 확인하는 방식
+SITE_LIMIT = 40  # 한 번 실행에서 새로 확인하는 공고 수
+SITE_HOSTS = ("saramin", "jobkorea", "medijob", "incruit", "nursejob", "work24")
+TIME_SITES = ("saramin", "jobkorea", "medijob", "incruit", "nursejob")  # 의원 공고는 이 사이트만 시각을 확인
 GRAD_VER = 6  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강 및 본문 재시도 완화)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
@@ -296,9 +297,43 @@ def medijob_time(raw: str, deadline: str) -> str:
     return "23:59" if f'calcRecDeadline("{deadline.replace("-", "")}000000")' in raw else ""
 
 
+def _norm_site_hm(raw: str) -> str:
+    """'24:00'/'24시' -> '23:59', '9:00'/'9시' -> '09:00'."""
+    s = (raw or "").strip()
+    m = re.match(r"^(\d{1,2}):(\d{2})$", s)
+    if m:
+        hh, mm = int(m.group(1)), int(m.group(2))
+        if hh == 24 and mm == 0:
+            return "23:59"
+        return f"{hh:02d}:{mm:02d}" if 0 <= hh <= 23 and 0 <= mm <= 59 else ""
+    m2 = re.match(r"^(\d{1,2})시$", s)
+    if m2:
+        hh = int(m2.group(1))
+        if hh == 24:
+            return "23:59"
+        return f"{hh:02d}:00" if 0 <= hh <= 23 else ""
+    return ""
+
+
+def _work24_fetch_url(url: str) -> str:
+    """고용24 상세 URL에 infoTypeGroup 이 빠져 있으면 복원한다(알 수 없는 숫자 ID는 빈 문자열)."""
+    if "work24" not in url:
+        return url
+    if "infoTypeGroup=" in url:
+        return url
+    m = re.search(r"wantedAuthNo=([A-Z0-9]+)", url)
+    if not m:
+        return ""
+    auth = m.group(1)
+    if auth[:1].isalpha():
+        sep = "&" if "?" in url else "?"
+        return f"{url}{sep}infoTypeGroup=tb_workinfoworknet"
+    return ""
+
+
 def site_dates(page: str, url: str, today: str) -> Dict[str, Any]:
-    """사람인·잡코리아 상세 페이지가 말하는 마감일·시각·조기마감. 목록에서 읽은 날짜보다 우선한다.
-    페이지에 없는 값은 넣지 않는다(추측하지 않는다)."""
+    """채용사이트(사람인·잡코리아·메디잡·인크루트·널스잡·고용24) 상세 페이지의 마감일·시각·조기마감.
+    목록에서 읽은 날짜보다 우선한다. 페이지에 없는 값은 넣지 않는다(추측하지 않는다)."""
     host = urllib.parse.urlsplit(url).netloc
     day, hm, closed = "", "", False
     if "jobkorea" in host:
@@ -316,6 +351,56 @@ def site_dates(page: str, url: str, today: str) -> Dict[str, Any]:
         if "2000" < day < "2090":
             m = re.search(r"마감일\s*" + day.replace("-", r"\.") + r"\s*(\d\d:\d\d)", page_text(page))
             hm = m.group(1) if m else ""
+    elif "medijob" in host:
+        txt = page_text(page)
+        idx = txt.rfind("접수기간/방법")
+        sec = txt[idx:idx + 280] if idx >= 0 else txt
+        closed = bool(re.search(r"마감된\s*(?:채용)?공고|접수가?\s*마감되었|채용이?\s*마감되었", sec))
+        m = re.search(r"마감일\s*(20\d\d)[.\-/](\d\d)[.\-/](\d\d)(?:\s*\([월화수목금토일]\))?(?:\s*(\d{1,2}:\d{2}))?", sec)
+        if m:
+            day = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+            hm = _norm_site_hm(m.group(4) or "") or medijob_time(page, day)
+        elif re.search(r"마감일\s*(?:채용\s*시\s*마감|채용시까지|상시)|남은시간\s*채용\s*시\s*마감", sec):
+            day = "2099-12-31"
+    elif "incruit" in host:
+        txt = page_text(page)
+        idx = txt.rfind("접수기간 및 방법")
+        sec = txt[idx:idx + 280] if idx >= 0 else txt
+        closed = bool(re.search(r"마감된\s*(?:채용)?공고|접수가?\s*마감되었|채용이?\s*마감되었", sec))
+        m = re.search(r"마감(?:일)?\s*(20\d\d)[.\-/](\d\d)[.\-/](\d\d)(?:\s*\([월화수목금토일]\))?(?:\s*(\d{1,2}:\d{2}))?", sec)
+        if m:
+            day = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+            hm = _norm_site_hm(m.group(4) or "")
+        elif re.search(r"채용\s*시\s*마감|채용시까지|상시\s*채용", sec):
+            day = "2099-12-31"
+    elif "nursejob" in host:
+        txt = page_text(page)
+        idx = txt.rfind("접수기간/방법")
+        sec = txt[idx:idx + 280] if idx >= 0 else txt
+        closed = bool(re.search(r"마감된\s*(?:채용)?공고|접수가?\s*마감되었|채용이?\s*마감되었", sec))
+        m = re.search(r"마감일\s*(20\d\d)[.\-/](\d\d)[.\-/](\d\d)(?:\s*\([월화수목금토일]\))?(?:\s*(\d{1,2}:\d{2}))?", sec)
+        if m:
+            day = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+            hm = _norm_site_hm(m.group(4) or "")
+        elif re.search(r"채용\s*시\s*마감|별도의\s*마감일이\s*없|채용시까지|상시", sec):
+            day = "2099-12-31"
+    elif "work24" in host:
+        if "구인정보를 확인할 수 없습니다" in page or (len(page) < 5000 and '<form id="frm"' in page):
+            return {}
+        txt = page_text(page)
+        closed = bool(re.search(r"접수\s*마감일이\s*지난|마감된\s*채용공고입니다|공고가\s*마감되었", txt))
+        m = re.search(
+            r"접수\s*마감일\s*(20\d\d)[.\-/](\d\d)[.\-/](\d\d)(?:\s*\([월화수목금토일]\))?(?:\s*(\d{1,2}:\d{2}|\d{1,2}시))?",
+            txt,
+        ) or re.search(
+            r"접수\s*기간\s*20\d\d[.\-/]\d\d[.\-/]\d\d(?:\s*\([월화수목금토일]\))?\s*~\s*(20\d\d)[.\-/](\d\d)[.\-/](\d\d)(?:\s*\([월화수목금토일]\))?(?:\s*(\d{1,2}:\d{2}|\d{1,2}시))?",
+            txt,
+        )
+        if m:
+            day = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+            hm = _norm_site_hm(m.group(4) or "")
+        elif re.search(r"접수\s*(?:마감일|기간)\s*(?:20\d\d[.\-/]\d\d[.\-/]\d\d(?:\s*\([월화수목금토일]\))?\s*~?\s*)?(?:채용\s*시\s*까지|채용\s*시\s*마감|상시)", txt):
+            day = "2099-12-31"
     else:
         return {}
     if day and day < "2090":
@@ -544,6 +629,13 @@ def _get_page(url: str) -> str:
         from src.adapters.platforms import recruiter_page
 
         return recruiter_page(url, timeout=8)
+    if "work24.go.kr" in url:
+        return fetch(
+            url,
+            headers={"Referer": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do"},
+            timeout=12,
+            retries=0,
+        ).text
     return fetch(url, timeout=8, retries=0).text
 
 
@@ -585,7 +677,7 @@ def update_eligibility(
     work24: Optional[Dict[str, str]] = None
     fails: Dict[str, int] = {}  # 접속이 막힌 사이트는 이번 실행에서 건너뛴다
     started = time.monotonic()
-    # 사람인·잡코리아 공고는 상세 페이지의 마감일·시각을 기준으로 삼는다
+    # 채용사이트(사람인·잡코리아·메디잡·인크루트·널스잡·고용24) 공고는 상세 페이지의 마감일·시각을 기준으로 삼는다
     day_now = today or dt.date.today().isoformat()
     checked_sites = 0
     for j in sorted(jobs, key=lambda x: (x.get("tier") not in TIERS, x.get("deadline") or "9999")):
@@ -593,19 +685,24 @@ def update_eligibility(
             break
         url, jid = j.get("url") or "", j.get("id")
         host = urllib.parse.urlsplit(url).netloc
-        if j.get("closed") or not ("saramin" in host or "jobkorea" in host) or fails.get(host, 0) >= 2:
+        if j.get("closed") or not any(k in host for k in SITE_HOSTS) or fails.get(host, 0) >= 2:
             continue
         old = entries.get(jid) or {}
         if old.get("su") == url and old.get("sver", 0) >= SITE_VER and (j.get("deadline") or "") in (old.get("sd_for"), old.get("sdl")):
             continue
-        m = re.search(r"rec_idx=(\d+)", url)
+        fetch_url = _work24_fetch_url(url) if "work24" in host else url
+        if not fetch_url:
+            continue
+        m = re.search(r"rec_idx=(\d+)", fetch_url)
         try:
-            page = getter(f"https://www.saramin.co.kr/zf_user/jobs/view?rec_idx={m.group(1)}" if m else url)
+            page = getter(f"https://www.saramin.co.kr/zf_user/jobs/view?rec_idx={m.group(1)}" if m else fetch_url)
         except Exception as e:
             print(f"[eligibility 원문] {j.get('org')}: {e}")
             fails[host] = fails.get(host, 0) + 1
             continue
-        info = site_dates(page, url, day_now)
+        info = site_dates(page, fetch_url, day_now)
+        if not info and "work24" in host:
+            continue  # 빈 화면·오류 페이지는 원문 확인 완료로 기록하지 않는다
         base = {k: v for k, v in old.items() if k not in ("sdl", "site_closed")} or {"req": "", "block": False, "auto": True}
         entry = {**base, **info, "su": url, "sver": SITE_VER, "sd_for": j.get("deadline") or ""}
         if info.get("sdl"):

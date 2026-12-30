@@ -99,6 +99,141 @@ def gist_bookmarks(sync_code: str) -> Dict[str, Any]:
     return bookmarks_from_sync(data)
 
 
+EARLY_CLOSE_HM = "11:00"  # 이 시각 이하 마감은 전날 저녁 조기마감 알림 + 당일 06시부터 알림
+
+
+def extract_closing_time(job: Dict[str, Any], elig_map: Dict[str, Any] = None) -> str:
+    """공고의 마감 시각(HH:MM)을 note 또는 eligibility.json 에서 뽑는다."""
+    note = str(job.get("note") or "")
+    m = re.search(r"(\d{1,2}):(\d{2})\s*마감", note)
+    raw = f"{m.group(1)}:{m.group(2)}" if m else ""
+    if not raw and isinstance(elig_map, dict):
+        el = elig_map.get(job.get("id") or "")
+        if isinstance(el, dict) and el.get("time"):
+            raw = str(el.get("time") or "").strip()
+    m2 = re.match(r"^(\d{1,2}):(\d{2})$", raw)
+    if not m2:
+        return ""
+    hh, mm = int(m2.group(1)), int(m2.group(2))
+    if hh == 24 and mm == 0:
+        return "23:59"
+    if 0 <= hh <= 23 and 0 <= mm <= 59:
+        return f"{hh:02d}:{mm:02d}"
+    return ""
+
+
+def format_deadline_short_with_time(deadline: str, close_time: str = "") -> str:
+    """'2027-01-08', '08:00' -> '1/8 08:00' (시각이 없으면 '1/8')."""
+    d_str = str(deadline or "")[:10]
+    try:
+        d = dt.date.fromisoformat(d_str)
+        base = f"{d.month}/{d.day}"
+    except ValueError:
+        base = d_str
+    return f"{base} {close_time}".strip() if close_time else base
+
+
+def collect_due_bookmark_reminders(
+    jobs: List[Dict[str, Any]],
+    bookmarks: Dict[str, Any],
+    phone_bms: Dict[str, Any],
+    remote_keys: set,
+    token: str,
+    elig_map: Dict[str, Any],
+    reminded_map: Dict[str, str],
+    now_kst: dt.datetime,
+    daily_summary: bool = False,
+) -> List[Dict[str, Any]]:
+    """관심·지원예정 공고의 마감 리마인드 대상을 시각까지 고려해 추린다.
+
+    - 오전 조기 마감(<=11:00): 전날 17시+ 조기마감 저녁 알림(:eve) 추가, 당일은 06시부터 발송.
+    - 당일 마감 시각이 이미 지났으면(hm <= now_hm) 늦은 알림을 보내지 않는다.
+    - 일반 마감(>11:00 또는 시각 미기재): 전날·당일 08시+ 발송(또는 daily_summary).
+    """
+    today = now_kst.date()
+    today_iso = today.isoformat()
+    kst_hour = now_kst.hour
+    now_hm = now_kst.strftime("%H:%M")
+    due: List[Dict[str, Any]] = []
+
+    for j in jobs:
+        jid = j.get("id") or ""
+        bm = (bookmarks or {}).get(jid) or (phone_bms or {}).get(jid) or remote_bookmark(jid, remote_keys, token)
+        if not isinstance(bm, dict):
+            continue
+        stage = bm.get("stage") or ""
+        if not bm.get("starred") and stage not in STAGES:
+            continue
+        if stage in DONE_STAGES:
+            continue
+        dl = str(j.get("deadline") or "")[:10]
+        if not dl or dl >= "2090-01-01":
+            continue
+        try:
+            dl_date = dt.date.fromisoformat(dl)
+        except ValueError:
+            continue
+        lf = (dl_date - today).days
+        if lf not in (0, 1):
+            continue
+
+        hm = extract_closing_time(j, elig_map)
+        early = bool(hm and hm <= EARLY_CLOSE_HM)
+        mark = reminder_key(jid, "sent", token) if token else jid
+
+        if lf == 0:
+            if hm and hm <= now_hm:
+                continue  # 이미 마감 시각이 지남
+            if not (daily_summary or kst_hour >= 8 or (early and kst_hour >= 6)):
+                continue
+            rkey = f"{mark}:{today_iso}"
+            if rkey in reminded_map:
+                continue
+            due.append({
+                "job": j,
+                "rkey": rkey,
+                "days_left": 0,
+                "deadline": dl,
+                "close_time": hm,
+                "kind": "today",
+                "stage": stage or "관심",
+                "memo": bm.get("memo") or "",
+            })
+        else:  # lf == 1 (전날)
+            if early and kst_hour >= 17:
+                rkey_eve = f"{mark}:{today_iso}:eve"
+                if rkey_eve not in reminded_map:
+                    due.append({
+                        "job": j,
+                        "rkey": rkey_eve,
+                        "days_left": 1,
+                        "deadline": dl,
+                        "close_time": hm,
+                        "kind": "early_eve",
+                        "stage": stage or "관심",
+                        "memo": bm.get("memo") or "",
+                    })
+                continue
+            if not (daily_summary or kst_hour >= 8):
+                continue
+            rkey = f"{mark}:{today_iso}"
+            if rkey in reminded_map:
+                continue
+            due.append({
+                "job": j,
+                "rkey": rkey,
+                "days_left": 1,
+                "deadline": dl,
+                "close_time": hm,
+                "kind": "d1",
+                "stage": stage or "관심",
+                "memo": bm.get("memo") or "",
+            })
+
+    due.sort(key=lambda r: (r["days_left"], r["close_time"] or "99:99", str(r["job"].get("org") or "")))
+    return due
+
+
 def extract_app_events(apps: Dict[str, Any], now_kst: dt.datetime) -> List[Dict[str, Any]]:
     """지원 기록의 events[](및 구 next/nextWhat)에서 전날 저녁(D-1, 17시+)·당일 아침(D-0, 7~11시) 알림 대상을 뽑는다."""
     today = now_kst.date()

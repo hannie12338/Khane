@@ -228,6 +228,16 @@ function cleanDocTitles(){
     }));
 }
 function sourceRank(j){ const n = j.note || ""; return ["잡코리아 수집","인크루트 수집","사람인 수집","메디잡 수집","고용24 수집","널스잡 수집"].some(k => n.includes(k)) ? 1 : 0; }
+function dateSourceMeta(j){
+  if (sourceRank(j) === 0){
+    return { label: "병원 공식", cls: "official", tip: "병원 공식 채용 페이지에서 직접 수집한 날짜예요" };
+  }
+  const el = ELIG[j.id];
+  if (el && ((el.su === j.url && el.sdl) || (el.auto === false && el.deadline))){
+    return { label: "원문 확인", cls: "verified", tip: "채용사이트 상세 원문 페이지에서 마감일을 대조·확인했어요" };
+  }
+  return { label: "목록 날짜(미확인)", cls: "unverified", tip: "채용사이트 목록에서 읽은 날짜이며 원문 대조 전이에요. 공고를 직접 열어 확인하세요" };
+}
 // 고용형태 필터용 묶음. 형태를 모르는 공고(병원 공고의 2/3)는 '미확인'으로 따로 둔다 (계약직으로 몰면 대형병원 공채가 사라진다)
 function typeGroup(j){
   const k = (empKind(j) || [])[0] || "";
@@ -1090,6 +1100,7 @@ function renderJobs(){
       const dlTime = timeMatch ? timeMatch[0]
         : el?.time ? `${el.time} 마감${el.time_site ? " (사이트 기준)" : ""}`
         : el?.tv && /^20[0-8]\d-/.test(j.deadline || "") ? "시각 미기재" : "";
+      const dlSrc = j.left !== 999 ? dateSourceMeta(j) : null;
       // 수집 출처·'채용시 마감'(마감일 칸에 이미 표시)은 숨기고 나머지 메모만 보여준다
       const noteText = String(j.note || "").split("·").map(x => x.trim())
         .filter(x => x && !/수집$/.test(x) && x !== "채용시 마감" && !/^(?:계약직|정규직|비정규직|기간제)$/.test(x) && !/^\d{1,2}:\d{2} 마감$/.test(x)).join(" · ");
@@ -1115,6 +1126,7 @@ function renderJobs(){
         <td class="col-dl">
           <div class="dl-main"><span>${fmtDate(j)}</span>${badge}</div>
           ${dlTime ? `<div class="dl-time">${esc(dlTime)}</div>` : ""}
+          ${dlSrc ? `<div class="dl-src ${dlSrc.cls}" title="${esc(dlSrc.tip)}">${esc(dlSrc.label)}</div>` : ""}
         </td>
         <td class="links col-links">
           <div class="link-stack">

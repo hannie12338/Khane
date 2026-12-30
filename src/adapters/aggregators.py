@@ -1089,7 +1089,14 @@ def scrape_work24(portal: Dict[str, Any]) -> List[RawJob]:
                 continue
             seen_ids.add(m_auth.group(1))
             auth_no = m_auth.group(1)
-            job_url = f"https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo={auth_no}&infoTypeCd=VALIDATION"
+            m_href = re.search(r'href="([^"]*empDetailAuthView\.do[^"]*)"', tr)
+            if m_href:
+                rel = m_href.group(1).replace("&amp;", "&").strip()
+                job_url = rel if rel.startswith("http") else f"https://www.work24.go.kr{rel}"
+            else:
+                icd = "VALIDATION" if auth_no[:1].isalpha() else "CSI"
+                grp = "tb_workinfoworknet" if auth_no[:1].isalpha() else "tb_workinfogubun"
+                job_url = f"https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo={auth_no}&infoTypeCd={icd}&infoTypeGroup={grp}"
 
             m_org = re.search(r'class="cp_name[^"]*"[^>]*>(.*?)</a>', tr, re.S)
             m_tit = re.search(r'data-emp-detail[^>]*>(.*?)</a>', tr, re.S)

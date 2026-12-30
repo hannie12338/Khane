@@ -325,14 +325,24 @@ class TelegramNotifier:
         return self.send_message("\n".join(lines), silent=False)
 
     def notify_bookmark_reminders(self, reminders: List[Dict[str, Any]]) -> bool:
-        """Morning D-1 / D-0 reminder for user-starred or planned-application jobs."""
+        """D-1 / D-0 / early-closing evening reminder for user-starred or planned-application jobs."""
         if not reminders:
             return False
+        from src.reminders import format_deadline_short_with_time
+
         lines = [f"<b>[관심 공고 마감 리마인드] {len(reminders)}건</b>", ""]
         for r in reminders[:10]:
             j = r["job"]
             left = r["days_left"]
-            badge = "오늘 마감" if left == 0 else f"D-{left}"
+            dl = r.get("deadline") or j.get("deadline") or ""
+            hm = r.get("close_time") or ""
+            dt_str = format_deadline_short_with_time(dl, hm)
+            if r.get("kind") == "early_eve":
+                badge = f"내일 조기마감 · {dt_str}" if dt_str else "내일 조기마감"
+            elif left == 0:
+                badge = f"오늘 마감 · {dt_str}" if dt_str else "오늘 마감"
+            else:
+                badge = f"D-{left} · {dt_str}" if dt_str else f"D-{left}"
             org = html.escape(j["org"])
             fld = html.escape(j["field"][:42])
             stage = html.escape(r.get("stage") or "관심")
@@ -340,7 +350,7 @@ class TelegramNotifier:
             url = j.get("url") or j.get("site") or ""
             link = f'<a href="{html.escape(url, quote=True)}"><b>{org}</b> — {fld}</a>' if url else f"<b>{org}</b> — {fld}"
             sub = f"  <code>{stage}</code>" + (f" · {memo}" if memo else "")
-            lines.append(f"• <b>[{badge}]</b> {link}\n{sub}")
+            lines.append(f"• <b>[{html.escape(badge)}]</b> {link}\n{sub}")
         return self.send_message("\n".join(lines), silent=False)
 
     def notify_app_events(self, events: List[Dict[str, Any]]) -> bool:

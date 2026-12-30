@@ -87,19 +87,26 @@ def get_autostart_status() -> Dict[str, Any]:
             loaded = r.returncode == 0
         except Exception:
             loaded = False
+    mode = (
+        "primary" if (ROOT / "data" / "collector.flag").exists()
+        else "backup" if (ROOT / "data" / "collector_backup.flag").exists()
+        else "none"
+    )
     return {
         "enabled": installed and loaded,
         "installed": installed,
         "interval_minutes": interval,
         "plist_path": str(PLIST_PATH),
+        "mode": mode,
     }
 
 
 def set_autostart(enabled: bool, interval_minutes: int) -> Dict[str, Any]:
     interval_sec = max(1, min(1440, int(interval_minutes))) * 60
-    if enabled and not (ROOT / "data" / "collector.flag").exists():
+    has_flag = (ROOT / "data" / "collector.flag").exists() or (ROOT / "data" / "collector_backup.flag").exists()
+    if enabled and not has_flag:
         st = get_autostart_status()
-        st["error"] = "수집 전용 맥(data/collector.flag)에서만 자동 수집을 켤 수 있습니다."
+        st["error"] = "수집 맥(data/collector.flag 또는 data/collector_backup.flag)에서만 자동 수집을 켤 수 있습니다."
         return st
     PLIST_PATH.parent.mkdir(parents=True, exist_ok=True)
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
