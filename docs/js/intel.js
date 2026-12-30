@@ -141,8 +141,8 @@ function historyPeakLine(hist){
     (hist.recent || []).forEach(r => { const mm = Number(String(r.month || "").slice(5, 7)); if (mm) counts[mm] = (counts[mm] || 0) + 1; });
   }
   const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([m]) => Number(m)).sort((a, b) => a - b);
-  if (top.length) return `보통 ${top.join("·")}월 채용 (누적 ${hist.total}건${hist.regular ? ` · 정규 ${hist.regular}` : ""})`;
-  return hist.last_month ? `최근 ${hist.last_month} 채용 (누적 ${hist.total}건)` : `누적 ${hist.total}건`;
+  if (top.length) return `${top.join("·")}월에 많았음 (최근 1년 ${hist.total}건${hist.regular ? ` · 정규 ${hist.regular}` : ""})`;
+  return hist.last_month ? `최근 ${hist.last_month} 채용 (최근 1년 ${hist.total}건)` : `최근 1년 ${hist.total}건`;
 }
 function renderHistorySection(hist){
   if (!hist || !hist.total) return "";
@@ -165,15 +165,15 @@ function renderHistorySection(hist){
     const othPx = tot ? Math.max(0, hPx - regPx) : 0;
     return `<div class="hist-col" title="${m}월: 정규 ${reg}건 · 계약/기타 ${oth}건"><div class="hist-stk" style="height:${hPx}px">${regPx ? `<div class="hist-reg" style="height:${regPx}px"></div>` : ""}${othPx ? `<div class="hist-oth" style="height:${othPx}px"></div>` : ""}</div><span class="hist-m">${m}</span></div>`;
   }).join("");
-  const rec = (hist.recent || []).slice(0, 5);
-  return `<div class="sheet-sec"><h3 class="sheet-sec-title">채용 이력 <span style="color:var(--faint);font-weight:500">(누적 ${hist.total}건 · 정규 ${hist.regular || 0}건)</span></h3>
+  const rec = hist.recent || [];
+  return `<div class="sheet-sec"><h3 class="sheet-sec-title">채용 이력 <span style="color:var(--faint);font-weight:500">(최근 1년 ${hist.total}건 · 정규 ${hist.regular || 0}건)</span></h3>
     <div class="exam-box">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--faint);margin-bottom:4px">
         <span>${esc(historyPeakLine(hist))}</span>
         <span><span style="color:var(--accent)">■</span> 정규 · <span style="color:var(--amber)">■</span> 계약/기타</span>
       </div>
       <div class="hist-bars">${bars}</div>
-      ${rec.length ? `<ul class="hist-rec">${rec.map(r => `<li><b>${esc(r.month || "-")}</b> ${r.type ? `[${esc(r.type)}] ` : ""}${esc(r.field || "")}</li>`).join("")}</ul>` : ""}
+      ${rec.length ? `<ul class="hist-rec">${rec.map(r => `<li><b>${esc(r.month || "-")}</b> ${r.type ? `[${esc(r.type)}] ` : ""}${esc(r.field || "")}${r.src ? ` <a href="${esc(safeUrl(r.src))}" target="_blank" rel="noopener">출처</a>` : ""}</li>`).join("")}</ul>` : ""}
     </div></div>`;
 }
 
@@ -369,39 +369,36 @@ function formatInterviewDateBadge(d){
   if (!s) return "시기 미상";
   if (/^20\d{2}-\d{2}-\d{2}$/.test(s)) return s.replace(/-/g, ".");
   if (/^20\d{2}-\d{2}$/.test(s)) return s.replace(/-/g, ".");
-  if (s === "엑셀 정리본" || s === "면접모음") return "엑셀 모음";
-  return s;
+  if (s === "면접모음") return "시기 미상";
+  return s.replace(/\s*[·/]?\s*\(?엑셀[^)·]*\)?/g, "").trim() || "시기 미상";
 }
-function renderFormattedInterviewItem(it, metaRight){
-  const { ctx, qBlocks, notes, qCount } = parseInterviewStructure(it.text);
-  const firstQ = qBlocks.find(x => x.type === "q")?.text || "";
-  const titleSrc = ctx[0] || firstQ || String(it.text || "").split("\n")[0] || "면접 후기";
-  const summaryTitle = titleSrc.length > 62 ? titleSrc.slice(0, 62) + "…" : titleSrc;
-  const shortDate = formatInterviewDateBadge(it.date);
-
-  const ctxHtml = ctx.length
-    ? `<ul class="iv-ctx-list">${ctx.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
-  const qHtml = qBlocks.length
-    ? `<ol class="iv-q-list">${qBlocks.map(b => b.type === "sub"
-        ? `<li class="iv-q-sub">${esc(b.text)}</li>`
-        : `<li class="iv-q-row"><span class="iv-q-num">Q${b.num}</span><span>${esc(b.text)}</span></li>`
-      ).join("")}</ol>` : "";
-  const noteHtml = notes.length
-    ? `<div class="iv-note-box"><div class="iv-note-lbl">진행 · 분위기 메모</div>${notes.map(n => `<div>${esc(n)}</div>`).join("")}</div>` : "";
-  const fallbackHtml = (!ctxHtml && !qHtml && !noteHtml)
-    ? `<div class="iv-text">${esc(it.text || "")}</div>` : "";
-
+// 칸에는 출처 대신 부서를 보여준다
+function interviewDept(it){
+  const tag = String(it.tag || "");
+  if (tag && !/채팅방|기출|AI면접|준비 질문|면접모음|면접질문/.test(tag)) return tag;
+  const t = String(it.text || "");
+  const rules = [["방종", /방종|방사선종양|종양학|치료팀|선형가속|LINAC/i], ["핵의학", /핵의학|PET|SPECT|감마카메라|동위원소/i],
+    ["심혈관", /심혈관|혈관조영|angio|부정맥|심도자/i], ["초음파", /초음파|산부인과/], ["건진", /검진|건진|건강증진/],
+    ["영상의학", /영상의학|일반촬영|CT|MRI|X-?ray|촬영/i]];
+  const hit = rules.find(([, rx]) => rx.test(t));
+  return hit ? hit[0] : "부서 미상";
+}
+function renderFormattedInterviewItem(it){
+  const { ctx, qBlocks, notes } = parseInterviewStructure(it.text);
+  // 인사말·후기는 빼고 질문만. 번호 질문이 없으면 질문처럼 보이는 줄만 남긴다
+  const isAsk = l => /[?？]|자기\s*소개|지원\s*동기|이유|포부|장단점|경험|말해|설명|목표|갈등/.test(l) && !/^(안녕|감사|다들|혹시|저는|오늘|금일|이번|조금)|면접.*(공유|정리|질문입니다|드립니다)/.test(l);
+  let qs = qBlocks.filter(b => b.type === "q").map(b => b.text).filter(q => !/^(안녕|감사합니다)/.test(q));
+  if (!qs.length) qs = [...ctx, ...notes].filter(isAsk);
+  if (!qs.length) return "";
+  const title = qs[0].length > 48 ? qs[0].slice(0, 48) + "…" : qs[0];
   return `<details class="sheet-item iv-item">
     <summary>
-      ${it.tag ? `<span class="sheet-tag">${esc(it.tag)}</span>` : ""}
-      <span class="iv-sum-txt">${esc(summaryTitle)}</span>
-      ${qCount ? `<span class="iv-sum-cnt">질문 ${qCount}</span>` : ""}
-      ${shortDate ? `<span class="iv-sum-date">${esc(shortDate)}</span>` : ""}
+      <span class="sheet-tag">${esc(interviewDept(it))}</span>
+      <span class="iv-sum-txt">${esc(title)}</span>
+      <span class="iv-sum-cnt">질문 ${qs.length}</span>
+      <span class="iv-sum-date">${esc(formatInterviewDateBadge(it.date))}</span>
     </summary>
-    <div class="iv-body">
-      ${ctxHtml}${qHtml}${noteHtml}${fallbackHtml}
-      <div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag || "면접질문")}</span><span>${esc(metaRight)}</span></div>
-    </div>
+    <div class="iv-body"><ol class="iv-q-list">${qs.map((q, n) => `<li class="iv-q-row"><span class="iv-q-num">Q${n + 1}</span><span>${esc(q)}</span></li>`).join("")}</ol></div>
   </details>`;
 }
 
@@ -516,18 +513,13 @@ function renderIntelSheet(){
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${label} <span style="color:var(--faint);font-weight:500">(${items.length})</span></h3>`;
     if (k === "interview"){
       const im = APP.intel?.interview_meta;
-      const srcLine = im ? `출처: ${im.source} · 수집 기간 ${im.period} · 최신순 정렬` : "출처: 비공개 면접 기출 모음 · 최신순 정렬";
-      html += `<div class="iv-src-note">${esc(srcLine)}</div>`;
+      html += `<div class="iv-src-note">${esc(im?.period ? `${im.period} · 최신순` : "최신순")}</div>`;
     }
     items.forEach(it => {
       const txt = String(it.text || "");
       const dateLbl = formatInterviewDateBadge(it.date);
-      const metaRight = [dateLbl, it.src && !String(it.date || "").includes("엑셀") ? (it.src.includes("엑셀") ? "채팅방 엑셀" : "채팅방") : ""].filter(Boolean).join(" · ");
-      if (k === "interview" && (txt.includes("\n") || it.src || it.date === "엑셀 정리본" || it.date === "면접모음")){
-        html += renderFormattedInterviewItem(it, metaRight);
-      } else {
-        html += `<div class="sheet-item">${esc(txt)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(metaRight)}</span></div></div>`;
-      }
+      if (k === "interview") html += renderFormattedInterviewItem(it);
+      else html += `<div class="sheet-item">${esc(txt)}<div class="sheet-item-meta"><span class="sheet-tag">${esc(it.tag||"참고")}</span><span>${esc(dateLbl)}</span></div></div>`;
     });
     html += `</div>`;
   });

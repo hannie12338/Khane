@@ -2987,7 +2987,7 @@
         <div class="guide-head"><span class="step-num">3</span><h3>전국 <span id="guideHospCnt">106</span>개 공고 수집 대상 · <span id="guideIntelCnt">109</span>개 병원 정보</h3></div>
         <ul>
           <li>전국 <strong>제6기(2027~2029) 상급종합병원 47개소 전체</strong>와 주요 2차 대학병원, 공공의료원, 일반 종합병원까지 <strong>공고 수집 대상</strong>을 실시간 감시하고, 검진기관 등을 포함한 <strong>병원 인텔 DB</strong>를 통합 제공합니다.</li>
-          <li><strong>공고 수집 병원</strong> 탭의 각 병원 카드에서 최근 누적 채용 이력(정규직/계약직 패턴)을 펼쳐볼 수 있습니다.</li>
+          <li><strong>공고 수집 병원</strong> 탭의 각 병원 카드에서 최근 1년 채용 이력(정규직/계약직 패턴)을 펼쳐볼 수 있습니다.</li>
         </ul>
       </div>
 
@@ -3333,7 +3333,7 @@ function renderHospitals(){
 
     const hist = h.history || {};
     const histHtml = hist.total > 0
-      ? `<details class="hcard-hist"><summary>채용 이력 ${hist.total}건${hist.regular ? ` (정규직 ${hist.regular})` : ""} · 최근 ${esc(hist.last_month)}</summary><ul>${(hist.recent||[]).map(r => `<li><b>${esc(r.month)}</b> · ${esc(r.type)} · ${esc(r.field)}</li>`).join("")}</ul></details>`
+      ? `<details class="hcard-hist"><summary>최근 1년 채용 ${hist.total}건${hist.regular ? ` (정규직 ${hist.regular})` : ""} · 최근 ${esc(hist.last_month)}</summary><ul>${(hist.recent||[]).map(r => `<li><b>${esc(r.month)}</b> · ${esc(r.type)} · ${esc(r.field)}</li>`).join("")}</ul></details>`
       : "";
 
     const toggleBtn = LOCAL_MODE

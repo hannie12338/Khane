@@ -71,6 +71,34 @@ SLOW_TIERS = {"일반종합", "동물병원", "의원·로컬"}
 SLOW_EVERY_HOURS = 11.5
 
 
+def summarize_history(entries: List[Dict[str, Any]], today: Optional[dt.date] = None) -> Dict[str, Any]:
+    """최근 12개월 채용 이력 요약 (최신순)."""
+    today = today or dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
+    lo, hi = f"{today.year - 1}-{today.month:02d}", f"{today.year}-{today.month:02d}"
+    entries = sorted(
+        (e for e in entries if lo <= str(e.get("month") or "")[:7] <= hi),
+        key=lambda e: str(e.get("month") or ""), reverse=True,
+    )
+    if not entries:
+        return {"total": 0, "regular": 0, "last_month": "", "by_month": {}, "recent": []}
+    by_month: Dict[str, Dict[str, int]] = {}
+    for e in entries:
+        mm = str(e.get("month") or "")[5:7]
+        if mm.isdigit():
+            slot = by_month.setdefault(mm, {"reg": 0, "other": 0})
+            slot["reg" if e.get("type") == "정규직" else "other"] += 1
+    return {
+        "total": len(entries),
+        "regular": sum(1 for e in entries if e.get("type") == "정규직"),
+        "last_month": str(entries[0].get("month") or ""),
+        "by_month": by_month,
+        "recent": [
+            {"month": e.get("month", ""), "field": str(e.get("field", ""))[:46], "type": e.get("type", ""), "dept": e.get("dept", ""), "src": e.get("src", "")}
+            for e in entries[:20]
+        ],
+    }
+
+
 def _checked_recently(health: Dict[str, Any], now_str: str) -> bool:
     # 해외 IP 차단(kr_only) 병원은 서버가 매번 '확인 시각'만 갱신하고 실제로는 못 들어간다.
     # 그 시각을 믿으면 맥도 건너뛰어 아무도 안 긁게 되므로, 실제로 성공한 시각(last_ok)으로 판단한다
@@ -1503,7 +1531,7 @@ def _run_scan_locked(
                 },
             )
             if len(h_list) > 40:
-                history[h_org] = h_list[:40]
+                history[h_org] = sorted(h_list, key=lambda e: str(e.get("month") or ""), reverse=True)[:40]
 
         fp_all = make_job_fingerprint(clean_job["org"], clean_job["field"])
         seen_fps[fp_all] = now_str
@@ -1617,31 +1645,7 @@ def _run_scan_locked(
             all_rad_jobs.append(clean_dh)
 
     def _history_summary(h_name: str) -> Dict[str, Any]:
-        entries = history.get(h_name) or []
-        if not entries:
-            return {"total": 0, "regular": 0, "last_month": "", "by_month": {}, "recent": []}
-        reg_cnt = sum(1 for e in entries if e.get("type") == "정규직")
-        months = sorted({str(e.get("month") or "") for e in entries if e.get("month")}, reverse=True)
-        by_month: Dict[str, Dict[str, int]] = {}
-        for e in entries:
-            m = str(e.get("month") or "")
-            mm = m[5:7] if len(m) >= 7 else ""
-            if mm.isdigit():
-                slot = by_month.setdefault(mm, {"reg": 0, "other": 0})
-                if e.get("type") == "정규직":
-                    slot["reg"] += 1
-                else:
-                    slot["other"] += 1
-        return {
-            "total": len(entries),
-            "regular": reg_cnt,
-            "last_month": months[0] if months else "",
-            "by_month": by_month,
-            "recent": [
-                {"month": e.get("month", ""), "field": str(e.get("field", ""))[:46], "type": e.get("type", ""), "dept": e.get("dept", "")}
-                for e in entries[:5]
-            ],
-        }
+        return summarize_history(history.get(h_name) or [])
 
     # Build per-hospital status list in original hospitals.json order
     hospital_statuses: List[Dict[str, Any]] = []
