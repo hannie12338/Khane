@@ -2657,8 +2657,8 @@
     {
       "id": "hanseohospital",
       "adapter": "generic_html",
-      "list_url": "http://www.hanseohospital.or.kr/board/boardList.asp?Gubun=4&Key=&KeyWord=&page=1&pagesize=10",
-      "site_url": "http://www.hanseohospital.or.kr/board/boardList.asp?Gubun=4&Key=&KeyWord=&page=1&pagesize=10",
+      "list_url": "https://www.hanseohospital.or.kr/sub/board/recruit.asp",
+      "site_url": "https://www.hanseohospital.or.kr/sub/board/recruit.asp",
       "strict": true,
       "max_age_days": 90,
       "geo_restricted_kr": true,
