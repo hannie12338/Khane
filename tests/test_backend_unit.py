@@ -187,9 +187,10 @@ def main():
         test_review_fixes_1228,
         test_autostart_requires_collector_flag,
         test_p1_collection_reliability,
+        test_site_dates_and_times,
     ):
         fn()
-    print("ALL 11 BACKEND UNIT TESTS PASSED")
+    print("ALL 12 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -424,6 +425,33 @@ def test_p1_collection_reliability() -> None:
         assert isinstance((tr.get("pros_cons") or {}).get("pros"), list), f"pros_cons.pros must be list in {tr.get('id')}"
         assert isinstance(tr.get("official_urls"), list), f"official_urls must be list in {tr.get('id')}"
     print("PASS test_p1_collection_reliability")
+
+
+def test_site_dates_and_times() -> None:
+    from src import eligibility as e
+    import re
+    from src.adapters import aggregators as a
+    # 사람인 상세: 실제 시각
+    p='<meta name="description" content="x, 마감일:2026-12-31, y"><div>마감일 2026.12.31 14:00</div>'
+    r=e.site_dates(p,"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=1","2026-12-30"); assert r=={"sdl":"2026-12-31","time":"14:00","time_site":False},r
+    r=e.site_dates('<meta name="description" content="마감일:채용시">',"https://www.saramin.co.kr/x?rec_idx=1","2026-12-30"); assert r=={"sdl":"2099-12-31"},r
+    jk="https://www.jobkorea.co.kr/Recruit/GI_Read/1"
+    r=e.site_dates('"validThrough": "2027-01-15T23:59" <p>접수기간 · 방법 마감되었습니다.</p>',jk,"2026-12-30"); assert r["sdl"]=="2027-01-15" and r["site_closed"] and r["time_site"],r
+    assert e.site_dates('"validThrough":"2027-11-03T15:00"',jk,"2026-12-30")=={"sdl":"2099-12-31"}
+    assert e.site_dates("<p>빈 페이지</p>",jk,"2026-12-30")=={}
+    # 확인한 주소가 아니면(병원 공식 공고) 덮어쓰지 않는다
+    js=[{"id":"a","url":"https://hosp.example/1","deadline":"2027-01-05"},{"id":"b","url":jk,"deadline":"2027-02-05"}]
+    e.apply_site_dates(js,{"a":{"su":jk,"sdl":"2027-01-01"},"b":{"su":jk,"sdl":"2027-01-15"}})
+    assert [j["deadline"] for j in js]==["2027-01-05","2027-01-15"]
+    # 그림에서 읽은 동아대 형식, 메디잡 24시
+    assert e.parse_time("접수기간 : 2026.12.29.(화) ~ 2027.1.8.(금) 08:00까지 마감.","2027-01-08")=="08:00"
+    raw='메디잡 온라인 접수 calcRecDeadline("20261231000000");'
+    assert e.medijob_time(raw,"2026-12-31")=="23:59" and e.medijob_time(raw,"2027-01-01")==""
+
+    # 잡코리아 목록 카드가 태그 중간에서 잘려도 class="px-2.5" 를 2월 5일로 읽지 않는다
+    card = 'data-sentry-component="CardJob" https://www.jobkorea.co.kr/Recruit/GI_Read/9 ' + "x" * 3900 + '<button class="h-[32px] px-2.5 rounded">'
+    assert a._parse_mmdd_deadline(a._clean_text(re.sub(r"<[^<>]*$", "", card[:4000]))) is None
+    print("PASS test_site_dates_and_times")
 
 
 if __name__ == "__main__":

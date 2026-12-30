@@ -102,8 +102,14 @@ function deptFromTitle(title){
 }
 function applyEligDeadlines(){
   [APP?.docs?.jobs].forEach(list => (list || []).forEach(j => {
-    const d = ELIG[j.id]?.deadline;
+    const e = ELIG[j.id];
+    const d = e?.deadline;
     if (d && String(j.deadline || "2099") >= "2090") j.deadline = d;
+    // 사람인·잡코리아 상세 페이지에서 확인한 날짜가 목록에서 읽은 날짜보다 우선
+    if (e?.su && e.su === j.url){
+      if (e.sdl) j.deadline = e.sdl;
+      if (e.site_closed) j.closed = true;
+    }
     if (!j.dept || j.dept === "기타"){
       const dept = deptFromInfo(ELIG[j.id]?.info) || deptFromTitle(j.field);
       if (dept) j.dept = dept;

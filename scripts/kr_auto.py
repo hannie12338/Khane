@@ -77,8 +77,9 @@ def cycle(work):
     git("fetch", "-q", "origin", "main")
     git("worktree", "add", "-q", "--detach", str(work), "origin/main")
     base = read(work / "docs/jobs.json")
-    image_deadlines = lambda: {i: e.get("deadline") for i, e in (read(work / "docs/eligibility.json").get("jobs") or {}).items()
-                               if e.get("deadline")}
+    image_deadlines = lambda: {i: (e.get("deadline"), e.get("sdl"), e.get("site_closed"), e.get("time"))
+                               for i, e in (read(work / "docs/eligibility.json").get("jobs") or {}).items()
+                               if e.get("deadline") or e.get("sdl") or e.get("site_closed") or e.get("time")}
     before_images = image_deadlines()
     grads = lambda: {i: e.get("grad") for i, e in (read(work / "docs/eligibility.json").get("jobs") or {}).items() if "gv" in e}
     before_grads = grads()

@@ -32,7 +32,10 @@ DL_TRIES_KEY = "dl_tries" if sys.platform == "darwin" else "dl_tries_srv"
 MAX_STUCK = 2  # 읽다가 멈춘(강제 종료된) 공고는 이만큼 걸리면 더 읽지 않는다
 REQ_VER = 3  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음으로 본 병원 공고와 그림에서 읽은 제외 조건을 다시 읽는다.
 # 3: 여러 직종을 한 번에 뽑는 공고에서 다른 직종(간호사 등) 칸의 조건을 방사선사 것으로 읽지 않는다
-TIME_VER = 2  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
+TIME_VER = 3  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
+# 3: 병원 홈페이지·그림 공고·메디잡에서도 시각을 읽는다
+SITE_VER = 1  # 사람인·잡코리아 상세 페이지에서 마감일·시각을 확인하는 방식
+SITE_LIMIT = 25  # 한 번 실행에서 새로 확인하는 공고 수
 TIME_SITES = ("saramin", "jobkorea", "medijob")  # 의원 공고는 이 사이트만 시각을 확인
 GRAD_VER = 6  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강 및 본문 재시도 완화)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
@@ -286,12 +289,70 @@ def site_time(raw: str, deadline: str) -> str:
     return m.group(1) if m else ""
 
 
+def medijob_time(raw: str, deadline: str) -> str:
+    """메디잡 온라인 접수는 마감일 24시에 닫힌다(페이지의 남은시간 계산 기준)."""
+    if not deadline or deadline >= "2090" or "메디잡 온라인 접수" not in raw:
+        return ""
+    return "23:59" if f'calcRecDeadline("{deadline.replace("-", "")}000000")' in raw else ""
+
+
+def site_dates(page: str, url: str, today: str) -> Dict[str, Any]:
+    """사람인·잡코리아 상세 페이지가 말하는 마감일·시각·조기마감. 목록에서 읽은 날짜보다 우선한다.
+    페이지에 없는 값은 넣지 않는다(추측하지 않는다)."""
+    host = urllib.parse.urlsplit(url).netloc
+    day, hm, closed = "", "", False
+    if "jobkorea" in host:
+        m = re.search(r'(?:applicationEndAt|validThrough)[^0-9a-z]{0,12}(20\d\d-\d\d-\d\d)T(\d\d:\d\d)', page)
+        if m:
+            day, hm = m.group(1), m.group(2)
+        closed = bool(re.search(r"접수기간\s*[∙·]?\s*방법\s*마감되었습니다", page_text(page)))
+    elif "saramin" in host:
+        meta = re.search(r'<meta name="description" content="[^"]*?마감일:\s*([^,"]+)', page)
+        value = meta.group(1).strip() if meta else ""
+        if value.startswith("채용시") or value.startswith("상시"):
+            day = "2099-12-31"
+        elif re.match(r"20\d\d-\d\d-\d\d$", value):
+            day = value
+        if "2000" < day < "2090":
+            m = re.search(r"마감일\s*" + day.replace("-", r"\.") + r"\s*(\d\d:\d\d)", page_text(page))
+            hm = m.group(1) if m else ""
+    else:
+        return {}
+    if day and day < "2090":
+        try:
+            if (dt.date.fromisoformat(day) - dt.date.fromisoformat(today)).days > 180:
+                day, hm = "2099-12-31", ""  # 채용시까지 받는 공고에 먼 날짜가 적혀 있다
+        except ValueError:
+            day, hm = "", ""
+    out: Dict[str, Any] = {}
+    if day:
+        out["sdl"] = day
+    if hm and day < "2090":
+        # 23:59 는 사이트가 날짜만 받을 때 붙이는 기본값이라 따로 표시한다
+        out.update({"time": hm, "time_site": hm == "23:59"})
+    if closed:
+        out["site_closed"] = True
+    return out
+
+
+def apply_site_dates(jobs: List[Dict[str, Any]], entries: Dict[str, Any]) -> None:
+    """확인한 상세 페이지의 날짜를 공고에 덮어쓴다. 확인한 주소와 같은 공고만(병원 공식 공고는 건드리지 않는다)."""
+    for j in jobs:
+        e = entries.get(j.get("id")) or {}
+        if not e.get("su") or e["su"] != j.get("url"):
+            continue
+        if e.get("sdl"):
+            j["deadline"] = e["sdl"]
+        if e.get("site_closed"):
+            j["closed"] = True
+
+
 def find_time(info: Dict[str, str], deadline: str) -> Dict[str, Any]:
     """본문 → 페이지 머리글 → 페이지 데이터 순서로 마감 시각을 찾는다."""
     found = parse_time(info.get("body", ""), deadline) or parse_time(info.get("head", ""), deadline)
     if found:
         return {"time": found, "tv": TIME_VER, "td": deadline}
-    found = site_time(info.get("page", ""), deadline)
+    found = site_time(info.get("page", ""), deadline) or medijob_time(info.get("page", ""), deadline)
     return {"time": found, "tv": TIME_VER, "td": deadline, **({"time_site": True} if found else {})}
 
 
@@ -524,6 +585,41 @@ def update_eligibility(
     work24: Optional[Dict[str, str]] = None
     fails: Dict[str, int] = {}  # 접속이 막힌 사이트는 이번 실행에서 건너뛴다
     started = time.monotonic()
+    # 사람인·잡코리아 공고는 상세 페이지의 마감일·시각을 기준으로 삼는다
+    day_now = today or dt.date.today().isoformat()
+    checked_sites = 0
+    for j in sorted(jobs, key=lambda x: (x.get("tier") not in TIERS, x.get("deadline") or "9999")):
+        if checked_sites >= SITE_LIMIT or time.monotonic() - started > budget_sec * 0.4:
+            break
+        url, jid = j.get("url") or "", j.get("id")
+        host = urllib.parse.urlsplit(url).netloc
+        if j.get("closed") or not ("saramin" in host or "jobkorea" in host) or fails.get(host, 0) >= 2:
+            continue
+        old = entries.get(jid) or {}
+        if old.get("su") == url and old.get("sver", 0) >= SITE_VER and (j.get("deadline") or "") in (old.get("sd_for"), old.get("sdl")):
+            continue
+        m = re.search(r"rec_idx=(\d+)", url)
+        try:
+            page = getter(f"https://www.saramin.co.kr/zf_user/jobs/view?rec_idx={m.group(1)}" if m else url)
+        except Exception as e:
+            print(f"[eligibility 원문] {j.get('org')}: {e}")
+            fails[host] = fails.get(host, 0) + 1
+            continue
+        info = site_dates(page, url, day_now)
+        base = {k: v for k, v in old.items() if k not in ("sdl", "site_closed")} or {"req": "", "block": False, "auto": True}
+        entry = {**base, **info, "su": url, "sver": SITE_VER, "sd_for": j.get("deadline") or ""}
+        if info.get("sdl"):
+            if not info.get("time") and base.get("td") != info["sdl"]:  # 다른 날짜의 시각은 버린다
+                entry.pop("time", None)
+                entry.pop("time_site", None)
+            entry.update({"tv": TIME_VER, "td": info["sdl"]})
+            entry.setdefault("time", "")
+        entries[jid] = entry
+        checked_sites += 1
+        done += 1
+        finish()
+    apply_site_dates(jobs, entries)
+
     for j in sorted(jobs, key=lambda x: (x.get("tier") not in TIERS, x.get("id") in entries)):  # 병원·새 공고 먼저
         if done >= limit or time.monotonic() - started > budget_sec:
             break
@@ -578,7 +674,12 @@ def update_eligibility(
                     info = {"career": work24[auth], "body": "", "raw": ""}
                 else:
                     info = agg_detail(url, getter)
-                if info is None:
+                if info is None:  # 병원 자체 홈페이지: 마감 시각만 읽는다
+                    raw = getter(url)
+                    entries[jid] = {**(old or {"req": "", "block": False, "auto": True}),
+                                    **find_time({"body": page_text(raw), "page": raw}, deadline)}
+                    done += 1
+                    finish()
                     continue
                 result = classify_agg(info["career"], info["body"])
                 if not info["body"].strip("  ") or len(info["body"]) < 50:  # 그림 공고
@@ -632,7 +733,11 @@ def update_eligibility(
                 deadline = parse_period_end(text)
                 if deadline:
                     entry["deadline"] = deadline
-            entry["time"] = parse_time(text, deadline or entry.get("deadline", ""))
+            day = deadline or entry.get("deadline", "")
+            found_time = parse_time(text, day) or medijob_time(raw, day)
+            if not found_time and day and not entry.get("time"):  # 그림으로 올린 공고
+                found_time = parse_time(ocr_images(image_urls(raw, url), image_getter), day)
+            entry["time"] = found_time
             entry["tv"] = TIME_VER
             entry["td"] = j.get("deadline") or ""
         _keep_time(entry, old)

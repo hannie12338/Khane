@@ -21,6 +21,10 @@ def merge(mine, theirs):
                 merged["tv"] = old["tv"]
             if old.get("td"):
                 merged["td"] = old["td"]
+        if old.get("sver", 0) > merged.get("sver", 0):
+            for k in ("su", "sver", "sd_for", "sdl", "site_closed", "time", "time_site", "tv", "td"):
+                if k in old:
+                    merged[k] = old[k]
         if old.get("gv", 0) > merged.get("gv", 0):
             merged["grad"] = old.get("grad")
             merged["gv"] = old["gv"]

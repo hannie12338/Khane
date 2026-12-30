@@ -46,6 +46,7 @@ from src.classifier import (
     make_job_id,
 )
 from src.config import job_matches_settings, load_secrets, load_settings
+from src.eligibility import apply_site_dates
 from src.notifier import TelegramNotifier
 from src.reminders import bookmarks_from_sync, extract_app_events, gist_sync_payload, reminder_key, remote_bookmark
 from src.storage import HISTORY_PATH, load_bookmarks, load_json, lookup_hospital_beds, save_json
@@ -1373,6 +1374,7 @@ def _run_scan_locked(
 
     # 그림 공고처럼 자동으로 못 읽는 마감일은 eligibility.json 의 손 입력 항목(auto=false)을 쓴다
     manual = load_json(DOCS_JOBS_PATH.parent / "eligibility.json", {}).get("jobs") or {}
+    apply_site_dates(candidates, manual)  # 사람인·잡코리아 목록 날짜보다 상세 페이지에서 확인한 날짜가 우선
     for j in candidates:
         m = manual.get(j.get("id")) or {}
         if not j["deadline"] and m.get("deadline") and (m.get("dl_ocr") or not m.get("auto", True)):

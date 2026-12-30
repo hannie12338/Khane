@@ -665,7 +665,8 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
     seen_ids = set()
     for resp in responses:
         for card in resp.text.split('data-sentry-component="CardJob"')[1:]:
-            card_chunk = card[:4000]
+            # 태그 중간에서 잘리면 class="px-2.5" 같은 값이 글로 남아 2월 5일로 읽힌다
+            card_chunk = re.sub(r"<[^<>]*$", "", card[:4000])
             m_url = re.search(r"https://www\.jobkorea\.co\.kr/Recruit/GI_Read/(\d+)", card_chunk)
             if not m_url or m_url.group(1) in seen_ids:
                 continue
