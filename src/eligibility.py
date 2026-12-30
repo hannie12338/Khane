@@ -41,6 +41,8 @@ SITE_HOSTS = ("saramin", "jobkorea", "medijob", "incruit", "nursejob", "work24")
 TIME_SITES = ("saramin", "jobkorea", "medijob", "incruit", "nursejob")  # 의원 공고는 이 사이트만 시각을 확인
 GRAD_VER = 7  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강, 7: 그림 공고 사이트 읽기·면허 소지자 구분)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
+# 마지막으로 못 읽은 날. 서버(해외 IP)가 실패한 날에도 맥은 따로 시도한다.
+GRAD_DAY_KEY = "gtd" if sys.platform == "darwin" else "gtd_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
 _GRAD_NO = re.compile(r"(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?[^.■○●▪※]{0,15}?(?:불가|제외|지원\s*할\s*수\s*없)")
@@ -871,7 +873,7 @@ def update_eligibility(
         if entry.get("gm") or entry.get("gv", 0) >= GRAD_VER:  # gm: 사람이 원문을 보고 정한 것
             continue
         # 여러 번 못 읽은 공고도 버리지 않고 하루에 한 번은 다시 본다(기회를 놓치지 않게)
-        if entry.get(GRAD_TRIES_KEY, 0) >= MAX_TRIES and entry.get("gtd") == day_now:
+        if entry.get(GRAD_TRIES_KEY, 0) >= MAX_TRIES and entry.get(GRAD_DAY_KEY) == day_now:
             continue
         title = j.get("field") or ""
         found = grad_ok(title)
@@ -900,7 +902,7 @@ def update_eligibility(
             # 못 읽었으면 '없음'으로 단정하지 않는다
             if not (found or lic or grad_no(body)) and (unread or not re.search(r"면허|자격요건|자격조건|응시자격|지원자격", body)):
                 entry[GRAD_TRIES_KEY] = entry.get(GRAD_TRIES_KEY, 0) + 1
-                entry["gtd"] = day_now
+                entry[GRAD_DAY_KEY] = day_now
                 entries[jid] = entry
                 done += 1
                 finish()
