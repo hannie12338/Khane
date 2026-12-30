@@ -872,15 +872,20 @@ function renderAltTab(){
     const qBar = fitInfo.quant ? (() => {
       const pct = Math.min(100, Math.round(fitInfo.quant.score / fitInfo.quant.max * 100));
       const bCls = fitInfo.quant.score >= fitInfo.quant.safe ? " ok" : fitInfo.quant.score < fitInfo.quant.border ? " low" : "";
-      return `<div class="alt-qscore"><span>정량 ${fitInfo.quant.score}/${fitInfo.quant.max}점</span><div class="alt-qscore-bar${bCls}"><i style="width:${pct}%"></i></div></div>`;
+      const miss = (fitInfo.quant.missing || []).slice(0, 2).join("·");
+      return `<div class="alt-qscore">
+        <div class="alt-qscore-top"><b>${fitInfo.quant.score}<span>/${fitInfo.quant.max}점</span></b>${miss ? `<small>${esc(miss)} 보강</small>` : `<small class="ok">컷 충족</small>`}</div>
+        <div class="alt-qscore-bar${bCls}"><i style="width:${pct}%"></i></div>
+      </div>`;
     })() : "";
+    const shortFitLbl = fitInfo.quant ? fitInfo.label.replace(/\s*·\s*\d+\/\d+점.*$/, "") : fitInfo.label;
     return `<div class="acard" data-alt-track="${esc(t.id)}">
       <div class="acard-top">
         <h3>${esc(t.name)}</h3>
         <button type="button" class="alt-cmp-btn" data-alt-cmp="${esc(t.id)}" aria-pressed="${inCmp}">${inCmp ? "비교중" : "+ 비교"}</button>
       </div>
       <div class="acard-badges">
-        <span class="alt-fit-pill${fitCls}">${esc(fitInfo.label)}</span>
+        <span class="alt-fit-pill${fitCls}">${esc(shortFitLbl)}</span>
         ${riPill(t)}
         ${live.count > 0 ? `<button type="button" class="alt-live-btn" data-alt-live="${esc(live.cat)}">공고 ${live.count}건 &#8599;</button>` : ""}
         ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}

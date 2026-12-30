@@ -169,7 +169,7 @@ function renderPrepTab(){
     }));
   }
 
-  // 3. Local-only general chat notes (Mac app only) — skip empty stubs and cleanly support {tag, text} interview collections
+  // 3. Local-only general chat notes (Mac app only) — collapsed by default with quick search & compact 1-line accordion items
   const rawGens = hasChatIntel() ? (APP.intel?.general || []) : [];
   const gens = rawGens.map(g => {
     if (!g || typeof g !== "object") return null;
@@ -179,17 +179,23 @@ function renderPrepTab(){
     const txt = String(g.text || "").trim();
     if (!title && !pts.length && !txt) return null;
     return { category: cat || "일반", title: title || "공통 정리", date: g.date || "", points: pts, text: txt };
-  }).filter(Boolean);
+  }).filter(Boolean).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   const locSec = $("prepLocalSec");
   if (locSec) locSec.hidden = gens.length === 0;
+  if ($("genTotalCnt")) $("genTotalCnt").textContent = `${gens.length}건`;
   if (gens.length){
     const cats = [...new Set(gens.map(g => g.category))];
     if (GEN_CAT && !cats.includes(GEN_CAT)) GEN_CAT = "";
+    const nq = ($("genSearch")?.value || "").trim().toLowerCase();
     $("genCatChips").innerHTML = [["","전체",gens.length], ...cats.map(c => [c, c, gens.filter(g => g.category === c).length])].map(([v,l,n]) =>
       `<button type="button" class="chip" data-gc="${esc(v)}" aria-pressed="${GEN_CAT===v}">${esc(l)}<span class="n">${n}</span></button>`
     ).join("");
     $("genCatChips").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { GEN_CAT = b.dataset.gc; renderPrepTab(); }));
-    const shown = GEN_CAT ? gens.filter(g => g.category === GEN_CAT) : gens;
+    const shown = gens.filter(g => {
+      if (GEN_CAT && g.category !== GEN_CAT) return false;
+      if (nq && !`${g.category} ${g.title} ${g.points.join(" ")} ${g.text}`.toLowerCase().includes(nq)) return false;
+      return true;
+    });
     $("genGrid").innerHTML = shown.map(g => {
       let body = "";
       if (g.points.length){
@@ -198,21 +204,18 @@ function renderPrepTab(){
         const lines = g.text.split(/\n+/).map(s => s.trim()).filter(Boolean);
         body = `<ul>${lines.map(l => `<li>${esc(l.replace(/^[-•·]\s*/, ""))}</li>`).join("")}</ul>`;
       }
-      return `<div class="gcard">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-          <span class="intel-pill" style="cursor:default">${esc(g.category)}</span>
-          <span style="font-size:11.5px;color:var(--faint)">${esc(g.date||"")}</span>
-        </div>
-        <h3>${esc(g.title)}</h3>
-        ${body}
-      </div>`;
-    }).join("");
+      return `<details class="gnote-row">
+        <summary><span class="gnote-cat">${esc(g.category)}</span><span class="gnote-ttl">${esc(g.title)}</span><span class="gnote-dt">${esc(g.date||"")}</span></summary>
+        <div class="gnote-body">${body}</div>
+      </details>`;
+    }).join("") || `<div style="padding:14px;text-align:center;font-size:12.5px;color:var(--faint)">검색 결과가 없습니다.</div>`;
   }
 }
 
 
 function initPrep(){
 $("tPrep").addEventListener("click", () => { setTab("prep"); renderPrepTab(); });
+if ($("genSearch")) $("genSearch").addEventListener("input", debounced(() => renderPrepTab(), 120));
 if ($("btnPrepAddHosp")) $("btnPrepAddHosp").addEventListener("click", () => {
   const val = $("prepAddHospSel")?.value;
   if (!val) return;

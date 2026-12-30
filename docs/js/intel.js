@@ -356,12 +356,28 @@ function parseInterviewStructure(rawText){
   return { ctx, qBlocks, notes, qCount };
 }
 
+function interviewDateSortKey(it){
+  const d = String(it?.date || "").trim();
+  const mFull = /^(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})/.exec(d);
+  if (mFull) return `${mFull[1]}-${mFull[2].padStart(2,"0")}-${mFull[3].padStart(2,"0")}`;
+  const mYm = /^(20\d{2})[.\-/](\d{1,2})/.exec(d);
+  if (mYm) return `${mYm[1]}-${mYm[2].padStart(2,"0")}-00`;
+  return "0000-00-00";
+}
+function formatInterviewDateBadge(d){
+  const s = String(d || "").trim();
+  if (!s) return "시기 미상";
+  if (/^20\d{2}-\d{2}-\d{2}$/.test(s)) return s.replace(/-/g, ".");
+  if (/^20\d{2}-\d{2}$/.test(s)) return s.replace(/-/g, ".");
+  if (s === "엑셀 정리본" || s === "면접모음") return "엑셀 모음";
+  return s;
+}
 function renderFormattedInterviewItem(it, metaRight){
   const { ctx, qBlocks, notes, qCount } = parseInterviewStructure(it.text);
   const firstQ = qBlocks.find(x => x.type === "q")?.text || "";
   const titleSrc = ctx[0] || firstQ || String(it.text || "").split("\n")[0] || "면접 후기";
   const summaryTitle = titleSrc.length > 62 ? titleSrc.slice(0, 62) + "…" : titleSrc;
-  const shortDate = (it.date && it.date !== "엑셀 정리본" && it.date !== "면접모음") ? it.date : "";
+  const shortDate = formatInterviewDateBadge(it.date);
 
   const ctxHtml = ctx.length
     ? `<ul class="iv-ctx-list">${ctx.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
@@ -492,17 +508,21 @@ function renderIntelSheet(){
 
   if (showChat) INTEL_CATS.forEach(([k, label]) => {
     if (SHEET_CAT && SHEET_CAT !== k) return;
-    const items = h[k] || [];
-    if (!items.length) return;
+    const rawItems = h[k] || [];
+    if (!rawItems.length) return;
+    const items = k === "interview"
+      ? [...rawItems].sort((a, b) => interviewDateSortKey(b).localeCompare(interviewDateSortKey(a)))
+      : rawItems;
     html += `<div class="sheet-sec"><h3 class="sheet-sec-title">${label} <span style="color:var(--faint);font-weight:500">(${items.length})</span></h3>`;
     if (k === "interview"){
       const im = APP.intel?.interview_meta;
-      const srcLine = im ? `출처: ${im.source} · 수집 기간 ${im.period}` : "출처: 비공개 면접 기출 모음 · 수집 기간 2025.09.29 ~ 2026.12.20";
+      const srcLine = im ? `출처: ${im.source} · 수집 기간 ${im.period} · 최신순 정렬` : "출처: 비공개 면접 기출 모음 · 최신순 정렬";
       html += `<div class="iv-src-note">${esc(srcLine)}</div>`;
     }
     items.forEach(it => {
       const txt = String(it.text || "");
-      const metaRight = [it.date, it.src && !String(it.date || "").includes("엑셀") ? (it.src.includes("엑셀") ? "채팅방 엑셀" : "채팅방") : ""].filter(Boolean).join(" · ");
+      const dateLbl = formatInterviewDateBadge(it.date);
+      const metaRight = [dateLbl, it.src && !String(it.date || "").includes("엑셀") ? (it.src.includes("엑셀") ? "채팅방 엑셀" : "채팅방") : ""].filter(Boolean).join(" · ");
       if (k === "interview" && (txt.includes("\n") || it.src || it.date === "엑셀 정리본" || it.date === "면접모음")){
         html += renderFormattedInterviewItem(it, metaRight);
       } else {

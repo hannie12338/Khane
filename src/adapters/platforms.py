@@ -402,6 +402,15 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
 
         title = strip_volatile_title(title)
 
+        # Extract closing HH:MM from trailing/embedded "YYYY-MM-DD HH:MM(:SS)? ~ YYYY-MM-DD HH:MM(:SS)?" (e.g., 이대목동/이대서울)
+        _range_time_re = re.compile(
+            r"\s*(?:20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)\s*~\s*"
+            r"(?:20\d{2}[.\-/])?\d{1,2}[.\-/]\d{1,2}(?:\s+(\d{1,2}:\d{2})(?::\d{2})?)?\s*"
+        )
+        m_end_hm = _range_time_re.search(title) or _range_time_re.search(text)
+        extracted_hm = m_end_hm.group(1) if (m_end_hm and m_end_hm.group(1)) else ""
+        title = _range_time_re.sub(" ", title).strip()
+
         max_age = portal.get("max_age_days")
         if max_age:  # "… 시행 : 2026-12-01 마감 : …" 꼬리표가 붙은 같은 글이 두 번 잡히지 않게
             title = re.sub(r"\s*(?:시행|접수)\s*:\s*20\d\d.*$", "", title)
@@ -417,7 +426,7 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
         if re.match(r"^(채용공고|인재채용|채용안내|채용정보|입사지원|공지사항|지원서작성)$", title):
             continue
 
-        note = ""
+        note = f"{extracted_hm} 마감" if (extracted_hm and deadline and deadline < "2090") else ""
         if not deadline and re.search(r"~\s*채용\s*시", text):
             deadline, note = "2099-12-31", "채용시 마감"
 

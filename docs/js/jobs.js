@@ -1,9 +1,14 @@
 // 공고 목록·지도·필터·별표. 화면 연결은 index.html 이 initJobs()를 부를 때 한다.
 // 수집 원문에 섞여 온 접수기간·회차·버튼 글자를 화면에서만 제거 (공고 id는 그대로)
+const TITLE_DATETIME_RANGE_RE = /\s*(?:모집중|접수중|모집마감|마감)?\s*20\d\d[.\-]\d\d?[.\-]\d\d?(?:\s+\d\d?:\d\d(?::\d\d)?)?\s*~\s*(?:20\d\d[.\-])?\d\d?[.\-]\d\d?(?:\s+(\d\d?:\d\d)(?::\d\d)?)?\s*/g;
+function extractTitleClosingHm(t){
+  const m = /~\s*(?:20\d\d[.\-])?\d\d?[.\-]\d\d?\s+(\d\d?:\d\d)(?::\d\d)?/.exec(String(t || ""));
+  return m ? m[1] : "";
+}
 function cleanTitle(t){
   const raw = String(t || "");
   const out = raw
-    .replace(/^\s*(?:모집중|접수중|모집마감|마감)?\s*20\d\d[.\-]\d\d?[.\-]\d\d?\s*(?:\d\d?:\d\d)?\s*~\s*20\d\d[.\-]\d\d?[.\-]\d\d?\s*(?:\d\d?:\d\d)?\s*/, "")
+    .replace(TITLE_DATETIME_RANGE_RE, " ")
     .replace(/^\[\d+회차\]\s*/, "")
     .replace(/★\s*내용\s*수정\s*★\s*/g, "")
     .replace(/\s*자세히\s*보기\s*$/, "")
@@ -208,7 +213,13 @@ function displaySpecs(j){
 }
 function cleanDocTitles(){
   [APP.docs && APP.docs.jobs, APP.docs && APP.docs.alt_jobs].forEach(list =>
-    (list || []).forEach(j => { j.field = cleanTitle(j.field); }));
+    (list || []).forEach(j => {
+      const hm = extractTitleClosingHm(j.field);
+      if (hm && !/\d{1,2}:\d{2}\s*마감/.test(j.note || "")){
+        j.note = j.note ? `${hm} 마감 · ${j.note}` : `${hm} 마감`;
+      }
+      j.field = cleanTitle(j.field);
+    }));
 }
 function sourceRank(j){ const n = j.note || ""; return ["잡코리아 수집","인크루트 수집","사람인 수집","메디잡 수집","고용24 수집","널스잡 수집"].some(k => n.includes(k)) ? 1 : 0; }
 // 고용형태 필터용 묶음. 형태를 모르는 공고(병원 공고의 2/3)는 '미확인'으로 따로 둔다 (계약직으로 몰면 대형병원 공채가 사라진다)
@@ -841,6 +852,11 @@ function normCrossSiteTitle(field, org){
   return s.slice(0, 28);
 }
 
+function jobClosingHm(j){
+  const m = String(j.note || "").match(/(\d{1,2}:\d{2})\s*마감/);
+  if (m) return m[1];
+  return ELIG[j.id]?.time || extractTitleClosingHm(j.field) || "";
+}
 function renderJobs(){
   const q = $("q").value.trim().toLowerCase();
   const reg = $("fRegion").value;
@@ -848,7 +864,12 @@ function renderJobs(){
   const hide = !STAR_ONLY;
   const sort = $("sort").value;
 
-  let list = (APP.docs.jobs || []).map(j => ({...j, left: dleft(j)}));
+  let list = (APP.docs.jobs || []).map(j => {
+    const rawLeft = dleft(j);
+    const hm = jobClosingHm(j);
+    const clk = deadlineClockStatus({ left: rawLeft }, hm);
+    return { ...j, left: clk?.passed ? -1 : rawLeft };
+  });
   const alba = JOB_KIND === "alba";
   $("albaCnt").textContent = list.filter(j => j.left >= 0 && isAlba(j)).length;
   $("onlyWkWrap").hidden = !alba;

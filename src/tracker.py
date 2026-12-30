@@ -1759,6 +1759,15 @@ def _run_scan_locked(
                 j[k] = j.get("site") if k == "url" and re.match(r"https?://", str(j.get("site") or ""), re.I) else ""
     # 최종 방어선: 과거 캐시·병합 경로로 들어온 비방사선사 공고가 절대 공개 JSON에 남지 않게 필터링
     all_rad_jobs = [j for j in all_rad_jobs if not is_excluded_non_radiographer_title(j.get("field", ""))]
+    # 오늘 마감 공고 중 마감 시각(예: 09:00 마감)이 이미 지난 공고는 즉시 마감(closed=True) 처리
+    now_hm_kst = dt.datetime.now(KST).strftime("%H:%M")
+    for j in all_rad_jobs:
+        if j.get("closed") or str(j.get("deadline") or "")[:10] != today_iso:
+            continue
+        m_hm = re.search(r"(\d{1,2}):(\d{2})\s*마감", str(j.get("note") or ""))
+        hm_val = f"{int(m_hm.group(1)):02d}:{m_hm.group(2)}" if m_hm else str((manual.get(j.get("id")) or {}).get("time") or "")
+        if hm_val and re.fullmatch(r"\d{2}:\d{2}", hm_val) and hm_val < now_hm_kst:
+            j["closed"] = True
     all_rad_jobs.sort(key=_job_sort_key)
     open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") != "의원·로컬"]
     clinic_open_jobs = [j for j in all_rad_jobs if not j.get("closed") and j.get("tier") == "의원·로컬"]
