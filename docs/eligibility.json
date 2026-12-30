@@ -6948,7 +6948,7 @@
       "td": "2026-12-30",
       "time": "",
       "gt": 3,
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "1190825f06196cac": {
       "req": "",
@@ -7022,7 +7022,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-05",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "sdl": "2027-01-05",
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612230000082",
       "sver": 1,
@@ -8557,6 +8557,289 @@
       "sd_for": "2027-01-27",
       "tv": 3,
       "td": "2027-01-27"
+    },
+    "f4c43beb23f5baba": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-28",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55954988",
+      "sver": 1,
+      "sd_for": "2027-01-28",
+      "tv": 3,
+      "td": "2027-01-28"
+    },
+    "50bdabd51518a24f": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-28",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55949783",
+      "sver": 1,
+      "sd_for": "2027-01-28",
+      "tv": 3,
+      "td": "2027-01-28"
+    },
+    "4fdf30d350a7ece1": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-28",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55954847",
+      "sver": 1,
+      "sd_for": "2027-01-28",
+      "tv": 3,
+      "td": "2027-01-28"
+    },
+    "653ccf2ef94ee31c": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-28",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55837156",
+      "sver": 1,
+      "sd_for": "2027-01-28",
+      "tv": 3,
+      "td": "2027-01-28"
+    },
+    "ec8ac0852f17ca19": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-29",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55962445",
+      "sver": 1,
+      "sd_for": "2027-01-29",
+      "tv": 3,
+      "td": "2027-01-29"
+    },
+    "2537c713fa775813": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-29",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55960263",
+      "sver": 1,
+      "sd_for": "2027-01-29",
+      "tv": 3,
+      "td": "2027-01-29"
+    },
+    "63eb4213120e8385": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-29",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55960478",
+      "sver": 1,
+      "sd_for": "2027-01-29",
+      "tv": 3,
+      "td": "2027-01-29"
+    },
+    "3779e3c757ea9a87": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-29",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55960218",
+      "sver": 1,
+      "sd_for": "2027-01-29",
+      "tv": 3,
+      "td": "2027-01-29"
+    },
+    "30e4dd083b8f406c": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-30",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55717709",
+      "sver": 1,
+      "sd_for": "2027-01-30",
+      "tv": 3,
+      "td": "2027-01-30"
+    },
+    "84414835abf0763b": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55724899",
+      "sver": 1,
+      "sd_for": "2027-01-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "0f30378e54571bb6": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-31",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55885764",
+      "sver": 1,
+      "sd_for": "2027-01-31",
+      "tv": 3,
+      "td": "2027-01-31"
+    },
+    "2c91ead68a933eb5": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-31",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K161122612300005&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+      "sver": 1,
+      "sd_for": "2027-01-31",
+      "tv": 3,
+      "td": "2027-01-31"
+    },
+    "cfd6e10570999da4": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55612177",
+      "sver": 1,
+      "sd_for": "2027-02-01",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "604ef6f74682e144": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55737619",
+      "sver": 1,
+      "sd_for": "2027-02-01",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "1aa64e2753fd0278": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-02-06"
+    },
+    "0890928dca2c750b": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 3,
+      "td": "2027-02-10"
+    },
+    "629ae29a5fc5a838": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 3,
+      "td": "2027-02-12"
+    },
+    "c422d1f1cf2517e4": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-02-13"
+    },
+    "80859e92bf4eaf86": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-02-14"
+    },
+    "1eddc55222929e4a": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-02-16"
+    },
+    "0236ed62c3ab5da6": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-02-20"
+    },
+    "45e7bfd6e32731eb": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 3,
+      "td": "2027-02-20"
+    },
+    "d43176cbc8b887bf": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-02-21"
+    },
+    "86b5f275d4e7a108": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-02-21"
+    },
+    "cdba0227c3cec1bf": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 3,
+      "td": "2027-02-26"
+    },
+    "530827cf093b2f7a": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 3,
+      "td": "2027-02-27"
+    },
+    "7be06d38a859a859": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "24:00",
+      "tv": 3,
+      "td": "2027-02-27"
     }
   },
   "wk": {
