@@ -1769,8 +1769,7 @@
     .map-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
     .map-bar::-webkit-scrollbar{display:none}
   }
-.sim-score{border:1px solid var(--line,#8884);border-radius:14px;padding:12px;margin:10px 0}
-.sc-title{font-weight:700;margin-bottom:8px}.sc-head{font-weight:700;margin:10px 0 6px}.sc-head span{font-weight:400;font-size:12px;color:var(--faint);margin-left:6px}
+.sc-head{font-weight:700;margin:10px 0 6px}.sc-head span{font-weight:400;font-size:12px;color:var(--faint);margin-left:6px}
 .sc-in{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.sc-in label{flex:1 1 130px;font-size:12px;color:var(--faint)}.sc-in input{display:block;width:100%;box-sizing:border-box;margin-top:3px;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line,#8884);background:transparent;color:inherit}
 .sc-tbl{width:100%;border-collapse:collapse;font-size:13px}.sc-tbl td{padding:6px 0;border-bottom:1px solid var(--line,#8883)}.sc-tbl td+td{text-align:right;white-space:nowrap}
 .sc-how{font-size:11px;color:var(--faint)}.sc-sum{margin:8px 0}.sc-cuts{margin:0 0 8px;padding-left:18px;font-size:13px}.sc-text{margin:6px 0}.sc-note{font-size:12px;color:var(--faint);margin:6px 0 0}
@@ -2573,8 +2572,6 @@
       <div class="sim-valid-warn" id="simValidWarn" hidden></div>
     </div>
 
-    <div class="sim-score" id="simScore" hidden></div>
-
     <div class="sim-stage" id="simStage">
       <div class="sim-progress-bar"></div>
       <div class="sim-stage-inner">
@@ -2628,20 +2625,20 @@
 
     <div class="sim-kpi-grid" id="simKpiGrid">
       <button type="button" class="sim-kpi k-ok" data-sband="ok" aria-pressed="false">
-        <div class="sim-kpi-lbl">매우 높음</div>
+        <div class="sim-kpi-lbl">해볼 만</div>
         <div class="sim-kpi-val" id="simCntOk">-</div>
       </button>
-      <button type="button" class="sim-kpi k-mid" data-sband="mid" aria-pressed="false">
-        <div class="sim-kpi-lbl">높음</div>
-        <div class="sim-kpi-val" id="simCntMid">-</div>
-      </button>
       <button type="button" class="sim-kpi k-amb" data-sband="amb" aria-pressed="false">
-        <div class="sim-kpi-lbl">보통</div>
+        <div class="sim-kpi-lbl">빠듯</div>
         <div class="sim-kpi-val" id="simCntAmb">-</div>
       </button>
       <button type="button" class="sim-kpi k-low" data-sband="low" aria-pressed="false">
-        <div class="sim-kpi-lbl">낮음</div>
+        <div class="sim-kpi-lbl">어려움·불가</div>
         <div class="sim-kpi-val" id="simCntLow">-</div>
+      </button>
+      <button type="button" class="sim-kpi k-mid" data-sband="mid" aria-pressed="false">
+        <div class="sim-kpi-lbl">판정 안 함</div>
+        <div class="sim-kpi-val" id="simCntMid">-</div>
       </button>
     </div>
 

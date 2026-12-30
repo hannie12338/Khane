@@ -285,35 +285,84 @@ function scoreRowsHtml(rule, name, prof, inp){
   }).join("");
   return `<table class="sc-tbl">${rows}</table><div class="sc-sum">${sum}</div>${cuts ? `<ul class="sc-cuts">${cuts}</ul>` : ""}`;
 }
-function renderScorePanel(){
-  const box = $("simScore"); if (!box || !SCORING || !SIM_PARAMS) return;
-  const chips = Object.keys(SCORING.hospitals).filter(n => SIM_PARAMS.hospitals[n] && SCORING.hospitals[n].type !== "unknown")
-    .map(n => `<button type="button" class="sim-wif-btn" data-sc="${esc(n)}" aria-pressed="${n === SIM_FOCUS_HOSP}">${esc(n.replace("학교병원", "병원"))}</button>`).join("");
-  const name = SIM_FOCUS_HOSP, rule = scoreRule(name);
-  const quant = rule?.type === "quant";
-  if ($("simStage")) $("simStage").hidden = !!rule && rule.type !== "unknown";
-  let body = "";
-  if (rule && rule.type !== "unknown"){
-    body = `<div class="sc-head">${esc(name)} <span>${esc(rule.stage)}</span></div>`;
-    if (quant){
-      const inp = scoreInputs(), prof = SIM_LAST_PROF || loadSimProfile();
-      body += `<div class="sc-in">
-        <label>석차율 %<input type="number" data-sci="rank" inputmode="decimal" min="0.1" max="100" step="0.1" value="${esc(String(inp.rank ?? ""))}" placeholder="석차÷인원×100"></label>
-        <label>NCS 예상 %<input type="number" data-sci="ncs" inputmode="numeric" min="0" max="100" value="${esc(String(inp.ncs ?? ""))}" placeholder="예: 60"></label>
-        <label>아는 커트라인<input type="text" data-sci="cuts" inputmode="text" value="${esc(String(inp.cuts?.[name] ?? ""))}" placeholder="예: 80, 75"></label>
-      </div><div id="simScoreOut">${scoreRowsHtml(rule, name, prof, inp)}</div>`;
-    } else body += `<p class="sc-text">${esc(rule.text)}</p>`;
-    body += `<p class="sc-note">${rule.note ? esc(rule.note) + " " : ""}<a href="${esc(rule.source)}" target="_blank" rel="noopener">출처: ${esc(rule.source_label)}</a></p>`;
-  } else if (rule) body = `<p class="sc-note">${esc(name)}은 배점표를 아직 확인 못 했어요. 아래 지수는 어림값이에요.</p>`;
-  box.innerHTML = `<div class="sc-title">국립대 배점표</div><div class="sim-whatif-pills">${chips}</div>${body}`;
-  box.hidden = false;
-  box.querySelectorAll("[data-sc]").forEach(b => b.addEventListener("click", () => focusSimHospital(b.dataset.sc)));
-  box.querySelectorAll("[data-sci]").forEach(el => el.addEventListener("input", () => {
+// 판정: 근거가 있는 만큼만 말한다. 합격 표본이 모자란 병원은 등급을 매기지 않는다
+function simVerdict(r){
+  const v = (band, text, sub, pct=null) => ({ band, text, sub, pct });
+  if (r.exp_failed) return v("low", "경력 미달", `경력 ${r.req_exp_months}개월+ 필수`);
+  if (r.cut_failed) return v("low", "지원 불가", `토익 ${r.official_toeic_cut} 미달`);
+  const rule = scoreRule(r.name);
+  if (rule?.type === "quant"){
+    const prof = SIM_LAST_PROF || loadSimProfile(), inp = scoreInputs();
+    if (Number(prof.toeic) < (rule.min_toeic || 0)) return v("low", "지원 불가", `토익 ${rule.min_toeic} 미달`);
+    const q = quantScore(rule, prof, inp), cuts = parseCuts(inp.cuts?.[r.name]);
+    if (q.total == null) return v("mid", "점수 계산", "눌러서 석차·NCS 입력");
+    const t = Math.round(q.total * 10) / 10, pts = `예상 ${t.toFixed(1)}점`;
+    if (!cuts.length) return v("mid", pts, "커트라인을 넣으면 비교돼요", t);
+    const hi = Math.max(...cuts), lo = Math.min(...cuts);
+    return t >= hi ? v("ok", "커트 위", `${pts} · 아는 커트 ${lo}~${hi}`, t)
+      : t >= lo ? v("amb", "빠듯", `${pts} · 아는 커트 ${lo}~${hi}`, t)
+      : v("low", "모자람", `${pts} · 아는 커트 ${lo}~${hi}`, t);
+  }
+  if (rule?.type === "written") return v("mid", "필기 승부", "합격은 필기에서 갈려요");
+  if (r.pf_pass) return v("mid", "판단 보류", "서류 방식 확인 못 함 · 필기 있음");
+  if (r.data_grade === "티어추정") return v("mid", "자료 없음", "지원 조건 충족 · 합격선 모름");
+  const sub = `합격 표본 ${r.sample_n}건으로 어림`;
+  return r.prob >= 65 ? v("ok", "해볼 만", sub, r.prob) : r.prob >= 35 ? v("amb", "빠듯", sub, r.prob) : v("low", "어려움", sub, r.prob);
+}
+
+// 병원 줄을 눌렀을 때: 무엇으로 뽑는지와 무엇을 보완할지
+function simDetailHtml(r, prof, changes){
+  const rule = scoreRule(r.name);
+  const src = rule?.source ? `<p class="sc-note">${rule.note ? esc(rule.note) + " " : ""}<a href="${esc(rule.source)}" target="_blank" rel="noopener">출처: ${esc(rule.source_label)}</a></p>` : "";
+  const todo = items => items.length ? `<div class="sc-head">보완할 것</div><ul class="sc-cuts">${items.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+  if (rule?.type === "quant"){
+    const inp = scoreInputs();
+    return `<div class="sc-head">배점 <span>${esc(rule.stage)}</span></div>
+      <div class="sc-in">
+        <label>석차율 %<input type="number" data-sci="rank" data-sch="${esc(r.name)}" inputmode="decimal" min="0.1" max="100" step="0.1" value="${esc(String(inp.rank ?? ""))}" placeholder="석차÷인원×100"></label>
+        <label>NCS 예상 %<input type="number" data-sci="ncs" data-sch="${esc(r.name)}" inputmode="numeric" min="0" max="100" value="${esc(String(inp.ncs ?? ""))}" placeholder="예: 60"></label>
+        <label>아는 커트라인<input type="text" data-sci="cuts" data-sch="${esc(r.name)}" inputmode="text" value="${esc(String(inp.cuts?.[r.name] ?? ""))}" placeholder="예: 80, 75"></label>
+      </div><div id="simScoreOut">${scoreRowsHtml(rule, r.name, prof, inp)}</div>
+      ${todo([
+        `<b>NCS</b>: 정답률 10%p마다 +${(rule.weights.ncs / 10).toFixed(1)}점. 지금 올릴 수 있는 폭이 제일 커요.`,
+        `<b>국시</b>: 10점 더 맞으면 +${(10 / 250 * rule.weights.kuksi).toFixed(1)}점.`,
+        `<b>토익</b>: 50점 올리면 +${(50 / 990 * rule.weights.toeic).toFixed(1)}점이라 우선순위가 낮아요.`,
+        `<b>석차</b>: 10%p 구간마다 2점. 성적이 확정되면 못 바꿔요.`,
+      ])}${src}`;
+  }
+  if (rule?.type === "written")
+    return `<div class="sc-head">뽑는 방식 <span>${esc(rule.stage)}</span></div><p class="sc-text">${esc(rule.text)}</p>${todo([esc(rule.advice || "필기 준비가 핵심이에요.")])}${src}`;
+
+  const stages = r.stages || [];
+  const items = [];
+  if (r.cut_failed || r.exp_failed) items.push("지원 조건부터 채워야 해요.");
+  else if (r.data_grade !== "티어추정" && !r.pf_pass && changes){
+    changes.all.slice().sort((a, b) => b.scoreGain - a.scoreGain).slice(0, 3)
+      .forEach(a => items.push(`${esc(a.label)}${a.note ? ` <span class="sc-how">${esc(a.note)}</span>` : ""}`));
+  }
+  if (stages.includes("필기")) items.push("전공 필기 준비");
+  if (stages.includes("AI·인성")) items.push("AI·인성검사 준비");
+  if (r.kuksi_weight > 0) items.push("국시 점수가 서류에 반영돼요");
+  const why = r.data_grade === "티어추정" && !r.cut_failed && !r.exp_failed
+    ? `<p class="sc-text">이 병원은 합격 표본이 5건이 안 돼서 될지 안 될지 판정하지 않아요. 토익·학점이 얼마면 통과인지도 몰라요.</p>` : "";
+  return `${why}${todo(items)}`;
+}
+
+function bindScoreInputs(root){
+  root.querySelectorAll("[data-sci]").forEach(el => el.addEventListener("input", () => {
+    const name = el.dataset.sch, rule = scoreRule(name);
     const p = loadSimProfile(), inp = { ...(p.score_inputs || {}) };
     if (el.dataset.sci === "cuts") inp.cuts = { ...(inp.cuts || {}), [name]: el.value };
     else inp[el.dataset.sci] = el.value;
     saveSimProfile({ ...p, score_inputs: inp });
+    if (SIM_LAST_PROF) SIM_LAST_PROF.score_inputs = inp;
     $("simScoreOut").innerHTML = scoreRowsHtml(rule, name, SIM_LAST_PROF || p, inp);
+    const row = el.closest(".sim-item"), r = SIM_RESULTS.find(x => x.name === name);
+    if (row && r){
+      const vd = simVerdict(r), head = row.querySelector(".sim-prob");
+      head.textContent = vd.text; head.className = "sim-prob p-" + vd.band;
+      row.querySelector(".sim-range").textContent = vd.sub;
+    }
   }));
 }
 
@@ -561,7 +610,7 @@ function simBandOf(rOrProb, cutFailed){
 }
 function simLevelLabel(prob, cutFailed){
   const b = simBandOf(prob, cutFailed);
-  return b === "ok" ? "매우 높음" : b === "mid" ? "높음" : b === "amb" ? "보통" : "낮음";
+  return b === "ok" || b === "mid" ? "해볼 만" : b === "amb" ? "빠듯" : "어려움";
 }
 
 function renderWifPills(){
@@ -767,7 +816,6 @@ function runSimAll(){
   renderWifPills();
   drawSimStageNow();
   renderSimResults();
-  renderScorePanel();
 }
 
 function focusSimHospital(hospName){
@@ -783,7 +831,6 @@ function focusSimHospital(hospName){
   renderWifPills();
   drawSimStageNow();
   renderSimResults();
-  renderScorePanel();
 }
 
 function dataGradeOrder(g){
@@ -795,12 +842,14 @@ function simBasisTag(r){
   if (scoreRule(r.name)?.type === "quant") return `<span class="sim-tag basis-real">공식 배점표 있음</span>`;
   if (r.data_grade === "실측앵커") return `<span class="sim-tag basis-real">근거: 실측</span>`;
   if (r.data_grade === "표본보정") return `<span class="sim-tag basis-some">근거: ${r.sample_n ? `표본 ${r.sample_n}건` : "일부 표본"}</span>`;
-  return `<span class="sim-tag basis-guess" title="병원 등급을 보고 어림한 값이에요">근거 적음</span>`;
+  return `<span class="sim-tag basis-guess" title="합격 표본이 5건 미만이에요">표본 부족</span>`;
 }
 
 function renderSimResults(){
+  const focus = SIM_FOCUS_DETAIL;
+  if (focus && $("simStage")) $("simStage").hidden = !!scoreRule(focus.name)?.source || focus.pf_pass || (focus.data_grade === "티어추정" && !focus.cut_failed && !focus.exp_failed);
   const cnts = { ok:0, mid:0, amb:0, low:0 };
-  SIM_RESULTS.forEach(r => cnts[simBandOf(r)]++);
+  SIM_RESULTS.forEach(r => cnts[simVerdict(r).band]++);
   $("simCntOk").textContent = cnts.ok + "곳";
   $("simCntMid").textContent = cnts.mid + "곳";
   $("simCntAmb").textContent = cnts.amb + "곳";
@@ -816,7 +865,7 @@ function renderSimResults(){
   const tierTitle = t => ({ "상급종합": "상급종합병원", "2차대학": "2차 대학병원", "공공·의료원": "공공·의료원·보훈", "검진·기관": "검진·유관기관" }[t] || t);
 
   let list = SIM_RESULTS.filter(r => {
-    if (SIM_BAND && simBandOf(r) !== SIM_BAND) return false;
+    if (SIM_BAND && simVerdict(r).band !== SIM_BAND) return false;
     if (tier && r.tier !== tier) return false;
     if (reg && r.region !== reg) return false;
     if (grade && r.data_grade !== grade) return false;
@@ -837,70 +886,26 @@ function renderSimResults(){
   const curProf = SIM_LAST_PROF || loadSimProfile();
   const isFreshOlder = Number(curProf.age || 0) >= 28 && (curProf.exp_tier === "무경력" || Number(curProf.exp_months || 0) < 6);
   const grouped = sortBy === "tier_group" && !tier;
-  const renderChangeCards = (items, cutFailed) => items.map(item => {
-    const fromL = simLevelLabel(item.from, cutFailed);
-    const toL = simLevelLabel(item.to, false);
-    const deltaTxt = (cutFailed && item.delta > 0)
-      ? `컷 충족`
-      : (item.scoreGain > 0 ? `+${item.scoreGain.toFixed(1)}점` : `${fromL}→${toL}`);
-    const subTxt = `${fromL} → ${toL}${item.note ? " · " + esc(item.note) : ""}`;
-    return `<div class="sim-roi-card">
-      <div class="sim-roi-lbl">${esc(item.label)}</div>
-      <div class="sim-roi-delta">${deltaTxt}</div>
-      <div class="sim-roi-sub">${subTxt}</div>
-    </div>`;
-  }).join("");
-
   const renderSimRow = r => {
-    const band = simBandOf(r);
-    const barColor = band === "ok" ? "var(--ok)" : band === "mid" ? "var(--accent)" : band === "amb" ? "var(--amber)" : "var(--warn)";
+    const vd = simVerdict(r), band = vd.band;
+    const barColor = band === "ok" ? "var(--ok)" : band === "amb" ? "var(--amber)" : band === "low" ? "var(--warn)" : "var(--faint)";
     const isOpen = SIM_OPEN_HOSP === r.name;
     const ch = SIM_ROI_CACHE[r.name];
     const isBlindHosp = r.regime === "pass_fail_screen" || r.tier === "공공·의료원" || !!((APP.intel?.hospitals || {})[r.name]?.blind?.type || findHospitalIntel(r.name)?.data?.blind?.type);
     let roiHtml = "";
-    if (isOpen && ch){
-      const hasScore = ch.scoreItems.length > 0;
-      const hasTime = ch.timeItems.length > 0;
-      const groupsHtml = (!hasScore && !hasTime)
-        ? `<div style="font-size:12px;color:var(--muted)">현재 조건에서 추가 상승하는 항목이 없습니다.</div>`
-        : `${hasScore ? `<div class="sim-change-group"><div class="sim-change-gtitle">점수·자격 항목 (학점·토익·국시·RI)</div><div class="sim-roi-grid">${renderChangeCards(ch.scoreItems, r.cut_failed)}</div></div>` : ""}
-           ${hasTime ? `<div class="sim-change-group"><div class="sim-change-gtitle">기간 소요 항목 (경력·학사)</div><div class="sim-roi-grid">${renderChangeCards(ch.timeItems, r.cut_failed)}</div></div>` : ""}`;
-      const gradeLabel = r.regime === "pass_fail_screen"
-        ? "서류 적부 (공식 기준)"
-        : `${r.data_grade}${r.sample_n ? ` (n=${r.sample_n})` : ""}`;
-      const stageInfoHtml = `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-        <span class="sim-tag is-strong">${esc(gradeLabel)}</span>
-        <span><strong>전형 단계:</strong> ${esc((r.stages||["서류","면접"]).join(" → "))}</span>
-        ${r.has_next_exam ? `<span class="sim-stage-notice">이 확률은 서류 단계 기준</span>` : ""}
-        ${r.stage_note ? `<span>· ${esc(r.stage_note)}</span>` : ""}
-      </div>${r.scoring_formula ? `<div class="sim-age-note" style="margin:0 0 8px;color:var(--ink);font-weight:600">공식 정량 기준: ${esc(r.scoring_formula)}</div>` : ""}`;
+    if (isOpen){
       const ageHintHtml = (isFreshOlder && !isBlindHosp && curProf.track === "정규직")
         ? `<div class="sim-age-note">참고(만 ${curProf.age}세·무경력): 비블라인드 사립 정규직은 신졸 연령이 불리할 수 있어 블라인드 국립대·계약직 경력 병행을 권장합니다.</div>`
         : "";
       roiHtml = `
         <div class="sim-roi-box">
-          ${stageInfoHtml}
-          <div class="sim-roi-head">
-            <div class="sim-roi-title">스펙을 바꾸면</div>
-            <button type="button" class="btn sm" data-sim-intel="${esc(r.name)}">병원 상세 보기</button>
-          </div>
-          ${groupsHtml}
+          <div style="font-size:11.5px;color:var(--muted)"><strong>전형 단계:</strong> ${esc((scoreRule(r.name)?.stages || r.stages || ["서류","면접"]).join(" → "))}${r.stage_note && !scoreRule(r.name)?.source ? " · " + esc(r.stage_note) : ""}</div>
+          ${simDetailHtml(r, curProf, ch)}
           ${ageHintHtml}
+          <div style="margin-top:8px"><button type="button" class="btn sm" data-sim-intel="${esc(r.name)}">병원 상세 보기</button></div>
         </div>`;
     }
-    const probText = r.exp_failed ? "경력 미달" : r.cut_failed ? "지원 불가" : r.pf_pass ? "적부 통과"
-      : (r.data_grade === "티어추정" ? "어림 " : "") + simLevelLabel(r.prob, r.cut_failed);
-    const gap = r.viz ? (r.viz.myIdx - r.viz.cutIdx) : 0;
-    const gapTxt = `컷 ${gap >= 0 ? "+" : ""}${gap.toFixed(1)}점`;
-    const nextLbl = (r.stages || []).includes("필기") ? "필기 중심" : ((r.stages || []).includes("AI·인성") ? "AI·인성 중심" : "면접 중심");
-    const rangeText = r.exp_failed
-      ? `경력 ${r.req_exp_months}개월+ 필수`
-      : r.cut_failed
-        ? `토익 ${r.official_toeic_cut} 미달`
-        : r.pf_pass
-          ? `자격 충족 · ${nextLbl}`
-          : `${gapTxt}${r.has_next_exam ? " · 서류 기준" : ""}`;
-    const stageStr = (r.stages || ["서류", "면접"]).join("→");
+    const stageStr = (scoreRule(r.name)?.stages || r.stages || ["서류", "면접"]).join("→");
     return `<div class="sim-item ${isOpen ? "is-open" : ""}">
       <button type="button" class="sim-row" data-sim-hosp="${esc(r.name)}">
         <div class="sim-left">
@@ -920,9 +925,9 @@ function renderSimResults(){
           </div>
         </div>
         <div class="sim-right">
-          <div class="sim-prob p-${band}">${probText}</div>
-          <div class="sim-range">${rangeText}</div>
-          <div class="sim-bar${r.data_grade === "티어추정" ? " is-guess" : ""}"><i style="width:${Math.min(100, Math.max(0, r.prob))}%;background:${barColor}"></i></div>
+          <div class="sim-prob p-${band}">${esc(vd.text)}</div>
+          <div class="sim-range">${esc(vd.sub)}</div>
+          ${vd.pct == null ? "" : `<div class="sim-bar"><i style="width:${Math.min(100, Math.max(0, vd.pct))}%;background:${barColor}"></i></div>`}
         </div>
       </button>
       ${roiHtml}
@@ -949,6 +954,7 @@ function renderSimResults(){
     if (SIM_OPEN_HOSP) focusSimHospital(SIM_OPEN_HOSP);
     else renderSimResults();
   }));
+  bindScoreInputs($("simList"));
   $("simList").querySelectorAll("[data-sim-intel]").forEach(btn => btn.addEventListener("click", (e) => {
     e.stopPropagation();
     openIntelSheet(btn.dataset.simIntel);
