@@ -905,6 +905,31 @@
       ]
     },
     {
+      "id": "knuh_recruiter",
+      "adapter": "recruiter",
+      "host": "knuh.recruiter.co.kr",
+      "site_url": "https://knuh.recruiter.co.kr/career/job",
+      "default_hospital": "경북대학교병원",
+      "hospitals": [
+        {
+          "name": "경북대학교병원",
+          "tier": "상급종합",
+          "region": "대구",
+          "place": "대구 중구",
+          "match": []
+        },
+        {
+          "name": "칠곡경북대학교병원",
+          "tier": "상급종합",
+          "region": "대구",
+          "place": "대구 북구",
+          "match": [
+            "칠곡"
+          ]
+        }
+      ]
+    },
+    {
       "id": "knuh",
       "adapter": "generic_html",
       "list_url": "https://www.knuh.kr/content/04information/02_01.asp",

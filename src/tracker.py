@@ -1403,7 +1403,8 @@ def _run_scan_locked(
     agg_seen_sigs: set = set()
     direct_cores: set = set()  # (병원, 괄호 뺀 제목 핵심, 마감일)
     closed_official: dict = {}
-    direct_titles: dict = {}  # 공식 공고 제목 → 병원 표기
+    direct_titles: dict = {}
+    closed_titles: Dict[str, set] = {}  # 공식 공고 제목 → 병원 표기
     today_iso = kst_today().isoformat()
     sound_tiers_cfg = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
 
@@ -1457,8 +1458,11 @@ def _run_scan_locked(
             elif j["deadline"]:
                 key = _official_closed_key(j, norm_org)
                 closed_official[key] = max(j["deadline"], closed_official.get(key, ""))
+                closed_titles.setdefault(_full_title_key(j["field"]), set()).add(norm_org)
         else:
-            if _copy_of_closed_official(j, norm_org, closed_official) or _same_as_official_title(j, norm_org, direct_titles):
+            # 공식 게시판에서 마감된 공고가 채용사이트(잡알리오 등)에 열린 것처럼 남는 경우도 버린다
+            if _copy_of_closed_official(j, norm_org, closed_official) or _same_as_official_title(j, norm_org, direct_titles) \
+                    or _same_as_official_title(j, norm_org, closed_titles):
                 continue
             if (norm_org, _core_title_key(j["field"], j["org"]), j["deadline"]) in direct_cores:
                 continue
