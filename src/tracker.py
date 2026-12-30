@@ -38,6 +38,9 @@ from src.classifier import (
     classify_employment,
     days_left,
     extract_job_specs,
+    is_ad,
+    is_excluded_non_radiographer_title,
+    is_ad,
     is_excluded_non_radiographer_title,
     is_radiographer_job,
     is_result_notice,
@@ -76,7 +79,8 @@ def summarize_history(entries: List[Dict[str, Any]], today: Optional[dt.date] = 
     today = today or dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     lo, hi = f"{today.year - 1}-{today.month:02d}", f"{today.year}-{today.month:02d}"
     entries = sorted(
-        (e for e in entries if lo <= str(e.get("month") or "")[:7] <= hi),
+        (e for e in entries if lo <= str(e.get("month") or "")[:7] <= hi
+         and not is_excluded_non_radiographer_title(str(e.get("field") or ""))),
         key=lambda e: str(e.get("month") or ""), reverse=True,
     )
     if not entries:
@@ -347,6 +351,7 @@ def _merge_two_agg_jobs(base: Dict[str, Any], other: Dict[str, Any]) -> Dict[str
 
 def _merge_duplicate_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Merge cross-aggregator duplicate postings while keeping direct hospital portal jobs intact."""
+    jobs = [x for x in jobs if not is_ad(str(x.get("field") or ""), str(x.get("org") or ""))]
     # Final safety: never merge closed jobs into open jobs
     open_only = [j for j in jobs if not j.get("closed")]
     closed_only = [j for j in jobs if j.get("closed")]

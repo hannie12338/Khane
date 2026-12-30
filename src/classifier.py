@@ -53,6 +53,14 @@ RESULT_NOTICE_RE = re.compile(
 )
 
 
+AD_RE = re.compile(r"손해\s*보험|생명\s*보험|신한\s*(?:라이프|금융)|보험\s*(?:전문|컨설)|컨설팅\s*(?:과장|팀장)|개원\s*컨설팅")
+
+
+def is_ad(title: str, org: str = "") -> bool:
+    """채용 공고가 아닌 보험·컨설팅 모집 광고."""
+    return bool(AD_RE.search(f"{org} {title}"))
+
+
 def is_result_notice(title: str) -> bool:
     return bool(RESULT_NOTICE_RE.search(title or ""))
 
@@ -62,6 +70,8 @@ def is_excluded_non_radiographer_title(title: str) -> bool:
     s = title or ""
     if not s:
         return False
+    if AD_RE.search(s):  # 보험 설계사·개원 컨설팅 모집 광고
+        return True
     if EXPLICIT_RAD_TITLE_RE.search(s) or OMNIBUS_HEALTH_RE.search(s):
         return False
     return bool(EXCLUDE_OTHER_ROLE_RE.search(s))

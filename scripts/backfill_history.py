@@ -83,9 +83,12 @@ def apply_official(hist):
     added = 0
     for org, full in orgs.items():
         lst = [x for x in hist.get(org, []) if not str(x.get("id", "")).startswith("of-")]
+        checked = next(r.get("checked", "") for r in rows if r["org"] == org)
         dropped = []
         if full:
-            dropped = [x for x in lst if str(x.get("id", "")).startswith(("ru-", "bf-")) and str(x.get("month")) >= since]
+            # 확인한 날 이전 공고는 공식 목록이 전부다(수집분과 겹쳐 두 번 세지 않게). 그 뒤에 새로 모인 공고는 남긴다.
+            dropped = [x for x in lst if since <= str(x.get("month")) <= checked[:7]
+                       and not (str(x.get("deadline") or "") > checked and not str(x.get("id", "")).startswith(("ru-", "bf-")))]
             lst = [x for x in lst if x not in dropped]
         have = list(lst)
         seq = {}
