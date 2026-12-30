@@ -272,7 +272,7 @@ function scoreRowsHtml(rule, name, prof, inp){
   const rows = [
     ["교육사항 (석차율)", 30, r.edu, r.edu == null ? "석차율을 넣어줘" : `석차율 ${inp.rank}%`],
     ["국가고시", rule.weights.kuksi, r.kk, r.kk == null ? "위 국시 점수 칸을 채워줘" : `${prof.kuksi} / 250`],
-    ["어학 (토익)", rule.weights.toeic, r.lang, Number(prof.toeic) < rule.min_toeic ? `${rule.min_toeic} 미만은 지원 불가` : `${prof.toeic} / 990`],
+    ["어학 (토익)", rule.weights.toeic, r.lang, Number(prof.toeic) < rule.min_toeic ? `${rule.min_toeic} 미만은 0점` : `${prof.toeic} / 990`],
     ["NCS 직업기초", rule.weights.ncs, r.ncs, r.ncs == null ? "예상 정답률을 넣어줘" : `${inp.ncs}% 예상`],
   ].map(([k, max, v, how]) => `<tr><td>${k}<div class="sc-how">${esc(how)}</div></td><td>${f(v)} / ${max}</td></tr>`).join("");
   const sum = r.total != null ? `합계 <b>${f(r.total)}점</b>` : r.fixed != null ? `NCS 빼고 <b>${f(r.fixed)}점</b> / 70` : "빈칸을 채우면 합계가 나와요";
@@ -293,7 +293,6 @@ function simVerdict(r){
   const rule = scoreRule(r.name);
   if (rule?.type === "quant"){
     const prof = SIM_LAST_PROF || loadSimProfile(), inp = scoreInputs();
-    if (Number(prof.toeic) < (rule.min_toeic || 0)) return v("low", "지원 불가", `토익 ${rule.min_toeic} 미달`);
     const q = quantScore(rule, prof, inp), cuts = parseCuts(inp.cuts?.[r.name]);
     if (q.total == null) return v("mid", "점수 계산", "눌러서 석차·NCS 입력");
     const t = Math.round(q.total * 10) / 10, pts = `예상 ${t.toFixed(1)}점`;
