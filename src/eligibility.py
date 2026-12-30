@@ -20,6 +20,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
+from src.detail_readers import detail_html, has_reader
 from src.http_client import DEFAULT_HEADERS, SSL_CTX, fetch
 from src.storage import load_json, save_json
 
@@ -38,7 +39,7 @@ SITE_VER = 1  # 채용사이트 상세 페이지에서 마감일·시각을 확�
 SITE_LIMIT = 40  # 한 번 실행에서 새로 확인하는 공고 수
 SITE_HOSTS = ("saramin", "jobkorea", "medijob", "incruit", "nursejob", "work24")
 TIME_SITES = ("saramin", "jobkorea", "medijob", "incruit", "nursejob")  # 의원 공고는 이 사이트만 시각을 확인
-GRAD_VER = 6  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강 및 본문 재시도 완화)
+GRAD_VER = 7  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강, 7: 그림 공고 사이트 읽기·면허 소지자 구분)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
@@ -106,6 +107,15 @@ def grad_no(text: str) -> bool:
     text = _GRAD_DOC.sub(" ", text)
     return next(_grad_hits(text), None) is not None
 
+_LIC_ONLY = re.compile(r"면허\s*(?:증\s*)?(?:를\s*)?(?:소지|보유|취득)\s*(?:한\s*)?자")
+
+
+def license_only(text: str) -> bool:
+    """'방사선사 면허 소지자'만 적혀 있는가(졸업예정 언급이 없는 경우)."""
+    text = re.sub(r"\s+", " ", text or "")
+    return bool(_LIC_ONLY.search(text)) and not grad_ok(text) and not grad_no(text)
+
+
 _SECTION = re.compile(r"응시\s*자격|지원\s*자격|자격\s*요건|자격\s*조건|필수\s*(?:사항|조건)|\[필수\]")
 _EXP = re.compile(
     r"(?:\d{3}\s*병상[^.■○●▪]{0,40}?)?"
@@ -143,6 +153,9 @@ def image_urls(raw: str, base: str) -> List[str]:
     body = htmllib.unescape(m.group(1)) if m else raw
     out: List[str] = []
     for src in re.findall(r'<img[^>]+src=["\']([^"\']+)', body, re.I):
+        if src.startswith("data:image/"):  # 본문에 통째로 넣은 그림
+            out.append(re.sub(r"\s+", "", htmllib.unescape(src)))
+            continue
         url = urllib.parse.urljoin(base, htmllib.unescape(src))
         if url.startswith("http") and url not in out and not re.search(
                 r"logo|icon|btn|banner|\.svg|\.gif|/skin/|/common/|/builder/|youtube\.com", url, re.I):
@@ -625,6 +638,8 @@ def agg_detail(url: str, getter: Callable[[str], str]) -> Optional[Dict[str, str
 
 
 def _get_page(url: str) -> str:
+    if has_reader(url) and "uuhrecruit" not in url:
+        return detail_html(url)
     if "recruiter.co.kr/app/" in url:
         from src.adapters.platforms import recruiter_page
 
@@ -843,38 +858,59 @@ def update_eligibility(
         finish()
     # 졸업예정자 지원 가능 여부: 본문 글 → 없으면 그림을 읽는다. 조금씩 나눠서 하고 결과는 다시 안 읽는다.
     checked = 0
+    custom = getter is _get_page
     for j in sorted(jobs, key=lambda x: (x.get("tier") == "일반종합", x.get("deadline") or "9999")):
         if checked >= GRAD_LIMIT or time.monotonic() - started > budget_sec + 10:
             break
         url, jid = j.get("url") or "", j.get("id")
+        reader = has_reader(url)
         if j.get("closed") or j.get("tier") not in TIERS or not url.startswith("http") \
-                or url == j.get("site") or stuck.get(jid, 0) >= MAX_STUCK:
+                or (url == j.get("site") and not reader) or stuck.get(jid, 0) >= MAX_STUCK:
             continue
         entry = dict(entries.get(jid) or {"req": "", "block": False, "auto": True})
-        if entry.get("gv", 0) >= GRAD_VER or entry.get(GRAD_TRIES_KEY, 0) >= MAX_TRIES:
+        if entry.get("gm") or entry.get("gv", 0) >= GRAD_VER:  # gm: 사람이 원문을 보고 정한 것
+            continue
+        # 여러 번 못 읽은 공고도 버리지 않고 하루에 한 번은 다시 본다(기회를 놓치지 않게)
+        if entry.get(GRAD_TRIES_KEY, 0) >= MAX_TRIES and entry.get("gtd") == day_now:
             continue
         title = j.get("field") or ""
         found = grad_ok(title)
+        body, unread = "", False
         if not found:
             begin(jid)
             try:
-                info = agg_detail(url, getter)
-                raw = info["raw"] if info else getter(url)
-                body = info["body"] if info else page_text(raw)
+                if reader and custom:
+                    info, raw = None, detail_html(url, title)
+                    body = page_text(raw)
+                else:
+                    info = agg_detail(url, getter)
+                    raw = info["raw"] if info else getter(url)
+                    body = info["body"] if info else page_text(raw)
                 if not grad_ok(body):  # 글에 없으면 본문 그림도 읽는다
-                    body = f"{body} {ocr_images(image_urls(raw, url), image_getter)}"
+                    pictures = image_urls(raw, url)
+                    seen = ocr_images(pictures, image_getter)
+                    unread = bool(pictures) and not seen
+                    body = f"{body} {seen}"
             except Exception as e:
                 print(f"[eligibility 졸예] {j.get('org')}: {e}")
                 body = ""
             found = grad_ok(body)
             checked += 1
-            if not found and not re.search(r"면허|자격요건|자격조건|응시자격|지원자격", body):  # 못 읽었으면 '없음'으로 단정하지 않는다
+            lic = license_only(body)
+            # 못 읽었으면 '없음'으로 단정하지 않는다
+            if not (found or lic or grad_no(body)) and (unread or not re.search(r"면허|자격요건|자격조건|응시자격|지원자격", body)):
                 entry[GRAD_TRIES_KEY] = entry.get(GRAD_TRIES_KEY, 0) + 1
+                entry["gtd"] = day_now
                 entries[jid] = entry
                 done += 1
                 finish()
                 continue
-        entry.update({"grad": found, "gno": (not found) and grad_no(body), "gv": GRAD_VER})
+        no = (not found) and grad_no(body)
+        entry.update({"grad": found, "gno": no, "lic": (not found) and license_only(body), "gv": GRAD_VER})
+        if body and entry.get("auto") and entry.get("req") in ("", UNKNOWN, None):  # 읽은 김에 경력 조건도
+            result = classify(body, title)
+            if result["req"] != UNKNOWN:
+                entry.update(result)
         entries[jid] = entry
         done += 1
         finish()

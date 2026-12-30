@@ -412,6 +412,36 @@ def test_p1_collection_reliability() -> None:
         src_code = inspect.getsource(getattr(tr_mod, fn_name))
         assert "today = kst_today()" in src_code, f"{fn_name} must define today"
     assert "portal_health[pid]" not in inspect.getsource(tr_mod._run_clinic_sweep_locked)
+    from src.eligibility import image_urls, license_only
+    from src.detail_readers import detail_html, has_reader
+    import json as _json
+
+    assert license_only("자격요건: 방사선사 면허증 소지자만 지원 가능")
+    assert not license_only("면허 소지자 또는 2027년 2월 취득 예정자")
+    assert image_urls('<img src="data:image/png;base64,iconAAAA">', "https://x/")[0].startswith("data:image/")
+
+    def fake_send(url, data=None, headers=None):
+        if "getJobAllList" in url:
+            return _json.dumps({"resultData": [{"projectidx": 7, "jobidx": 99}]})
+        if "getProjectJob" in url:
+            assert _json.loads(data) == {"projectidx": 7, "jobidx": 99}
+            return _json.dumps({"resultData": [{"contents": "<img src=a.png>"}]})
+        if "AnnouncementDetail" in url:
+            return _json.dumps({"recruitAnnouncementDetail": {"recrDesc": "<p>본문</p>"}})
+        if "UIDL" in url:
+            return 'for(;;);' + _json.dumps([{"state": {"9": {"text": "<p>면허 소지자</p>"}}}])
+        uidl = {"Vaadin-Security-Key": "k", "syncId": 0, "state": {"5": {"caption": "영상의학팀 방사선사 채용"}}}
+        return _json.dumps({"v-uiId": 1, "uidl": _json.dumps(uidl)})
+
+    schmc = "https://jobapplication.schmc.ac.kr/x#project=7"
+    chamc = "https://recruit.chamc.co.kr/page.ckd#/recruit/announcement/RG1-001/RG1"
+    uuh = "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/"
+    assert has_reader(schmc) and has_reader(chamc) and has_reader(uuh)
+    assert detail_html(schmc, send=fake_send) == "<img src=a.png>"
+    assert detail_html(chamc, send=fake_send) == "<p>본문</p>"
+    assert "면허" in detail_html(uuh, "영상의학팀 방사선사 채용", send=fake_send)
+    assert detail_html(uuh, "없는 공고", send=fake_send) == ""
+
     assert _grad_ok("방사선사 면허 소지(예정)자")
     assert _grad_ok("2027년 2월 졸업예정자 및 면허 발급예정자")
     assert _grad_ok("졸예 가능")

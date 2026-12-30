@@ -26,7 +26,9 @@
       "td": "2027-01-04",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "gm": true,
+      "lic": true
     },
     "a08ed88226d6fcb0": {
       "req": "",
@@ -1675,7 +1677,9 @@
       "td": "2027-01-04",
       "grad": true,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "gm": true,
+      "lic": false
     },
     "7cdc5112f6bb05c2": {
       "req": "RI취급 일반면허 필수 (원문 확인)",
@@ -1688,7 +1692,9 @@
       "td": "2027-01-04",
       "grad": true,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "gm": true,
+      "lic": false
     },
     "ba7bf86a173d8792": {
       "req": "이미지 공고 — 원문에서 확인 필요",
