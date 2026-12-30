@@ -6178,21 +6178,6 @@
       "gno": false,
       "gv": 6
     },
-    "5e3d3c03d0f42e34": {
-      "req": "공고 경력란: 경력 3년↑",
-      "block": true,
-      "auto": true,
-      "time": "23:59",
-      "tv": 3,
-      "td": "2027-01-20",
-      "gt": 3,
-      "sdl": "2027-01-20",
-      "time_site": true,
-      "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612210000713",
-      "sver": 1,
-      "sd_for": "2099-12-31",
-      "gt_srv": 3
-    },
     "a5153b83cc27c410": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -6222,19 +6207,6 @@
       "grad": false,
       "gno": false,
       "gv": 6
-    },
-    "161072225c91a01a": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 3,
-      "td": "2099-12-31",
-      "gt": 3,
-      "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002111",
-      "sver": 1,
-      "sd_for": "2099-12-31",
-      "gt_srv": 3
     },
     "525b006bf01f2a69": {
       "req": "공고 경력란: 경력무관",
@@ -8814,18 +8786,6 @@
       "td": "2099-12-31",
       "time": ""
     },
-    "f92dfac9bb88b77b": {
-      "req": "필수 경력 조건 안 보임 (원문도 확인)",
-      "block": false,
-      "auto": true,
-      "rv": 3,
-      "time": "",
-      "tv": 3,
-      "td": "2026-12-30",
-      "grad": false,
-      "gno": false,
-      "gv": 6
-    },
     "e25df20a8a9b3b02": {
       "req": "",
       "block": false,
@@ -9247,144 +9207,66 @@
       "td": "2099-12-31",
       "time": ""
     },
-    "3bbe0b0c3ca69afc": {
+    "1766b8a014fa38ee": {
       "req": "",
       "block": false,
       "auto": true,
-      "sdl": "2027-02-28",
-      "time": "23:59",
-      "time_site": true,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55962754",
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K160012612170036&infoTypeCd=VALIDATION",
       "sver": 1,
-      "sd_for": "2027-01-02",
+      "sd_for": "2026-12-31",
       "tv": 3,
-      "td": "2027-02-28",
-      "grad": false,
-      "gno": false,
-      "gv": 6
+      "td": "2099-12-31",
+      "time": "",
+      "gt_srv": 1
     },
-    "56c6afd81cb233ae": {
-      "req": "",
+    "207518056514c151": {
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "sdl": "2027-01-27",
-      "time": "23:59",
-      "time_site": true,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55937183",
-      "sver": 1,
-      "sd_for": "2027-01-27",
+      "time": "",
+      "tv": 3,
+      "td": "2027-01-07",
+      "gt_srv": 1
+    },
+    "b9bb1f43df1ac289": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
       "tv": 3,
       "td": "2027-01-27",
-      "grad": true,
-      "gno": false,
-      "gv": 6
+      "gt_srv": 1
     },
-    "6fff520a068a5ed2": {
-      "req": "",
+    "0dc5f772f9cf2073": {
+      "req": "공고 경력란: 신입",
       "block": false,
       "auto": true,
-      "sdl": "2027-01-29",
-      "time": "23:59",
-      "time_site": true,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55963985",
-      "sver": 1,
-      "sd_for": "2027-01-29",
-      "tv": 3,
-      "td": "2027-01-29",
-      "grad": true,
-      "gno": false,
-      "gv": 6
-    },
-    "1190825f06196cac": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "sdl": "2027-01-29",
-      "time": "23:59",
-      "time_site": true,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55964546",
-      "sver": 1,
-      "sd_for": "2027-01-29",
-      "tv": 3,
-      "td": "2027-01-29",
-      "grad": false,
-      "gno": false,
-      "gv": 6
-    },
-    "6b1a980c8d4f63e7": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "sdl": "2099-12-31",
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55960105",
-      "sver": 1,
-      "sd_for": "2099-12-31",
+      "time": "",
       "tv": 3,
       "td": "2099-12-31",
-      "time": "",
-      "grad": false,
-      "gno": false,
-      "gv": 6
+      "gt_srv": 1
     },
-    "72b2ecde63bdcfab": {
+    "00e02c484ac30acd": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31",
+      "gt_srv": 1
+    },
+    "bbc2c8a4b13b3027": {
       "req": "",
       "block": false,
       "auto": true,
-      "sdl": "2099-12-31",
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55939663",
-      "sver": 1,
-      "sd_for": "2099-12-31",
-      "tv": 3,
-      "td": "2099-12-31",
-      "time": "",
-      "grad": false,
-      "gno": false,
-      "gv": 6
+      "gt_srv": 1
     },
-    "3429833de8245b35": {
+    "0ed4c14ad98ec111": {
       "req": "",
       "block": false,
       "auto": true,
-      "sdl": "2099-12-31",
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55937957",
-      "sver": 1,
-      "sd_for": "2099-12-31",
-      "tv": 3,
-      "td": "2099-12-31",
-      "time": "",
-      "grad": false,
-      "gno": false,
-      "gv": 6
-    },
-    "4299ec56b7778bfe": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "sdl": "2099-12-31",
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55951872",
-      "sver": 1,
-      "sd_for": "2099-12-31",
-      "tv": 3,
-      "td": "2099-12-31",
-      "time": "",
-      "grad": true,
-      "gno": false,
-      "gv": 6
-    },
-    "020ce39e612fe547": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "sdl": "2099-12-31",
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55955103",
-      "sver": 1,
-      "sd_for": "2099-12-31",
-      "tv": 3,
-      "td": "2099-12-31",
-      "time": "",
-      "grad": true,
-      "gno": false,
-      "gv": 6
+      "gt_srv": 1
     }
   },
   "wk": {
@@ -9516,7 +9398,6 @@
     "bd14aa125b8a4fdd": "",
     "6944fc9fce9df2ec": "토",
     "1cd3b5187b85708e": "",
-    "228c0ddcd112535f": "토",
-    "4299ec56b7778bfe": "토"
+    "228c0ddcd112535f": "토"
   }
 }
