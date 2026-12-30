@@ -5081,7 +5081,7 @@
       "time": "",
       "tv": 3,
       "td": "2099-12-31",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "6daa4c3cabe57045": {
@@ -5503,7 +5503,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55584563",
       "sver": 1,
       "sd_for": "2027-01-15",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "ee9962a6bb9c0a2a": {
       "req": "공고 경력란: 경력무관",
@@ -5758,7 +5758,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804525",
       "sver": 1,
       "sd_for": "2027-01-16",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "6cdd4b236c16b5e7": {
       "req": "공고 경력란: 경력무관",
@@ -5789,7 +5789,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3776791",
       "sver": 1,
       "sd_for": "2027-01-17",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "c5d54ae969a9fe24": {
       "req": "공고 경력란: 경력무관",
@@ -5868,7 +5868,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3803425",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "e2216b1d673a6f91": {
       "req": "공고 경력란: 경력무관",
@@ -6073,7 +6073,7 @@
       "sver": 1,
       "sd_for": "2027-02-12",
       "gt": 3,
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "56c5a9dc6d1f7a42": {
       "req": "공고 경력란: 경력무관",
@@ -6242,7 +6242,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800069",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "ef60911fa3566067": {
       "req": "공고 경력란: 경력 1년 이상",
@@ -6272,7 +6272,7 @@
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612210000713",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "a5153b83cc27c410": {
       "req": "공고 경력란: 경력무관",
@@ -6315,7 +6315,7 @@
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002111",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "525b006bf01f2a69": {
       "req": "공고 경력란: 경력무관",
@@ -6464,7 +6464,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3792120",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "a35480dd67b21708": {
       "req": "공고 경력란: 신입/경력",
@@ -6493,7 +6493,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3572091",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "b4da4ab816a01f5d": {
       "req": "공고 경력란: 경력무관",
@@ -6537,7 +6537,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3777009",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "cdc524dc0ed555b6": {
       "req": "공고 경력란: 경력무관",
@@ -6566,7 +6566,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3679590",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "ded0481d66898543": {
       "req": "공고 경력란: 경력무관",
@@ -6625,7 +6625,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3720663",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "6f5b3b4d9a450de5": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -6797,7 +6797,7 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3770005",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "020ce39e612fe547": {
       "req": "공고 경력란: 경력무관",
@@ -7658,7 +7658,7 @@
       "block": false,
       "auto": true,
       "gt": 3,
-      "gt_srv": 2
+      "gt_srv": 3
     },
     "935b51f8ae15f27c": {
       "req": "",
@@ -8955,6 +8955,18 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": ""
+    },
+    "f92dfac9bb88b77b": {
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "block": false,
+      "auto": true,
+      "rv": 3,
+      "time": "",
+      "tv": 3,
+      "td": "2026-12-30",
+      "grad": false,
+      "gno": false,
+      "gv": 6
     }
   },
   "wk": {
