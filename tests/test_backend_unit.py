@@ -219,10 +219,11 @@ def main():
         test_site_dates_and_times,
         test_closing_time_reminders,
         test_audit_fixes_1230,
+        test_run_failure_alert,
         test_server_restarts_on_new_code,
     ):
         fn()
-    print("ALL 14 BACKEND UNIT TESTS PASSED")
+    print("ALL 15 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -652,6 +653,39 @@ def test_audit_fixes_1230():
     d = app_server.apply_dismissed({"jobs": [{"id": "1", "tier": "상급종합"}, {"id": "2", "tier": "상급종합"}]}, {"1": "2026-12-30"})
     assert d["jobs"][0]["closed"] and d["summary"]["open_jobs"] == 1
     print("PASS test_audit_fixes_1230")
+
+
+def test_run_failure_alert():
+    """서버 수집 실패 알림: 연속 횟수, 보내는 때, 비밀값 가리기, 실제로 보내는 내용(모의)."""
+    import io, json, os, tempfile
+    from unittest import mock
+    from scripts import alert_run_failure as f
+
+    run = lambda i, c, st="completed": {"id": i, "status": st, "conclusion": c, "created_at": f"2026-12-31T{i:02d}:00:00Z"}
+    assert f.count_streak([run(1, "failure"), run(2, "success"), run(5, None, "in_progress")], "5") == 1
+    assert f.count_streak([run(1, "success"), run(2, "failure"), run(3, "cancelled"), run(4, "failure")], "5") == 3
+    assert [n for n in range(1, 50) if f.should_alert(n)] == [1, 4, 24, 48]
+    log = "Traceback (most recent call last):\n  File x\nNameError: name 'today' is not defined\n"
+    assert f.last_error(log) == "NameError: name 'today' is not defined"
+    leak = f.last_error("URLError: https://api.telegram.org/bot123456:AbC-d/x key=SECRET", ["SECRET"])
+    assert "AbC" not in leak and "SECRET" not in leak, leak
+
+    sent = []
+
+    def fake(req, timeout=0):
+        if "api.github.com" in req.full_url:
+            return io.BytesIO(json.dumps({"workflow_runs": [run(4, "success")]}).encode())
+        sent.append((req.full_url, json.loads(req.data)))
+        return io.BytesIO(b"{}")
+
+    with tempfile.NamedTemporaryFile("w", suffix=".log") as t:
+        t.write(log); t.flush()
+        env = {"TELEGRAM_BOT_TOKEN": "T", "TELEGRAM_CHAT_ID": "C", "GITHUB_RUN_ID": "5", "GITHUB_REPOSITORY": "a/b",
+               "TRACKER_OUTCOME": "failure", "TRACKER_LOG": t.name}
+        with mock.patch.dict(os.environ, env), mock.patch.object(f.urllib.request, "urlopen", fake):
+            assert f.main() == 0
+    assert len(sent) == 1 and "NameError" in sent[0][1]["text"] and sent[0][1]["reply_markup"]["inline_keyboard"][0][0]["url"].endswith("/runs/5")
+    print("PASS test_run_failure_alert")
 
 
 if __name__ == "__main__":

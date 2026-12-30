@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  actions: read  # 실패 알림: 지난 실행이 연속 실패인지 확인
 
 concurrency:
   group: rad-job-tracker
@@ -76,7 +77,8 @@ jobs:
           if [ "${{ github.event.inputs.deep_clinics }}" = "true" ] || { [ "$HOUR_UTC" = "00" ] && [ "$MIN_UTC" -lt 15 ]; }; then
             EXTRA_ARGS="$EXTRA_ARGS --deep-clinics"
           fi
-          python3 src/tracker.py $EXTRA_ARGS
+          set -o pipefail  # 화면에 나온 오류를 실패 알림에 쓰려고 파일로도 남긴다
+          python3 src/tracker.py $EXTRA_ARGS 2>&1 | tee "$RUNNER_TEMP/tracker.log"
           python3 scripts/make_hospital_index.py || true  # 병원 정보가 바뀌었으면 첫 화면용 작은 목록도 맞춘다
 
       - name: Commit updated jobs & state
@@ -117,3 +119,16 @@ jobs:
             done
             exit 1
           fi
+
+      - name: Alert on failure
+        if: failure() || cancelled()  # 전체 시간 초과는 '취소'로 끝난다
+        timeout-minutes: 3
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RAD_SYNC_CODE: ${{ secrets.RAD_SYNC_CODE }}
+          SARAMIN_ACCESS_KEY: ${{ secrets.SARAMIN_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          TRACKER_OUTCOME: ${{ steps.run_tracker.outcome }}
+          TRACKER_LOG: ${{ runner.temp }}/tracker.log
+        run: python3 scripts/alert_run_failure.py
