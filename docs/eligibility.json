@@ -4903,7 +4903,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-01",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "bbc2c8a4b13b3027": {
@@ -4913,7 +4913,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-02",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "a0d47969ed9da52b": {
@@ -4923,7 +4923,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-06",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "ec2d87fc139c93c5": {
@@ -4933,7 +4933,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-06",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "20afe3ab9cd27d60": {
@@ -4943,7 +4943,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-06",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "38d801340c5d6106": {
@@ -4953,7 +4953,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-07",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "207518056514c151": {
@@ -4963,7 +4963,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-07",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "e9858d0362683d46": {
@@ -4973,7 +4973,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-08",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "a41e4ec62ff28799": {
@@ -4983,7 +4983,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-14",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "aff5beab710979c0": {
@@ -4993,7 +4993,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-14",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gt": 3
     },
     "d595d39b9e88145d": {
@@ -5003,7 +5003,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-16",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "805c913baca854dd": {
@@ -5013,14 +5013,14 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-21",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "eb2bd2826e756381": {
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "gt_srv": 1,
+      "gt_srv": 2,
       "time": "18:00",
       "tv": 3,
       "td": "2027-01-23",
@@ -5037,7 +5037,7 @@
       "auto": true,
       "tv": 3,
       "td": "2099-12-31",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3,
       "sdl": "2099-12-31",
       "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K131412612020010&infoTypeCd=VALIDATION",
@@ -5051,7 +5051,7 @@
       "auto": true,
       "tv": 3,
       "td": "2099-12-31",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3,
       "sdl": "2099-12-31",
       "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K162222612160006&infoTypeCd=VALIDATION",
@@ -5064,9 +5064,9 @@
       "block": false,
       "auto": true,
       "time": "",
-      "tv": 2,
+      "tv": 3,
       "td": "2027-02-16",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "31e30963dab55615": {
@@ -5074,9 +5074,9 @@
       "block": true,
       "auto": true,
       "time": "",
-      "tv": 2,
+      "tv": 3,
       "td": "2099-12-31",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "fd64bdff7a5770ff": {
@@ -5084,7 +5084,7 @@
       "block": false,
       "auto": true,
       "time": "",
-      "tv": 2,
+      "tv": 3,
       "td": "2099-12-31",
       "gt_srv": 1,
       "gt": 3
@@ -5507,7 +5507,8 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55584563",
       "sver": 1,
-      "sd_for": "2027-01-15"
+      "sd_for": "2027-01-15",
+      "gt_srv": 1
     },
     "ee9962a6bb9c0a2a": {
       "req": "공고 경력란: 경력무관",
@@ -5761,7 +5762,8 @@
       "sdl": "2027-01-16",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804525",
       "sver": 1,
-      "sd_for": "2027-01-16"
+      "sd_for": "2027-01-16",
+      "gt_srv": 1
     },
     "6cdd4b236c16b5e7": {
       "req": "공고 경력란: 경력무관",
@@ -5791,7 +5793,8 @@
       "sdl": "2027-01-17",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3776791",
       "sver": 1,
-      "sd_for": "2027-01-17"
+      "sd_for": "2027-01-17",
+      "gt_srv": 1
     },
     "c5d54ae969a9fe24": {
       "req": "공고 경력란: 경력무관",
@@ -5869,7 +5872,8 @@
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3803425",
       "sver": 1,
-      "sd_for": "2027-01-22"
+      "sd_for": "2027-01-22",
+      "gt_srv": 1
     },
     "e2216b1d673a6f91": {
       "req": "공고 경력란: 경력무관",
@@ -6073,7 +6077,8 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55831929",
       "sver": 1,
       "sd_for": "2027-02-12",
-      "gt": 3
+      "gt": 3,
+      "gt_srv": 1
     },
     "56c5a9dc6d1f7a42": {
       "req": "공고 경력란: 경력무관",
@@ -6241,7 +6246,8 @@
       "sdl": "2099-12-31",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800069",
       "sver": 1,
-      "sd_for": "2099-12-31"
+      "sd_for": "2099-12-31",
+      "gt_srv": 1
     },
     "ef60911fa3566067": {
       "req": "공고 경력란: 경력 1년 이상",
@@ -6270,7 +6276,8 @@
       "time_site": true,
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612210000713",
       "sver": 1,
-      "sd_for": "2099-12-31"
+      "sd_for": "2099-12-31",
+      "gt_srv": 1
     },
     "a5153b83cc27c410": {
       "req": "공고 경력란: 경력무관",
@@ -6312,7 +6319,8 @@
       "gt": 3,
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002111",
       "sver": 1,
-      "sd_for": "2099-12-31"
+      "sd_for": "2099-12-31",
+      "gt_srv": 1
     },
     "525b006bf01f2a69": {
       "req": "공고 경력란: 경력무관",
@@ -6641,7 +6649,7 @@
       "tv": 3,
       "td": "2027-01-07",
       "gt": 3,
-      "gt_srv": 1
+      "gt_srv": 2
     },
     "66739be1ba9b11fa": {
       "req": "공고 경력란: 경력무관",
@@ -7648,7 +7656,8 @@
       "req": "",
       "block": false,
       "auto": true,
-      "gt": 3
+      "gt": 3,
+      "gt_srv": 1
     },
     "935b51f8ae15f27c": {
       "req": "",

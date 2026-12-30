@@ -18131,6 +18131,23 @@
   ],
   "alt_jobs": [
     {
+      "id": "6f20c2a62ca00731",
+      "org": "재단법인 대한건설기계안전관리원",
+      "title": "대한건설기계안전관리원 제2027-01호 채용 공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=308487",
+      "deadline": "2026-12-30",
+      "days_left": 0,
+      "region": [
+        "전국",
+        "전국"
+      ],
+      "category": "공기업·공공기관",
+      "source": "잡알리오",
+      "salary": "월 300만 (연 ~3,600만)",
+      "salary_est": 3600,
+      "ri_hint": "RI 필요/우대"
+    },
+    {
       "id": "2347d69a24f4810d",
       "org": "한국수력원자력(주)",
       "title": "2026년 제2차 새울원자력본부 기간제근로자 채용",
@@ -18384,23 +18401,6 @@
       "salary": "",
       "salary_est": 0,
       "ri_hint": ""
-    },
-    {
-      "id": "8c759776b445c31a",
-      "org": "(주)한국공업엔지니어링",
-      "title": "본사 비파괴검사원 및 방사선 안전관리자(RI) 모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55592166",
-      "deadline": "2027-01-16",
-      "days_left": 17,
-      "region": [
-        "서울",
-        "서울 송파구"
-      ],
-      "category": "검사·비파괴·안전",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": "RI 필요/우대"
     },
     {
       "id": "f52c2b18360dbe81",
@@ -18658,5 +18658,5 @@
       "ri_hint": "RI 필요/우대"
     }
   ],
-  "alt_synced_ts": 1798586921
+  "alt_synced_ts": 1798598572
 }
