@@ -128,7 +128,7 @@
       "emp": "계약직",
       "time": "23:00",
       "grad": false,
-      "gv": 7,
+      "gv": 8,
       "gno": false,
       "lic": true
     },
@@ -138,7 +138,7 @@
       "emp": "계약직",
       "time": "23:59",
       "grad": false,
-      "gv": 7,
+      "gv": 8,
       "gno": true,
       "lic": false
     },
@@ -334,7 +334,7 @@
       "time": "23:59",
       "rv": 2,
       "grad": false,
-      "gv": 7,
+      "gv": 8,
       "gno": false,
       "lic": true
     },
@@ -1728,7 +1728,9 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "lic": true
+      "lic": true,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "a82ad1cdef2135ea": {
       "req": "",
@@ -3033,7 +3035,8 @@
       "roll": true,
       "gt": 3,
       "gtd": "2026-12-30",
-      "gtd_srv": "2026-12-30"
+      "gtd_srv": "2026-12-30",
+      "cv": 1
     },
     "6bc7868e9a75c5df": {
       "req": "",
@@ -3049,7 +3052,8 @@
       "roll": true,
       "gt": 3,
       "gtd": "2026-12-30",
-      "gtd_srv": "2026-12-30"
+      "gtd_srv": "2026-12-30",
+      "cv": 1
     },
     "0c4d82787d468452": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -4203,12 +4207,13 @@
       "grad": true,
       "gno": false,
       "gv": 7,
-      "sdl": "2026-12-31",
       "time_site": false,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55844148",
       "sver": 1,
       "sd_for": "2026-12-31",
-      "lic": false
+      "lic": false,
+      "sdl": "2026-12-31",
+      "sday": "2026-12-30"
     },
     "a368d768f1b76354": {
       "req": "공고 경력란: 경력무관",
@@ -4220,12 +4225,13 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "sdl": "2026-12-31",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55717447",
       "sver": 1,
       "sd_for": "2026-12-31",
-      "lic": true
+      "lic": true,
+      "sdl": "2026-12-31",
+      "sday": "2026-12-30"
     },
     "914486baab23d45d": {
       "req": "공고 경력란: 경력무관",
@@ -4241,8 +4247,9 @@
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50515449",
       "sver": 1,
       "sd_for": "2026-12-30",
+      "lic": false,
       "sdl": "2026-12-31",
-      "lic": false
+      "sday": "2026-12-30"
     },
     "19b8e2118ade3082": {
       "req": "공고 경력란: 경력무관",
@@ -4254,7 +4261,6 @@
       "grad": false,
       "gv": 6,
       "gno": false,
-      "sdl": "2027-01-01",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55730384",
       "sver": 1,
@@ -4262,7 +4268,9 @@
       "gt": 3,
       "gtd": "2026-12-30",
       "gt_srv": 2,
-      "gtd_srv": "2026-12-30"
+      "gtd_srv": "2026-12-30",
+      "sdl": "2027-01-01",
+      "sday": "2026-12-30"
     },
     "4b32084cc56972ba": {
       "req": "공고 경력란: 경력무관",
@@ -4274,14 +4282,15 @@
       "grad": false,
       "gv": 7,
       "gno": false,
-      "sdl": "2027-01-03",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55755586",
       "sver": 1,
       "sd_for": "2027-01-03",
       "gt": 1,
       "gtd": "2026-12-30",
-      "lic": false
+      "lic": false,
+      "sdl": "2027-01-03",
+      "sday": "2026-12-30"
     },
     "a07943a47be12ef4": {
       "req": "공고 경력란: 경력 1~10년",
@@ -4293,7 +4302,6 @@
       "grad": false,
       "gv": 6,
       "gno": false,
-      "sdl": "2027-01-03",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55753349",
       "sver": 1,
@@ -4301,7 +4309,9 @@
       "gt": 3,
       "gtd": "2026-12-30",
       "gt_srv": 2,
-      "gtd_srv": "2026-12-30"
+      "gtd_srv": "2026-12-30",
+      "sdl": "2027-01-03",
+      "sday": "2026-12-30"
     },
     "e93272dbbc3aeb3b": {
       "req": "공고 경력란: 경력무관",
@@ -4313,7 +4323,6 @@
       "grad": false,
       "gv": 6,
       "gno": false,
-      "sdl": "2027-01-06",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55774268",
       "sver": 1,
@@ -4321,7 +4330,9 @@
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
       "gt": 3,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "sdl": "2027-01-06",
+      "sday": "2026-12-30"
     },
     "11c6dc651ffd63bd": {
       "req": "공고 경력란: 경력무관",
@@ -4333,7 +4344,6 @@
       "grad": false,
       "gv": 6,
       "gno": false,
-      "sdl": "2027-01-06",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55912856",
       "sver": 1,
@@ -4341,7 +4351,9 @@
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
       "gt": 3,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "sdl": "2027-01-06",
+      "sday": "2026-12-30"
     },
     "c24c8ec1b003215c": {
       "req": "공고 경력란: 경력무관",
@@ -4621,12 +4633,13 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "sdl": "2027-01-01",
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50462675",
       "sver": 1,
       "sd_for": "2027-01-27",
-      "lic": false
+      "lic": false,
+      "sdl": "2027-01-01",
+      "sday": "2026-12-30"
     },
     "aebb47868ee1d358": {
       "req": "공고 경력란: 경력 1년이상",
@@ -4655,12 +4668,13 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "sdl": "2026-12-30",
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50455986",
       "sver": 1,
       "sd_for": "2027-02-05",
-      "lic": true
+      "lic": true,
+      "sdl": "2026-12-30",
+      "sday": "2026-12-30"
     },
     "6da29af138533892": {
       "req": "공고 경력란: 경력무관",
@@ -7119,7 +7133,7 @@
       "lic": false
     },
     "507540edf51230bf": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "sdl": "2027-01-24",
@@ -7133,15 +7147,15 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "lic": false
+      "lic": false,
+      "cv": 1
     },
     "5e3d3c03d0f42e34": {
-      "req": "",
-      "block": false,
+      "req": "공고 경력란: 경력 3년↑",
+      "block": true,
       "auto": true,
       "sdl": "2027-01-20",
       "time": "23:59",
-      "time_site": true,
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612210000713",
       "sver": 1,
       "sd_for": "2099-12-31",
@@ -7150,7 +7164,8 @@
       "gt_srv": 4,
       "gt": 4,
       "gtd_srv": "2026-12-30",
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "cv": 1
     },
     "161072225c91a01a": {
       "req": "",
@@ -7167,10 +7182,9 @@
       "gtd": "2026-12-30"
     },
     "b066aaf7cdccd871": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "sdl": "2026-12-30",
       "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55874237&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
       "sver": 1,
       "sd_for": "2026-12-30",
@@ -7181,15 +7195,17 @@
       "gt_srv": 4,
       "roll": true,
       "gtd": "2026-12-30",
-      "gtd_srv": "2026-12-30"
+      "gtd_srv": "2026-12-30",
+      "sdl": "2026-12-30",
+      "sday": "2026-12-30",
+      "cv": 1
     },
     "1190825f06196cac": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "sdl": "2027-01-29",
       "time": "23:59",
-      "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55964546",
       "sver": 1,
       "sd_for": "2026-12-30",
@@ -7199,7 +7215,8 @@
       "gno": false,
       "gv": 6,
       "gt": 3,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "cv": 1
     },
     "14845ffd2974130e": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -7222,7 +7239,6 @@
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "sdl": "2027-01-01",
       "time": "23:59",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55729725",
@@ -7234,13 +7250,14 @@
       "gno": false,
       "gv": 7,
       "lic": true,
-      "roll": true
+      "roll": true,
+      "sdl": "2027-01-01",
+      "sday": "2026-12-30"
     },
     "d625d09f64dfff6b": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "sdl": "2027-01-02",
       "time": "23:59",
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50468264",
@@ -7251,7 +7268,10 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "lic": false
+      "lic": false,
+      "sdl": "2027-01-02",
+      "sday": "2026-12-30",
+      "cv": 1
     },
     "0e647a65535aeab9": {
       "req": "접수 마감(1/5 17:00)까지 면허증 소지해야 지원 가능 (병원 원문)",
@@ -7262,7 +7282,6 @@
       "tv": 3,
       "td": "2027-01-05",
       "gt_srv": 3,
-      "sdl": "2027-01-05",
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612230000082",
       "sver": 1,
       "sd_for": "2027-01-05",
@@ -7272,13 +7291,14 @@
       "gv": 7,
       "grad": false,
       "gno": true,
-      "lic": true
+      "lic": true,
+      "sdl": "2027-01-05",
+      "sday": "2026-12-30"
     },
     "21cf249070e7e711": {
       "req": "경력 1년 이상 필요",
       "block": true,
       "auto": true,
-      "sdl": "2027-01-06",
       "time": "23:59",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55776057",
@@ -7290,15 +7310,15 @@
       "gno": false,
       "gv": 7,
       "lic": true,
-      "roll": true
+      "roll": true,
+      "sdl": "2027-01-06",
+      "sday": "2026-12-30"
     },
     "59d1a30d09509fd5": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "sdl": "2027-01-06",
       "time": "23:59",
-      "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55773905",
       "sver": 1,
       "sd_for": "2027-01-06",
@@ -7307,13 +7327,15 @@
       "grad": true,
       "gno": false,
       "gv": 7,
-      "lic": false
+      "lic": false,
+      "sdl": "2027-01-06",
+      "sday": "2026-12-30",
+      "cv": 1
     },
     "f93271e37a4554f7": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
-      "sdl": "2027-01-07",
       "time": "23:59",
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50495444",
@@ -7324,15 +7346,15 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "lic": false
+      "lic": false,
+      "sdl": "2027-01-07",
+      "sday": "2026-12-30"
     },
     "f72f1c0f04037547": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "sdl": "2027-01-07",
       "time": "23:59",
-      "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55786676",
       "sver": 1,
       "sd_for": "2027-01-07",
@@ -7344,15 +7366,17 @@
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
       "gt": 3,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "sdl": "2027-01-07",
+      "sday": "2026-12-30",
+      "cv": 1
     },
     "f4acc9ece6746056": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "sdl": "2027-01-08",
       "time": "23:59",
-      "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55798212",
       "sver": 1,
       "sd_for": "2027-01-08",
@@ -7364,7 +7388,8 @@
       "gt_srv": 2,
       "gtd_srv": "2026-12-30",
       "gt": 3,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "cv": 1
     },
     "6cfa29bf0fc88483": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -7418,7 +7443,7 @@
       "lic": false
     },
     "c8cf3572cd8d5d02": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "sdl": "2027-01-15",
@@ -7432,15 +7457,15 @@
       "grad": false,
       "gno": false,
       "gv": 7,
-      "lic": true
+      "lic": true,
+      "cv": 1
     },
     "edb585d6c9afdfa9": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "sdl": "2027-01-16",
       "time": "23:59",
-      "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55864911",
       "sver": 1,
       "sd_for": "2027-01-16",
@@ -7450,15 +7475,15 @@
       "gno": false,
       "gv": 7,
       "lic": false,
-      "roll": true
+      "roll": true,
+      "cv": 1
     },
     "9b9a1094b3eb6abb": {
-      "req": "경력 1년 이상 필요",
-      "block": true,
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
       "auto": true,
       "sdl": "2027-01-17",
       "time": "23:59",
-      "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55875818",
       "sver": 1,
       "sd_for": "2027-01-17",
@@ -7467,7 +7492,8 @@
       "grad": true,
       "gno": false,
       "gv": 7,
-      "lic": false
+      "lic": false,
+      "cv": 1
     },
     "2af31cc9378f9d3d": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -7487,12 +7513,11 @@
       "lic": false
     },
     "6027ff2f617f37cb": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "sdl": "2027-01-21",
       "time": "23:59",
-      "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55903271",
       "sver": 1,
       "sd_for": "2027-01-21",
@@ -7502,7 +7527,8 @@
       "gno": false,
       "gv": 6,
       "gt": 3,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "cv": 1
     },
     "56c6afd81cb233ae": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -14770,5 +14796,8 @@
     "69860204e49b5712": "",
     "330a0db4c0155db0": "",
     "e540ed016c33e6ad": "토"
+  },
+  "dead_srv": {
+    "https://www.jobkorea.co.kr/Recruit/GI_Read/5725464": "2026-12-30"
   }
 }

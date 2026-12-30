@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 20:47",
+  "updated": "2026-12-30 22:47",
   "summary": {
     "total_hospitals": 239,
     "active_hospitals": 239,
@@ -11,7 +11,7 @@
     "stale_hospitals": 1,
     "kr_ping_at": "2026-12-30 20:43",
     "remote_alert_status": "unconfigured",
-    "open_jobs": 189,
+    "open_jobs": 187,
     "clinic_open_jobs": 920,
     "alt_open_jobs": 31,
     "new_jobs": 0
@@ -818,30 +818,6 @@
       "beds": 299
     },
     {
-      "id": "521e10cd3f191a9a",
-      "org": "순천향대학교부속구미병원",
-      "tier": "2차대학",
-      "region": "경북",
-      "place": "경북 구미시",
-      "field": "순천향대학교 부속 구미병원 영상의학팀 계약직 방사선사",
-      "dept": "영상의학과",
-      "type": "계약직",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-30",
-      "deadline": "2026-12-31",
-      "closed": false,
-      "note": "사람인 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55875639",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-22 09:32",
-      "beds": 352
-    },
-    {
       "id": "0e647a65535aeab9",
       "org": "강원대학교병원",
       "tier": "2차대학",
@@ -1021,30 +997,6 @@
       "site": "https://nhimc.recruiter.co.kr/",
       "first_seen": "2026-12-21 13:21",
       "beds": 831
-    },
-    {
-      "id": "b3599ea5983b5a96",
-      "org": "경상북도 김천의료원",
-      "tier": "공공·의료원",
-      "region": "경북",
-      "place": "경북 김천시",
-      "field": "[영상의학팀] 초단시간 근로자(단기간 아르바이트) 모집",
-      "dept": "영상의학과",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [
-        "단시간"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-17",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "",
-      "url": "https://gcmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275680",
-      "site": "https://gcmc.recruiter.co.kr/career/home",
-      "first_seen": "2026-12-21 13:21",
-      "beds": 296
     },
     {
       "id": "e4763525df1ff67d",
@@ -2824,6 +2776,28 @@
       "beds": 310
     },
     {
+      "id": "d574a96c7735f6d7",
+      "org": "고창병원",
+      "tier": "일반종합",
+      "region": "전북",
+      "place": "전북 고창군",
+      "field": "고창종합병원 방사선사 모집",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "월 330~360만 (연 ~4,140만)",
+      "salary_est": 4140,
+      "start": "2026-12-30",
+      "deadline": "2027-01-31",
+      "closed": false,
+      "note": "잡코리아 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/5767842/Ext?siteCode=WN",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-21 11:21",
+      "beds": 300
+    },
+    {
       "id": "bf04c9287f10e085",
       "org": "천안충무병원",
       "tier": "일반종합",
@@ -3107,28 +3081,6 @@
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 12:32",
       "beds": 186
-    },
-    {
-      "id": "d574a96c7735f6d7",
-      "org": "고창병원",
-      "tier": "일반종합",
-      "region": "전북",
-      "place": "전북 고창군",
-      "field": "고창종합병원 방사선사 모집",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [],
-      "salary": "월 330~360만 (연 ~4,140만)",
-      "salary_est": 4140,
-      "start": "2026-12-30",
-      "deadline": "2027-04-14",
-      "closed": false,
-      "note": "잡코리아 수집",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/5767842",
-      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-21 11:21",
-      "beds": 300
     },
     {
       "id": "dae0f336ba246ecb",
@@ -26504,6 +26456,28 @@
       "beds": 2453
     },
     {
+      "id": "8821cd13c2f1b947",
+      "org": "칠곡경북대학교병원",
+      "tier": "상급종합",
+      "region": "대구",
+      "place": "대구 북구",
+      "field": "칠곡경북대학교병원 2026년 12월 1차 임시직원 채용공고(방사선사, 수납, 전화예약)",
+      "dept": "기타",
+      "type": "임시직",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-04",
+      "deadline": "2026-12-10",
+      "closed": true,
+      "note": "",
+      "url": "https://www.knuch.kr/content/04info/11_01.asp?proc_type=view&b_num=5105&rtn_url=%2Fcontent%2F04info%2F11%5F01%2Easp",
+      "site": "https://www.knuch.kr/content/04info/11_01.asp",
+      "first_seen": "2026-12-21 13:21",
+      "beds": 959
+    },
+    {
       "id": "51fe7c2687f49589",
       "org": "한양대학교병원",
       "tier": "상급종합",
@@ -27012,28 +26986,6 @@
       "beds": 1778
     },
     {
-      "id": "a8ba6ad2d435984f",
-      "org": "칠곡경북대학교병원",
-      "tier": "상급종합",
-      "region": "대구",
-      "place": "대구 북구",
-      "field": "칠곡경북대학교병원 2026년 12월 5차 임시직원 채용공고(방사선사, 업무보조 보안, 청소)",
-      "dept": "기타",
-      "type": "임시직",
-      "sub": "",
-      "specs": [],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-25",
-      "deadline": "2026-12-30",
-      "closed": true,
-      "note": "13:00 마감 · 접수마감",
-      "url": "https://knuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276370",
-      "site": "https://knuh.recruiter.co.kr/career/job",
-      "first_seen": "2026-12-30 20:44",
-      "beds": 959
-    },
-    {
       "id": "a5098912c814cca3",
       "org": "칠곡경북대학교병원",
       "tier": "상급종합",
@@ -27056,25 +27008,25 @@
       "beds": 959
     },
     {
-      "id": "8821cd13c2f1b947",
+      "id": "a8ba6ad2d435984f",
       "org": "칠곡경북대학교병원",
       "tier": "상급종합",
       "region": "대구",
       "place": "대구 북구",
-      "field": "칠곡경북대학교병원 2026년 12월 1차 임시직원 채용공고(방사선사, 수납, 전화예약)",
+      "field": "칠곡경북대학교병원 2026년 12월 5차 임시직원 채용공고(방사선사, 업무보조 보안, 청소)",
       "dept": "기타",
       "type": "임시직",
       "sub": "",
       "specs": [],
       "salary": "",
       "salary_est": 0,
-      "start": "2026-12-04",
-      "deadline": "",
+      "start": "2026-12-25",
+      "deadline": "2026-12-30",
       "closed": true,
-      "note": "",
-      "url": "https://www.knuch.kr/content/04info/11_01.asp?proc_type=view&b_num=5105&rtn_url=%2Fcontent%2F04info%2F11%5F01%2Easp",
-      "site": "https://www.knuch.kr/content/04info/11_01.asp",
-      "first_seen": "2026-12-21 13:21",
+      "note": "13:00 마감 · 접수마감",
+      "url": "https://knuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276370",
+      "site": "https://knuh.recruiter.co.kr/career/job",
+      "first_seen": "2026-12-30 20:44",
       "beds": 959
     },
     {
@@ -28013,6 +27965,30 @@
       "first_seen": "2026-12-30 06:29"
     },
     {
+      "id": "b3599ea5983b5a96",
+      "org": "경상북도 김천의료원",
+      "tier": "공공·의료원",
+      "region": "경북",
+      "place": "경북 김천시",
+      "field": "[영상의학팀] 초단시간 근로자(단기간 아르바이트) 모집",
+      "dept": "영상의학과",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-17",
+      "deadline": "2026-12-27",
+      "closed": true,
+      "note": "",
+      "url": "https://gcmc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275680",
+      "site": "https://gcmc.recruiter.co.kr/career/home",
+      "first_seen": "2026-12-21 13:21",
+      "beds": 296
+    },
+    {
       "id": "915bc6936b1da767",
       "org": "경상북도 김천의료원",
       "tier": "공공·의료원",
@@ -28035,12 +28011,12 @@
       "beds": 296
     },
     {
-      "id": "ecd4929c860260b7",
+      "id": "dab5ca71f34d3fa0",
       "org": "목포시의료원",
       "tier": "공공·의료원",
       "region": "전남",
       "place": "전남 목포시",
-      "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-11-13 667",
+      "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-11-13",
       "dept": "기타",
       "type": "채용공고",
       "sub": "",
@@ -28055,7 +28031,7 @@
       "note": "",
       "url": "https://www.mokpomc.or.kr/bbs/board.php?bo_table=5_4",
       "site": "https://www.mokpomc.or.kr/bbs/board.php?bo_table=5_4",
-      "first_seen": "2026-12-30 18:09"
+      "first_seen": "2026-12-30 22:47"
     }
   ],
   "alt_jobs": [
@@ -28600,18 +28576,18 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
-        "total": 42,
+        "total": 43,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
             "reg": 0,
-            "other": 4
+            "other": 5
           },
           "11": {
             "reg": 0,
@@ -28659,6 +28635,13 @@
           }
         },
         "recent": [
+          {
+            "month": "2026-12",
+            "field": "[일반-신촌]방사선사(계약직;휴직대체) 연세암)방사선종양학팀 26.12 모집",
+            "type": "계약직",
+            "dept": "방사선종양학과",
+            "src": ""
+          },
           {
             "month": "2026-12",
             "field": "[일반-신촌] 방사선사(계약직:탄력적근로시간제) 세브)영상의학팀 26.12 모집",
@@ -28791,13 +28774,6 @@
             "type": "계약직",
             "dept": "영상의학과",
             "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
-          },
-          {
-            "month": "2026-07",
-            "field": "산부인과 계약직",
-            "type": "계약직",
-            "dept": "산부인과",
-            "src": "https://yuhs.recruiter.co.kr/app/jobnotice/list"
           }
         ]
       },
@@ -28815,8 +28791,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -28940,8 +28916,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29040,8 +29016,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 75,
       "open_rad_jobs": 1,
       "history": {
@@ -29196,18 +29172,18 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 75,
       "open_rad_jobs": 0,
       "history": {
-        "total": 25,
+        "total": 26,
         "regular": 1,
         "last_month": "2026-12",
         "by_month": {
           "12": {
             "reg": 1,
-            "other": 1
+            "other": 2
           },
           "11": {
             "reg": 0,
@@ -29251,6 +29227,13 @@
           }
         },
         "recent": [
+          {
+            "month": "2026-12",
+            "field": "[구로병원]핵의학과 계약직직원 모집",
+            "type": "계약직",
+            "dept": "핵의학과",
+            "src": ""
+          },
           {
             "month": "2026-12",
             "field": "방사선종양학과 정규직",
@@ -29383,13 +29366,6 @@
             "type": "계약직",
             "dept": "영상의학과",
             "src": "https://kumc.recruiter.co.kr/career/career"
-          },
-          {
-            "month": "2026-05",
-            "field": "영상의학과 계약직",
-            "type": "계약직",
-            "dept": "영상의학과",
-            "src": "https://kumc.recruiter.co.kr/career/career"
           }
         ]
       },
@@ -29407,8 +29383,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 75,
       "open_rad_jobs": 0,
       "history": {
@@ -29510,8 +29486,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29577,8 +29553,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29728,17 +29704,17 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 8,
-        "regular": 4,
+        "total": 9,
+        "regular": 5,
         "last_month": "2026-11",
         "by_month": {
           "11": {
-            "reg": 1,
+            "reg": 2,
             "other": 1
           },
           "09": {
@@ -29763,6 +29739,13 @@
           }
         },
         "recent": [
+          {
+            "month": "2026-11",
+            "field": "백남심장센터 방사선사 (정규직)",
+            "type": "정규직",
+            "dept": "혈관조영",
+            "src": ""
+          },
           {
             "month": "2026-11",
             "field": "심장혈관센터 정규직",
@@ -29835,8 +29818,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29884,8 +29867,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -30027,13 +30010,13 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
-        "total": 19,
-        "regular": 3,
+        "total": 20,
+        "regular": 4,
         "last_month": "2026-12",
         "by_month": {
           "12": {
@@ -30041,7 +30024,7 @@
             "other": 2
           },
           "11": {
-            "reg": 1,
+            "reg": 2,
             "other": 2
           },
           "09": {
@@ -30091,6 +30074,13 @@
             "type": "계약직",
             "dept": "영상의학과",
             "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list"
+          },
+          {
+            "month": "2026-11",
+            "field": "가천대길병원 방사선사(정규직) 채용",
+            "type": "정규직",
+            "dept": "기타",
+            "src": ""
           },
           {
             "month": "2026-11",
@@ -30227,12 +30217,12 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
-        "total": 6,
+        "total": 7,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
@@ -30242,7 +30232,7 @@
           },
           "10": {
             "reg": 0,
-            "other": 1
+            "other": 2
           },
           "09": {
             "reg": 0,
@@ -30271,6 +30261,13 @@
             "type": "채용공고",
             "dept": "심장혈관센터",
             "src": "https://inhauh.recruiter.co.kr/career/job"
+          },
+          {
+            "month": "2026-10",
+            "field": "심장내과 심방세동부정맥센터(EP실) 방사선사 채용공고",
+            "type": "채용공고",
+            "dept": "혈관조영",
+            "src": ""
           },
           {
             "month": "2026-10",
@@ -30316,8 +30313,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 45,
       "open_rad_jobs": 0,
       "history": {
@@ -30434,8 +30431,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -30645,8 +30642,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -30748,8 +30745,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -30891,8 +30888,7 @@
           }
         ]
       },
-      "beds": 847,
-      "zero_rad_60d": true
+      "beds": 847
     },
     {
       "name": "충남대학교병원",
@@ -30906,8 +30902,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 75,
       "open_rad_jobs": 2,
       "history": {
@@ -31016,8 +31012,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 75,
       "open_rad_jobs": 0,
       "history": {
@@ -31094,8 +31090,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31150,8 +31146,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 1,
       "open_rad_jobs": 0,
       "history": {
@@ -31200,8 +31196,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 8,
       "open_rad_jobs": 0,
       "history": {
@@ -31250,8 +31246,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31422,8 +31418,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31446,8 +31442,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31553,8 +31549,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31591,8 +31587,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 2,
       "history": {
@@ -31658,8 +31654,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 3,
       "open_rad_jobs": 1,
       "history": {
@@ -31696,8 +31692,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -31858,8 +31854,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -31961,8 +31957,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32068,8 +32064,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32175,8 +32171,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32246,8 +32242,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32284,8 +32280,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 28,
       "open_rad_jobs": 0,
       "history": {
@@ -32308,7 +32304,8 @@
           }
         ]
       },
-      "beds": 836
+      "beds": 836,
+      "zero_rad_60d": true
     },
     {
       "name": "창원경상국립대학교병원",
@@ -32322,8 +32319,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 28,
       "open_rad_jobs": 0,
       "history": {
@@ -32361,8 +32358,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 1,
       "history": {
@@ -32482,8 +32479,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 44,
       "open_rad_jobs": 0,
       "history": {
@@ -32664,8 +32661,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 44,
       "open_rad_jobs": 0,
       "history": {
@@ -32789,8 +32786,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 44,
       "open_rad_jobs": 0,
       "history": {
@@ -32957,8 +32954,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 44,
       "open_rad_jobs": 0,
       "history": {
@@ -33097,8 +33094,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 44,
       "open_rad_jobs": 0,
       "history": {
@@ -33203,8 +33200,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 44,
       "open_rad_jobs": 0,
       "history": {
@@ -33259,8 +33256,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 44,
       "open_rad_jobs": 0,
       "history": {
@@ -33284,7 +33281,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 13:36",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -33470,8 +33467,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 30,
       "open_rad_jobs": 1,
       "history": {
@@ -33685,18 +33682,18 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 40,
       "open_rad_jobs": 1,
       "history": {
-        "total": 28,
+        "total": 29,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
             "reg": 0,
-            "other": 5
+            "other": 6
           },
           "10": {
             "reg": 0,
@@ -33732,6 +33729,13 @@
           }
         },
         "recent": [
+          {
+            "month": "2026-12",
+            "field": "산부인과 외래 초음파 방사선사 채용",
+            "type": "채용공고",
+            "dept": "초음파",
+            "src": ""
+          },
           {
             "month": "2026-12",
             "field": "영상의학과",
@@ -33864,13 +33868,6 @@
             "type": "채용공고",
             "dept": "영상의학과",
             "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
-          },
-          {
-            "month": "2026-06",
-            "field": "방사선종양학과",
-            "type": "채용공고",
-            "dept": "방사선종양학과",
-            "src": "https://recruit.amc.seoul.kr/recruit/career/list.do"
           }
         ]
       },
@@ -33888,7 +33885,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -33974,8 +33971,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 22,
       "open_rad_jobs": 0,
       "history": {
@@ -34056,7 +34053,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -34163,8 +34160,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 9,
       "open_rad_jobs": 1,
       "history": {
@@ -34281,8 +34278,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -34456,8 +34453,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 18,
       "open_rad_jobs": 0,
       "history": {
@@ -34505,7 +34502,8 @@
           }
         ]
       },
-      "beds": 811
+      "beds": 811,
+      "zero_rad_60d": true
     },
     {
       "name": "한림대학교강남성심병원",
@@ -34519,8 +34517,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 18,
       "open_rad_jobs": 0,
       "history": {
@@ -34633,8 +34631,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 18,
       "open_rad_jobs": 0,
       "history": {
@@ -34683,8 +34681,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 18,
       "open_rad_jobs": 0,
       "history": {
@@ -34708,8 +34706,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 18,
       "open_rad_jobs": 0,
       "history": {
@@ -34780,8 +34778,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 60,
       "open_rad_jobs": 1,
       "history": {
@@ -34908,8 +34906,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -34933,8 +34931,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -35036,8 +35034,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 60,
       "open_rad_jobs": 1,
       "history": {
@@ -35129,7 +35127,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 1,
@@ -35283,7 +35281,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -35454,8 +35452,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -35479,8 +35477,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -35503,8 +35501,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 30,
       "open_rad_jobs": 0,
       "history": {
@@ -35653,10 +35651,10 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 30,
-      "open_rad_jobs": 0,
+      "open_rad_jobs": 1,
       "history": {
         "total": 12,
         "regular": 0,
@@ -35788,8 +35786,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 14,
       "open_rad_jobs": 0,
       "history": {
@@ -35938,10 +35936,10 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 14,
-      "open_rad_jobs": 0,
+      "open_rad_jobs": 1,
       "history": {
         "total": 12,
         "regular": 0,
@@ -36073,10 +36071,10 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 12,
-      "open_rad_jobs": 0,
+      "open_rad_jobs": 1,
       "history": {
         "total": 12,
         "regular": 0,
@@ -36208,8 +36206,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
@@ -36282,7 +36280,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 3,
@@ -36399,7 +36397,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -36437,7 +36435,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 1,
@@ -36608,7 +36606,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 3,
@@ -36740,7 +36738,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -36779,8 +36777,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 39,
       "open_rad_jobs": 1,
       "history": {
@@ -36871,8 +36869,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 39,
       "open_rad_jobs": 0,
       "history": {
@@ -36896,8 +36894,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 39,
       "open_rad_jobs": 1,
       "history": {
@@ -36952,8 +36950,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 39,
       "open_rad_jobs": 0,
       "history": {
@@ -37023,7 +37021,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -37166,8 +37164,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -37204,8 +37202,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -37318,8 +37316,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -37425,31 +37423,24 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
-        "total": 2,
+        "total": 1,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
             "reg": 0,
-            "other": 2
+            "other": 1
           }
         },
         "recent": [
           {
             "month": "2026-12",
             "field": "[147회차] 영상의학과 의료기술직 방사선사 채용 안내",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "모집중2026.12.21 00:00~2026.12.27 23:59[147회차] 영상",
             "type": "채용공고",
             "dept": "영상의학과",
             "src": ""
@@ -37470,8 +37461,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -37508,8 +37499,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -37579,8 +37570,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -37646,8 +37637,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -37684,8 +37675,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 75,
       "open_rad_jobs": 3,
       "history": {
@@ -37740,8 +37731,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 30,
       "open_rad_jobs": 0,
       "history": {
@@ -37778,8 +37769,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -37910,10 +37901,10 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 16,
-      "open_rad_jobs": 1,
+      "open_rad_jobs": 0,
       "history": {
         "total": 2,
         "regular": 0,
@@ -37955,8 +37946,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 15,
       "open_rad_jobs": 1,
       "history": {
@@ -37992,8 +37983,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38017,8 +38008,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38042,8 +38033,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38067,8 +38058,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38092,8 +38083,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38117,8 +38108,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38142,8 +38133,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 27,
       "open_rad_jobs": 0,
       "history": {
@@ -38202,8 +38193,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38262,8 +38253,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38287,8 +38278,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38319,7 +38310,7 @@
           },
           {
             "month": "2026-06",
-            "field": "2026년 제31회 직원모집(방사선사_단축근무대체계약직)  공고",
+            "field": "2026년 제31회 직원모집(방사선사_단축근무대체계약직) 공고",
             "type": "계약직",
             "dept": "기타",
             "src": ""
@@ -38347,8 +38338,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38379,7 +38370,7 @@
           },
           {
             "month": "2026-05",
-            "field": "인천광역시의료원 보건직(작업치료사, 물리치료사,  방사선사) 채용 공고",
+            "field": "인천광역시의료원 보건직(작업치료사, 물리치료사, 방사선사) 채용 공고",
             "type": "채용공고",
             "dept": "기타",
             "src": ""
@@ -38407,8 +38398,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -38432,8 +38423,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 11,
       "open_rad_jobs": 0,
       "history": {
@@ -38457,8 +38448,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -38495,7 +38486,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 1,
@@ -38565,7 +38556,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -38604,7 +38595,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 1,
@@ -38682,7 +38673,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -38745,18 +38736,18 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
-        "total": 9,
+        "total": 5,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
             "reg": 0,
-            "other": 7
+            "other": 3
           },
           "02": {
             "reg": 0,
@@ -38785,34 +38776,6 @@
           {
             "month": "2026-12",
             "field": "방사선종양학과 계약직원(방사선사) 채용 공고",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선종양학과 계약직원(방사선사) 채용 공고D-2",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선종양학과 계약직원(방사선사) 채용 공고D-3",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선종양학과 계약직원(방사선사) 채용 공고D-4",
-            "type": "계약직",
-            "dept": "방사선종양학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선종양학과 계약직원(방사선사) 채용 공고D-5",
             "type": "계약직",
             "dept": "방사선종양학과",
             "src": ""
@@ -38847,7 +38810,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -38885,8 +38848,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -39051,7 +39014,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -39267,7 +39230,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 1,
@@ -39305,8 +39268,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 2,
       "open_rad_jobs": 0,
       "history": {
@@ -39355,59 +39318,24 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
-        "total": 8,
+        "total": 3,
         "regular": 0,
         "last_month": "2026-12",
         "by_month": {
           "12": {
             "reg": 0,
-            "other": 8
+            "other": 3
           }
         },
         "recent": [
           {
             "month": "2026-12",
-            "field": "방사선사\u0000\u0000\u0000\u0000 [ 온라인 ] 영상의학과 방사선사 모집 오늘마감 ~ 2026-12-",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선사\u0000\u0000\u0000\u0000 [ 온라인 ] 영상의학과 방사선사 모집~ 2026-12-29",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선사\u0000\u0000\u0000\u0000 [ 온라인 ] 영상의학과 방사선사 모집 D -2 ~ 2026-12-",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선사\u0000\u0000\u0000\u0000 [ 온라인 ] 영상의학과 방사선사 모집 D -3 ~ 2026-12-",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선사\u0000\u0000\u0000\u0000 [ 온라인 ] 영상의학과 방사선사 모집 D -4 ~ 2026-12-",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-12",
-            "field": "방사선사\u0000\u0000\u0000\u0000 [ 온라인 ] 영상의학과 방사선사 모집 D -5 ~ 2026-12-",
+            "field": "방사선사 [ 온라인 ] 영상의학과 방사선사 모집",
             "type": "채용공고",
             "dept": "영상의학과",
             "src": ""
@@ -39570,8 +39498,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -39594,8 +39522,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 16,
       "open_rad_jobs": 14,
       "history": {
@@ -39618,8 +39546,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 32,
       "open_rad_jobs": 2,
       "history": {
@@ -39642,8 +39570,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 34,
       "open_rad_jobs": 19,
       "history": {
@@ -39738,7 +39666,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -39763,7 +39691,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -39787,154 +39715,21 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 14,
       "open_rad_jobs": 0,
       "history": {
-        "total": 41,
+        "total": 1,
         "regular": 0,
         "last_month": "2026-11",
         "by_month": {
           "11": {
             "reg": 0,
-            "other": 41
+            "other": 1
           }
         },
         "recent": [
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
           {
             "month": "2026-11",
             "field": "지원 마감 제2026-88호 직원채용 공고(방사선사-당직전담) 총무팀장 2026-1",
@@ -39957,7 +39752,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -39994,7 +39789,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -40018,8 +39813,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 13,
       "open_rad_jobs": 0,
       "history": {
@@ -40066,7 +39861,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 04:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -40339,8 +40134,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -40363,8 +40158,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 37,
       "open_rad_jobs": 0,
       "history": {
@@ -40387,8 +40182,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 13,
       "open_rad_jobs": 0,
       "history": {
@@ -40479,7 +40274,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -40517,31 +40312,24 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
-        "total": 2,
+        "total": 1,
         "regular": 0,
         "last_month": "2026-11",
         "by_month": {
           "11": {
             "reg": 0,
-            "other": 2
+            "other": 1
           }
         },
         "recent": [
           {
             "month": "2026-11",
             "field": "공고 2026-73 장애인전형(영상의학과 업무지원) 채용공고채용공고",
-            "type": "채용공고",
-            "dept": "영상의학과",
-            "src": ""
-          },
-          {
-            "month": "2026-11",
-            "field": "공고 2026-73 장애인전형(영상의학과 업무지원) 채용공고채용공고 상세보기",
             "type": "채용공고",
             "dept": "영상의학과",
             "src": ""
@@ -40705,7 +40493,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -40781,7 +40569,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -40862,12 +40650,12 @@
       "place": "부산 수영구",
       "portal_id": "hanseohospital",
       "adapter": "generic_html",
-      "site": "http://www.hanseohospital.or.kr/board/boardList.asp?Gubun=4&Key=&KeyWord=&page=1&pagesize=10",
+      "site": "https://www.hanseohospital.or.kr/sub/board/recruit.asp",
       "status": "kr_only",
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-29 15:32",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -40913,7 +40701,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 2,
@@ -41365,7 +41153,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 04:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41465,7 +41253,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41490,8 +41278,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -41538,7 +41326,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 2,
@@ -41658,7 +41446,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41683,7 +41471,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41721,7 +41509,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41746,7 +41534,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41794,7 +41582,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41818,7 +41606,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41894,7 +41682,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -41968,8 +41756,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -41993,7 +41781,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -42185,7 +41973,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -42261,7 +42049,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -42310,8 +42098,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 17,
       "open_rad_jobs": 0,
       "history": {
@@ -42339,121 +42127,16 @@
       "total_scanned": 24,
       "open_rad_jobs": 0,
       "history": {
-        "total": 16,
+        "total": 1,
         "regular": 0,
         "last_month": "2026-08",
         "by_month": {
           "08": {
             "reg": 0,
-            "other": 16
+            "other": 1
           }
         },
         "recent": [
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
-          {
-            "month": "2026-08",
-            "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
-            "type": "채용공고",
-            "dept": "기타",
-            "src": ""
-          },
           {
             "month": "2026-08",
             "field": "번호 185 제목 [마감] 동수원병원 방사선사 모집 작성자 동수원병원 작성일 202",
@@ -42476,7 +42159,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -42537,8 +42220,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 22,
       "open_rad_jobs": 0,
       "history": {
@@ -42561,7 +42244,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -42709,8 +42392,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 21,
       "open_rad_jobs": 0,
       "history": {
@@ -42832,7 +42515,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 08:27",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -42870,8 +42553,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -42918,8 +42601,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -42942,7 +42625,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -42966,8 +42649,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 4,
       "open_rad_jobs": 0,
       "history": {
@@ -42990,8 +42673,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -43027,8 +42710,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -43051,8 +42734,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 14,
       "open_rad_jobs": 0,
       "history": {
@@ -43075,8 +42758,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 1,
       "open_rad_jobs": 0,
       "history": {
@@ -43099,8 +42782,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -43123,8 +42806,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -43147,8 +42830,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -43172,8 +42855,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 20:47",
-      "last_ok": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
+      "last_ok": "2026-12-30 22:47",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -43197,7 +42880,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -43222,7 +42905,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 2,
@@ -43295,7 +42978,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 20:47",
+      "last_checked": "2026-12-30 22:47",
       "last_ok": "2026-12-30 18:40",
       "total_scanned": 0,
       "open_rad_jobs": 0,
