@@ -4031,6 +4031,198 @@
       ]
     },
     {
+      "track_id": "checkup_assoc",
+      "name": "한국건강관리협회(메디체크) · KMI 검진기관",
+      "status": "expected",
+      "status_label": "상·하반기+수시",
+      "schedule": "상반기 2~4월 · 하반기 8~10월 지부별 공채 및 연중 수시",
+      "note": "전국 지부 정규·육아휴직 대체 수시 공고 잦음 · 초음파·검진 경력 우대",
+      "months": [
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "kiha_kosha",
+      "name": "대한산업보건협회(KIHA) · 안전보건공단(KOSHA)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "KOSHA 상반기 3~4월 · 하반기 9~10월 / KIHA 지역본부 수시",
+      "note": "잡알리오 및 협회 채용관 · RI/산업위생/컴활 우대",
+      "months": [
+        3,
+        4,
+        9,
+        10
+      ],
+      "exam_months": [
+        4,
+        10
+      ]
+    },
+    {
+      "track_id": "ktl_ktc_nids",
+      "name": "시험인증·규제기관 (KTL · KTC · KTR · NIDS)",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "상반기 3~5월 · 하반기 9~11월 정기 공채 + 프로젝트 수시",
+      "note": "의료기기 시험·평가 · 잡알리오 공고",
+      "months": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "exam_months": [
+        5,
+        10
+      ]
+    },
+    {
+      "track_id": "health_env_inst",
+      "name": "시·도 보건환경연구원 (환경방사능 연구사·7급)",
+      "status": "expected",
+      "status_label": "지자체별 상·하반기",
+      "schedule": "지자체별 상반기 2~4월 · 하반기 8~10월 경채 공고",
+      "note": "각 시·도청 시험정보 공고 · 석사 또는 관련 경력/자격 요건 확인",
+      "months": [
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "exam_months": [
+        4,
+        10
+      ]
+    },
+    {
+      "track_id": "public_policy_global_rad",
+      "name": "국민연금 장애심사 · 보건산업진흥원(KHIDI) · NECA",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "상반기 3~5월 · 하반기 9~10월 정기 공채",
+      "note": "잡알리오 통합 공시 · 어학·NCS·데이터 자격 우대",
+      "months": [
+        3,
+        4,
+        5,
+        9,
+        10
+      ],
+      "exam_months": [
+        5,
+        10
+      ]
+    },
+    {
+      "track_id": "kmedi_koiha",
+      "name": "의료분쟁조정중재원(K-MEDI) · 의료기관평가인증원",
+      "status": "expected",
+      "status_label": "2026 기준 예상",
+      "schedule": "상반기 3~5월 · 하반기 9~11월 및 결원 수시",
+      "note": "임상 경력 우대 · 잡알리오 공고",
+      "months": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "airport_security",
+      "name": "인천국제공항보안 · 한국공항보안 (X-Ray 검색)",
+      "status": "expected",
+      "status_label": "상·하반기 대규모",
+      "schedule": "상반기 2~4월 · 하반기 8~10월 대규모 신입 공채",
+      "note": "방사선 전공·면허 우대 · RI 불필요",
+      "months": [
+        2,
+        3,
+        4,
+        8,
+        9,
+        10
+      ],
+      "exam_months": [
+        3,
+        9
+      ]
+    },
+    {
+      "track_id": "mfds_reviewer",
+      "name": "식품의약품안전처·평가원 (의료기기 심사관)",
+      "status": "always",
+      "status_label": "분기별 수시",
+      "schedule": "연중 분기별(1·4·7·10월 중심) 부서별 수시 채용",
+      "note": "나라일터 · 식약처 우수인재채용시스템 상시 확인",
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "national_hosp_kdca",
+      "name": "질병관리청 · 국립병원 국가직 경채 (의료기술직)",
+      "status": "always",
+      "status_label": "결원 시 수시",
+      "schedule": "결원 발생 시 연중 수시 공고 (나라일터)",
+      "note": "국립재활원·국립정신건강센터·경찰병원 등 공무원 경채",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exam_months": []
+    },
+    {
+      "track_id": "corrections_mma",
+      "name": "법무부 교정시설(6급) · 병무청(9급) 경채",
+      "status": "always",
+      "status_label": "결원 시 수시",
+      "schedule": "결원 시 연중 수시 채용 (나라일터 자동 수집)",
+      "note": "방사선사 면허 + 경력 요건 공고별 확인",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exam_months": []
+    },
+    {
       "track_id": "corp_inhouse_clinic",
       "name": "수시·상시 트랙 (식약처·국립병원·대기업 사내·의료기기·AI)",
       "status": "always",

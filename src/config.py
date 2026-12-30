@@ -20,6 +20,8 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "fail_alert_threshold": 3,
     "alert_on_failure": True,
     "alert_on_new_job": True,
+    "alert_on_alt_job": False,
+    "alert_alt_keywords": ["국민건강보험", "건강보험심사평가원", "관세청", "군무원", "한국수력원자력", "한수원", "원자력", "근로복지공단", "건강관리협회", "사내의원"],
     "alert_sound_tiers": ["상급종합", "2차대학"],
     "digest_threshold": 4,
     "local_scan_send_alerts": False,

@@ -242,7 +242,7 @@ function altStatusRank(st){
   return st === "stable" ? 0 : st === "apply" ? 1 : st === "boost" ? 2 : 3;
 }
 
-// 주요 정량 공기업 점수 계산기 (65점/100점/55점 체계)
+// 주요 정량 공공·타직종 점수 계산기 (10개 국내 트랙 + 해외 호주/캐나다)
 function evalQuantScore(trackId, ctx, branchName=""){
   const c = ctx.certs;
   if (trackId === "nhis_health"){
@@ -259,9 +259,7 @@ function evalQuantScore(trackId, ctx, branchName=""){
     const ncsP = c.ncs >= 5 ? 15 : c.ncs >= 1 ? 8 : 0;
     pts.push({ label: "NCS 직업교육 5개+(15)", got: ncsP, max: 15, ok: ncsP >= 15, miss: ncsP < 15 ? "NCS교육 5+" : "" });
     const score = pts.reduce((s, p) => s + p.got, 0);
-    const max = 65, safe = 60, border = 48;
-    const missing = pts.filter(p => p.miss).map(p => p.miss);
-    return { score, max, safe, border, missing, pts, note: "2026 공고 기준 63점+ 안정권 (면허번호 발급 완료 필수)" };
+    return { score, max: 65, safe: 60, border: 48, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "2026 공고 기준 63점+ 안정권 (면허번호 발급 완료 필수)" };
   }
   if (trackId === "comwel"){
     const gpaP = ctx.gpa >= 4.0 ? 28 : ctx.gpa >= 3.5 ? 24 : ctx.gpa >= 3.0 ? 20 : ctx.gpa > 0 ? 15 : 0;
@@ -293,7 +291,151 @@ function evalQuantScore(trackId, ctx, branchName=""){
     const score = pts.reduce((s, p) => s + p.got, 0);
     return { score, max: 55, safe: 45, border: 30, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "심평원 행정직 서류 정량 가점 환산" };
   }
+  if (trackId === "nuclear_big4" || trackId === "nuclear_safety_orgs"){
+    const engP = (ctx.toeic >= 850 || SPEAK_RANK[c.speak] >= SPEAK_RANK.IH) ? 35 : (ctx.toeic >= 750 || SPEAK_RANK[c.speak] >= SPEAK_RANK.IM3) ? 28 : ctx.toeic >= 700 ? 20 : 0;
+    const riP = c.ri_level === "sri" ? 45 : (c.ri_level === "ri" || c.nuc) ? 40 : 10;
+    const extraP = (c.hist > 0 && c.hist <= 2 ? 10 : c.hist === 3 ? 6 : 0) + (c.com === 1 || c.data === "eip" ? 10 : c.com === 2 ? 5 : 0);
+    const pts = [
+      { label: "공인어학 토익 800~850+(35)", got: engP, max: 35, ok: engP >= 28, miss: engP < 28 ? "토익 800+" : "" },
+      { label: "RI 일반면허 · 원자력기사(45)", got: riP, max: 45, ok: riP >= 40, miss: riP < 40 ? "RI·원자력기사" : "" },
+      { label: "한능검 · 컴활/정처기 우대(20)", got: extraP, max: 20, ok: extraP >= 15, miss: extraP < 15 ? (c.com !== 1 ? "컴활 1급" : "한능검 2급+") : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 100, safe: 78, border: 58, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "원자력 공기업·안전기관 서류 정량 지표 (어학35·RI/원자력45·우대20)" };
+  }
+  if (trackId === "checkup_assoc"){
+    const expP = ctx.expMonths >= 24 ? 30 : ctx.expMonths >= 12 ? 22 : ctx.expMonths >= 6 ? 15 : 10;
+    const usP = c.us ? 25 : 8;
+    const comP = c.com === 1 ? 15 : c.com === 2 ? 10 : 0;
+    const engP = (ctx.toeic >= 750 || SPEAK_RANK[c.speak] >= SPEAK_RANK.IM2) ? 15 : ctx.toeic >= 650 ? 10 : 5;
+    const histP = (c.hist > 0 && c.hist <= 3) ? 15 : 8;
+    const pts = [
+      { label: "방사선사 면허 · 검진/임상경력(30)", got: expP, max: 30, ok: expP >= 22, miss: expP < 22 ? "경력 1년+" : "" },
+      { label: "초음파 자격·숙련도(25)", got: usP, max: 25, ok: usP >= 20, miss: usP < 20 ? "초음파 자격" : "" },
+      { label: "컴활 1·2급 전산가점(15)", got: comP, max: 15, ok: comP >= 10, miss: comP < 10 ? "컴활 1·2급" : "" },
+      { label: "어학·한국사 기본 우대(30)", got: engP + histP, max: 30, ok: (engP + histP) >= 24, miss: (engP + histP) < 24 ? "토익·한능검" : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 100, safe: 72, border: 52, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "건협(메디체크)·KMI 지부 채용 서류 경쟁력 환산" };
+  }
+  if (trackId === "kiha_kosha"){
+    const licP = 30;
+    const proP = (c.ri_level || c.nuc) ? 30 : c.com === 1 ? 20 : c.com === 2 ? 12 : 5;
+    const engP = (ctx.toeic >= 800 || SPEAK_RANK[c.speak] >= SPEAK_RANK.IM3) ? 20 : ctx.toeic >= 700 ? 14 : 6;
+    const expP = ctx.expMonths >= 12 ? 20 : (c.hist > 0 && c.hist <= 3 ? 14 : 8);
+    const pts = [
+      { label: "방사선사 면허(30)", got: licP, max: 30, ok: true },
+      { label: "RI·안전·전산 자격(30)", got: proP, max: 30, ok: proP >= 20, miss: proP < 20 ? "컴활1·RI" : "" },
+      { label: "토익 800+ / 오픽(20)", got: engP, max: 20, ok: engP >= 14, miss: engP < 14 ? "토익 750+" : "" },
+      { label: "임상·검진 경력 / 한국사(20)", got: expP, max: 20, ok: expP >= 14, miss: expP < 14 ? "한능검·경력" : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 100, safe: 72, border: 54, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "대한산업보건협회·안전보건공단 서류 정량 환산" };
+  }
+  if (trackId === "customs_xray"){
+    const degP = 50;
+    const licP = (c.ri_level || c.ndt) ? 30 : 22;
+    const extraP = (c.com === 1 ? 10 : c.com === 2 ? 6 : 0) + (ctx.toeic >= 750 ? 10 : ctx.toeic >= 650 ? 6 : 0);
+    const pts = [
+      { label: "방사선학과 전공/면허 응시적격(50)", got: degP, max: 50, ok: true },
+      { label: "면허·RI·비파괴 관련 자격(30)", got: licP, max: 30, ok: licP >= 22 },
+      { label: "전산·어학 참고 우대(20)", got: extraP, max: 20, ok: extraP >= 12, miss: extraP < 12 ? "컴활·어학" : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 100, safe: 72, border: 50, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "관세청 전문경력관 다군: 서류 적부 100% 통과, 필기(영어·사회·관세법) 승부" };
+  }
+  if (trackId === "military_civil_rad"){
+    const licP = 40;
+    const histP = (c.hist > 0 && c.hist <= 4) ? 30 : 0;
+    const engP = (ctx.toeic >= 470 || c.gtelp >= 32 || SPEAK_RANK[c.speak] >= SPEAK_RANK.IM1) ? 30 : 0;
+    const pts = [
+      { label: "방사선사 면허 필수(40)", got: licP, max: 40, ok: true },
+      { label: "한국사능력검정 4급 이상(30)", got: histP, max: 30, ok: histP >= 30, miss: histP < 30 ? "한능검 4급+" : "" },
+      { label: "영어 대체 토익 470+ / 지텔프 32+(30)", got: engP, max: 30, ok: engP >= 30, miss: engP < 30 ? "토익 470+·지텔프" : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 100, safe: 100, border: 70, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "군무원 9급 필기 응시요건 충족도 (100점 시 바로 응시·전공 2과목 승부)" };
+  }
+  if (trackId === "local_medtech_9"){
+    const licP = 50;
+    const histP = (c.hist > 0 && c.hist <= 3) ? 25 : 0;
+    const comP = (c.com === 1 || c.data === "eip") ? 25 : c.com === 2 ? 15 : 0;
+    const pts = [
+      { label: "방사선사 면허 필수(50)", got: licP, max: 50, ok: true },
+      { label: "2027 한능검 3급+ 대체 준비(25)", got: histP, max: 25, ok: histP >= 25, miss: histP < 25 ? "한능검 3급+" : "" },
+      { label: "전산 자격 참고(컴활1·정처기)(25)", got: comP, max: 25, ok: comP >= 15, miss: comP < 15 ? "컴활 1급" : "" },
+    ];
+    const score = pts.reduce((s, p) => s + p.got, 0);
+    return { score, max: 100, safe: 75, border: 50, missing: pts.filter(p => p.miss).map(p => p.miss), pts, note: "2027년 지방직 9급 한능검 3급+ 대체 대비 준비도 (최종은 필기 3과목 승부)" };
+  }
   return null;
+}
+
+// 자격증·스펙 취득 ROI 계산 ("무엇을 따면 지원 가능·안정 트랙이 가장 많이 늘어나는가?")
+function computeAltCertRoi(tracks, userCtx){
+  const baseSt = new Map(tracks.map(t => [t.id, evaluateAltTrack(t, userCtx)]));
+  const rankOf = s => s === "stable" ? 3 : s === "apply" ? 2 : s === "boost" ? 1 : 0;
+  const c = userCtx.certs;
+  const scenarios = [];
+  if (c.com !== 1) scenarios.push({ label: "컴활 1급", mutate: x => ({ ...x, certs: { ...x.certs, com: 1 } }) });
+  if (!(c.hist > 0 && c.hist <= 1)) scenarios.push({ label: c.hist > 0 ? "한능검 1급" : "한능검 1~3급", mutate: x => ({ ...x, certs: { ...x.certs, hist: 1 } }) });
+  if (userCtx.toeic < 850) scenarios.push({ label: userCtx.toeic >= 800 ? "토익 850+" : "토익 800+", mutate: x => ({ ...x, toeic: Math.max(x.toeic + 50, x.toeic < 800 ? 800 : 850), toeicExpired: false }) });
+  if (!c.ri_level) scenarios.push({ label: "RI 일반면허", mutate: x => ({ ...x, certs: { ...x.certs, ri_level: "ri" } }) });
+  if (!["sajo","adsp","sqld","bigdata"].includes(c.data)) scenarios.push({ label: "사조사2·ADsP", mutate: x => ({ ...x, certs: { ...x.certs, data: "sajo" } }) });
+  if (c.ncs < 5) scenarios.push({ label: "NCS 교육 5+", mutate: x => ({ ...x, certs: { ...x.certs, ncs: 5 } }) });
+  if (!c.us) scenarios.push({ label: "초음파 자격", mutate: x => ({ ...x, certs: { ...x.certs, us: "krs" } }) });
+
+  return scenarios.map(sc => {
+    const nextCtx = sc.mutate(userCtx);
+    let upgraded = 0, opened = 0, ptsGain = 0;
+    tracks.forEach(t => {
+      const b = baseSt.get(t.id);
+      const n = evaluateAltTrack(t, nextCtx);
+      const br = rankOf(b.status), nr = rankOf(n.status);
+      if (nr > br){
+        upgraded++;
+        if (br < 2 && nr >= 2) opened++;
+      }
+      if (b.quant && n.quant && n.quant.score > b.quant.score){
+        ptsGain += (n.quant.score - b.quant.score);
+      }
+    });
+    return { label: sc.label, upgraded, opened, ptsGain, impact: opened * 12 + upgraded * 8 + ptsGain * 0.4 };
+  }).filter(x => x.upgraded > 0 || x.ptsGain >= 10)
+    .sort((a, b) => b.impact - a.impact)
+    .slice(0, 3);
+}
+
+// 2027 공채 일정 .ics 캘린더 파일 다운로드
+function downloadAltTimetableIcs(item){
+  if (!item) return;
+  const ms = (item.months || []).filter(m => m >= 1 && m <= 12);
+  const nowM = new Date(Date.now() + 9 * 3600000).getUTCMonth() + 1;
+  const nextM = ms.length ? ms.reduce((best, m) => ((m - nowM + 12) % 12) < ((best - nowM + 12) % 12) ? m : best, ms[0]) : nowM;
+  const yr = nextM < nowM ? 2027 : (new Date(Date.now() + 9 * 3600000).getUTCFullYear() === 2026 && nextM <= 11 ? 2027 : 2027);
+  const ymd = `${yr}${String(nextM).padStart(2, "0")}01`;
+  const ymdEnd = `${yr}${String(nextM).padStart(2, "0")}02`;
+  const escIcs = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const nowUtc = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RadJobTracker//Alt2027//KR",
+    "BEGIN:VEVENT",
+    `UID:alt-${(item.track_id || "track").replace(/[^a-z0-9_-]/gi, "")}-${ymd}@radtracker.local`,
+    `DTSTAMP:${nowUtc}`,
+    `DTSTART;VALUE=DATE:${ymd}`,
+    `DTEND;VALUE=DATE:${ymdEnd}`,
+    `SUMMARY:${escIcs("[공채 확인] " + item.name)}`,
+    `DESCRIPTION:${escIcs((item.schedule || "") + (item.note ? "\n" + item.note : ""))}`,
+    "BEGIN:VALARM", "TRIGGER:-P7D", "ACTION:DISPLAY", `DESCRIPTION:${escIcs(item.name + " 공채 일정 확인")}`, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n") + "\r\n";
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${(item.name || "공채일정").replace(/[^\w가-힣-]+/g, "_").slice(0, 32)}_${yr}${String(nextM).padStart(2, "0")}.ics`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast(`'${item.name}' 캘린더(.ics) 저장됨`, "ok");
 }
 
 function evalCheckList(checks, exam, ctx, trackId="", branchName=""){
@@ -644,6 +786,7 @@ function renderAltTab(){
           <div class="alt-tt-title">
             <span>${esc(item.name)}</span>
             <span class="alt-tt-badge st-${esc(st)}">${esc(item.status_label || "")}</span>
+            <button type="button" class="alt-ics-btn" data-tt-ics="${esc(item.track_id || "")}" title="2027 예상 일정 캘린더(.ics) 저장">.ics</button>
           </div>
           <div class="alt-tt-sched">${esc(item.schedule || "")}</div>
           ${item.note ? `<div class="alt-tt-note">${esc(item.note)}</div>` : ""}
@@ -661,11 +804,11 @@ function renderAltTab(){
       .map(i => ({ i, n: nextOf(i) }))
       .sort((a, b) => a.n.d - b.n.d || (a.i.status === "announced" ? 0 : 1) - (b.i.status === "announced" ? 0 : 1))
       .slice(0, 3);
-    const soonHtml = soon.map(({ i, n }) => `<button type="button" class="alt-tt-next st-${esc(i.status || "expected")}" data-alt-track="${esc(i.track_id || "")}">
-        <b>${n.d === 0 ? "이번 달" : n.m + "월"}</b>
+    const soonHtml = soon.map(({ i, n }) => `<div class="alt-tt-next st-${esc(i.status || "expected")}" data-alt-track="${esc(i.track_id || "")}" role="button" tabindex="0">
+        <div class="alt-tt-next-top"><b>${n.d === 0 ? "이번 달" : n.m + "월"}</b><button type="button" class="alt-ics-btn" data-tt-ics="${esc(i.track_id || "")}" title="캘린더(.ics) 추가">.ics</button></div>
         <span>${esc(i.name)}</span>
         <small>${esc(i.schedule || "")}</small>
-      </button>`).join("");
+      </div>`).join("");
     const wasOpen = !!ttEl.querySelector("details[open]");
     ttEl.innerHTML = `
       <div class="alt-tt-head"><h3>다가오는 공채 (2027 예상)</h3></div>
@@ -681,6 +824,11 @@ function renderAltTab(){
       </details>
     `;
     ttEl.hidden = false;
+    ttEl.querySelectorAll("[data-tt-ics]").forEach(btn => btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const it = ttList.find(x => x.track_id === btn.dataset.ttIcs);
+      if (it) downloadAltTimetableIcs(it);
+    }));
     ttEl.querySelectorAll("[data-alt-track]").forEach(el => {
       if (el.dataset.altTrack) el.addEventListener("click", () => openAltDetail(el.dataset.altTrack));
     });
@@ -709,6 +857,9 @@ function renderAltTab(){
     const unconfNote = !userCtx.configured
       ? `<div class="alt-profile-warn">아직 내 스펙이 입력되지 않아 기본 예시(4년제 · 3.85 · 토익 800)로 표시 중입니다. 오른쪽 <b>내 스펙·자격 수정</b>에서 본인 스펙을 입력하세요.</div>`
       : "";
+    const roiTop = computeAltCertRoi(tracks, userCtx);
+    const roiHtml = roiTop.length
+      ? `<div class="alt-roi-row"><span class="alt-roi-k">취득 추천 ROI</span>${roiTop.map((r, i) => `<button type="button" class="alt-roi-pill" data-roi-go="1"><b>${i+1}. ${esc(r.label)}</b><span>${r.upgraded ? `+${r.upgraded}곳 상승` : `+${r.ptsGain}점`}</span></button>`).join("")}</div>` : "";
     specBar.innerHTML = `${unconfNote}
       <div class="alt-spec-left">
         <div class="alt-spec-title">
@@ -722,14 +873,17 @@ function renderAltTab(){
       <div class="alt-spec-acts">
         <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">지원 가능만 (${stableCnt + applyCnt})</button>
         <button type="button" class="btn sm primary" id="btnAltGoSim">내 스펙·자격 수정 &#8594;</button>
-      </div>`;
+      </div>
+      ${roiHtml}`;
     $("btnAltFitOnly").addEventListener("click", () => { ALT_FIT_ONLY = !ALT_FIT_ONLY; renderAltTab(); });
-    $("btnAltGoSim").addEventListener("click", () => {
+    const goSimCerts = () => {
       setTab("sim");
       ensureSimLoaded();
       const det = $("simExtDetails");
       if (det){ det.open = true; setTimeout(() => det.scrollIntoView({ behavior: "smooth", block: "center" }), 80); }
-    });
+    };
+    $("btnAltGoSim").addEventListener("click", goSimCerts);
+    specBar.querySelectorAll("[data-roi-go]").forEach(b => b.addEventListener("click", goSimCerts));
   }
 
   // Track -> live alt_jobs matcher
@@ -862,13 +1016,11 @@ function renderAltTab(){
   });
 
   const renderCard = t => {
-    const insCnt = LOCAL_MODE ? (t.insider_notes || []).length : 0;
     const fitInfo = evalTrackFit(t);
     const fitCls = altStatusClass(fitInfo.status);
     const live = trackLiveInfo(t);
     const inCmp = ALT_CMP_IDS.includes(t.id);
     const eligTxt = t.elig_short || (t.eligibility || [])[0] || "";
-    const cutTxt = t.cutoff_short || t.cutoff_specs || "";
     const qBar = fitInfo.quant ? (() => {
       const pct = Math.min(100, Math.round(fitInfo.quant.score / fitInfo.quant.max * 100));
       const bCls = fitInfo.quant.score >= fitInfo.quant.safe ? " ok" : fitInfo.quant.score < fitInfo.quant.border ? " low" : "";
@@ -879,6 +1031,8 @@ function renderAltTab(){
       </div>`;
     })() : "";
     const shortFitLbl = fitInfo.quant ? fitInfo.label.replace(/\s*·\s*\d+\/\d+점.*$/, "") : fitInfo.label;
+    const salShort = String(t.salary || "").split("/")[0].replace(/\s*\([^)]*\)/g, "").trim();
+    const footMeta = [salShort, t.hiring_season].filter(Boolean).join(" · ");
     return `<div class="acard" data-alt-track="${esc(t.id)}">
       <div class="acard-top">
         <h3>${esc(t.name)}</h3>
@@ -888,15 +1042,12 @@ function renderAltTab(){
         <span class="alt-fit-pill${fitCls}">${esc(shortFitLbl)}</span>
         ${riPill(t)}
         ${live.count > 0 ? `<button type="button" class="alt-live-btn" data-alt-live="${esc(live.cat)}">공고 ${live.count}건 &#8599;</button>` : ""}
-        ${insCnt ? `<span class="intel-pill" style="cursor:pointer">후기 ${insCnt}</span>` : ""}
       </div>
       ${qBar}
       <div class="acard-req">
         <div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(eligTxt)}</span></div>
-        <div class="acard-req-row"><span class="rk cut">서류컷</span><span class="rv">${esc(cutTxt)}</span></div>
       </div>
-      <p class="acard-tag">${esc(t.tagline)}</p>
-      <div class="acard-sub">채용 ${esc(t.hiring_season)}</div>
+      <div class="acard-sub">${esc(footMeta)}</div>
     </div>`;
   };
   const renderAbroad = c => {
@@ -906,13 +1057,10 @@ function renderAltTab(){
       <div class="acard-top"><h3>${esc(c.name)}</h3></div>
       <div class="acard-badges">
         <span class="alt-fit-pill${abCls}">${esc(abEv.label)}</span>
-        <span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 면허 도전 가능" : "경력·현지요건 필요"}</span>
+        <span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 도전 가능" : "경력·현지요건"}</span>
       </div>
-      ${(c.elig || c.cut) ? `<div class="acard-req">
-        ${c.elig ? `<div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(c.elig)}</span></div>` : ""}
-        ${c.cut ? `<div class="acard-req-row"><span class="rk cut">영어·컷</span><span class="rv">${esc(c.cut)}</span></div>` : ""}
-      </div>` : ""}
-      <p class="acard-tag">${esc(c.tag)}</p>
+      ${c.elig ? `<div class="acard-req"><div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(c.elig)}</span></div></div>` : ""}
+      ${c.cut ? `<div class="acard-sub">${esc(c.cut)}</div>` : ""}
     </div>`;
   };
   const shownAbroad = abroad.filter(c => {

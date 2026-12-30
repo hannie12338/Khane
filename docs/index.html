@@ -190,11 +190,6 @@
     box-shadow:none;
   }
   .brand h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-0.025em;white-space:nowrap}
-  .brand-sub{
-    font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
-    background:var(--surface-2);border:1px solid var(--line);
-    padding:3px 10px;border-radius:999px;white-space:nowrap;
-  }
   .head-actions{display:flex;align-items:center;gap:8px;flex:none}
 
   .ap-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
@@ -561,7 +556,6 @@
   .emp-chip.full{background:transparent;padding:0;color:var(--ok);font-weight:700}
   .emp-chip.mid{background:transparent;padding:0;color:var(--ink-2);font-weight:600}
   .emp-chip.grad{background:var(--ok-soft);color:var(--ok);font-weight:650}
-  .emp-chip.spec-ok{background:var(--ok-soft);color:var(--ok);font-weight:650}
   .emp-chip.spec-no{background:var(--warn-soft);color:var(--warn);font-weight:650}
   .emp-chip.low{background:transparent;padding:0;color:var(--faint);font-weight:500}
   .job-meta > .emp-chip + span:not(.emp-chip):not(.sal-badge):not(:empty)::before{
@@ -935,22 +929,18 @@
     margin:0;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.38;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   }
-  .acard-tag{margin:0;font-size:12.8px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .acard-req{
-    display:flex;flex-direction:column;gap:8px;margin-top:2px;padding:10px 0 2px;
+    display:flex;flex-direction:column;gap:6px;margin-top:2px;padding:10px 0 2px;
     background:transparent;border:none;border-top:1px solid var(--line);
     border-radius:0;font-size:12.8px;line-height:1.55;
   }
   .acard-req-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start}
-  .acard-req-row + .acard-req-row{margin-top:0;padding-top:0;border-top:none}
   .acard-req .rk{font-size:11.5px;font-weight:650;color:var(--muted);white-space:nowrap;line-height:19px}
-  .acard-req .rk.cut{color:var(--muted)}
   .acard-req .rv{color:var(--ink);font-weight:450;line-height:19px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   @media (min-width:781px){
     .acard-top{min-height:42px}
     .acard-badges{min-height:24px;align-content:flex-start}
     .acard-req-row{min-height:38px}
-    .acard-tag{min-height:38px}
   }
   .alt-hero-req{
     background:var(--surface-2);border:none;
@@ -1007,12 +997,34 @@
   .alt-tt-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
   .alt-tt-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
   .alt-tt-soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .alt-tt-next{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font:inherit;color:var(--ink)}
+  .alt-tt-next{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font:inherit;color:var(--ink)}
   .alt-tt-next:hover{border-color:var(--accent)}
+  .alt-tt-next-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}
   .alt-tt-next b{font-size:12px;color:var(--accent)}
   .alt-tt-next.st-announced b{color:var(--ok)}
   .alt-tt-next span{font-size:13px;font-weight:700;line-height:1.35}
-  .alt-tt-next small{font-size:11px;color:var(--faint);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .alt-tt-next small{font-size:11.5px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .alt-ics-btn{
+    -webkit-appearance:none;appearance:none;font-family:inherit;
+    font-size:10.5px;font-weight:650;padding:1.5px 6px;border-radius:5px;
+    background:var(--card);border:1px solid var(--line-strong);color:var(--muted);cursor:pointer;
+    transition:border-color .12s,color .12s;
+  }
+  .alt-ics-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .alt-roi-row{
+    flex:1 0 100%;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    padding-top:10px;margin-top:2px;border-top:1px solid var(--line);
+  }
+  .alt-roi-k{font-size:11.5px;font-weight:700;color:var(--muted);margin-right:2px;white-space:nowrap}
+  .alt-roi-pill{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;padding:3.5px 9px;border-radius:6px;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font-size:11.5px;
+    transition:border-color .12s,background .12s;
+  }
+  .alt-roi-pill:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+  .alt-roi-pill b{font-weight:650}
+  .alt-roi-pill span{font-size:11px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
   .alt-tt-all{margin-top:8px}
   .alt-tt-all>summary{cursor:pointer;font-size:12px;color:var(--muted);padding:4px 0}
   .alt-tt-all .alt-tt-legend{margin:6px 0}
@@ -1071,11 +1083,6 @@
     height:35px;padding:0 10px;border-radius:9px;border:1px solid transparent;
     background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;
   }
-  .sim-check-wrap{
-    height:35px;display:flex;align-items:center;gap:7px;padding:0 10px;border-radius:9px;
-    border:1px solid transparent;background:var(--surface-2);font-size:12.5px;font-weight:600;cursor:pointer;
-  }
-  .sim-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
   .sim-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
   .sim-kpi{
     background:var(--surface-subtle);border:1px solid transparent;border-radius:12px;padding:11px 13px;
@@ -1342,7 +1349,7 @@
     .alt-tt-m{font-size:9.5px;padding:3px 0}
     .pros-cons{grid-template-columns:1fr}
     .alt-grid{grid-template-columns:1fr}
-    .brand-sub,.tg-desc{display:none}
+    .tg-desc{display:none}
     #kpiStrip{display:none}
     .mob-kpi-line{
       display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;
@@ -1606,20 +1613,8 @@
     background:var(--surface-subtle);border:1px solid var(--line);border-radius:8px;
     padding:8px 10px;display:flex;flex-direction:column;gap:5px;
   }
-  .prep-chk-wrap{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:14px 16px;box-shadow:var(--shadow-card);
-  }
-  .prep-prog{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:8px 0 12px}
-  .prep-prog > i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .25s ease}
-  .prep-chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-  .prep-chk-col{background:var(--surface-subtle);border:1px solid var(--line);border-radius:9px;padding:10px 11px}
-  .prep-chk-col h4{margin:0 0 7px;font-size:12.5px;font-weight:750;color:var(--ink)}
-  .prep-chk-item{display:flex;align-items:flex-start;gap:7px;font-size:12.2px;color:var(--ink-2);margin:5px 0;cursor:pointer;line-height:1.4}
-  .prep-chk-item input{margin:2px 0 0;accent-color:var(--ok);cursor:pointer;flex:none}
-  .prep-chk-item.done span{text-decoration:line-through;color:var(--faint)}
   @media (max-width:780px){
-    .prep-grid,.prep-chk-grid{grid-template-columns:1fr}
+    .prep-grid{grid-template-columns:1fr}
   }
 
   .map-bar-wrap{
@@ -2796,6 +2791,21 @@
             <input type="checkbox" class="switch" id="setAlertNew">
           </div>
 
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">공공·타직종 주요 공채 알림</div>
+              <div class="pref-desc">건보공단·심평원·관세청·군무원·원자력·사내의원 등 관심 키워드 공채가 뜨면 알림을 보냅니다.</div>
+            </div>
+            <input type="checkbox" class="switch" id="setAlertAlt">
+          </div>
+
+          <div class="pref-row stack" id="setAltKwRow">
+            <div class="field-sm">
+              <label for="setAltKw">공공·타직종 알림 키워드 (쉼표 구분, 비우면 전체)</label>
+              <input type="text" class="input" id="setAltKw" placeholder="국민건강보험, 심평원, 관세청, 군무원, 한수원, 원자력, 사내의원">
+            </div>
+          </div>
+
           <div class="pref-row stack">
             <div class="pref-info">
               <div class="pref-label">소리·진동 알림 등급</div>
@@ -3380,6 +3390,8 @@ function renderSettingsForm(){
   $("setFailThreshold").value = String(s.fail_alert_threshold || 3);
   $("setAlertFail").checked = s.alert_on_failure !== false;
   $("setAlertNew").checked = s.alert_on_new_job !== false;
+  if ($("setAlertAlt")) $("setAlertAlt").checked = s.alert_on_alt_job === true;
+  if ($("setAltKw")) $("setAltKw").value = (s.alert_alt_keywords || []).join(", ");
   const soundTiers = s.alert_sound_tiers || ["상급종합", "2차대학"];
   document.querySelectorAll('input[name="setSoundTier"]').forEach(cb => cb.checked = soundTiers.includes(cb.value));
   $("setDigestThreshold").value = String(s.digest_threshold || 4);
@@ -3424,6 +3436,8 @@ function collectScopePayload(){
     fail_alert_threshold: Number($("setFailThreshold").value || 3),
     alert_on_failure: $("setAlertFail").checked,
     alert_on_new_job: $("setAlertNew").checked,
+    alert_on_alt_job: !!$("setAlertAlt")?.checked,
+    alert_alt_keywords: ($("setAltKw")?.value || "").split(",").map(x => x.trim()).filter(Boolean),
     alert_sound_tiers: soundTiers,
     digest_threshold: Number($("setDigestThreshold").value || 4),
     local_scan_send_alerts: $("setLocalScanAlert").checked,
@@ -3733,6 +3747,8 @@ $("btnSaveTg").addEventListener("click", async () => {
     const soundTiers = [...document.querySelectorAll('input[name="setSoundTier"]:checked')].map(c => c.value);
     await api("/api/settings", {
       alert_on_new_job: $("setAlertNew").checked,
+      alert_on_alt_job: !!$("setAlertAlt")?.checked,
+      alert_alt_keywords: ($("setAltKw")?.value || "").split(",").map(x => x.trim()).filter(Boolean),
       alert_sound_tiers: soundTiers,
       digest_threshold: Number($("setDigestThreshold").value || 4),
       local_scan_send_alerts: $("setLocalScanAlert").checked,

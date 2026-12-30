@@ -2025,6 +2025,32 @@ def _run_scan_locked(
             rem_cutoff = (kst_today() - dt.timedelta(days=7)).isoformat()
             state["reminded_bookmarks"] = {k: v for k, v in reminded_map.items() if str(v)[:10] >= rem_cutoff}
 
+            # 공공·타직종 주요 공채 실시간 알림 (설정 ON 시 신규 매칭 건만 1회 발송)
+            seen_alt = dict(state.get("seen_alt_jobs") or {})
+            if settings.get("alert_on_alt_job", False) and alt_open_jobs:
+                alt_kws = [k.strip().lower() for k in (settings.get("alert_alt_keywords") or []) if k and k.strip()]
+                new_alt_alerts = []
+                for aj in alt_open_jobs:
+                    aid = str(aj.get("id") or aj.get("url") or f"{aj.get('org','')}|{aj.get('title','')}")
+                    if not aid or aid in seen_alt:
+                        continue
+                    hay = f"{aj.get('org','')} {aj.get('title','')} {aj.get('category','')}".lower()
+                    if not alt_kws or any(kw in hay for kw in alt_kws):
+                        new_alt_alerts.append((aid, aj))
+                if new_alt_alerts and was_initialized:
+                    try:
+                        if notifier.notify_alt_jobs([aj for _, aj in new_alt_alerts]):
+                            alerts_sent += 1
+                            for aid, _ in new_alt_alerts:
+                                seen_alt[aid] = now_str
+                    except Exception as e:
+                        print(f"[Telegram alt jobs alert error] {e}")
+                elif not was_initialized:
+                    for aid, _ in new_alt_alerts:
+                        seen_alt[aid] = now_str
+            alt_cutoff = (kst_today() - dt.timedelta(days=60)).isoformat()
+            state["seen_alt_jobs"] = {k: v for k, v in seen_alt.items() if str(v)[:10] >= alt_cutoff}
+
             should_daily = daily_summary or (
                 bool(os.environ.get("GITHUB_ACTIONS"))
                 and kst_hour >= 9

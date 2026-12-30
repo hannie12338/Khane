@@ -252,6 +252,25 @@ class TelegramNotifier:
         text = "<b>[수집 정상 복구]</b>\n• " + "\n• ".join(html.escape(n) for n in names)
         return self.send_message(text, silent=True)
 
+    def notify_alt_jobs(self, alt_jobs: List[Dict[str, Any]]) -> bool:
+        """Send digest Telegram notification for newly discovered public/alt-career postings."""
+        if not alt_jobs:
+            return False
+        lines = [f"<b>[공공·타직종 주요 공채] 신규 {len(alt_jobs)}건</b>", ""]
+        for j in alt_jobs[:10]:
+            org = html.escape(str(j.get("org") or ""))
+            title = html.escape(str(j.get("title") or j.get("field") or "")[:60])
+            cat = html.escape(str(j.get("category") or "공공·타직종"))
+            dl = str(j.get("deadline") or "")
+            dl_txt = "상시" if dl >= "2090-01-01" else (dl[5:].replace("-", ".") if len(dl) >= 10 else "공고 확인")
+            url = str(j.get("url") or "")
+            link = f'<a href="{html.escape(url, quote=True)}">{org} — {title}</a>' if url.startswith(("http://", "https://")) else f"<b>{org}</b> — {title}"
+            lines.append(f"• {link}\n  {cat} · 마감 {dl_txt}")
+        if len(alt_jobs) > 10:
+            lines.append(f"\n… 외 {len(alt_jobs) - 10}건")
+        buttons = [[{"text": "타직종 공고 보기 ↗", "url": self.dashboard_url}]] if self.dashboard_url else None
+        return self.send_message("\n".join(lines), buttons=buttons, silent=False)
+
     def notify_daily_summary(
         self,
         open_jobs: List[Dict[str, Any]],
