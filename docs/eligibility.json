@@ -3142,7 +3142,10 @@
       "dl_tries": 3,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": ""
     },
     "05f6e6c252cf9af4": {
       "req": "",
@@ -3208,7 +3211,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "63234c9edfc07419": {
       "req": "",
@@ -3216,7 +3222,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "503516fbdaadfa8b": {
       "req": "",
@@ -3224,7 +3233,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "204a9b554a13eda4": {
       "req": "",
@@ -3232,7 +3244,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "3efb08512ea10c86": {
       "req": "",
@@ -3240,7 +3255,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "8752d5d20ca3416d": {
       "req": "",
@@ -3248,7 +3266,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "23878039768229bc": {
       "req": "",
@@ -3256,7 +3277,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "e26ed4faa7b57f02": {
       "req": "",
@@ -3271,7 +3295,10 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": ""
     },
     "de2dcbf080d9fe98": {
       "req": "",
@@ -4081,7 +4108,10 @@
       "grad": false,
       "gv": 6,
       "dl_tries_srv": 3,
-      "gno": false
+      "gno": false,
+      "time": "",
+      "tv": 3,
+      "td": ""
     },
     "2e7094acc1fc27dc": {
       "req": "",
@@ -4679,7 +4709,10 @@
       "auto": true,
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "time": "",
+      "tv": 3,
+      "td": "2099-12-31"
     },
     "931978ae3d18b305": {
       "req": "공고 경력란: 경력무관",
@@ -4688,7 +4721,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-01",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "bbc2c8a4b13b3027": {
@@ -4698,7 +4731,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-02",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "a0d47969ed9da52b": {
@@ -4708,7 +4741,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-06",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "ec2d87fc139c93c5": {
@@ -4718,7 +4751,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-06",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "20afe3ab9cd27d60": {
@@ -4728,7 +4761,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-06",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "38d801340c5d6106": {
@@ -4738,7 +4771,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-07",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "207518056514c151": {
@@ -4748,7 +4781,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-07",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "e9858d0362683d46": {
@@ -4758,7 +4791,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-08",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "a41e4ec62ff28799": {
@@ -4768,7 +4801,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-14",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "aff5beab710979c0": {
@@ -4778,7 +4811,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-14",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gt": 3
     },
     "d595d39b9e88145d": {
@@ -6092,7 +6125,7 @@
       "block": false,
       "auto": true,
       "time": "",
-      "tv": 2,
+      "tv": 3,
       "td": "2099-12-31",
       "gt": 3,
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002111",
@@ -6425,7 +6458,8 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-07",
-      "gt": 3
+      "gt": 3,
+      "gt_srv": 1
     },
     "66739be1ba9b11fa": {
       "req": "공고 경력란: 경력무관",
@@ -7580,6 +7614,66 @@
       "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180332611300034&infoTypeCd=VALIDATION",
       "sver": 1,
       "sd_for": "2027-01-28",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "994bd035ea14b15f": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K162212612010024&infoTypeCd=VALIDATION",
+      "sver": 1,
+      "sd_for": "2027-01-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "6fab858537c848a6": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K162212612020020&infoTypeCd=VALIDATION",
+      "sver": 1,
+      "sd_for": "2027-02-01",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "75bd74c92eef4453": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K171112612020057&infoTypeCd=VALIDATION",
+      "sver": 1,
+      "sd_for": "2027-02-01",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "3b3bb29a2e257ef7": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141112612070055&infoTypeCd=VALIDATION",
+      "sver": 1,
+      "sd_for": "2027-02-06",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "0ecf86280fc20cfc": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K131472612080002&infoTypeCd=VALIDATION",
+      "sver": 1,
+      "sd_for": "2027-02-07",
       "tv": 3,
       "td": "2099-12-31",
       "time": ""
