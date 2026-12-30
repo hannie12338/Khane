@@ -87,7 +87,7 @@ def cycle(work):
     before_weekends = weekends()
 
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "TELEGRAM_"))}
-    cache_ts = float(read(work / "data/clinic_cache.json").get("synced_ts") or 0)
+    cache_ts = float(read(work / "data/clinic_cache.json").get("kr_synced_ts") or 0)  # 서버(해외 IP)의 반쪽 수집은 치지 않는다
     deep = (time.time() - cache_ts) > DEEP_EVERY_SEC
     cmd = [sys.executable, "src/tracker.py", "--dry-run", "--write-docs"] + (["--deep-clinics"] if deep else [])
     subprocess.run(cmd, cwd=work, env=env, check=True, timeout=1500 if deep else 900)
@@ -132,6 +132,10 @@ def cycle(work):
     elif elig_changed:
         # eligibility.json(이미지 마감일·졸예·주말알바)만 바뀐 경우 jobs.json을 건드리지 않아 ok↔kr_only 핑퐁 커밋을 막는다
         git("add", "docs/eligibility.json", cwd=work)
+        if not idle and commit_age("update radiographer jobs") >= PING_AFTER_SEC:
+            # 자격 보강만 이어져도 신호가 끊기지 않게 한다(끊기면 '맥 멈춤' 오경보가 가고 서버도 안 깨어난다)
+            write(work / PING, {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": ok})
+            git("add", PING, cwd=work)
         message = "chore: 국내 IP 자격·마감 보강"
     else:
         write(work / PING, {"at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "ok": ok})
@@ -213,7 +217,7 @@ def update_app_folder():
                 return
             if git("rev-list", "--count", "origin/main..HEAD").stdout.strip() != "0":
                 return
-            for f in GENERATED:  # 앱에서 수동 스캔하면 생기는 결과물. 다시 만들 수 있다
+            for f in GENERATED + ["data/state.json", "data/alt_body_cache.json"]:  # 앱에서 수동 스캔하면 생기는 결과물. 다시 만들 수 있다
                 git("checkout", "-q", "--", f, check=False)
             mine = set(git("diff", "--name-only", "HEAD").stdout.split())
             incoming = set(git("diff", "--name-only", "HEAD", "origin/main").stdout.split())

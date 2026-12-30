@@ -2069,6 +2069,7 @@
         <tbody id="rows"></tbody>
       </table>
       <div class="empty" id="emptyJobs">공고를 불러오는 중…</div>
+      <div id="hiddenNote" hidden style="padding:10px 12px;text-align:center;font-size:12px;color:var(--muted)"><span id="hiddenNoteText"></span> <button type="button" class="btn sm" id="btnUnhide" style="margin-left:6px">다시 보이기</button></div>
     </div>
 
     <details class="ongoing-fold" id="ongoingFold" hidden>
@@ -2427,7 +2428,8 @@
               <label for="simSpeak">영어 스피킹</label>
               <select id="simSpeak">
                 <option value="">미보유</option>
-                <option value="IM1">IM1 ~ IM2</option>
+                <option value="IM1">IM1</option>
+                <option value="IM2">IM2 (부산대 등)</option>
                 <option value="IM3">IM3 (건보·CBCT)</option>
                 <option value="IH">IH (CAS·CRO·한수원)</option>
                 <option value="AL">AL</option>
@@ -3241,7 +3243,7 @@ function jobSpecFitBadge(j, profArg){
   if (!hp) return "";
   const prof = profArg || loadSimProfile();
   const hasMinExp = (hp.official_min_exp || 0) > 0 || (hp.official_min_exp_dept && Object.keys(hp.official_min_exp_dept).length > 0);
-  const hasToeicCut = (hp.official_toeic_cut || 0) > 0;
+  const hasToeicCut = (hp.official_toeic_cut || 0) > 0 && !(hp.toeic_cut_regular_only && ["계약직","대체"].includes(typeGroup(j)));
   if (!hasMinExp && !hasToeicCut) return "";
   const deptKey = j.dept === "방사선종양학과" ? "방종" : j.dept === "핵의학과" ? "핵의학" : "영상";
   const reqExp = (hp.official_min_exp_dept && hp.official_min_exp_dept[deptKey]) || hp.official_min_exp || 0;
@@ -3253,7 +3255,7 @@ function jobSpecFitBadge(j, profArg){
   const altSpeakOk = hp.toeic_alt_speak && !hp.toeic_no_speak_alt && SPEAK_RANK[nc.speak] >= SPEAK_RANK[hp.toeic_alt_speak];
   const userToeic = Number(prof.toeic || 0);
   // 스펙을 넣은 적 없으면 코드 기본 점수로 '미달'을 띄우지 않는다
-  if (hasToeicCut && hasSimProfile() && userToeic > 0 && userToeic < hp.official_toeic_cut && !altSpeakOk){
+  if (hasToeicCut && hasSimProfile() && userToeic > 0 && validToeic(prof) < hp.official_toeic_cut && !altSpeakOk){
     return `<span class="emp-chip spec-no" title="저장된 내 스펙 기준">토익 ${hp.official_toeic_cut}+ 미달</span>`;
   }
   return "";
@@ -3570,20 +3572,21 @@ function fillRegionSelects(){
 
 // 지난번에 받아 둔 공고 파일(서비스워커 캐시)로 먼저 화면을 그리고, 새 파일은 뒤에서 받는다
 let PRIMED_FROM_CACHE = false;
-async function cachedJson(name){
+async function cachedJson(name, asText=false){
   try {
     if (!("caches" in window)) return null;
     const r = await caches.match(new URL(name, location.href).href.split("?")[0], { ignoreSearch: true });
+    if (r && asText){ const t = await r.text(); JSON.parse(t); return t; }
     return r ? await r.json() : null;
   } catch (e) { return null; }
 }
 async function primeFromCache(){
-  const [docs, elig, intelFull, intelIdx] = await Promise.all([cachedJson("./jobs.json"), cachedJson("./eligibility.json"), cachedJson("./hospital_intel.json"), cachedJson("./hospital_index.json")]);
+  let [docs, elig, intelFull, intelIdx] = await Promise.all([cachedJson("./jobs.json"), cachedJson("./eligibility.json", true), cachedJson("./hospital_intel.json"), cachedJson("./hospital_index.json")]);
   const intel = intelFull || intelIdx;
   if (!docs || !Array.isArray(docs.jobs)) return false;
   let localBms = {};
   try { localBms = JSON.parse(localStorage.getItem("radBookmarks") || "{}"); } catch(e){}
-  if (elig){ ELIG = elig.jobs || {}; WK = elig.wk || {}; }
+  if (elig){ ELIG_RAW = elig; elig = JSON.parse(elig); ELIG = elig.jobs || {}; WK = elig.wk || {}; }
   APP = { docs, settings:{}, bookmarks: localBms, intel: withPrivIntel(intel || { hospitals:{}, general:[], stats:{} }), all_hospitals: docs.hospitals || [] };
   cleanDocTitles(); applyEligDeadlines(); dedupeJobs();
   fillRegionSelects(); syncJobTierPills(); updateSummaryCards(); drawDeptChips(); renderJobs();
@@ -3597,7 +3600,8 @@ async function refreshIfStale(){
   LAST_REFRESH_MS = Date.now();
   try {
     const d = await (await fetch(LOCAL_MODE ? "/jobs.json" : "./jobs.json", { cache: "no-cache" })).json();
-    if (!d.updated || d.updated === APP.docs?.updated){ renderDataFresh(); return; }
+    // 공고 파일이 그대로여도 응시조건·마감 시각이 바뀌거나 날짜가 넘어갔을 수 있어 다시 그린다
+    if (!d.updated || d.updated === APP.docs?.updated){ await refresh(); renderDataFresh(); return; }
     const before = new Set((APP.docs?.jobs || []).map(j => j.id));
     await refresh();
     const added = (APP.docs.jobs || []).filter(j => !before.has(j.id) && dleft(j) >= 0 && j.tier !== "의원·로컬").length;
@@ -3622,13 +3626,13 @@ async function refresh(updateForm=false){
     const wantFull = APP.intel && !APP.intel.partial && Object.keys(APP.intel.hospitals || {}).length > 0;
     intelP = (wantFull ? Promise.resolve(null) : fetch("./hospital_index.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null))
       .then(idx => idx || fetch("./hospital_intel.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null));
-    const [docs, , simData] = await Promise.all([
+    const [docs, eligChanged, simData] = await Promise.all([
       fetch("./jobs.json", { cache: "no-cache" }).then(r => r.json()),
       eligP,
       simP,
     ]);
     if (simData && !SIM_PARAMS){ SIM_PARAMS = simData; $("bSim").textContent = simEligibleEntries().length; }
-    if (PRIMED_FROM_CACHE && docs.updated && docs.updated === APP.docs?.updated){
+    if (PRIMED_FROM_CACHE && !eligChanged && docs.updated && docs.updated === APP.docs?.updated){
       // 캐시와 같은 파일이면 다시 그리지 않는다 (응시조건·병원 정보만 새로 반영)
       PRIMED_FROM_CACHE = false;
       applyEligDeadlines();
@@ -3866,7 +3870,7 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
     }
   });
   // 맥 앱 창은 계속 켜 둔 채라 저절로 새 목록을 받지 않는다. 5분마다 바뀌었는지 본다
-  window.setInterval(() => { if (LOCAL_MODE && !document.hidden) refreshIfStale(); }, 5 * 60000);
+  window.setInterval(() => { if (!document.hidden) refreshIfStale(); }, 5 * 60000);
   // 맥 앱은 창을 바꿔도 visibilitychange가 안 올 때가 있어 창이 앞으로 올 때도 맞춘다
   window.addEventListener("focus", () => {
     refreshIfStale();

@@ -43,13 +43,16 @@ def merge_clinic_cache(incoming_path: Path, current_path: Path) -> None:
     if float(inc.get("synced_ts") or 0) >= float(cur.get("synced_ts") or 0):
         out["synced_ts"] = inc.get("synced_ts")
         out["synced_at"] = inc.get("synced_at", cur.get("synced_at", ""))
-    for list_key in ("jobs", "deep_hospital_jobs", "alt_jobs"):
-        by_id = {}
-        for item in (cur.get(list_key) or []) + (inc.get(list_key) or []):
-            if isinstance(item, dict) and item.get("id"):
-                by_id[item["id"]] = item
-        if by_id:
-            out[list_key] = list(by_id.values())
+        # 전체 수집 결과는 더 최근 것을 통째로 쓴다. 합치면 이미 내려간 공고가 되살아난다
+        for k in ("clinic_jobs", "deep_hospital_jobs", "runner"):
+            if k in inc:
+                out[k] = inc[k]
+    if float(inc.get("alt_synced_ts") or 0) > float(cur.get("alt_synced_ts") or 0):
+        out["alt_synced_ts"] = inc["alt_synced_ts"]
+        out["alt_jobs"] = inc.get("alt_jobs") or cur.get("alt_jobs") or []
+    kr_ts = max(float(inc.get("kr_synced_ts") or 0), float(cur.get("kr_synced_ts") or 0))
+    if kr_ts:
+        out["kr_synced_ts"] = int(kr_ts)
     ph = dict(cur.get("portal_health") or {})
     ph.update(inc.get("portal_health") or {})
     if ph:

@@ -43,6 +43,26 @@ DEFAULT_PORT = 8765
 SCAN_LOCK = threading.Lock()
 GIT_LOCK = threading.Lock()
 DATA_LOCK = threading.Lock()
+DISMISSED_PATH = ROOT / "data" / "dismissed_local.json"  # '이미 마감됨' 기록. git 에 없는 파일이라 수집·갱신과 부딪히지 않는다
+# 다시 만들 수 있는 수집 결과. 동기화 전에 되돌려 충돌을 막는다
+REGENERATED = ("docs/jobs.json", "docs/eligibility.json", "data/history.json", "data/clinic_cache.json",
+               "data/state.json", "data/alt_body_cache.json")
+
+
+def apply_dismissed(docs: Dict[str, Any], dismissed: Dict[str, Any]) -> Dict[str, Any]:
+    """내가 '이미 마감됨'으로 누른 공고를 마감으로 바꿔 내보낸다."""
+    jobs = docs.get("jobs")
+    if not dismissed or not isinstance(jobs, list):
+        return docs
+    for j in jobs:
+        if j.get("id") in dismissed:
+            j["closed"] = True
+    opened = [j for j in jobs if not j.get("closed")]
+    summary = docs.setdefault("summary", {})
+    summary["open_jobs"] = sum(j.get("tier") != "의원·로컬" for j in opened)
+    summary["clinic_open_jobs"] = sum(j.get("tier") == "의원·로컬" for j in opened)
+    return docs
+
 CACHE_LOCK = threading.Lock()
 _FILE_CACHE: Dict[str, tuple[int, bytes, bytes]] = {}
 _INTEL_CACHE: Dict[str, Any] = {"key": None, "raw": b"", "gz": b""}
@@ -209,14 +229,14 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
                 text=True,
                 timeout=10,
             )
-        diff_chk = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet"], capture_output=True)
+        diff_chk = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet", "--", *add_targets], capture_output=True)
         if diff_chk.returncode != 0:
             c = subprocess.run(
                 [
                     "git", "-C", str(ROOT),
                     "-c", "user.name=rad-tracker",
                     "-c", "user.email=rad-tracker@users.noreply.github.com",
-                    "commit", "-m", "chore: sync tracker settings from Mac app",
+                    "commit", "-m", "chore: sync tracker settings from Mac app", "--", *add_targets,
                 ],
                 capture_output=True,
                 text=True,
@@ -224,6 +244,11 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
             )
             if c.returncode != 0:
                 return {"ok": False, "error": (c.stderr or c.stdout or "git commit 실패").strip()[:220]}
+
+        if SCAN_STATE.get("running"):
+            return {"ok": False, "error": "공고를 수집하는 중입니다. 끝난 뒤 다시 눌러 주세요."}
+        for f in REGENERATED:
+            subprocess.run(["git", "-C", str(ROOT), "checkout", "-q", "--", f], capture_output=True, timeout=10)
 
         # Pull remote GitHub Actions commits cleanly; in rebase, -X theirs preserves our local settings commits
         pull = subprocess.run(
@@ -235,6 +260,11 @@ def sync_settings_to_github(remote_url: str = "") -> Dict[str, Any]:
         if pull.returncode != 0:
             subprocess.run(["git", "-C", str(ROOT), "rebase", "--abort"], capture_output=True)
             return {"ok": False, "error": (pull.stderr or pull.stdout or "git pull --rebase 실패").strip()[:220]}
+
+        # autostash 를 되돌리다 충돌해도 pull 은 성공(0)으로 끝난다
+        left = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-u"], capture_output=True, text=True, timeout=10)
+        if left.stdout.strip():
+            return {"ok": False, "error": "내가 고친 파일이 원격과 충돌했습니다. 고친 내용은 git stash 에 남아 있습니다."}
 
         p = subprocess.run(["git", "-C", str(ROOT), "push", "-u", "origin", "main"], capture_output=True, text=True, timeout=30)
         if p.returncode != 0:
@@ -445,6 +475,10 @@ class AppHandler(BaseHTTPRequestHandler):
                 return
 
         if path == "/jobs.json":
+            dismissed = load_json(DISMISSED_PATH, {})
+            if dismissed and DOCS_JOBS_PATH.is_file():
+                self._send_json(200, apply_dismissed(load_json(DOCS_JOBS_PATH, {}), dismissed))
+                return
             if DOCS_JOBS_PATH.is_file():
                 raw, gz = _read_cached_file(DOCS_JOBS_PATH, compressible=True)
                 self._send_bytes(200, raw, "application/json; charset=utf-8", "no-store", gz=gz)
@@ -523,6 +557,7 @@ class AppHandler(BaseHTTPRequestHandler):
 
         if path == "/api/state":
             docs = load_json(DOCS_JOBS_PATH, {"updated": "", "summary": {}, "jobs": [], "hospitals": []})
+            apply_dismissed(docs, load_json(DISMISSED_PATH, {}))
             hospitals_cfg = load_json(HOSPITALS_PATH, {"portals": []})
             all_hospitals = [
                 {
@@ -548,6 +583,7 @@ class AppHandler(BaseHTTPRequestHandler):
                     "bookmarks": load_bookmarks(),
                     "intel": intel_light,
                     "abroad_private": load_json(ROOT / "data" / "abroad_private.json", {}),
+                    "alt_private": load_json(ROOT / "data" / "alt_private.json", {}),
                     "score_private": load_json(ROOT / "data" / "score_private.json", {}),
                     "telegram": {
                         "configured": bool(tok and secrets.get("telegram_chat_id")),
@@ -707,31 +743,10 @@ class AppHandler(BaseHTTPRequestHandler):
                 return
             now_kst = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
             with DATA_LOCK:
-                with open(LOCK_PATH, "w") as flk:
-                    fcntl.flock(flk, fcntl.LOCK_EX)
-                    try:
-                        st = load_json(STATE_PATH, {})
-                        st.setdefault("dismissed_jobs", {})[jid] = now_kst
-                        save_json(STATE_PATH, st)
-
-                        docs = load_json(DOCS_JOBS_PATH, {})
-                        if isinstance(docs.get("jobs"), list):
-                            for j in docs["jobs"]:
-                                if j.get("id") == jid:
-                                    j["closed"] = True
-                            open_h = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") != "의원·로컬"]
-                            open_c = [j for j in docs["jobs"] if not j.get("closed") and j.get("tier") == "의원·로컬"]
-                            docs.setdefault("summary", {})["open_jobs"] = len(open_h)
-                            docs["summary"]["clinic_open_jobs"] = len(open_c)
-                            save_json(DOCS_JOBS_PATH, docs)
-
-                        cache = load_json(CLINIC_CACHE_PATH, {})
-                        if isinstance(cache.get("clinic_jobs"), list):
-                            cache["clinic_jobs"] = [j for j in cache["clinic_jobs"] if j.get("id") != jid]
-                            cache["deep_hospital_jobs"] = [j for j in (cache.get("deep_hospital_jobs") or []) if j.get("id") != jid]
-                            save_json(CLINIC_CACHE_PATH, cache)
-                    finally:
-                        fcntl.flock(flk, fcntl.LOCK_UN)
+                keep_from = (dt.date.today() - dt.timedelta(days=60)).isoformat()
+                dismissed = {k: v for k, v in load_json(DISMISSED_PATH, {}).items() if str(v)[:10] >= keep_from}
+                dismissed[jid] = now_kst
+                save_json(DISMISSED_PATH, dismissed)
             self._send_json(200, {"ok": True})
             return
 

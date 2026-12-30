@@ -67,7 +67,9 @@ function openAbroadDetail(id){
   showSheetModal();
 }
 
-const SPEAK_RANK = { "": 0, IM1: 1, IM3: 2, IH: 3, AL: 4 };
+// 톡방 참고 후기는 맥에만 있는 파일(data/alt_private.json)에서 온다. 공개 웹에는 싣지 않는다
+function altNotes(t){ const a = APP.alt_private?.[t.id]; return Array.isArray(a) ? a : []; }
+const SPEAK_RANK = { "": 0, IM1: 1, IM2: 2, IM3: 3, IH: 4, AL: 5 };
 const GRAD_RANK  = { "": 0, master: 1, phd: 2 };
 const RI_RANK    = { "": 0, ri: 1, sri: 2 };
 const NDT_RANK   = { "": 0, ind: 1, eng: 2 };
@@ -724,11 +726,11 @@ function openAltDetail(trackId){
       <ul>${(t.prep_tips || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     </div>
 
-    ${(LOCAL_MODE && t.insider_notes && t.insider_notes.length) ? `
+    ${altNotes(t).length ? `
     <div class="alt-detail-sec">
-      <h4>로컬 참고 후기 (${t.insider_notes.length})</h4>
+      <h4>로컬 참고 후기 (${altNotes(t).length})</h4>
       <div class="insider-callout">
-        <ul>${t.insider_notes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <ul>${altNotes(t).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
     </div>` : ""}
   `;
@@ -1007,7 +1009,7 @@ function renderAltTab(){
       const hay = [
         t.name, t.category_label, t.tagline, t.salary, t.work_style, t.hiring_season,
         t.cutoff_specs, t.exam_notes,
-        ...(t.eligibility || []), ...(t.process || []), ...(t.prep_tips || []), ...(t.insider_notes || []),
+        ...(t.eligibility || []), ...(t.process || []), ...(t.prep_tips || []), ...altNotes(t),
         ...(t.exam_subjects || []).map(s => `${s.name} ${s.detail}`),
       ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;

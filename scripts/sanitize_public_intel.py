@@ -35,6 +35,7 @@ OFFICIAL_HOSPITAL_KEYS = (
     "photo",
     "desc",
     "pay",
+    "career_url",
 )
 
 # Official-only text overrides removing community-trend / anecdotal phrases
@@ -96,6 +97,10 @@ def sanitize_public_intel(intel: Dict[str, Any]) -> Dict[str, Any]:
     """Return a clean public-safe copy of hospital_intel containing official data only."""
     raw_hospitals = intel.get("hospitals") or {}
     clean_hospitals: Dict[str, Dict[str, Any]] = {}
+    try:
+        published = json.loads(INTEL_DOCS_PATH.read_text(encoding="utf-8")).get("hospitals") or {}
+    except (OSError, ValueError):
+        published = {}
 
     for name, info in raw_hospitals.items():
         if not isinstance(info, dict):
@@ -111,6 +116,10 @@ def sanitize_public_intel(intel: Dict[str, Any]) -> Dict[str, Any]:
                 elif key == "group_policy" and name in OFFICIAL_GROUP_POLICY_OVERRIDES:
                     val = OFFICIAL_GROUP_POLICY_OVERRIDES[name]
                 clean_entry[key] = val
+        # 이미 공개한 공식 정보가 원본에 없으면 지우지 않고 그대로 둔다
+        for key in OFFICIAL_HOSPITAL_KEYS:
+            if key not in clean_entry and (published.get(name) or {}).get(key) is not None:
+                clean_entry[key] = published[name][key]
         clean_hospitals[name] = clean_entry
 
     eq_cnt = sum(

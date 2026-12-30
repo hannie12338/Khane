@@ -1,5 +1,5 @@
 // Network-First Service Worker for 방사선사 채용 트래커 PWA
-const CACHE_NAME = "rad-tracker-v182";
+const CACHE_NAME = "rad-tracker-v183";
 // 병원 사진은 한 번 받으면 다시 받지 않는다 (앱 업데이트에도 유지)
 const PHOTO_CACHE = "rad-photos-v1";
 // 공고·병원 자료(.json)는 앱 업데이트와 상관없이 남겨서, 다음에 열 때 바로 그린다
@@ -17,8 +17,7 @@ const SHELL_ASSETS = [
   "./manifest.json",
   "./apple-touch-icon.png",
   "./favicon.png",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./icon-192.png"
 ];
 
 self.addEventListener("install", (event) => {

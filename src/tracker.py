@@ -40,8 +40,6 @@ from src.classifier import (
     extract_job_specs,
     is_ad,
     is_excluded_non_radiographer_title,
-    is_ad,
-    is_excluded_non_radiographer_title,
     is_radiographer_job,
     is_result_notice,
     kst_now_str,
@@ -206,8 +204,8 @@ _TITLE_FILLER_RE = re.compile(
 
 
 def _norm_title_key(title: str, org: str = "") -> str:
-    from src.classifier import strip_volatile_title
-    t = strip_volatile_title(str(title or ""))
+    from src.classifier import strip_view_count, strip_volatile_title
+    t = strip_view_count(strip_volatile_title(str(title or "")))
     t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", t)
     t = re.sub(r"[^가-힣a-zA-Z0-9]", "", t).lower()
     if org:
@@ -266,6 +264,13 @@ def _are_duplicate_agg_jobs(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     na, nb = _norm_org(a.get("org", "")), _norm_org(b.get("org", ""))
     if not na or na != nb:
         return False
+    ra, rb = str(a.get("region") or ""), str(b.get("region") or "")
+    if ra and rb and ra != rb and "전국" not in (ra, rb):  # 이름만 같은 다른 지역 병원
+        return False
+    if a.get("deadline") != b.get("deadline") and set(_extract_source_tags(a.get("note", ""))) & set(_extract_source_tags(b.get("note", ""))):
+        pa, pb = (re.findall(r"\(([^)]*)\)", str(x.get("field") or "")) for x in (a, b))
+        if pa != pb:  # 같은 게시판에 부서·마감일이 다르게 올라온 별개 공고
+            return False
     # Never merge part-time/alba with full-time postings
     if _is_parttime_job(a) != _is_parttime_job(b):
         return False
@@ -378,9 +383,16 @@ def _merge_duplicate_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return merged + closed_only
 
 
+_FP_MARK_RE = re.compile(
+    r"\d{2,4}\s*-\s*\d{1,4}|MRI?|CT|PET|수술실|일반\s*촬영|초음파|핵의학|방사선\s*종양|혈관|인터벤션|건강\s*검진|검진|심장|유방|투시|응급", re.I)
+
+
 def make_job_fingerprint(org: str, title: str) -> str:
     """Stable content fingerprint immune to URL/crawler changes."""
-    return f"{_norm_org(org)}|{_norm_title_key(title)}"
+    # 괄호 속 부서·공고 번호가 다르면 다른 공고다: 영상의학팀(MR) / 영상의학팀(일반촬영) / [26-251]
+    marks = sorted({re.sub(r"\s+", "", m).upper() for b in re.findall(r"\[([^\]]*)\]|\(([^)]*)\)", str(title or ""))
+                    for m in _FP_MARK_RE.findall(" ".join(b))})
+    return f"{_norm_org(org)}|{_norm_title_key(title)}" + (f"|{','.join(marks)}" if marks else "")
 
 
 def _build_known_tier_map(portals: List[Dict[str, Any]]) -> Dict[str, str]:
@@ -631,8 +643,8 @@ def _sanitize_cached_job(
     lf = days_left(dl)
     if j.get("closed") or (lf is not None and lf < 0):
         return None
-    if (not dl or dl >= "2090-01-01") and str(j.get("first_seen") or "")[:10] < carry_cutoff:
-        return None
+    if (not dl or dl >= "2090-01-01") and str(j.get("_verified") or j.get("first_seen") or "")[:10] < carry_cutoff:
+        return None  # 마지막으로 목록에서 확인한 날 기준
     out = dict(j)
     out["org"] = canonicalize_display_org(out.get("org", ""), out.get("field", "")) or alias_display_org(out.get("org", ""))
     if isinstance(out.get("field"), str):
@@ -794,8 +806,8 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
         pid = portal["id"]
         raw_items, err, elapsed = results.get(pid, ([], "Not executed", 0.0))
         if err:
+            kr_failed_pids.add(pid)  # 어떤 오류든 지난 공고를 이어받는다
             if is_github_actions and (portal.get("geo_restricted_kr") or _is_geo_block_error(err)):
-                kr_failed_pids.add(pid)
                 cache_health[pid] = {"status": "kr_only", "count": 0, "elapsed_sec": elapsed, "last_checked": now_str}
             else:
                 cache_health[pid] = {"status": "error", "error": err[:160], "count": 0, "elapsed_sec": elapsed, "last_checked": now_str}
@@ -857,6 +869,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
                 "site": portal["site_url"],
                 "first_seen": cached.get("first_seen", now_str),
                 "_source_portal": pid,
+                "_verified": now_str,
                 "_salary_checked": bool(cached.get("_salary_checked") or salary_val),
             })
 
@@ -941,6 +954,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
     cache_payload = {
         "synced_at": now_str,
         "synced_ts": int(time.time()),
+        "kr_synced_ts": int(prev_cache.get("kr_synced_ts") or 0) if is_github_actions else int(time.time()),
         "runner": "gha" if is_github_actions else "local",
         "portal_health": cache_health,
         "clinic_jobs": fresh_clinics,
@@ -1130,6 +1144,8 @@ def _run_scan_locked(
             # Backfill fingerprints from already-published docs/jobs.json so local --dry-run / renamed orgs never re-alert on GHA!
             if state.get("initialized") and pj.get("tier") != "의원·로컬" and pj.get("org") and pj.get("field"):
                 seen_fps.setdefault(make_job_fingerprint(str(pj["org"]), str(pj["field"])), str(pj.get("first_seen") or now_str))
+    prev_first = {j.get("id"): str(j["first_seen"]) for j in prev_docs.get("jobs") or [] if isinstance(j, dict) and j.get("first_seen")}
+    agg_carried_jobs: List[Dict[str, Any]] = []
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     geo_carried_jobs: List[Dict[str, Any]] = []
     kr_ok = load_json(STATE_PATH.parent / "kr_ping.json", {}).get("ok") or {}
@@ -1139,6 +1155,10 @@ def _run_scan_locked(
     dismiss_cutoff = (today - dt.timedelta(days=30)).isoformat()
     dismissed_map = {k: v for k, v in dismissed_map.items() if str(v)[:10] >= dismiss_cutoff}
     dismissed_ids = set(dismissed_map.keys())
+
+    def recently_ok(pid: str) -> bool:
+        """닷새 안에 목록을 정상으로 본 곳이면, 오래된 상시 채용 공고도 그때까지는 살아 있던 것이다."""
+        return str((portal_health.get(pid) or {}).get("last_ok") or "")[:10] >= carry_cutoff
 
     def carry_previous(portal: Dict[str, Any]) -> None:
         """이번에 접속하지 않은(못 한) 병원은 지난 공고를 그대로 둔다."""
@@ -1152,7 +1172,7 @@ def _run_scan_locked(
                 dl = str(pj.get("deadline") or "")
                 lf = days_left(dl)
                 mac_checked = str(kr_ok.get(pid, ""))[:10] >= (kst_today() - dt.timedelta(days=2)).isoformat()
-                if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff and not mac_checked and pid not in slow_skip:
+                if (not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff and not mac_checked and pid not in slow_skip and not recently_ok(pid):
                     continue
                 if lf is None or lf >= 0:
                     cj = dict(pj)
@@ -1160,6 +1180,18 @@ def _run_scan_locked(
                     c_org = _norm_org(cj["org"])
                     direct_job_sigs.add((c_org, _norm_title_key(cj["field"])))
                     direct_job_sigs.add((c_org, cj.get("dept", "기타"), "*"))
+
+    def carry_agg(portal: Dict[str, Any]) -> None:
+        """이번에 접속하지 못한 채용사이트의 병원 공고도 지난 것을 그대로 둔다(알림 대기 표시 포함)."""
+        for pj in prev_docs.get("jobs") or []:
+            if not isinstance(pj, dict) or pj.get("closed") or pj.get("tier") == "의원·로컬" \
+                    or pj.get("site") != portal["site_url"] or pj.get("id") in dismissed_ids:
+                continue
+            dl = str(pj.get("deadline") or "")
+            lf = days_left(dl)
+            if (lf is not None and lf < 0) or ((not dl or dl >= "2090-01-01") and str(pj.get("first_seen") or "")[:10] < carry_cutoff and not recently_ok(portal["id"])):
+                continue
+            agg_carried_jobs.append(dict(pj))
 
     # Phase 1: Collect portal health & candidate radiographer jobs
     for portal in ordered_portals:
@@ -1190,6 +1222,7 @@ def _run_scan_locked(
                     kr_failed_deep_pids.add(pid)
                 cache_last_ok = str(((prev_cache.get("portal_health") or {}).get(pid) or {}).get("last_ok") or "")
                 portal_health[pid] = {
+                    **{k: prev_h[k] for k in ("scan_hist", "baseline_median", "last_rad_seen", "consecutive_empty") if k in prev_h},
                     "status": "kr_only",
                     "consecutive_failures": 0,
                     "alerted": False,
@@ -1199,8 +1232,7 @@ def _run_scan_locked(
                     "total_scanned": 0,
                     "elapsed_sec": elapsed,
                 }
-                if not is_agg:
-                    carry_previous(portal)
+                (carry_agg if is_agg else carry_previous)(portal)
                 continue
 
             fails = int(prev_h.get("consecutive_failures", 0)) + 1
@@ -1217,6 +1249,7 @@ def _run_scan_locked(
                 )
                 alerted = True
             portal_health[pid] = {
+                **{k: prev_h[k] for k in ("scan_hist", "baseline_median", "last_rad_seen", "consecutive_empty") if k in prev_h},
                 "status": "error",
                 "consecutive_failures": fails,
                 "alerted": alerted,
@@ -1226,6 +1259,9 @@ def _run_scan_locked(
                 "total_scanned": 0,
                 "elapsed_sec": elapsed,
             }
+            if is_agg:
+                kr_failed_deep_pids.add(pid)
+            (carry_agg if is_agg else carry_previous)(portal)  # 접속 실패는 공고가 내려간 것이 아니다
             continue
 
         if prev_h.get("alerted"):
@@ -1261,6 +1297,9 @@ def _run_scan_locked(
             "baseline_median": int(base_med) if base_med is not None else int(prev_h.get("baseline_median") or 0),
             "last_rad_seen": prev_h.get("last_rad_seen", ""),
         }
+
+        if not raw_items and (base_drop or consec_empty <= 2):
+            (carry_agg if is_agg else carry_previous)(portal)  # 목록이 갑자기 0건이면 두 번까지는 지난 공고를 둔다
 
         for raw in raw_items:
             if not is_radiographer_job(raw.title, raw.extra_text):
@@ -1329,7 +1368,7 @@ def _run_scan_locked(
                 "note": note_val,
                 "url": raw.url,
                 "site": portal["site_url"],
-                "first_seen": cached.get("first_seen", now_str),
+                "first_seen": min(x for x in (cached.get("first_seen"), prev_first.get(jid), now_str) if x),
                 "_portal_id": pid,
                 "_source_portal": pid,
                 "_hosp_count_key": hosp["name"] if is_agg else org_name,
@@ -1419,7 +1458,7 @@ def _run_scan_locked(
     apply_site_dates(candidates, manual)  # 사람인·잡코리아 목록 날짜보다 상세 페이지에서 확인한 날짜가 우선
     for j in candidates:
         m = manual.get(j.get("id")) or {}
-        if not j["deadline"] and m.get("deadline") and (m.get("dl_ocr") or not m.get("auto", True)):
+        if (not j["deadline"] or j["deadline"] >= "2090") and m.get("deadline"):  # 화면(jobs.js)과 같은 기준
             j["deadline"] = m["deadline"]
             if m.get("dl_ocr") and "그림 판독" not in (j.get("note") or ""):
                 j["note"] = f"{j.get('note') or ''} · 마감일 그림 판독(원문 확인)".strip(" ·")
@@ -1442,6 +1481,7 @@ def _run_scan_locked(
                 fresh_clinic_cache_items.append({
                     **{k: v for k, v in j.items() if not k.startswith("_")},
                     "_source_portal": j["_source_portal"],
+                    "_verified": now_str,
                     "_salary_checked": j["_salary_checked"],
                 })
             continue
@@ -1496,6 +1536,7 @@ def _run_scan_locked(
             fresh_deep_hosp_cache_items.append({
                 **clean_job,
                 "_source_portal": j["_source_portal"],
+                "_verified": now_str,
                 "_salary_checked": j["_salary_checked"],
             })
 
@@ -1523,11 +1564,14 @@ def _run_scan_locked(
         h_list = history.setdefault(h_org, [])
         h_month = (clean_job.get("start") or clean_job.get("first_seen") or now_str)[:7]
         existing_h = next(
-            (x for x in h_list if x.get("id") == clean_job["id"] or (x.get("month") == h_month and x.get("field") == clean_job["field"])),
+            (x for x in h_list if clean_job["id"] in (x.get("id"), x.get("jid")) or (x.get("month") == h_month and x.get("field") == clean_job["field"])),
             None,
         )
         if existing_h:
             existing_h["deadline"] = clean_job.get("deadline") or existing_h.get("deadline") or ""
+        elif official_h := next((x for x in h_list if str(x.get("id", "")).startswith("of-") and not x.get("jid")
+                                 and x.get("month") == h_month and x.get("dept") == clean_job["dept"]), None):
+            official_h["jid"] = clean_job["id"]  # 공식 게시판에서 이미 센 공고와 짝지어 두 번 세지 않는다
         else:
             h_list.insert(
                 0,
@@ -1590,6 +1634,7 @@ def _run_scan_locked(
         active_cache = {
             "synced_at": now_str,
             "synced_ts": int(time.time()),
+            "kr_synced_ts": int(prev_cache.get("kr_synced_ts") or 0) if is_github_actions else int(time.time()),
             "runner": "gha" if is_github_actions else "local",
             "portal_health": daily_health,
             "clinic_jobs": dedup_clinics,
@@ -1634,25 +1679,29 @@ def _run_scan_locked(
                     agg_seen_sigs.add(sig)
                     all_rad_jobs.append(clean_c)
 
-        for cached_dh in prev_cache.get("deep_hospital_jobs") or []:
-            if cached_dh.get("id") in dismissed_ids:
-                continue
-            san = _sanitize_cached_job(cached_dh, known_tier_map, carry_cutoff)
-            if not san or san.get("tier") == "의원·로컬":
-                continue
-            clean_dh = {k: v for k, v in san.items() if not k.startswith("_")}
-            if not job_matches_settings(clean_dh, settings):
-                continue
-            sig = (_norm_org(clean_dh["org"]), _norm_title_key(clean_dh["field"]))
-            dsig = (_norm_org(clean_dh["org"]), clean_dh.get("dept", "기타"), "*")
-            if sig in direct_job_sigs or dsig in direct_job_sigs or sig in agg_seen_sigs:
-                continue
-            if (_norm_org(clean_dh["org"]), _core_title_key(clean_dh["field"], clean_dh["org"]), clean_dh.get("deadline")) in direct_cores:
-                continue
-            if _copy_of_closed_official(clean_dh, _norm_org(clean_dh["org"]), closed_official) or _same_as_official_title(clean_dh, _norm_org(clean_dh["org"]), direct_titles):
-                continue
-            agg_seen_sigs.add(sig)
-            all_rad_jobs.append(clean_dh)
+    # 접속이 막힌 채용사이트에서 이어받은 공고와 캐시의 병원 공고를 더한다(깊은 수집 때도)
+    carried_ids = {id(x) for x in agg_carried_jobs}
+    have_ids = {j.get("id") for j in all_rad_jobs}
+    for cached_dh in agg_carried_jobs + list(active_cache.get("deep_hospital_jobs") or []):
+        if cached_dh.get("id") in dismissed_ids or cached_dh.get("id") in have_ids:
+            continue
+        san = cached_dh if id(cached_dh) in carried_ids else _sanitize_cached_job(cached_dh, known_tier_map, carry_cutoff)
+        if not san or san.get("tier") == "의원·로컬":
+            continue
+        clean_dh = {k: v for k, v in san.items() if not k.startswith("_")}
+        if not job_matches_settings(clean_dh, settings):
+            continue
+        sig = (_norm_org(clean_dh["org"]), _norm_title_key(clean_dh["field"]))
+        dsig = (_norm_org(clean_dh["org"]), clean_dh.get("dept", "기타"), "*")
+        if sig in direct_job_sigs or dsig in direct_job_sigs or sig in agg_seen_sigs:
+            continue
+        if (_norm_org(clean_dh["org"]), _core_title_key(clean_dh["field"], clean_dh["org"]), clean_dh.get("deadline")) in direct_cores:
+            continue
+        if _copy_of_closed_official(clean_dh, _norm_org(clean_dh["org"]), closed_official) or _same_as_official_title(clean_dh, _norm_org(clean_dh["org"]), direct_titles):
+            continue
+        agg_seen_sigs.add(sig)
+        have_ids.add(clean_dh.get("id"))
+        all_rad_jobs.append(clean_dh)
 
     def _history_summary(h_name: str) -> Dict[str, Any]:
         return summarize_history(history.get(h_name) or [])
@@ -2008,6 +2057,7 @@ def _run_scan_locked(
             due_evs = [ev for ev in extract_app_events(sync_payload.get("apps") or {}, now_kst) if ev["key"] not in reminded_evs]
             if due_evs and settings.get("alert_on_new_job", True):
                 try:
+                    due_evs = due_evs[:10]
                     if notifier.notify_app_events(due_evs):
                         alerts_sent += 1
                         for ev in due_evs:
@@ -2030,6 +2080,7 @@ def _run_scan_locked(
                 )
                 if due_reminders:
                     try:
+                        due_reminders = due_reminders[:10]  # 한 통에 10건. 나머지는 다음 실행에서 보낸다
                         if notifier.notify_bookmark_reminders(due_reminders):
                             alerts_sent += 1
                             for r in due_reminders:

@@ -13,6 +13,8 @@ function toeicExpiryInfo(toeicDateStr){
   const leftDays = Math.round((Date.parse(expStr) - Date.parse(today)) / 86400000);
   return { expStr, leftDays, expired: leftDays < 0, soon: leftDays >= 0 && leftDays <= 30 };
 }
+// 지원 자격(어학 컷)을 볼 때 쓰는 토익 점수. 2년이 지나 만료됐으면 0점으로 본다
+function validToeic(prof){ return toeicExpiryInfo(prof?.toeic_date)?.expired ? 0 : Number(prof?.toeic || 0); }
 function renderSimExpiryNote(prof){
   const box = $("simExpiryNote"); if (!box) return;
   const parts = [];
@@ -248,7 +250,7 @@ function rankPoints(rule, pct){ const row = rule.rank.find(([max]) => pct <= max
 function quantScore(rule, prof, inp){
   const rank = inp.rank === "" || inp.rank == null ? null : Number(inp.rank);
   const kuksi = Number(prof.kuksi) > 0 ? Number(prof.kuksi) : null;
-  const toeic = Number(prof.toeic);
+  const toeic = validToeic(prof);
   const edu = rank != null && rank > 0 && rank <= 100 ? rankPoints(rule, rank) : null;
   const kk = kuksi != null ? kuksi / 250 * rule.weights.kuksi : null;
   const lang = toeic >= (rule.min_toeic || 0) ? toeic / 990 * rule.weights.toeic : 0;
@@ -257,13 +259,13 @@ function quantScore(rule, prof, inp){
   const fixed = edu != null && kk != null ? edu + kk + lang : null;
   return { edu, kk, lang, ncs, fixed, total: fixed != null && ncs != null ? fixed + ncs : null };
 }
-function parseCuts(text){ return String(text || "").split(/[,\s/]+/).map(Number).filter(n => n > 0 && n <= 100); }
+function parseCuts(text){ return (String(text || "").match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n > 0 && n <= 100); }
 function scoreInputs(){
   const p = loadSimProfile();
   const inp = { ...(p.score_inputs || {}) };
   // 맥 앱에만 있는 비공개 커트라인 메모(data/score_private.json)는 내 칸이 비어 있을 때만 채운다
   const priv = (typeof APP !== "undefined" && APP?.score_private?.cuts) || null;
-  if (priv && !inp.cuts){ inp.cuts = { ...priv }; saveSimProfile({ ...p, score_inputs: inp }); }
+  if (priv && !inp.cuts){ inp.cuts = { ...priv }; if (hasSimProfile()) saveSimProfile({ ...p, score_inputs: inp }); } // 스펙을 넣은 적 없으면 기본값을 저장하지 않는다
   return inp;
 }
 function scoreRowsHtml(rule, name, prof, inp){
@@ -272,7 +274,7 @@ function scoreRowsHtml(rule, name, prof, inp){
   const rows = [
     ["교육사항 (석차율)", 30, r.edu, r.edu == null ? "석차율을 넣어줘" : `석차율 ${inp.rank}%`],
     ["국가고시", rule.weights.kuksi, r.kk, r.kk == null ? "위 국시 점수 칸을 채워줘" : `${prof.kuksi} / 250`],
-    ["어학 (토익)", rule.weights.toeic, r.lang, Number(prof.toeic) < rule.min_toeic ? `${rule.min_toeic} 미만은 0점` : `${prof.toeic} / 990`],
+    ["어학 (토익)", rule.weights.toeic, r.lang, validToeic(prof) < rule.min_toeic ? (validToeic(prof) < Number(prof.toeic) ? "토익 만료(2년)라 0점" : `${rule.min_toeic} 미만은 0점`) : `${prof.toeic} / 990`],
     ["NCS 직업기초", rule.weights.ncs, r.ncs, r.ncs == null ? "예상 정답률을 넣어줘" : `${inp.ncs}% 예상`],
   ].map(([k, max, v, how]) => `<tr><td>${k}<div class="sc-how">${esc(how)}</div></td><td>${f(v)} / ${max}</td></tr>`).join("");
   const sum = r.total != null ? `합계 <b>${f(r.total)}점</b>` : r.fixed != null ? `NCS 빼고 <b>${f(r.fixed)}점</b> / 70` : "빈칸을 채우면 합계가 나와요";
@@ -431,7 +433,7 @@ function predictHospital(name, model, hp, profile){
     };
   }
 
-  if (effectiveToeicCut > 0 && toeic < effectiveToeicCut && !altSpeakOk){
+  if (effectiveToeicCut > 0 && validToeic(profile) < effectiveToeicCut && !altSpeakOk){
     return {
       name, prob:0, range_low:0, range_high:0, cut_failed:true, exp_failed:false, req_exp_months:reqExpMonths, pf_pass:false,
       exp_varies_warn:expVariesWarn, exp_policy_note:expPolicyNote,
@@ -500,9 +502,9 @@ function computeSpecChanges(hospName, prof){
   const cands = [];
   if (prof.toeic < 990){
     const nt = Math.min(990, prof.toeic + 50);
-    cands.push({ id:"toeic50", group:"score", short:"토익+50", label:`토익 +50 (${prof.toeic}→${nt})`, p2:{...prof, toeic:nt} });
+    cands.push({ id:"toeic50", group:"score", short:"토익+50", label:`토익 +50 (${prof.toeic}→${nt})`, p2:{...prof, toeic:nt, toeic_date:""} });
     if (base.cut_failed && !base.exp_failed && hp.official_toeic_cut > nt){
-      cands.push({ id:"toeicCut", group:"score", short:`토익 ${hp.official_toeic_cut}`, label:`토익 ${hp.official_toeic_cut}점 달성 (공식 컷)`, p2:{...prof, toeic:hp.official_toeic_cut} });
+      cands.push({ id:"toeicCut", group:"score", short:`토익 ${hp.official_toeic_cut}`, label:`토익 ${hp.official_toeic_cut}점 달성 (공식 컷)`, p2:{...prof, toeic:hp.official_toeic_cut, toeic_date:""} });
     }
   }
   if (base.cut_failed && !base.exp_failed && hp.toeic_alt_speak && !hp.toeic_no_speak_alt && SPEAK_RANK[nc.speak] < SPEAK_RANK[hp.toeic_alt_speak]){

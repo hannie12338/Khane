@@ -322,6 +322,8 @@ class TelegramNotifier:
             url = j.get("url") or j.get("site") or ""
             link = f'<a href="{html.escape(url, quote=True)}"><b>{org}</b> — {fld}</a>' if url else f"<b>{org}</b> — {fld}"
             lines.append(f"• <code>{kind}</code> {link}\n  {old_dl} → <b>{new_dl}</b>")
+        if len(changes) > 10:
+            lines.append(f"외 {len(changes) - 10}건은 현황판에서 볼 수 있어요.")
         return self.send_message("\n".join(lines), silent=False)
 
     def notify_bookmark_reminders(self, reminders: List[Dict[str, Any]]) -> bool:

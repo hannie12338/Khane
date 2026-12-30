@@ -218,10 +218,11 @@ def main():
         test_p1_collection_reliability,
         test_site_dates_and_times,
         test_closing_time_reminders,
+        test_audit_fixes_1230,
         test_server_restarts_on_new_code,
     ):
         fn()
-    print("ALL 13 BACKEND UNIT TESTS PASSED")
+    print("ALL 14 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -589,6 +590,68 @@ def test_closing_time_reminders() -> None:
     assert n.notify_bookmark_reminders(eve)
     assert "내일 조기마감" in sent_msgs[0] and "1/8 08:00" in sent_msgs[0], sent_msgs[0]
     print("PASS test_closing_time_reminders")
+
+
+def test_audit_fixes_1230():
+    """2026-12-30 전체 점검에서 고친 것들."""
+    from src import app_server, eligibility as e
+    from src.adapters.common import _is_closed_text
+    from src.classifier import is_radiographer_job, strip_view_count
+    from src.tracker import _are_duplicate_agg_jobs, _sanitize_cached_job, make_job_fingerprint
+    import json, tempfile
+    from pathlib import Path
+    from scripts.merge_data_files import merge_clinic_cache as merge_files
+
+    def merge_clinic_cache(cur, inc):
+        with tempfile.TemporaryDirectory() as td:
+            ci, cc = Path(td) / "inc.json", Path(td) / "cur.json"
+            ci.write_text(json.dumps(inc)); cc.write_text(json.dumps(cur))
+            merge_files(ci, cc)
+            return json.loads(cc.read_text())
+
+    # 졸업예정 가능 문구를 불가로 읽지 않는다
+    for x in ("졸업예정자 지원 가능(군 미필자 제외)", "방사선(학)과 졸업자(졸업예정자 포함)"):
+        assert e.grad_ok(x) and not e.grad_no(x), x
+    assert e.grad_no("졸업예정자는 지원 불가") and not e.grad_ok("졸업예정자는 지원 불가")
+    # 접수 시작 시각을 마감 시각으로 쓰지 않는다
+    assert e.parse_time("2027. 1. 5.(화) 09:00 ~ 18:00", "2027-01-05") == "18:00"
+    assert e.parse_time("1/5 오전 9시부터 오후 5시까지", "2027-01-05") == "17:00"
+    assert e.parse_time("2027년 01월 07일 09시 00분", "2027-01-07") == "09:00"
+    # 신입도 뽑는 공고는 막지 않고, 경력만 뽑는 공고는 그대로 막는다
+    assert not e.classify("자격요건 방사선사 면허 소지자. 신입 또는 경력 1년 이상")["block"]
+    assert e.classify("자격요건 방사선사 면허증 소지자 경력 3년 이상")["block"]
+    # 목록 마감일이 연장되면 예전 확인값으로 덮지 않는다
+    jk = "https://www.jobkorea.co.kr/Recruit/GI_Read/1"
+    ent = {"a": {"su": jk, "sdl": "2027-01-05", "sd_for": "2027-01-05"}}
+    js = [{"id": "a", "url": jk, "deadline": "2027-01-20"}]
+    e.apply_site_dates(js, ent)
+    assert js[0]["deadline"] == "2027-01-20"
+    # 병합: 사람이 넣은 것(auto 표시 없음·gm)은 자동 값이 덮지 않는다
+    m = merge_elig({"jobs": {"x": {"req": "손", "block": False}, "y": {"req": "손", "auto": True, "gm": 1}}},
+                   {"jobs": {"x": {"req": "기계", "auto": True}, "y": {"req": "기계", "auto": True}}})["jobs"]
+    assert m["x"]["req"] == "손" and m["y"]["req"] == "손"
+    # 의원 캐시: 더 최근 수집을 통째로 쓰고 내려간 공고를 되살리지 않는다
+    c = merge_clinic_cache({"synced_ts": 10, "clinic_jobs": [{"id": "old"}], "kr_synced_ts": 10},
+                           {"synced_ts": 20, "clinic_jobs": [{"id": "new"}], "kr_synced_ts": 5})
+    assert [j["id"] for j in c["clinic_jobs"]] == ["new"] and c["kr_synced_ts"] == 10
+    # 마감 판정·직종 판정
+    for x in ("~ 2026.12.31 17:00 마감", "채용 공고(마감연장) ~ 2027.01.10", "접수마감일 2027-01-10"):
+        assert not _is_closed_text(x), x
+    for x in ("[마감] 방사선사", "접수마감", "지원 마감 제2026-88호"):
+        assert _is_closed_text(x), x
+    assert is_radiographer_job("영상의학과 신규직원 채용 안내", "") and not is_radiographer_job("영상의학과 진료 안내", "")
+    # 조회수는 제목이 아니고, 괄호 속 부서가 다르면 다른 공고다
+    assert strip_view_count("방사선사 채용 2026.08.14 1234") == "방사선사 채용 2026.08.14" == strip_view_count("방사선사 채용 2026.08.14 조회수 1235")
+    assert make_job_fingerprint("가병원", "영상의학팀(MR) 방사선사") != make_job_fingerprint("가병원", "영상의학팀(일반촬영) 방사선사")
+    a = {"org": "중앙병원", "field": "방사선사 모집", "region": "서울", "deadline": "2027-01-05", "note": ""}
+    assert _are_duplicate_agg_jobs(a, dict(a)) and not _are_duplicate_agg_jobs(a, {**a, "region": "부산"})
+    # 캐시 공고는 처음 본 날이 아니라 마지막으로 확인한 날로 버린다
+    cj = {"id": "1", "org": "가의원", "field": "방사선사", "tier": "의원·로컬", "deadline": "2099-12-31", "first_seen": "2026-12-01 09:00"}
+    assert _sanitize_cached_job({**cj, "_verified": "2026-12-30 09:00"}, {}, "2026-12-25") and not _sanitize_cached_job(cj, {}, "2026-12-25")
+    # '이미 마감됨'은 내보낼 때만 적용한다
+    d = app_server.apply_dismissed({"jobs": [{"id": "1", "tier": "상급종합"}, {"id": "2", "tier": "상급종합"}]}, {"1": "2026-12-30"})
+    assert d["jobs"][0]["closed"] and d["summary"]["open_jobs"] == 1
+    print("PASS test_audit_fixes_1230")
 
 
 if __name__ == "__main__":

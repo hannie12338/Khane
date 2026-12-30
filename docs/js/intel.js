@@ -1206,7 +1206,7 @@ document.addEventListener("pointerdown", warmHospital, { passive: true });
 document.addEventListener("pointerover", warmHospital, { passive: true });
 
 $("tIntel").addEventListener("click", () => { setTab("intel"); if (!LOGOS) loadLogos(); renderIntelTab(); });
-$("btnCloseSheet").addEventListener("click", closeSheetModal);
+$("btnCloseSheet").addEventListener("click", () => closeSheetModal());
 $("intelModal").addEventListener("click", e => { if (e.target === $("intelModal")) closeSheetModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("intelModal").hidden) closeSheetModal(); });
 document.querySelectorAll("#intelModeSeg button").forEach(b => b.addEventListener("click", () => {

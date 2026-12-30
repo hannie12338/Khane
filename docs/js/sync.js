@@ -225,6 +225,30 @@ async function readGistFileContent(file, token){
   }
   return file.content || "";
 }
+// 마지막으로 서버와 맞춘 목록. 이것과 비교해 두 기기에서 따로 더하고 뺀 것을 모두 살린다
+const SYNC_BASE_KEY = "radSyncBase";
+function loadSyncBase(){
+  try { const b = JSON.parse(localStorage.getItem(SYNC_BASE_KEY) || "null"); if (b && b.gist === loadSyncConfig()?.gist_id) return b; } catch (e) {}
+  return null;
+}
+function saveSyncBase(d){
+  safeLsSet(SYNC_BASE_KEY, JSON.stringify({ gist: loadSyncConfig()?.gist_id || "", prep_hosps: d.prep_hosps || [], prep_checks: d.prep_checks || {}, fav_hospitals: d.fav_hospitals || [] }));
+}
+function mergeList3(base, mine, theirs){
+  const b = new Set(base), m = new Set(mine), t = new Set(theirs);
+  return [...new Set([...theirs, ...mine])].filter(x => m.has(x) && t.has(x) || (!b.has(x) && (m.has(x) || t.has(x))));
+}
+function mergeMap3(base, mine, theirs){
+  const out = {}, s = v => JSON.stringify(v);
+  new Set([...Object.keys(theirs), ...Object.keys(mine)]).forEach(k => {
+    const v = s(mine[k]) === s(base[k]) ? theirs[k] : mine[k];
+    if (v !== undefined) out[k] = v;
+  });
+  return out;
+}
+const sameJson = (a, b) => { const n = v => JSON.stringify(Array.isArray(v) ? [...v].sort() : Object.entries(v || {}).sort((x, y) => x[0] < y[0] ? -1 : 1)); return n(a) === n(b); };
+// 통신하는 사이 연결을 끊거나 다른 코드로 바꿨으면 예전 설정을 되살리지 않는다
+function saveSyncConfigIfSame(cfg){ const cur = loadSyncConfig(); if (cur && cur.gist_id === cfg.gist_id && cur.token === cfg.token) saveSyncConfig(cfg); }
 function buildSyncPayload(){
   const meta = loadSyncMeta();
   const bms = {};
@@ -234,7 +258,7 @@ function buildSyncPayload(){
   const now = Date.now();
   allIds.forEach(id => {
     const b = curBms[id];
-    const ts = Math.max(Number(meta.bm_ts[id] || 0), parseTsAny(b?.updated));
+    const ts = Number(meta.bm_ts[id] || 0) || parseTsAny(b?.updated);
     if (b && isBookmarked(b)){
       bms[id] = { starred: !!b.starred, stage: b.stage || "", memo: b.memo || "", ts: ts || now };
     } else if (ts > 0 && (now - ts) < TOMBSTONE_TTL_MS){
@@ -293,9 +317,10 @@ async function syncPushNow(silent=true){
       }),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    saveSyncBase(payload);
     try { await syncEssays(cfg, gCur, true); } catch (e) { console.warn("자소서 동기화 실패", e); }
     cfg.last_sync = Date.now(); delete cfg.err;
-    saveSyncConfig(cfg); renderApps();
+    saveSyncConfigIfSame(cfg); renderApps();
     if (!silent) toast("비공개 Gist에 저장했습니다.", "ok");
     return true;
   } catch (e) {
@@ -323,7 +348,8 @@ async function mergeRemoteSync(remote){
   allIds.forEach(id => {
     const loc = curBms[id];
     const rem = remBms[id];
-    const locTs = Math.max(Number(meta.bm_ts[id] || 0), parseTsAny(loc?.updated));
+    // 맥 앱은 받아 온 별표를 저장할 때 updated 가 '지금'이 된다. 실제로 고친 시각(bm_ts)이 있으면 그것만 믿는다
+    const locTs = Number(meta.bm_ts[id] || 0) || parseTsAny(loc?.updated);
     const remTs = Math.max(Number(rem?.ts || 0), parseTsAny(rem?.updated));
     const locActive = isBookmarked(loc);
     const remActive = isBookmarked(rem);
@@ -350,7 +376,7 @@ async function mergeRemoteSync(remote){
     APP.bookmarks = curBms;
     if (LOCAL_MODE){
       for (const item of toApplyLocalApi){
-        try { await api("/api/bookmarks", item); } catch (e) {}
+        try { await api("/api/bookmarks", item); } catch (e) { delete meta.bm_ts[item.id]; } // 저장 못 한 것은 다음에 다시 받는다
       }
     } else {
       try { localStorage.setItem("radBookmarks", JSON.stringify(curBms)); } catch (e) {}
@@ -382,8 +408,17 @@ async function mergeRemoteSync(remote){
   }
 
   // Merge prep checklist & pinned prep hospitals
+  const base = loadSyncBase();
   const remPrepTs = Number(remote.prep_ts || 0);
-  if (remPrepTs > (meta.prep_ts || 0) && (Array.isArray(remote.prep_hosps) || remote.prep_checks)){
+  if (base && Array.isArray(remote.prep_hosps) && remote.prep_checks && typeof remote.prep_checks === "object"){
+    const hosps = mergeList3(base.prep_hosps, loadPrepHosps(), remote.prep_hosps);
+    const checks = mergeMap3(base.prep_checks, loadPrepChecks(), remote.prep_checks);
+    const changed = !sameJson(hosps, loadPrepHosps()) || !sameJson(checks, loadPrepChecks());
+    if (changed){ savePrepHosps(hosps, true); savePrepChecks(checks, true); }
+    if (!sameJson(hosps, remote.prep_hosps) || !sameJson(checks, remote.prep_checks)){ meta.prep_ts = Date.now(); needPush = true; }
+    else meta.prep_ts = remPrepTs;
+    if (changed && typeof renderPrepTab === "function") renderPrepTab();
+  } else if (remPrepTs > (meta.prep_ts || 0) && (Array.isArray(remote.prep_hosps) || remote.prep_checks)){
     if (Array.isArray(remote.prep_hosps)) savePrepHosps(remote.prep_hosps, true);
     if (remote.prep_checks && typeof remote.prep_checks === "object") savePrepChecks(remote.prep_checks, true);
     meta.prep_ts = remPrepTs;
@@ -394,7 +429,12 @@ async function mergeRemoteSync(remote){
 
   // Merge favorite hospitals (2-7)
   const remFavTs = Number(remote.fav_ts || 0);
-  if (remFavTs > (meta.fav_ts || 0) && Array.isArray(remote.fav_hospitals)){
+  if (base && Array.isArray(remote.fav_hospitals)){
+    const favs = mergeList3(base.fav_hospitals, loadFavHospitals(), remote.fav_hospitals);
+    if (!sameJson(favs, loadFavHospitals())){ saveFavHospitals(favs, true); uiChanged = true; }
+    if (!sameJson(favs, remote.fav_hospitals)){ meta.fav_ts = Date.now(); needPush = true; }
+    else meta.fav_ts = remFavTs;
+  } else if (remFavTs > (meta.fav_ts || 0) && Array.isArray(remote.fav_hospitals)){
     saveFavHospitals(remote.fav_hospitals, true);
     meta.fav_ts = remFavTs;
     uiChanged = true;
@@ -403,6 +443,7 @@ async function mergeRemoteSync(remote){
   }
 
   saveSyncMeta(meta);
+  saveSyncBase(remote);
   return { needPush, uiChanged };
 }
 async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
@@ -437,7 +478,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     // 토큰이 거절돼도 받아 오기는 됐다. 올리기만 막혀 있다는 표시를 남긴다
     if (authBad){ cfg.err = { at: Date.now(), what: "올리기", auth: true }; needPush = false; }
     else { cfg.last_sync = Date.now(); delete cfg.err; }
-    saveSyncConfig(cfg);
+    saveSyncConfigIfSame(cfg);
     renderApps();
     if (uiChanged){
       updateSummaryCards();
@@ -446,7 +487,7 @@ async function syncPullAndMerge(pushBackIfNewer=true, silent=true){
     }
     SYNC_BUSY = false;
     if (pushBackIfNewer && needPush){
-      await syncPushNow(true);
+      if (!await syncPushNow(true) && !silent){ toast("받아 오기는 됐지만 올리기에 실패했어요. 잠시 뒤 다시 시도해요.", "err"); return true; }
     }
     if (!silent) toast("동기화를 완료했습니다.", "ok");
     return true;
@@ -764,6 +805,7 @@ function openSyncModal(){
     $("btnCreateGist").addEventListener("click", async () => {
       $("btnCreateGist").disabled = true;
       await createSecretGistAndConnect($("syncTokenIn").value);
+      if ($("btnCreateGist")) $("btnCreateGist").disabled = false;
     });
   }
   $("sheetFootNote").textContent = "토큰과 데이터는 공개 저장소에 올라가지 않으며 각 기기 브라우저와 본인 비공개 Gist에만 저장됩니다.";

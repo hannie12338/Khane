@@ -37,15 +37,17 @@ TIME_VER = 3  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 �
 # 3: 병원 홈페이지·그림 공고·메디잡에서도 시각을 읽는다
 SITE_VER = 1  # 채용사이트 상세 페이지에서 마감일·시각을 확인하는 방식
 SITE_LIMIT = 40  # 한 번 실행에서 새로 확인하는 공고 수
+DEAD_KEY = "dead" if sys.platform == "darwin" else "dead_srv"  # 안 열리는 공고 {주소: 마지막 시도일}
+DEAD_CODES = (404, 410, 500)
 SITE_HOSTS = ("saramin", "jobkorea", "medijob", "incruit", "nursejob", "work24")
 TIME_SITES = ("saramin", "jobkorea", "medijob", "incruit", "nursejob")  # 의원 공고는 이 사이트만 시각을 확인
-GRAD_VER = 7  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강, 7: 그림 공고 사이트 읽기·면허 소지자 구분)
+GRAD_VER = 8  # 졸업예정자 판별 방식이 바뀌면 올린다 (5: 다른 직종 칸 제외, 6: 졸예/소지(예정)자 패턴 보강, 7: 그림 공고 사이트 읽기·면허 소지자 구분, 8: "졸업예정자 가능(…제외)"를 불가로 읽던 것 수정)
 GRAD_TRIES_KEY = "gt" if sys.platform == "darwin" else "gt_srv"
 # 마지막으로 못 읽은 날. 서버(해외 IP)가 실패한 날에도 맥은 따로 시도한다.
 GRAD_DAY_KEY = "gtd" if sys.platform == "darwin" else "gtd_srv"
 GRAD_LIMIT = 30  # 한 번 실행에서 새로 판별하는 공고 수
 
-_GRAD_NO = re.compile(r"(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?[^.■○●▪※]{0,15}?(?:불가|제외|지원\s*할\s*수\s*없)")
+_GRAD_NO = re.compile(r"(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?(?:(?!가능|환영|포함)[^.■○●▪※]){0,15}?(?:불가|제외|지원\s*할\s*수\s*없)")
 _GRAD_YES = re.compile(
     r"졸\s*업\s*\(\s*예\s*정\s*\)|졸업\s*예정(?:\s*(?:인\s*)?자|(?![\s]*(?:증명|확인|일)))"
     r"|졸업\s*(?:및|또는|/|·)\s*(?:졸업\s*)?예정"
@@ -59,7 +61,10 @@ _GRAD_YES = re.compile(
 # 제출서류의 '졸업(예정)증명서'는 지원자격이 아니다
 _GRAD_DOC = re.compile(r"(?:졸업|취득)\s*\(?\s*예\s*정\s*\)?\s*(?:증\s*명|확\s*인|일)")
 # '졸업자(필수)'면 면허 취득예정이 가능해도 재학생은 못 낸다
-_GRAD_MUST = re.compile(r"졸업\s*자\s*\(\s*필\s*수\s*\)|\[\s*필수\s*\][^\[■○●▪※]{0,30}?졸업\s*자(?!\s*(?:및|또는|/|·))")
+_GRAD_MUST = re.compile(
+    r"(?:졸업\s*자\s*\(\s*필\s*수\s*\)|\[\s*필수\s*\][^\[■○●▪※]{0,30}?졸업\s*자(?!\s*(?:및|또는|/|·|,)))"
+    r"(?!.{0,25}?졸업\s*예정)"  # 바로 뒤에 졸업예정자 이야기가 이어지면 그쪽 판정에 맡긴다
+)
 
 
 # 여러 직종을 함께 뽑는 공고에서, 조건이 어느 직종 칸에 붙어 있는지 가장 가까운 직종 이름으로 가린다
@@ -229,10 +234,16 @@ def parse_time(text: str, deadline: str) -> str:
     midnight, ampm, hh, mm1, mm2 = found.groups()
     if midnight:
         return "23:59"
+    # "1.5.(화) 09:00 ~ 18:00" 은 접수 시간 범위라 끝 시각이 마감이다
+    tail = re.match(r"\s*(?:부터\s*[~∼～\-–]?|[~∼～\-–])\s*(오전|오후)?\s*(\d{1,2})\s*(?::\s*(\d{2})|시(?:\s*(\d{1,2})\s*분)?)", text[found.end():])
+    if tail:
+        ampm, hh, mm1, mm2 = tail.groups()
     hour, minute = int(hh), int(mm1 or mm2 or 0)
     if ampm == "오후" and hour < 12:
         hour += 12
-    return f"{hour:02d}:{minute:02d}" if hour <= 24 and minute < 60 else ""
+    if (hour, minute) == (24, 0):
+        return "23:59"
+    return f"{hour:02d}:{minute:02d}" if hour < 24 and minute < 60 else ""
 
 
 def parse_period_end(text: str) -> str:
@@ -441,6 +452,8 @@ def apply_site_dates(jobs: List[Dict[str, Any]], entries: Dict[str, Any]) -> Non
         e = entries.get(j.get("id")) or {}
         if not e.get("su") or e["su"] != j.get("url"):
             continue
+        if "sd_for" in e and (j.get("deadline") or "") not in ("", e["sd_for"], e.get("sdl")):
+            continue  # 확인한 뒤에 목록 날짜가 바뀌었다(연장·단축). 새 날짜를 쓰고 상세를 다시 확인한다
         if e.get("sdl"):
             j["deadline"] = e["sdl"]
         if e.get("site_closed"):
@@ -502,7 +515,7 @@ def radiographer_career(text: str) -> Optional[Dict[str, Any]]:
         tail = re.split(r"면허|[■○●▪\[\]]", text[m.end():m.end() + 80])[0]
         rows += 1
         found = _RAD_EXP.match(tail)
-        if found and "우대" not in tail[:found.end() + 12]:
+        if found and "우대" not in tail[:found.end() + 12] and not _BOTH_OK.search(tail[:found.end()]):
             need.append(found.group(1) or found.group(2))
     if not need:
         return None
@@ -511,14 +524,19 @@ def radiographer_career(text: str) -> Optional[Dict[str, Any]]:
     return {"req": f"방사선사 일부 분야는 {need[0]} 이상 경력 필요 (원문 확인)", "block": False}
 
 
+_BOTH_OK = re.compile(r"신입\s*(?:및|또는|/|·|,|&|or)\s*경력|경력(?:직|자)?\s*(?:및|또는|/|·|,|&|or)\s*신입")
+
+
 def classify(text: str, title: str = "") -> Dict[str, Any]:
     start = _SECTION.search(text)
     conds: List[str] = []
     if "국가유공자" in title and "채용" in title:
         conds.append("국가유공자 등 취업지원 대상자만")
-    rad = radiographer_career(text)
+    rad = None if _BOTH_OK.search(title) and not multi_job(text) else radiographer_career(text)
     if rad:
         return {"req": " · ".join(conds + [rad["req"]]), "block": rad["block"] or bool(conds)}
+    if _BOTH_OK.search(title) or (start and _BOTH_OK.search(text[start.start():start.start() + 400])):
+        return {"req": " · ".join(conds) or "신입·경력 모두 모집 (원문도 확인)", "block": bool(conds)}
     if not start or not re.search(r"면허|자격증", text[start.start():start.start() + 1200]):
         return {"req": " · ".join(conds) or UNKNOWN, "block": bool(conds)}
     area = text[start.start():start.start() + 1200]
@@ -544,7 +562,7 @@ def classify(text: str, title: str = "") -> Dict[str, Any]:
 
 # ── 수집 사이트(일반종합) 공고: 사이트가 주는 "경력" 칸 + 본문 ──────────────
 _NEW_OK = re.compile(
-    r"신입\s*(?:및|/|·|,|or|또는)\s*[^ ]{0,10}\s?경력|경력(?:직|자)?\s*(?:및|/|·|,|또는)\s*신입"
+    r"신입\s*(?:및|/|·|,|&|or|또는)\s*[^ ]{0,10}\s?경력|경력(?:직|자)?\s*(?:및|/|·|,|&|또는)\s*신입"
     r"|신입\s*(?:도\s*)?(?:지원\s*)?(?:가능|환영|채용|모집)|신입\s*\(|신규\s*(?:졸업|면허)[^.]{0,10}(?:가능|환영)"
     r"|신규\s*지원|졸업\s*예정자[^.]{0,8}지원\s*가능|경력\s*(?::\s*)?무관"
 )
@@ -562,10 +580,13 @@ def classify_agg(career: str, body: str) -> Dict[str, Any]:
         if _PREF_YEARS.search(body):
             return {"req": f"{label}, 본문엔 우대로 표기 (원문 확인)", "block": False}
         return {"req": label, "block": True}
+    multi = multi_job(body)
     if not newcomer or career == "":
         for start in _SECTION.finditer(body):
             area = body[start.start():start.start() + 400]
             for m in _EXP.finditer(area):
+                if multi and other_job_span(area, m.start(), m.end()):  # 간호사 등 다른 직종 칸의 조건
+                    continue
                 before = area[:m.start()]
                 pref = max((x.end() for x in _PREFER.finditer(before)), default=-1)
                 req = max((x.end() for x in _REQUIRE.finditer(before)), default=-1)
@@ -573,6 +594,8 @@ def classify_agg(career: str, body: str) -> Dict[str, Any]:
                     continue
                 return {"req": m.group(0).strip() + " 필요", "block": True}
     bed = _BED.search(body)
+    if bed and multi and other_job_span(body, bed.start(), bed.end()):
+        bed = None
     if bed and not newcomer and "우대" not in body[bed.start():bed.end() + 20]:
         return {"req": f"{bed.group(1)}병상 이상 병원 경력 조건 (원문 확인)", "block": True}
     if not career:
@@ -705,6 +728,19 @@ def update_eligibility(
     started = time.monotonic()
     # 채용사이트(사람인·잡코리아·메디잡·인크루트·널스잡·고용24) 공고는 상세 페이지의 마감일·시각을 기준으로 삼는다
     day_now = today or dt.date.today().isoformat()
+    base_day = dt.date.fromisoformat(day_now)
+    soon, week_ago = (base_day + dt.timedelta(days=3)).isoformat(), (base_day - dt.timedelta(days=7)).isoformat()
+    # 404·500 으로 안 열리는 공고는 하루 한 번만 시도한다(같은 사이트의 다른 공고까지 막지 않게)
+    dead: Dict[str, str] = {u: d for u, d in (data.get(DEAD_KEY) or {}).items() if d == day_now}
+    data[DEAD_KEY] = dead
+
+    def failed_read(url: str, host: str, err: Exception) -> None:
+        code = getattr(err, "code", 0)
+        if code in DEAD_CODES:
+            dead[url] = day_now
+        if code not in (404, 410):
+            fails[host] = fails.get(host, 0) + 1
+
     checked_sites = 0
     for j in sorted(jobs, key=lambda x: (x.get("tier") not in TIERS, x.get("deadline") or "9999")):
         if checked_sites >= SITE_LIMIT or time.monotonic() - started > budget_sec * 0.4:
@@ -714,8 +750,16 @@ def update_eligibility(
         if j.get("closed") or not any(k in host for k in SITE_HOSTS) or fails.get(host, 0) >= 2:
             continue
         old = entries.get(jid) or {}
-        if old.get("su") == url and old.get("sver", 0) >= SITE_VER and (j.get("deadline") or "") in (old.get("sd_for"), old.get("sdl")):
+        if dead.get(url):
             continue
+        seen_before = old.get("su") == url and old.get("sver", 0) >= SITE_VER
+        if seen_before and (j.get("deadline") or "") in (old.get("sd_for"), old.get("sdl")):
+            # 마감이 연장되거나 일찍 닫힐 수 있다: 마감 3일 전부터는 매일, 병원 공고는 일주일에 한 번 다시 본다
+            sdl, sday = old.get("sdl") or "", old.get("sday") or ""
+            near = "2000" < sdl <= soon and sday < day_now
+            weekly = j.get("tier") in TIERS and sday < week_ago
+            if not (near or weekly):
+                continue
         fetch_url = _work24_fetch_url(url) if "work24" in host else url
         if not fetch_url:
             continue
@@ -724,13 +768,25 @@ def update_eligibility(
             page = getter(f"https://www.saramin.co.kr/zf_user/jobs/view?rec_idx={m.group(1)}" if m else fetch_url)
         except Exception as e:
             print(f"[eligibility 원문] {j.get('org')}: {e}")
-            fails[host] = fails.get(host, 0) + 1
+            failed_read(url, host, e)
             continue
         info = site_dates(page, fetch_url, day_now)
         if not info and "work24" in host:
             continue  # 빈 화면·오류 페이지는 원문 확인 완료로 기록하지 않는다
+        if not info and seen_before and old.get("sdl"):  # 다시 봤는데 못 읽었으면 먼저 읽은 값을 지킨다
+            entries[jid] = {**old, "sday": day_now}
+            checked_sites += 1
+            finish()
+            continue
         base = {k: v for k, v in old.items() if k not in ("sdl", "site_closed")} or {"req": "", "block": False, "auto": True}
-        entry = {**base, **info, "su": url, "sver": SITE_VER, "sd_for": j.get("deadline") or ""}
+        if old.get("time") and info.get("sdl") == (old.get("td") or info.get("sdl")) \
+                and (old.get("auto") is not True or (info.get("time_site") and not old.get("time_site"))):
+            info.pop("time", None)  # 손으로 넣었거나 본문에서 읽은 시각을 사이트 기본값(23:59)으로 덮지 않는다
+            info.pop("time_site", None)
+        listed = j.get("deadline") or ""
+        if seen_before and listed == old.get("sdl"):
+            listed = old.get("sd_for") or ""  # 공고 날짜는 이미 확인값으로 바뀐 것이라 목록 날짜를 그대로 둔다
+        entry = {**base, **info, "su": url, "sver": SITE_VER, "sd_for": listed, "sday": day_now}
         if info.get("sdl"):
             if not info.get("time") and base.get("td") != info["sdl"]:  # 다른 날짜의 시각은 버린다
                 entry.pop("time", None)
@@ -739,7 +795,6 @@ def update_eligibility(
             entry.setdefault("time", "")
         entries[jid] = entry
         checked_sites += 1
-        done += 1
         finish()
     apply_site_dates(jobs, entries)
 
@@ -747,7 +802,7 @@ def update_eligibility(
         if done >= limit or time.monotonic() - started > budget_sec:
             break
         url, jid = j.get("url") or "", j.get("id")
-        if j.get("closed") or not url.startswith("http") or stuck.get(jid, 0) >= MAX_STUCK:
+        if j.get("closed") or not url.startswith("http") or stuck.get(jid, 0) >= MAX_STUCK or dead.get(url):
             continue
         old = entries.get(jid)
         deadline = j.get("deadline") or ""
@@ -766,20 +821,23 @@ def update_eligibility(
                 info = agg_detail(url, getter)
             except Exception as e:
                 print(f"[eligibility] {j.get('org')}: {e}")
-                fails[host] = fails.get(host, 0) + 1
+                failed_read(url, host, e)
                 continue
-            entries[jid] = {**(old or {"req": "", "block": False, "auto": True}), **find_time(info, deadline)}
+            entries[jid] = {**(old or {"req": "", "block": False, "auto": True}), **(find_time(info, deadline) if info else {"tv": TIME_VER, "td": deadline})}  # 외부 공고는 읽을 본문이 없다
             done += 1
             finish()
             continue
         recheck = bool(old and old.get("auto") and old.get("rv", 0) < REQ_VER
                        and (not old.get("block") or "이미지 자동 판독" in str(old.get("req", "")))
                        and j.get("tier") in TIERS and j.get("tier") != "일반종합")
-        retry = retry or recheck
+        # 마감일만 먼저 확인된 채용사이트 공고는 경력 조건·본문 시각을 아직 안 읽었다
+        need_req = bool(old and old.get("auto") and not old.get("cv") and j.get("tier") == "일반종합"
+                        and (not old.get("req") or (old.get("block") and _BOTH_OK.search(j.get("field") or ""))))
+        retry = retry or recheck or need_req
         if old and not retry and "time" in old and not stale_time:
             continue
         if j.get("tier") == "일반종합":
-            if old and not stale_time and not (old.get("req") == UNKNOWN and old.get("tries", 0) < MAX_TRIES):
+            if old and not stale_time and not retry:
                 continue
             title = j.get("field") or ""
             host = urllib.parse.urlsplit(url).netloc
@@ -800,7 +858,8 @@ def update_eligibility(
                 if info is None:  # 병원 자체 홈페이지: 마감 시각만 읽는다
                     raw = getter(url)
                     entries[jid] = {**(old or {"req": "", "block": False, "auto": True}),
-                                    **find_time({"body": page_text(raw), "page": raw}, deadline)}
+                                    **find_time({"body": page_text(raw), "page": raw}, deadline), "cv": 1}
+                    _keep_time(entries[jid], old)
                     done += 1
                     finish()
                     continue
@@ -809,12 +868,15 @@ def update_eligibility(
                     seen = classify_ocr(ocr_images(image_urls(info["raw"], url), image_getter), title)
                     if seen and seen["block"] and not result["block"]:
                         result = seen
-                entry = {**result, "auto": True, **find_time(info, deadline)}
+                # 이미 확인한 마감일·졸업예정자 판정은 남기고 응시 조건만 새로 쓴다
+                entry = {**(old or {}), **result, "auto": True, "cv": 1, **find_time(info, deadline)}
+                if entry.get("time") and "time_site" not in find_time(info, deadline):
+                    entry.pop("time_site", None)
                 if old and not retry:  # 응시 조건은 그대로, 시각만 보충
                     entry = {**old, **find_time(info, deadline)}
             except Exception as e:  # 기록하지 않고 다음 실행(또는 맥)에서 다시
                 print(f"[eligibility] {j.get('org')}: {e}")
-                fails[host] = fails.get(host, 0) + 1
+                failed_read(url, host, e)
                 continue
             if entry["req"] == UNKNOWN:
                 entry["tries"] = (old or {}).get("tries", 0) + 1
@@ -846,7 +908,8 @@ def update_eligibility(
                     result = {"req": old.get("req", UNKNOWN), "block": True}
                 else:
                     result = {"req": old.get("req", UNKNOWN), "block": False}
-            entry = {**result, "auto": True, "rv": REQ_VER}
+            # 조건만 새로 쓰고 이미 확인한 마감일·졸예 판정은 남긴다
+            entry = {**{k: v for k, v in (old or {}).items() if k not in ("req", "block", "tries")}, **result, "auto": True, "rv": REQ_VER}
             if result["req"] == UNKNOWN:
                 entry["tries"] = (old or {}).get("tries", 0) + 1
         if not failed:
@@ -968,9 +1031,9 @@ def update_eligibility(
             del wk[k]
     if not stuck:
         data.pop("stuck", None)
-    if done or stale or prev or "inflight" in data:
+    if done or checked_sites or stale or prev or "inflight" in data:
         finish()
-    return done
+    return done + checked_sites
 
 
 _PART = re.compile(r"알바|아르바이트|파트\s*타임|시간제|단시간|대진|주말\s*(?:근무|알바|만)|토요일?\s*(?:만|알바|근무자)")
@@ -1003,6 +1066,9 @@ def update_weekend(
     data = load_json(path, {"jobs": {}})
     wk: Dict[str, str] = data.setdefault("wk", {})
     done, fails, started = 0, {}, time.monotonic()
+    day_now = dt.date.today().isoformat()
+    dead: Dict[str, str] = {u: d for u, d in (data.get(DEAD_KEY) or {}).items() if d == day_now}
+    data[DEAD_KEY] = dead
     for j in jobs:
         url, jid, title = j.get("url") or "", j.get("id"), j.get("field") or ""
         if done >= limit or time.monotonic() - started > budget_sec:
@@ -1012,14 +1078,19 @@ def update_weekend(
         if not (j.get("type") == "파트타임" or _PART.search(title)):
             continue
         host = urllib.parse.urlsplit(url).netloc
-        if fails.get(host, 0) >= 2:
+        if fails.get(host, 0) >= 2 or dead.get(url):
             continue
         try:
             info = agg_detail(url, getter)
             body = info["body"] if info else page_text(getter(url))
         except Exception as e:
             print(f"[weekend] {j.get('org')}: {e}")
-            fails[host] = fails.get(host, 0) + 1
+            code = getattr(e, "code", 0)
+            if code in DEAD_CODES:
+                dead[url] = day_now
+                save_json(path, data)
+            if code not in (404, 410):
+                fails[host] = fails.get(host, 0) + 1
             continue
         wk[jid] = weekend_days(title, body)
         done += 1

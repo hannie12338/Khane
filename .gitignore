@@ -35,3 +35,9 @@ data/collector.flag
 
 # 커트라인 메모(커뮤니티 정보, 맥 앱에만)
 data/score_private.json
+
+# 앱에서 누른 '이미 마감됨' 기록 (이 맥에만)
+data/dismissed_local.json
+
+# 진로 탭 참고 후기(톡방 정보, 맥 앱에만)
+data/alt_private.json

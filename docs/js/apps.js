@@ -23,6 +23,21 @@ function apAdoptAll(keepOriginals=false){
     });
     if (moved) safeLsSet(k, JSON.stringify(all));
   } catch (e) {}
+  esAdoptAll(keepOriginals);
+}
+// 자소서도 지원 기록과 같이 새 코드로 옮긴다
+function esAdoptAll(keepOriginals=false){
+  const k = esKey(); if (k === "radEssays") return;
+  try {
+    const all = loadEssays(), olds = Object.keys(localStorage).filter(x => x !== k && (x === "radEssays" || x.startsWith("radEssays:")));
+    let moved = false;
+    olds.forEach(x => {
+      let from = {}; try { from = JSON.parse(localStorage.getItem(x) || "{}") || {}; } catch (e) {}
+      Object.entries(from).forEach(([id, r]) => { if (r && Number(r.ts || 0) > Number(all[id]?.ts || 0)){ all[id] = r; moved = true; } });
+    });
+    if (moved && !safeLsSet(k, JSON.stringify(all))) return;
+    if (!keepOriginals) olds.forEach(x => localStorage.removeItem(x));
+  } catch (e) {}
 }
 function apCleanupOldKeys(){
   const k = apKey(); if (k === "radApps") return;
@@ -31,9 +46,11 @@ function apCleanupOldKeys(){
       localStorage.removeItem(x);
     });
   } catch (e) {}
+  esAdoptAll();
 }
 function apAdopt(){
   const k = apKey();
+  if (localStorage.getItem("radEssays")) esAdoptAll();
   if (k === "radApps" || !localStorage.getItem("radApps")) return;
   try { localStorage.setItem(k, JSON.stringify({ ...apRead("radApps"), ...apRead(k) })); localStorage.removeItem("radApps"); } catch (e) {}
 }
@@ -254,7 +271,7 @@ function apProgress(r){
   const activeRest = slots.slice(1).filter(sl => sl.active);
   for (const sl of activeRest){
     const v = s[sl.idx] || "", n = sl.label;
-    if (v === "없음") continue;
+    if (!v || v === "없음") continue; // 비워 둔 단계는 건너뛰고 뒤 단계 결과를 본다
     if (v === "불합격") return n + " 탈락";
     if (v === "대기") return n + " 대기";
     if (v === "미응시") return n + " 미응시";
@@ -583,9 +600,16 @@ function apImportText(text){
     if (!r.org || r.del) return;
     r.term = r.term || apTermOf(r.applied);
     id = id || "i:" + [r.term, r.org, r.role || "", r.applied || ""].join("|");
-    if (all[id] && !all[id].del && Number(all[id].ts || 0) >= Number(r.ts || Infinity)) return;
-    const at = Number(r.at || 0) || (importBase + n);
-    all[id] = { ...r, at, ts: r.ts || (importBase + n) }; n++;
+    // 공고에서 만든 기록(j:)이 이미 있으면 같은 지원을 한 줄 더 만들지 않는다
+    if (!all[id]) id = Object.keys(all).find(k => { const x = all[k]; return x && !x.del && r.applied && x.org === r.org && x.applied === r.applied && (x.role || "") === (r.role || ""); }) || id;
+    const old = all[id] && !all[id].del ? all[id] : null;
+    if (old && r.ts && Number(old.ts || 0) >= Number(r.ts)) return;
+    // 엑셀에는 일정·서류 칸이 없다. 빈 칸이 이미 적어 둔 내용을 지우지 않게 채워진 칸만 덮는다
+    const filled = old && !r.ts ? Object.fromEntries(Object.entries(r).filter(([k, v]) => k === "s" ? (v || []).some(Boolean) : v !== "" && v != null)) : r;
+    const next = { ...(old || {}), ...filled };
+    if (old && apLive({ [id]: old }) === apLive({ [id]: next })) return;
+    const at = Number(r.at || old?.at || 0) || (importBase + n);
+    all[id] = { ...next, at, ts: importBase + n }; n++; // 예전 시각을 그대로 두면 동기화 때 지운 기록으로 되돌아간다
   };
   const t = text.trim();
   if (t.startsWith("{") || t.startsWith("[")){

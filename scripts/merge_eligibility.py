@@ -9,7 +9,7 @@ def merge(mine, theirs):
     jobs = dict(mine.get("jobs") or {})
     for jid, old in (theirs.get("jobs") or {}).items():
         new = jobs.get(jid)
-        if new is None or old.get("auto") is False:
+        if new is None or old.get("auto") is not True or old.get("gm"):  # auto 표시가 없거나 gm 이면 사람이 넣은 것
             jobs[jid] = old
             continue
         merged = dict(new)
@@ -21,8 +21,8 @@ def merge(mine, theirs):
                 merged["tv"] = old["tv"]
             if old.get("td"):
                 merged["td"] = old["td"]
-        if old.get("sver", 0) > merged.get("sver", 0):
-            for k in ("su", "sver", "sd_for", "sdl", "site_closed", "time", "time_site", "tv", "td"):
+        if (old.get("sver", 0), old.get("sday") or "") > (merged.get("sver", 0), merged.get("sday") or ""):
+            for k in ("su", "sver", "sd_for", "sday", "sdl", "site_closed", "time", "time_site", "tv", "td"):
                 if k in old:
                     merged[k] = old[k]
         if old.get("gv", 0) > merged.get("gv", 0):

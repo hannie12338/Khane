@@ -77,8 +77,17 @@ function weekendDays(j){
   const sat = /토요|\(토\)|토\s*[,·/]\s*일/.test(t), sun = /일요|\(일\)|토\s*[,·/]\s*일/.test(t);
   return [sat && "토", sun && "일"].filter(Boolean).join("·");
 }
+let ELIG_RAW = "";
+// 지난번과 달라졌으면 true
 async function loadEligibility(){
-  try { const r = await fetch("eligibility.json", {cache:"no-cache"}); if (r.ok){ const d = await r.json(); ELIG = d.jobs || {}; WK = d.wk || {}; } } catch (e) {}
+  try {
+    const r = await fetch("eligibility.json", {cache:"no-cache"}); if (!r.ok) return false;
+    const raw = await r.text();
+    if (raw === ELIG_RAW && !LOCAL_MODE) return false;
+    const d = JSON.parse(raw), changed = raw !== ELIG_RAW;
+    ELIG = d.jobs || {}; WK = d.wk || {}; ELIG_RAW = raw;
+    return changed;
+  } catch (e) { return false; }
 }
 // 제목에 방사선사가 없는 통합 공고는 원문에서 읽은 방사선사 칸 설명(info)으로 분야를 정한다
 function deptFromInfo(info){
@@ -124,6 +133,7 @@ function pastShortJobDate(j){
   if (/(?:구인|채용|모집)\s*완료/.test(t)) return today - DAY;
   if (!/알바|아르바이트|단기|대진|일일|하루/.test(t)) return null;
   if (/부터|시작|장기|매주|격주|매월|고정|상시|이후|~\s*(?:$|[)\]])|주\s*\d\s*(?:회|일)/.test(t)) return null;
+  if (/\d\s*일?\s*(?:\([^)]{0,3}\))?\s*~(?!\s*\d)/.test(t)) return null; // "12/23~ 주간 알바"처럼 시작일만 적힌 공고
   const re = /(?<![\d.])(1[0-2]|0?[1-9])\s*(?:월\s*|\/)(3[01]|[12]\d|0?[1-9])(?!\d)((?:\s*일?\s*(?:\([^)]{0,3}\))?\s*[~,\-]\s*(?:(?:1[0-2]|0?[1-9])\s*(?:월\s*|\/))?(?:3[01]|[12]\d|0?[1-9])(?!\d))*)/g;
   const base = new Date(today), dates = [];
   for (const m of t.matchAll(re)){
@@ -1175,6 +1185,9 @@ function renderJobs(){
   }
 
   JOB_MAP_LIST = list;
+  // 목록을 다시 그려도 적고 있던 메모·상태는 남긴다
+  const draftIds = OPEN_DRAWER_ID ? ["bmStage_" + OPEN_DRAWER_ID, "bmMemo_" + OPEN_DRAWER_ID] : [];
+  const draft = draftIds.map(id => { const el = $(id); return el ? { id, v: el.value, focus: document.activeElement === el, at: el.selectionStart } : null; }).filter(Boolean);
   $("rows").innerHTML = buildJobRowsHtml(mainList, grouped);
   $("emptyJobs").textContent = STAR_ONLY
     ? "별표(★)한 지원 예정 공고나 지원한 공고가 없습니다."
@@ -1202,6 +1215,14 @@ function renderJobs(){
     $("ongoingRows").innerHTML = "";
   }
 
+  draft.forEach(d => {
+    const el = $(d.id); if (!el) return;
+    el.value = d.v;
+    if (d.focus){ el.focus({ preventScroll: true }); if (d.at != null) try { el.setSelectionRange(d.at, d.at); } catch (e) {} }
+  });
+  const hiddenOpen = (APP.docs.jobs || []).filter(j => hiddenJobs.has(j.id) && dleft(j) >= 0).length;
+  $("hiddenNote").hidden = !hiddenOpen;
+  $("hiddenNoteText").textContent = `숨긴 공고 ${hiddenOpen}건`;
   applyJobView();
   window._JOB_BY_ID = jobById;
 }
@@ -1211,6 +1232,10 @@ let _JOB_DELEGATED = false;
 function setupJobTableDelegation(){
   if (_JOB_DELEGATED) return;
   _JOB_DELEGATED = true;
+  $("btnUnhide").addEventListener("click", () => {
+    try { localStorage.removeItem(HIDDEN_JOBS_KEY); } catch (e) {}
+    renderJobs(); toast("숨긴 공고를 다시 보여 드려요.", "ok");
+  });
   async function saveJobBookmarkRow(id){
     const stage = $("bmStage_" + id)?.value || "";
     const memo = $("bmMemo_" + id)?.value || "";
@@ -1413,6 +1438,7 @@ document.querySelectorAll("#fTierPills [data-jtier]").forEach(btn => {
     } catch (err) {}
   });
   btn.addEventListener("pointerdown", () => {
+    TIER_HOLD = false;
     if (!btn.dataset.jtier) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
