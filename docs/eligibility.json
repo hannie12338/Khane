@@ -267,8 +267,9 @@
       "emp": "휴직대체",
       "time": "17:00",
       "gt": 4,
-      "gt_srv": 3,
-      "gtd": "2026-12-30"
+      "gt_srv": 4,
+      "gtd": "2026-12-30",
+      "gtd_srv": "2026-12-30"
     },
     "c27083d133ba7ad4": {
       "req": "",
@@ -1904,7 +1905,9 @@
       "gv": 6,
       "gno": false,
       "gt": 2,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "737ce163fb7d203c": {
       "req": "",
@@ -3018,14 +3021,15 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gno": false,
       "time": "",
       "tv": 3,
       "td": "2026-12-31",
       "roll": true,
       "gt": 1,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gtd_srv": "2026-12-30"
     },
     "6bc7868e9a75c5df": {
       "req": "",
@@ -3033,24 +3037,26 @@
       "auto": true,
       "grad": false,
       "gv": 6,
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gno": false,
       "time": "",
       "tv": 3,
       "td": "2026-12-31",
       "roll": true,
       "gt": 1,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gtd_srv": "2026-12-30"
     },
     "0c4d82787d468452": {
       "req": "",
       "block": false,
       "auto": true,
       "gt": 3,
-      "gt_srv": 3,
+      "gt_srv": 4,
       "time": "09:00",
       "tv": 3,
-      "td": "2027-01-06"
+      "td": "2027-01-06",
+      "gtd_srv": "2026-12-30"
     },
     "456c17d2d8549fde": {
       "req": "",
@@ -4160,7 +4166,9 @@
       "sver": 1,
       "sd_for": "2026-12-31",
       "gt": 2,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "f1f8aabfbb29b232": {
       "req": "원문에서 확인 필요",
@@ -4247,7 +4255,9 @@
       "sver": 1,
       "sd_for": "2027-01-01",
       "gt": 1,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "4b32084cc56972ba": {
       "req": "공고 경력란: 경력무관",
@@ -4257,7 +4267,7 @@
       "tv": 3,
       "td": "2027-01-03",
       "grad": false,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "sdl": "2027-01-03",
       "time_site": true,
@@ -4265,7 +4275,8 @@
       "sver": 1,
       "sd_for": "2027-01-03",
       "gt": 1,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "lic": false
     },
     "a07943a47be12ef4": {
       "req": "공고 경력란: 경력 1~10년",
@@ -4283,7 +4294,9 @@
       "sver": 1,
       "sd_for": "2027-01-03",
       "gt": 1,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "e93272dbbc3aeb3b": {
       "req": "공고 경력란: 경력무관",
@@ -4299,7 +4312,9 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55774268",
       "sver": 1,
-      "sd_for": "2027-01-06"
+      "sd_for": "2027-01-06",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "11c6dc651ffd63bd": {
       "req": "공고 경력란: 경력무관",
@@ -4315,7 +4330,9 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55912856",
       "sver": 1,
-      "sd_for": "2027-01-06"
+      "sd_for": "2027-01-06",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "c24c8ec1b003215c": {
       "req": "공고 경력란: 경력무관",
@@ -4325,13 +4342,15 @@
       "tv": 3,
       "td": "2027-01-08",
       "grad": true,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "sdl": "2027-01-08",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55798492",
       "sver": 1,
-      "sd_for": "2027-01-08"
+      "sd_for": "2027-01-08",
+      "lic": false,
+      "roll": true
     },
     "618b4d9df9e2ad9e": {
       "req": "공고 경력란: 경력무관",
@@ -4341,13 +4360,14 @@
       "tv": 3,
       "td": "2027-01-08",
       "grad": true,
-      "gv": 6,
+      "gv": 7,
       "gno": false,
       "sdl": "2027-01-08",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55795008",
       "sver": 1,
-      "sd_for": "2027-01-08"
+      "sd_for": "2027-01-08",
+      "lic": false
     },
     "635cbabc52b76cff": {
       "req": "공고 경력란: 경력무관",
@@ -4358,12 +4378,13 @@
       "td": "2027-01-10",
       "grad": false,
       "gno": false,
-      "gv": 6,
+      "gv": 7,
       "sdl": "2027-01-10",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55545496",
       "sver": 1,
-      "sd_for": "2027-01-10"
+      "sd_for": "2027-01-10",
+      "lic": false
     },
     "c102a387b9891093": {
       "req": "공고 경력란: 경력무관",
@@ -4374,12 +4395,13 @@
       "td": "2027-01-11",
       "grad": false,
       "gno": false,
-      "gv": 6,
+      "gv": 7,
       "sdl": "2027-01-11",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55937874",
       "sver": 1,
-      "sd_for": "2027-01-11"
+      "sd_for": "2027-01-11",
+      "lic": false
     },
     "529bfabea502a768": {
       "req": "공고 경력란: 경력무관",
@@ -4390,12 +4412,14 @@
       "td": "2027-01-14",
       "grad": false,
       "gno": false,
-      "gv": 6,
+      "gv": 7,
       "sdl": "2027-01-14",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55846597",
       "sver": 1,
-      "sd_for": "2027-01-14"
+      "sd_for": "2027-01-14",
+      "lic": true,
+      "roll": true
     },
     "dc1a4e40ba829e99": {
       "req": "공고 경력란: 경력무관",
@@ -4496,7 +4520,7 @@
       "req": "",
       "block": false,
       "auto": true,
-      "gt_srv": 1,
+      "gt_srv": 2,
       "grad": false,
       "gv": 6,
       "gno": false,
@@ -4509,7 +4533,8 @@
       "sver": 1,
       "sd_for": "2026-12-31",
       "gt": 1,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gtd_srv": "2026-12-30"
     },
     "7ddd6f1a0e02d747": {
       "req": "공고 경력란: 경력 1년, 본문엔 우대로 표기 (원문 확인)",
@@ -4542,7 +4567,9 @@
       "sdl": "2027-01-07",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3728215",
       "sver": 1,
-      "sd_for": "2027-01-07"
+      "sd_for": "2027-01-07",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "6424b507c318e227": {
       "req": "공고 경력란: 경력무관",
@@ -4558,7 +4585,9 @@
       "sdl": "2027-01-08",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806176",
       "sver": 1,
-      "sd_for": "2027-01-08"
+      "sd_for": "2027-01-08",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "bf7c98429e743041": {
       "req": "공고 경력란: 경력무관",
@@ -4619,12 +4648,13 @@
       "td": "2027-01-08",
       "grad": false,
       "gno": false,
-      "gv": 6,
+      "gv": 7,
       "sdl": "2027-01-08",
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50333403",
       "sver": 1,
-      "sd_for": "2027-02-05"
+      "sd_for": "2027-02-05",
+      "lic": true
     },
     "925fcc5abc14ab50": {
       "req": "공고 경력란: 경력무관",
@@ -7037,9 +7067,10 @@
       "td": "2026-12-30",
       "time": "",
       "gt": 4,
-      "gt_srv": 3,
+      "gt_srv": 4,
       "roll": true,
-      "gtd": "2026-12-30"
+      "gtd": "2026-12-30",
+      "gtd_srv": "2026-12-30"
     },
     "1190825f06196cac": {
       "req": "",
@@ -7131,8 +7162,8 @@
       "lic": true
     },
     "21cf249070e7e711": {
-      "req": "",
-      "block": false,
+      "req": "경력 1년 이상 필요",
+      "block": true,
       "auto": true,
       "sdl": "2027-01-06",
       "time": "23:59",
@@ -7144,7 +7175,9 @@
       "td": "2027-01-06",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "lic": true,
+      "roll": true
     },
     "59d1a30d09509fd5": {
       "req": "",
@@ -7160,10 +7193,11 @@
       "td": "2027-01-06",
       "grad": true,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "lic": false
     },
     "f93271e37a4554f7": {
-      "req": "",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
       "sdl": "2027-01-07",
@@ -7176,7 +7210,8 @@
       "td": "2027-01-07",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "lic": false
     },
     "f72f1c0f04037547": {
       "req": "",
@@ -7192,7 +7227,9 @@
       "td": "2027-01-07",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "f4acc9ece6746056": {
       "req": "",
@@ -7208,7 +7245,9 @@
       "td": "2027-01-08",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 6,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-30"
     },
     "6cfa29bf0fc88483": {
       "req": "",
@@ -7370,7 +7409,7 @@
       "gv": 6
     },
     "ec6db7fc1d83c227": {
-      "req": "",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
       "block": false,
       "auto": true,
       "sdl": "2027-01-09",
@@ -7383,7 +7422,9 @@
       "td": "2027-01-09",
       "grad": false,
       "gno": false,
-      "gv": 6
+      "gv": 7,
+      "lic": true,
+      "roll": true
     },
     "108d455460572b9c": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -11332,6 +11373,55 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": ""
+    },
+    "4c41f9a9855a5f5b": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55767102",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "6e3deca1dfe4e7d9": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55688818",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "8361c750b5da323e": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55885349",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "21783189c5484ac2": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2026-12-31",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55711506",
+      "sver": 1,
+      "sd_for": "",
+      "tv": 3,
+      "td": "2026-12-31"
     }
   },
   "wk": {
