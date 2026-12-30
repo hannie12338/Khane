@@ -1,7 +1,7 @@
 // 서류 통과 추정 시뮬레이터. 화면 연결은 index.html 이 initSim()을 부를 때 한다.
 // === Pass Probability Simulator (Web Worker 10,000-iter Monte Carlo) ===
 const SIM_STORAGE_KEY = "radSimProfile";
-const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", age:"", has_ri:false, toeic_date:"", license_date:"", certs:{} };
+const SIM_DEFAULTS = { degree:"4년제", gpa:3.85, toeic:800, exp_tier:"무경력", exp_months:0, dept:"영상", track:"정규직", kuksi:"", age:"", has_ri:false, toeic_date:"", license_date:"", certs:{}, score_inputs:{} };
 
 // 토익 2년 유효기간 계산 (만료일 및 남은 일수)
 function toeicExpiryInfo(toeicDateStr){
@@ -132,6 +132,7 @@ function validateAndReadSimForm(){
       toeic_date: ($("simToeicDate")?.value || "").trim(),
       license_date: ($("simLicenseDate")?.value || "").trim(),
       certs,
+      score_inputs: loadSimProfile().score_inputs || {},
     },
   };
 }
@@ -231,7 +232,89 @@ async function ensureSimLoaded(){
       return;
     }
   }
+  if (!SCORING){
+    try {
+      const r = await fetch(LOCAL_MODE ? "/scoring.json?t=" + Date.now() : "./scoring.json", { cache: "no-cache" });
+      if (r.ok) SCORING = await r.json();
+    } catch (e) {}
+  }
   runSimAll();
+}
+
+// ---- 국립대 공식 배점표: 어림 지수 대신 공고의 배점 그대로 계산한다 ----
+let SCORING = null;
+function scoreRule(name){ return SCORING?.hospitals?.[name] || null; }
+function rankPoints(rule, pct){ const row = rule.rank.find(([max]) => pct <= max); return row ? row[1] : null; }
+function quantScore(rule, prof, inp){
+  const rank = inp.rank === "" || inp.rank == null ? null : Number(inp.rank);
+  const kuksi = Number(prof.kuksi) > 0 ? Number(prof.kuksi) : null;
+  const toeic = Number(prof.toeic);
+  const edu = rank != null && rank > 0 && rank <= 100 ? rankPoints(rule, rank) : null;
+  const kk = kuksi != null ? kuksi / 250 * rule.weights.kuksi : null;
+  const lang = toeic >= (rule.min_toeic || 0) ? toeic / 990 * rule.weights.toeic : 0;
+  const ncsPct = inp.ncs === "" || inp.ncs == null ? null : Math.max(0, Math.min(100, Number(inp.ncs)));
+  const ncs = ncsPct != null ? ncsPct / 100 * rule.weights.ncs : null;
+  const fixed = edu != null && kk != null ? edu + kk + lang : null;
+  return { edu, kk, lang, ncs, fixed, total: fixed != null && ncs != null ? fixed + ncs : null };
+}
+function parseCuts(text){ return String(text || "").split(/[,\s/]+/).map(Number).filter(n => n > 0 && n <= 100); }
+function scoreInputs(){
+  const p = loadSimProfile();
+  const inp = { ...(p.score_inputs || {}) };
+  // 맥 앱에만 있는 비공개 커트라인 메모(data/score_private.json)는 내 칸이 비어 있을 때만 채운다
+  const priv = (typeof APP !== "undefined" && APP?.score_private?.cuts) || null;
+  if (priv && !inp.cuts){ inp.cuts = { ...priv }; saveSimProfile({ ...p, score_inputs: inp }); }
+  return inp;
+}
+function scoreRowsHtml(rule, name, prof, inp){
+  const r = quantScore(rule, prof, inp);
+  const f = v => v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1);
+  const rows = [
+    ["교육사항 (석차율)", 30, r.edu, r.edu == null ? "석차율을 넣어줘" : `석차율 ${inp.rank}%`],
+    ["국가고시", rule.weights.kuksi, r.kk, r.kk == null ? "위 국시 점수 칸을 채워줘" : `${prof.kuksi} / 250`],
+    ["어학 (토익)", rule.weights.toeic, r.lang, Number(prof.toeic) < rule.min_toeic ? `${rule.min_toeic} 미만은 지원 불가` : `${prof.toeic} / 990`],
+    ["NCS 직업기초", rule.weights.ncs, r.ncs, r.ncs == null ? "예상 정답률을 넣어줘" : `${inp.ncs}% 예상`],
+  ].map(([k, max, v, how]) => `<tr><td>${k}<div class="sc-how">${esc(how)}</div></td><td>${f(v)} / ${max}</td></tr>`).join("");
+  const sum = r.total != null ? `합계 <b>${f(r.total)}점</b>` : r.fixed != null ? `NCS 빼고 <b>${f(r.fixed)}점</b> / 70` : "빈칸을 채우면 합계가 나와요";
+  const cuts = parseCuts(inp.cuts?.[name]).map(c => {
+    if (r.fixed == null) return "";
+    const need = (c - r.fixed) / rule.weights.ncs * 100;
+    const msg = need <= 0 ? "NCS 없이도 넘어요" : need > 100 ? "NCS 만점이어도 모자라요" : `NCS <b>${Math.ceil(need)}%</b> 이상이면 넘어요`;
+    const gap = r.total == null ? "" : ` · 지금 예상 ${r.total >= c ? "+" : ""}${f(r.total - c)}점`;
+    return `<li>커트 ${c}점: ${msg}${gap}</li>`;
+  }).join("");
+  return `<table class="sc-tbl">${rows}</table><div class="sc-sum">${sum}</div>${cuts ? `<ul class="sc-cuts">${cuts}</ul>` : ""}`;
+}
+function renderScorePanel(){
+  const box = $("simScore"); if (!box || !SCORING || !SIM_PARAMS) return;
+  const chips = Object.keys(SCORING.hospitals).filter(n => SIM_PARAMS.hospitals[n] && SCORING.hospitals[n].type !== "unknown")
+    .map(n => `<button type="button" class="sim-wif-btn" data-sc="${esc(n)}" aria-pressed="${n === SIM_FOCUS_HOSP}">${esc(n.replace("학교병원", "병원"))}</button>`).join("");
+  const name = SIM_FOCUS_HOSP, rule = scoreRule(name);
+  const quant = rule?.type === "quant";
+  if ($("simStage")) $("simStage").hidden = !!rule && rule.type !== "unknown";
+  let body = "";
+  if (rule && rule.type !== "unknown"){
+    body = `<div class="sc-head">${esc(name)} <span>${esc(rule.stage)}</span></div>`;
+    if (quant){
+      const inp = scoreInputs(), prof = SIM_LAST_PROF || loadSimProfile();
+      body += `<div class="sc-in">
+        <label>석차율 %<input type="number" data-sci="rank" inputmode="decimal" min="0.1" max="100" step="0.1" value="${esc(String(inp.rank ?? ""))}" placeholder="석차÷인원×100"></label>
+        <label>NCS 예상 %<input type="number" data-sci="ncs" inputmode="numeric" min="0" max="100" value="${esc(String(inp.ncs ?? ""))}" placeholder="예: 60"></label>
+        <label>아는 커트라인<input type="text" data-sci="cuts" inputmode="text" value="${esc(String(inp.cuts?.[name] ?? ""))}" placeholder="예: 80, 75"></label>
+      </div><div id="simScoreOut">${scoreRowsHtml(rule, name, prof, inp)}</div>`;
+    } else body += `<p class="sc-text">${esc(rule.text)}</p>`;
+    body += `<p class="sc-note">${rule.note ? esc(rule.note) + " " : ""}<a href="${esc(rule.source)}" target="_blank" rel="noopener">출처: ${esc(rule.source_label)}</a></p>`;
+  } else if (rule) body = `<p class="sc-note">${esc(name)}은 배점표를 아직 확인 못 했어요. 아래 지수는 어림값이에요.</p>`;
+  box.innerHTML = `<div class="sc-title">국립대 배점표</div><div class="sim-whatif-pills">${chips}</div>${body}`;
+  box.hidden = false;
+  box.querySelectorAll("[data-sc]").forEach(b => b.addEventListener("click", () => focusSimHospital(b.dataset.sc)));
+  box.querySelectorAll("[data-sci]").forEach(el => el.addEventListener("input", () => {
+    const p = loadSimProfile(), inp = { ...(p.score_inputs || {}) };
+    if (el.dataset.sci === "cuts") inp.cuts = { ...(inp.cuts || {}), [name]: el.value };
+    else inp[el.dataset.sci] = el.value;
+    saveSimProfile({ ...p, score_inputs: inp });
+    $("simScoreOut").innerHTML = scoreRowsHtml(rule, name, SIM_LAST_PROF || p, inp);
+  }));
 }
 
 function simNormalCdf(z){
@@ -684,6 +767,7 @@ function runSimAll(){
   renderWifPills();
   drawSimStageNow();
   renderSimResults();
+  renderScorePanel();
 }
 
 function focusSimHospital(hospName){
@@ -699,6 +783,7 @@ function focusSimHospital(hospName){
   renderWifPills();
   drawSimStageNow();
   renderSimResults();
+  renderScorePanel();
 }
 
 function dataGradeOrder(g){
@@ -707,6 +792,7 @@ function dataGradeOrder(g){
 
 // 추정의 근거가 얼마나 되는지 목록에서 바로 보이게 한다
 function simBasisTag(r){
+  if (scoreRule(r.name)?.type === "quant") return `<span class="sim-tag basis-real">공식 배점표 있음</span>`;
   if (r.data_grade === "실측앵커") return `<span class="sim-tag basis-real">근거: 실측</span>`;
   if (r.data_grade === "표본보정") return `<span class="sim-tag basis-some">근거: ${r.sample_n ? `표본 ${r.sample_n}건` : "일부 표본"}</span>`;
   return `<span class="sim-tag basis-guess" title="병원 등급을 보고 어림한 값이에요">근거 적음</span>`;

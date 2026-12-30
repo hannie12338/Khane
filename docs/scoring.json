@@ -1,0 +1,174 @@
+{
+ "checked": "2026-12-30",
+ "hospitals": {
+  "경북대학교병원": {
+   "type": "quant",
+   "stage": "1차 필기전형 (정량 합산 100점)",
+   "source": "https://job.ikw.ac.kr/uploads/jobdb/2022/09/b9c8c3c2b67131f425c91d56bcc8e2f5.pdf",
+   "source_label": "2022년 제7차 정규직 공고",
+   "min_toeic": 600,
+   "note": "1차 합산 → 인성검사 → 면접. 선발배수: 1명 10배수, 2~4명 5배수, 5~9명 3배수 이내(공고마다 확인). 취업지원·장애 가점은 뺀 점수예요.",
+   "rank": [
+    [
+     10,
+     30
+    ],
+    [
+     20,
+     28
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     40,
+     24
+    ],
+    [
+     50,
+     22
+    ],
+    [
+     60,
+     20
+    ],
+    [
+     70,
+     18
+    ],
+    [
+     80,
+     16
+    ],
+    [
+     100,
+     14
+    ]
+   ],
+   "weights": {
+    "kuksi": 30,
+    "ncs": 30,
+    "toeic": 10
+   }
+  },
+  "칠곡경북대학교병원": {
+   "type": "quant",
+   "stage": "1차 필기전형 (정량 합산 100점)",
+   "source": "https://job.ikw.ac.kr/uploads/jobdb/2022/09/b9c8c3c2b67131f425c91d56bcc8e2f5.pdf",
+   "source_label": "2022년 제7차 정규직 공고",
+   "min_toeic": 600,
+   "note": "1차 합산 → 인성검사 → 면접. 선발배수: 1명 10배수, 2~4명 5배수, 5~9명 3배수 이내(공고마다 확인). 취업지원·장애 가점은 뺀 점수예요.",
+   "rank": [
+    [
+     10,
+     30
+    ],
+    [
+     20,
+     28
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     40,
+     24
+    ],
+    [
+     50,
+     22
+    ],
+    [
+     60,
+     20
+    ],
+    [
+     70,
+     18
+    ],
+    [
+     80,
+     16
+    ],
+    [
+     100,
+     14
+    ]
+   ],
+   "weights": {
+    "kuksi": 30,
+    "ncs": 30,
+    "toeic": 10
+   }
+  },
+  "전남대학교병원": {
+   "type": "written",
+   "stage": "필기전형",
+   "text": "전공(방사선기술학) 70% + 영어(공인성적) 30%. 학점은 배점에 없어요.",
+   "source_label": "전남대병원 수습직 공고 사본(연도 표기 없음)",
+   "source": "https://mmtmwsjqwradduoooabo.supabase.co/storage/v1/object/public/attachments/b4fbb7e0-9459-418a-85e7-8640e1bd5a5f/e0755b38-19a4-4b27-9bfb-c01271357792_a187377f.hwp"
+  },
+  "화순전남대학교병원": {
+   "type": "written",
+   "stage": "필기전형",
+   "text": "전공(방사선기술학) 70% + 영어(공인성적) 30%. 학점은 배점에 없어요.",
+   "source_label": "전남대병원 수습직 공고 사본(연도 표기 없음)",
+   "source": "https://mmtmwsjqwradduoooabo.supabase.co/storage/v1/object/public/attachments/b4fbb7e0-9459-418a-85e7-8640e1bd5a5f/e0755b38-19a4-4b27-9bfb-c01271357792_a187377f.hwp"
+  },
+  "빛고을전남대학교병원": {
+   "type": "written",
+   "stage": "필기전형",
+   "text": "전공(방사선기술학) 70% + 영어(공인성적) 30%. 학점은 배점에 없어요.",
+   "source_label": "전남대병원 수습직 공고 사본(연도 표기 없음)",
+   "source": "https://mmtmwsjqwradduoooabo.supabase.co/storage/v1/object/public/attachments/b4fbb7e0-9459-418a-85e7-8640e1bd5a5f/e0755b38-19a4-4b27-9bfb-c01271357792_a187377f.hwp"
+  },
+  "부산대학교병원": {
+   "type": "written",
+   "stage": "서류 적부 → 필기 60 + 면접 40",
+   "text": "서류는 자격 확인(토익 600 이상). 필기 과목은 방사선이론.",
+   "source_label": "2026 공고 요약(addto, 공식 아님)",
+   "source": "https://www.addto.co.kr/contents/recruitment/2026-%EB%B6%80%EC%82%B0%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90-20260827060946",
+   "min_toeic": 600
+  },
+  "충북대학교병원": {
+   "type": "written",
+   "stage": "서류 적부 → 필기 → 인성검사 → 면접",
+   "text": "서류는 자격 확인만. 필기 방사선이론 40문항, 40점 미만 탈락.",
+   "source_label": "2026 제5차 공고 요약(addto, 공식 아님)",
+   "source": "https://www.addto.co.kr/contents/recruitment/2026-%EC%B6%A9%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90-20260902045410"
+  },
+  "전북대학교병원": {
+   "type": "written",
+   "stage": "필기전형",
+   "text": "방사선응용·방사선실기 40문항 100점, 영어는 공인성적으로 대체.",
+   "source_label": "2026 4분기 공고 요약(addto, 공식 아님)",
+   "source": "https://www.addto.co.kr/contents/recruitment/%EC%A0%84%EB%B6%81%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%902026%EB%85%84-4%EB%B6%84%EA%B8%B0-%EC%A7%81%EC%9B%90-%EA%B3%B5%EA%B0%9C%EC%B1%84%EC%9A%A9-%EA%B3%B5%EA%B3%A0"
+  },
+  "충남대학교병원": {
+   "type": "unknown"
+  },
+  "세종충남대학교병원": {
+   "type": "unknown"
+  },
+  "경상국립대학교병원": {
+   "type": "unknown"
+  },
+  "창원경상국립대학교병원": {
+   "type": "unknown"
+  },
+  "강원대학교병원": {
+   "type": "unknown"
+  },
+  "제주대학교병원": {
+   "type": "unknown"
+  },
+  "양산부산대학교병원": {
+   "type": "unknown"
+  },
+  "서울대학교병원": {
+   "type": "unknown"
+  }
+ }
+}

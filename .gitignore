@@ -32,3 +32,6 @@ data/photo_candidates/
 # 회원 전용 글에서 정리한 개인 메모 (맥 앱에만 표시, 커밋 금지)
 data/abroad_private.json
 data/collector.flag
+
+# 커트라인 메모(커뮤니티 정보, 맥 앱에만)
+data/score_private.json

@@ -463,6 +463,7 @@ class AppHandler(BaseHTTPRequestHandler):
         static_docs = {
             "/apps_template.xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             "/sim_params.json": "application/json; charset=utf-8",
+            "/scoring.json": "application/json; charset=utf-8",
             "/eligibility.json": "application/json; charset=utf-8",
             "/hospital_intel.json": "application/json; charset=utf-8",
             "/hospital_index.json": "application/json; charset=utf-8",
@@ -546,6 +547,7 @@ class AppHandler(BaseHTTPRequestHandler):
                     "bookmarks": load_bookmarks(),
                     "intel": intel_light,
                     "abroad_private": load_json(ROOT / "data" / "abroad_private.json", {}),
+                    "score_private": load_json(ROOT / "data" / "score_private.json", {}),
                     "telegram": {
                         "configured": bool(tok and secrets.get("telegram_chat_id")),
                         "token_masked": masked,
