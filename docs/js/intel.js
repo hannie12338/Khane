@@ -391,7 +391,9 @@ function renderFormattedInterviewItem(it){
   let qs = qBlocks.filter(b => b.type === "q").map(b => b.text).filter(q => !/^(안녕|감사합니다)/.test(q));
   if (!qs.length) qs = [...ctx, ...notes].filter(isAsk);
   if (!qs.length) return "";
-  const title = qs[0].length > 48 ? qs[0].slice(0, 48) + "…" : qs[0];
+  // 거의 모든 면접이 자기소개로 시작해서, 제목은 그 다음 질문을 쓴다
+  const head = qs.find(q => !/자기\s*소개/.test(q)) || qs[0];
+  const title = head.length > 48 ? head.slice(0, 48) + "…" : head;
   return `<details class="sheet-item iv-item">
     <summary>
       <span class="sheet-tag">${esc(interviewDept(it))}</span>
