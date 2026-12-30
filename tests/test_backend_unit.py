@@ -160,6 +160,35 @@ def test_extract_date_range():
     print("PASS test_extract_date_range")
 
 
+def test_server_restarts_on_new_code() -> None:
+    import threading
+    import src.app_server as srv
+
+    class Fake:
+        stopped = threading.Event()
+        def shutdown(self): self.stopped.set()
+
+    orig = srv._code_version, srv._new_code_loads
+    ver, ok = ["old"], [False]
+    try:
+        srv._code_version, srv._new_code_loads = lambda: ver[0], lambda: ok[0]
+        fake, restart = Fake(), threading.Event()
+        threading.Thread(target=srv._watch_code, args=(fake, restart, "old", 0.01), daemon=True).start()
+        assert not restart.wait(0.1)  # 그대로면 안 뜬다
+        ver[0] = "broken"
+        assert not restart.wait(0.15)  # 깨진 코드면 옛 서버를 지킨다
+        with srv.SCAN_LOCK:
+            ok[0], ver[0] = True, "new"
+            assert not restart.wait(0.15)  # 수집 중이면 기다린다
+        assert restart.wait(2) and fake.stopped.wait(2)
+    finally:
+        srv._code_version, srv._new_code_loads = orig
+        for lock in (srv.SCAN_LOCK, srv.GIT_LOCK, srv.DATA_LOCK):
+            if lock.locked():
+                lock.release()
+    print("PASS test_server_restarts_on_new_code")
+
+
 def test_autostart_requires_collector_flag():
     import tempfile
     import src.app_server as srv
@@ -189,9 +218,10 @@ def main():
         test_p1_collection_reliability,
         test_site_dates_and_times,
         test_closing_time_reminders,
+        test_server_restarts_on_new_code,
     ):
         fn()
-    print("ALL 12 BACKEND UNIT TESTS PASSED")
+    print("ALL 13 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():

@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -755,7 +756,57 @@ def is_port_in_use(port: int) -> bool:
         return s.connect_ex((HOST, port)) == 0
 
 
+def _code_version() -> tuple:
+    """서버가 쓰는 파이썬 코드의 (경로, 수정 시각, 크기). 달라지면 코드가 바뀐 것."""
+    out = []
+    for f in sorted((ROOT / "src").rglob("*.py")):
+        try:
+            st = f.stat()
+        except OSError:
+            continue
+        out.append((str(f), st.st_mtime_ns, st.st_size))
+    return tuple(out)
+
+
+def _new_code_loads() -> bool:
+    """고치는 중이거나 깨진 코드로 다시 뜨다 죽지 않게, 따로 띄워 열리는지 먼저 본다."""
+    try:
+        r = subprocess.run([sys.executable, "-c", "import src.app_server"], cwd=str(ROOT), capture_output=True, timeout=30)
+        return r.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def _watch_code(server: ThreadingHTTPServer, restart: threading.Event, started: tuple, every: float = 5.0) -> None:
+    """앱을 꺼도 서버는 남을 수 있어서, 코드가 바뀌면 서버가 스스로 새로 뜬다."""
+    last, rejected = started, None
+    while True:
+        time.sleep(every)
+        now = _code_version()
+        settled, last = now == last, now
+        if now == started or now == rejected or not settled:
+            continue
+        if not _new_code_loads():
+            print("[restart] 새 코드가 열리지 않아 지금 서버를 그대로 쓴다", flush=True)
+            rejected = now
+            continue
+        # 수집·업로드·저장 중이면 다음에 다시 본다. 잡은 잠금은 새로 뜰 때까지 놓지 않는다
+        held = []
+        for lock in (SCAN_LOCK, GIT_LOCK, DATA_LOCK):
+            if not lock.acquire(blocking=False):
+                break
+            held.append(lock)
+        if len(held) < 3:
+            for lock in held:
+                lock.release()
+            continue
+        restart.set()
+        server.shutdown()
+        return
+
+
 def main() -> int:
+    code_at_start = _code_version()
     port = int(os.environ.get("RAD_APP_PORT", str(DEFAULT_PORT)))
     no_browser = "--no-browser" in sys.argv
     url = f"http://{HOST}:{port}/"
@@ -769,6 +820,8 @@ def main() -> int:
 
     server = ThreadingHTTPServer((HOST, port), AppHandler)
     server.daemon_threads = True
+    restart = threading.Event()
+    threading.Thread(target=_watch_code, args=(server, restart, code_at_start), daemon=True).start()
 
     def _handle_sigterm(signum: int, frame: Any) -> None:
         threading.Thread(target=server.shutdown, daemon=True).start()
@@ -783,6 +836,9 @@ def main() -> int:
         pass
     finally:
         server.server_close()
+    if restart.is_set():
+        print("[restart] 코드가 바뀌어 서버를 새로 띄운다", flush=True)
+        os.execv(sys.executable, [sys.executable, "-u", str(Path(__file__).resolve()), "--no-browser"])
     return 0
 
 
