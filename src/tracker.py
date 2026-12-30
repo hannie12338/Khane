@@ -1154,7 +1154,7 @@ def _run_scan_locked(
             if (is_github_actions and portal.get("geo_restricted_kr")) or auto_kr_block:
                 if is_agg:
                     kr_failed_deep_pids.add(pid)
-                cache_last_ok = str(((active_cache.get("portal_health") or {}).get(pid) or {}).get("last_ok") or "")
+                cache_last_ok = str(((prev_cache.get("portal_health") or {}).get(pid) or {}).get("last_ok") or "")
                 portal_health[pid] = {
                     "status": "kr_only",
                     "consecutive_failures": 0,
