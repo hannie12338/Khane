@@ -26,7 +26,7 @@ function renderSimExpiryNote(prof){
   }
   const lic = prof?.license_date || "";
   if (lic) parts.push(`면허 발급일 ${lic}`);
-  else parts.push(`면허 미발급 상태 (국시 합격 발표 2027-01-08 기준 — '면허 소지자' 공고에 주의 칩 표시)`);
+  else parts.push(`면허 미발급 상태 (국시 합격 발표 2027-01-08 기준)`);
   if (!ti && !lic){ box.hidden = true; box.innerHTML = ""; return; }
   box.hidden = false;
   box.innerHTML = parts.join(" · ");

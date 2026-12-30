@@ -223,16 +223,7 @@ function gradOk(j){
   if (/(?:졸업|취득)\s*\(?\s*예정\s*\)?\s*자?.{0,10}(?:불가|제외)/.test(t)) return false;
   return ELIG[j.id]?.grad === true || /졸예\s*가능|졸업\s*\(?\s*예정|취득\s*\(?\s*예정|(?:소지|보유)\s*\(\s*예정\s*\)/.test(t);
 }
-// 면허 소지자만 적혀 있고 졸업예정 언급이 없는 공고
-function licOnly(j){
-  if (gradOk(j) || gradNo(j)) return false;
-  return ELIG[j.id]?.lic === true;
-}
-// 병원 공고인데 졸예 여부를 알 수 없는 공고. 숨기면 기회를 놓치므로 필터에도 남긴다.
-function gradUnknown(j){
-  if (!["상급종합","2차대학","공공·의료원","일반종합"].includes(j.tier)) return false;
-  return !gradOk(j) && !gradNo(j) && !licOnly(j);
-}
+
 function needsCondition(j){ return !!(ELIG[j.id] && ELIG[j.id].block) || isExperiencedOnly(j); }
 function displaySpecs(j){
   const rest = (j.specs || []).filter(s => !["신입","경력","전환형"].includes(s));
@@ -820,13 +811,11 @@ function isNewSinceVisit(j){
   if (!PREV_VISIT_AT || !j?.first_seen) return false;
   return String(j.first_seen) > PREV_VISIT_AT;
 }
-function jobEligibilityScore(j, profArg){
+function jobEligibilityScore(j){
   let pen = 0;
   if (ELIG[j.id]?.block) pen += 100;
   if (needsCondition(j)) pen += 40;
   if (gradNo(j)) pen += 30;
-  const prof = profArg !== undefined ? profArg : ((typeof loadSimProfile === "function") ? loadSimProfile() : null);
-  if (prof && !prof.license_date && (licOnly(j) || /면허\s*소지자/.test(`${j.field||""} ${ELIG[j.id]?.info||""}`)) && !gradOk(j)) pen += 20;
   return pen;
 }
 function jobDateCertChips(j, profArg, toeicInfoArg){
@@ -840,10 +829,6 @@ function jobDateCertChips(j, profArg, toeicInfoArg){
     const dl = j.deadline && j.deadline < "2090" ? j.deadline.slice(0, 10) : "";
     if (ti.expired || (dl && ti.expStr < dl)) out += `<span class="emp-chip" style="border-color:var(--danger);color:var(--danger)">토익 만료</span>`;
     else if (ti.soon) out += `<span class="emp-chip" style="border-color:var(--amber-line);color:var(--amber)">토익 만료 예정</span>`;
-  }
-  const reqTxt = `${j.field || ""} ${j.note || ""} ${ELIG[j.id]?.info || ""} ${ELIG[j.id]?.req || ""}`;
-  if (!prof.license_date && /면허\s*소지자|면허증\s*소지/.test(reqTxt) && !gradOk(j)){
-    out += `<span class="emp-chip" style="border-color:var(--amber-line);color:var(--amber)" title="내 스펙에 면허 발급일이 비어 있어 면허 소지자 조건을 확인해 주세요">면허 소지 확인</span>`;
   }
   return out;
 }
@@ -982,11 +967,8 @@ function renderJobs(){
   });
   list = [...dedupMap.values()];
 
-  const gradMatchList = list.filter(j => gradOk(j) || gradUnknown(j));
-  if ($("gradOkCnt")){
-    const unsure = gradMatchList.filter(gradUnknown).length;
-    $("gradOkCnt").textContent = `${gradMatchList.length - unsure}${unsure ? ` · 확인 필요 ${unsure}` : ""}`;
-  }
+  const gradMatchList = list.filter(gradOk);
+  if ($("gradOkCnt")) $("gradOkCnt").textContent = gradMatchList.length;
   if ($("onlyGrad").checked) list = gradMatchList;
 
   const simProf = (typeof loadSimProfile === "function") ? loadSimProfile() : null;
@@ -1013,7 +995,7 @@ function renderJobs(){
     const bf = favSet.has(normOrgKey(b.org)) ? 0 : 1;
     if (af !== bf) return af - bf;
     if (sort === "eligible"){
-      const ea = jobEligibilityScore(a, simProf), eb = jobEligibilityScore(b, simProf);
+      const ea = jobEligibilityScore(a), eb = jobEligibilityScore(b);
       if (ea !== eb) return ea - eb;
       if (deadlineBucket(a) !== deadlineBucket(b)) return deadlineBucket(a) - deadlineBucket(b);
       return a.left - b.left;
@@ -1143,7 +1125,7 @@ function renderJobs(){
         </td>
         <td class="col-title">
           <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}${isNewSinceVisit(j) && !newBadge ? '<span class="badge-new">새</span>' : ""}</div>
-          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : licOnly(j) ? '<span class="emp-chip spec-no">면허 소지자</span>' : gradUnknown(j) ? '<span class="emp-chip low" title="원문에서 졸업예정 가능 여부를 확인하지 못했어">졸예 확인 필요</span>' : ""}${jobSpecFitBadge(j, simProf)}${jobDateCertChips(j, simProf, simToeicInfo)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
+          <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j, simProf)}${jobDateCertChips(j, simProf, simToeicInfo)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
           ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
