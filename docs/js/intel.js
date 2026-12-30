@@ -375,7 +375,8 @@ function formatInterviewDateBadge(d){
 // 칸에는 출처 대신 부서를 보여준다
 function interviewDept(it){
   const tag = String(it.tag || "");
-  if (tag && !/채팅방|기출|AI면접|준비 질문|면접모음|면접질문/.test(tag)) return tag;
+  // '면접 후기'·'면접자'·'계약직'처럼 부서가 아닌 태그는 내용에서 찾는다
+  if (/영상|종양|방종|핵의학|심장|심혈관|초음파|산부|검진|건진|치과|MRI|CT/.test(tag)) return tag.replace(/\s*[(·].*$/, "");
   const t = String(it.text || "");
   const rules = [["방종", /방종|방사선종양|종양학|치료팀|선형가속|LINAC/i], ["핵의학", /핵의학|PET|SPECT|감마카메라|동위원소/i],
     ["심혈관", /심혈관|혈관조영|angio|부정맥|심도자/i], ["초음파", /초음파|산부인과/], ["건진", /검진|건진|건강증진/],
