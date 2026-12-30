@@ -253,6 +253,7 @@ def canonicalize_url(url: str) -> str:
     if not u:
         return ""
     try:
+        u = re.sub(r"(jobkorea\.co\.kr/Recruit/GI_Read/\d+)/Ext\?.*$", r"\1", u)  # 링크 모양만 다른 같은 공고
         parts = urllib.parse.urlsplit(u)
         q_pairs = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
         filtered = [(k, v) for k, v in q_pairs if k.lower() not in _VOLATILE_QUERY_KEYS]

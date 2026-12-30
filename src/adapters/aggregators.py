@@ -270,6 +270,16 @@ def _extract_region(text: str, *, prefer_text: str = "") -> Tuple[str, str]:
     return "전국", "전국"
 
 
+def _jobkorea_period_ends(page: str) -> Dict[str, str]:
+    """잡코리아 검색 페이지 데이터의 {공고번호: 접수 마감일}. 채용 시 마감(2070년)은 2099-12-31."""
+    ends: Dict[str, str] = {}
+    for part in re.split(r'"id":"(?=\d+","legacyJobNo")', page.replace('\\"', '"'))[1:]:
+        m = re.search(r'"applicationPeriod":\{"start":[^,}]*,"end":"(20\d\d-\d\d-\d\d)', part)
+        if m:
+            ends[part.split('"', 1)[0]] = "2099-12-31" if m.group(1) >= "2070" else m.group(1)
+    return ends
+
+
 def _parse_mmdd_deadline(text: str) -> Optional[str]:
     """Parse ~YYYY.MM.DD or (~)MM.DD / MM-DD into validated YYYY-MM-DD with bidirectional year rollover."""
     m_full = re.search(r"~\s*(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?!\d)", text) or re.search(
@@ -664,14 +674,16 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
     jobs: List[RawJob] = []
     seen_ids = set()
     for resp in responses:
+        periods = _jobkorea_period_ends(resp.text)
         for card in resp.text.split('data-sentry-component="CardJob"')[1:]:
             # 태그 중간에서 잘리면 class="px-2.5" 같은 값이 글로 남아 2월 5일로 읽힌다
             card_chunk = re.sub(r"<[^<>]*$", "", card[:4000])
-            m_url = re.search(r"https://www\.jobkorea\.co\.kr/Recruit/GI_Read/(\d+)", card_chunk)
+            m_url = re.search(r"https://www\.jobkorea\.co\.kr/Recruit/GI_Read/(\d+)(/Ext\?siteCode=\w+)?", card_chunk)
             if not m_url or m_url.group(1) in seen_ids:
                 continue
             seen_ids.add(m_url.group(1))
-            job_url = f"https://www.jobkorea.co.kr/Recruit/GI_Read/{m_url.group(1)}"
+            # 외부에서 넘어온 공고는 /Ext 를 빼면 404 가 난다
+            job_url = f"https://www.jobkorea.co.kr/Recruit/GI_Read/{m_url.group(1)}{m_url.group(2) or ''}"
 
             raw_card_text = _clean_text(card_chunk)
             has_ongoing = bool(re.search(r"상시\s*채용|채용\s*시\s*마감|채용\s*시까지", raw_card_text))
@@ -711,7 +723,11 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
             if not tier:
                 continue
 
-            deadline = _parse_mmdd_deadline(raw_card_text)
+            # 카드 글자에서 날짜를 짐작하지 않고, 페이지 데이터의 접수 마감일을 먼저 쓴다
+            deadline = periods.get(m_url.group(1)) or _parse_mmdd_deadline(raw_card_text)
+            has_ongoing = has_ongoing or deadline == "2099-12-31"
+            if deadline == "2099-12-31":
+                deadline = None
             salary_lbl, salary_est = _extract_salary_from_text(raw_card_text)
             note = "잡코리아 수집"
             if not deadline and has_ongoing:

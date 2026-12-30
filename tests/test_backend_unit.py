@@ -483,6 +483,15 @@ def test_site_dates_and_times() -> None:
     card = 'data-sentry-component="CardJob" https://www.jobkorea.co.kr/Recruit/GI_Read/9 ' + "x" * 3900 + '<button class="h-[32px] px-2.5 rounded">'
     assert a._parse_mmdd_deadline(a._clean_text(re.sub(r"<[^<>]*$", "", card[:4000]))) is None
 
+    # 잡코리아 목록 데이터의 접수 마감일(번호별), 2070년은 채용 시 마감. 외부 공고 /Ext 는 같은 공고로 본다
+    page = r'"id":"11","legacyJobNo":"11","x":1,"applicationPeriod":{"start":"2026-12-01T00:00:00+09:00","end":"2027-01-31T23:00:00+09:00"},' \
+           r'"id":"12","legacyJobNo":"12","x":1,"id":"13","legacyJobNo":"13","applicationPeriod":{"start":null,"end":"2070-01-01T00:00:00+09:00"}'
+    want = {"11": "2027-01-31", "13": "2099-12-31"}
+    assert a._jobkorea_period_ends(page) == want and a._jobkorea_period_ends(page.replace('"', '\\"')) == want
+    from src.classifier import canonicalize_url
+    assert canonicalize_url(jk + "/Ext?siteCode=WN") == canonicalize_url(jk)
+    assert e.agg_detail(jk + "/Ext?siteCode=WN", lambda u: 1 / 0) is None
+
     # 메디잡·인크루트·널스잡·고용24 상세 마감일·시각 대조
     mj = "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=1"
     r = e.site_dates('<div>접수기간/방법 남은시간 시작일 2026.12.01 (화) 마감일 2027.01.08 (금) 지원방법 메디잡 온라인 접수</div>calcRecDeadline("20270108000000")', mj, "2026-12-30")

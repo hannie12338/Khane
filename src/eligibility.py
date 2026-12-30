@@ -619,7 +619,7 @@ def agg_detail(url: str, getter: Callable[[str], str]) -> Optional[Dict[str, str
                 "head": page_text(page), "page": page}
     if "jobkorea" in host:
         m_gno = re.search(r"GI_Read/(\d+)", url)
-        if not m_gno:
+        if not m_gno or "/Ext" in url:  # 외부 공고는 잡코리아에 본문이 없다
             return None
         gno = m_gno.group(1)
         page = getter(f"https://www.jobkorea.co.kr/Recruit/GI_Read/{gno}")
