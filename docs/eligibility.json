@@ -2890,7 +2890,7 @@
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 8,
+      "gv": 9,
       "gt_srv": 3,
       "gno": false,
       "time": "",
@@ -2905,7 +2905,7 @@
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 8,
+      "gv": 9,
       "gt_srv": 3,
       "gno": false,
       "time": "",
@@ -2962,7 +2962,7 @@
       "grad": false,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "456c17d2d8549fde": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -3588,7 +3588,7 @@
       "tv": 3,
       "td": "",
       "grad": false,
-      "gv": 8,
+      "gv": 9,
       "gt_srv": 2,
       "gno": false,
       "lic": true,
@@ -4022,7 +4022,7 @@
       "td": "2026-12-31",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": false,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55844148",
       "sver": 1,
@@ -4040,7 +4040,7 @@
       "td": "2026-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55717447",
       "sver": 1,
@@ -4058,7 +4058,7 @@
       "td": "2026-12-31",
       "time_site": true,
       "grad": false,
-      "gv": 8,
+      "gv": 9,
       "gno": false,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50515449",
       "sver": 1,
@@ -4180,7 +4180,7 @@
       "tv": 3,
       "td": "2027-01-08",
       "grad": true,
-      "gv": 8,
+      "gv": 9,
       "gno": false,
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55798492",
@@ -4199,7 +4199,7 @@
       "tv": 3,
       "td": "2027-01-08",
       "grad": true,
-      "gv": 8,
+      "gv": 9,
       "gno": false,
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55795008",
@@ -4218,7 +4218,7 @@
       "td": "2027-01-10",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55545496",
       "sver": 1,
@@ -4256,7 +4256,7 @@
       "td": "2027-01-14",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55846597",
       "sver": 1,
@@ -4409,7 +4409,7 @@
       "td": "2027-01-07",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3728215",
       "sver": 1,
@@ -4419,7 +4419,9 @@
       "lic": true,
       "roll": true,
       "sdl": "2027-01-07",
-      "sday": "2026-12-30"
+      "sday": "2026-12-30",
+      "cv": 1,
+      "rv": 4
     },
     "6424b507c318e227": {
       "req": "공고 경력란: 경력무관",
@@ -4430,7 +4432,7 @@
       "td": "2027-01-08",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806176",
       "sver": 1,
@@ -4450,7 +4452,7 @@
       "td": "2027-01-15",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50543613",
       "sver": 1,
@@ -4489,7 +4491,7 @@
       "td": "2027-01-14",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50534602",
       "sver": 1,
@@ -6996,7 +6998,7 @@
       "td": "2027-01-01",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": true,
       "roll": true,
       "sday": "2026-12-31",
@@ -7015,7 +7017,7 @@
       "td": "2027-01-02",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sday": "2026-12-31",
       "cv": 1,
@@ -7055,7 +7057,7 @@
       "td": "2027-01-06",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": true,
       "roll": true,
       "sdl": "2027-01-06",
@@ -7075,7 +7077,7 @@
       "td": "2027-01-06",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2027-01-06",
       "sday": "2026-12-30",
@@ -7094,7 +7096,7 @@
       "td": "2027-01-07",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2027-01-07",
       "sday": "2026-12-30"
@@ -7172,7 +7174,7 @@
       "td": "2027-01-14",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2027-01-14",
       "sday": "2026-12-30"
@@ -7190,7 +7192,7 @@
       "td": "2027-01-14",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2027-01-14",
       "sday": "2026-12-30"
@@ -7339,7 +7341,7 @@
       "td": "2027-01-09",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": true,
       "roll": true,
       "sdl": "2027-01-09",
@@ -7471,7 +7473,7 @@
       "grad": false,
       "gno": false,
       "lic": true,
-      "gv": 8,
+      "gv": 9,
       "dl_tries": 3,
       "gt_srv": 2,
       "gtd_srv": "2026-12-31",
@@ -7479,20 +7481,20 @@
       "block": false
     },
     "18d5489871c65adf": {
-      "req": "필수 경력 조건 안 보임 (원문도 확인)",
-      "block": false,
       "auto": true,
-      "rv": 3,
+      "rv": 4,
       "time": "",
       "tv": 3,
       "td": "",
       "grad": false,
       "gno": false,
       "lic": true,
-      "gv": 8,
+      "gv": 9,
       "dl_tries": 3,
       "gt_srv": 2,
-      "gtd_srv": "2026-12-31"
+      "gtd_srv": "2026-12-31",
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "block": false
     },
     "3429833de8245b35": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -7831,7 +7833,8 @@
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
       "cv": 1,
-      "gtd_srv": "2026-12-31"
+      "gtd_srv": "2026-12-31",
+      "rv": 4
     },
     "533aecb38ffb221d": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -14565,7 +14568,7 @@
       "grad": false,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "ebccaa39aff58f47": {
       "req": "공고 경력란: 경력무관",
@@ -14957,7 +14960,7 @@
       "grad": false,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "1a4a385786fcfd0c": {
       "req": "공고 경력란: 경력무관",
@@ -14978,7 +14981,7 @@
       "grad": false,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "bcd4de87501d6efd": {
       "req": "공고 경력란: 경력 1년이상",
@@ -15016,7 +15019,7 @@
       "grad": true,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "3e3c0d65aea3472f": {
       "req": "공고 경력란: 신입/경력",
@@ -15058,7 +15061,7 @@
       "grad": false,
       "gno": false,
       "lic": true,
-      "gv": 8,
+      "gv": 9,
       "req": "이미지 공고 — 원문에서 확인 필요",
       "block": false,
       "gt_srv": 1,
@@ -15076,7 +15079,7 @@
       "tv": 3,
       "td": "2027-01-06",
       "cv": 1,
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-31",
       "gt_srv": 3,
       "gtd_srv": "2026-12-31",
@@ -15517,14 +15520,19 @@
       "time": ""
     },
     "6c8c1f7e107bf5d2": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "sdl": "2099-12-31",
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3789449",
       "sver": 1,
-      "sd_for": "2099-12-31",
-      "sday": "2026-12-31"
+      "sd_for": "2027-01-08",
+      "sday": "2026-12-31",
+      "sdl": "2099-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": "",
+      "cv": 1,
+      "rv": 4
     },
     "b0ab02595a49cafc": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
