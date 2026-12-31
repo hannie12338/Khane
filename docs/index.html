@@ -1916,8 +1916,8 @@
       <button type="button" class="chip" data-jtier="2차대학" aria-pressed="false">2차대학</button>
       <button type="button" class="chip" data-jtier="공공·의료원" aria-pressed="false">공공·의료원</button>
       <button type="button" class="chip" data-jtier="일반종합" aria-pressed="false">일반종합</button>
-      <button type="button" class="chip" data-jtier="동물병원" aria-pressed="false">동물병원</button>
       <button type="button" class="chip" data-jtier="의원·로컬" aria-pressed="false">의원·로컬</button>
+      <button type="button" class="chip" data-jtier="동물병원" aria-pressed="false">동물병원</button>
     </div>
     <div class="controls">
       <div class="mob-search-row">
@@ -3103,7 +3103,7 @@ function syncJobTierSettingsUi(){
   const sum = $("setJobTierSummary");
   if (sum){
     sum.textContent = JOB_TIERS.size === 0
-      ? "현재 표시: 전체 병원 (상급종합·2차대학·공공·의료원·일반종합)"
+      ? "현재 표시: 전체 (모든 병원 + 의원·로컬)"
       : `현재 동시 선택 (${JOB_TIERS.size}개): ${[...JOB_TIERS].join(" · ")}`;
   }
 }

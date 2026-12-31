@@ -968,6 +968,20 @@ def test_employment_and_names():
     url = "https://www.jobkorea.co.kr/Recruit/GI_Read/1"
     assert e.site_dates(ext % "마감되었습니다. ", url, "2026-12-31").get("site_closed") is True
     assert not e.site_dates(ext % "", url, "2026-12-31").get("site_closed")
+    gone = {"org": "가나의원", "field": "(12월 28일 당일만) 방사선사 구함", "type": "채용공고", "tier": "의원·로컬", "deadline": "2099-12-31", "_verified": "2099-01-01"}
+    assert t.ONLY_THAT_DAY_RE.search(gone["field"]) and oneday_passed(gone["field"], today)
+    # 요양·치과·안과·이비인후과·외과 등도 '방사선사' 공고면 의원·로컬로 모은다
+    tier = lambda org, title: a._classify_aggregator_org(org, title, "")
+    for org, title in (("가나요양병원", "방사선사 구인"), ("가나 유 외과", "방사선사 정규직 모집"), ("가나치과병원", "방사선사 모집"),
+                       ("가나이비인후과", "방사선사 채용"), ("가나안과병원", "방사선사 모집"), ("(주) 가나의료재단 군립노인요양병원", "방사선사 모집"),
+                       ("(의)가나의료재단", "다라요양병원에서 방사선사 구인")):
+        assert tier(org, title) == "의원·로컬", org
+    for org, title in (("가나요양병원", "간호조무사 모집"), ("가나치과의원", "치과위생사 모집"), ("가나치과재료(주)", "방사선사 우대"),
+                       ("(주)가나커리어", "[다라요양병원] 방사선사 채용"), ("가나안과의원", "해외영업 방사선사"), ("(주)가나메디칼", "의료기기 임상 방사선사")):
+        assert tier(org, title) is None, org
+    assert "병원" not in name("의료법인 가나의료재단", "요양병원 방사선사 모집") and name("(의)가나의료재단", "다라요양병원에서 구인") == "다라요양병원"
+    from src.classifier import is_radiographer_job
+    assert is_radiographer_job("정밀/입체 초음파 기사 모집") and not is_radiographer_job("초음파 기사장비 관리 간호사")
     print("PASS test_employment_and_names")
 
 

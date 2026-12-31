@@ -205,7 +205,7 @@ def canonicalize_display_org(org: str, title: str = "") -> str:
         if len(cand) <= 24:
             return cand
     m_t = re.search(r"(?<![가-힣A-Za-z])([가-힣A-Za-z0-9]{2,14}(?:종합병원|병원|의료원|의원))", raw_title)
-    if m_t:
+    if m_t and not re.fullmatch(r"(?:요양|노인|정신|한방|치과|안과|재활|전문)병원", m_t.group(1)):  # '요양병원 방사선사 모집'처럼 이름이 아닌 말
         cand = _clean_text(m_t.group(1))
         if cand not in ("종합병원", "대학병원", "대학교병원", "일반병원", "로컬병원"):
             return cand
@@ -526,6 +526,11 @@ _UNIV_DENTAL_RE = re.compile(
     r"(?:서울|연세|경희|단국|원광|조선|부산|전남|전북|경북|강원|강릉원주)대(?:학교)?\s*(?:치과대학\s*)?(?:대전|산본|죽전|세종)?\s*치과(?:대학)?(?:치과)?병원"
 )
 _ORIENTAL_RE = re.compile(r"한방\s*(?:병원|의료원|메디컬)|한방\S{0,8}병원")
+# 요양·정신·치과·안과 등도 '방사선사'라고 적힌 공고면 의원·로컬로 모은다. 치과재료·안과장비 회사는 기관 이름 꼴이 아니라 걸리지 않는다
+_SPECIALTY_CLINIC_RE = re.compile(
+    r"요양\s*병원|노인\s*(?:전문\s*)?병원|정신\s*병원|(?:치과|안과)\s*(?:병원|의원)"
+    r"|(?:치과|안과|이비인후과|피부과|성형외과|외과|비뇨의학과|비뇨기과|소아청소년과|소아과|신경과|가정의학과|정신건강의학과)(?:\s*(?:병원|의원|클리닉))?\s*(?:\(|\[|$)"
+)
 _VET_RE = re.compile(r"동물병원|동물의료센터|동물의료원|동물메디컬|동물암센터|수의과대학")
 
 
@@ -557,8 +562,10 @@ def _classify_aggregator_org(
     if _ORIENTAL_RE.search(org_clean) or ("한방병원" in title and "방사선사" in title):
         return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "의원·로컬"
 
-    # 알바는 요양·정신병원 것도 모은다(주말 일자리가 많다). 종합병원 목록에는 섞이지 않게 의원·로컬로 둔다.
-    if re.search(r"요양병원|노인병원|정신병원", combined_raw) and is_alba_title(title):
+    # 요양·정신·치과·안과·이비인후과·외과 등은 방사선사 공고(알바 포함)만 모은다. 종합병원 목록에는 섞이지 않게 의원·로컬로 둔다.
+    # 재단 이름으로 올린 요양병원 공고는 제목에만 병원 이름이 있다. 채용대행 회사가 올린 글은 병원 공고와 겹쳐서 받지 않는다.
+    care_in_title = re.search(r"요양\s*병원|노인\s*병원|정신\s*병원", title) and not re.search(r"\(주\)|㈜|주식회사|유한회사|파견|헤드헌팅|커리어", org_clean)
+    if (_SPECIALTY_CLINIC_RE.search(org_clean) and "방사선사" in title) or (care_in_title and ("방사선사" in title or is_alba_title(title))):
         return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "의원·로컬"
 
     # 1. Exclude non-radiographer / sales / agency / nursing / dental / oriental facilities

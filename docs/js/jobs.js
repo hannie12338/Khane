@@ -948,7 +948,9 @@ function renderJobs(){
   const alba = JOB_KIND === "alba";
   $("albaCnt").textContent = list.filter(j => j.left >= 0 && isAlba(j)).length;
   $("onlyWkWrap").hidden = !alba;
-  const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬" && !isAlba(j));
+  // '전체'이거나 의원·로컬을 골랐으면 위쪽 숫자에도 의원을 함께 센다. 병원 등급만 골랐을 때는 병원만 센다
+  const withClinics = JOB_TIERS.size === 0 || JOB_TIERS.has("의원·로컬");
+  const openHospList = list.filter(j => j.left >= 0 && (withClinics || j.tier !== "의원·로컬") && !isAlba(j));
   const newSinceCnt = PREV_VISIT_AT ? openHospList.filter(isNewSinceVisit).length : 0;
   if ($("onlyNewWrap")) $("onlyNewWrap").hidden = newSinceCnt === 0;
   if (newSinceCnt === 0 && $("onlyNew")) $("onlyNew").checked = false;  // 칸이 숨으면 끌 수 없으니 같이 끈다
@@ -977,13 +979,8 @@ function renderJobs(){
     if (hide && j.left < 0) return false;
     if (!STAR_ONLY && isAlba(j) !== alba) return false;
     if (alba && $("onlyWk").checked && !weekendDays(j)) return false;
-    if (!STAR_ONLY && !alba){   // 알바는 의원이 대부분이라 병원 종류 선택과 상관없이 모두 보인다
-      if (JOB_TIERS.size > 0){
-        if (!tierOn(j.tier)) return false;
-      } else {
-        if (j.tier === "의원·로컬") return false;
-      }
-    }
+    // 알바는 의원이 대부분이라 병원 종류 선택과 상관없이 모두 보인다. 아무 등급도 안 고르면('전체') 의원·로컬까지 모두 보인다
+    if (!STAR_ONLY && !alba && JOB_TIERS.size > 0 && !tierOn(j.tier)) return false;
     if (reg && j.region !== reg) return false;
     if (!alba && typ){
       const g = typeGroup(j);
@@ -1412,7 +1409,7 @@ function applyTierChange(){
   syncJobTierPills();
   const clinicOnly = JOB_TIERS.size === 1 && JOB_TIERS.has("의원·로컬");
   if (clinicOnly) $("sort").value = "salary";
-  else if (!JOB_TIERS.has("의원·로컬") && $("sort").value === "salary") $("sort").value = "deadline";
+  else if (JOB_TIERS.size > 0 && !JOB_TIERS.has("의원·로컬") && $("sort").value === "salary") $("sort").value = "deadline";
   drawDeptChips(); renderJobs();
 }
 function toggleTier(t){ if (JOB_TIERS.has(t)) JOB_TIERS.delete(t); else JOB_TIERS.add(t); }

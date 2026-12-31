@@ -36,6 +36,7 @@ from src.classifier import (
     KST,
     classify_dept,
     employment_with_site,
+    ONLY_THAT_DAY_RE,
     oneday_passed,
     days_left,
     extract_job_specs,
@@ -726,7 +727,7 @@ def _sanitize_cached_job(
         return None
     if (not dl or dl >= "2090-01-01") and str(j.get("_verified") or j.get("first_seen") or "")[:10] < carry_cutoff:
         return None  # 마지막으로 목록에서 확인한 날 기준
-    if j.get("type") == "파트타임" and oneday_passed(str(j.get("field") or ""), kst_today()):
+    if (j.get("type") == "파트타임" or ONLY_THAT_DAY_RE.search(str(j.get("field") or ""))) and oneday_passed(str(j.get("field") or ""), kst_today()):
         return None
     out = dict(j)
     out["org"] = canonicalize_display_org(out.get("org", ""), out.get("field", "")) or alias_display_org(out.get("org", ""))
@@ -923,7 +924,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
             seen_in_run.add(jid)
 
             emp_type, sub = employment_with_site(raw.title, raw.note or raw.extra_text, raw.emp)
-            if emp_type == "파트타임" and oneday_passed(raw.title, today):
+            if (emp_type == "파트타임" or ONLY_THAT_DAY_RE.search(raw.title)) and oneday_passed(raw.title, today):
                 continue  # 날짜가 지난 하루 알바
             dept = classify_dept(raw.title, raw.note or raw.extra_text)
             specs = extract_job_specs(raw.title, raw.note, raw.extra_text)
@@ -1428,7 +1429,7 @@ def _run_scan_locked(
             seen_in_run.add(jid)
 
             emp_type, sub = employment_with_site(raw.title, raw.note or raw.extra_text, raw.emp)
-            if emp_type == "파트타임" and oneday_passed(raw.title, today):
+            if (emp_type == "파트타임" or ONLY_THAT_DAY_RE.search(raw.title)) and oneday_passed(raw.title, today):
                 continue  # 날짜가 지난 하루 알바
             dept = classify_dept(raw.title, raw.note or raw.extra_text)
             specs = extract_job_specs(raw.title, raw.note, raw.extra_text)

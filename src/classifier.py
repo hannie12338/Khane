@@ -17,7 +17,7 @@ INCLUDE_RE = re.compile(
 
 # Strict explicit radiographer role keywords
 DIRECT_ROLE_RE = re.compile(
-    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|소노그래퍼|sonographer|심장초음파사|초음파사|(?:보건직|의료기술직|기술직|진료지원)\s*\([^)]*방사선[^)]*\)|(?<!비)방사선(?=\s*[\)/,·]|분야|파트|업무)",
+    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|소노그래퍼|sonographer|심장초음파사|초음파사|초음파\s*기사(?!장)|(?:보건직|의료기술직|기술직|진료지원)\s*\([^)]*방사선[^)]*\)|(?<!비)방사선(?=\s*[\)/,·]|분야|파트|업무)",
     re.I,
 )
 
@@ -29,7 +29,7 @@ EXCLUDE_OTHER_ROLE_RE = re.compile(
 
 # Explicit radiographer/sonographer ROLE token (NOT bare department names like 방사선종양학팀) that overrides EXCLUDE_OTHER_ROLE_RE
 EXPLICIT_RAD_TITLE_RE = re.compile(
-    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|소노그래퍼|sonographer|심장초음파사|초음파사|(?:보건직|의료기술직|기술직|진료지원)\s*\([^)]*방사선[^)]*\)",
+    r"방사선사|방사선직|방사선\s*기사|방사선\s*면허|소노그래퍼|sonographer|심장초음파사|초음파사|초음파\s*기사(?!장)|(?:보건직|의료기술직|기술직|진료지원)\s*\([^)]*방사선[^)]*\)",
     re.I,
 )
 
@@ -199,6 +199,9 @@ def employment_with_site(title: str, note: str, site_emp: str) -> Tuple[str, str
 
 
 _ONEDAY = re.compile(r"(?<![\d./])(\d{1,2})\s*(?:월|/)\s*(\d{1,2})(?!\s*(?:회|시|명|만|세|개월|\d|/))((?:\s*일?\s*(?:\([^)]*\))?\s*[,~∼·-]\s*(?:\d{1,2}\s*월\s*)?\d{1,2}(?=\s*일(?!간)))*)")
+
+
+ONLY_THAT_DAY_RE = re.compile(r"당일\s*만|하루\s*만")  # 고용형태가 안 적혀도 하루짜리인 제목
 
 
 def oneday_passed(title: str, today: dt.date) -> bool:

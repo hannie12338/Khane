@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 22:40",
+  "updated": "2026-12-31 22:49",
   "summary": {
     "total_hospitals": 251,
     "active_hospitals": 250,
@@ -12,112 +12,112 @@
     "kr_ping_at": "2026-12-31 22:39",
     "remote_alert_status": "unconfigured",
     "open_jobs": 200,
-    "clinic_open_jobs": 926,
+    "clinic_open_jobs": 994,
     "alt_open_jobs": 53,
     "new_jobs": 0
   },
   "clinic_stats": {
-    "total_open": 926,
-    "with_salary": 437,
-    "avg_annual": 4140,
-    "median_annual": 4100,
+    "total_open": 994,
+    "with_salary": 480,
+    "avg_annual": 4100,
+    "median_annual": 4020,
     "min_annual": 2400,
     "max_annual": 7250,
     "by_region": {
-      "서울": {
-        "total": 262,
-        "count": 151,
-        "avg": 4370
-      },
       "경기": {
-        "total": 262,
-        "count": 139,
-        "avg": 4230
+        "total": 281,
+        "count": 153,
+        "avg": 4190
+      },
+      "서울": {
+        "total": 278,
+        "count": 161,
+        "avg": 4350
       },
       "인천": {
-        "total": 59,
-        "count": 29,
-        "avg": 4290
+        "total": 64,
+        "count": 31,
+        "avg": 4260
       },
       "부산": {
-        "total": 52,
-        "count": 12,
-        "avg": 3790
-      },
-      "경남": {
-        "total": 42,
-        "count": 16,
-        "avg": 3710
-      },
-      "대구": {
-        "total": 40,
-        "count": 3,
-        "avg": 3110
-      },
-      "경북": {
-        "total": 31,
-        "count": 15,
+        "total": 55,
+        "count": 13,
         "avg": 3770
       },
-      "광주": {
-        "total": 29,
-        "count": 6,
-        "avg": 3280
+      "경남": {
+        "total": 48,
+        "count": 18,
+        "avg": 3740
       },
-      "충남": {
-        "total": 23,
+      "대구": {
+        "total": 42,
+        "count": 4,
+        "avg": 3080
+      },
+      "경북": {
+        "total": 35,
+        "count": 17,
+        "avg": 3720
+      },
+      "광주": {
+        "total": 30,
         "count": 7,
-        "avg": 3800
+        "avg": 3240
       },
       "울산": {
-        "total": 22,
+        "total": 24,
+        "count": 10,
+        "avg": 3790
+      },
+      "충남": {
+        "total": 24,
         "count": 8,
-        "avg": 3970
+        "avg": 3740
       },
       "대전": {
-        "total": 22,
-        "count": 5,
-        "avg": 3570
+        "total": 24,
+        "count": 7,
+        "avg": 3470
       },
       "충북": {
-        "total": 21,
+        "total": 22,
         "count": 6,
         "avg": 3840
       },
       "전남": {
-        "total": 15,
+        "total": 16,
         "count": 13,
         "avg": 3480
       },
+      "전북": {
+        "total": 16,
+        "count": 9,
+        "avg": 3860
+      },
       "강원": {
         "total": 15,
-        "count": 11,
-        "avg": 3750
-      },
-      "전북": {
-        "total": 15,
-        "count": 8,
-        "avg": 3980
+        "count": 12,
+        "avg": 3800
       },
       "제주": {
-        "total": 11,
-        "count": 6,
-        "avg": 3070
+        "total": 14,
+        "count": 9,
+        "avg": 3410
       },
       "세종": {
-        "total": 5,
+        "total": 6,
         "count": 2,
         "avg": 4150
       }
     },
-    "synced_at": "2026-12-31 15:23",
+    "synced_at": "2026-12-31 22:45",
     "sources": {
-      "메디잡": 572,
-      "사람인": 353,
-      "고용24": 84,
-      "널스잡": 69,
-      "잡코리아": 42,
-      "인크루트": 12
+      "메디잡": 604,
+      "사람인": 384,
+      "고용24": 94,
+      "널스잡": 77,
+      "잡코리아": 46,
+      "인크루트": 18
     }
   },
   "settings": {
@@ -1339,7 +1339,7 @@
       "start": "2026-12-31",
       "deadline": "2026-12-31",
       "closed": false,
-      "note": "잡코리아, 사람인, 메디잡, 고용24 수집",
+      "note": "잡코리아, 사람인, 메디잡 수집",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50515449",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-21 11:21"
@@ -1534,7 +1534,7 @@
       "start": "2026-12-31",
       "deadline": "2027-01-06",
       "closed": false,
-      "note": "사람인 수집",
+      "note": "사람인, 고용24 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55973823",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-31 15:17"
@@ -1779,30 +1779,6 @@
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40",
       "beds": 360
-    },
-    {
-      "id": "6c8c1f7e107bf5d2",
-      "org": "다보스병원",
-      "tier": "일반종합",
-      "region": "경기",
-      "place": "경기 용인시",
-      "field": "[더편한 검진센터] 특수검진팀(출장) 채용공고",
-      "dept": "건강검진",
-      "type": "계약직",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2027-01-08",
-      "closed": false,
-      "note": "잡코리아, 메디잡 수집",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3789449",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-31 10:19",
-      "beds": 251
     },
     {
       "id": "6cfa29bf0fc88483",
@@ -3608,6 +3584,30 @@
       "beds": 340
     },
     {
+      "id": "6c8c1f7e107bf5d2",
+      "org": "다보스병원",
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 용인시",
+      "field": "[더편한 검진센터] 특수검진팀(출장) 채용공고",
+      "dept": "건강검진",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3789449",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 10:19",
+      "beds": 251
+    },
+    {
       "id": "c495fa9fd4cb084a",
       "org": "대청종합병원",
       "tier": "일반종합",
@@ -4984,7 +4984,7 @@
       "start": "2026-12-31",
       "deadline": "2026-12-31",
       "closed": false,
-      "note": "사람인, 고용24 수집",
+      "note": "사람인 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55736579",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
@@ -5054,33 +5054,10 @@
       "start": "2026-12-31",
       "deadline": "2026-12-31",
       "closed": false,
-      "note": "사람인, 고용24 수집",
+      "note": "사람인 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55737960",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
-    },
-    {
-      "id": "005f0dccb0748237",
-      "org": "세움병원",
-      "tier": "의원·로컬",
-      "region": "부산",
-      "place": "부산 연제구",
-      "field": "세움병원 방사선사 모집",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2026-12-31",
-      "closed": false,
-      "note": "고용24 수집",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K130042612030028&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
-      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
-      "first_seen": "2026-12-31 10:19"
     },
     {
       "id": "0c6b72d2c77abdbd",
@@ -5126,29 +5103,6 @@
       "closed": false,
       "note": "사람인 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55894243",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-30 18:40"
-    },
-    {
-      "id": "c70b5260ef7fe40e",
-      "org": "양산제일병원",
-      "tier": "의원·로컬",
-      "region": "경남",
-      "place": "경남 양산시",
-      "field": "방사선사 채용합니다. (1년 계약직)",
-      "dept": "기타",
-      "type": "계약직",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "연봉 2,800~3,200만",
-      "salary_est": 3000,
-      "start": "2026-12-31",
-      "deadline": "2026-12-31",
-      "closed": false,
-      "note": "사람인, 고용24 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55748661",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
     },
@@ -5218,7 +5172,7 @@
       "start": "2026-12-31",
       "deadline": "2026-12-31",
       "closed": false,
-      "note": "잡코리아, 사람인, 고용24 수집",
+      "note": "잡코리아, 사람인 수집",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50490166",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
@@ -5242,7 +5196,7 @@
       "start": "2026-12-31",
       "deadline": "2026-12-31",
       "closed": false,
-      "note": "사람인, 고용24 수집",
+      "note": "사람인 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55777502",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
@@ -6088,28 +6042,28 @@
       "first_seen": "2026-12-25 01:23"
     },
     {
-      "id": "e3af0c8c8700a994",
-      "org": "오블리브의원",
+      "id": "1fd9adb17ec54041",
+      "org": "울산광역시립노인병원",
       "tier": "의원·로컬",
-      "region": "인천",
-      "place": "인천 연수구",
-      "field": "[송도] 도수치료센터 일일 방사선사 선생님 모집(1/2)",
+      "region": "울산",
+      "place": "울산 울주군",
+      "field": "울산광역시립노인병원 방사선사 채용 공고",
       "dept": "기타",
-      "type": "파트타임",
+      "type": "정규직",
       "sub": "",
       "specs": [
         "경력",
-        "단시간"
+        "신입"
       ],
-      "salary": "",
-      "salary_est": 0,
+      "salary": "연봉 3,000만",
+      "salary_est": 3000,
       "start": "2026-12-31",
       "deadline": "2027-01-04",
       "closed": false,
-      "note": "메디잡 수집 · 파트타임",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3791186",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-22 10:37"
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55853082",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "1e21e501ab165282",
@@ -6277,6 +6231,30 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "b865663df0aaeb4f",
+      "org": "화정바로365정형외과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 고양시",
+      "field": "[화정역 정형외과]바로365정형외과에서 1/5(화) 방사선사 아르바이트 선생님을 구인합니다.",
+      "dept": "기타",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-05",
+      "closed": false,
+      "note": "메디잡 수집 · 파트타임",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809987",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "13a58f1d88c5f9ea",
       "org": "sok김포속편한내과의원",
       "tier": "의원·로컬",
@@ -6300,6 +6278,30 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802822",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-26 14:09"
+    },
+    {
+      "id": "dd5ecabfe57b27f7",
+      "org": "가산시그니처정형외과의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 금천구",
+      "field": "1/6(수)(하루16만) 오버타임없음 가산시그니처정형외과에서 방사선사님 아르바이트 구인합니다",
+      "dept": "기타",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-06",
+      "closed": false,
+      "note": "메디잡 수집 · 파트타임",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3810031",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "2e0c1795749b6d9e",
@@ -6393,6 +6395,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55512491",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-25 01:23"
+    },
+    {
+      "id": "adab1dd59905fca9",
+      "org": "아이비소아청소년과,이비인후과의원",
+      "tier": "의원·로컬",
+      "region": "경남",
+      "place": "경남 진주시",
+      "field": "아이비와 함께 일할 방사선사 모집합니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-06",
+      "closed": false,
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55772835",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "e93272dbbc3aeb3b",
@@ -6521,8 +6546,7 @@
       "type": "정규직",
       "sub": "",
       "specs": [
-        "경력",
-        "단시간"
+        "경력"
       ],
       "salary": "",
       "salary_est": 0,
@@ -6697,6 +6721,29 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "35ad810c0f9c3957",
+      "org": "효성프라임요양병원",
+      "tier": "의원·로컬",
+      "region": "부산",
+      "place": "부산 사상구",
+      "field": "[사상구]효성프라임요양병원에서 방사선사 선생님 초빙합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-07",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55782420",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "02dcd634dda35902",
       "org": "강남구보건소",
       "tier": "의원·로컬",
@@ -6718,6 +6765,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808811",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-31 15:23"
+    },
+    {
+      "id": "8080f3ed7c6013f3",
+      "org": "경산 영남요양병원",
+      "tier": "의원·로컬",
+      "region": "경북",
+      "place": "경북 경산시",
+      "field": "[경산 영남요양병원] 방사선사 모집 (총무행정 겸직)",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-08",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55792862",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "9c95fe199d49c51c",
@@ -7571,7 +7641,7 @@
       "place": "부산 수영구",
       "field": "방사선사 선생님 연차대체 12/31일 (목요일) 알바모집합니다",
       "dept": "기타",
-      "type": "계약직",
+      "type": "파트타임",
       "sub": "",
       "specs": [
         "경력"
@@ -7682,6 +7752,29 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "c5eb53f32b1ee94e",
+      "org": "성모요양병원",
+      "tier": "의원·로컬",
+      "region": "울산",
+      "place": "울산 남구",
+      "field": "방사선사 모집[울산고용센터 채용대행]",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "월 265만 (연 ~3,180만)",
+      "salary_est": 3180,
+      "start": "2026-12-31",
+      "deadline": "2027-01-13",
+      "closed": false,
+      "note": "사람인, 인크루트, 고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K131212612300014&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "2ee0efdbe62e7f23",
       "org": "세흥병원",
       "tier": "의원·로컬",
@@ -7749,6 +7842,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55832154",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-25 01:23"
+    },
+    {
+      "id": "cfa2bb671bf4a5d6",
+      "org": "향남두리이비인후과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 화성시",
+      "field": "[주 5일] 방사선사 선생님을 모집(충원) 합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-13",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55574385",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "39cc8df095c5932e",
@@ -7889,6 +8005,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806599",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "58b00267f20273aa",
+      "org": "사랑요양병원",
+      "tier": "의원·로컬",
+      "region": "부산",
+      "place": "부산 금정구",
+      "field": "방사선사님 초빙(사랑요양병원)",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "월 280~300만 (연 ~3,480만)",
+      "salary_est": 3480,
+      "start": "2026-12-31",
+      "deadline": "2027-01-14",
+      "closed": false,
+      "note": "사람인, 메디잡 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55837843",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "df5e9bf0d47f04e0",
@@ -8310,6 +8449,29 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "d5c2aeb05b3b3718",
+      "org": "유성 요양병원",
+      "tier": "의원·로컬",
+      "region": "경남",
+      "place": "경남 양산시",
+      "field": "방사선사 선생님 모집합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-15",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55859613",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "30f0ec98a6973a3b",
       "org": "정왕365정형외과의원",
       "tier": "의원·로컬",
@@ -8354,6 +8516,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55853615",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-21 20:39"
+    },
+    {
+      "id": "c9d1ae82acccbd04",
+      "org": "논산사랑요양병원",
+      "tier": "의원·로컬",
+      "region": "충남",
+      "place": "충남 논산시",
+      "field": "방사선사 모집합니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,300만",
+      "salary_est": 3300,
+      "start": "2026-12-31",
+      "deadline": "2027-01-16",
+      "closed": false,
+      "note": "사람인, 인크루트, 고용24 수집",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170000832",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "33579c43c572f9d2",
@@ -8515,8 +8700,8 @@
       "deadline": "2027-01-16",
       "closed": false,
       "note": "사람인, 메디잡, 고용24 수집",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3473593",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55864495",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
     },
     {
@@ -8611,6 +8796,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809479",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-31 09:19"
+    },
+    {
+      "id": "6e3deca1dfe4e7d9",
+      "org": "참바른병원",
+      "tier": "의원·로컬",
+      "region": "울산",
+      "place": "울산 남구",
+      "field": "참바른병원 확장 이전으로 인한 방사선사 인원 추가 모집합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-16",
+      "closed": false,
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55688818",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-30 18:40"
     },
     {
       "id": "236e2fde2656d3ad",
@@ -8795,6 +9003,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800685",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-22 10:18"
+    },
+    {
+      "id": "14b072fd7c4049e3",
+      "org": "석플란트치과병원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "[석플란트치과병원] 방사선사 채용 공고",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-17",
+      "closed": false,
+      "note": "잡코리아, 인크루트 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50355681",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "fb5eaa92163439ac",
@@ -9172,6 +9403,29 @@
       "first_seen": "2026-12-21 20:20"
     },
     {
+      "id": "480a0dd0d1fb771e",
+      "org": "경산 영남요양병원",
+      "tier": "의원·로컬",
+      "region": "경북",
+      "place": "경북 경산시",
+      "field": "[경산 영남요양병원] 계약직 방사선사 모집",
+      "dept": "기타",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-20",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55894039",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "e8f4767cea4dd332",
       "org": "동탄365힘찬신경외과",
       "tier": "의원·로컬",
@@ -9289,6 +9543,29 @@
       "first_seen": "2026-12-21 20:20"
     },
     {
+      "id": "b10b001efaf8bed1",
+      "org": "문요양병원",
+      "tier": "의원·로컬",
+      "region": "대구",
+      "place": "대구 북구",
+      "field": "요양병원 방사선사 구인.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000만",
+      "salary_est": 3000,
+      "start": "2026-12-31",
+      "deadline": "2027-01-20",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55890202",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "7a1ba4370ebf9243",
       "org": "바로탄탄신경외과의원",
       "tier": "의원·로컬",
@@ -9357,6 +9634,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55893515",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-21 20:20"
+    },
+    {
+      "id": "1fcd3dd93fb96933",
+      "org": "서울에스원치과의원",
+      "tier": "의원·로컬",
+      "region": "부산",
+      "place": "부산",
+      "field": "양산역 서울에스원치과 방사선사 구인",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-20",
+      "closed": false,
+      "note": "고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55895177&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "a4be7453ed6a36aa",
@@ -9614,6 +9914,29 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "203a3563b3e6972d",
+      "org": "구트병원",
+      "tier": "의원·로컬",
+      "region": "경남",
+      "place": "경남 창원시",
+      "field": "구트병원 방사선사 채용 공고",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-21",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55903241",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "16bb71baf37ba9a9",
       "org": "단골병원",
       "tier": "의원·로컬",
@@ -9658,6 +9981,29 @@
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50582784",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "4992d93a0ba9084b",
+      "org": "베리굿성형외과의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "베리굿성형외과에서 방사선사 선생님을 모십니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 4,000만",
+      "salary_est": 4000,
+      "start": "2026-12-31",
+      "deadline": "2027-01-21",
+      "closed": false,
+      "note": "잡코리아, 사람인, 널스잡 수집",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1189362",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "b4bbc1ac6f14116e",
@@ -9729,6 +10075,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802870",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-26 14:09"
+    },
+    {
+      "id": "b3ad2da88aa2e0c5",
+      "org": "센텀이비인후과",
+      "tier": "의원·로컬",
+      "region": "광주",
+      "place": "광주 광산구",
+      "field": "(정규직) 방사선사 경력무관 채용합니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "경력",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000만",
+      "salary_est": 3000,
+      "start": "2026-12-31",
+      "deadline": "2027-01-21",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55904688",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "0cb588262bbda5f8",
@@ -10357,7 +10726,7 @@
       "first_seen": "2026-12-24 13:24"
     },
     {
-      "id": "8bb2ec3a7c8db165",
+      "id": "bd3ab8cde697f0c0",
       "org": "관절사랑 정형외과",
       "tier": "의원·로컬",
       "region": "서울",
@@ -10376,10 +10745,10 @@
       "start": "2026-12-31",
       "deadline": "2027-01-23",
       "closed": false,
-      "note": "메디잡 수집 · 파트타임",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804482",
+      "note": "메디잡 수집",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809971",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-26 14:09"
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "6466e5a169245308",
@@ -10402,30 +10771,6 @@
       "note": "잡코리아, 사람인 수집",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50593441",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-30 18:40"
-    },
-    {
-      "id": "2186766282104429",
-      "org": "바른몸의원",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기",
-      "field": "부천 바른몸의원에서 1/23 토요일 방사선사 아르바이트 모십니다",
-      "dept": "기타",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [
-        "경력",
-        "단시간"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2027-01-23",
-      "closed": false,
-      "note": "메디잡 수집 · 파트타임",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3807522",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
     },
     {
@@ -10617,6 +10962,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55933983",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "34a2049200f3601c",
+      "org": "밝은눈안과병원",
+      "tier": "의원·로컬",
+      "region": "부산",
+      "place": "부산 부산진구",
+      "field": "밝은눈안과병원 방사선사 모집",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-25",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55934625",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "b5d9dd8a3e4dd45b",
@@ -10820,7 +11188,7 @@
       "start": "2026-12-31",
       "deadline": "2027-01-26",
       "closed": false,
-      "note": "사람인 수집",
+      "note": "사람인, 고용24 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55686471",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
@@ -11083,6 +11451,29 @@
       "first_seen": "2026-12-28 14:50"
     },
     {
+      "id": "c20f61294f919327",
+      "org": "영남 유 외과",
+      "tier": "의원·로컬",
+      "region": "대구",
+      "place": "대구 동구",
+      "field": "방사선사 정규직 모집",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-27",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55945997",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "6ee85f72b858ed41",
       "org": "우리아이들병원",
       "tier": "의원·로컬",
@@ -11216,7 +11607,7 @@
       "start": "2026-12-31",
       "deadline": "2027-01-28",
       "closed": false,
-      "note": "잡코리아, 사람인, 메디잡, 널스잡 수집",
+      "note": "잡코리아, 사람인, 메디잡, 고용24, 널스잡 수집",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/5764346/Ext?siteCode=WN",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
@@ -11244,6 +11635,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55954988",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "c778fdcafc397542",
+      "org": "늘봄요양병원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 용인시",
+      "field": "[광교] 늘봄요양병원에서 방사선사 선생님을 구인합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,600만",
+      "salary_est": 3600,
+      "start": "2026-12-31",
+      "deadline": "2027-01-28",
+      "closed": false,
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55953138",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "2d1e2148759be6c7",
@@ -11550,6 +11964,29 @@
       "first_seen": "2026-12-31 15:23"
     },
     {
+      "id": "c257ec2454399817",
+      "org": "다정한요양병원",
+      "tier": "의원·로컬",
+      "region": "경남",
+      "place": "경남 김해시",
+      "field": "김해 다정한요양병원에서 방사선사 구인합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-29",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55963115",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "439a7eb22bfa6d1f",
       "org": "르샤인 클리닉",
       "tier": "의원·로컬",
@@ -11750,12 +12187,12 @@
       "specs": [
         "경력"
       ],
-      "salary": "연봉 3,700~4,400만",
-      "salary_est": 4050,
+      "salary": "월 200~350만 (연 ~3,300만)",
+      "salary_est": 3300,
       "start": "2026-12-31",
       "deadline": "2027-01-29",
       "closed": false,
-      "note": "메디잡, 널스잡 수집",
+      "note": "메디잡 수집",
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3760650",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-22 10:37"
@@ -11784,35 +12221,12 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
-      "id": "bb31fca9bde65cd5",
-      "org": "그랜드연합의원",
+      "id": "d16a15e63055b874",
+      "org": "da성형외과피부과의원",
       "tier": "의원·로컬",
-      "region": "강원",
-      "place": "강원 춘천시",
-      "field": "[그랜드연합의원] 방사선사 선생님을 모십니다.",
-      "dept": "기타",
-      "type": "정규직·계약직",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2027-01-30",
-      "closed": false,
-      "note": "사람인 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55966598",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-31 15:23"
-    },
-    {
-      "id": "7e72304581ce4713",
-      "org": "명지튼튼정형외과의원",
-      "tier": "의원·로컬",
-      "region": "부산",
-      "place": "부산 강서구",
-      "field": "명지튼튼정형외과의원 방사선사 채용 공고",
+      "region": "서울",
+      "place": "서울 서초구",
+      "field": "[디에이성형외과] 방사선사 채용",
       "dept": "기타",
       "type": "정규직",
       "sub": "",
@@ -11824,23 +12238,47 @@
       "start": "2026-12-31",
       "deadline": "2027-01-30",
       "closed": false,
-      "note": "사람인, 고용24 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55970361",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-31 10:19"
+      "note": "메디잡 수집",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3787288",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
-      "id": "545de7cafe760af4",
+      "id": "f0475e7a4c6844cd",
+      "org": "그랜드연합의원",
+      "tier": "의원·로컬",
+      "region": "강원",
+      "place": "강원 춘천시",
+      "field": "[그랜드연합의원] 방사선사 선생님을 모십니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,900~4,800만",
+      "salary_est": 4350,
+      "start": "2026-12-31",
+      "deadline": "2027-01-30",
+      "closed": false,
+      "note": "잡코리아, 사람인, 메디잡 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50625843",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "47316b349baa02c8",
       "org": "모태안여성병원",
       "tier": "의원·로컬",
       "region": "충북",
       "place": "충북 청주시",
-      "field": "방사선사모집(경력자/ 육아휴직 대처자)",
+      "field": "방사선사모집( 육아휴직 대처자/ 오전 근무자)",
       "dept": "기타",
       "type": "계약직",
       "sub": "휴직대체",
       "specs": [
-        "경력"
+        "경력",
+        "단시간"
       ],
       "salary": "",
       "salary_est": 0,
@@ -11848,9 +12286,9 @@
       "deadline": "2027-01-30",
       "closed": false,
       "note": "사람인, 고용24 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55970114",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55975317",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-31 09:19"
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "c06051934363c0c4",
@@ -12042,7 +12480,7 @@
       "start": "2026-12-31",
       "deadline": "2027-01-30",
       "closed": false,
-      "note": "사람인, 메디잡 수집",
+      "note": "사람인, 메디잡, 고용24 수집",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55717709",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
@@ -12118,6 +12556,29 @@
       "first_seen": "2026-12-31 09:19"
     },
     {
+      "id": "174c654ef72ee9ed",
+      "org": "표선연세의원",
+      "tier": "의원·로컬",
+      "region": "제주",
+      "place": "제주 서귀포시",
+      "field": "방사선사 정규직 채용(4대보험,근로소득세 지불후 세후 월370만)",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "세후 월 370만 (연 ~4,970만)",
+      "salary_est": 4970,
+      "start": "2026-12-31",
+      "deadline": "2027-01-30",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55975468",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "0571c2880baac53b",
       "org": "필메디스의원",
       "tier": "의원·로컬",
@@ -12139,6 +12600,30 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3791090",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-22 10:37"
+    },
+    {
+      "id": "9d0c5c6e2b3af294",
+      "org": "365동작아산위풍당당재활의학과의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 동작구",
+      "field": "( X-ray 만) (주5일+월차 1개) (기숙사) ◆◎방사선사 선생님 구인합니다.◎◆",
+      "dept": "영상의학과",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "일반촬영",
+        "경력"
+      ],
+      "salary": "월 330~340만 (연 ~4,020만)",
+      "salary_est": 4020,
+      "start": "2026-12-31",
+      "deadline": "2027-01-31",
+      "closed": false,
+      "note": "메디잡 수집",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809983",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "124ed5ddd9465796",
@@ -12258,6 +12743,29 @@
       "first_seen": "2026-12-31 09:19"
     },
     {
+      "id": "1313c486428710ff",
+      "org": "서울패밀리병원",
+      "tier": "의원·로컬",
+      "region": "경남",
+      "place": "경남 창원시",
+      "field": "서울패밀리병원 방사선사 모집 [창원]",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "월 300~375만 (연 ~4,044만)",
+      "salary_est": 4044,
+      "start": "2026-12-31",
+      "deadline": "2027-01-31",
+      "closed": false,
+      "note": "고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K131132612310039&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "d13ed3d841abf322",
       "org": "성서병원",
       "tier": "의원·로컬",
@@ -12373,6 +12881,30 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809445",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-31 09:19"
+    },
+    {
+      "id": "7fd4711c67dbf491",
+      "org": "오블리브의원",
+      "tier": "의원·로컬",
+      "region": "인천",
+      "place": "인천 연수구",
+      "field": "[급구] [송도] 도수치료센터 일일 방사선사 선생님 모집(1/2)",
+      "dept": "기타",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-01-31",
+      "closed": false,
+      "note": "메디잡 수집 · 파트타임",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809960",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "0f30378e54571bb6",
@@ -12535,6 +13067,29 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "207afbd3119b781d",
+      "org": "중앙성심요양병원",
+      "tier": "의원·로컬",
+      "region": "경북",
+      "place": "경북 포항시",
+      "field": "요양병원 방사선사 모집합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000만",
+      "salary_est": 3000,
+      "start": "2026-12-31",
+      "deadline": "2027-02-01",
+      "closed": false,
+      "note": "사람인, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55736918",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "cfaa3955f0b258c5",
       "org": "청십자내과유외과의원",
       "tier": "의원·로컬",
@@ -12622,8 +13177,8 @@
       "deadline": "2027-02-02",
       "closed": false,
       "note": "사람인, 메디잡, 고용24 수집",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3759857",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55901912",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
     },
     {
@@ -12857,29 +13412,6 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55820927",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-25 01:23"
-    },
-    {
-      "id": "aa5c6dab2f53a23c",
-      "org": "웰본정형외과",
-      "tier": "의원·로컬",
-      "region": "대전",
-      "place": "대전 서구",
-      "field": "웰본정형외과 방사선사 선생님을 모십니다.",
-      "dept": "기타",
-      "type": "정규직",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2027-02-09",
-      "closed": false,
-      "note": "사람인 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55818168",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-28 14:50"
     },
     {
       "id": "e1afc65e58a6e1fd",
@@ -13182,6 +13714,29 @@
       "first_seen": "2026-12-25 01:23"
     },
     {
+      "id": "c62cf8122ffe9976",
+      "org": "칠곡군립노인요양병원",
+      "tier": "의원·로컬",
+      "region": "경북",
+      "place": "경북 칠곡군",
+      "field": "(주) 고산의료재단 칠곡군립노인요양병원 방사선사를 모집해요",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,600만",
+      "salary_est": 3600,
+      "start": "2026-12-31",
+      "deadline": "2027-02-15",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55870018",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "964ccee34100610f",
       "org": "메디피아",
       "tier": "의원·로컬",
@@ -13221,9 +13776,32 @@
       "deadline": "2027-02-16",
       "closed": false,
       "note": "사람인, 인크루트, 고용24 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55871626",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170001846",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-31 15:23"
+    },
+    {
+      "id": "ce107293b6931a35",
+      "org": "새전주요양병원",
+      "tier": "의원·로컬",
+      "region": "전북",
+      "place": "전북 전주시",
+      "field": "방사선사 선생님 모집합니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 2,880만",
+      "salary_est": 2880,
+      "start": "2026-12-31",
+      "deadline": "2027-02-17",
+      "closed": false,
+      "note": "사람인, 인크루트, 고용24 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55882979",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "0acf348bb57687a1",
@@ -13339,8 +13917,8 @@
       "deadline": "2027-02-20",
       "closed": false,
       "note": "사람인, 인크루트, 고용24 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55899169",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612210001154",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-31 15:23"
     },
     {
@@ -13553,6 +14131,29 @@
       "first_seen": "2026-12-31 15:23"
     },
     {
+      "id": "c078a8b7e9940e9e",
+      "org": "에이비성형외과의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 서초구",
+      "field": "[매년 연봉인상/상여금]성형외과 방사선사 채용",
+      "dept": "기타",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-02-27",
+      "closed": false,
+      "note": "잡코리아, 고용24 수집",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50620981",
+      "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "b27ee41fa2ff2280",
       "org": "연세으뜸유외과의원",
       "tier": "의원·로컬",
@@ -13617,9 +14218,55 @@
       "deadline": "2027-02-27",
       "closed": false,
       "note": "사람인, 인크루트, 메디잡, 고용24, 널스잡 수집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55967951",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612300003004",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-31 15:23"
+    },
+    {
+      "id": "3b74f55c0d372879",
+      "org": "이엘치과병원",
+      "tier": "의원·로컬",
+      "region": "대전",
+      "place": "대전 대덕구",
+      "field": "[이엘치과병원] 방사선사 모집",
+      "dept": "기타",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000만",
+      "salary_est": 3000,
+      "start": "2026-12-31",
+      "deadline": "2027-02-27",
+      "closed": false,
+      "note": "사람인, 인크루트, 고용24 수집",
+      "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612280004365",
+      "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "d8a793549062b649",
+      "org": "지오요양병원",
+      "tier": "의원·로컬",
+      "region": "제주",
+      "place": "제주 제주시",
+      "field": "제주도 요양병원 원무과 또는 방사선사 선생님을 모십니다.",
+      "dept": "기타",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "월 260만 (연 ~3,120만)",
+      "salary_est": 3120,
+      "start": "2026-12-31",
+      "deadline": "2027-02-27",
+      "closed": false,
+      "note": "메디잡, 고용24 수집",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K163012612280008&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "08ed66aaa847f944",
@@ -13639,7 +14286,7 @@
       "start": "2026-12-31",
       "deadline": "2027-02-27",
       "closed": false,
-      "note": "인크루트, 고용24 수집",
+      "note": "사람인, 인크루트, 고용24 수집",
       "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612310000416",
       "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-31 15:23"
@@ -13709,7 +14356,7 @@
       "start": "2026-12-31",
       "deadline": "2027-02-27",
       "closed": false,
-      "note": "잡코리아, 사람인, 고용24, 널스잡 수집",
+      "note": "잡코리아, 사람인, 인크루트, 고용24, 널스잡 수집",
       "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50607503",
       "site": "https://www.jobkorea.co.kr/Search/?stext=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
@@ -13736,6 +14383,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55950111",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-29 16:56"
+    },
+    {
+      "id": "ca0d9a79ebba13d9",
+      "org": "세종유 영상의학과의원",
+      "tier": "의원·로컬",
+      "region": "세종",
+      "place": "세종",
+      "field": "세종유 영상의학과 방사선사 계약직 채용",
+      "dept": "영상의학과",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-02-28",
+      "closed": false,
+      "note": "사람인 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55974617",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "56a8f8238b45c100",
@@ -13807,6 +14477,29 @@
       "first_seen": "2026-12-22 10:37"
     },
     {
+      "id": "07488901b797ed7c",
+      "org": "연세올바른마취통증의학과의원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 용인시",
+      "field": "용인기흥역 같이 일하실 신졸 방사선사선생님을 구인합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "신입"
+      ],
+      "salary": "연봉 4,200~5,200만",
+      "salary_est": 4700,
+      "start": "2026-12-31",
+      "deadline": "2027-03-01",
+      "closed": false,
+      "note": "사람인, 메디잡 수집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55974322",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "5cf99b0aa028237b",
       "org": "창원더튼튼신경외과의원",
       "tier": "의원·로컬",
@@ -13826,9 +14519,32 @@
       "deadline": "2027-03-01",
       "closed": false,
       "note": "사람인, 메디잡 수집",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809785",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55971939",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-31 15:23"
+    },
+    {
+      "id": "8e256e56b34f7163",
+      "org": "강남아름다운유외과",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "(강남,선릉역) 방사선사 선생님을 모십니다. - 강남아름다운유외과",
+      "dept": "기타",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,500~5,000만",
+      "salary_est": 4250,
+      "start": "2026-12-31",
+      "deadline": "2027-03-02",
+      "closed": false,
+      "note": "메디잡 수집",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3789342",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "cdd8dcc4856918d1",
@@ -13852,6 +14568,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3788665",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-31 10:19"
+    },
+    {
+      "id": "5577c7747b0c3666",
+      "org": "서울신세계안과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 의정부시",
+      "field": "서울신세계안과 검안팀을 모집합니다.(검안사,임상병리사,방사선사)",
+      "dept": "기타",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2027-03-04",
+      "closed": false,
+      "note": "메디잡 수집",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3790898",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "ba30fbdcc66a5039",
@@ -14155,31 +14894,6 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806011",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-26 14:09"
-    },
-    {
-      "id": "a77c0afcb65b3b34",
-      "org": "일산스카이내과의원",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 고양시",
-      "field": "[일산스카이내과 건강검진센터] 일급 20만원- 12월 31일에 근무하실 초음파, 방사선 선생님 구인합니다~",
-      "dept": "초음파",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [
-        "초음파",
-        "경력",
-        "단시간"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2027-03-28",
-      "closed": false,
-      "note": "메디잡 수집 · 파트타임",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3807731",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-30 18:40"
     },
     {
       "id": "7b0547cac87817cc",
@@ -14741,31 +15455,6 @@
       "first_seen": "2026-12-25 01:23"
     },
     {
-      "id": "8437724ef55f6a14",
-      "org": "365평택연세정형외과",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 평택시",
-      "field": "[평택]1월 2일 토요일 씨암(C-ARM) 아르바이트 선생님 모십니다",
-      "dept": "영상의학과",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [
-        "C-arm",
-        "경력",
-        "단시간"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감 · 파트타임",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808576",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-30 18:40"
-    },
-    {
       "id": "bfde04a9e20faf71",
       "org": "365한결탑마취통증의학과",
       "tier": "의원·로컬",
@@ -15207,6 +15896,29 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "8e03d47c5f2ba249",
+      "org": "강남수요양병원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 관악구",
+      "field": "요양병원 방사선사 모집합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000~3,500만",
+      "salary_est": 3250,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3729455",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "a1db7aed81f44adf",
       "org": "강남예스외과의원",
       "tier": "의원·로컬",
@@ -15588,7 +16300,7 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
-      "id": "ba390011df9113f1",
+      "id": "b9f0b06c21b4e10c",
       "org": "검단바로본365의원",
       "tier": "의원·로컬",
       "region": "인천",
@@ -15606,9 +16318,9 @@
       "deadline": "2099-12-31",
       "closed": false,
       "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3791085",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3810025",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-30 18:40"
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "95c01c0674563596",
@@ -15770,6 +16482,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3596467",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "b71ee22c77d76519",
+      "org": "고잔제일소아과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 안산시",
+      "field": "주5일(월~금) 방사선사 초빙합니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,500~4,000만",
+      "salary_est": 3750,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3754059",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "c3f55be9bc7137bc",
@@ -15936,6 +16671,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3788226",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "fc7a77a3cafcf1bf",
+      "org": "광안정다운요양병원",
+      "tier": "의원·로컬",
+      "region": "부산",
+      "place": "부산 수영구",
+      "field": "수영구 광안정다운요양병원 방사선사 채용",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인, 고용24 수집 · 채용시 마감",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55892112",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "f09fa074f141aeb1",
@@ -16129,29 +16887,6 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
-      "id": "92a45e4c149d12bd",
-      "org": "김범수마취통증의학과의원",
-      "tier": "의원·로컬",
-      "region": "대구",
-      "place": "대구 서구",
-      "field": "(12월 28일 당일만) 방사선사 구함",
-      "dept": "기타",
-      "type": "채용공고",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "고용24 수집 · 채용시 마감",
-      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55818241&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
-      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
-      "first_seen": "2026-12-31 15:23"
-    },
-    {
       "id": "9f18a4fce083dd16",
       "org": "김완호정형외과의원",
       "tier": "의원·로컬",
@@ -16173,6 +16908,52 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3530173",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "001d77f333f5302e",
+      "org": "김포상쾌한이비인후과의원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 김포시",
+      "field": "☆방사선사님 김포 최고대우☆ 주 5일(41시간) 함께하실 분을 모…",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,700~4,000만",
+      "salary_est": 3850,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=805331",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "6bf243a886a2cd52",
+      "org": "김포상쾌한이비인후과의원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 김포시",
+      "field": "급구☆일당 16만원 ☆방사선사님 모십니다.☆",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=700751",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "8b22317ca4e53238",
@@ -16410,6 +17191,52 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3649804",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "dbb78f397635879a",
+      "org": "다산유외과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 남양주시",
+      "field": "[남양주 다산신도시] 다산유외과에서 함께 할 방사선사를 모십니다.",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1240839",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "a2224e12316a19af",
+      "org": "다솜요양병원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 부천시",
+      "field": "다솜요양병원에서 근무하실 방사선사 모집 합니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000~4,000만",
+      "salary_est": 3500,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3762436",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "50f8f518b636bb0c",
@@ -16935,8 +17762,7 @@
       "sub": "",
       "specs": [
         "유방·골밀도",
-        "경력",
-        "단시간"
+        "경력"
       ],
       "salary": "월 200~230만 (연 ~2,580만)",
       "salary_est": 2580,
@@ -17358,6 +18184,7 @@
       "type": "파트타임",
       "sub": "",
       "specs": [
+        "단시간",
         "경력"
       ],
       "salary": "연봉 3,600만",
@@ -17882,6 +18709,30 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3661973",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-26 14:09"
+    },
+    {
+      "id": "3339826874851e42",
+      "org": "맘마외과",
+      "tier": "의원·로컬",
+      "region": "인천",
+      "place": "인천 남동구",
+      "field": "맘마외과에서 방사선사ㅡ초음파 ㅡ구인합니다.",
+      "dept": "초음파",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "초음파",
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3548148",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "ab35eb7b014516e8",
@@ -18422,6 +19273,52 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "59ddc95855ba85bd",
+      "org": "미래요양병원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 안산시",
+      "field": "미래요양병원에서 방사선사 구인합니다.",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3575648",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "89727e7b6073c981",
+      "org": "미사치유외과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 하남시",
+      "field": "미사역 미사치유외과에서 방사선사선생님 모집합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,500~4,000만",
+      "salary_est": 3750,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3354711",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "ebade13f04b13a9a",
       "org": "미즈맘 의원",
       "tier": "의원·로컬",
@@ -18490,6 +19387,52 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55786561",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-25 01:23"
+    },
+    {
+      "id": "420eaf16d808b7c6",
+      "org": "바노바기성형외과의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "방사선사",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,300~4,300만",
+      "salary_est": 3800,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3752338",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "41b493a54c4dfaf2",
+      "org": "바로비뇨의학과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 부천시",
+      "field": "부천 신중동역 바로비뇨의학과 (방사선사) 모집합니다. (남/여)",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,600~5,000만",
+      "salary_est": 4300,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인, 메디잡, 널스잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3794714",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "ab72751fe96056b1",
@@ -18628,6 +19571,29 @@
       "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1002536",
       "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "1991fff291c67976",
+      "org": "반도체55플란트치과의원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 평택시",
+      "field": "[평택] 반도체55플란트치과 방사선사 모집 | 신입무관 · 급여협의…",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "신입",
+      "specs": [
+        "신입"
+      ],
+      "salary": "연봉 3,000만",
+      "salary_est": 3000,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1226383",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "2c017e60beb663ed",
@@ -19070,6 +20036,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3729558",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "9fb5a092870535e6",
+      "org": "불광아산비뇨의학과",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 은평구",
+      "field": "[불광역/1월개원] **실장급** 방사선사 선생님 모십니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 4,800~7,500만",
+      "salary_est": 6150,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3792076",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "857f1037662a74d2",
@@ -19726,6 +20715,75 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "886d918c9d7b8b60",
+      "org": "상쾌한이비인후과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 김포시",
+      "field": "급구☆ 일당 16만원 ☆방사선사님 모십니다.☆",
+      "dept": "기타",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3721517",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "63e65b79e1d9333b",
+      "org": "상쾌한이비인후과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 김포시",
+      "field": "☆방사선사님 김포 최고대우☆ 주 5일(41시간) 함께하실 분을 모십니다.☆",
+      "dept": "기타",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,700~4,000만",
+      "salary_est": 3850,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3717713",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "e1e2b8de11837dc1",
+      "org": "상쾌한이비인후과의원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 김포시",
+      "field": "방사선사님, 김포 최고대우 주 5일(41시간), 방사선노출없음",
+      "dept": "기타",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 4,000만",
+      "salary_est": 4000,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인 수집 · 채용시 마감",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55743472",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "1a045cd2dab08711",
       "org": "상쾌한장사랑내과",
       "tier": "의원·로컬",
@@ -19771,6 +20829,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55875768",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-28 14:50"
+    },
+    {
+      "id": "97848a8c887622fa",
+      "org": "새빛안과병원",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 고양시",
+      "field": "[새빛안과병원] 검사부 채용(안경사, 임상병리사, 방사선사)",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,400만",
+      "salary_est": 3400,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1235712",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "d9b1128c0a6d9e03",
@@ -20076,6 +21157,30 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "0cbf2e31bc1cb533",
+      "org": "서울바로정형외과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 화성시",
+      "field": "서울바로정형외과 일요일 오전 방사선사 알바(09:00~14:00) 모십니다",
+      "dept": "기타",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감 · 파트타임",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809933",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "0b950039b404c474",
       "org": "서울베스트통증의학과의원",
       "tier": "의원·로컬",
@@ -20170,6 +21275,30 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "d754266ec801513e",
+      "org": "서울삼성연합외과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 이천시",
+      "field": "방사선사 선생님 모십니다.(MAMMO 가능하신분, 숙소제공)",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인, 메디잡 수집 · 채용시 마감",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55605499",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "baeb5c4f76e7c07e",
       "org": "서울석병원",
       "tier": "의원·로컬",
@@ -20239,6 +21368,29 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "99e046b9c6208c1f",
+      "org": "서울신세계안과의원 의정부점",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 의정부시",
+      "field": "서울신세계안과 의정부에서 검안팀직원을 모집합니다(검안사,임상병리사,방사선사,안경사)",
+      "dept": "기타",
+      "type": "정규직·계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000~3,100만",
+      "salary_est": 3050,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3702751",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "b1e9b550b2c3f6ba",
       "org": "서울아산속내과",
       "tier": "의원·로컬",
@@ -20261,6 +21413,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3352736",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-31 10:19"
+    },
+    {
+      "id": "57ac7dd2a2391b2a",
+      "org": "서울아산이비인후과",
+      "tier": "의원·로컬",
+      "region": "인천",
+      "place": "인천",
+      "field": "주5일 방사선사 선생님 모집합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000~3,600만",
+      "salary_est": 3300,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3807587",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "b21825325b98ae63",
@@ -20801,7 +21976,7 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
-      "id": "5f602caf35af6d51",
+      "id": "cd8f822b97254fa6",
       "org": "서울효자정형외과의원",
       "tier": "의원·로컬",
       "region": "서울",
@@ -20820,12 +21995,12 @@
       "deadline": "2099-12-31",
       "closed": false,
       "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808203",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3810018",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-30 18:40"
+      "first_seen": "2026-12-31 22:45"
     },
     {
-      "id": "041df4e329ad7d32",
+      "id": "ed43f42e64cce3ec",
       "org": "서울효자정형외과의원",
       "tier": "의원·로컬",
       "region": "서울",
@@ -20843,9 +22018,9 @@
       "deadline": "2099-12-31",
       "closed": false,
       "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808202",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3810017",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-30 18:40"
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "4fb867186995c344",
@@ -21103,6 +22278,29 @@
       "first_seen": "2026-12-31 15:23"
     },
     {
+      "id": "4a879cc712f5986d",
+      "org": "성모유외과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 평택시",
+      "field": "평택[성모유외과] 방사선사 채용합니다 (경력 )",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "경력",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,800~4,500만",
+      "salary_est": 4150,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3798129",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "2fda08bcb6e27437",
       "org": "성모정형외과의원",
       "tier": "의원·로컬",
@@ -21149,6 +22347,30 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "9bc2e8eba895a612",
+      "org": "성북서울요양병원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 성북구",
+      "field": "성북서울요양병원 방사선사 주 2회(월,목) 근무자 채용합니다.",
+      "dept": "기타",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3799694",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "f06dd718b3bfe846",
       "org": "성심의원",
       "tier": "의원·로컬",
@@ -21171,6 +22393,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3721131",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "b5b0e490f12b02f2",
+      "org": "성은효요양병원",
+      "tier": "의원·로컬",
+      "region": "경남",
+      "place": "경남 거창군",
+      "field": "[요양병원]방사선사.간호사.간호조무사 선생님 모십니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,000~5,000만",
+      "salary_est": 4000,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3357231",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "d81367a9de05a8d9",
@@ -21386,6 +22631,54 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "6555b07c414b7bd9",
+      "org": "송도리더스정형외과성형외과의원",
+      "tier": "의원·로컬",
+      "region": "인천",
+      "place": "인천 연수구",
+      "field": "[방사선사]송도리더스정형외과 정직원 채용",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 4,400~6,000만",
+      "salary_est": 5200,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804976",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
+      "id": "ec94f39b3f7205c7",
+      "org": "송도리더스정형외과성형외과의원",
+      "tier": "의원·로컬",
+      "region": "인천",
+      "place": "인천 연수구",
+      "field": "【송도리더스정형외과】 목,금 고정 방사선사 아르바이트 모집 (일반촬영)",
+      "dept": "영상의학과",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "일반촬영",
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감 · 파트타임",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804372",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "f8f3ba7a39bff541",
       "org": "송정성심정형외과의원",
       "tier": "의원·로컬",
@@ -21407,6 +22700,29 @@
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55509969",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-25 01:23"
+    },
+    {
+      "id": "6b7418a453efe344",
+      "org": "송정윤 유외과",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 송파구",
+      "field": "가락시장역 송정윤유외과 방사선사채용",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 4,400~5,000만",
+      "salary_est": 4700,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3789498",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "1854ba5d96e478d3",
@@ -21432,12 +22748,12 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
-      "id": "28acbe976088e35e",
+      "id": "2b82c0b1475e4077",
       "org": "수원 버팀병원",
       "tier": "의원·로컬",
       "region": "경기",
       "place": "경기 수원시",
-      "field": "수원버팀병원 영상의학과에서 방사선사 모집합니다. 신입선생님 환영합니다!!",
+      "field": "수원버팀병원 영상의학과에서 방사선사 모집합니다. 신입선생님 환영합니다~~!",
       "dept": "영상의학과",
       "type": "정규직",
       "sub": "신입",
@@ -21452,7 +22768,7 @@
       "note": "메디잡 수집 · 채용시 마감",
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806785",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-31 15:23"
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "b82b8dfba70a92cf",
@@ -22193,8 +23509,31 @@
       "start": "2026-12-31",
       "deadline": "2099-12-31",
       "closed": false,
-      "note": "사람인 수집 · 채용시 마감",
+      "note": "사람인, 고용24 수집 · 채용시 마감",
       "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55666923",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "c70b5260ef7fe40e",
+      "org": "양산제일병원",
+      "tier": "의원·로컬",
+      "region": "경남",
+      "place": "경남 양산시",
+      "field": "방사선사 채용합니다. (1년 계약직)",
+      "dept": "기타",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 2,800만",
+      "salary_est": 2800,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인 수집 · 채용시 마감",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55748661",
       "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40"
     },
@@ -22317,6 +23656,27 @@
       "first_seen": "2026-12-28 14:50"
     },
     {
+      "id": "6c705dc09a326c61",
+      "org": "에이비성형외과",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "[상여금/ 매년 연봉인상] 성형센터 방사선사 채용",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "연봉 3,500~4,500만",
+      "salary_est": 4000,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=883803",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "9a9238114a61270d",
       "org": "엘로이마취통증의학과의원",
       "tier": "의원·로컬",
@@ -22338,6 +23698,30 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800034",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "9a036bbfe9e350ef",
+      "org": "여성아이병원",
+      "tier": "의원·로컬",
+      "region": "대구",
+      "place": "대구 달서구",
+      "field": "여성아이병원 정밀/입체 초음파 기사 모집",
+      "dept": "초음파",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "초음파",
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인 수집 · 채용시 마감",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55755177",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "f3992f4d7777ee97",
@@ -23251,6 +24635,29 @@
       "first_seen": "2026-12-28 14:50"
     },
     {
+      "id": "2981ab51e7b97588",
+      "org": "올소치과",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "★올소치과에서 방사선사 선생님을 모십니다.★",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,120~4,000만",
+      "salary_est": 3560,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3615185",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "05e6d13f5ddff4bd",
       "org": "올쏘정형외과의원",
       "tier": "의원·로컬",
@@ -23609,6 +25016,29 @@
       "first_seen": "2026-12-31 10:19"
     },
     {
+      "id": "e0d813cfdd663cdb",
+      "org": "원치과의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 강남구",
+      "field": "강남 원치과의원 방사선사 모집합니다.",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "월 216만 (연 ~2,592만)",
+      "salary_est": 2592,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1204697",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "042181ea54cd4a08",
       "org": "위례탑재활의학과의원",
       "tier": "의원·로컬",
@@ -23883,6 +25313,29 @@
       "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1180988",
       "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "3d3b4d0a8e78ac8a",
+      "org": "이엘치과병원",
+      "tier": "의원·로컬",
+      "region": "대전",
+      "place": "대전 대덕구",
+      "field": "[이엘치과병원] 방사선사 선생님 모십니다",
+      "dept": "기타",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "고용24 수집 · 채용시 마감",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55903949&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "site": "https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "432c4bd95ba72b98",
@@ -24184,10 +25637,34 @@
       "start": "2026-12-31",
       "deadline": "2099-12-31",
       "closed": false,
-      "note": "메디잡, 널스잡 수집 · 채용시 마감",
+      "note": "메디잡 수집 · 채용시 마감",
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3717160",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "b7f1d63b65a3d3bd",
+      "org": "일산모든내과",
+      "tier": "의원·로컬",
+      "region": "경기",
+      "place": "경기 고양시",
+      "field": "초음파 가능한 오전 근무 방사선사 선생님 모집 합니다.(일산모든내과…",
+      "dept": "초음파",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "초음파",
+        "단시간"
+      ],
+      "salary": "연봉 3,600~4,000만",
+      "salary_est": 3800,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "널스잡 수집 · 채용시 마감",
+      "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1091657",
+      "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "2167287eb28697c5",
@@ -24237,6 +25714,30 @@
       "first_seen": "2026-12-26 14:09"
     },
     {
+      "id": "723f7087ac6d6215",
+      "org": "자세본재활의학과",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 성동구",
+      "field": "방사선사 선생님 구인합니다.",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809990",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "4f1b1d69233618ef",
       "org": "자향한방병원",
       "tier": "의원·로컬",
@@ -24282,30 +25783,6 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3782951",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
-    },
-    {
-      "id": "25ad497628c82403",
-      "org": "장한평 든든한 정형외과 의원",
-      "tier": "의원·로컬",
-      "region": "서울",
-      "place": "서울 동대문구",
-      "field": "[장한평역 든든한 정형외과] 방사선사 아르바이트 근무 2027년 01월 30일 토요일10만원 이상",
-      "dept": "기타",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [
-        "경력",
-        "단시간"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감 · 파트타임",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809294",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-30 22:52"
     },
     {
       "id": "eb8f989842cc5c31",
@@ -24513,6 +25990,29 @@
       "url": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1236973",
       "site": "https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "0eb8fceb36b0afe6",
+      "org": "제주제일요양병원",
+      "tier": "의원·로컬",
+      "region": "제주",
+      "place": "제주 제주시",
+      "field": "제주제일요양병원 방사선사 모집",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 4,200만",
+      "salary_est": 4200,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인 수집 · 채용시 마감",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55651756",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "02aa40177bec4d58",
@@ -24913,29 +26413,6 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
-      "id": "6e3deca1dfe4e7d9",
-      "org": "참바른병원",
-      "tier": "의원·로컬",
-      "region": "울산",
-      "place": "울산 남구",
-      "field": "참바른병원 확장 이전으로 인한 방사선사 인원 추가 모집합니다.",
-      "dept": "기타",
-      "type": "정규직",
-      "sub": "",
-      "specs": [
-        "경력"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "사람인 수집 · 채용시 마감",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55688818",
-      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-30 18:40"
-    },
-    {
       "id": "15422f9a03bec9e3",
       "org": "참조은내과",
       "tier": "의원·로컬",
@@ -25101,6 +26578,32 @@
       "first_seen": "2026-12-30 18:40"
     },
     {
+      "id": "023f548c4eb1376d",
+      "org": "척본의원",
+      "tier": "의원·로컬",
+      "region": "서울",
+      "place": "서울 성동구",
+      "field": "뚝섬역)1월부터 평일 주1회 고정알바 방사선사 선생님 구인합니다. 17만원 (X-ray , C-arm)",
+      "dept": "영상의학과",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "일반촬영",
+        "C-arm",
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감 · 파트타임",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3810078",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "78b2374316d2d7c5",
       "org": "척편한재활의학과의원",
       "tier": "의원·로컬",
@@ -25171,6 +26674,29 @@
       "first_seen": "2026-12-28 14:50"
     },
     {
+      "id": "0160ebb05bf274e2",
+      "org": "청울의료재단",
+      "tier": "의원·로컬",
+      "region": "전남",
+      "place": "전남 순천시",
+      "field": "요양병원 방사선사 모집",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "사람인 수집 · 채용시 마감",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55601896",
+      "site": "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "866c0173cb230e5b",
       "org": "최지우더블유외과의원",
       "tier": "의원·로컬",
@@ -25216,6 +26742,31 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3677969",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40"
+    },
+    {
+      "id": "b21d58585e942174",
+      "org": "충주유외과",
+      "tier": "의원·로컬",
+      "region": "충북",
+      "place": "충북 충주시",
+      "field": "소노그래퍼 채용(방사선사 상시근무자 or 파트타임 근무자)",
+      "dept": "초음파",
+      "type": "파트타임",
+      "sub": "",
+      "specs": [
+        "초음파",
+        "경력",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3748799",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "646afd219b3cbf87",
@@ -25403,6 +26954,29 @@
       "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3803276",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-26 14:09"
+    },
+    {
+      "id": "4232949a2d745e99",
+      "org": "턱사랑혀사랑구강내과치과의원",
+      "tier": "의원·로컬",
+      "region": "대전",
+      "place": "대전 유성구",
+      "field": "방사선사 채용합니다",
+      "dept": "기타",
+      "type": "계약직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "연봉 3,300~3,500만",
+      "salary_est": 3400,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3365195",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "5fa8335f29c49b06",
@@ -26078,30 +27652,6 @@
       "first_seen": "2026-12-27 13:44"
     },
     {
-      "id": "61a59cf51fa57400",
-      "org": "현대정형외과",
-      "tier": "의원·로컬",
-      "region": "경기",
-      "place": "경기 부천시",
-      "field": "방사선사 선생님 알바",
-      "dept": "기타",
-      "type": "파트타임",
-      "sub": "",
-      "specs": [
-        "경력",
-        "단시간"
-      ],
-      "salary": "",
-      "salary_est": 0,
-      "start": "2026-12-31",
-      "deadline": "2099-12-31",
-      "closed": false,
-      "note": "메디잡 수집 · 채용시 마감 · 파트타임",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809880",
-      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-31 15:23"
-    },
-    {
       "id": "0ac3935419a31b4d",
       "org": "현대정형외과",
       "tier": "의원·로컬",
@@ -26219,7 +27769,7 @@
       "first_seen": "2026-12-26 14:09"
     },
     {
-      "id": "8c672506a1be4fca",
+      "id": "02bf482ac90a3e87",
       "org": "화곡탑정형외과의원",
       "tier": "의원·로컬",
       "region": "서울",
@@ -26237,9 +27787,9 @@
       "deadline": "2099-12-31",
       "closed": false,
       "note": "메디잡 수집 · 채용시 마감",
-      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809155",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809998",
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
-      "first_seen": "2026-12-30 18:40"
+      "first_seen": "2026-12-31 22:45"
     },
     {
       "id": "89f0ef05de8f68a0",
@@ -26427,6 +27977,29 @@
       "first_seen": "2026-12-31 15:23"
     },
     {
+      "id": "6a5eb72566037b5d",
+      "org": "힐락암요양병원",
+      "tier": "의원·로컬",
+      "region": "인천",
+      "place": "인천 중구",
+      "field": "힐락암요양병원에서 일하실 방사선사분 구합니다",
+      "dept": "기타",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "경력"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-31",
+      "deadline": "2099-12-31",
+      "closed": false,
+      "note": "메디잡 수집 · 채용시 마감",
+      "url": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3660280",
+      "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
+      "first_seen": "2026-12-31 22:45"
+    },
+    {
       "id": "0c618b9bc7efbec0",
       "org": "힘이나의원",
       "tier": "의원·로컬",
@@ -26607,6 +28180,31 @@
       "beds": 1127
     },
     {
+      "id": "e03170185079ed18",
+      "org": "영남대학교병원",
+      "tier": "상급종합",
+      "region": "대구",
+      "place": "대구 남구",
+      "field": "[정규직] 방사선사(방사선종양학과) 신규채용",
+      "dept": "방사선종양학과",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "방사선종양",
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-09-11",
+      "deadline": "2026-09-15",
+      "closed": true,
+      "note": "",
+      "url": "https://yumc.ac.kr/apply/web/recruit/RecruitView.do?annum=1343&&agp=10",
+      "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
+      "first_seen": "2026-12-21 19:24",
+      "beds": 860
+    },
+    {
       "id": "6cfb7818bbbcfba3",
       "org": "조선대학교병원",
       "tier": "상급종합",
@@ -26627,6 +28225,74 @@
       "site": "https://csuh.recruiter.co.kr/",
       "first_seen": "2026-12-21 13:21",
       "beds": 818
+    },
+    {
+      "id": "264deaf9ee51ae4b",
+      "org": "인하대학교병원",
+      "tier": "상급종합",
+      "region": "인천",
+      "place": "인천 중구",
+      "field": "영상의학과 방사선사 채용공고",
+      "dept": "영상의학과",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-09-18",
+      "deadline": "2026-09-24",
+      "closed": true,
+      "note": "10:00 마감 · 접수마감",
+      "url": "https://inhauh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=266929",
+      "site": "https://inhauh.recruiter.co.kr/",
+      "first_seen": "2026-12-21 13:21",
+      "beds": 861
+    },
+    {
+      "id": "32c2a2b3b368ff1b",
+      "org": "인하대학교병원",
+      "tier": "상급종합",
+      "region": "인천",
+      "place": "인천 중구",
+      "field": "심장내과 심방세동부정맥센터(EP실) 방사선사 채용공고",
+      "dept": "혈관조영",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-10-02",
+      "deadline": "2026-10-08",
+      "closed": true,
+      "note": "11:00 마감 · 접수마감",
+      "url": "https://inhauh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=268399",
+      "site": "https://inhauh.recruiter.co.kr/",
+      "first_seen": "2026-12-21 13:21",
+      "beds": 861
+    },
+    {
+      "id": "5a9cd4bb2cc53aa6",
+      "org": "경희대학교병원",
+      "tier": "상급종합",
+      "region": "서울",
+      "place": "서울 동대문구",
+      "field": "정규직 신입직원 [영상의학과 방사선사] 공개채용 모집",
+      "dept": "영상의학과",
+      "type": "정규직",
+      "sub": "신입",
+      "specs": [
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-10-16",
+      "deadline": "2026-10-22",
+      "closed": true,
+      "note": "16:00 마감",
+      "url": "https://recruit.incruit.com/khmc/job/",
+      "site": "https://recruit.incruit.com/khmc/job/",
+      "first_seen": "2026-12-31 22:46",
+      "beds": 822
     },
     {
       "id": "73900e91a7e07df7",
@@ -26741,6 +28407,28 @@
       "beds": 1268
     },
     {
+      "id": "0b28cb14bed03ff1",
+      "org": "한양대학교병원",
+      "tier": "상급종합",
+      "region": "서울",
+      "place": "서울 성동구",
+      "field": "영상의학과 방사선사 (임시직)",
+      "dept": "영상의학과",
+      "type": "임시직",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-11-13",
+      "deadline": "2026-11-26",
+      "closed": true,
+      "note": "23:59 마감 · 접수마감",
+      "url": "https://hyumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=272447",
+      "site": "https://hyumc.recruiter.co.kr/",
+      "first_seen": "2026-12-21 13:21",
+      "beds": 802
+    },
+    {
       "id": "6a864de02d5b2773",
       "org": "아주대학교병원",
       "tier": "상급종합",
@@ -26853,6 +28541,28 @@
       "site": "https://www.knuch.kr/content/04info/11_01.asp",
       "first_seen": "2026-12-21 13:21",
       "beds": 959
+    },
+    {
+      "id": "51fe7c2687f49589",
+      "org": "한양대학교병원",
+      "tier": "상급종합",
+      "region": "서울",
+      "place": "서울 성동구",
+      "field": "백남심장센터 방사선사 (정규직)",
+      "dept": "혈관조영",
+      "type": "정규직",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-11-27",
+      "deadline": "2026-12-10",
+      "closed": true,
+      "note": "23:59 마감 · 접수마감",
+      "url": "https://hyumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273837",
+      "site": "https://hyumc.recruiter.co.kr/",
+      "first_seen": "2026-12-21 13:21",
+      "beds": 802
     },
     {
       "id": "b9c84f4eb085c91a",
@@ -26994,6 +28704,31 @@
       "beds": 1000
     },
     {
+      "id": "ab8d40627c73e4a2",
+      "org": "경희대학교병원",
+      "tier": "상급종합",
+      "region": "서울",
+      "place": "서울 동대문구",
+      "field": "계약직 신입직원 [건강증진센터 오전근무 방사선사] 공개채용 모집공고",
+      "dept": "건강검진",
+      "type": "파트타임",
+      "sub": "신입",
+      "specs": [
+        "신입",
+        "단시간"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-11",
+      "deadline": "2026-12-17",
+      "closed": true,
+      "note": "23:59 마감",
+      "url": "https://recruit.incruit.com/khmc/job/",
+      "site": "https://recruit.incruit.com/khmc/job/",
+      "first_seen": "2026-12-31 22:46",
+      "beds": 822
+    },
+    {
       "id": "5fe2f4db0053aa56",
       "org": "고려대학교 안암병원",
       "tier": "상급종합",
@@ -27014,6 +28749,28 @@
       "site": "https://kumc.recruiter.co.kr/career/home",
       "first_seen": "2026-12-21 13:21",
       "beds": 960
+    },
+    {
+      "id": "872873693b799879",
+      "org": "동아대학교병원",
+      "tier": "상급종합",
+      "region": "부산",
+      "place": "부산 서구",
+      "field": "건강증진지원과(종합검진센터) 임시직 방사선사 공개채용 공고",
+      "dept": "건강검진",
+      "type": "임시직",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-10",
+      "deadline": "2026-12-17",
+      "closed": true,
+      "note": "",
+      "url": "https://www.damc.or.kr/05/03_2017.php",
+      "site": "https://www.damc.or.kr/05/03_2017.php",
+      "first_seen": "2026-12-31 22:46",
+      "beds": 909
     },
     {
       "id": "bd554afca235c74c",
@@ -27271,6 +29028,55 @@
       "site": "https://gilhospital.recruiter.co.kr/",
       "first_seen": "2026-12-21 15:23",
       "beds": 1268
+    },
+    {
+      "id": "244158344c6a6f7a",
+      "org": "영남대학교병원",
+      "tier": "상급종합",
+      "region": "대구",
+      "place": "대구 남구",
+      "field": "[정규직] 방사선사(심장혈관센터) 신규채용",
+      "dept": "혈관조영",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "혈관조영",
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-17",
+      "deadline": "2026-12-28",
+      "closed": true,
+      "note": "",
+      "url": "https://yumc.ac.kr/apply/web/recruit/RecruitView.do?annum=1397&&agp=10",
+      "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
+      "first_seen": "2026-12-21 19:24",
+      "beds": 860
+    },
+    {
+      "id": "8291c28b4a1e5561",
+      "org": "영남대학교병원",
+      "tier": "상급종합",
+      "region": "대구",
+      "place": "대구 남구",
+      "field": "[정규직] 방사선사(영상의학팀) 신규채용",
+      "dept": "영상의학과",
+      "type": "정규직",
+      "sub": "",
+      "specs": [
+        "신입"
+      ],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-17",
+      "deadline": "2026-12-28",
+      "closed": true,
+      "note": "",
+      "url": "https://yumc.ac.kr/apply/web/recruit/RecruitView.do?annum=1396&&agp=10",
+      "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
+      "first_seen": "2026-12-21 19:24",
+      "beds": 860
     },
     {
       "id": "edd10cd850dafc12",
@@ -28254,6 +30060,27 @@
       "beds": 246
     },
     {
+      "id": "23e22190a091594b",
+      "org": "강원특별자치도 삼척의료원",
+      "tier": "공공·의료원",
+      "region": "강원",
+      "place": "강원 삼척시",
+      "field": "공고 2026-73 장애인전형(영상의학과 업무지원) 채용공고채용공고",
+      "dept": "영상의학과",
+      "type": "채용공고",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-11-17",
+      "deadline": "2026-11-27",
+      "closed": true,
+      "note": "",
+      "url": "https://www.ksmc.or.kr/board/bbs/board.php?bo_table=recruit&wr_id=79",
+      "site": "https://www.ksmc.or.kr/board/bbs/board.php?bo_table=recruit",
+      "first_seen": "2026-12-31 22:46"
+    },
+    {
       "id": "ba9a4157570f6037",
       "org": "동남권원자력의학원",
       "tier": "공공·의료원",
@@ -28274,6 +30101,28 @@
       "site": "https://diramsjob.recruiter.co.kr/",
       "first_seen": "2026-12-21 13:21",
       "beds": 254
+    },
+    {
+      "id": "18d5489871c65adf",
+      "org": "근로복지공단 대전병원",
+      "tier": "공공·의료원",
+      "region": "대전",
+      "place": "대전 대덕구",
+      "field": "기간제(방사선사) 채용공고",
+      "dept": "기타",
+      "type": "기간제",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-12-03",
+      "deadline": "2026-12-10",
+      "closed": true,
+      "note": "",
+      "url": "https://www.comwel.or.kr/daejeon/info/rcrt.jsp?mode=view&article_no=2268723&board_wrapper=%2Fdaejeon%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=176",
+      "site": "https://www.comwel.or.kr/daejeon/info/rcrt.jsp",
+      "first_seen": "2026-12-30 18:40",
+      "beds": 299
     },
     {
       "id": "fc123cb8211b857d",
@@ -28407,12 +30256,12 @@
       "beds": 296
     },
     {
-      "id": "49d497f8bcf6d705",
+      "id": "e4763525df1ff67d",
       "org": "근로복지공단 대전병원",
       "tier": "공공·의료원",
       "region": "대전",
-      "place": "대전",
-      "field": "[대전병원] 기간제(방사선사-야간전담) 채용 공고",
+      "place": "대전 대덕구",
+      "field": "기간제(방사선사(야간전담)) 채용공고",
       "dept": "기타",
       "type": "기간제",
       "sub": "",
@@ -28424,10 +30273,10 @@
       "start": "2026-12-18",
       "deadline": "2026-12-28",
       "closed": true,
-      "note": "잡알리오 · 비정규직",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=308193",
-      "site": "https://job.alio.go.kr/recruit.do?keyword=%EB%B0%A9%EC%82%AC%EC%84%A0",
-      "first_seen": "2026-12-21 11:21",
+      "note": "",
+      "url": "https://www.comwel.or.kr/daejeon/info/rcrt.jsp?mode=view&article_no=2269766&board_wrapper=%2Fdaejeon%2Finfo%2Frcrt.jsp&pager.offset=0&board_no=176",
+      "site": "https://www.comwel.or.kr/daejeon/info/rcrt.jsp",
+      "first_seen": "2026-12-30 18:40",
       "beds": 299
     },
     {
@@ -28452,6 +30301,28 @@
       "url": "https://www.mokpomc.or.kr/bbs/board.php?bo_table=5_4",
       "site": "https://www.mokpomc.or.kr/bbs/board.php?bo_table=5_4",
       "first_seen": "2026-12-30 22:47"
+    },
+    {
+      "id": "3715d75f447ff94c",
+      "org": "다보스병원",
+      "tier": "일반종합",
+      "region": "경기",
+      "place": "경기 용인시",
+      "field": "특수검진 출장팀 채용 - 간호사/임상병리사/방사선사/프런트",
+      "dept": "건강검진",
+      "type": "계약직",
+      "sub": "",
+      "specs": [],
+      "salary": "",
+      "salary_est": 0,
+      "start": "2026-11-09",
+      "deadline": "2099-12-31",
+      "closed": true,
+      "note": "채용시 마감 · 계약직",
+      "url": "https://davos.ninehire.site/job_posting/8bW9BHVb",
+      "site": "https://davos.ninehire.site",
+      "first_seen": "2026-12-30 04:40",
+      "beds": 251
     }
   ],
   "alt_jobs": [
@@ -28621,8 +30492,8 @@
       ],
       "category": "공기업·공공기관",
       "source": "잡알리오",
-      "salary": "",
-      "salary_est": 0,
+      "salary": "월 300만 (연 ~3,600만)",
+      "salary_est": 3600,
       "ri_hint": "RI 필요/우대"
     },
     {
@@ -28694,10 +30565,10 @@
       "ri_hint": ""
     },
     {
-      "id": "8bb856fd19ab9758",
-      "org": "알피니언메디칼시스템",
+      "id": "7d107048d58d0c71",
+      "org": "알피니언메디칼시스템㈜",
       "title": "[일진그룹] 초음파 진단기 개발 임상(방사선사, 소노그래퍼)",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55780774",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50594525",
       "deadline": "2027-01-07",
       "days_left": 7,
       "region": [
@@ -28705,7 +30576,7 @@
         "서울 강서구"
       ],
       "category": "의료기기·CAS/FSE",
-      "source": "사람인, 잡코리아",
+      "source": "잡코리아, 사람인",
       "salary": "",
       "salary_est": 0,
       "ri_hint": ""
@@ -28791,15 +30662,15 @@
       ],
       "category": "공기업·공공기관",
       "source": "잡알리오",
-      "salary": "",
-      "salary_est": 0,
+      "salary": "월 300만 (연 ~3,600만)",
+      "salary_est": 3600,
       "ri_hint": ""
     },
     {
-      "id": "968391888aca1e79",
-      "org": "(주)제이엘케이",
-      "title": "[제이엘케이] 의료 AI 세일즈 매니저 채용",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55829559",
+      "id": "fa7addba8f826db2",
+      "org": "㈜제이엘케이",
+      "title": "[제이엘케이] 의료 AI 세일즈 매니저 채용 (부산,울산,경상지역)",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50605366",
       "deadline": "2027-01-13",
       "days_left": 13,
       "region": [
@@ -28807,7 +30678,7 @@
         "서울 강남구"
       ],
       "category": "의료AI·CRO",
-      "source": "사람인, 잡코리아",
+      "source": "잡코리아, 사람인",
       "salary": "",
       "salary_est": 0,
       "ri_hint": ""
@@ -28927,8 +30798,8 @@
       ],
       "category": "공기업·공공기관",
       "source": "잡알리오",
-      "salary": "",
-      "salary_est": 0,
+      "salary": "월 300만 (연 ~3,600만)",
+      "salary_est": 3600,
       "ri_hint": "RI 필요/우대"
     },
     {
@@ -29370,8 +31241,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -29585,8 +31456,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29710,8 +31581,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -29810,8 +31681,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 75,
       "open_rad_jobs": 1,
       "history": {
@@ -29966,8 +31837,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 75,
       "open_rad_jobs": 0,
       "history": {
@@ -30177,8 +32048,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 75,
       "open_rad_jobs": 0,
       "history": {
@@ -30280,8 +32151,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -30347,8 +32218,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -30494,13 +32365,13 @@
       "portal_id": "hyumc",
       "adapter": "recruiter",
       "site": "https://hyumc.recruiter.co.kr/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
         "total": 9,
@@ -30608,13 +32479,13 @@
       "portal_id": "hyumc",
       "adapter": "recruiter",
       "site": "https://hyumc.recruiter.co.kr/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
         "total": 2,
@@ -30661,8 +32532,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -30804,8 +32675,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31007,13 +32878,13 @@
       "portal_id": "inhauh",
       "adapter": "recruiter",
       "site": "https://inhauh.recruiter.co.kr/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
         "total": 7,
@@ -31107,8 +32978,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 45,
       "open_rad_jobs": 0,
       "history": {
@@ -31225,8 +33096,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31436,8 +33307,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -31539,8 +33410,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31696,8 +33567,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 75,
       "open_rad_jobs": 2,
       "history": {
@@ -31806,8 +33677,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 75,
       "open_rad_jobs": 0,
       "history": {
@@ -31884,8 +33755,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -31940,7 +33811,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
       "last_ok": "2026-12-31 15:05",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -31996,8 +33867,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 8,
       "open_rad_jobs": 0,
       "history": {
@@ -32052,8 +33923,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32224,8 +34095,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32248,8 +34119,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32355,8 +34226,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32393,8 +34264,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 9,
       "open_rad_jobs": 2,
       "history": {
@@ -32460,8 +34331,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 3,
       "open_rad_jobs": 1,
       "history": {
@@ -32498,8 +34369,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -32660,8 +34531,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -32763,8 +34634,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32870,8 +34741,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -32977,8 +34848,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -33048,8 +34919,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -33086,8 +34957,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 28,
       "open_rad_jobs": 0,
       "history": {
@@ -33125,8 +34996,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 28,
       "open_rad_jobs": 0,
       "history": {
@@ -33164,8 +35035,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 11,
       "open_rad_jobs": 1,
       "history": {
@@ -33285,8 +35156,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -33467,8 +35338,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -33592,8 +35463,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -33760,8 +35631,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -33900,8 +35771,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -34006,8 +35877,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -34062,8 +35933,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -34087,8 +35958,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 18,
       "open_rad_jobs": 0,
       "history": {
@@ -34273,8 +36144,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 30,
       "open_rad_jobs": 1,
       "history": {
@@ -34488,8 +36359,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 40,
       "open_rad_jobs": 1,
       "history": {
@@ -34687,13 +36558,13 @@
       "portal_id": "snuh",
       "adapter": "generic_html",
       "site": "https://recruit.snuh.org/joining/recruit/list.do",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 11,
       "open_rad_jobs": 0,
       "history": {
         "total": 6,
@@ -34777,8 +36648,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 22,
       "open_rad_jobs": 0,
       "history": {
@@ -34855,13 +36726,13 @@
       "portal_id": "khmc",
       "adapter": "generic_html",
       "site": "https://recruit.incruit.com/khmc/job/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 35,
       "open_rad_jobs": 0,
       "history": {
         "total": 8,
@@ -34966,8 +36837,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 9,
       "open_rad_jobs": 1,
       "history": {
@@ -35084,8 +36955,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -35259,8 +37130,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 19,
       "open_rad_jobs": 0,
       "history": {
@@ -35323,8 +37194,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 19,
       "open_rad_jobs": 0,
       "history": {
@@ -35437,8 +37308,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 19,
       "open_rad_jobs": 0,
       "history": {
@@ -35487,8 +37358,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 19,
       "open_rad_jobs": 0,
       "history": {
@@ -35512,8 +37383,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 19,
       "open_rad_jobs": 0,
       "history": {
@@ -35584,8 +37455,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 60,
       "open_rad_jobs": 1,
       "history": {
@@ -35712,8 +37583,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -35737,8 +37608,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -35840,8 +37711,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 60,
       "open_rad_jobs": 0,
       "history": {
@@ -35929,13 +37800,13 @@
       "portal_id": "gnah",
       "adapter": "generic_html",
       "site": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/list.do?mCode=MN122",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 7,
       "open_rad_jobs": 1,
       "history": {
         "total": 13,
@@ -36083,13 +37954,13 @@
       "portal_id": "dkuh",
       "adapter": "generic_html",
       "site": "https://www.dkuh.co.kr/board5/bbs/board?bo_table=01_03_05",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 16,
       "open_rad_jobs": 1,
       "history": {
         "total": 17,
@@ -36265,8 +38136,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -36290,8 +38161,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -36314,8 +38185,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 34,
       "open_rad_jobs": 0,
       "history": {
@@ -36464,8 +38335,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 34,
       "open_rad_jobs": 0,
       "history": {
@@ -36599,8 +38470,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 16,
       "open_rad_jobs": 0,
       "history": {
@@ -36749,8 +38620,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 16,
       "open_rad_jobs": 0,
       "history": {
@@ -36884,8 +38755,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 11,
       "open_rad_jobs": 0,
       "history": {
@@ -37019,8 +38890,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 8,
       "open_rad_jobs": 0,
       "history": {
@@ -37089,13 +38960,13 @@
       "portal_id": "yumc",
       "adapter": "yumc",
       "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 33,
       "open_rad_jobs": 3,
       "history": {
         "total": 10,
@@ -37206,13 +39077,13 @@
       "portal_id": "yumc",
       "adapter": "yumc",
       "site": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 33,
       "open_rad_jobs": 0,
       "history": {
         "total": 1,
@@ -37244,13 +39115,13 @@
       "portal_id": "damc",
       "adapter": "generic_html",
       "site": "https://www.damc.or.kr/05/03_2017.php",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 20,
       "open_rad_jobs": 1,
       "history": {
         "total": 17,
@@ -37422,13 +39293,13 @@
       "portal_id": "uuh",
       "adapter": "uuh",
       "site": "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 10,
       "open_rad_jobs": 3,
       "history": {
         "total": 11,
@@ -37554,13 +39425,13 @@
       "portal_id": "smc_cw",
       "adapter": "generic_html",
       "site": "https://smc.skku.edu/recruit/recruit/recruitInfo/list.do?mId=42&schPosition=",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
         "total": 1,
@@ -37593,13 +39464,13 @@
       "portal_id": "knta",
       "adapter": "generic_html",
       "site": "https://recruit.knta.or.kr/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 14,
       "open_rad_jobs": 3,
       "history": {
         "total": 3,
@@ -37644,13 +39515,13 @@
       "portal_id": "kahp",
       "adapter": "generic_html",
       "site": "https://www.kahp.or.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1066",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -37672,8 +39543,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -37696,8 +39567,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -37720,8 +39591,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -37753,13 +39624,13 @@
       "portal_id": "ggcomwel",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/gyeonggi/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -37781,7 +39652,7 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
       "last_ok": "",
       "total_scanned": 0,
       "open_rad_jobs": 0,
@@ -37801,13 +39672,13 @@
       "portal_id": "nrc",
       "adapter": "generic_html",
       "site": "https://www.nrc.go.kr/nrc/board/boardList.do?bn=newsList&menu_cd=01_03&fno=3",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 10,
       "open_rad_jobs": 1,
       "history": {
         "total": 1,
@@ -37838,13 +39709,13 @@
       "portal_id": "ephosp",
       "adapter": "seoulboard",
       "site": "https://ephosp.seoul.go.kr/introduce/news/employment-examination",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -37862,13 +39733,13 @@
       "portal_id": "childhosp",
       "adapter": "seoulboard",
       "site": "https://childhosp.seoul.go.kr/hospital-infomation/employment-examination",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -37886,13 +39757,13 @@
       "portal_id": "sbhosp",
       "adapter": "seoulboard",
       "site": "https://sbhosp.seoul.go.kr/recruitment-exam",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -37914,8 +39785,8 @@
       "active": false,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -37938,8 +39809,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 40,
       "open_rad_jobs": 0,
       "history": {
@@ -38030,8 +39901,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 40,
       "open_rad_jobs": 0,
       "history": {
@@ -38055,8 +39926,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 40,
       "open_rad_jobs": 1,
       "history": {
@@ -38111,8 +39982,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 40,
       "open_rad_jobs": 0,
       "history": {
@@ -38178,13 +40049,13 @@
       "portal_id": "uemc",
       "adapter": "generic_html",
       "site": "https://www.uemc.ac.kr/info/info_pg06_04.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 15,
       "open_rad_jobs": 0,
       "history": {
         "total": 12,
@@ -38325,8 +40196,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -38363,8 +40234,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38484,8 +40355,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -38587,13 +40458,13 @@
       "portal_id": "khnmc",
       "adapter": "generic_html",
       "site": "https://recruit.incruit.com/khnmc/job/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 7,
       "open_rad_jobs": 0,
       "history": {
         "total": 1,
@@ -38629,8 +40500,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 20,
       "open_rad_jobs": 0,
       "history": {
@@ -38667,8 +40538,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38738,8 +40609,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38805,8 +40676,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -38843,8 +40714,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 73,
       "open_rad_jobs": 3,
       "history": {
@@ -38899,8 +40770,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 30,
       "open_rad_jobs": 0,
       "history": {
@@ -38937,8 +40808,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 1,
       "history": {
@@ -39069,8 +40940,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 16,
       "open_rad_jobs": 0,
       "history": {
@@ -39114,8 +40985,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 15,
       "open_rad_jobs": 1,
       "history": {
@@ -39151,8 +41022,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39176,8 +41047,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39201,8 +41072,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39226,8 +41097,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39251,8 +41122,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39276,8 +41147,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39301,8 +41172,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 27,
       "open_rad_jobs": 0,
       "history": {
@@ -39361,8 +41232,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39421,8 +41292,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39446,8 +41317,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39506,8 +41377,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -39566,8 +41437,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 46,
       "open_rad_jobs": 0,
       "history": {
@@ -39591,8 +41462,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 11,
       "open_rad_jobs": 0,
       "history": {
@@ -39616,8 +41487,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -39720,13 +41591,13 @@
       "portal_id": "eulji_daejeon",
       "adapter": "generic_html",
       "site": "https://www.emc.ac.kr/info/info_pg06_04.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
         "total": 1,
@@ -39759,13 +41630,13 @@
       "portal_id": "eulji_nowon",
       "adapter": "generic_html",
       "site": "https://www.eulji.or.kr/info/info_pg06_04.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 9,
       "open_rad_jobs": 1,
       "history": {
         "total": 5,
@@ -39904,8 +41775,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -40023,8 +41894,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -40439,13 +42310,13 @@
       "portal_id": "busanmc",
       "adapter": "generic_html",
       "site": "https://www.busanmc.or.kr/busanmc/index.php?pCode=recruit",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 2,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -40700,8 +42571,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 47,
       "open_rad_jobs": 0,
       "history": {
@@ -40724,8 +42595,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 17,
       "open_rad_jobs": 11,
       "history": {
@@ -40748,9 +42619,9 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
-      "total_scanned": 33,
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 38,
       "open_rad_jobs": 3,
       "history": {
         "total": 0,
@@ -40772,8 +42643,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 34,
       "open_rad_jobs": 18,
       "history": {
@@ -40796,8 +42667,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 06:29",
-      "last_ok": "2026-12-30 06:29",
+      "last_checked": "2026-12-31 22:45",
+      "last_ok": "2026-12-31 22:45",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -40820,8 +42691,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-30 06:29",
-      "last_ok": "2026-12-30 06:29",
+      "last_checked": "2026-12-31 22:45",
+      "last_ok": "2026-12-31 22:45",
       "total_scanned": 121,
       "open_rad_jobs": 0,
       "history": {
@@ -40844,8 +42715,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-30 06:29",
-      "last_ok": "2026-12-30 06:29",
+      "last_checked": "2026-12-31 22:45",
+      "last_ok": "2026-12-31 22:45",
       "total_scanned": 0,
       "open_rad_jobs": 0,
       "history": {
@@ -40864,13 +42735,13 @@
       "portal_id": "fhna",
       "adapter": "generic_html",
       "site": "https://recruit.incruit.com/fhna/job/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 4,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -40917,8 +42788,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 14,
       "open_rad_jobs": 0,
       "history": {
@@ -41015,8 +42886,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 13,
       "open_rad_jobs": 0,
       "history": {
@@ -41059,13 +42930,13 @@
       "portal_id": "davos",
       "adapter": "ninehire",
       "site": "https://davos.ninehire.site",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 11:10",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 8,
       "open_rad_jobs": 0,
       "history": {
         "total": 5,
@@ -41336,8 +43207,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -41360,8 +43231,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 37,
       "open_rad_jobs": 0,
       "history": {
@@ -41384,8 +43255,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 13,
       "open_rad_jobs": 0,
       "history": {
@@ -41510,13 +43381,13 @@
       "portal_id": "ksmc",
       "adapter": "generic_html",
       "site": "https://www.ksmc.or.kr/board/bbs/board.php?bo_table=recruit",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 15,
       "open_rad_jobs": 0,
       "history": {
         "total": 1,
@@ -42370,13 +44241,13 @@
       "portal_id": "fjvrbitf",
       "adapter": "ninehire",
       "site": "https://fjvrbitf.ninehire.site/job_posting/Wtj0I5GD",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 11:10",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 23,
       "open_rad_jobs": 1,
       "history": {
         "total": 1,
@@ -42470,13 +44341,13 @@
       "portal_id": "nph",
       "adapter": "generic_html",
       "site": "https://www.nph.go.kr/nph/bbs/B0000018/list.do?menuNo=200110",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -42499,8 +44370,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -42726,13 +44597,13 @@
       "portal_id": "daegumc",
       "adapter": "generic_html",
       "site": "https://recruit.daegumc.co.kr/employ/",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -42789,13 +44660,13 @@
       "portal_id": "comwel_daegu",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/daegu/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 8,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -42862,13 +44733,13 @@
       "portal_id": "comwel_jeongseon",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/jeongseon/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -42886,13 +44757,13 @@
       "portal_id": "sokchomc",
       "adapter": "generic_html",
       "site": "https://www.sokchomc.co.kr/board/bbs/board.php?bo_table=bo_03",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 15,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -43040,8 +44911,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -43253,13 +45124,13 @@
       "portal_id": "comwel_suncheon",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/suncheon/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 7,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -43329,13 +45200,13 @@
       "portal_id": "comwel_changwon",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/changwon/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 8,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -43382,8 +45253,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 17,
       "open_rad_jobs": 0,
       "history": {
@@ -43439,13 +45310,13 @@
       "portal_id": "comwel_taebaek",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/taebaek/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 7,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -43504,8 +45375,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 22,
       "open_rad_jobs": 0,
       "history": {
@@ -43524,13 +45395,13 @@
       "portal_id": "comwel_ansan",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/ansan/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -43676,8 +45547,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 21,
       "open_rad_jobs": 0,
       "history": {
@@ -43837,8 +45708,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 50,
       "open_rad_jobs": 0,
       "history": {
@@ -43885,8 +45756,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -43905,13 +45776,13 @@
       "portal_id": "chosundent",
       "adapter": "generic_html",
       "site": "https://dent.chosun.ac.kr:1443/index.9is?contentUid=8a8a8abd6aedd231016dd31ccb435909",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 8,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -43933,8 +45804,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 4,
       "open_rad_jobs": 0,
       "history": {
@@ -43957,8 +45828,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
@@ -43994,8 +45865,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 5,
       "open_rad_jobs": 0,
       "history": {
@@ -44018,8 +45889,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 14,
       "open_rad_jobs": 0,
       "history": {
@@ -44042,8 +45913,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -44066,8 +45937,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -44090,8 +45961,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -44114,8 +45985,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -44139,8 +46010,8 @@
       "active": true,
       "consecutive_failures": 0,
       "last_error": "",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:40",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
       "total_scanned": 10,
       "open_rad_jobs": 0,
       "history": {
@@ -44160,13 +46031,13 @@
       "portal_id": "comwel_incheon",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/incheon/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 7,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
@@ -44185,13 +46056,13 @@
       "portal_id": "comwel_daejeon",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/daejeon/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 9,
       "open_rad_jobs": 0,
       "history": {
         "total": 6,
@@ -44258,13 +46129,13 @@
       "portal_id": "comwel_donghae",
       "adapter": "generic_html",
       "site": "https://www.comwel.or.kr/donghae/info/rcrt.jsp",
-      "status": "kr_only",
+      "status": "ok",
       "active": true,
       "consecutive_failures": 0,
-      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
-      "last_checked": "2026-12-31 22:40",
-      "last_ok": "2026-12-31 22:39",
-      "total_scanned": 0,
+      "last_error": "",
+      "last_checked": "2026-12-31 22:49",
+      "last_ok": "2026-12-31 22:49",
+      "total_scanned": 6,
       "open_rad_jobs": 0,
       "history": {
         "total": 0,
