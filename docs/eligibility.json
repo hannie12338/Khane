@@ -16895,15 +16895,6 @@
       "lic": false,
       "gv": 9
     },
-    "25ba0c2a17ccc1f4": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "time": "",
-      "tv": 3,
-      "td": "2026-12-31",
-      "cv": 1
-    },
     "658833ce25e57890": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -17303,28 +17294,6 @@
       "gno": false,
       "lic": false,
       "gv": 9
-    },
-    "1a4a385786fcfd0c": {
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "auto": true,
-      "sdl": "2027-01-03",
-      "time": "23:59",
-      "time_site": true,
-      "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50621544",
-      "sver": 1,
-      "sd_for": "2027-01-03",
-      "sday": "2026-12-31",
-      "tv": 3,
-      "td": "2027-01-03",
-      "cv": 1,
-      "gt_srv": 1,
-      "gtd_srv": "2026-12-31",
-      "grad": false,
-      "gno": false,
-      "lic": false,
-      "gv": 9,
-      "cond": "계약 1년"
     },
     "bcd4de87501d6efd": {
       "req": "공고 경력란: 경력 1년이상",
@@ -17975,7 +17944,7 @@
       "rv": 4,
       "gt": 3,
       "gtd": "2026-12-31",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gtd_srv": "2026-12-31"
     },
     "75ce573e12b35b5a": {
@@ -17995,7 +17964,7 @@
       "gt": 3,
       "gtd": "2026-12-31",
       "emp": "계약직",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gtd_srv": "2026-12-31"
     },
     "56b46e8ada664b1e": {
@@ -19178,7 +19147,7 @@
       "rv": 4,
       "gt": 3,
       "gtd": "2026-12-31",
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gtd_srv": "2026-12-31"
     },
     "bfde04a9e20faf71": {
@@ -19214,6 +19183,75 @@
       "gno": false,
       "lic": false,
       "gv": 9
+    },
+    "84cf6a5123e1286d": {
+      "auto": true,
+      "sdl": "2026-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55925202&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "sver": 1,
+      "sd_for": "2026-12-31",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2026-12-31",
+      "time": "",
+      "req": "",
+      "block": false,
+      "rv": 4,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
+    },
+    "1ecb118e6c9da68c": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2027-01-03",
+      "cv": 1
+    },
+    "069e4c8d4b9997d6": {
+      "req": "필수 경력 조건 안 보임 (원문도 확인)",
+      "block": false,
+      "auto": true,
+      "time": "23:59",
+      "tv": 3,
+      "td": "2027-01-14",
+      "cv": 1,
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
+    },
+    "25ba0c2a17ccc1f4": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "time": "",
+      "tv": 3,
+      "td": "2026-12-31",
+      "cv": 1
+    },
+    "1a4a385786fcfd0c": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-03",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50621544",
+      "sver": 1,
+      "sd_for": "2027-01-03",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2027-01-03",
+      "cv": 1,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "cond": "계약 1년"
     },
     "ba7bf86a173d8792": {
       "req": "이미지 공고 — 원문에서 확인 필요",
@@ -19424,7 +19462,8 @@
     "1284fa5b712de8e5": "",
     "982dfd0b6eae79a2": "",
     "67f9aa0d53db44e9": "",
-    "61a59cf51fa57400": "토"
+    "61a59cf51fa57400": "토",
+    "069e4c8d4b9997d6": ""
   },
   "dead_srv": {},
   "dead": {

@@ -17,26 +17,8 @@
       "deadline": "2026-12-27"
     },
     {
-      "id": "ru-030d2751c36a4",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-87d62860139f3",
-      "month": "2026-03",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-5e17061cede39",
-      "month": "2026-04",
+      "id": "ru-61ae12d544399",
+      "month": "2026-08",
       "field": "영상의학과 계약직 (정규직 전환)",
       "type": "계약직",
       "dept": "영상의학과",
@@ -53,9 +35,27 @@
       "src": ""
     },
     {
-      "id": "ru-61ae12d544399",
-      "month": "2026-08",
+      "id": "ru-5e17061cede39",
+      "month": "2026-04",
       "field": "영상의학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-87d62860139f3",
+      "month": "2026-03",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-030d2751c36a4",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
@@ -476,53 +476,17 @@
       "deadline": "2026-12-17"
     },
     {
-      "id": "bf-40a9c4f07766d",
-      "month": "2026-03",
-      "field": "영상의학팀 계약직",
+      "id": "ru-0423798751a89",
+      "month": "2026-10",
+      "field": "방사선종양학과 의학물리 계약직",
       "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://m.jobkorea.co.kr/Recruit/Co_Read/Recruit/C/ydgene"
-    },
-    {
-      "id": "bf-bde495dd094f8",
-      "month": "2026-07",
-      "field": "영상의학과 정규직(전환조건)",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.jobkorea.co.kr/company/16152114/recruit"
-    },
-    {
-      "id": "ru-1d67611dde164",
-      "month": "2026-01",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
+      "dept": "방사선종양학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-5e23c9849d65e",
-      "month": "2026-01",
-      "field": "영상의학과 MR 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-3fb6ea7fac6c4",
-      "month": "2026-06",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-96debf738bc66",
-      "month": "2026-07",
+      "id": "ru-ff92d3aa46327",
+      "month": "2026-09",
       "field": "방사선종양학과 계약직",
       "type": "계약직",
       "dept": "방사선종양학과",
@@ -539,8 +503,17 @@
       "src": ""
     },
     {
-      "id": "ru-ff92d3aa46327",
-      "month": "2026-09",
+      "id": "bf-bde495dd094f8",
+      "month": "2026-07",
+      "field": "영상의학과 정규직(전환조건)",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.jobkorea.co.kr/company/16152114/recruit"
+    },
+    {
+      "id": "ru-96debf738bc66",
+      "month": "2026-07",
       "field": "방사선종양학과 계약직",
       "type": "계약직",
       "dept": "방사선종양학과",
@@ -548,11 +521,38 @@
       "src": ""
     },
     {
-      "id": "ru-0423798751a89",
-      "month": "2026-10",
-      "field": "방사선종양학과 의학물리 계약직",
+      "id": "ru-3fb6ea7fac6c4",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
       "type": "계약직",
-      "dept": "방사선종양학과",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "bf-40a9c4f07766d",
+      "month": "2026-03",
+      "field": "영상의학팀 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://m.jobkorea.co.kr/Recruit/Co_Read/Recruit/C/ydgene"
+    },
+    {
+      "id": "ru-1d67611dde164",
+      "month": "2026-01",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-5e23c9849d65e",
+      "month": "2026-01",
+      "field": "영상의학과 MR 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     }
@@ -958,69 +958,6 @@
       "deadline": "2026-12-09"
     },
     {
-      "id": "ru-cb3a20d3417a6",
-      "month": "2026-01",
-      "field": "심혈관 정규직",
-      "type": "정규직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-0e414c509e231",
-      "month": "2026-02",
-      "field": "심혈관 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-51ea264ace334",
-      "month": "2026-04",
-      "field": "심혈관 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-4be7106c1fdc8",
-      "month": "2026-05",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-2c6c42a02dfa0",
-      "month": "2026-06",
-      "field": "심혈관 심초음파 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-a197b55ebaa52",
-      "month": "2026-07",
-      "field": "심혈관 심초음파 정규직",
-      "type": "정규직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-21d3da8cb4d06",
-      "month": "2026-08",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
       "id": "of-c905c6e280221",
       "month": "2026-10",
       "field": "산부인과 계약직",
@@ -1037,6 +974,69 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://caumc.recruiter.co.kr/career/job"
+    },
+    {
+      "id": "ru-21d3da8cb4d06",
+      "month": "2026-08",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-a197b55ebaa52",
+      "month": "2026-07",
+      "field": "심혈관 심초음파 정규직",
+      "type": "정규직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-2c6c42a02dfa0",
+      "month": "2026-06",
+      "field": "심혈관 심초음파 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-4be7106c1fdc8",
+      "month": "2026-05",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-51ea264ace334",
+      "month": "2026-04",
+      "field": "심혈관 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-0e414c509e231",
+      "month": "2026-02",
+      "field": "심혈관 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-cb3a20d3417a6",
+      "month": "2026-01",
+      "field": "심혈관 정규직",
+      "type": "정규직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
     }
   ],
   "중앙대학교병원": [
@@ -1057,8 +1057,8 @@
       "deadline": "2026-12-14"
     },
     {
-      "id": "ru-55bd3712c81a0",
-      "month": "2026-01",
+      "id": "ru-1cfd9d0364f52",
+      "month": "2026-06",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -1066,8 +1066,8 @@
       "src": ""
     },
     {
-      "id": "ru-1cfd9d0364f52",
-      "month": "2026-06",
+      "id": "ru-55bd3712c81a0",
+      "month": "2026-01",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -1160,14 +1160,6 @@
   ],
   "가천대 길병원": [
     {
-      "id": "ce576174f1d3bce9",
-      "month": "2026-11",
-      "field": "가천대길병원 방사선사(정규직) 채용",
-      "type": "정규직",
-      "dept": "기타",
-      "deadline": "2026-11-18"
-    },
-    {
       "id": "of-82b9dee69a223",
       "month": "2026-12",
       "field": "핵의학과 계약직",
@@ -1186,6 +1178,14 @@
       "deadline": "2026-12-28",
       "src": "https://gilhospital.recruiter.co.kr/app/jobnotice/list",
       "jid": "5bb47f8f339a21b4"
+    },
+    {
+      "id": "ce576174f1d3bce9",
+      "month": "2026-11",
+      "field": "가천대길병원 방사선사(정규직) 채용",
+      "type": "정규직",
+      "dept": "기타",
+      "deadline": "2026-11-18"
     },
     {
       "id": "of-5e5fceb1c6373",
@@ -1344,14 +1344,6 @@
   ],
   "인하대학교병원": [
     {
-      "id": "32c2a2b3b368ff1b",
-      "month": "2026-10",
-      "field": "심장내과 심방세동부정맥센터(EP실) 방사선사 채용공고",
-      "type": "채용공고",
-      "dept": "혈관조영",
-      "deadline": "2026-10-08"
-    },
-    {
       "id": "b5c6482c7c7c10da",
       "month": "2026-12",
       "field": "진료운영지원2팀 심장내과 방사선사 채용공고",
@@ -1367,6 +1359,14 @@
       "dept": "심장혈관센터",
       "deadline": "",
       "src": "https://inhauh.recruiter.co.kr/career/job"
+    },
+    {
+      "id": "32c2a2b3b368ff1b",
+      "month": "2026-10",
+      "field": "심장내과 심방세동부정맥센터(EP실) 방사선사 채용공고",
+      "type": "채용공고",
+      "dept": "혈관조영",
+      "deadline": "2026-10-08"
     },
     {
       "id": "of-2486a835c6ee1",
@@ -1448,17 +1448,26 @@
       "deadline": "2026-11-06"
     },
     {
-      "id": "ru-3690a21dba2f7",
-      "month": "2026-01",
-      "field": "영상의학과 계약직 (대체)",
+      "id": "ru-938fef99599db",
+      "month": "2026-07",
+      "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-aa71dfe042500",
-      "month": "2026-01",
+      "id": "ru-f0ecb169a0f02",
+      "month": "2026-06",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-b61b3bbf7c349",
+      "month": "2026-05",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -1484,26 +1493,17 @@
       "src": ""
     },
     {
-      "id": "ru-b61b3bbf7c349",
-      "month": "2026-05",
-      "field": "영상의학과 계약직",
+      "id": "ru-3690a21dba2f7",
+      "month": "2026-01",
+      "field": "영상의학과 계약직 (대체)",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-f0ecb169a0f02",
-      "month": "2026-06",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-938fef99599db",
-      "month": "2026-07",
+      "id": "ru-aa71dfe042500",
+      "month": "2026-01",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -1748,29 +1748,31 @@
       "deadline": "2027-01-04"
     },
     {
-      "id": "3fe57186c8ec2bce",
-      "month": "2025-05",
-      "field": "영상의학과 방사선사(계약직) 휴직 대체 채용",
+      "id": "ru-819a2b4e91562",
+      "month": "2026-11",
+      "field": "영상의학과 계약직 (대체)",
       "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "2025-05-12"
-    },
-    {
-      "id": "153da715091c1de2",
-      "month": "2025-05",
-      "field": "핵의학과 방사선사(계약직) 채용",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "2025-05-12"
-    },
-    {
-      "id": "bf-7b5ac2c7a3b44",
-      "month": "2025-12",
-      "field": "2026회계연도 정규직 공채 (영상의학과·방사선종양학과)",
-      "type": "정규직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://jasoseol.com/recruit/101745"
+      "src": ""
+    },
+    {
+      "id": "ru-083b1e0c92d5b",
+      "month": "2026-06",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-c68679f50e4f4",
+      "month": "2026-04",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
     },
     {
       "id": "ru-9cfa96bac0553",
@@ -1791,31 +1793,29 @@
       "src": ""
     },
     {
-      "id": "ru-c68679f50e4f4",
-      "month": "2026-04",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-083b1e0c92d5b",
-      "month": "2026-06",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-819a2b4e91562",
-      "month": "2026-11",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
+      "id": "bf-7b5ac2c7a3b44",
+      "month": "2025-12",
+      "field": "2026회계연도 정규직 공채 (영상의학과·방사선종양학과)",
+      "type": "정규직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": ""
+      "src": "https://jasoseol.com/recruit/101745"
+    },
+    {
+      "id": "3fe57186c8ec2bce",
+      "month": "2025-05",
+      "field": "영상의학과 방사선사(계약직) 휴직 대체 채용",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "2025-05-12"
+    },
+    {
+      "id": "153da715091c1de2",
+      "month": "2025-05",
+      "field": "핵의학과 방사선사(계약직) 채용",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "2025-05-12"
     }
   ],
   "전북대학교병원": [
@@ -1881,6 +1881,15 @@
       "deadline": "2027-01-07"
     },
     {
+      "id": "of-de4b0784f9a83",
+      "month": "2026-10",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://pnuyh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
       "id": "282c83d561cdd59b",
       "month": "2026-08",
       "field": "2026년도 블라인드 공개채용 청년인턴(방사선사, 일반행정, 임상병리사, 임상심리사) 모집 공고",
@@ -1896,24 +1905,6 @@
       "dept": "",
       "deadline": "",
       "src": "https://m.catch.co.kr/NCS/RecruitInfoDetails/567833"
-    },
-    {
-      "id": "of-31ba1ca62c08c",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://pnuyh.recruiter.co.kr/app/jobnotice/list"
-    },
-    {
-      "id": "of-de4b0784f9a83",
-      "month": "2026-10",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://pnuyh.recruiter.co.kr/app/jobnotice/list"
     },
     {
       "id": "of-21a1a5c10c906",
@@ -1936,6 +1927,15 @@
     {
       "id": "of-dc5cf6d9e4c32",
       "month": "2026-02",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://pnuyh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "of-31ba1ca62c08c",
+      "month": "2025-12",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -2144,6 +2144,60 @@
       "deadline": "2027-01-04"
     },
     {
+      "id": "ru-98591b6455b35",
+      "month": "2026-06",
+      "field": "영상의학과 일반촬영 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-edccc1812026e",
+      "month": "2026-04",
+      "field": "영상의학과 CT 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-fca64e1f6dacc",
+      "month": "2026-04",
+      "field": "영상의학과 일반촬영 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-fa9ef8882bbbd",
+      "month": "2026-03",
+      "field": "영상의학과 MR 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-82f556b74052e",
+      "month": "2026-03",
+      "field": "영상의학과 MR 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-1df6dc1809561",
+      "month": "2026-02",
+      "field": "심혈관 혈관조영 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
       "id": "ru-5c51c3d20c75d",
       "month": "2026-01",
       "field": "핵의학과 계약직",
@@ -2169,60 +2223,6 @@
       "dept": "산부인과",
       "deadline": "",
       "src": ""
-    },
-    {
-      "id": "ru-1df6dc1809561",
-      "month": "2026-02",
-      "field": "심혈관 혈관조영 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-fa9ef8882bbbd",
-      "month": "2026-03",
-      "field": "영상의학과 MR 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-82f556b74052e",
-      "month": "2026-03",
-      "field": "영상의학과 MR 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-edccc1812026e",
-      "month": "2026-04",
-      "field": "영상의학과 CT 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-fca64e1f6dacc",
-      "month": "2026-04",
-      "field": "영상의학과 일반촬영 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-98591b6455b35",
-      "month": "2026-06",
-      "field": "영상의학과 일반촬영 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
     }
   ],
   "가톨릭대학교 의정부성모병원": [
@@ -2235,13 +2235,40 @@
       "deadline": "2026-12-27"
     },
     {
-      "id": "ru-c47d3d66104f3",
-      "month": "2025-12",
-      "field": "건강검진 계약직",
+      "id": "ru-4941a220385dc",
+      "month": "2026-04",
+      "field": "영상의학과 MR 계약직",
       "type": "계약직",
-      "dept": "건강검진",
+      "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcujb/application/appView.do?seq_no=15378&cPage=1"
+      "src": ""
+    },
+    {
+      "id": "ru-a60fcdd76b147",
+      "month": "2026-04",
+      "field": "산부인과 계약직",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-7f22763aba0fa",
+      "month": "2026-04",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-761b576fdd4f5",
+      "month": "2026-02",
+      "field": "영상의학과 유방·갑상선 초음파 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcujb/application/appView.do?seq_no=15635&cPage=1"
     },
     {
       "id": "ru-23f388374d302",
@@ -2271,40 +2298,13 @@
       "src": ""
     },
     {
-      "id": "ru-761b576fdd4f5",
-      "month": "2026-02",
-      "field": "영상의학과 유방·갑상선 초음파 계약직",
+      "id": "ru-c47d3d66104f3",
+      "month": "2025-12",
+      "field": "건강검진 계약직",
       "type": "계약직",
-      "dept": "영상의학과",
+      "dept": "건강검진",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcujb/application/appView.do?seq_no=15635&cPage=1"
-    },
-    {
-      "id": "ru-4941a220385dc",
-      "month": "2026-04",
-      "field": "영상의학과 MR 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-a60fcdd76b147",
-      "month": "2026-04",
-      "field": "산부인과 계약직",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-7f22763aba0fa",
-      "month": "2026-04",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
+      "src": "https://recruit.cmcnu.or.kr/cmcujb/application/appView.do?seq_no=15378&cPage=1"
     }
   ],
   "강북삼성병원": [
@@ -2325,20 +2325,92 @@
       "deadline": "2027-02-15"
     },
     {
-      "id": "ru-6b7450908dcdf",
-      "month": "2025-12",
-      "field": "핵의학과 계약직",
+      "id": "ru-25928e1134054",
+      "month": "2026-11",
+      "field": "영상의학과 유방·갑상선 초음파 계약직",
       "type": "계약직",
-      "dept": "핵의학과",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://kbsmcrecruit.ninehire.site/job_posting/Y85k7nIM"
+    },
+    {
+      "id": "ru-6ac3df17ec1b3",
+      "month": "2026-09",
+      "field": "건강검진 계약직",
+      "type": "계약직",
+      "dept": "건강검진",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-444b1c4a84377",
-      "month": "2026-01",
-      "field": "핵의학과 계약직",
+      "id": "ru-750ff1ef7c23f",
+      "month": "2026-09",
+      "field": "영상의학과 계약직",
       "type": "계약직",
-      "dept": "핵의학과",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://kbsmcrecruit.ninehire.site/job_posting/xSeEcXws"
+    },
+    {
+      "id": "ru-1cea5fe56d480",
+      "month": "2026-08",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://kbsmcrecruit.ninehire.site/job_posting/octZUdiw"
+    },
+    {
+      "id": "ru-0da0094c2b714",
+      "month": "2026-07",
+      "field": "영상의학과 유방·갑상선 초음파 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-fec0d961a7512",
+      "month": "2026-07",
+      "field": "건강검진 계약직 (대체)",
+      "type": "계약직",
+      "dept": "건강검진",
+      "deadline": "",
+      "src": "https://kbsmcrecruit.ninehire.site/job_posting/k1KUrd4S"
+    },
+    {
+      "id": "ru-cd662e6870bd9",
+      "month": "2026-07",
+      "field": "영상의학과 일반촬영 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://kbsmcrecruit.ninehire.site/job_posting/JU5RMPX5"
+    },
+    {
+      "id": "ru-331e537a1fd2e",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://kbsmcrecruit.ninehire.site/job_posting/FFkUiOpO"
+    },
+    {
+      "id": "ru-c53b5d5e06d18",
+      "month": "2026-05",
+      "field": "영상의학과 CT 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://kbsmcrecruit.ninehire.site/job_posting/rkakLtJb"
+    },
+    {
+      "id": "ru-d7d22bc7052c2",
+      "month": "2026-03",
+      "field": "영상의학과 유방·갑상선 초음파 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
@@ -2370,94 +2442,22 @@
       "src": ""
     },
     {
-      "id": "ru-d7d22bc7052c2",
-      "month": "2026-03",
-      "field": "영상의학과 유방·갑상선 초음파 계약직",
+      "id": "ru-444b1c4a84377",
+      "month": "2026-01",
+      "field": "핵의학과 계약직",
       "type": "계약직",
-      "dept": "영상의학과",
+      "dept": "핵의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-c53b5d5e06d18",
-      "month": "2026-05",
-      "field": "영상의학과 CT 계약직 (대체)",
+      "id": "ru-6b7450908dcdf",
+      "month": "2025-12",
+      "field": "핵의학과 계약직",
       "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://kbsmcrecruit.ninehire.site/job_posting/rkakLtJb"
-    },
-    {
-      "id": "ru-331e537a1fd2e",
-      "month": "2026-06",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://kbsmcrecruit.ninehire.site/job_posting/FFkUiOpO"
-    },
-    {
-      "id": "ru-0da0094c2b714",
-      "month": "2026-07",
-      "field": "영상의학과 유방·갑상선 초음파 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
+      "dept": "핵의학과",
       "deadline": "",
       "src": ""
-    },
-    {
-      "id": "ru-fec0d961a7512",
-      "month": "2026-07",
-      "field": "건강검진 계약직 (대체)",
-      "type": "계약직",
-      "dept": "건강검진",
-      "deadline": "",
-      "src": "https://kbsmcrecruit.ninehire.site/job_posting/k1KUrd4S"
-    },
-    {
-      "id": "ru-cd662e6870bd9",
-      "month": "2026-07",
-      "field": "영상의학과 일반촬영 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://kbsmcrecruit.ninehire.site/job_posting/JU5RMPX5"
-    },
-    {
-      "id": "ru-1cea5fe56d480",
-      "month": "2026-08",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://kbsmcrecruit.ninehire.site/job_posting/octZUdiw"
-    },
-    {
-      "id": "ru-6ac3df17ec1b3",
-      "month": "2026-09",
-      "field": "건강검진 계약직",
-      "type": "계약직",
-      "dept": "건강검진",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-750ff1ef7c23f",
-      "month": "2026-09",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://kbsmcrecruit.ninehire.site/job_posting/xSeEcXws"
-    },
-    {
-      "id": "ru-25928e1134054",
-      "month": "2026-11",
-      "field": "영상의학과 유방·갑상선 초음파 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://kbsmcrecruit.ninehire.site/job_posting/Y85k7nIM"
     }
   ],
   "삼성서울병원": [
@@ -2510,13 +2510,112 @@
       "deadline": "2026-12-23"
     },
     {
-      "id": "bf-7e78964e03119",
-      "month": "2026-01",
-      "field": "영상의학검사실 경력직",
-      "type": "채용공고",
+      "id": "ru-6b426bba73786",
+      "month": "2026-12",
+      "field": "심혈관 혈관조영 정규직",
+      "type": "정규직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-357e43835608c",
+      "month": "2026-11",
+      "field": "영상의학과 MR 계약직",
+      "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.haijob.co.kr/posting/10888"
+      "src": ""
+    },
+    {
+      "id": "ru-b96d9f7b5d96e",
+      "month": "2026-11",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-2c5ca4393ad60",
+      "month": "2026-10",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-02bb85ecd24e2",
+      "month": "2026-09",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "bf-a9c6fdf2566bc",
+      "month": "2026-08",
+      "field": "영상의학검사실 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.meducalcampus.com/recruitment"
+    },
+    {
+      "id": "ru-4b5c567528061",
+      "month": "2026-08",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-603e04b0f57c4",
+      "month": "2026-08",
+      "field": "영상의학과 정규직",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-31ddbe454719f",
+      "month": "2026-07",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-f39146461b7ac",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-313cbe4d95391",
+      "month": "2026-05",
+      "field": "산부인과 계약직",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-180e290b261aa",
+      "month": "2026-05",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
     },
     {
       "id": "bf-0dcb1c8d4b351",
@@ -2528,13 +2627,58 @@
       "src": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAC10012"
     },
     {
-      "id": "bf-a9c6fdf2566bc",
-      "month": "2026-08",
-      "field": "영상의학검사실 계약직",
+      "id": "ru-15c220158f650",
+      "month": "2026-04",
+      "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.meducalcampus.com/recruitment"
+      "src": ""
+    },
+    {
+      "id": "ru-35738b09ce215",
+      "month": "2026-04",
+      "field": "심혈관 혈관조영 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-34034928d5e55",
+      "month": "2026-03",
+      "field": "심혈관 정규직",
+      "type": "정규직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-c059dfe3bfb50",
+      "month": "2026-02",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-3468e2d4a334c",
+      "month": "2026-02",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "bf-7e78964e03119",
+      "month": "2026-01",
+      "field": "영상의학검사실 경력직",
+      "type": "채용공고",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.haijob.co.kr/posting/10888"
     },
     {
       "id": "ru-44b2a103a49d8",
@@ -2569,150 +2713,6 @@
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-c059dfe3bfb50",
-      "month": "2026-02",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-3468e2d4a334c",
-      "month": "2026-02",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-34034928d5e55",
-      "month": "2026-03",
-      "field": "심혈관 정규직",
-      "type": "정규직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-15c220158f650",
-      "month": "2026-04",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-35738b09ce215",
-      "month": "2026-04",
-      "field": "심혈관 혈관조영 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-313cbe4d95391",
-      "month": "2026-05",
-      "field": "산부인과 계약직",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-180e290b261aa",
-      "month": "2026-05",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-f39146461b7ac",
-      "month": "2026-06",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-31ddbe454719f",
-      "month": "2026-07",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-4b5c567528061",
-      "month": "2026-08",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-603e04b0f57c4",
-      "month": "2026-08",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-02bb85ecd24e2",
-      "month": "2026-09",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-2c5ca4393ad60",
-      "month": "2026-10",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-357e43835608c",
-      "month": "2026-11",
-      "field": "영상의학과 MR 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-b96d9f7b5d96e",
-      "month": "2026-11",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-6b426bba73786",
-      "month": "2026-12",
-      "field": "심혈관 혈관조영 정규직",
-      "type": "정규직",
-      "dept": "심혈관",
       "deadline": "",
       "src": ""
     }
@@ -3009,11 +3009,11 @@
       "deadline": "2026-11-11"
     },
     {
-      "id": "ru-53e1c3b5d219f",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
+      "id": "ru-f8414a7d689fa",
+      "month": "2026-09",
+      "field": "핵의학과 계약직",
       "type": "계약직",
-      "dept": "영상의학과",
+      "dept": "핵의학과",
       "deadline": "",
       "src": ""
     },
@@ -3027,24 +3027,16 @@
       "src": ""
     },
     {
-      "id": "ru-f8414a7d689fa",
-      "month": "2026-09",
-      "field": "핵의학과 계약직",
+      "id": "ru-53e1c3b5d219f",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
       "type": "계약직",
-      "dept": "핵의학과",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     }
   ],
   "경희대학교병원": [
-    {
-      "id": "e0dfca2aafd8b52a",
-      "month": "2026-10",
-      "field": "정규직 신입직원 [영상의학과 방사선사] 공개채용 모집",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "2026-10-22"
-    },
     {
       "id": "5a7ffb57c7be9c12",
       "month": "2026-12",
@@ -3086,11 +3078,28 @@
       "deadline": "2026-12-01"
     },
     {
-      "id": "ru-6a9d80ab7790a",
-      "month": "2026-02",
-      "field": "심혈관 혈관조영 계약직",
+      "id": "ru-0bb8294f0ecb4",
+      "month": "2026-11",
+      "field": "영상의학과 초음파 계약직",
       "type": "계약직",
-      "dept": "심혈관",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "e0dfca2aafd8b52a",
+      "month": "2026-10",
+      "field": "정규직 신입직원 [영상의학과 방사선사] 공개채용 모집",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "2026-10-22"
+    },
+    {
+      "id": "ru-837da2834aa2f",
+      "month": "2026-07",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
@@ -3104,20 +3113,11 @@
       "src": ""
     },
     {
-      "id": "ru-837da2834aa2f",
-      "month": "2026-07",
-      "field": "영상의학과 계약직",
+      "id": "ru-6a9d80ab7790a",
+      "month": "2026-02",
+      "field": "심혈관 혈관조영 계약직",
       "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-0bb8294f0ecb4",
-      "month": "2026-11",
-      "field": "영상의학과 초음파 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
+      "dept": "심혈관",
       "deadline": "",
       "src": ""
     }
@@ -3215,26 +3215,8 @@
       "deadline": "2026-12-31"
     },
     {
-      "id": "ru-4c9850be6f6fb",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-42b5597c76396",
-      "month": "2026-05",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-a30184ae7fb90",
-      "month": "2026-06",
+      "id": "ru-fc480f4b41886",
+      "month": "2026-11",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -3251,35 +3233,7 @@
       "src": ""
     },
     {
-      "id": "ru-fc480f4b41886",
-      "month": "2026-11",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    }
-  ],
-  "순천향대학교 부천병원": [
-    {
-      "id": "d79d15b4ef4aba0b",
-      "month": "2026-10",
-      "field": "[부천병원] 검진팀 계약직 방사선사(4시간 근무자) 채용공고",
-      "type": "계약직",
-      "dept": "건강검진",
-      "deadline": "2027-01-31"
-    },
-    {
-      "id": "ru-c5602addfc7ad",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-741d2c2508c80",
+      "id": "ru-a30184ae7fb90",
       "month": "2026-06",
       "field": "영상의학과 계약직",
       "type": "계약직",
@@ -3288,23 +3242,25 @@
       "src": ""
     },
     {
-      "id": "ru-133a4a7d327eb",
-      "month": "2026-08",
-      "field": "핵의학과 정규직",
+      "id": "ru-42b5597c76396",
+      "month": "2026-05",
+      "field": "영상의학과 정규직",
       "type": "정규직",
-      "dept": "핵의학과",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-c314b19cbae9c",
-      "month": "2026-10",
-      "field": "산부인과 산과 초음파 정규직",
-      "type": "정규직",
-      "dept": "산부인과",
+      "id": "ru-4c9850be6f6fb",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
-    },
+    }
+  ],
+  "순천향대학교 부천병원": [
     {
       "id": "ru-17d7c619b26c3",
       "month": "2026-12",
@@ -3322,6 +3278,23 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList"
+    },
+    {
+      "id": "d79d15b4ef4aba0b",
+      "month": "2026-10",
+      "field": "[부천병원] 검진팀 계약직 방사선사(4시간 근무자) 채용공고",
+      "type": "계약직",
+      "dept": "건강검진",
+      "deadline": "2027-01-31"
+    },
+    {
+      "id": "ru-c314b19cbae9c",
+      "month": "2026-10",
+      "field": "산부인과 산과 초음파 정규직",
+      "type": "정규직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": ""
     },
     {
       "id": "of-6612d12426125",
@@ -3342,6 +3315,24 @@
       "src": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList"
     },
     {
+      "id": "ru-133a4a7d327eb",
+      "month": "2026-08",
+      "field": "핵의학과 정규직",
+      "type": "정규직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-741d2c2508c80",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
       "id": "of-ecab6de5c56fa",
       "month": "2026-06",
       "field": "영상의학과 계약직",
@@ -3358,6 +3349,15 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://jobapplication.schmc.ac.kr/recruit/biz/job/recruiteList"
+    },
+    {
+      "id": "ru-c5602addfc7ad",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
     }
   ],
   "순천향대학교 천안병원": [
@@ -3386,11 +3386,20 @@
       "deadline": "2026-12-20"
     },
     {
-      "id": "ru-3b3a334a9133b",
-      "month": "2026-01",
-      "field": "건강검진 계약직",
+      "id": "ru-5040d4a28fbe3",
+      "month": "2026-08",
+      "field": "방사선종양학과 계약직",
       "type": "계약직",
-      "dept": "건강검진",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-fd5ddfc51ff58",
+      "month": "2026-05",
+      "field": "영상의학과 정규직",
+      "type": "정규직",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
@@ -3413,20 +3422,11 @@
       "src": ""
     },
     {
-      "id": "ru-fd5ddfc51ff58",
-      "month": "2026-05",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-5040d4a28fbe3",
-      "month": "2026-08",
-      "field": "방사선종양학과 계약직",
+      "id": "ru-3b3a334a9133b",
+      "month": "2026-01",
+      "field": "건강검진 계약직",
       "type": "계약직",
-      "dept": "방사선종양학과",
+      "dept": "건강검진",
       "deadline": "",
       "src": ""
     }
@@ -3449,67 +3449,22 @@
       "deadline": "2026-12-31"
     },
     {
-      "id": "ru-0e3b8d458fa46",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1281"
-    },
-    {
-      "id": "ru-3f69151f414ef",
-      "month": "2026-02",
-      "field": "심혈관 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1284"
-    },
-    {
-      "id": "ru-28dc7fa6a55fe",
-      "month": "2026-03",
-      "field": "심혈관 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1296"
-    },
-    {
-      "id": "ru-6609fce48f0c5",
-      "month": "2026-03",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1303"
-    },
-    {
-      "id": "ru-8d779ce3f6849",
-      "month": "2026-04",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1310"
-    },
-    {
-      "id": "ru-675df18f06fde",
-      "month": "2026-04",
-      "field": "심혈관 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-a87f9519b7bb7",
-      "month": "2026-05",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
+      "id": "ru-6cc62948befa0",
+      "month": "2026-10",
+      "field": "방사선종양학과 정규직",
+      "type": "정규직",
       "dept": "방사선종양학과",
       "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1318"
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1369"
+    },
+    {
+      "id": "ru-d9364bf6a1583",
+      "month": "2026-08",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1355"
     },
     {
       "id": "ru-0b48683f5d500",
@@ -3530,33 +3485,70 @@
       "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1335"
     },
     {
-      "id": "ru-d9364bf6a1583",
-      "month": "2026-08",
+      "id": "ru-a87f9519b7bb7",
+      "month": "2026-05",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1318"
+    },
+    {
+      "id": "ru-8d779ce3f6849",
+      "month": "2026-04",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1355"
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1310"
     },
     {
-      "id": "ru-6cc62948befa0",
-      "month": "2026-10",
-      "field": "방사선종양학과 정규직",
-      "type": "정규직",
-      "dept": "방사선종양학과",
+      "id": "ru-675df18f06fde",
+      "month": "2026-04",
+      "field": "심혈관 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
       "deadline": "",
-      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1369"
+      "src": ""
+    },
+    {
+      "id": "ru-28dc7fa6a55fe",
+      "month": "2026-03",
+      "field": "심혈관 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1296"
+    },
+    {
+      "id": "ru-6609fce48f0c5",
+      "month": "2026-03",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1303"
+    },
+    {
+      "id": "ru-3f69151f414ef",
+      "month": "2026-02",
+      "field": "심혈관 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1284"
+    },
+    {
+      "id": "ru-0e3b8d458fa46",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.gnah.co.kr/kor/CMS/RecruitMgr/view.do?mCode=MN122&recruit_seq=1281"
     }
   ],
   "칠곡경북대학교병원": [
-    {
-      "id": "73900e91a7e07df7",
-      "month": "2026-10",
-      "field": "칠곡경북대학교병원 2026년 제3차 단기 결원 대체인력풀(간호사, 간호조무사, 방사선사, 임상병리사, 업무보조, 원무지원) 모집 공고",
-      "type": "계약직",
-      "dept": "기타",
-      "deadline": "2026-11-02"
-    },
     {
       "id": "a5098912c814cca3",
       "month": "2026-12",
@@ -3574,22 +3566,12 @@
       "deadline": "2026-12-10"
     },
     {
-      "id": "ru-d01b87d6b0fc6",
-      "month": "2026-05",
-      "field": "영상의학과 계약직",
+      "id": "73900e91a7e07df7",
+      "month": "2026-10",
+      "field": "칠곡경북대학교병원 2026년 제3차 단기 결원 대체인력풀(간호사, 간호조무사, 방사선사, 임상병리사, 업무보조, 원무지원) 모집 공고",
       "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "of-a76fd44c79359",
-      "month": "2025-12",
-      "field": "방사선사 계약직",
-      "type": "계약직",
-      "dept": "방사선사",
-      "deadline": "",
-      "src": "https://www.knuch.kr/content/04info/11_01.asp"
+      "dept": "기타",
+      "deadline": "2026-11-02"
     },
     {
       "id": "of-f2fd7fc07aed8",
@@ -3599,6 +3581,15 @@
       "dept": "방사선사",
       "deadline": "",
       "src": "https://www.knuch.kr/content/04info/11_01.asp"
+    },
+    {
+      "id": "ru-d01b87d6b0fc6",
+      "month": "2026-05",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
     },
     {
       "id": "of-d6e49a0c1b8c8",
@@ -3648,6 +3639,15 @@
     {
       "id": "of-c7093af57a8d8",
       "month": "2026-01",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.knuch.kr/content/04info/11_01.asp"
+    },
+    {
+      "id": "of-a76fd44c79359",
+      "month": "2025-12",
       "field": "방사선사 계약직",
       "type": "계약직",
       "dept": "방사선사",
@@ -3705,6 +3705,15 @@
       "deadline": "2026-12-06"
     },
     {
+      "id": "of-a991cbc00a4d7",
+      "month": "2026-10",
+      "field": "심장혈관센터 정규직",
+      "type": "정규직",
+      "dept": "심장혈관센터",
+      "deadline": "",
+      "src": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10"
+    },
+    {
       "id": "e03170185079ed18",
       "month": "2026-09",
       "field": "[정규직] 방사선사(방사선종양학과) 신규채용",
@@ -3720,15 +3729,6 @@
       "dept": "",
       "deadline": "",
       "src": "https://m.jobkorea.co.kr/Recruit/GI_Read/50066788"
-    },
-    {
-      "id": "of-a991cbc00a4d7",
-      "month": "2026-10",
-      "field": "심장혈관센터 정규직",
-      "type": "정규직",
-      "dept": "심장혈관센터",
-      "deadline": "",
-      "src": "https://yumc.ac.kr/apply/web/recruit/RecruitList.do?agp=10"
     },
     {
       "id": "of-1be85c743bb91",
@@ -3766,26 +3766,26 @@
       "deadline": "2027-01-04"
     },
     {
-      "id": "ru-ccc6868d86f3d",
-      "month": "2025-12",
-      "field": "심혈관 정규직",
-      "type": "정규직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-415142ae2c6e3",
-      "month": "2026-03",
-      "field": "영상의학과 계약직 (정규직 전환)",
+      "id": "ru-386286b1c0b07",
+      "month": "2026-11",
+      "field": "영상의학과 계약직 (대체)",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-11f90d0096dda",
-      "month": "2026-04",
+      "id": "ru-20625faea6768",
+      "month": "2026-10",
+      "field": "영상의학과 정규직",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-99ea03cc95d0e",
+      "month": "2026-09",
       "field": "영상의학과 계약직 (정규직 전환)",
       "type": "계약직",
       "dept": "영상의학과",
@@ -3811,8 +3811,8 @@
       "src": ""
     },
     {
-      "id": "ru-99ea03cc95d0e",
-      "month": "2026-09",
+      "id": "ru-11f90d0096dda",
+      "month": "2026-04",
       "field": "영상의학과 계약직 (정규직 전환)",
       "type": "계약직",
       "dept": "영상의학과",
@@ -3820,20 +3820,20 @@
       "src": ""
     },
     {
-      "id": "ru-20625faea6768",
-      "month": "2026-10",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
+      "id": "ru-415142ae2c6e3",
+      "month": "2026-03",
+      "field": "영상의학과 계약직 (정규직 전환)",
+      "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-386286b1c0b07",
-      "month": "2026-11",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
+      "id": "ru-ccc6868d86f3d",
+      "month": "2025-12",
+      "field": "심혈관 정규직",
+      "type": "정규직",
+      "dept": "심혈관",
       "deadline": "",
       "src": ""
     }
@@ -3856,30 +3856,6 @@
       "type": "계약직",
       "dept": "기타",
       "deadline": "2026-12-14"
-    },
-    {
-      "id": "47b84de1797dd628",
-      "month": "2023-11",
-      "field": "조리원 또는 배식원, 간호조무사, 업무지원직(세탁), 휴직대체 계약직(방사선사, 간호사, 병동보조), 계약직(사업인력) 블라인드 모집공고",
-      "type": "계약직",
-      "dept": "기타",
-      "deadline": "2023-11-22"
-    },
-    {
-      "id": "879c8ed18dc37e17",
-      "month": "2023-11",
-      "field": "단기간 계약직(방사선사), 계약직(사업인력) 블라인드 모집공고",
-      "type": "계약직",
-      "dept": "기타",
-      "deadline": "2023-11-30"
-    },
-    {
-      "id": "00d07b8d78dc901f",
-      "month": "2023-04",
-      "field": "행정, 임상병리사, 방사선사 블라인드 모집공고",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2023-05-02"
     },
     {
       "id": "of-04d3c36194a49",
@@ -3961,52 +3937,41 @@
       "dept": "방사선사",
       "deadline": "",
       "src": "https://www.jejunuh.co.kr/prog/rcrutPbanc/main/sub05_03_03_01/list.do"
+    },
+    {
+      "id": "47b84de1797dd628",
+      "month": "2023-11",
+      "field": "조리원 또는 배식원, 간호조무사, 업무지원직(세탁), 휴직대체 계약직(방사선사, 간호사, 병동보조), 계약직(사업인력) 블라인드 모집공고",
+      "type": "계약직",
+      "dept": "기타",
+      "deadline": "2023-11-22"
+    },
+    {
+      "id": "879c8ed18dc37e17",
+      "month": "2023-11",
+      "field": "단기간 계약직(방사선사), 계약직(사업인력) 블라인드 모집공고",
+      "type": "계약직",
+      "dept": "기타",
+      "deadline": "2023-11-30"
+    },
+    {
+      "id": "00d07b8d78dc901f",
+      "month": "2023-04",
+      "field": "행정, 임상병리사, 방사선사 블라인드 모집공고",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2023-05-02"
     }
   ],
   "서울특별시 보라매병원": [
     {
-      "id": "b87454c36cccafd1",
-      "month": "2026-02",
-      "field": "보라매병원 2026년 2월 블라인드 직원 추가채용 (방사선사) 공고 (촉탁 보건직)",
-      "type": "계약직",
-      "dept": "기타",
-      "deadline": "2026-02-12"
-    },
-    {
-      "id": "ru-c775c6e1fc4ee",
-      "month": "2026-01",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.brmh.org/job/view.do?site=001&user_code=003007006&no=6909"
-    },
-    {
-      "id": "ru-24a054c7de8c3",
-      "month": "2026-02",
+      "id": "of-33b94a28c4e3c",
+      "month": "2026-11",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.brmh.org/job/view.do?site=001&user_code=003007006&no=6914"
-    },
-    {
-      "id": "ru-8ea7dc0d64add",
-      "month": "2026-03",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-e43e2a53f54da",
-      "month": "2026-05",
-      "field": "방사선종양학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://www.brmh.org/job/view.do?site=001&user_code=null&no=6960"
+      "src": "https://brmh.recruiter.co.kr/app/jobnotice/list"
     },
     {
       "id": "ru-27d426b6695a4",
@@ -4018,15 +3983,6 @@
       "src": "https://www.brmh.org/job/view.do?site=001&user_code=null&no=6998"
     },
     {
-      "id": "of-33b94a28c4e3c",
-      "month": "2026-11",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://brmh.recruiter.co.kr/app/jobnotice/list"
-    },
-    {
       "id": "of-c44b82ac3e55e",
       "month": "2026-09",
       "field": "방사선사 정규직",
@@ -4034,6 +3990,50 @@
       "dept": "방사선사",
       "deadline": "",
       "src": "https://brmh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "ru-e43e2a53f54da",
+      "month": "2026-05",
+      "field": "방사선종양학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://www.brmh.org/job/view.do?site=001&user_code=null&no=6960"
+    },
+    {
+      "id": "ru-8ea7dc0d64add",
+      "month": "2026-03",
+      "field": "영상의학과 정규직",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "b87454c36cccafd1",
+      "month": "2026-02",
+      "field": "보라매병원 2026년 2월 블라인드 직원 추가채용 (방사선사) 공고 (촉탁 보건직)",
+      "type": "계약직",
+      "dept": "기타",
+      "deadline": "2026-02-12"
+    },
+    {
+      "id": "ru-24a054c7de8c3",
+      "month": "2026-02",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.brmh.org/job/view.do?site=001&user_code=003007006&no=6914"
+    },
+    {
+      "id": "ru-c775c6e1fc4ee",
+      "month": "2026-01",
+      "field": "영상의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.brmh.org/job/view.do?site=001&user_code=003007006&no=6909"
     }
   ],
   "동남권원자력의학원": [
@@ -4109,19 +4109,19 @@
       "deadline": "2026-10-12"
     },
     {
-      "id": "of-dd58de4a9903c",
-      "month": "2025-12",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
+      "id": "of-880bef7631ae4",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://smc.recruiter.co.kr/app/jobnotice/list"
     },
     {
-      "id": "of-880bef7631ae4",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
+      "id": "of-dd58de4a9903c",
+      "month": "2025-12",
+      "field": "영상의학과 정규직",
+      "type": "정규직",
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://smc.recruiter.co.kr/app/jobnotice/list"
@@ -4355,15 +4355,6 @@
       "deadline": "2026-12-10"
     },
     {
-      "id": "of-e779b5a5c3cd6",
-      "month": "2025-12",
-      "field": "방사선사 계약직",
-      "type": "계약직",
-      "dept": "방사선사",
-      "deadline": "",
-      "src": "https://www.knuh.kr/content/04information/02_01.asp"
-    },
-    {
       "id": "of-2652b560331a0",
       "month": "2026-09",
       "field": "방사선사 정규직",
@@ -4447,6 +4438,15 @@
     {
       "id": "of-304c1099ab7e6",
       "month": "2026-01",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://www.knuh.kr/content/04information/02_01.asp"
+    },
+    {
+      "id": "of-e779b5a5c3cd6",
+      "month": "2025-12",
       "field": "방사선사 계약직",
       "type": "계약직",
       "dept": "방사선사",
@@ -4727,8 +4727,17 @@
       "deadline": "2026-12-27"
     },
     {
-      "id": "ru-5cecac48efdb8",
-      "month": "2026-08",
+      "id": "ru-dfcff1fbbc2b9",
+      "month": "2026-12",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-dd349b05bd0f7",
+      "month": "2026-11",
       "field": "핵의학과 계약직",
       "type": "계약직",
       "dept": "핵의학과",
@@ -4754,20 +4763,11 @@
       "src": ""
     },
     {
-      "id": "ru-dd349b05bd0f7",
-      "month": "2026-11",
+      "id": "ru-5cecac48efdb8",
+      "month": "2026-08",
       "field": "핵의학과 계약직",
       "type": "계약직",
       "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-dfcff1fbbc2b9",
-      "month": "2026-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     }
@@ -4782,8 +4782,8 @@
       "deadline": "2026-12-27"
     },
     {
-      "id": "ru-5f0b85c0011ee",
-      "month": "2026-02",
+      "id": "ru-8f814bb38fc4a",
+      "month": "2026-09",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -4800,8 +4800,8 @@
       "src": ""
     },
     {
-      "id": "ru-8f814bb38fc4a",
-      "month": "2026-09",
+      "id": "ru-5f0b85c0011ee",
+      "month": "2026-02",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -4859,220 +4859,20 @@
   ],
   "목포기독병원": [
     {
-      "id": "f6bd2c263ac60422",
-      "month": "2023-06",
-      "field": "방사선사 모집 공고 365 마감",
+      "id": "521778440908e131",
+      "month": "2026-12",
+      "field": "당직전담 방사선사 (나이 무관) 모집 공고",
       "type": "채용공고",
       "dept": "기타",
-      "deadline": "2023-06-30"
+      "deadline": "2026-12-31"
     },
     {
-      "id": "03845d4159a68749",
-      "month": "2023-07",
-      "field": "방사선사 모집 공고 285 마감",
+      "id": "12728c98d9d0e5a8",
+      "month": "2026-12",
+      "field": "방사선사 모집 공고",
       "type": "채용공고",
       "dept": "기타",
-      "deadline": "2023-07-31"
-    },
-    {
-      "id": "2f6fb9fd99b18ec8",
-      "month": "2023-08",
-      "field": "방사선사 모집 공고 328 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2023-09-30"
-    },
-    {
-      "id": "fbfeb0bf00289181",
-      "month": "2023-10",
-      "field": "방사선사 모집 공고 287 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2023-10-31"
-    },
-    {
-      "id": "584706d39684149c",
-      "month": "2023-11",
-      "field": "방사선사 모집 공고 292 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2023-11-30"
-    },
-    {
-      "id": "fce8359ed809d473",
-      "month": "2023-12",
-      "field": "방사선사 모집 공고 308 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2023-12-31"
-    },
-    {
-      "id": "7dbe7c5c5c43d76c",
-      "month": "2024-01",
-      "field": "방사선사 모집 공고 247 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2024-01-21"
-    },
-    {
-      "id": "ad405acf7ddfea4b",
-      "month": "2024-03",
-      "field": "방사선사 모집 공고 454 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2024-04-30"
-    },
-    {
-      "id": "4a81251fbdccf623",
-      "month": "2024-05",
-      "field": "방사선사 모집 공고 284 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2024-05-20"
-    },
-    {
-      "id": "d27396ae6aaf4b9d",
-      "month": "2024-07",
-      "field": "방사선사 모집 공고 640 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2024-08-31"
-    },
-    {
-      "id": "0c701bcba27acf6f",
-      "month": "2024-09",
-      "field": "방사선사 모집 공고 282 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2024-09-30"
-    },
-    {
-      "id": "ab8ad6d6e69a7c00",
-      "month": "2024-10",
-      "field": "방사선사 모집 공고 333 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2024-10-31"
-    },
-    {
-      "id": "b8a9bd96ea009702",
-      "month": "2024-12",
-      "field": "방사선사 모집 공고 559 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2024-12-31"
-    },
-    {
-      "id": "54bb813d8d6ec890",
-      "month": "2025-01",
-      "field": "방사선사 모집 공고 288 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-01-31"
-    },
-    {
-      "id": "0aedd6f34eb90dec",
-      "month": "2025-02",
-      "field": "방사선사 모집 공고 359 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-03-21"
-    },
-    {
-      "id": "6ac4123bd065049a",
-      "month": "2025-03",
-      "field": "방사선사 모집 공고 429 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-04-30"
-    },
-    {
-      "id": "a8f91f49483ebbab",
-      "month": "2025-05",
-      "field": "방사선사 모집 공고 385 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-05-31"
-    },
-    {
-      "id": "40fc7e77fe8ce6be",
-      "month": "2025-06",
-      "field": "방사선사 모집 공고 209 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-06-20"
-    },
-    {
-      "id": "732b0929bd6908b8",
-      "month": "2025-07",
-      "field": "방사선사 모집 공고 598 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-08-31"
-    },
-    {
-      "id": "969e1524da3cc11d",
-      "month": "2025-09",
-      "field": "방사선사 모집 공고 286 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-09-30"
-    },
-    {
-      "id": "00e57cbc9f2d7d5b",
-      "month": "2025-10",
-      "field": "방사선사 모집 공고 278 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-10-31"
-    },
-    {
-      "id": "bc1484184dd9e694",
-      "month": "2025-11",
-      "field": "방사선사 모집 공고 591 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-11-30"
-    },
-    {
-      "id": "a45cf961a7ca6341",
-      "month": "2025-12",
-      "field": "방사선사 모집 공고 271 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2025-12-31"
-    },
-    {
-      "id": "435d245902958ae1",
-      "month": "2026-08",
-      "field": "방사선사 모집 공고 215 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2026-09-12"
-    },
-    {
-      "id": "96886422da5e9bbb",
-      "month": "2026-08",
-      "field": "당직전담 방사선사 (나이 무관) 모집 공고 254 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2026-09-12"
-    },
-    {
-      "id": "d35f70c892066841",
-      "month": "2026-09",
-      "field": "방사선사 모집 공고 145 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2026-09-30"
-    },
-    {
-      "id": "81426c91ce0b8144",
-      "month": "2026-09",
-      "field": "당직전담 방사선사 (나이 무관) 모집 공고 127 마감",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2026-09-30"
+      "deadline": "2026-12-31"
     },
     {
       "id": "4025df99225c0fe0",
@@ -5107,22 +4907,6 @@
       "deadline": "2026-11-30"
     },
     {
-      "id": "521778440908e131",
-      "month": "2026-12",
-      "field": "당직전담 방사선사 (나이 무관) 모집 공고",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2026-12-31"
-    },
-    {
-      "id": "12728c98d9d0e5a8",
-      "month": "2026-12",
-      "field": "방사선사 모집 공고",
-      "type": "채용공고",
-      "dept": "기타",
-      "deadline": "2026-12-31"
-    },
-    {
       "id": "1593b701d0838164",
       "month": "2026-10",
       "field": "333 2026-10-06 ~ 2026-10-30 방사선사 모집 공고 266 마감",
@@ -5155,6 +4939,22 @@
       "deadline": "2026-11-30"
     },
     {
+      "id": "d35f70c892066841",
+      "month": "2026-09",
+      "field": "방사선사 모집 공고 145 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2026-09-30"
+    },
+    {
+      "id": "81426c91ce0b8144",
+      "month": "2026-09",
+      "field": "당직전담 방사선사 (나이 무관) 모집 공고 127 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2026-09-30"
+    },
+    {
       "id": "fa44ad8c206d6f1f",
       "month": "2026-09",
       "field": "329 2026-09-14 ~ 2026-09-30 방사선사 모집 공고 145 마감",
@@ -5169,6 +4969,22 @@
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2026-09-30"
+    },
+    {
+      "id": "435d245902958ae1",
+      "month": "2026-08",
+      "field": "방사선사 모집 공고 215 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2026-09-12"
+    },
+    {
+      "id": "96886422da5e9bbb",
+      "month": "2026-08",
+      "field": "당직전담 방사선사 (나이 무관) 모집 공고 254 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2026-09-12"
     },
     {
       "id": "a4b76cc1cf2fb857",
@@ -5187,12 +5003,28 @@
       "deadline": "2026-09-12"
     },
     {
+      "id": "a45cf961a7ca6341",
+      "month": "2025-12",
+      "field": "방사선사 모집 공고 271 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-12-31"
+    },
+    {
       "id": "560a88f84637dcad",
       "month": "2025-12",
       "field": "310 2025-12-08 ~ 2025-12-31 방사선사 모집 공고 271 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2025-12-31"
+    },
+    {
+      "id": "bc1484184dd9e694",
+      "month": "2025-11",
+      "field": "방사선사 모집 공고 591 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-11-30"
     },
     {
       "id": "7d5bfdafba65bf5f",
@@ -5203,12 +5035,28 @@
       "deadline": "2025-11-30"
     },
     {
+      "id": "00e57cbc9f2d7d5b",
+      "month": "2025-10",
+      "field": "방사선사 모집 공고 278 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-10-31"
+    },
+    {
       "id": "1710fd95aa31e854",
       "month": "2025-10",
       "field": "306 2025-10-01 ~ 2025-10-31 방사선사 모집 공고 278 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2025-10-31"
+    },
+    {
+      "id": "969e1524da3cc11d",
+      "month": "2025-09",
+      "field": "방사선사 모집 공고 286 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-09-30"
     },
     {
       "id": "148c839c897e913d",
@@ -5219,12 +5067,28 @@
       "deadline": "2025-09-30"
     },
     {
+      "id": "732b0929bd6908b8",
+      "month": "2025-07",
+      "field": "방사선사 모집 공고 598 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-08-31"
+    },
+    {
       "id": "c00d05a003e49c66",
       "month": "2025-07",
       "field": "299 2025-07-05 ~ 2025-08-31 방사선사 모집 공고 598 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2025-08-31"
+    },
+    {
+      "id": "40fc7e77fe8ce6be",
+      "month": "2025-06",
+      "field": "방사선사 모집 공고 209 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-06-20"
     },
     {
       "id": "4a3df199703f90ca",
@@ -5235,12 +5099,28 @@
       "deadline": "2025-06-20"
     },
     {
+      "id": "a8f91f49483ebbab",
+      "month": "2025-05",
+      "field": "방사선사 모집 공고 385 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-05-31"
+    },
+    {
       "id": "de5b2e6f4e8868d6",
       "month": "2025-05",
       "field": "297 2025-05-02 ~ 2025-05-31 방사선사 모집 공고 385 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2025-05-31"
+    },
+    {
+      "id": "6ac4123bd065049a",
+      "month": "2025-03",
+      "field": "방사선사 모집 공고 429 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-04-30"
     },
     {
       "id": "239d0309830ce055",
@@ -5251,12 +5131,28 @@
       "deadline": "2025-04-30"
     },
     {
+      "id": "0aedd6f34eb90dec",
+      "month": "2025-02",
+      "field": "방사선사 모집 공고 359 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-03-21"
+    },
+    {
       "id": "38c5d774d03a1662",
       "month": "2025-02",
       "field": "293 2025-02-20 ~ 2025-03-21 방사선사 모집 공고 359 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2025-03-21"
+    },
+    {
+      "id": "54bb813d8d6ec890",
+      "month": "2025-01",
+      "field": "방사선사 모집 공고 288 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2025-01-31"
     },
     {
       "id": "55855832f2b3451c",
@@ -5267,12 +5163,28 @@
       "deadline": "2025-01-31"
     },
     {
+      "id": "b8a9bd96ea009702",
+      "month": "2024-12",
+      "field": "방사선사 모집 공고 559 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2024-12-31"
+    },
+    {
       "id": "dea7bc4524f224fe",
       "month": "2024-12",
       "field": "290 2024-12-09 ~ 2024-12-31 방사선사 모집 공고 559 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2024-12-31"
+    },
+    {
+      "id": "ab8ad6d6e69a7c00",
+      "month": "2024-10",
+      "field": "방사선사 모집 공고 333 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2024-10-31"
     },
     {
       "id": "4553c0dc5f28010a",
@@ -5283,12 +5195,28 @@
       "deadline": "2024-10-31"
     },
     {
+      "id": "0c701bcba27acf6f",
+      "month": "2024-09",
+      "field": "방사선사 모집 공고 282 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2024-09-30"
+    },
+    {
       "id": "3bc35582e315d3a8",
       "month": "2024-09",
       "field": "288 2024-09-06 ~ 2024-09-30 방사선사 모집 공고 282 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2024-09-30"
+    },
+    {
+      "id": "d27396ae6aaf4b9d",
+      "month": "2024-07",
+      "field": "방사선사 모집 공고 640 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2024-08-31"
     },
     {
       "id": "29c5777fec63b3a9",
@@ -5299,12 +5227,28 @@
       "deadline": "2024-08-31"
     },
     {
+      "id": "4a81251fbdccf623",
+      "month": "2024-05",
+      "field": "방사선사 모집 공고 284 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2024-05-20"
+    },
+    {
       "id": "b4f2e24e97de82bc",
       "month": "2024-05",
       "field": "283 2024-05-02 ~ 2024-05-20 방사선사 모집 공고 284 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2024-05-20"
+    },
+    {
+      "id": "ad405acf7ddfea4b",
+      "month": "2024-03",
+      "field": "방사선사 모집 공고 454 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2024-04-30"
     },
     {
       "id": "2b7a2f43042a8ceb",
@@ -5315,12 +5259,28 @@
       "deadline": "2024-04-30"
     },
     {
+      "id": "7dbe7c5c5c43d76c",
+      "month": "2024-01",
+      "field": "방사선사 모집 공고 247 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2024-01-21"
+    },
+    {
       "id": "37b912cdb714f6c4",
       "month": "2024-01",
       "field": "273 2024-01-02 ~ 2024-01-21 방사선사 모집 공고 247 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2024-01-21"
+    },
+    {
+      "id": "fce8359ed809d473",
+      "month": "2023-12",
+      "field": "방사선사 모집 공고 308 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2023-12-31"
     },
     {
       "id": "f5f9a1eba36fb57c",
@@ -5331,12 +5291,28 @@
       "deadline": "2023-12-31"
     },
     {
+      "id": "584706d39684149c",
+      "month": "2023-11",
+      "field": "방사선사 모집 공고 292 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2023-11-30"
+    },
+    {
       "id": "5acc2c9c85b27d3b",
       "month": "2023-11",
       "field": "264 2023-11-03 ~ 2023-11-30 방사선사 모집 공고 292 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2023-11-30"
+    },
+    {
+      "id": "fbfeb0bf00289181",
+      "month": "2023-10",
+      "field": "방사선사 모집 공고 287 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2023-10-31"
     },
     {
       "id": "2f530918b6b47f23",
@@ -5347,6 +5323,14 @@
       "deadline": "2023-10-31"
     },
     {
+      "id": "2f6fb9fd99b18ec8",
+      "month": "2023-08",
+      "field": "방사선사 모집 공고 328 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2023-09-30"
+    },
+    {
       "id": "48dee3671ed8ea5e",
       "month": "2023-08",
       "field": "259 2023-08-28 ~ 2023-09-30 방사선사 모집 공고 328 마감",
@@ -5355,12 +5339,28 @@
       "deadline": "2023-09-30"
     },
     {
+      "id": "03845d4159a68749",
+      "month": "2023-07",
+      "field": "방사선사 모집 공고 285 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2023-07-31"
+    },
+    {
       "id": "4a37c748a9a09709",
       "month": "2023-07",
       "field": "252 2023-07-04 ~ 2023-07-31 방사선사 모집 공고 285 마감",
       "type": "채용공고",
       "dept": "기타",
       "deadline": "2023-07-31"
+    },
+    {
+      "id": "f6bd2c263ac60422",
+      "month": "2023-06",
+      "field": "방사선사 모집 공고 365 마감",
+      "type": "채용공고",
+      "dept": "기타",
+      "deadline": "2023-06-30"
     },
     {
       "id": "e96cee41b2bed60e",
@@ -6694,7 +6694,7 @@
       "field": "영상의학과 파트타임 방사선사 모집",
       "type": "파트타임",
       "dept": "영상의학과",
-      "deadline": "2026-12-23"
+      "deadline": "2027-01-14"
     },
     {
       "id": "fe8642b90ba5ad60",
@@ -6879,58 +6879,49 @@
       "deadline": "2026-12-30"
     },
     {
-      "id": "ru-f30fabda07e13",
-      "month": "2026-01",
-      "field": "영상의학과 일반촬영 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15443&cPage=1"
-    },
-    {
-      "id": "ru-ce8461d423e91",
-      "month": "2026-01",
-      "field": "산부인과 산과 초음파 계약직",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15480&cPage=1"
-    },
-    {
-      "id": "ru-bc7fdee79b8a0",
-      "month": "2026-03",
-      "field": "산부인과 산과 초음파 계약직",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15694&cPage=1"
-    },
-    {
-      "id": "ru-b53e489d0fcef",
-      "month": "2026-03",
-      "field": "영상의학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15745&cPage=1"
-    },
-    {
-      "id": "ru-ff0641c5de7de",
-      "month": "2026-04",
-      "field": "영상의학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15865&cPage=1"
-    },
-    {
-      "id": "ru-08efe707257b0",
-      "month": "2026-05",
+      "id": "ru-4ae4dfaba28e4",
+      "month": "2026-10",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15959&cPage=1"
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16557&cPage=1"
+    },
+    {
+      "id": "ru-f31680104fa77",
+      "month": "2026-09",
+      "field": "영상의학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16400&cPage=1"
+    },
+    {
+      "id": "ru-37dcf7163528f",
+      "month": "2026-09",
+      "field": "방사선종양학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16417&cPage=1"
+    },
+    {
+      "id": "ru-a0313639b040d",
+      "month": "2026-08",
+      "field": "산부인과 산과 초음파 계약직 (대체)",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16255&cPage=1"
+    },
+    {
+      "id": "ru-f8ef58b1febb2",
+      "month": "2026-08",
+      "field": "심혈관 계약직 (대체)",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16295&cPage=1"
     },
     {
       "id": "ru-c69863d6d0145",
@@ -6960,49 +6951,58 @@
       "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16192&cPage=1"
     },
     {
-      "id": "ru-a0313639b040d",
-      "month": "2026-08",
-      "field": "산부인과 산과 초음파 계약직 (대체)",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16255&cPage=1"
-    },
-    {
-      "id": "ru-f8ef58b1febb2",
-      "month": "2026-08",
-      "field": "심혈관 계약직 (대체)",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16295&cPage=1"
-    },
-    {
-      "id": "ru-f31680104fa77",
-      "month": "2026-09",
-      "field": "영상의학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16400&cPage=1"
-    },
-    {
-      "id": "ru-37dcf7163528f",
-      "month": "2026-09",
-      "field": "방사선종양학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16417&cPage=1"
-    },
-    {
-      "id": "ru-4ae4dfaba28e4",
-      "month": "2026-10",
+      "id": "ru-08efe707257b0",
+      "month": "2026-05",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=16557&cPage=1"
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15959&cPage=1"
+    },
+    {
+      "id": "ru-ff0641c5de7de",
+      "month": "2026-04",
+      "field": "영상의학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15865&cPage=1"
+    },
+    {
+      "id": "ru-bc7fdee79b8a0",
+      "month": "2026-03",
+      "field": "산부인과 산과 초음파 계약직",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15694&cPage=1"
+    },
+    {
+      "id": "ru-b53e489d0fcef",
+      "month": "2026-03",
+      "field": "영상의학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15745&cPage=1"
+    },
+    {
+      "id": "ru-f30fabda07e13",
+      "month": "2026-01",
+      "field": "영상의학과 일반촬영 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15443&cPage=1"
+    },
+    {
+      "id": "ru-ce8461d423e91",
+      "month": "2026-01",
+      "field": "산부인과 산과 초음파 계약직",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcep/application/appView.do?seq_no=15480&cPage=1"
     }
   ],
   "강원대학교병원": [
@@ -7041,69 +7041,6 @@
       "deadline": "2026-12-31"
     },
     {
-      "id": "bf-8fe44bffe51f3",
-      "month": "2026-09",
-      "field": "산부인과 초음파 경력직",
-      "type": "정규직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": "https://kr.indeed.com/q-%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90-%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC-%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0.html"
-    },
-    {
-      "id": "bf-46c77f8a91c35",
-      "month": "2026-09",
-      "field": "계약 보건직 (영상의학과·심장혈관센터)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://kr.indeed.com/q-%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC-%EC%98%A4%EC%A0%84%EA%B7%BC%EB%AC%B4-%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0.html"
-    },
-    {
-      "id": "ru-bc34da25b5b67",
-      "month": "2026-03",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=248776"
-    },
-    {
-      "id": "ru-eaf9f72606d9c",
-      "month": "2026-05",
-      "field": "심혈관 혈관조영 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=255074"
-    },
-    {
-      "id": "ru-5ec1786d8b568",
-      "month": "2026-06",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-3bd9e8a9d3b1b",
-      "month": "2026-08",
-      "field": "방사선종양학과 정규직",
-      "type": "정규직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=262986"
-    },
-    {
-      "id": "ru-e70bd1ecac5f6",
-      "month": "2026-10",
-      "field": "심혈관 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=267715"
-    },
-    {
       "id": "of-038ebdea279b6",
       "month": "2026-11",
       "field": "핵의학과 정규직",
@@ -7122,6 +7059,15 @@
       "src": "https://snubh.recruiter.co.kr/app/jobnotice/list"
     },
     {
+      "id": "ru-e70bd1ecac5f6",
+      "month": "2026-10",
+      "field": "심혈관 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=267715"
+    },
+    {
       "id": "of-30d5b0793f165",
       "month": "2026-10",
       "field": "영상의학과 계약직",
@@ -7129,6 +7075,60 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://snubh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "bf-8fe44bffe51f3",
+      "month": "2026-09",
+      "field": "산부인과 초음파 경력직",
+      "type": "정규직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": "https://kr.indeed.com/q-%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90-%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC-%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0.html"
+    },
+    {
+      "id": "bf-46c77f8a91c35",
+      "month": "2026-09",
+      "field": "계약 보건직 (영상의학과·심장혈관센터)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://kr.indeed.com/q-%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC-%EC%98%A4%EC%A0%84%EA%B7%BC%EB%AC%B4-%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0.html"
+    },
+    {
+      "id": "ru-3bd9e8a9d3b1b",
+      "month": "2026-08",
+      "field": "방사선종양학과 정규직",
+      "type": "정규직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=262986"
+    },
+    {
+      "id": "ru-5ec1786d8b568",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-eaf9f72606d9c",
+      "month": "2026-05",
+      "field": "심혈관 혈관조영 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=255074"
+    },
+    {
+      "id": "ru-bc34da25b5b67",
+      "month": "2026-03",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://snubh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=248776"
     }
   ],
   "전남대학교병원": [
@@ -7139,51 +7139,6 @@
       "type": "계약직",
       "dept": "기타",
       "deadline": "2026-12-29"
-    },
-    {
-      "id": "ru-2bb1d6b14d13b",
-      "month": "2026-01",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "bf-0b41cc10efd8f",
-      "month": "2026-09",
-      "field": "영상의학 방사선사 계약직 (대체)",
-      "type": "계약직",
-      "dept": "",
-      "deadline": "",
-      "src": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=54939537"
-    },
-    {
-      "id": "of-0d829330f7b4c",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
-    },
-    {
-      "id": "of-a8e483f3e128b",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
-    },
-    {
-      "id": "of-ffc81f2f5d0f4",
-      "month": "2025-12",
-      "field": "방사선사",
-      "type": "채용공고",
-      "dept": "방사선사",
-      "deadline": "",
-      "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
     },
     {
       "id": "of-a02e04a684457",
@@ -7211,6 +7166,15 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "bf-0b41cc10efd8f",
+      "month": "2026-09",
+      "field": "영상의학 방사선사 계약직 (대체)",
+      "type": "계약직",
+      "dept": "",
+      "deadline": "",
+      "src": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=54939537"
     },
     {
       "id": "of-657c81b876a6a",
@@ -7258,8 +7222,44 @@
       "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
     },
     {
+      "id": "ru-2bb1d6b14d13b",
+      "month": "2026-01",
+      "field": "영상의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
       "id": "of-c651e208c4c56",
       "month": "2026-01",
+      "field": "방사선사",
+      "type": "채용공고",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "of-0d829330f7b4c",
+      "month": "2025-12",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "of-a8e483f3e128b",
+      "month": "2025-12",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "of-ffc81f2f5d0f4",
+      "month": "2025-12",
       "field": "방사선사",
       "type": "채용공고",
       "dept": "방사선사",
@@ -7277,49 +7277,31 @@
       "deadline": "2026-12-30"
     },
     {
-      "id": "ru-1c103c1cd5b91",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=22729"
-    },
-    {
-      "id": "ru-cedc63359cb89",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=22924"
-    },
-    {
-      "id": "ru-837dd59d8954c",
-      "month": "2026-02",
-      "field": "심혈관 초음파 정규직",
+      "id": "ru-2babf4ffa90b9",
+      "month": "2026-12",
+      "field": "영상의학과 MR·CT 정규직",
       "type": "정규직",
-      "dept": "심혈관",
+      "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=23132"
+      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=25513"
     },
     {
-      "id": "ru-0dbb833eea78b",
-      "month": "2026-03",
+      "id": "ru-bf3f27249054d",
+      "month": "2026-11",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=23358"
+      "src": ""
     },
     {
-      "id": "ru-7643efe5d7231",
-      "month": "2026-07",
-      "field": "산부인과 정규직",
-      "type": "정규직",
-      "dept": "산부인과",
+      "id": "ru-8d2801c9cb456",
+      "month": "2026-10",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=24279"
+      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=25178"
     },
     {
       "id": "ru-19e1eb9a264d2",
@@ -7349,31 +7331,49 @@
       "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=24943"
     },
     {
-      "id": "ru-8d2801c9cb456",
-      "month": "2026-10",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=25178"
-    },
-    {
-      "id": "ru-bf3f27249054d",
-      "month": "2026-11",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-2babf4ffa90b9",
-      "month": "2026-12",
-      "field": "영상의학과 MR·CT 정규직",
+      "id": "ru-7643efe5d7231",
+      "month": "2026-07",
+      "field": "산부인과 정규직",
       "type": "정규직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=24279"
+    },
+    {
+      "id": "ru-0dbb833eea78b",
+      "month": "2026-03",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=25513"
+      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=23358"
+    },
+    {
+      "id": "ru-837dd59d8954c",
+      "month": "2026-02",
+      "field": "심혈관 초음파 정규직",
+      "type": "정규직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=23132"
+    },
+    {
+      "id": "ru-cedc63359cb89",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=22924"
+    },
+    {
+      "id": "ru-1c103c1cd5b91",
+      "month": "2025-12",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.uemc.ac.kr/info/info_pg06_05.jsp?board_code=BOARD_4&board_sequence=22729"
     }
   ],
   "천안충무병원": [
@@ -7440,15 +7440,6 @@
       "deadline": "2027-01-07"
     },
     {
-      "id": "ru-778bb2b91a366",
-      "month": "2026-04",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
       "id": "of-12c9122a9cda7",
       "month": "2026-11",
       "field": "영상의학과 계약직",
@@ -7510,6 +7501,15 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://pnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "ru-778bb2b91a366",
+      "month": "2026-04",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
     },
     {
       "id": "of-f9fe1ed4b0eb0",
@@ -7643,8 +7643,8 @@
       "deadline": "2026-12-29"
     },
     {
-      "id": "ru-9048c75e3a2c7",
-      "month": "2026-01",
+      "id": "ru-f3aec5b5fa7e0",
+      "month": "2026-02",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -7652,8 +7652,8 @@
       "src": ""
     },
     {
-      "id": "ru-f3aec5b5fa7e0",
-      "month": "2026-02",
+      "id": "ru-9048c75e3a2c7",
+      "month": "2026-01",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -7691,20 +7691,20 @@
   ],
   "목포한국병원": [
     {
-      "id": "11e935aa6f8ab90d",
-      "month": "2025-02",
-      "field": "공고종료 [영상의학과]방사선사 채용 공고",
-      "type": "채용공고",
-      "dept": "영상의학과",
-      "deadline": "2025-03-27"
-    },
-    {
       "id": "77ff7d586e1b84ba",
       "month": "2025-03",
       "field": "공고종료 [영상의학과]방사선사 채용 공고 2025-03-28",
       "type": "채용공고",
       "dept": "영상의학과",
       "deadline": "2025-04-30"
+    },
+    {
+      "id": "11e935aa6f8ab90d",
+      "month": "2025-02",
+      "field": "공고종료 [영상의학과]방사선사 채용 공고",
+      "type": "채용공고",
+      "dept": "영상의학과",
+      "deadline": "2025-03-27"
     },
     {
       "id": "f6c2d97409b3f743",
@@ -7745,42 +7745,6 @@
       "deadline": "2026-12-29"
     },
     {
-      "id": "ru-2be980c17cfca",
-      "month": "2026-02",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-7f3131c8bf4e5",
-      "month": "2026-02",
-      "field": "방사선종양학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-b6289db96c639",
-      "month": "2026-03",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-6ac1c423ae093",
-      "month": "2026-06",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
       "id": "of-c613734bd8f73",
       "month": "2026-12",
       "field": "방사선종양학과 계약직",
@@ -7799,6 +7763,15 @@
       "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
     },
     {
+      "id": "ru-6ac1c423ae093",
+      "month": "2026-06",
+      "field": "영상의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
       "id": "of-07eb8269f2e69",
       "month": "2026-05",
       "field": "영상의학과 계약직",
@@ -7806,6 +7779,33 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://cnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "ru-b6289db96c639",
+      "month": "2026-03",
+      "field": "영상의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-2be980c17cfca",
+      "month": "2026-02",
+      "field": "영상의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-7f3131c8bf4e5",
+      "month": "2026-02",
+      "field": "방사선종양학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
     }
   ],
   "안동병원": [
@@ -8188,24 +8188,6 @@
       "deadline": "2027-01-08"
     },
     {
-      "id": "of-47a29a29fa9a6",
-      "month": "2025-12",
-      "field": "핵의학과 정규직",
-      "type": "정규직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": "https://www.damc.or.kr/05/03_2017.php"
-    },
-    {
-      "id": "of-2660b18caf373",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.damc.or.kr/05/03_2017.php"
-    },
-    {
       "id": "of-9200eac304737",
       "month": "2026-12",
       "field": "건강증진센터 정규직",
@@ -8319,6 +8301,24 @@
       "field": "심장혈관센터 정규직",
       "type": "정규직",
       "dept": "심장혈관센터",
+      "deadline": "",
+      "src": "https://www.damc.or.kr/05/03_2017.php"
+    },
+    {
+      "id": "of-47a29a29fa9a6",
+      "month": "2025-12",
+      "field": "핵의학과 정규직",
+      "type": "정규직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": "https://www.damc.or.kr/05/03_2017.php"
+    },
+    {
+      "id": "of-2660b18caf373",
+      "month": "2025-12",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
       "deadline": "",
       "src": "https://www.damc.or.kr/05/03_2017.php"
     }
@@ -8551,22 +8551,6 @@
   ],
   "거붕백병원": [
     {
-      "id": "31ceedc115ac05cc",
-      "month": "2024-11",
-      "field": "NO. 67 제목[공지사항] 영상의학팀 방사선사 채용직종. 진료지원 접수기간. 진행여부. 마감",
-      "type": "채용공고",
-      "dept": "영상의학과",
-      "deadline": "2024-12-31"
-    },
-    {
-      "id": "30f345232380de56",
-      "month": "2025-09",
-      "field": "NO. 69 제목[공지사항] 영상의학팀 방사선사 채용직종. 진료지원 접수기간. 진행여부. 마감",
-      "type": "채용공고",
-      "dept": "영상의학과",
-      "deadline": "2025-10-31"
-    },
-    {
       "id": "23131a2c3e691ce9",
       "month": "2026-07",
       "field": "NO. 73 제목[공지사항] 영상의학팀 방사선사 채용직종. 진료지원 접수기간. 진행여부. 마감",
@@ -8591,6 +8575,14 @@
       "deadline": "2026-09-30"
     },
     {
+      "id": "30f345232380de56",
+      "month": "2025-09",
+      "field": "NO. 69 제목[공지사항] 영상의학팀 방사선사 채용직종. 진료지원 접수기간. 진행여부. 마감",
+      "type": "채용공고",
+      "dept": "영상의학과",
+      "deadline": "2025-10-31"
+    },
+    {
       "id": "5e9425df612d01ee",
       "month": "2025-09",
       "field": "NO. 69 제목[공지사항] 영상의학팀 방사선사 채용직종. 진료지원 접수기간.",
@@ -8605,6 +8597,14 @@
       "type": "채용공고",
       "dept": "영상의학과",
       "deadline": "2025-10-31"
+    },
+    {
+      "id": "31ceedc115ac05cc",
+      "month": "2024-11",
+      "field": "NO. 67 제목[공지사항] 영상의학팀 방사선사 채용직종. 진료지원 접수기간. 진행여부. 마감",
+      "type": "채용공고",
+      "dept": "영상의학과",
+      "deadline": "2024-12-31"
     },
     {
       "id": "63121d88f7124d62",
@@ -9025,6 +9025,24 @@
       "deadline": ""
     },
     {
+      "id": "ru-2ca56100604d0",
+      "month": "2026-12",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-1dc7fe37737cb",
+      "month": "2026-09",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
       "id": "ru-42fb3a14577f7",
       "month": "2026-02",
       "field": "영상의학과 계약직",
@@ -9039,24 +9057,6 @@
       "field": "영상의학과 계약직 (정규직 전환)",
       "type": "계약직",
       "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-1dc7fe37737cb",
-      "month": "2026-09",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-2ca56100604d0",
-      "month": "2026-12",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
       "deadline": "",
       "src": ""
     }
@@ -9139,15 +9139,6 @@
       "deadline": "2027-01-11"
     },
     {
-      "id": "ru-3b9b2f67d0104",
-      "month": "2026-01",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
       "id": "ru-d2674fb3b2e2c",
       "month": "2026-11",
       "field": "방사선종양학과 계약직",
@@ -9155,15 +9146,6 @@
       "dept": "방사선종양학과",
       "deadline": "",
       "src": ""
-    },
-    {
-      "id": "of-3c4698cd703ae",
-      "month": "2025-12",
-      "field": "방사선사 계약직",
-      "type": "계약직",
-      "dept": "방사선사",
-      "deadline": "",
-      "src": "https://cnuhinsa.recruiter.co.kr/app/jobnotice/list"
     },
     {
       "id": "of-4f0f79ea0838d",
@@ -9200,6 +9182,24 @@
       "dept": "방사선사",
       "deadline": "",
       "src": "https://cnuhinsa.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "ru-3b9b2f67d0104",
+      "month": "2026-01",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "of-3c4698cd703ae",
+      "month": "2025-12",
+      "field": "방사선사 계약직",
+      "type": "계약직",
+      "dept": "방사선사",
+      "deadline": "",
+      "src": "https://cnuhinsa.recruiter.co.kr/app/jobnotice/list"
     }
   ],
   "전주병원": [
@@ -9222,6 +9222,24 @@
       "deadline": "2027-01-04"
     },
     {
+      "id": "ru-f04ba4c0eb58a",
+      "month": "2026-11",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-4229ac703688d",
+      "month": "2026-07",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
       "id": "ru-b745e032659f0",
       "month": "2026-02",
       "field": "영상의학과 계약직",
@@ -9236,24 +9254,6 @@
       "field": "심혈관 혈관조영 정규직",
       "type": "정규직",
       "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-4229ac703688d",
-      "month": "2026-07",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-f04ba4c0eb58a",
-      "month": "2026-11",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
       "deadline": "",
       "src": ""
     }
@@ -9276,17 +9276,26 @@
       "deadline": "2027-01-04"
     },
     {
-      "id": "ru-91b62288eee4b",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
+      "id": "ru-aa7736dfad692",
+      "month": "2026-11",
+      "field": "영상의학과 CT 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-6f825f6b8c93f",
-      "month": "2026-05",
+      "id": "ru-6408f27c85f07",
+      "month": "2026-09",
+      "field": "심혈관 혈관조영 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-cc409e5233422",
+      "month": "2026-07",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -9312,8 +9321,8 @@
       "src": ""
     },
     {
-      "id": "ru-cc409e5233422",
-      "month": "2026-07",
+      "id": "ru-6f825f6b8c93f",
+      "month": "2026-05",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -9321,18 +9330,9 @@
       "src": ""
     },
     {
-      "id": "ru-6408f27c85f07",
-      "month": "2026-09",
-      "field": "심혈관 혈관조영 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-aa7736dfad692",
-      "month": "2026-11",
-      "field": "영상의학과 CT 계약직",
+      "id": "ru-91b62288eee4b",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
@@ -9357,20 +9357,20 @@
       "deadline": "2027-01-04"
     },
     {
-      "id": "ru-0b45b1e49ee55",
-      "month": "2026-02",
-      "field": "영상의학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
       "id": "ru-bcd1a47318d6c",
       "month": "2026-10",
       "field": "건강검진 계약직",
       "type": "계약직",
       "dept": "건강검진",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-0b45b1e49ee55",
+      "month": "2026-02",
+      "field": "영상의학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "영상의학과",
       "deadline": "",
       "src": ""
     }
@@ -9425,8 +9425,44 @@
       "deadline": "2027-01-04"
     },
     {
-      "id": "ru-2fdf96f009ffd",
-      "month": "2026-02",
+      "id": "ru-f69a55a82db4d",
+      "month": "2026-12",
+      "field": "산부인과 산과 초음파 계약직 (단기)",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-c114e7c815b8d",
+      "month": "2026-11",
+      "field": "핵의학과 정규직",
+      "type": "정규직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-4ed48e1a610a3",
+      "month": "2026-11",
+      "field": "심혈관 혈관조영 계약직",
+      "type": "계약직",
+      "dept": "심혈관",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-d6d24c3576f21",
+      "month": "2026-11",
+      "field": "산부인과 계약직",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-4cc8ad56aae67",
+      "month": "2026-10",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -9434,11 +9470,56 @@
       "src": ""
     },
     {
-      "id": "ru-c40c54d2012b8",
-      "month": "2026-02",
-      "field": "방사선종양학과 의학물리 정규직",
-      "type": "정규직",
+      "id": "ru-281e3db33285c",
+      "month": "2026-10",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
       "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-2a6007ee8461b",
+      "month": "2026-08",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-8c1b5cdf0753c",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-48fa33c4a0957",
+      "month": "2026-05",
+      "field": "건강검진 계약직 (단기)",
+      "type": "계약직",
+      "dept": "건강검진",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-d7f7d298aeec5",
+      "month": "2026-04",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-7822054ad51a9",
+      "month": "2026-04",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
       "deadline": "",
       "src": ""
     },
@@ -9479,35 +9560,8 @@
       "src": ""
     },
     {
-      "id": "ru-d7f7d298aeec5",
-      "month": "2026-04",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-7822054ad51a9",
-      "month": "2026-04",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-48fa33c4a0957",
-      "month": "2026-05",
-      "field": "건강검진 계약직 (단기)",
-      "type": "계약직",
-      "dept": "건강검진",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-8c1b5cdf0753c",
-      "month": "2026-06",
+      "id": "ru-2fdf96f009ffd",
+      "month": "2026-02",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -9515,65 +9569,11 @@
       "src": ""
     },
     {
-      "id": "ru-2a6007ee8461b",
-      "month": "2026-08",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-4cc8ad56aae67",
-      "month": "2026-10",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-281e3db33285c",
-      "month": "2026-10",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-c114e7c815b8d",
-      "month": "2026-11",
-      "field": "핵의학과 정규직",
+      "id": "ru-c40c54d2012b8",
+      "month": "2026-02",
+      "field": "방사선종양학과 의학물리 정규직",
       "type": "정규직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-4ed48e1a610a3",
-      "month": "2026-11",
-      "field": "심혈관 혈관조영 계약직",
-      "type": "계약직",
-      "dept": "심혈관",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-d6d24c3576f21",
-      "month": "2026-11",
-      "field": "산부인과 계약직",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-f69a55a82db4d",
-      "month": "2026-12",
-      "field": "산부인과 산과 초음파 계약직 (단기)",
-      "type": "계약직",
-      "dept": "산부인과",
+      "dept": "방사선종양학과",
       "deadline": "",
       "src": ""
     }
@@ -9669,8 +9669,8 @@
       "deadline": "2027-01-07"
     },
     {
-      "id": "ru-7fd84ae13190d",
-      "month": "2026-09",
+      "id": "ru-980d96c23a584",
+      "month": "2026-12",
       "field": "심혈관 혈관조영 계약직 (정규직 전환)",
       "type": "계약직",
       "dept": "심혈관",
@@ -9678,8 +9678,8 @@
       "src": ""
     },
     {
-      "id": "ru-980d96c23a584",
-      "month": "2026-12",
+      "id": "ru-7fd84ae13190d",
+      "month": "2026-09",
       "field": "심혈관 혈관조영 계약직 (정규직 전환)",
       "type": "계약직",
       "dept": "심혈관",
@@ -9698,33 +9698,6 @@
     }
   ],
   "서울대학교병원": [
-    {
-      "id": "bf-f090240ff24ec",
-      "month": "2026-03",
-      "field": "블라인드 정규직 (영상의학과 2명·방사선종양학과 1명)",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.snuh.org/joining/recruit/view.do?notice_type=E&recruit_id=26031"
-    },
-    {
-      "id": "ru-b11d36117a72c",
-      "month": "2026-01",
-      "field": "핵의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-3c14b7b3c3575",
-      "month": "2026-03",
-      "field": "방사선종양학과 정규직",
-      "type": "정규직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": ""
-    },
     {
       "id": "ru-f54c553cb4b69",
       "month": "2026-09",
@@ -9751,9 +9724,45 @@
       "dept": "방사선종양학과",
       "deadline": "",
       "src": "https://recruit.snuh.org/joining/recruit/list.do"
+    },
+    {
+      "id": "bf-f090240ff24ec",
+      "month": "2026-03",
+      "field": "블라인드 정규직 (영상의학과 2명·방사선종양학과 1명)",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.snuh.org/joining/recruit/view.do?notice_type=E&recruit_id=26031"
+    },
+    {
+      "id": "ru-3c14b7b3c3575",
+      "month": "2026-03",
+      "field": "방사선종양학과 정규직",
+      "type": "정규직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "ru-b11d36117a72c",
+      "month": "2026-01",
+      "field": "핵의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": ""
     }
   ],
   "가톨릭대학교 서울성모병원": [
+    {
+      "id": "ru-6a53301d39bb8",
+      "month": "2026-12",
+      "field": "방사선종양학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16725&cPage=1"
+    },
     {
       "id": "bf-eda11c265776b",
       "month": "2026-11",
@@ -9782,22 +9791,67 @@
       "src": "https://recruit.cmcnu.or.kr/cmcseoul/index.do"
     },
     {
-      "id": "ru-4a10239fefb07",
-      "month": "2026-01",
+      "id": "ru-6c741837cef79",
+      "month": "2026-11",
+      "field": "방사선종양학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16621&cPage=1"
+    },
+    {
+      "id": "ru-e54d995e04180",
+      "month": "2026-10",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16470&cPage=1"
+    },
+    {
+      "id": "ru-84989edee7c07",
+      "month": "2026-09",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=15388&cPage=1"
+      "src": ""
     },
     {
-      "id": "ru-68530f8f9a408",
-      "month": "2026-01",
+      "id": "ru-8024a236ab2de",
+      "month": "2026-07",
+      "field": "영상의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16128&cPage=1"
+    },
+    {
+      "id": "ru-817bdefb64c30",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16003&cPage=1"
+    },
+    {
+      "id": "ru-483000fcce463",
+      "month": "2026-06",
       "field": "건강검진 계약직",
       "type": "계약직",
       "dept": "건강검진",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=15460&cPage=1"
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16067&cPage=1"
+    },
+    {
+      "id": "ru-9212edc7f18f1",
+      "month": "2026-05",
+      "field": "영상의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=15914&cPage=1"
     },
     {
       "id": "ru-be5de479df429",
@@ -9854,88 +9908,25 @@
       "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=15775&cPage=1"
     },
     {
-      "id": "ru-9212edc7f18f1",
-      "month": "2026-05",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=15914&cPage=1"
-    },
-    {
-      "id": "ru-817bdefb64c30",
-      "month": "2026-06",
+      "id": "ru-4a10239fefb07",
+      "month": "2026-01",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16003&cPage=1"
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=15388&cPage=1"
     },
     {
-      "id": "ru-483000fcce463",
-      "month": "2026-06",
+      "id": "ru-68530f8f9a408",
+      "month": "2026-01",
       "field": "건강검진 계약직",
       "type": "계약직",
       "dept": "건강검진",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16067&cPage=1"
-    },
-    {
-      "id": "ru-8024a236ab2de",
-      "month": "2026-07",
-      "field": "영상의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16128&cPage=1"
-    },
-    {
-      "id": "ru-84989edee7c07",
-      "month": "2026-09",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": ""
-    },
-    {
-      "id": "ru-e54d995e04180",
-      "month": "2026-10",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16470&cPage=1"
-    },
-    {
-      "id": "ru-6c741837cef79",
-      "month": "2026-11",
-      "field": "방사선종양학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16621&cPage=1"
-    },
-    {
-      "id": "ru-6a53301d39bb8",
-      "month": "2026-12",
-      "field": "방사선종양학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16725&cPage=1"
+      "src": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=15460&cPage=1"
     }
   ],
   "가톨릭대학교 여의도성모병원": [
-    {
-      "id": "bf-ab34577efe52c",
-      "month": "2026-10",
-      "field": "산부인과 초음파실 계약직",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/index.do"
-    },
     {
       "id": "bf-d3200b0016f74",
       "month": "2026-12",
@@ -9946,40 +9937,40 @@
       "src": "https://freehire.me/jobs/yeoyidoseongmo-sanbuingwa-coeumpasil-yeongsangyihagtim-gyeyagjig-bangsaseonjig-gatolrigdaehaggyoyeoyidoseongmobyeongweon-6xttif2t"
     },
     {
-      "id": "ru-6d3743e13f13f",
-      "month": "2026-01",
-      "field": "영상의학과 초음파 정규직",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/application/appView.do?seq_no=15508&cPage=1"
-    },
-    {
-      "id": "ru-2450288e16f7d",
-      "month": "2026-03",
-      "field": "영상의학과 계약직 (정규직 전환)",
+      "id": "ru-1927227c96840",
+      "month": "2026-11",
+      "field": "산부인과 계약직",
       "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/application/appView.do?seq_no=15696&cPage=1"
-    },
-    {
-      "id": "ru-cebe51cc6ac4f",
-      "month": "2026-06",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
+      "dept": "산부인과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-5c15390bc5680",
-      "month": "2026-07",
-      "field": "영상의학과 계약직 (정규직 전환)",
+      "id": "ru-7ab8f7f54ca40",
+      "month": "2026-11",
+      "field": "산부인과 산과 초음파 계약직",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": ""
+    },
+    {
+      "id": "bf-ab34577efe52c",
+      "month": "2026-10",
+      "field": "산부인과 초음파실 계약직",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/index.do"
+    },
+    {
+      "id": "ru-cfb26cb2ddd6a",
+      "month": "2026-09",
+      "field": "영상의학과 초음파 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/application/appView.do?seq_no=16096&cPage=1"
+      "src": ""
     },
     {
       "id": "ru-7bb76085cb236",
@@ -10000,31 +9991,40 @@
       "src": ""
     },
     {
-      "id": "ru-cfb26cb2ddd6a",
-      "month": "2026-09",
-      "field": "영상의학과 초음파 계약직",
+      "id": "ru-5c15390bc5680",
+      "month": "2026-07",
+      "field": "영상의학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/application/appView.do?seq_no=16096&cPage=1"
+    },
+    {
+      "id": "ru-cebe51cc6ac4f",
+      "month": "2026-06",
+      "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
       "src": ""
     },
     {
-      "id": "ru-1927227c96840",
-      "month": "2026-11",
-      "field": "산부인과 계약직",
+      "id": "ru-2450288e16f7d",
+      "month": "2026-03",
+      "field": "영상의학과 계약직 (정규직 전환)",
       "type": "계약직",
-      "dept": "산부인과",
+      "dept": "영상의학과",
       "deadline": "",
-      "src": ""
+      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/application/appView.do?seq_no=15696&cPage=1"
     },
     {
-      "id": "ru-7ab8f7f54ca40",
-      "month": "2026-11",
-      "field": "산부인과 산과 초음파 계약직",
-      "type": "계약직",
-      "dept": "산부인과",
+      "id": "ru-6d3743e13f13f",
+      "month": "2026-01",
+      "field": "영상의학과 초음파 정규직",
+      "type": "정규직",
+      "dept": "영상의학과",
       "deadline": "",
-      "src": ""
+      "src": "https://recruit.cmcnu.or.kr/cmcsungmo/application/appView.do?seq_no=15508&cPage=1"
     }
   ],
   "고려대학교 안산병원": [
@@ -10114,60 +10114,6 @@
   ],
   "충북대학교병원": [
     {
-      "id": "ru-77a456e4499e6",
-      "month": "2026-01",
-      "field": "핵의학과 정규직",
-      "type": "정규직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=239209"
-    },
-    {
-      "id": "ru-92eaa009a0a74",
-      "month": "2026-03",
-      "field": "핵의학과 계약직",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=246524"
-    },
-    {
-      "id": "ru-48f618fd1e336",
-      "month": "2026-03",
-      "field": "방사선종양학과 정규직",
-      "type": "정규직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=246680"
-    },
-    {
-      "id": "ru-8b523d3bfeb79",
-      "month": "2026-09",
-      "field": "핵의학과 계약직 (대체)",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=264835"
-    },
-    {
-      "id": "ru-954060b985ff0",
-      "month": "2026-09",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=263863"
-    },
-    {
-      "id": "of-7c2d491ed9637",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/list"
-    },
-    {
       "id": "of-49c8e4bd70a1f",
       "month": "2026-12",
       "field": "영상의학과 계약직",
@@ -10193,6 +10139,24 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "ru-8b523d3bfeb79",
+      "month": "2026-09",
+      "field": "핵의학과 계약직 (대체)",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=264835"
+    },
+    {
+      "id": "ru-954060b985ff0",
+      "month": "2026-09",
+      "field": "영상의학과 정규직",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=263863"
     },
     {
       "id": "of-34a3738533076",
@@ -10222,6 +10186,24 @@
       "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/list"
     },
     {
+      "id": "ru-92eaa009a0a74",
+      "month": "2026-03",
+      "field": "핵의학과 계약직",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=246524"
+    },
+    {
+      "id": "ru-48f618fd1e336",
+      "month": "2026-03",
+      "field": "방사선종양학과 정규직",
+      "type": "정규직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=246680"
+    },
+    {
       "id": "of-a69dae5217c3c",
       "month": "2026-02",
       "field": "영상의학과 계약직",
@@ -10231,8 +10213,26 @@
       "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/list"
     },
     {
+      "id": "ru-77a456e4499e6",
+      "month": "2026-01",
+      "field": "핵의학과 정규직",
+      "type": "정규직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=239209"
+    },
+    {
       "id": "of-e8470c99a1a37",
       "month": "2026-01",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://cbnuh.recruiter.co.kr/app/jobnotice/list"
+    },
+    {
+      "id": "of-7c2d491ed9637",
+      "month": "2025-12",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -10242,58 +10242,22 @@
   ],
   "가톨릭대학교 성빈센트병원": [
     {
-      "id": "ru-6541670aea944",
-      "month": "2026-01",
-      "field": "영상의학과 계약직",
+      "id": "ru-37ca9fad472a1",
+      "month": "2026-12",
+      "field": "산부인과 산과 초음파 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "산부인과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=16713&cPage=1"
+    },
+    {
+      "id": "ru-5ae4537030ada",
+      "month": "2026-10",
+      "field": "영상의학과 계약직 (대체)",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15454&cPage=1"
-    },
-    {
-      "id": "ru-4893d95da38ae",
-      "month": "2026-01",
-      "field": "핵의학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "핵의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15515&cPage=1"
-    },
-    {
-      "id": "ru-caca553c943ff",
-      "month": "2026-02",
-      "field": "건강검진 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "건강검진",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15569&cPage=1"
-    },
-    {
-      "id": "ru-30ad666444b51",
-      "month": "2026-02",
-      "field": "영상의학과 정규직",
-      "type": "정규직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15586&cPage=1"
-    },
-    {
-      "id": "ru-5e5e0da79b207",
-      "month": "2026-03",
-      "field": "방사선종양학과 계약직",
-      "type": "계약직",
-      "dept": "방사선종양학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15766&cPage=1"
-    },
-    {
-      "id": "ru-a96c129b00dc5",
-      "month": "2026-08",
-      "field": "영상의학과 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=16277&cPage=1"
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=16532&cPage=1"
     },
     {
       "id": "ru-3306773231141",
@@ -10314,34 +10278,61 @@
       "src": ""
     },
     {
-      "id": "ru-5ae4537030ada",
-      "month": "2026-10",
-      "field": "영상의학과 계약직 (대체)",
+      "id": "ru-a96c129b00dc5",
+      "month": "2026-08",
+      "field": "영상의학과 계약직 (정규직 전환)",
       "type": "계약직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=16532&cPage=1"
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=16277&cPage=1"
     },
     {
-      "id": "ru-37ca9fad472a1",
-      "month": "2026-12",
-      "field": "산부인과 산과 초음파 계약직 (정규직 전환)",
-      "type": "계약직",
-      "dept": "산부인과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=16713&cPage=1"
-    }
-  ],
-  "한양대학교구리병원": [
-    {
-      "id": "ru-55c9b99ce0268",
+      "id": "ru-5e5e0da79b207",
       "month": "2026-03",
+      "field": "방사선종양학과 계약직",
+      "type": "계약직",
+      "dept": "방사선종양학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15766&cPage=1"
+    },
+    {
+      "id": "ru-caca553c943ff",
+      "month": "2026-02",
+      "field": "건강검진 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "건강검진",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15569&cPage=1"
+    },
+    {
+      "id": "ru-30ad666444b51",
+      "month": "2026-02",
       "field": "영상의학과 정규직",
       "type": "정규직",
       "dept": "영상의학과",
       "deadline": "",
-      "src": ""
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15586&cPage=1"
     },
+    {
+      "id": "ru-6541670aea944",
+      "month": "2026-01",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15454&cPage=1"
+    },
+    {
+      "id": "ru-4893d95da38ae",
+      "month": "2026-01",
+      "field": "핵의학과 계약직 (정규직 전환)",
+      "type": "계약직",
+      "dept": "핵의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcvincent/application/appView.do?seq_no=15515&cPage=1"
+    }
+  ],
+  "한양대학교구리병원": [
     {
       "id": "ru-48131a15ac449",
       "month": "2026-05",
@@ -10350,18 +10341,18 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": ""
+    },
+    {
+      "id": "ru-55c9b99ce0268",
+      "month": "2026-03",
+      "field": "영상의학과 정규직",
+      "type": "정규직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": ""
     }
   ],
   "한림대학교춘천성심병원": [
-    {
-      "id": "of-81021ce36b627",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.hallym.or.kr/hrt_p10_list.jsp?inggbn=end"
-    },
     {
       "id": "of-b5dc24d369dcc",
       "month": "2026-08",
@@ -10383,6 +10374,15 @@
     {
       "id": "of-e981d6f332979",
       "month": "2026-03",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.hallym.or.kr/hrt_p10_list.jsp?inggbn=end"
+    },
+    {
+      "id": "of-81021ce36b627",
+      "month": "2025-12",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
@@ -10412,15 +10412,6 @@
   ],
   "가톨릭대학교 부천성모병원": [
     {
-      "id": "ru-e8d5ecf30c829",
-      "month": "2026-04",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://recruit.cmcnu.or.kr/cmcbucheon/application/appView.do?seq_no=15883&cPage=1"
-    },
-    {
       "id": "ru-ca55ce5ae1f80",
       "month": "2026-07",
       "field": "영상의학과 계약직",
@@ -10437,6 +10428,15 @@
       "dept": "방사선종양학과",
       "deadline": "",
       "src": "https://recruit.cmcnu.or.kr/cmcbucheon/application/appView.do?seq_no=16145&cPage=1"
+    },
+    {
+      "id": "ru-e8d5ecf30c829",
+      "month": "2026-04",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://recruit.cmcnu.or.kr/cmcbucheon/application/appView.do?seq_no=15883&cPage=1"
     }
   ],
   "인제대학교 해운대백병원": [
@@ -10463,14 +10463,6 @@
   ],
   "원광대학교병원": [
     {
-      "id": "efa8508611580dee",
-      "month": "2026-12",
-      "field": "2027년 원광대학교병원 상반기 공개채용 공고",
-      "type": "정규직",
-      "dept": "기타",
-      "deadline": "2027-01-18"
-    },
-    {
       "id": "d2354fdc3178d7d2",
       "month": "2027-01",
       "field": "2027년 원광대학교병원 상반기 공개채용 공고",
@@ -10479,13 +10471,12 @@
       "deadline": "2027-01-18"
     },
     {
-      "id": "bf-e028836adceb6",
-      "month": "2025-12",
-      "field": "상반기 공채 (영상의학과·방사선종양학과) 인턴",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://jasoseol.com/recruit/101750"
+      "id": "efa8508611580dee",
+      "month": "2026-12",
+      "field": "2027년 원광대학교병원 상반기 공개채용 공고",
+      "type": "정규직",
+      "dept": "기타",
+      "deadline": "2027-01-18"
     },
     {
       "id": "bf-72524a3fa126c",
@@ -10495,6 +10486,15 @@
       "dept": "영상의학과",
       "deadline": "",
       "src": "https://jasoseol.com/recruit/104754"
+    },
+    {
+      "id": "bf-e028836adceb6",
+      "month": "2025-12",
+      "field": "상반기 공채 (영상의학과·방사선종양학과) 인턴",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://jasoseol.com/recruit/101750"
     }
   ],
   "창원경상국립대학교병원": [
@@ -10656,15 +10656,6 @@
       "deadline": "2027-01-12"
     },
     {
-      "id": "of-2f88eb53d4770",
-      "month": "2025-12",
-      "field": "영상의학과 계약직",
-      "type": "계약직",
-      "dept": "영상의학과",
-      "deadline": "",
-      "src": "https://www.dkuh.co.kr/board5/bbs/board?bo_table=01_03_05"
-    },
-    {
       "id": "of-8af9d176d8490",
       "month": "2026-11",
       "field": "영상의학과 계약직",
@@ -10793,6 +10784,15 @@
     {
       "id": "of-f6fce1c5e8ccc",
       "month": "2026-02",
+      "field": "영상의학과 계약직",
+      "type": "계약직",
+      "dept": "영상의학과",
+      "deadline": "",
+      "src": "https://www.dkuh.co.kr/board5/bbs/board?bo_table=01_03_05"
+    },
+    {
+      "id": "of-2f88eb53d4770",
+      "month": "2025-12",
       "field": "영상의학과 계약직",
       "type": "계약직",
       "dept": "영상의학과",
