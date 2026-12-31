@@ -7095,7 +7095,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "89f0ef05de8f68a0": {
       "req": "",
@@ -7107,7 +7111,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4d16f7769216841b": {
       "req": "졸업(예정)자·방사선사 면허 소지자·병역필/면제. 심혈관조영 경력은 우대",
@@ -7969,7 +7977,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "c715ec0da679088c": {
       "req": "",
@@ -8076,7 +8089,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "165f6f773c8e58cd": {
       "req": "초음파 해당업무 3년 이상 경력. 게시판은 ~12/31, 공고 그림은 ~1/15로 서로 다름",
@@ -16029,7 +16046,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "0ac3935419a31b4d": {
       "req": "",
@@ -16041,7 +16063,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "69860204e49b5712": {
       "req": "",
@@ -16053,7 +16079,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "e2dfffe48decd9c8": {
       "req": "",
@@ -16065,7 +16095,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "93b1edd243a7c525": {
       "req": "",
@@ -16077,7 +16112,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8c672506a1be4fca": {
       "req": "",
@@ -16089,7 +16128,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "5ad53e644368b642": {
       "req": "",
@@ -16118,7 +16161,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4a4d8ca89cdf68c2": {
       "req": "",
@@ -16130,7 +16177,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "e540ed016c33e6ad": {
       "req": "",
@@ -16142,7 +16194,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d9d77ca942a8c29b": {
       "req": "",
@@ -16154,7 +16210,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0c618b9bc7efbec0": {
       "req": "",
@@ -16167,7 +16227,12 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "emp": "정규직"
+      "emp": "정규직",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "7a57fcd8d1e87d6f": {
       "req": "",
@@ -16179,7 +16244,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "eb6134748131688c": {
       "req": "공고 경력란: 경력 1년 이상",
@@ -18898,7 +18967,12 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "23d03f3834b6e2f9": {
       "req": "",
@@ -19048,7 +19122,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9dab7b110c2838d5": {
       "req": "",
@@ -19061,7 +19139,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "6d05ba5fb1088b08": {
       "req": "",
@@ -19074,7 +19156,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "efa8508611580dee": {
       "auto": true,
@@ -19090,7 +19176,7 @@
       "req": "공고 경력란: 경력무관",
       "block": false,
       "rv": 4,
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-31",
       "gt_srv": 2,
       "gtd_srv": "2026-12-31"
