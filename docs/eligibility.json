@@ -1984,7 +1984,11 @@
       "sver": 1,
       "sd_for": "2027-04-05",
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "926c207948b11f76": {
       "req": "",
@@ -3905,7 +3909,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3802822",
       "sver": 1,
       "sd_for": "2027-01-06",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3572f6609f5d279d": {
       "req": "",
@@ -4338,7 +4346,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806215",
       "sver": 1,
       "sd_for": "2027-03-22",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "11e8cb5f4e93e544": {
       "req": "",
@@ -6469,7 +6481,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "27f5b544cc0c4df7": {
       "req": "",
@@ -6481,7 +6497,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "23f54b7d3f0b0683": {
       "req": "",
@@ -6493,7 +6513,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "1fc2c18de4f22049": {
       "req": "",
@@ -7232,7 +7256,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "accfba322b2be4b4": {
       "req": "",
@@ -7777,7 +7805,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "sdl": "2099-12-31"
+      "sdl": "2099-12-31",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "718c594d01d29aa2": {
       "req": "",
@@ -10441,7 +10473,11 @@
       "sd_for": "2027-03-23",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d92bc66061c184a9": {
       "req": "",
@@ -10579,7 +10615,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "1ca0f7be190fb787": {
       "req": "",
@@ -10591,7 +10632,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "519d112bb5693e35": {
       "req": "",
@@ -10603,7 +10648,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "53e4724135f5cf92": {
       "req": "",
@@ -10615,7 +10664,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4adaa4455f2ab1ff": {
       "req": "",
@@ -10627,7 +10680,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d3bfc54fe506184e": {
       "req": "",
@@ -10639,7 +10696,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "c2dcf2848bbcb168": {
       "req": "",
@@ -10651,7 +10712,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7e0d356658669885": {
       "req": "",
@@ -10663,7 +10728,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "fe56046e5774eeff": {
       "req": "",
@@ -10675,7 +10744,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "c8d73435ba5312c9": {
       "req": "",
@@ -10687,7 +10760,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8437724ef55f6a14": {
       "req": "",
@@ -10699,7 +10776,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "2743257632028752": {
       "req": "",
@@ -10711,7 +10792,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "ae23948637699494": {
       "req": "",
@@ -10723,7 +10808,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "03aaefaa3749335f": {
       "req": "",
@@ -10735,7 +10825,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "ad2aaf5f8a444ae6": {
       "req": "",
@@ -10747,7 +10841,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "16d73bbd91c974b2": {
       "req": "",
@@ -10759,7 +10857,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "888c2396af24fcc0": {
       "req": "",
@@ -10771,7 +10873,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9,
+      "roll": true
     },
     "9190d2919a3a06d5": {
       "req": "",
@@ -10783,7 +10890,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "1bff7de776610350": {
       "req": "",
@@ -10795,7 +10906,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "1bc6cb949989e721": {
       "req": "",
@@ -16863,7 +16978,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4cfa9e29216fec42": {
       "req": "",
@@ -16876,7 +16995,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "55bbe39ed49c0cce": {
       "req": "",
