@@ -978,8 +978,8 @@
       "specs": [
         "경력"
       ],
-      "salary": "",
-      "salary_est": 0,
+      "salary": "연봉 6,785만",
+      "salary_est": 6785,
       "start": "2026-12-31",
       "deadline": "2027-01-03",
       "closed": false,
@@ -988,7 +988,8 @@
       "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
       "first_seen": "2026-12-30 18:40",
       "_source_portal": "jobkorea_general",
-      "_verified": "2026-12-31 10:19"
+      "_verified": "2026-12-31 10:19",
+      "_salary_checked": true
     },
     {
       "id": "e07cf8bd5a821c95",
@@ -8326,8 +8327,8 @@
         "신입",
         "경력"
       ],
-      "salary": "",
-      "salary_est": 0,
+      "salary": "월 500만 (연 ~6,000만)",
+      "salary_est": 6000,
       "start": "2026-12-31",
       "deadline": "2027-01-16",
       "closed": false,
@@ -8336,7 +8337,8 @@
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40",
       "_source_portal": "saramin_general",
-      "_verified": "2026-12-31 10:19"
+      "_verified": "2026-12-31 10:19",
+      "_salary_checked": true
     },
     {
       "id": "db1732106821ff70",
@@ -14063,8 +14065,8 @@
         "경력",
         "단시간"
       ],
-      "salary": "",
-      "salary_est": 0,
+      "salary": "월 500만 (연 ~6,000만)",
+      "salary_est": 6000,
       "start": "2026-12-31",
       "deadline": "2099-12-31",
       "closed": false,
@@ -14073,7 +14075,8 @@
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-26 14:09",
       "_source_portal": "medijob_daily",
-      "_verified": "2026-12-31 10:19"
+      "_verified": "2026-12-31 10:19",
+      "_salary_checked": true
     },
     {
       "id": "4cd40d251f02a196",
@@ -18178,8 +18181,8 @@
         "경력",
         "단시간"
       ],
-      "salary": "",
-      "salary_est": 0,
+      "salary": "월 800만 (연 ~9,600만)",
+      "salary_est": 9600,
       "start": "2026-12-31",
       "deadline": "2099-12-31",
       "closed": false,
@@ -18188,7 +18191,8 @@
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-30 18:40",
       "_source_portal": "medijob_daily",
-      "_verified": "2026-12-31 10:19"
+      "_verified": "2026-12-31 10:19",
+      "_salary_checked": true
     },
     {
       "id": "9de83973195d7c9f",
@@ -24971,8 +24975,8 @@
         "경력",
         "단시간"
       ],
-      "salary": "",
-      "salary_est": 0,
+      "salary": "월 500만 (연 ~6,000만)",
+      "salary_est": 6000,
       "start": "2026-12-31",
       "deadline": "2099-12-31",
       "closed": false,
@@ -24981,7 +24985,8 @@
       "site": "https://www.medijob.cc/rec/cag/rec_cag_101",
       "first_seen": "2026-12-31 10:19",
       "_source_portal": "medijob_daily",
-      "_verified": "2026-12-31 10:19"
+      "_verified": "2026-12-31 10:19",
+      "_salary_checked": true
     },
     {
       "id": "93a66f670fb93b76",
@@ -31349,17 +31354,17 @@
         "신입",
         "경력"
       ],
-      "salary": "",
-      "salary_est": 0,
+      "salary": "연봉 8,299만",
+      "salary_est": 8299,
       "start": "2026-12-31",
-      "deadline": "",
+      "deadline": "2026-12-31",
       "closed": false,
       "note": "인크루트 수집",
       "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612230000027",
       "site": "https://search.incruit.com/list/search.asp?col=job&kw=%EC%A2%85%ED%95%A9%EB%B3%91%EC%9B%90+%EB%B0%A9%EC%82%AC%EC%84%A0%EC%82%AC",
-      "first_seen": "2026-12-31 10:43",
+      "first_seen": "2026-12-31 11:06",
       "_source_portal": "incruit_general",
-      "_verified": "2026-12-31 10:43",
+      "_verified": "2026-12-31 11:06",
       "_salary_checked": true
     },
     {
@@ -32671,23 +32676,6 @@
       "ri_hint": ""
     },
     {
-      "id": "728b8dc02a4a80c5",
-      "org": "가천대학교산학협력단",
-      "title": "의료기 인허가 담당 모집",
-      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55901696",
-      "deadline": "2027-01-21",
-      "days_left": 21,
-      "region": [
-        "인천",
-        "인천 남동구"
-      ],
-      "category": "의료기기·CAS/FSE",
-      "source": "사람인",
-      "salary": "",
-      "salary_est": 0,
-      "ri_hint": ""
-    },
-    {
       "id": "44b9cf4f3a05cc3d",
       "org": "(주)위더스케어",
       "title": "삼성메디슨(대리점) 초음파 소노그래퍼 / 임상(신규/경력) 채용",
@@ -32874,5 +32862,6 @@
       "salary_est": 0,
       "ri_hint": ""
     }
-  ]
+  ],
+  "alt_synced_ts": 1798682921
 }
