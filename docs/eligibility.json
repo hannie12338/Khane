@@ -7001,7 +7001,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "e05ceddf9798cb23": {
       "req": "",
@@ -7013,7 +7017,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "85a14f474902ff92": {
       "req": "",
@@ -7025,7 +7033,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "cb75456c35df783b": {
       "req": "",
@@ -7946,7 +7958,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0477c96e4864c091": {
       "req": "",
@@ -7958,7 +7974,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "12fde9cf2b24f77c": {
       "req": "",
@@ -7970,7 +7990,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f025f61895b47aa1": {
       "req": "",
@@ -12305,7 +12329,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "cec9350e6e4c4382": {
       "req": "",
@@ -13539,7 +13567,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "6e3deca1dfe4e7d9": {
       "req": "",
@@ -15145,7 +15177,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f848500e5c905bfb": {
       "req": "",
@@ -15174,7 +15210,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "84fdb41642d7c680": {
       "req": "",
@@ -15186,7 +15226,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "748e1f56a873fa98": {
       "req": "",
@@ -15198,7 +15242,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "eb0ae8441a18a8fc": {
       "req": "",
@@ -15210,7 +15258,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "378ccf14341d9fb3": {
       "req": "",
@@ -15222,7 +15274,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "c26bdde1828823d1": {
       "req": "",
@@ -15234,7 +15290,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d1d761a9028d425b": {
       "req": "",
@@ -15246,7 +15306,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9a9238114a61270d": {
       "req": "",
@@ -15258,7 +15322,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "2f0d6e600db4ecaa": {
       "req": "",
@@ -15270,7 +15338,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f3992f4d7777ee97": {
       "req": "",
@@ -15282,7 +15354,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "607265061176a27d": {
       "req": "",
@@ -15294,7 +15370,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "1697d119dc97a088": {
       "req": "",
@@ -15306,7 +15386,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "85dbb18d97db4b0d": {
       "req": "",
@@ -15318,7 +15402,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "864c1e1431ee8701": {
       "req": "",
@@ -15330,7 +15418,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7b63ea8148c8a878": {
       "req": "",
@@ -15342,7 +15434,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "b004c76131aa018c": {
       "req": "",
@@ -15354,7 +15450,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3fde4d24992f1b7f": {
       "req": "",
@@ -15366,7 +15466,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7bdd647c010d3e02": {
       "req": "",
@@ -18469,7 +18573,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "fd886f9331d94004": {
       "req": "",
@@ -18737,8 +18845,45 @@
       "req": "",
       "block": false,
       "rv": 4,
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gtd_srv": "2026-12-31"
+    },
+    "b0f72f9c08eb8f62": {
+      "req": "공고 경력란: 경력 1년 이상",
+      "block": true,
+      "auto": true,
+      "sdl": "2027-01-06",
+      "time": "17:00",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55973823",
+      "sver": 1,
+      "sd_for": "2027-01-06",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2027-01-06",
+      "cv": 1,
+      "rv": 4,
+      "gt_srv": 2,
+      "gtd_srv": "2026-12-31"
+    },
+    "e8727e296f49aeab": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-30",
+      "time": "23:59",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55973589",
+      "sver": 1,
+      "sd_for": "2027-01-30",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2027-01-30",
+      "cv": 1,
+      "rv": 4,
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "cond": "경력 무관 · 계약 1년"
     }
   },
   "wk": {
