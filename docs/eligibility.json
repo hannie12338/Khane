@@ -6937,7 +6937,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8e696595b8e67d89": {
       "req": "",
@@ -6949,7 +6953,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "2fd47d3d40771c26": {
       "req": "",
@@ -6961,7 +6969,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f8f3ba7a39bff541": {
       "req": "",
@@ -7849,7 +7861,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0ace246365b313b1": {
       "req": "",
@@ -7861,7 +7877,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "99cf9f67b19a4e67": {
       "req": "",
@@ -7873,7 +7893,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "dd464d2274c90f93": {
       "req": "",
@@ -10802,7 +10827,11 @@
       "sd_for": "2027-04-05",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4651ee5e63f85bbf": {
       "req": "",
@@ -12244,7 +12273,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7fc55a81edf77cc5": {
       "req": "",
@@ -14356,7 +14389,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "041df4e329ad7d32": {
       "req": "",
@@ -14368,7 +14405,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "883a980f76c36c3d": {
       "req": "",
@@ -14380,7 +14421,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "52a86e58869b729c": {
       "req": "",
@@ -14392,7 +14437,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "73836f054092fa7c": {
       "req": "",
@@ -14404,7 +14453,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0da7be88a737d718": {
       "req": "",
@@ -14416,7 +14469,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f4a682919527f42a": {
       "req": "",
@@ -14428,7 +14485,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3437e16fdbad002d": {
       "req": "",
@@ -14440,7 +14501,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "516949c1fdd14fc3": {
       "req": "",
@@ -14452,7 +14517,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9a152c20fd9c67b9": {
       "req": "",
@@ -14464,7 +14533,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "2fda08bcb6e27437": {
       "req": "",
@@ -14476,7 +14549,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f74a647c6e194063": {
       "req": "",
@@ -14488,7 +14565,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f06dd718b3bfe846": {
       "req": "",
@@ -14500,7 +14581,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d81367a9de05a8d9": {
       "req": "",
@@ -14512,7 +14597,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "29894ffbaee516c6": {
       "req": "",
@@ -14524,7 +14613,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "c6db55730c344302": {
       "req": "",
@@ -14536,7 +14629,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "45cb2dc5b6e0d1e9": {
       "req": "",
@@ -14548,7 +14645,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a02a2aaaaa00e8f9": {
       "req": "",
@@ -14560,7 +14661,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8b7a92b86a999aef": {
       "req": "",
@@ -14572,7 +14677,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9,
+      "roll": true
     },
     "c6ebdaef71287305": {
       "req": "",
@@ -14584,7 +14694,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "e9558fd8e79a4760": {
       "req": "",
@@ -14596,7 +14710,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "8a15e8f36cc306a3": {
       "req": "",
@@ -18522,6 +18641,23 @@
       "lic": false,
       "gv": 9,
       "cond": "경력 무관 · 계약 1년"
+    },
+    "b0f72f9c08eb8f62": {
+      "req": "공고 경력란: 경력 1년 이상",
+      "block": true,
+      "auto": true,
+      "sdl": "2027-01-06",
+      "time": "17:00",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55973823",
+      "sver": 1,
+      "sd_for": "2027-01-06",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2027-01-06",
+      "cv": 1,
+      "rv": 4,
+      "gt": 1,
+      "gtd": "2026-12-31"
     }
   },
   "wk": {
