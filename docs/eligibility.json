@@ -7017,7 +7017,7 @@
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50429232",
       "sver": 1,
-      "sd_for": "2027-01-24",
+      "sd_for": "2026-12-31",
       "tv": 3,
       "td": "2027-01-24",
       "grad": false,
@@ -7025,8 +7025,8 @@
       "gv": 8,
       "lic": false,
       "cv": 1,
-      "sdl": "2027-01-24",
-      "sday": "2026-12-30"
+      "sday": "2026-12-31",
+      "sdl": "2027-01-24"
     },
     "5e3d3c03d0f42e34": {
       "req": "공고 경력란: 경력 3년↑",
@@ -7050,18 +7050,20 @@
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002111",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55867561",
       "sver": 1,
-      "sd_for": "2099-12-31",
-      "time": "",
+      "sd_for": "2026-12-31",
+      "time": "23:59",
       "tv": 3,
-      "td": "2099-12-31",
+      "td": "2026-12-31",
       "gt_srv": 4,
       "gt": 5,
       "gtd": "2026-12-31",
       "cv": 1,
-      "sday": "2026-12-30",
-      "gtd_srv": "2026-12-31"
+      "sday": "2026-12-31",
+      "gtd_srv": "2026-12-31",
+      "sdl": "2026-12-31",
+      "time_site": true
     },
     "1190825f06196cac": {
       "req": "공고 경력란: 경력무관",
@@ -14782,7 +14784,7 @@
       "tv": 3,
       "td": "2027-02-01",
       "cv": 1,
-      "gt": 1,
+      "gt": 2,
       "gtd": "2026-12-31",
       "gt_srv": 2,
       "gtd_srv": "2026-12-31"
@@ -15139,10 +15141,9 @@
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "sdl": "2099-12-31",
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55950912",
       "sver": 1,
-      "sd_for": "2099-12-31",
+      "sd_for": "2027-01-29",
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
@@ -15152,7 +15153,8 @@
       "gno": false,
       "lic": true,
       "gv": 8,
-      "roll": true
+      "roll": true,
+      "sdl": "2099-12-31"
     },
     "bf7c98429e743041": {
       "req": "공고 경력란: 경력무관",
@@ -15188,7 +15190,11 @@
       "td": "2027-01-03",
       "cv": 1,
       "gt_srv": 1,
-      "gtd_srv": "2026-12-31"
+      "gtd_srv": "2026-12-31",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 8
     },
     "bcd4de87501d6efd": {
       "req": "공고 경력란: 경력 1년이상",
@@ -15208,6 +15214,69 @@
       "gno": false,
       "lic": false,
       "gv": 8
+    },
+    "f461dbf7edefeb45": {
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "auto": true,
+      "sdl": "2027-01-10",
+      "time": "23:59",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55970193",
+      "sver": 1,
+      "sd_for": "2027-01-10",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2027-01-10",
+      "cv": 1,
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 8
+    },
+    "3e3c0d65aea3472f": {
+      "req": "공고 경력란: 신입/경력",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55830767",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": "",
+      "cv": 1,
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 8
+    },
+    "0fcb6f83159f04ab": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "site_closed": true,
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3808784",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "482e0d5b74dbee2d": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3809394",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
     }
   },
   "wk": {
