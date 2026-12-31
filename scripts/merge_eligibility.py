@@ -21,6 +21,8 @@ def merge(mine, theirs):
                 merged["tv"] = old["tv"]
             if old.get("td"):
                 merged["td"] = old["td"]
+        if old.get("cond") and not merged.get("cond"):
+            merged["cond"] = old["cond"]
         if (old.get("sver", 0), old.get("sday") or "") > (merged.get("sver", 0), merged.get("sday") or ""):
             for k in ("su", "sver", "sd_for", "sday", "sdl", "site_closed", "time", "time_site", "tv", "td"):
                 if k in old:

@@ -125,6 +125,89 @@ def license_only(text: str) -> bool:
     return bool(_LIC_ONLY.search(text)) and not grad_ok(text) and not grad_no(text)
 
 
+# ── 근무 조건 한 줄(학점·계약기간·교대·콜): 화면의 '조건:' 줄에 붙는다. 확실한 표현만 읽고, 애매하면 비워 둔다 ──
+_GPA = re.compile(r"(?:평점|학점|성적)[^■○●▪※]{0,25}?4\.([35])\s*(?:점\s*)?만점[^■○●▪※\d]{0,12}?([234]\.\d{1,2})\s*(?:점\s*)?이상")
+_TERM_HEAD = r"(?:계약|근무|채용|고용)\s*기간\s*(?:은|:|：|-)?\s*"
+_TERM_FROM = r"(?:채용|임용|입사)\s*(?:예정)?\s*(?:시|일)\s*(?:로?부터)?\s*"  # 표에서는 '계약기간' 글자와 값이 떨어져 있다
+_TERM_DATE = re.compile(r"(?:" + _TERM_HEAD + r"[^■●▪※]{0,30}?|" + _TERM_FROM + r")[~∼～-]\s*(?:20|[‘’'`]\s*)(\d{2})\s*[.년-]\s*(\d{1,2})\s*[.월-]\s*(\d{1,2})")
+_TERM_LEN = re.compile(r"(?:" + _TERM_HEAD + r"(?:" + _TERM_FROM + r"[~∼～-]?\s*)?|" + _TERM_FROM + r"[~∼～-]\s*)(최대\s*)?(?:약\s*)?(?:(\d)\s*년)?\s*(?:(\d{1,2})\s*개월)?(?!\s*(?:이상|미만|이내|전|후))")
+_TERM_BARE = re.compile(r"계약직\s*\(?\s*(?:(\d)\s*년|(\d{1,2})\s*개월)(?!\s*(?:이상|미만|이내|차))")
+_SHIFT = re.compile(r"([23])\s*교대")
+_CALL = re.compile(r"on[\s-]*call|온\s*콜|콜\s*(?:대기|당직|근무)|call\s*당직|응급\s*콜", re.I)
+_DUTY = re.compile(r"당직\s*(?:근무|전담|업무|있음|有|가능)|(?:월|한\s*달)\s*(?:에\s*)?(?:\d\s*[~∼-]?\s*\d?\s*(?:번|회)\s*)?당직|야간\s*\(?\s*당직")
+_NIGHT = re.compile(r"방사선사\s*\(?\s*야간\s*전담|야간\s*전담\s*\)?\s*방사선사")
+_BIWEEKLY = re.compile(r"(?:토요일?|\(토\)|토)[^■○●▪※월]{0,25}?격주|격주\s*\(?\s*토")
+_ANY_CAREER = re.compile(r"경력\s*(?:사항\s*)?[:：]?\s*(?:무관|관계\s*없음)|신입\s*(?:도\s*)?(?:지원\s*)?가능")
+
+
+def auto_req(req: Optional[str]) -> bool:
+    """req 가 프로그램이 쓴 문구인가(비어 있거나 정해진 문구). 사람이 원문을 보고 적은 것이면 False."""
+    return not req or bool(re.search(r"원문(?:도|에서)?\s*확인|^공고 경력란:|^방사선사 지원자격:|^경력 보유자 필요$", req))
+
+
+def work_terms(text: str) -> str:
+    """본문에서 확실히 읽히는 근무 조건만 ' · '로 이어 돌려준다. 여러 직종 공고는 방사선사 칸에 붙은 것만 본다."""
+    text = re.sub(r"\s+", " ", text or "")
+    multi = multi_job(text)
+
+    def other_row(start: int) -> bool:
+        """표에서 이 값 바로 앞에 나온 직종이 다른 직종인가(값 뒤에 다음 줄의 '방사선사'가 붙어 있을 수 있다)."""
+        head = text[max(0, start - NEAR_JOB):start]
+        rad = max((m.end() for m in _RAD_JOB.finditer(head)), default=-1)
+        return max((m.end() for m in _OTHER_JOB.finditer(head)), default=-1) > rad
+
+    def first(rx: "re.Pattern[str]"):
+        for m in rx.finditer(text):
+            if not any(m.groups()) and rx in (_TERM_LEN, _TERM_BARE):
+                continue
+            tail = text[m.end():m.end() + 14]
+            if re.search(r"^[^■○●▪•※,]{0,9}우대|^\s*(?:은|는|이|근무|업무)?\s*(?:없|無|면제|안\s*함)|^\s*(?:근무)?\s*(?:또는|or\b|혹은)|^\s*(?:근무)?\s*(?:자에게|부서)", tail):
+                continue
+            if multi and (other_job_span(text, m.start(), m.end())
+                          or (rx in (_TERM_DATE, _TERM_LEN, _TERM_BARE) and other_row(m.start()))):
+                continue
+            return m
+        return None
+
+    def length(years: Optional[str], months: Optional[str]) -> str:
+        total = int(years or 0) * 12 + int(months or 0)
+        return " ".join(x for x in (f"{total // 12}년" if total >= 12 else "", f"{total % 12}개월" if total % 12 else "") if x)
+
+    out: List[str] = []
+    m = first(_GPA)
+    if m:
+        out.append(f"학점 {m.group(2)}/4.{m.group(1)} 이상 필수")
+    if first(_ANY_CAREER):
+        out.append("경력 무관")
+    m = first(_TERM_DATE)
+    if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(3)) <= 31:
+        out.append(f"~20{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}")
+    else:
+        m = first(_TERM_LEN)
+        if m and (m.group(2) or m.group(3)):
+            out.append(f"계약 {'최대 ' if m.group(1) else ''}{length(m.group(2), m.group(3))}")
+        else:
+            m = first(_TERM_BARE)
+            # 정규직과 계약직을 함께 적었거나 기간이 여러 가지면 어느 쪽인지 알 수 없어 비워 둔다
+            kinds = {x.groups() for x in _TERM_BARE.finditer(text) if any(x.groups())}
+            both = m and (re.search(r"정규직\s*(?:\([^)]*\))?\s*,\s*$", text[:m.start()])
+                          or re.match(r"\s*(?:\([^)]*\))?\s*,\s*정규직(?!\s*전환)", text[m.end():]))
+            if m and not both and len(kinds) == 1:
+                out.append(f"계약 {length(m.group(1), m.group(2))}")
+    if first(_NIGHT):
+        out.append("야간전담")
+    m = first(_SHIFT)
+    if m:
+        out.append(f"{m.group(1)}교대")
+    if first(_CALL):
+        out.append("콜 근무 있음")
+    elif first(_DUTY):
+        out.append("당직 있음")
+    if first(_BIWEEKLY):
+        out.append("토요일 격주")
+    return " · ".join(out)
+
+
 _SECTION = re.compile(r"응시\s*자격|지원\s*자격|자격\s*요건|자격\s*조건|필수\s*(?:사항|조건)|\[필수\]")
 _EXP = re.compile(
     r"(?:\d{3}\s*병상[^.■○●▪]{0,40}?)?"
@@ -974,7 +1057,7 @@ def update_eligibility(
         title = j.get("field") or ""
         found = grad_ok(title)
         body, unread = "", False
-        if not found:
+        if not found or not clinic:  # 제목에 졸예가 적혀 있어도 병원 공고는 근무 조건을 읽으러 간다
             begin(jid)
             try:
                 if reader and custom:
@@ -984,7 +1067,7 @@ def update_eligibility(
                     info = agg_detail(url, getter)
                     raw = info["raw"] if info else getter(url)
                     body = info["body"] if info else page_text(raw)
-                if not grad_ok(body) and not clinic:  # 글에 없으면 본문 그림도 읽는다
+                if not clinic and not (grad_ok(body) and work_terms(body)):  # 글에 없으면 본문 그림도 읽는다
                     pictures = image_urls(raw, url)
                     seen = ocr_images(pictures, image_getter)
                     unread = bool(pictures) and not seen
@@ -992,7 +1075,7 @@ def update_eligibility(
             except Exception as e:
                 print(f"[eligibility 졸예] {j.get('org')}: {e}")
                 body = ""
-            found = grad_ok(body)
+            found = found or grad_ok(body)
             checked += 1
             lic = license_only(body)
             # 못 읽었으면 '없음'으로 단정하지 않는다
@@ -1007,6 +1090,10 @@ def update_eligibility(
         entry.update({"grad": found, "gno": no, "lic": (not found) and license_only(body), "gv": GRAD_VER})
         if rolling_close(body):
             entry["roll"] = True
+        if body and not clinic and auto_req(entry.get("req")):  # 사람이 적은 조건이 있으면 덧붙이지 않는다
+            terms = work_terms(body)
+            if terms:
+                entry["cond"] = terms
         if body and not clinic and entry.get("auto") and entry.get("req") in ("", UNKNOWN, None):  # 읽은 김에 경력 조건도
             result = classify_agg(info["career"], body) if info else classify(body, title)
             if result["req"] != UNKNOWN:

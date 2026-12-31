@@ -227,9 +227,10 @@ def main():
         test_grad_tag_in_alert,
         test_public_hospital_boards,
         test_server_restarts_on_new_code,
+        test_work_terms,
     ):
         fn()
-    print("ALL 19 BACKEND UNIT TESTS PASSED")
+    print("ALL 20 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -772,6 +773,47 @@ def test_audit_fixes_1231():
     assert [j["id"] for j in merge_jobs({"jobs": []}, {"jobs": [new]})["jobs"]] == ["n"]
     assert not merge_jobs({"jobs": []}, {"jobs": [{**new, "unalerted": False}]})["jobs"]
     print("PASS test_audit_fixes_1231")
+
+
+def test_work_terms():
+    """새 공고 본문에서 근무 조건 읽기: 확실한 것만, 다른 직종 칸·없다는 말·둘 중 하나인 조건은 비워 둔다."""
+    import tempfile
+    from pathlib import Path
+    from src import eligibility as e
+    from scripts.merge_eligibility import merge
+    for text, want in (
+        ("방사선사 면허 소지자, 최종학력 평점 (4.5만점 기준) 3.0 이상인 자", "학점 3.0/4.5 이상 필수"),
+        ("영상의학팀 방사선사 • 계약기간: 1년 • 주 40시간 근무, 3교대 근무", "계약 1년 · 3교대"),
+        ("방사선사 계약기간 22개월", "계약 1년 10개월"),
+        ("채용기간 보수 방사선사 1명 검진 업무 채용 시부터 ~ 2027.12.31.", "~2027-12-31"),
+        ("방사선사 경력 무관(신입 지원 가능) On Call 근무 가능자 토 08:30~13:00(격주)", "경력 무관 · 콜 근무 있음 · 토요일 격주"),
+        ("치과위생사 면허 소지자 * 계약기간: 임용일로부터 ~ 2027.9.30.까지 방사선사 1명 상근 * 계약기간: 임용일로부터 ~ 2027.5.31.까지", "~2027-05-31"),
+        ("방사선사 C-arm 및 야간 당직 없습니다.", ""),
+        ("방사선사 정규직 (수습 3개월), 계약직 3개월", ""),
+        ("방사선사 3교대 근무 또는 통상근무", ""),
+        ("방사선사 당직근무 가능자 우대", ""),
+        ("방사선사 접수기간 2026.12.28 ~ 2027.01.04", ""),
+        ("", ""),
+    ):
+        assert e.work_terms(text) == want, (text, e.work_terms(text))
+    assert e.auto_req("") and e.auto_req(e.UNKNOWN) and e.auto_req("필수 경력 조건 안 보임 (원문도 확인)")
+    assert not e.auto_req("경력 조건 없음 · 3교대") and not e.auto_req("경력 무관")
+    body = "<p>영상의학과 방사선사 채용. 지원자격: 방사선사 면허 소지자. 계약기간: 1년. 3교대 근무.</p>" + "안내 " * 40
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "e.json"
+        base = {"tier": "상급종합", "deadline": "2027-01-20", "closed": False, "site": "https://h.example/list"}
+        jobs = [{**base, "id": "new", "org": "가", "field": "방사선사 채용", "url": "https://h.example/1"},
+                {**base, "id": "title", "org": "나", "field": "방사선사 채용(졸업예정자 가능)", "url": "https://h.example/2"},
+                {**base, "id": "hand", "org": "다", "field": "방사선사 채용", "url": "https://h.example/3"}]
+        e.save_json(path, {"jobs": {"hand": {"req": "경력 조건 없음 · 2교대", "block": False, "auto": True, "rv": e.REQ_VER}}})
+        e.update_eligibility(jobs, path=path, getter=lambda u: body, image_getter=lambda u: b"", today="2026-12-31")
+        got = e.load_json(path, {})["jobs"]
+    assert got["new"]["cond"] == "계약 1년 · 3교대", got["new"]
+    assert got["title"]["cond"] == "계약 1년 · 3교대" and got["title"]["grad"] is True, got["title"]
+    assert "cond" not in got["hand"] and got["hand"]["req"] == "경력 조건 없음 · 2교대", got["hand"]
+    merged = merge({"jobs": {"a": {"auto": True, "req": ""}}}, {"jobs": {"a": {"auto": True, "req": "", "cond": "3교대"}}})
+    assert merged["jobs"]["a"]["cond"] == "3교대"
+    print("PASS test_work_terms")
 
 
 def test_grad_tag_in_alert():
