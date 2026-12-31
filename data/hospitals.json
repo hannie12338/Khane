@@ -1071,6 +1071,7 @@
     },
     {
       "id": "knta",
+      "geo_restricted_kr": true,
       "adapter": "generic_html",
       "list_url": "https://recruit.knta.or.kr/",
       "more_pages": [
@@ -1093,6 +1094,7 @@
     },
     {
       "id": "kahp",
+      "geo_restricted_kr": true,
       "adapter": "generic_html",
       "list_url": "https://www.kahp.or.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1066",
       "site_url": "https://www.kahp.or.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1066",
