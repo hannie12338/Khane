@@ -2069,21 +2069,6 @@
       "req": "RI취급 일반면허 필수 (원문 확인)",
       "block": false
     },
-    "ba7bf86a173d8792": {
-      "auto": true,
-      "rv": 4,
-      "time": "14:00",
-      "tv": 3,
-      "td": "2026-12-31",
-      "grad": false,
-      "gno": false,
-      "gv": 9,
-      "lic": true,
-      "gt_srv": 1,
-      "gtd_srv": "2026-12-30",
-      "req": "경력 무관 · 약 5개월 · 주말·공휴일 근무 있음",
-      "block": false
-    },
     "a82ad1cdef2135ea": {
       "req": "",
       "block": false,
@@ -6707,7 +6692,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "770aa93eaacb4997": {
       "req": "",
@@ -6719,7 +6708,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9621296e9026e673": {
       "req": "",
@@ -6731,7 +6724,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "c141b17450ba1e67": {
       "req": "",
@@ -6743,7 +6740,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "91bf30c1fc66ddb3": {
       "req": "",
@@ -6755,7 +6756,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "bf917d9f51b10a6e": {
       "req": "",
@@ -7638,7 +7643,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f4a5a90928414aa7": {
       "req": "경력란엔 경력 2년, 본문엔 우대로 표기 · 연 4,200만~4,800만원",
@@ -7667,7 +7676,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f6b096b7553311f1": {
       "req": "",
@@ -9886,7 +9899,11 @@
       "sd_for": "2027-01-23",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "e6aa867b190464e3": {
       "req": "",
@@ -12040,7 +12057,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "9c4ae91d75d74ca0": {
       "req": "",
@@ -12864,7 +12885,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3fb3ea96d1356882": {
       "req": "",
@@ -12876,7 +12901,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9844d51b570462f7": {
       "req": "",
@@ -12888,7 +12917,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "bf28785edaf9228b": {
       "req": "",
@@ -12900,7 +12933,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d00909ef34a73a29": {
       "req": "",
@@ -12912,7 +12949,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "ebade13f04b13a9a": {
       "req": "",
@@ -12924,7 +12965,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "f9c4eeea8dcd8764": {
       "req": "",
@@ -12936,7 +12981,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "6122cfda851b5472": {
       "req": "",
@@ -12948,7 +12997,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "18c95198f740be1a": {
       "req": "",
@@ -12960,7 +13013,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "58ea34c8cd0d01a1": {
       "req": "",
@@ -12972,7 +13029,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "2c017e60beb663ed": {
       "req": "",
@@ -12984,7 +13045,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "78df8923ac6cafb3": {
       "req": "",
@@ -12996,7 +13061,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a1e89442930cddcf": {
       "req": "",
@@ -13008,7 +13077,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "5ae38266eef6ae92": {
       "req": "",
@@ -13020,7 +13093,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4c490fb8ceb21b23": {
       "req": "",
@@ -16709,7 +16786,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "01e0fe0c8c12f74f": {
       "req": "",
@@ -17117,7 +17198,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3a9cad93a58c8176": {
       "req": "",
@@ -17694,7 +17779,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d56d1f4d7612b090": {
       "req": "",
@@ -17707,7 +17796,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "587b9d174d5259ac": {
       "req": "",
@@ -17716,7 +17809,11 @@
       "su": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612170002173",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "sday": "2026-12-31"
+      "sday": "2026-12-31",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "93a66f670fb93b76": {
       "req": "",
@@ -17729,7 +17826,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "e46f03e9a5452463": {
       "req": "",
@@ -18022,6 +18123,22 @@
       "lic": false,
       "gv": 9,
       "cond": "3교대 · 콜 근무 있음"
+    },
+    "84cf6a5123e1286d": {
+      "auto": true,
+      "sdl": "2026-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55925202&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "sver": 1,
+      "sd_for": "2026-12-31",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2026-12-31",
+      "time": "",
+      "req": "",
+      "block": false,
+      "rv": 4,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     }
   },
   "wk": {
