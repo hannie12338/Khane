@@ -19206,19 +19206,21 @@
       "lic": true,
       "gv": 9
     },
-    "ba7bf86a173d8792": {
-      "req": "이미지 공고 — 원문에서 확인 필요",
-      "block": false,
+    "84cf6a5123e1286d": {
       "auto": true,
-      "rv": 4,
-      "time": "14:00",
+      "sdl": "2026-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55925202&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "sver": 1,
+      "sd_for": "2026-12-31",
+      "sday": "2026-12-31",
       "tv": 3,
       "td": "2026-12-31",
-      "grad": false,
-      "gno": false,
-      "lic": true,
-      "gv": 9,
-      "cond": "경력 무관"
+      "time": "",
+      "req": "",
+      "block": false,
+      "rv": 4,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     }
   },
   "wk": {
