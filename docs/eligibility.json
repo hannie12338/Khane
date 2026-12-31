@@ -4200,7 +4200,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3805577",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8bb2ec3a7c8db165": {
       "req": "",
@@ -6772,7 +6776,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "0c050ff61750f89f": {
       "req": "",
@@ -6784,7 +6793,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "ea577384e59e108f": {
       "req": "",
@@ -6796,7 +6809,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0401175195e46a8f": {
       "req": "",
@@ -6808,7 +6825,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "b2701aeb09a4d520": {
       "req": "",
@@ -7692,7 +7713,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "06381f01f4fb4b57": {
       "req": "",
@@ -12073,7 +12098,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3dd59aca41d71c9a": {
       "req": "",
@@ -12085,7 +12114,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "7f01e6fd52aad68b": {
       "req": "",
@@ -12097,7 +12130,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a61754dc44eb48bc": {
       "req": "",
@@ -13109,7 +13146,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "95e31aa07d381141": {
       "req": "",
@@ -13121,7 +13163,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "61b8a6f2d063277e": {
       "req": "",
@@ -13133,7 +13180,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "c874a5f793dca4bd": {
       "req": "",
@@ -13145,7 +13196,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "ddfa398d4609bf82": {
       "req": "",
@@ -13157,7 +13212,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "375d43ec99f92fe0": {
       "req": "",
@@ -13169,7 +13228,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "857f1037662a74d2": {
       "req": "",
@@ -13181,7 +13244,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9,
+      "roll": true
     },
     "32136ade47f48ecb": {
       "req": "",
@@ -13193,7 +13261,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "47f9b580fca43904": {
       "req": "",
@@ -13205,7 +13277,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "15d814426f0d4ed3": {
       "req": "",
@@ -13217,7 +13293,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "6ba148a505c16744": {
       "req": "",
@@ -13229,7 +13309,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "9333483d6060fe2e": {
       "req": "",
@@ -13241,7 +13325,12 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "ca5b2397a03aa490": {
       "req": "",
@@ -13253,7 +13342,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8cc3aa6207b8ff08": {
       "req": "",
@@ -13265,7 +13358,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3b017d92be01cf86": {
       "req": "",
@@ -13277,7 +13374,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0cc6228b9dd2dc7e": {
       "req": "",
@@ -13289,7 +13390,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "b5e526469d656977": {
       "req": "",
@@ -13301,7 +13406,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d637df4974ee12e6": {
       "req": "",
@@ -13313,7 +13422,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4c41f9a9855a5f5b": {
       "req": "",
@@ -13379,7 +13492,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "40f5ddd173822975": {
       "req": "",
@@ -13391,7 +13508,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "894975d39211fb0f": {
       "req": "",
@@ -17843,7 +17964,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "b1e9b550b2c3f6ba": {
       "req": "",
@@ -18124,21 +18249,19 @@
       "gv": 9,
       "cond": "3교대 · 콜 근무 있음"
     },
-    "84cf6a5123e1286d": {
+    "ba7bf86a173d8792": {
+      "req": "이미지 공고 — 원문에서 확인 필요",
+      "block": false,
       "auto": true,
-      "sdl": "2026-12-31",
-      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55925202&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
-      "sver": 1,
-      "sd_for": "2026-12-31",
-      "sday": "2026-12-31",
+      "rv": 4,
+      "time": "14:00",
       "tv": 3,
       "td": "2026-12-31",
-      "time": "",
-      "req": "",
-      "block": false,
-      "rv": 4,
-      "gt_srv": 1,
-      "gtd_srv": "2026-12-31"
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9,
+      "cond": "경력 무관"
     }
   },
   "wk": {
