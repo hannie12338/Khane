@@ -66,6 +66,31 @@ function readSimCertsFromDom(){
   };
 }
 
+// 석차율(%) = 석차 ÷ 전체인원 × 100. 하나라도 비었거나 말이 안 되면 null
+function rankPct(inp){
+  const no = Number(inp?.rank_no), of = Number(inp?.rank_of);
+  if (no >= 1 && of >= no) return no * 100 / of;
+  if (inp?.rank_no || inp?.rank_of) return null;
+  const old = Number(inp?.rank); // 예전에 석차율(%)만 넣어 둔 값
+  return old > 0 && old <= 100 ? old : null;
+}
+function readRankInputs(){
+  const inp = { ...(loadSimProfile().score_inputs || {}) };
+  [["rank_no","simRankNo"],["rank_of","simRankOf"]].forEach(([k, id]) => {
+    const v = Math.round(Number($(id)?.value || 0));
+    if (v > 0) inp[k] = v; else delete inp[k];
+  });
+  return inp;
+}
+function renderRankOut(inp){
+  const el = $("simRankOut"); if (!el) return;
+  const pct = rankPct(inp), no = inp?.rank_no, of = inp?.rank_of;
+  const bad = no && of && Number(no) > Number(of);
+  el.textContent = bad ? "석차가 총인원보다 커요" : pct != null ? `석차율 ${(Math.round(pct * 10) / 10).toFixed(1)}%` : "";
+  el.classList.toggle("bad", !!bad);
+  el.hidden = !el.textContent;
+}
+
 function validateAndReadSimForm(){
   const gpaRaw = ($("simGpa").value ?? "").trim();
   const toeicRaw = ($("simToeic").value ?? "").trim();
@@ -134,7 +159,7 @@ function validateAndReadSimForm(){
       toeic_date: ($("simToeicDate")?.value || "").trim(),
       license_date: ($("simLicenseDate")?.value || "").trim(),
       certs,
-      score_inputs: loadSimProfile().score_inputs || {},
+      score_inputs: readRankInputs(),
     },
   };
 }
@@ -161,6 +186,9 @@ function writeSimForm(p){
   $("simDept").value = v.dept;
   $("simTrack").value = v.track;
   $("simKuksi").value = v.kuksi === "" || v.kuksi == null ? "" : v.kuksi;
+  if ($("simRankNo")) $("simRankNo").value = v.score_inputs?.rank_no ?? "";
+  if ($("simRankOf")) $("simRankOf").value = v.score_inputs?.rank_of ?? "";
+  renderRankOut(v.score_inputs);
   if ($("simAge")) $("simAge").value = v.age === "" || v.age == null ? "" : v.age;
   if ($("simToeicDate")) $("simToeicDate").value = v.toeic_date || "";
   if ($("simLicenseDate")) $("simLicenseDate").value = v.license_date || "";
@@ -247,17 +275,18 @@ async function ensureSimLoaded(){
 let SCORING = null;
 function scoreRule(name){ return SCORING?.hospitals?.[name] || null; }
 function rankPoints(rule, pct){ const row = rule.rank.find(([max]) => pct <= max); return row ? row[1] : null; }
+const NCS_GUESS = 75; // 정답률을 따로 안 넣었을 때 쓰는 가정(%)
+function ncsRate(inp){ return inp.ncs === "" || inp.ncs == null ? NCS_GUESS : Math.max(0, Math.min(100, Number(inp.ncs) || 0)); }
 function quantScore(rule, prof, inp){
-  const rank = inp.rank === "" || inp.rank == null ? null : Number(inp.rank);
+  const rank = rankPct(inp);
   const kuksi = Number(prof.kuksi) > 0 ? Number(prof.kuksi) : null;
   const toeic = validToeic(prof);
-  const edu = rank != null && rank > 0 && rank <= 100 ? rankPoints(rule, rank) : null;
+  const edu = rank != null ? rankPoints(rule, rank) : null;
   const kk = kuksi != null ? kuksi / 250 * rule.weights.kuksi : null;
   const lang = toeic >= (rule.min_toeic || 0) ? toeic / 990 * rule.weights.toeic : 0;
-  const ncsPct = inp.ncs === "" || inp.ncs == null ? null : Math.max(0, Math.min(100, Number(inp.ncs)));
-  const ncs = ncsPct != null ? ncsPct / 100 * rule.weights.ncs : null;
+  const ncs = ncsRate(inp) / 100 * rule.weights.ncs;
   const fixed = edu != null && kk != null ? edu + kk + lang : null;
-  return { edu, kk, lang, ncs, fixed, total: fixed != null && ncs != null ? fixed + ncs : null };
+  return { edu, kk, lang, ncs, fixed, total: fixed != null ? fixed + ncs : null };
 }
 function parseCuts(text){ return (String(text || "").match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n > 0 && n <= 100); }
 function scoreInputs(){
@@ -271,13 +300,16 @@ function scoreInputs(){
 function scoreRowsHtml(rule, name, prof, inp){
   const r = quantScore(rule, prof, inp);
   const f = v => v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1);
+  const pct = rankPct(inp), eduMax = rule.rank[0][1], eduMin = rule.rank[rule.rank.length - 1][1];
+  const rate = ncsRate(inp), items = rule.ncs_items;
   const rows = [
-    ["교육사항 (석차율)", 30, r.edu, r.edu == null ? "석차율을 넣어줘" : `석차율 ${inp.rank}%`],
+    ["교육사항 (석차율)", eduMax, r.edu, r.edu == null ? `위 '내 스펙'에 석차 / 총인원을 넣어 주세요 (지원서에 안 적으면 최하 ${eduMin}점)`
+      : `${inp.rank_no && inp.rank_of ? `${inp.rank_no}등 / ${inp.rank_of}명 = ` : ""}석차율 ${f(pct)}%`],
     ["국가고시", rule.weights.kuksi, r.kk, r.kk == null ? "위 국시 점수 칸을 채워줘" : `${prof.kuksi} / 250`],
     ["어학 (토익)", rule.weights.toeic, r.lang, validToeic(prof) < rule.min_toeic ? (validToeic(prof) < Number(prof.toeic) ? "토익 만료(2년)라 0점" : `${rule.min_toeic} 미만은 0점`) : `${prof.toeic} / 990`],
-    ["NCS 직업기초", rule.weights.ncs, r.ncs, r.ncs == null ? "예상 정답률을 넣어줘" : `${inp.ncs}% 예상`],
+    ["NCS 직업기초", rule.weights.ncs, r.ncs,  `정답률 ${rate}% ${inp.ncs === "" || inp.ncs == null ? "가정" : "예상"}${items ? ` (${items}문항 중 약 ${Math.round(items * rate / 100)}개)` : ""}`],
   ].map(([k, max, v, how]) => `<tr><td>${k}<div class="sc-how">${esc(how)}</div></td><td>${f(v)} / ${max}</td></tr>`).join("");
-  const sum = r.total != null ? `합계 <b>${f(r.total)}점</b>` : r.fixed != null ? `NCS 빼고 <b>${f(r.fixed)}점</b> / 70` : "빈칸을 채우면 합계가 나와요";
+  const sum = r.total != null ? `합계 <b>${f(r.total)}점</b> <span class="sc-how">NCS 빼고 ${f(r.fixed)}점</span>` : "빈칸을 채우면 합계가 나와요";
   const cuts = parseCuts(inp.cuts?.[name]).map(c => {
     if (r.fixed == null) return "";
     const need = (c - r.fixed) / rule.weights.ncs * 100;
@@ -296,7 +328,7 @@ function simVerdict(r){
   if (rule?.type === "quant"){
     const prof = SIM_LAST_PROF || loadSimProfile(), inp = scoreInputs();
     const q = quantScore(rule, prof, inp), cuts = parseCuts(inp.cuts?.[r.name]);
-    if (q.total == null) return v("mid", "점수 계산", "눌러서 석차·NCS 입력");
+    if (q.total == null) return v("mid", "점수 계산", `내 스펙에 ${[q.edu == null && "석차", q.kk == null && "국시 점수"].filter(Boolean).join("·")} 입력`);
     const t = Math.round(q.total * 10) / 10, pts = `예상 ${t.toFixed(1)}점`;
     if (!cuts.length) return v("mid", pts, "커트라인을 넣으면 비교돼요", t);
     const hi = Math.max(...cuts), lo = Math.min(...cuts);
@@ -320,8 +352,7 @@ function simDetailHtml(r, prof, changes){
     const inp = scoreInputs();
     return `<div class="sc-head">배점 <span>${esc(rule.stage)}</span></div>
       <div class="sc-in">
-        <label>석차율 %<input type="number" data-sci="rank" data-sch="${esc(r.name)}" inputmode="decimal" min="0.1" max="100" step="0.1" value="${esc(String(inp.rank ?? ""))}" placeholder="석차÷인원×100"></label>
-        <label>NCS 예상 %<input type="number" data-sci="ncs" data-sch="${esc(r.name)}" inputmode="numeric" min="0" max="100" value="${esc(String(inp.ncs ?? ""))}" placeholder="예: 60"></label>
+        <label>NCS 예상 정답률 %<input type="number" data-sci="ncs" data-sch="${esc(r.name)}" inputmode="numeric" min="0" max="100" value="${esc(String(inp.ncs ?? ""))}" placeholder="비우면 ${NCS_GUESS}"></label>
         <label>아는 커트라인<input type="text" data-sci="cuts" data-sch="${esc(r.name)}" inputmode="text" value="${esc(String(inp.cuts?.[r.name] ?? ""))}" placeholder="예: 80, 75"></label>
       </div><div id="simScoreOut">${scoreRowsHtml(rule, r.name, prof, inp)}</div>
       ${todo([
@@ -983,10 +1014,11 @@ $("simExpTier").addEventListener("change", () => {
   if (isNone) $("simExpMonths").value = 0;
   else if (Number($("simExpMonths").value || 0) === 0) $("simExpMonths").value = 12;
 });
-["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simAge","simRiLevel","simToeicDate","simLicenseDate"].forEach(id => {
+["simDegree","simGpa","simToeic","simExpTier","simExpMonths","simDept","simTrack","simKuksi","simRankNo","simRankOf","simAge","simRiLevel","simToeicDate","simLicenseDate"].forEach(id => {
   if (!$(id)) return;
   $(id).addEventListener("input", () => {
     clearTimeout(SIM_DEBOUNCE);
+    if (id.startsWith("simRank")) renderRankOut(readRankInputs());
     SIM_DEBOUNCE = setTimeout(() => {
       const check = validateAndReadSimForm();
       if (check.ok){

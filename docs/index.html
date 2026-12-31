@@ -1062,6 +1062,11 @@
   .sim-meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
   .sim-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;align-items:start}
   .sim-field{display:flex;flex-direction:column;gap:4px}
+  .sim-rank{display:flex;align-items:center;gap:5px;color:var(--faint)}
+  .sim-rank input{flex:1 1 0;min-width:0;width:0;appearance:textfield;-moz-appearance:textfield}
+  .sim-rank input::-webkit-inner-spin-button,.sim-rank input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .sim-rank-out{font-size:11px;color:var(--muted)}
+  .sim-rank-out.bad{color:var(--warn)}
   .sim-field label{font-size:11.5px;font-weight:650;color:var(--ink-2)}
   .sim-field input:not([type="range"]):not([type="checkbox"]),.sim-field select{
     height:35px;padding:0 10px;border-radius:9px;border:1px solid transparent;
@@ -2331,6 +2336,15 @@
         <div class="sim-field">
           <label for="simGpa">학점 (2.0~4.5)</label>
           <input type="number" id="simGpa" inputmode="decimal" min="2.0" max="4.5" step="0.01" value="3.85">
+        </div>
+        <div class="sim-field" role="group" aria-labelledby="simRankLbl">
+          <label id="simRankLbl" for="simRankNo">학과 석차 / 총인원</label>
+          <div class="sim-rank">
+            <input type="number" id="simRankNo" inputmode="numeric" min="1" step="1" placeholder="석차" aria-label="학과 석차">
+            <span aria-hidden="true">/</span>
+            <input type="number" id="simRankOf" inputmode="numeric" min="1" step="1" placeholder="총인원" aria-label="학과 총인원">
+          </div>
+          <span class="sim-rank-out" id="simRankOut" aria-live="polite" hidden></span>
         </div>
         <div class="sim-field">
           <label for="simToeic">토익 (0~990)</label>
