@@ -2875,7 +2875,7 @@
       "dl_tries_srv": 3,
       "dl_tries": 3,
       "grad": false,
-      "gv": 8,
+      "gv": 9,
       "gno": false,
       "time": "",
       "tv": 3,
@@ -3062,7 +3062,7 @@
       "block": false,
       "auto": true,
       "grad": false,
-      "gv": 8,
+      "gv": 9,
       "gno": false,
       "time": "",
       "tv": 3,
@@ -3602,14 +3602,14 @@
       "block": false,
       "auto": true,
       "dl_tries": 3,
-      "grad": false,
-      "gv": 8,
+      "grad": true,
+      "gv": 9,
       "dl_tries_srv": 3,
       "gno": false,
       "time": "",
       "tv": 3,
       "td": "",
-      "lic": true,
+      "lic": false,
       "roll": true
     },
     "2e7094acc1fc27dc": {
@@ -4515,7 +4515,7 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -4928,7 +4928,7 @@
       "td": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3794214",
       "sver": 1,
       "sd_for": "2099-12-31",
@@ -4947,7 +4947,7 @@
       "td": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1183360",
       "sver": 1,
       "sd_for": "2099-12-31",
@@ -5047,7 +5047,7 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": true,
       "roll": true,
       "sdl": "2099-12-31",
@@ -5082,7 +5082,7 @@
       "td": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3682910",
       "sver": 1,
       "sd_for": "2099-12-31",
@@ -5099,7 +5099,7 @@
       "td": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "su": "https://www.nursejob.co.kr/recruit/recruit_view.php?r_idx=1189334",
       "sver": 1,
       "sd_for": "2099-12-31",
@@ -5120,7 +5120,7 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -5191,7 +5191,7 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": true,
       "roll": true,
       "sdl": "2099-12-31",
@@ -5231,7 +5231,7 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -5265,7 +5265,7 @@
       "sd_for": "2099-12-31",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -5299,7 +5299,7 @@
       "td": "2099-12-31",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3676320",
       "sver": 1,
       "sd_for": "2099-12-31",
@@ -5381,7 +5381,7 @@
       "td": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804395",
       "sver": 1,
       "sd_for": "2099-12-31",
@@ -5401,7 +5401,7 @@
       "sd_for": "2099-12-31",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -5418,7 +5418,7 @@
       "sd_for": "2099-12-31",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -5435,7 +5435,7 @@
       "sd_for": "2099-12-31",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -7174,7 +7174,9 @@
       "sday": "2026-12-31",
       "sdl": "2027-01-23",
       "gt_srv": 2,
-      "gtd_srv": "2026-12-31"
+      "gtd_srv": "2026-12-31",
+      "gt": 1,
+      "gtd": "2026-12-31"
     },
     "1e3e4733dbb5635f": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -7472,7 +7474,7 @@
       "time": "",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "roll": true,
       "cv": 1,
@@ -7523,7 +7525,7 @@
       "time": "",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "roll": true,
       "sdl": "2099-12-31",
@@ -7541,7 +7543,7 @@
       "time": "",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "cv": 1,
       "sdl": "2099-12-31",
@@ -7559,7 +7561,7 @@
       "time": "",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "sdl": "2099-12-31",
       "sday": "2026-12-30"
@@ -7863,7 +7865,7 @@
       "time": "",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": true,
       "roll": true,
       "sdl": "2099-12-31",
@@ -7881,7 +7883,7 @@
       "time": "",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "cv": 1,
       "sdl": "2099-12-31",
@@ -7899,7 +7901,7 @@
       "time": "",
       "grad": true,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "lic": false,
       "cv": 1,
       "sdl": "2099-12-31",
@@ -14027,7 +14029,7 @@
       "grad": false,
       "gno": false,
       "lic": false,
-      "gv": 8,
+      "gv": 9,
       "rv": 4
     },
     "8855d2b01b19edec": {
@@ -14066,7 +14068,7 @@
       "grad": false,
       "gno": false,
       "lic": true,
-      "gv": 8
+      "gv": 9
     },
     "7ba63f57b6c70c66": {
       "req": "공고 경력란: 경력무관",
@@ -14084,7 +14086,7 @@
       "grad": true,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "3a400974fa5599cb": {
       "req": "공고 경력란: 경력무관",
@@ -14103,7 +14105,7 @@
       "grad": false,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "fdc0ab0a420e2075": {
       "req": "공고 경력란: 경력무관",
@@ -14177,7 +14179,7 @@
       "grad": true,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "feafdc7da1e51e60": {
       "req": "공고 경력란: 경력무관",
@@ -14210,7 +14212,7 @@
       "sver": 1,
       "sd_for": "2099-12-31",
       "sday": "2026-12-30",
-      "gt": 2,
+      "gt": 3,
       "gtd": "2026-12-31",
       "grad": false,
       "gno": false,
@@ -15056,7 +15058,7 @@
       "grad": true,
       "gno": false,
       "lic": false,
-      "gv": 8
+      "gv": 9
     },
     "482e0d5b74dbee2d": {
       "req": "",
@@ -15615,7 +15617,7 @@
       "time": "",
       "tv": 3,
       "td": "2027-01-06",
-      "gt": 1,
+      "gt": 2,
       "gtd": "2026-12-31",
       "gt_srv": 2,
       "gtd_srv": "2026-12-31",
