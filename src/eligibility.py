@@ -136,6 +136,8 @@ _SHIFT = re.compile(r"([23])\s*교대")
 _CALL = re.compile(r"on[\s-]*call|온\s*콜|콜\s*(?:대기|당직|근무)|call\s*당직|응급\s*콜", re.I)
 _DUTY = re.compile(r"당직\s*(?:근무|전담|업무|있음|有|가능)|(?:월|한\s*달)\s*(?:에\s*)?(?:\d\s*[~∼-]?\s*\d?\s*(?:번|회)\s*)?당직|야간\s*\(?\s*당직")
 _NIGHT = re.compile(r"방사선사\s*\(?\s*야간\s*전담|야간\s*전담\s*\)?\s*방사선사")
+_NIGHT_SHIFT = re.compile(r"야간\s*(?:근무|조)\s*[:：]?\s*\(?\s*\d{1,2}\s*[:시]")  # 야간 근무 시간이 적혀 있을 때만
+_WEEKEND = re.compile(r"주말\s*근무\s*[:：]?\s*월\s*(\d)(?:\s*[~∼-]\s*(\d))?\s*회")
 _BIWEEKLY = re.compile(r"(?:토요일?|\(토\)|토)[^■○●▪※월]{0,25}?격주|격주\s*\(?\s*토")
 _ANY_CAREER = re.compile(r"경력\s*(?:사항\s*)?[:：]?\s*(?:무관|관계\s*없음)|신입\s*(?:도\s*)?(?:지원\s*)?가능")
 
@@ -199,10 +201,15 @@ def work_terms(text: str) -> str:
     m = first(_SHIFT)
     if m:
         out.append(f"{m.group(1)}교대")
+    elif not first(_NIGHT) and first(_NIGHT_SHIFT):
+        out.append("야간 근무 있음")
     if first(_CALL):
         out.append("콜 근무 있음")
     elif first(_DUTY):
         out.append("당직 있음")
+    m = first(_WEEKEND)
+    if m:
+        out.append(f"주말 근무 월 {m.group(1)}{'~' + m.group(2) if m.group(2) else ''}회")
     if first(_BIWEEKLY):
         out.append("토요일 격주")
     return " · ".join(out)
