@@ -608,6 +608,21 @@ function apOpen(id){
   $("apForm").hidden = false;
   $("apForm").scrollIntoView({ block: "nearest" });
 }
+// 백업 글에 든 자소서를 넣는다. 기록 번호나 병원 이름이 맞는 지원 기록에 붙이고, 이 기기에서 더 나중에 고친 자소서는 덮지 않는다
+function esImport(src){
+  const all = loadEssays(), apps = loadApps(); let n = 0;
+  Object.entries(src || {}).forEach(([key, e]) => {
+    const items = (e?.items || []).filter(x => x && ((x.q || "").trim() || (x.a || "").trim())).map(x => ({ q: String(x.q || ""), max: Number(x.max || 0), a: String(x.a || "") }));
+    if (!items.length) return;
+    const id = apps[key] && !apps[key].del ? key : Object.keys(apps).find(k => !apps[k].del && apps[k].org === e.org);
+    if (!id) return;
+    const old = all[id];
+    if (old?.items?.length && (Number(old.ts || 0) >= Number(e.ts || 0) || JSON.stringify(old.items) === JSON.stringify(items))) return;
+    all[id] = { org: apps[id].org, items, ts: Date.now() }; n++;
+  });
+  if (n) saveEssays(all);
+  return n;
+}
 function apImportText(text){
   const all = loadApps(); let n = 0; const importBase = Date.now();
   const add = (r, id) => {
@@ -625,9 +640,10 @@ function apImportText(text){
     const at = Number(r.at || old?.at || 0) || (importBase + n);
     all[id] = { ...next, at, ts: importBase + n }; n++; // 예전 시각을 그대로 두면 동기화 때 지운 기록으로 되돌아간다
   };
-  const t = text.trim();
+  const t = text.trim(); let essays = null;
   if (t.startsWith("{") || t.startsWith("[")){
     let j; try { j = JSON.parse(t); } catch (e) { try { j = JSON.parse(t.replace(/[\u201c\u201d]/g, '"')); } catch (e2) { return -1; } }
+    if (!Array.isArray(j) && j._essays){ essays = j._essays; delete j._essays; }
     if (Array.isArray(j)) j.forEach(r => add(r)); else Object.entries(j).forEach(([id, r]) => { if (r && !r.del) add(r, id); });
   } else {
     const date = v => { const m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(v || ""); return m ? `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}` : ""; };
@@ -638,8 +654,10 @@ function apImportText(text){
       add({ org:c[0], size:c[1]||"", role:c[2]||"", type:c[3]||"", exam:c[4]||"", s:[c[5]||"",c[6]||"",c[7]||"",c[8]||""], applied:date(c[9]), due:date(c[10]), memo: c.length > 11 ? c[c.length-1] : "" });
     });
   }
-  if (n){ storeApps(all); scheduleSyncPush(); renderApps(); }
-  return n;
+  if (n){ storeApps(all); scheduleSyncPush(); }
+  const m = essays ? esImport(essays) : 0;
+  if (n || m) renderApps();
+  return n + m;
 }
 function apJob(jobId){ return (APP.docs.jobs || []).find(x => x.id === jobId) || (APP.docs.alt_jobs || []).find(x => x.id === jobId); }
 function apDue(j){ return j && j.deadline && j.deadline < "2090" ? j.deadline.slice(0,10) : ""; }
@@ -947,7 +965,7 @@ $("apImport").addEventListener("click", () => {
   toast(n > 0 ? `${n}건을 가져왔습니다.` : "가져올 새 기록이 없습니다. 형식을 확인하세요.", n > 0 ? "ok" : "err");
 });
 $("apExport").addEventListener("click", async () => {
-  const txt = JSON.stringify(loadApps());
+  const txt = JSON.stringify({ ...loadApps(), _essays: loadEssays() });
   $("apIoText").value = txt;
   try { await navigator.clipboard.writeText(txt); toast("백업 글을 복사했습니다.", "ok"); } catch (e) { $("apIoText").select(); }
 });
