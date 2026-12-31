@@ -224,6 +224,17 @@ function gradOk(j){
   return ELIG[j.id]?.grad === true || /졸예\s*가능|졸업\s*\(?\s*예정|취득\s*\(?\s*예정|(?:소지|보유)\s*\(\s*예정\s*\)/.test(t);
 }
 
+// 원문에서 확인한 조건 한 줄. 확인 못 한 문구와 방사선사 면허 얘기(거의 모든 공고가 같음)는 빼고, RI 등 다른 면허는 남긴다
+function condLine(req){
+  const t = String(req || "");
+  if (!t || /안 보임|확인 필요/.test(t)) return "";
+  return t.replace(/\s*\((?:병원 )?원문[^)]*\)/g, "")
+    .replace(/·\s*방사선사 면허(?:증)?\s*소지자/g, "")
+    .replace(/^공고 경력란:\s*(.+), 본문엔/, "경력란엔 $1, 본문엔").replace(/^공고 경력란:\s*/, "")
+    .split(" · ").map(x => x.trim()).filter(x => x && !/면허증|방사선사 면허/.test(x)).join(" · ")
+    .replace(/^(방사선사 \d+명)\([^)]*\)/, "$1") // 부서·휴직대체는 바로 윗줄에 이미 있다
+    .replace(/^경력\s*무관$/, "경력 무관").replace(/^신입\/경력$/, "신입·경력 모두");
+}
 function needsCondition(j){ return !!(ELIG[j.id] && ELIG[j.id].block) || isExperiencedOnly(j); }
 function displaySpecs(j){
   const rest = (j.specs || []).filter(s => !["신입","경력","전환형"].includes(s));
@@ -1138,6 +1149,7 @@ function renderJobs(){
       const noteText = String(j.note || "").split("·").map(x => x.trim())
         .filter(x => x && !/수집$/.test(x) && x !== "채용시 마감" && !/^(?:계약직|정규직|비정규직|기간제)$/.test(x) && !/^\d{1,2}:\d{2} 마감$/.test(x)).join(" · ");
 
+      const condText = condLine(ELIG[j.id]?.req);
       rows.push(`<tr class="job-row ${j.left<0?"is-closed":""} ${j.left===0?"is-today":""}">
         <td class="col-org">
           <div class="org-row">
@@ -1151,7 +1163,7 @@ function renderJobs(){
         <td class="col-title">
           <div class="job-title" title="${esc(j.field)}">${esc(shortTitle(j))}${newBadge}${isNewSinceVisit(j) && !newBadge ? '<span class="badge-new">새</span>' : ""}</div>
           <div class="job-meta">${regChip}${gradOk(j) ? '<span class="emp-chip grad">졸예 가능</span>' : ""}${jobSpecFitBadge(j, simProf)}${jobDateCertChips(j, simProf, simToeicInfo)}${salBadge}<span>${esc(metaParts.join(" · "))}</span></div>
-          ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : ""}
+          ${ELIG[j.id]?.block ? `<div class="job-req">지원 제한: ${esc(ELIG[j.id].req)}</div>` : condText ? `<div class="job-cond">조건: ${esc(condText)}</div>` : ""}
           ${noteText ? `<div class="job-note">${esc(noteText)}</div>` : ""}
           ${memoPreview}
         </td>
