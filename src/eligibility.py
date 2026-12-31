@@ -504,7 +504,7 @@ def site_dates(page: str, url: str, today: str) -> Dict[str, Any]:
             m = re.search(r"마감일\s*(20\d\d)[.\-/](\d\d)[.\-/](\d\d)(?!\d)", page_text(page))
             if m:
                 day = "-".join(m.groups())
-        closed = bool(re.search(r"접수기간\s*[∙·]?\s*방법\s*마감되었습니다", page_text(page)))
+        closed = bool(re.search(r"접수기간\s*[∙·]?\s*방법\s*(?:마감일은[^.]{0,60}있습니다\.?\s*)?마감되었습니다", page_text(page)))
     elif "saramin" in host:
         meta = re.search(r'<meta name="description" content="[^"]*?마감일:\s*([^,"]+)', page)
         value = meta.group(1).strip() if meta else ""

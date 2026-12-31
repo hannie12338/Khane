@@ -952,6 +952,10 @@ def test_employment_and_names():
     assert extract_date_range("2026-12-09 ~ 2026-12-20") == ("2026-12-09", "2026-12-20")
     assert name("안동의료재단", "방사선사 채용") == "안동병원"
     assert name("㈔한국건강관리협회 대구지부", "방사선사") == name("한국건강관리협회대구지부", "방사선사") == "한국건강관리협회 대구지부"
+    ext = "접수기간 · 방법 마감일은 기업의 사정으로 인해 조기 마감 또는 변경될 수 있습니다 %s시작일 2026.12.21(월) 마감일 2027.02.15(월)"
+    url = "https://www.jobkorea.co.kr/Recruit/GI_Read/1"
+    assert e.site_dates(ext % "마감되었습니다. ", url, "2026-12-31").get("site_closed") is True
+    assert not e.site_dates(ext % "", url, "2026-12-31").get("site_closed")
     print("PASS test_employment_and_names")
 
 
