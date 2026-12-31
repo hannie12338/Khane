@@ -1168,6 +1168,7 @@
     },
     {
       "id": "ggcomwel",
+      "geo_restricted_kr": true,
       "adapter": "generic_html",
       "list_url": "https://www.comwel.or.kr/gyeonggi/info/rcrt.jsp",
       "site_url": "https://www.comwel.or.kr/gyeonggi/info/rcrt.jsp",
