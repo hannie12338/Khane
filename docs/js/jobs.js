@@ -372,6 +372,7 @@ function syncJobTierPills(){
     const pressed = t === "" ? JOB_TIERS.size === 0 : JOB_TIERS.has(t);
     btn.setAttribute("aria-pressed", String(pressed));
   });
+  if (typeof syncJobTierSettingsUi === "function") syncJobTierSettingsUi();
 }
 
 // 분야별 숫자는 분야만 빼고 다른 필터를 모두 거친 목록(renderJobs 가 넘겨준다)으로 센다
@@ -1475,28 +1476,24 @@ $("fDept").addEventListener("input", () => {
   DEPT = $("fDept").value;
   renderJobs();
 });
-// 등급 칩: 누르면 그 등급만 보고, 다시 누르면 전체로. 길게 누르거나(폰) ⇧·⌘ 클릭(맥)하면 여러 개를 함께 고른다
+// 등급 칩: 설정의 '채용 공고 등급 동시 선택'(기본 켜짐)에 따라 다중 토글 또는 단일 선택으로 동작한다
 document.querySelectorAll("#fTierPills [data-jtier]").forEach(btn => {
   let timer = null;
   btn.addEventListener("click", e => {
     if (TIER_HOLD){ TIER_HOLD = false; return; }
     const t = btn.dataset.jtier;
     STAR_ONLY = false; DEPT = "";
+    const multiOn = typeof JOB_TIER_MULTI === "boolean" ? JOB_TIER_MULTI : true;
     if (t === "") JOB_TIERS.clear();
-    else if (e.shiftKey || e.metaKey || e.ctrlKey) toggleTier(t);
+    else if (multiOn || e.shiftKey || e.metaKey || e.ctrlKey) toggleTier(t);
     else if (JOB_TIERS.size === 1 && JOB_TIERS.has(t)) JOB_TIERS.clear();
     else JOB_TIERS = new Set([t]);
     applyTierChange();
-    try {
-      if (t && !localStorage.getItem("radTierHint")){
-        localStorage.setItem("radTierHint", "1");
-        toast(matchMedia("(pointer:coarse)").matches ? "등급을 길게 누르면 여러 개를 함께 볼 수 있어요." : "⇧ 누른 채 클릭하면 여러 등급을 함께 볼 수 있어요.", "ok");
-      }
-    } catch (err) {}
   });
   btn.addEventListener("pointerdown", () => {
     TIER_HOLD = false;
-    if (!btn.dataset.jtier) return;
+    const multiOn = typeof JOB_TIER_MULTI === "boolean" ? JOB_TIER_MULTI : true;
+    if (multiOn || !btn.dataset.jtier) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
       TIER_HOLD = true; STAR_ONLY = false; DEPT = "";

@@ -287,6 +287,7 @@
   .btn.primary:hover{background:var(--accent-fill-2, var(--accent-hover));filter:none}
   .btn.subtle{background:transparent;border-color:transparent;color:var(--muted);box-shadow:none;font-weight:500}
   .btn.subtle:hover{background:var(--surface-2);color:var(--ink)}
+  .btn.subtle[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:650}
   .btn.danger-ghost{background:var(--warn-soft);border-color:transparent;color:var(--warn);box-shadow:none}
   .btn.danger-ghost:hover{opacity:.88}
   .btn.sm{height:28px;padding:0 10px;font-size:12px;border-radius:var(--r-sm)}
@@ -1768,6 +1769,7 @@
     </div>
     <div class="head-actions">
       <button type="button" class="btn subtle" id="btnSyncModal" title="Mac ↔ 폰 동기화"><span class="dot muted" id="dSync"></span>동기화</button>
+      <button type="button" class="btn subtle" id="btnStaticSet" hidden aria-pressed="false" title="채용 공고 표시·테마 설정">설정</button>
       <button type="button" class="btn subtle" id="btnStaticTheme" hidden title="화면 테마 전환 (자동·다크·라이트)">자동</button>
       <button type="button" class="btn subtle" id="btnStaticFont" hidden title="글자 크기: 작게·보통·크게" aria-label="글자 크기 바꾸기">가±</button>
       <button type="button" class="btn subtle local-only" id="btnQuickGuide">가이드</button>
@@ -1908,7 +1910,7 @@
       <button type="button" class="mob-kpi-star" id="mStarBtn" aria-pressed="false">★ 지원 예정 <b id="mStar">0건</b></button>
     </div>
     <div class="data-fresh" id="dataFresh" hidden></div>
-    <div class="chips" id="fTierPills" role="group" aria-label="병원 등급 (누르면 그 등급만, 길게 누르거나 ⇧클릭하면 여러 개)">
+    <div class="chips" id="fTierPills" role="group" aria-label="병원 등급 (클릭할 때마다 여러 등급 동시 선택·해제)">
       <button type="button" class="chip" data-jtier="" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-jtier="상급종합" aria-pressed="false">상급종합</button>
       <button type="button" class="chip" data-jtier="2차대학" aria-pressed="false">2차대학</button>
@@ -2643,9 +2645,44 @@
     <div class="empty" id="emptySim" hidden>조건에 맞는 병원이 없습니다.</div>
   </section>
 
-  <!-- TAB 3: SETTINGS (LOCAL APP ONLY) -->
-  <section id="pSet" hidden class="local-only">
+  <!-- TAB 3: SETTINGS (SHARED DISPLAY + LOCAL APP CONTROLS) -->
+  <section id="pSet" hidden>
     <div class="narrow">
+
+      <div class="pref-section">
+        <div class="pref-title">
+          <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          채용 공고 표시
+        </div>
+        <div class="pref-card">
+          <div class="pref-row">
+            <div class="pref-info">
+              <div class="pref-label">채용 공고 등급 동시 선택</div>
+              <div class="pref-desc" id="setJobTierMultiDesc">켜짐 — 채용 공고에서 등급 버튼을 클릭할 때마다 여러 등급을 동시에 선택·해제합니다.</div>
+            </div>
+            <input type="checkbox" class="switch" id="setJobTierMulti" checked>
+          </div>
+
+          <div class="pref-row stack">
+            <div class="pref-info">
+              <div class="pref-label">선택 등급 (채용 공고 탭 실시간 연동)</div>
+              <div class="pref-desc" id="setJobTierSummary">현재 동시 선택: 상급종합 · 2차대학 · 공공·의료원</div>
+            </div>
+            <div class="pill-check-group">
+              <label class="pill-check"><input type="checkbox" name="setJobTier" value="상급종합"><span>상급종합</span></label>
+              <label class="pill-check"><input type="checkbox" name="setJobTier" value="2차대학"><span>2차대학</span></label>
+              <label class="pill-check"><input type="checkbox" name="setJobTier" value="공공·의료원"><span>공공·의료원</span></label>
+              <label class="pill-check"><input type="checkbox" name="setJobTier" value="일반종합"><span>일반종합</span></label>
+              <label class="pill-check"><input type="checkbox" name="setJobTier" value="동물병원"><span>동물병원</span></label>
+              <label class="pill-check"><input type="checkbox" name="setJobTier" value="의원·로컬"><span>의원·로컬</span></label>
+            </div>
+            <div class="pref-actions">
+              <button type="button" class="btn sm" id="btnResetJobTiers">기본값 (상급·2차·공공)</button>
+              <button type="button" class="btn sm" id="btnAllJobTiers">전체 병원</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="pref-section">
         <div class="pref-title">공고 수집 병원</div>
@@ -2660,7 +2697,7 @@
         </div>
       </div>
 
-      <div class="pref-section">
+      <div class="pref-section local-only">
         <div class="pref-title">
           <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>
           수집 및 알림 범위
@@ -2755,7 +2792,7 @@
         </div>
       </div>
 
-      <div class="pref-section">
+      <div class="pref-section local-only">
         <div class="pref-title">
           <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
           텔레그램 알림
@@ -2847,7 +2884,7 @@
         </div>
       </div>
 
-      <div class="pref-section">
+      <div class="pref-section local-only">
         <div class="pref-title">
           <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
           PC 백그라운드 자동 실행 (macOS)
@@ -2873,7 +2910,7 @@
         </div>
       </div>
 
-      <div class="pref-section">
+      <div class="pref-section local-only">
         <div class="pref-title">
           <span class="pref-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
           GitHub Actions 원격 실행 (맥북 꺼놔도 24시간 알림)
@@ -3039,7 +3076,52 @@ let ALT_JOB_CAT = "all";
 let ALT_FIT_ONLY = false;
 let ALT_CMP_IDS = [];
 let DEPT = "";
+const DEFAULT_JOB_TIERS = ["상급종합","2차대학","공공·의료원"];
 const JOB_TIERS_STORAGE_KEY = "radJobTiers2";
+const JOB_TIER_MULTI_KEY = "radTierMulti";
+function loadJobTierMulti(){
+  try {
+    const v = localStorage.getItem(JOB_TIER_MULTI_KEY);
+    if (v === "0" || v === "false") return false;
+    if (v === "1" || v === "true") return true;
+  } catch (e) {}
+  return true;
+}
+let JOB_TIER_MULTI = loadJobTierMulti();
+function syncJobTierSettingsUi(){
+  const sw = $("setJobTierMulti");
+  if (sw) sw.checked = !!JOB_TIER_MULTI;
+  const desc = $("setJobTierMultiDesc");
+  if (desc){
+    desc.textContent = JOB_TIER_MULTI
+      ? "켜짐 — 채용 공고에서 등급 버튼을 클릭할 때마다 여러 등급을 동시에 선택·해제합니다."
+      : "꺼짐 — 등급 버튼을 누르면 해당 등급만 단일 선택합니다 (⇧·⌘ 클릭 또는 길게 누르기로 다중 선택).";
+  }
+  document.querySelectorAll('input[name="setJobTier"]').forEach(cb => {
+    cb.checked = JOB_TIERS.has(cb.value);
+  });
+  const sum = $("setJobTierSummary");
+  if (sum){
+    sum.textContent = JOB_TIERS.size === 0
+      ? "현재 표시: 전체 병원 (상급종합·2차대학·공공·의료원·일반종합)"
+      : `현재 동시 선택 (${JOB_TIERS.size}개): ${[...JOB_TIERS].join(" · ")}`;
+  }
+}
+function applyJobTierMulti(on, fromSync=false){
+  JOB_TIER_MULTI = !!on;
+  try { localStorage.setItem(JOB_TIER_MULTI_KEY, JOB_TIER_MULTI ? "1" : "0"); } catch (e) {}
+  const pills = $("fTierPills");
+  if (pills){
+    pills.setAttribute("aria-label", JOB_TIER_MULTI
+      ? "병원 등급 (클릭할 때마다 여러 등급 동시 선택·해제)"
+      : "병원 등급 (누르면 그 등급만, 길게 누르거나 ⇧클릭하면 여러 개)");
+  }
+  syncJobTierSettingsUi();
+  if (!fromSync){
+    markSyncMeta("tier_multi_ts");
+    scheduleSyncPush();
+  }
+}
 function loadSavedJobTiers(){
   try {
     const raw = localStorage.getItem(JOB_TIERS_STORAGE_KEY);
@@ -3048,7 +3130,7 @@ function loadSavedJobTiers(){
       if (Array.isArray(arr)) return new Set(arr.filter(x => typeof x === "string" && x));
     }
   } catch (e) {}
-  return new Set(["상급종합","2차대학","공공·의료원"]);
+  return new Set(DEFAULT_JOB_TIERS);
 }
 function saveJobTiers(fromSync=false){
   try { localStorage.setItem(JOB_TIERS_STORAGE_KEY, JSON.stringify([...JOB_TIERS])); } catch (e) {}
@@ -3193,6 +3275,7 @@ function setTab(name){
     $(p).hidden = k !== name;
   });
   if (name === "hosp") $("tSet").setAttribute("aria-selected", "true");
+  if ($("btnStaticSet")) $("btnStaticSet").setAttribute("aria-pressed", String(name === "set" || name === "hosp"));
   // 병원 정보 전체가 필요한 탭은 열 때 받아서 다시 그린다
   if (APP.intel?.partial && (name === "intel" || name === "prep" || name === "guide")){
     ensureIntel().then(() => { if (APP.intel?.partial) return; renderIntelTab(); if (typeof renderPrepTab === "function") renderPrepTab(); });
@@ -3367,8 +3450,14 @@ function renderHospitals(){
 }
 
 function renderSettingsForm(){
+  syncJobTierSettingsUi();
   if (!LOCAL_MODE) return;
   const s = APP.settings || {};
+  try {
+    if (localStorage.getItem(JOB_TIER_MULTI_KEY) === null && typeof s.job_tier_multi === "boolean"){
+      applyJobTierMulti(s.job_tier_multi, true);
+    }
+  } catch (e) {}
   document.querySelectorAll('input[name="setTier"]').forEach(cb => cb.checked = (s.tiers || []).includes(cb.value));
   document.querySelectorAll('input[name="setEmp"]').forEach(cb => cb.checked = (s.employment_groups || []).includes(cb.value));
   selRegions = new Set(s.regions || []);
@@ -3687,6 +3776,34 @@ function runClinicRefreshNow(){ return runScanNow("clinics_only"); }
 $("tHosp").addEventListener("click", () => { setTab("hosp"); renderHospitals(); });
 $("btnHospBack").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
 $("tSet").addEventListener("click", () => { setTab("set"); renderSettingsForm(); });
+if ($("btnStaticSet")) $("btnStaticSet").addEventListener("click", () => {
+  if (!$("pSet").hidden){ setTab("jobs"); syncJobTierPills(); renderJobs(); }
+  else { setTab("set"); renderSettingsForm(); }
+});
+if ($("setJobTierMulti")) $("setJobTierMulti").addEventListener("change", async () => {
+  const on = $("setJobTierMulti").checked;
+  applyJobTierMulti(on);
+  if (LOCAL_MODE) try { await api("/api/settings", { job_tier_multi: on }); } catch (e) {}
+  toast(on ? "채용 공고 등급 동시 선택 켜짐" : "채용 공고 등급 단일 선택 모드", "ok");
+});
+document.querySelectorAll('input[name="setJobTier"]').forEach(cb => cb.addEventListener("change", () => {
+  STAR_ONLY = false; DEPT = "";
+  if (cb.checked) JOB_TIERS.add(cb.value);
+  else JOB_TIERS.delete(cb.value);
+  applyTierChange();
+}));
+if ($("btnResetJobTiers")) $("btnResetJobTiers").addEventListener("click", () => {
+  STAR_ONLY = false; DEPT = "";
+  JOB_TIERS = new Set(DEFAULT_JOB_TIERS);
+  applyTierChange();
+  toast("상급종합 · 2차대학 · 공공·의료원 동시 선택으로 적용했습니다.", "ok");
+});
+if ($("btnAllJobTiers")) $("btnAllJobTiers").addEventListener("click", () => {
+  STAR_ONLY = false; DEPT = "";
+  JOB_TIERS.clear();
+  applyTierChange();
+  toast("전체 병원 보기로 적용했습니다.", "ok");
+});
 $("tGuide").addEventListener("click", () => setTab("guide"));
 // 검색어는 입력이 잠깐 멈췄을 때 한 번만 다시 그린다 (한글 조합 중 매 글자마다 그리지 않게)
 function debounced(fn, ms=140){ let t; return () => { clearTimeout(t); t = setTimeout(() => fn(), ms); }; }
@@ -3831,9 +3948,11 @@ if (PERF) ["renderJobs","renderAltTab","renderHospitals","renderIntelTab","rende
   if (!LOCAL_MODE){
     document.querySelectorAll(".local-only").forEach(el => el.hidden = true);
     $("kpiStrip").classList.add("static-mode");
+    $("btnStaticSet").hidden = false;
     $("btnStaticTheme").hidden = false;
     $("btnStaticFont").hidden = false;
   }
+  applyJobTierMulti(JOB_TIER_MULTI, true);
   initFirstGuide();
   if (!LOCAL_MODE) await primeFromCache();
   try { await refresh(true); }

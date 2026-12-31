@@ -109,10 +109,10 @@ function loadSyncMeta(){
     const raw = localStorage.getItem(SYNC_META_KEY);
     if (raw){
       const m = JSON.parse(raw);
-      return { bm_ts: (m && m.bm_ts) || {}, sim_ts: Number(m?.sim_ts || 0), tiers_ts: Number(m?.tiers_ts || 0), prep_ts: Number(m?.prep_ts || 0), fav_ts: Number(m?.fav_ts || 0) };
+      return { bm_ts: (m && m.bm_ts) || {}, sim_ts: Number(m?.sim_ts || 0), tiers_ts: Number(m?.tiers_ts || 0), tier_multi_ts: Number(m?.tier_multi_ts || 0), prep_ts: Number(m?.prep_ts || 0), fav_ts: Number(m?.fav_ts || 0) };
     }
   } catch (e) {}
-  return { bm_ts: {}, sim_ts: 0, tiers_ts: 0, prep_ts: 0, fav_ts: 0 };
+  return { bm_ts: {}, sim_ts: 0, tiers_ts: 0, tier_multi_ts: 0, prep_ts: 0, fav_ts: 0 };
 }
 function saveSyncMeta(m){
   try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(m)); } catch (e) {}
@@ -274,6 +274,8 @@ function buildSyncPayload(){
     sim_ts: meta.sim_ts || 0,
     job_tiers: [...JOB_TIERS],
     tiers_ts: meta.tiers_ts || 0,
+    job_tier_multi: typeof JOB_TIER_MULTI === "boolean" ? JOB_TIER_MULTI : true,
+    tier_multi_ts: meta.tier_multi_ts || 0,
     apps: loadApps(),
     prep_hosps: loadPrepHosps(),
     prep_checks: loadPrepChecks(),
@@ -405,6 +407,15 @@ async function mergeRemoteSync(remote){
     meta.tiers_ts = remTiersTs;
     uiChanged = true;
   } else if ((meta.tiers_ts || 0) > remTiersTs){
+    needPush = true;
+  }
+
+  // Merge job tier multi-select setting
+  const remMultiTs = Number(remote.tier_multi_ts || 0);
+  if (typeof remote.job_tier_multi === "boolean" && remMultiTs > (meta.tier_multi_ts || 0)){
+    if (typeof applyJobTierMulti === "function") applyJobTierMulti(remote.job_tier_multi, true);
+    meta.tier_multi_ts = remMultiTs;
+  } else if ((meta.tier_multi_ts || 0) > remMultiTs){
     needPush = true;
   }
 

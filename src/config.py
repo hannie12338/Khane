@@ -27,6 +27,7 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "local_scan_send_alerts": False,
     "dashboard_url": "",
     "theme": "system",
+    "job_tier_multi": True,
 }
 
 DEFAULT_SECRETS: Dict[str, str] = {
