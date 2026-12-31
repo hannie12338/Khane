@@ -6947,7 +6947,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7ebfbc4752d62c69": {
       "req": "",
@@ -7894,7 +7898,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "5db1a733ada4b5ee": {
       "req": "",
@@ -7906,7 +7914,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a3e9e568db545a97": {
       "req": "",
@@ -15350,7 +15362,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "27aa611539aa45e0": {
       "req": "",
@@ -15362,7 +15378,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4050825a40d5892b": {
       "req": "",
@@ -15374,7 +15394,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "96705aecfe3f4c76": {
       "req": "",
@@ -15387,7 +15411,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "emp": "정규직"
+      "emp": "정규직",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7ade52099a3e48e3": {
       "req": "",
@@ -15400,7 +15428,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "emp": "정규직"
+      "emp": "정규직",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "02aa40177bec4d58": {
       "req": "",
@@ -15412,7 +15444,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "29fbeb0893a1f74d": {
       "req": "",
@@ -15424,7 +15460,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "13487520cf24f7dc": {
       "req": "",
@@ -15437,7 +15477,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "emp": "정규직·계약직"
+      "emp": "정규직·계약직",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "ef54f81ff6ad6a3b": {
       "req": "",
@@ -15449,7 +15493,11 @@
       "sd_for": "2099-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "92f3bcbb4fe55718": {
       "req": "",
@@ -17468,7 +17516,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a41524f8dcea08ad": {
       "req": "",
@@ -17617,20 +17669,6 @@
       "cond": "야간 근무 있음 · 주말 근무 월 2~3회",
       "emp": "계약직"
     },
-    "ba7bf86a173d8792": {
-      "req": "이미지 공고 — 원문에서 확인 필요",
-      "block": false,
-      "auto": true,
-      "rv": 4,
-      "time": "14:00",
-      "tv": 3,
-      "td": "2026-12-31",
-      "grad": false,
-      "gno": false,
-      "lic": true,
-      "gv": 9,
-      "cond": "경력 무관"
-    },
     "e8727e296f49aeab": {
       "req": "공고 경력란: 경력무관",
       "block": false,
@@ -17666,7 +17704,9 @@
       "cv": 1,
       "rv": 4,
       "gt": 3,
-      "gtd": "2026-12-31"
+      "gtd": "2026-12-31",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "75ce573e12b35b5a": {
       "req": "공고 경력란: 경력무관",
@@ -17684,7 +17724,9 @@
       "rv": 4,
       "gt": 3,
       "gtd": "2026-12-31",
-      "emp": "계약직"
+      "emp": "계약직",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "56b46e8ada664b1e": {
       "req": "공고 경력란: 경력무관",
@@ -18824,7 +18866,9 @@
       "block": false,
       "rv": 4,
       "gt": 1,
-      "gtd": "2026-12-31"
+      "gtd": "2026-12-31",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "bfde04a9e20faf71": {
       "req": "",
@@ -18859,6 +18903,31 @@
       "gno": false,
       "lic": false,
       "gv": 9
+    },
+    "84cf6a5123e1286d": {
+      "auto": true,
+      "sdl": "2026-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55925202&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "sver": 1,
+      "sd_for": "2026-12-31",
+      "sday": "2026-12-31",
+      "tv": 3,
+      "td": "2026-12-31",
+      "time": "",
+      "req": "",
+      "block": false,
+      "rv": 4,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
+    },
+    "108d455460572b9c": {
+      "req": "원문에서 확인 필요",
+      "block": false,
+      "auto": true,
+      "rv": 4,
+      "tries": 1,
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     }
   },
   "wk": {
