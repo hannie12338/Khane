@@ -4096,7 +4096,7 @@
       "tv": 3,
       "td": "2027-01-03",
       "grad": false,
-      "gv": 8,
+      "gv": 9,
       "gno": false,
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55755586",
@@ -4236,7 +4236,7 @@
       "td": "2027-01-11",
       "grad": false,
       "gno": false,
-      "gv": 8,
+      "gv": 9,
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55937874",
       "sver": 1,
@@ -4534,8 +4534,8 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3800639",
       "sver": 1,
       "sd_for": "2027-01-15",
-      "gt_srv": 1,
-      "gtd_srv": "2026-12-30",
+      "gt_srv": 2,
+      "gtd_srv": "2026-12-31",
       "lic": false,
       "sdl": "2027-01-15",
       "sday": "2026-12-30"
@@ -4610,7 +4610,9 @@
       "sd_for": "2027-01-21",
       "lic": true,
       "sdl": "2027-01-21",
-      "sday": "2026-12-30"
+      "sday": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "0d97743af2905500": {
       "req": "공고 경력란: 경력무관",
@@ -4667,7 +4669,9 @@
       "roll": true,
       "lic": true,
       "sdl": "2027-01-22",
-      "sday": "2026-12-30"
+      "sday": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "062abcb3340958da": {
       "req": "공고 경력란: 경력무관",
@@ -4685,7 +4689,9 @@
       "roll": true,
       "lic": true,
       "sdl": "2027-01-22",
-      "sday": "2026-12-30"
+      "sday": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "7fcba38c30013a52": {
       "req": "공고 경력란: 신입/경력",
@@ -4740,7 +4746,9 @@
       "lic": false,
       "roll": true,
       "sdl": "2027-01-26",
-      "sday": "2026-12-30"
+      "sday": "2026-12-30",
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "951b712e5b355ce8": {
       "req": "공고 경력란: 경력무관",
@@ -6143,7 +6151,7 @@
       "block": false,
       "auto": true,
       "gt": 3,
-      "gt_srv": 3,
+      "gt_srv": 4,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/5767842/Ext?siteCode=WN",
       "sver": 1,
       "sd_for": "2027-01-30",
@@ -6155,7 +6163,8 @@
       "sday": "2026-12-31",
       "time": "",
       "tv": 3,
-      "td": "2027-01-30"
+      "td": "2027-01-30",
+      "gtd_srv": "2026-12-31"
     },
     "e534c7ab957b1a15": {
       "req": "",
@@ -7160,8 +7169,8 @@
       "lic": true,
       "sday": "2026-12-31",
       "sdl": "2027-01-23",
-      "gt": 1,
-      "gtd": "2026-12-31"
+      "gt_srv": 1,
+      "gtd_srv": "2026-12-31"
     },
     "1e3e4733dbb5635f": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
@@ -15536,9 +15545,8 @@
       "cv": 1,
       "rv": 4,
       "grad": false,
-      "gno": false,
-      "lic": true,
-      "gv": 9
+      "gv": 9,
+      "gno": false
     },
     "b0ab02595a49cafc": {
       "req": "필수 경력 조건 안 보임 (원문도 확인)",
