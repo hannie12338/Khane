@@ -21,6 +21,8 @@ def merge(mine, theirs):
                 merged["tv"] = old["tv"]
             if old.get("td"):
                 merged["td"] = old["td"]
+        if old.get("emp") and not merged.get("emp"):
+            merged["emp"] = old["emp"]
         if old.get("cond") and not merged.get("cond"):
             merged["cond"] = old["cond"]
         if (old.get("sver", 0), old.get("sday") or "") > (merged.get("sver", 0), merged.get("sday") or ""):

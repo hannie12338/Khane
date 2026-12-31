@@ -228,9 +228,10 @@ def main():
         test_public_hospital_boards,
         test_server_restarts_on_new_code,
         test_work_terms,
+        test_employment_and_names,
     ):
         fn()
-    print("ALL 20 BACKEND UNIT TESTS PASSED")
+    print("ALL 22 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -912,6 +913,46 @@ def test_public_hospital_boards():
     t.fill_deadline_from_gojobs([b], [gov, {**gov, "deadline": "2027-01-09"}], "2026-12-31")
     assert a["deadline"] == "2027-01-06" and b["deadline"] == ""
     print("PASS test_public_hospital_boards")
+
+
+def test_employment_and_names():
+    """고용형태를 사이트 칸·원문에서 읽기, 지난 하루 알바 빼기, 병원 이름 나뉨 막기."""
+    import datetime as dt
+
+    from src import eligibility as e, tracker as t
+    from src.adapters import aggregators as a
+    from src.classifier import employment_with_site, oneday_passed, site_employment
+
+    assert [site_employment(x) for x in ("정규직", "계약직,협의", "정규직·계약직", "")] == ["정규직", "계약직", "정규직·계약직", ""]
+    assert employment_with_site("방사선사 모집", "", "정규직")[0] == "정규직"
+    assert employment_with_site("방사선사 계약직 모집", "", "정규직")[0] == "계약직"
+    assert employment_with_site("방사선사 하루 알바", "", "정규직")[0] == "파트타임"
+    assert e.read_emp("고용형태 : 정규직 (수습 3개월)", "") == "정규직"
+    assert e.read_emp("", "정규직원과 같이 복리후생 제공") == ""
+
+    today = dt.date(2026, 12, 31)
+    for title, passed in (("알바(12/28일~12/31일까지)", False), ("12/23~ 장단기 가능 알바", False), ("12월28일부터 알바", False),
+                          ("12월 29일, 1월 12, 13일 알바", False), ("알바 주 2회", False), ("12월4,5일 알바", True),
+                          ("9월 14~16일, 3일간 단기알바", True), ("알바 12/26(토), 12/28(월)", True)):
+        assert oneday_passed(title, today) is passed, title
+
+    assert a._STALE_POST.search("7달전 등록") and a._STALE_POST.search("2년전 등록") and not a._STALE_POST.search("5달전 등록")
+    name = a.canonicalize_display_org
+    assert name("우리병원", "[정규직] 포천우리병원에서 함께") == "포천우리병원" and name("우리병원", "수원 우리병원 영상") == "우리병원"
+    assert a.region_org("부민병원", "서울") == "서울 부민병원" and a.region_org("부민병원", "부산") == "부민병원"
+
+    copy = {"org": "일산차병원", "field": "심혈관센터 방사선사 채용", "type": "계약직", "deadline": "2027-01-07", "dept": "혈관조영"}
+    mine = {**copy, "type": "채용공고", "note": "", "closed": False}
+    other = {**mine, "field": "초음파실 모집", "deadline": "2027-02-01", "dept": "초음파"}
+    t._lend_type(copy, t._norm_org("일산차병원"), [mine, other])
+    assert (mine["type"], other["type"]) == ("계약직", "채용공고")
+
+    from src.classifier import extract_date_range
+    assert extract_date_range("[검진팀] 초음파사 채용 2026-12-09 ~ 2999-12-31 총무팀 92") == ("2026-12-09", "2099-12-31")
+    assert extract_date_range("2026-12-09 ~ 2026-12-20") == ("2026-12-09", "2026-12-20")
+    assert name("안동의료재단", "방사선사 채용") == "안동병원"
+    assert name("㈔한국건강관리협회 대구지부", "방사선사") == name("한국건강관리협회대구지부", "방사선사") == "한국건강관리협회 대구지부"
+    print("PASS test_employment_and_names")
 
 
 if __name__ == "__main__":

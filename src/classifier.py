@@ -111,6 +111,70 @@ def classify_dept(title: str, note: str = "") -> str:
     return "기타"
 
 
+BOTH_EMP = "정규직·계약직"  # 한 공고에서 정규직과 계약직을 함께 뽑는 경우
+_ALBA_WORD = re.compile(
+    r"파트\s*타임|시간제|단시간|아르바이트|알바|대진|단기|주\s*[12]\s*[회일](?!\s*(?:휴|야간|당직|off))|격\s*주\s*토요일"
+    r"|매주\s*[월화수목금토일]요일|(?<![~∼])(?<![~∼]\s)\d{1,2}\s*(?:/|월)\s*\d{1,2}\s*일?\s*\(\s*[월화수목금토일]\s*\)(?!\s*(?:까지|마감))", re.I)
+
+
+def site_employment(text: str) -> str:
+    """채용사이트의 고용형태 칸('정규직·계약직', '계약직,협의', '기간의 정함이 없는 근로계약')을 우리 분류로. 모르면 빈 문자열."""
+    t = re.sub(r"비\s*정규직", "계약직", text or "")
+    t = re.sub(r"정규직\s*(?:으?로\s*)?(?:전환|채용\s*전환|검토)", " ", t)
+    regular = bool(re.search(r"정규직(?!원(?:과|들))|무기\s*계약|공무직|기간의\s*정함이\s*없는", t))
+    contract = bool(re.search(r"(?<!무기)(?<!무기 )계약직|기간제|기간직|촉탁|기간의\s*정함이\s*있는", t))
+    if regular and contract:
+        return BOTH_EMP
+    if regular:
+        return "정규직"
+    if contract:
+        return "계약직"
+    if re.search(r"파트|시간제|아르바이트|알바", t):
+        return "파트타임"
+    return next((k for k in ("임시직", "프리랜서") if k in t), "")
+
+
+def employment_with_site(title: str, note: str, site_emp: str) -> Tuple[str, str]:
+    """제목에 적힌 고용형태가 먼저고, 제목으로 알 수 없으면 사이트의 고용형태 칸을 쓴다."""
+    emp_type, sub = classify_employment(title, note)
+    known = site_employment(site_emp)
+    # '오후근무자 모집'은 근무 시간 이야기일 수 있다. 알바라고 적힌 게 아니면 사이트 칸을 믿는다
+    guessed = emp_type == "파트타임" and not _ALBA_WORD.search(title)
+    if emp_type == "채용공고" and _ALBA_WORD.search(title):
+        emp_type = "파트타임"  # 하루·주 1~2회 자리는 사이트에 '정규직'으로 올라와도 알바다
+    elif known and (emp_type == "채용공고" or guessed):
+        emp_type = known
+    return emp_type, sub
+
+
+_ONEDAY = re.compile(r"(?<![\d./])(\d{1,2})\s*(?:월|/)\s*(\d{1,2})(?!\s*(?:회|시|명|만|세|개월|\d|/))((?:\s*일?\s*(?:\([^)]*\))?\s*[,~∼·-]\s*(?:\d{1,2}\s*월\s*)?\d{1,2}(?=\s*일(?!간)))*)")
+
+
+def oneday_passed(title: str, today: dt.date) -> bool:
+    """제목에 적힌 근무 날짜가 모두 지난 하루·단기 알바인가. 날짜가 없거나 '~부터'면 False."""
+    if re.search(r"부터(?!.{0,12}까지)|이후|시작|오픈|개원|고정|매주|상시|\d\s*일?\s*(?:\([^)]*\)\s*)?[~∼](?!\s*\(?\s*\d)", title):
+        return False
+    days = []
+    for m in _ONEDAY.finditer(title):
+        month = int(m.group(1))
+        pairs = [(month, int(m.group(2)))]
+        for mm, dd in re.findall(r"(?:(\d{1,2})\s*월\s*)?(\d{1,2})(?=\s*(?:일|[,~∼·-]|$))", re.sub(r"\([^)]*\)", "", m.group(3))):
+            month = int(mm) if mm else month
+            pairs.append((month, int(dd)))
+        for mo, d in pairs:
+            near = []
+            for y in (today.year - 1, today.year, today.year + 1):
+                try:
+                    near.append((dt.date(y, mo, d) - today).days)
+                except ValueError:
+                    pass
+            ahead = [n for n in near if 0 <= n <= 90]  # 석 달 안에 올 날짜면 앞으로의 일, 아니면 지난 일
+            if not near:
+                return False
+            days.append(ahead[0] if ahead else -1)
+    return bool(days) and max(days) < 0
+
+
 def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
     """Return (employment_type, sub_tag)."""
     t = f"{title} {note}"
@@ -119,6 +183,8 @@ def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
         sub = "휴직대체"
     elif re.search(r"전환\s*조건|전환형|정규직\s*전환", t):
         sub = "정규직전환형"
+    elif re.search(r"신입", t) and re.search(r"경력", t):
+        sub = ""  # 신입·경력 모두 모집
     elif re.search(r"신입", t):
         sub = "신입"
     elif re.search(r"경력(?!\s*경쟁)", t):  # 경력경쟁채용은 공무원 채용 방식 이름
@@ -188,10 +254,19 @@ def parse_date_str(raw: str) -> Optional[str]:
     return None
 
 
+_FOREVER = re.compile(r"(?<!\d)(?:2[1-9]\d\d|9999)\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2}(?!\d)")
+
+
+def open_ended(text: str) -> str:
+    """'~ 2999-12-31'처럼 끝이 없다는 뜻의 날짜를 우리가 쓰는 2099-12-31(상시)로 바꾼다."""
+    return _FOREVER.sub("2099-12-31", text or "")
+
+
 def extract_date_range(text: str) -> Tuple[Optional[str], Optional[str]]:
     """Extract (start_date, deadline_date) from text, preferring explicit `date1 ~ date2` ranges."""
     if not text:
         return None, None
+    text = open_ended(text)
     date_pat = r"(?:(20\d{2})|(?<!\d)(2[4-9]|3\d))\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})(?!\d)(?!\s*차(?![가-힣]))"  # "12월 5차" 는 날짜가 아니다
     gap_pat = r"(?:(?!\d{2,4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월])[^~\n]){0,28}~\s*"
     # Prefer explicit start ~ end range (avoids grabbing 등록일 as start/deadline when 3 dates appear)

@@ -655,6 +655,7 @@ function apTypeOf(j){
   if (/채용전환|전환형/.test(t)) return "채용전환형 인턴";
   if (/체험형/.test(t)) return "체험형 인턴";
   if (/인턴/.test(t)) return "인턴";
+  if (/정규직·계약직/.test(t)) return "";  // 둘 다 뽑는 공고는 사용자가 고른다
   if (/계약|휴직|대체|기간제|임시/.test(t)) return "계약직";
   return /정규|일반직/.test(t) ? "정규직" : "";
 }

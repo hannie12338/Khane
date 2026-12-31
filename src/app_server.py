@@ -31,7 +31,7 @@ from src.http_client import fetch
 from src.notifier import TelegramNotifier
 from src.reminders import build_reminders
 from src.storage import load_bookmarks, load_intel, load_json, save_bookmarks, save_json
-from src.tracker import CLINIC_CACHE_PATH, DOCS_JOBS_PATH, HOSPITALS_PATH, LOCK_PATH, STATE_PATH, run_clinic_sweep, run_scan
+from src.tracker import DOCS_JOBS_PATH, HOSPITALS_PATH, run_clinic_sweep, run_scan
 
 APP_UI_PATH = ROOT / "docs" / "index.html"
 PLIST_LABEL = "com.radtracker.agent"

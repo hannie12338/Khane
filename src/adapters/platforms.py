@@ -436,7 +436,7 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
     jobs: List[RawJob] = []
     seen_titles = set()
     body_budget = 8  # 일반 게시판 한 곳에서 한 번에 새로 여는 통합 공고 본문 수
-    from ..classifier import is_radiographer_job, strip_view_count, strip_volatile_title
+    from ..classifier import is_radiographer_job, open_ended, strip_view_count, strip_volatile_title
 
     blocks = re.findall(r"<tr\b[^>]*>.*?</tr>", body, re.S | re.I)
     blocks.extend(re.findall(r"<li\b[^>]*>.*?</li>", body, re.S | re.I))
@@ -477,7 +477,8 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
 
         # "… 모집 D-3 ~ 2026-12-29" 처럼 날마다 바뀌는 꼬리표를 떼어 같은 공고가 매일 새 글로 세어지지 않게 한다
         title = re.sub(r"\s*(?:오늘\s*마감|내일\s*마감|D\s*-\s*\d+)\s*~\s*20\d\d-\d\d-\d\d$", "", title.replace("\x00", " "))
-        title = strip_view_count(strip_volatile_title(title))
+        title = strip_view_count(strip_volatile_title(open_ended(title)))
+        title = re.sub(r"^20\d\d[.\-/]\d{1,2}[.\-/]\d{1,2}\s+(?=\S)", "", title)  # 게시판의 등록일이 제목 앞에 붙은 것
 
         # Extract closing HH:MM from trailing/embedded "YYYY-MM-DD HH:MM(:SS)? ~ YYYY-MM-DD HH:MM(:SS)?" (e.g., 이대목동/이대서울)
         _range_time_re = re.compile(

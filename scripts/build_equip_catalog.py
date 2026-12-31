@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DST_EQUIP = ROOT / "docs" / "equip"
 OUT_JSON = ROOT / "docs" / "equip_catalog.json"
 INTEL_PATH = ROOT / "docs" / "hospital_intel.json"
 
@@ -67,35 +66,6 @@ OEM_PHOTOS: dict[str, tuple[str, str]] = {
     "us_samsung_hs": ("Samsung Healthcare 공식", "https://usa.samsunghealthcare.com/ultrasound"),
     "us_aplio_clean": ("Canon Medical Systems 공식", "https://global.medical.canon/products/ultrasound/"),
     "us_acuson_seq": ("Siemens Healthineers 공식", "https://www.siemens-healthineers.com/ultrasound/new-era-ultrasound/acuson-sequoia"),
-}
-
-# Verified zero-people equipment-only reference photos retained from docs/equip
-VERIFIED_CLEAN_LEGACY = {
-    "mri_philips",
-    "mri_ge",
-    "mri_canon",
-    "ct_siemens_as",
-    "ct_ge",
-    "ct_philips",
-    "ct_canon",
-    "rt_varian_truebeam",
-    "rt_varian_clinac",
-    "rt_elekta_versa",
-    "rt_elekta_compact",
-    "rt_gammaknife",
-    "rt_tomotherapy",
-    "rt_cyberknife",
-    "rt_proton",
-    "rt_brachy",
-    "nm_petct",
-    "nm_spect",
-    "nm_gamma",
-    "angio_cathlab",
-    "fluoro_rf",
-    "xr_table",
-    "us_ge",
-    "dental_cbct",
-    "eswl_litho",
 }
 
 

@@ -79,7 +79,7 @@ def save_secrets(token: str, chat_id: str) -> Dict[str, str]:
 def employment_group_of(emp_type: str, sub: str = "") -> str:
     if "대체" in (sub or ""):
         return "대체"
-    if emp_type == "정규직":
+    if (emp_type or "").startswith("정규직"):  # '정규직·계약직' 포함
         return "정규직"
     return "계약직"
 

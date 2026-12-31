@@ -10,7 +10,7 @@ import urllib.error
 import urllib.parse
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
-from ..classifier import KST, extract_date_range, parse_date_str
+from ..classifier import KST, extract_date_range, parse_date_str, site_employment
 from ..http_client import HttpResponse, fetch
 from ..storage import ROOT, load_json
 from .common import RawJob, _clean_text, _is_closed_text
@@ -97,6 +97,7 @@ _FOUNDATION_TO_HOSPITAL = {
     "영동의료재단": "의정부백병원",
     "청언의료재단": "순천제일병원",
     "성념의료재단": "맑은샘병원",
+    "안동의료재단": "안동병원",
     "선덕의료재단": "횡성대성병원",
 }
 
@@ -173,7 +174,8 @@ def canonicalize_display_org(org: str, title: str = "") -> str:
         return _clean_text(m_par.group(1))
 
     # 4. Strip ugly leading corporate tags/foundations when a real facility name follows
-    cleaned = re.sub(r"^\s*(?:\((?:의|의료|재|사|학|주)\)|㈜)\s*", "", raw_org)
+    cleaned = re.sub(r"^\s*(?:\((?:의|의료|재|사|학|주)\)|㈜|㈔)\s*", "", raw_org)
+    cleaned = re.sub(r"^(한국건강관리협회)(?=[가-힣])", r"\1 ", cleaned)
     cleaned = re.sub(r"\((?:주사무소|분사무소|재)\)", "", cleaned).strip()
     cleaned_no_corp = re.sub(
         r"^(?:의료법인|재단법인|사회복지법인|학교법인|사단법인)\s*"
@@ -194,7 +196,7 @@ def canonicalize_display_org(org: str, title: str = "") -> str:
             br = _clean_text(m_spec.group(1))
             if br.endswith(cleaned_no_corp) and len(br) > len(cleaned_no_corp):
                 return br
-        return cleaned_no_corp
+        return _city_named(cleaned_no_corp, raw_title)
 
     # 5. Corporate-only org (e.g. `(의)칠석의료재단`, `(의)구암의료재단`, `(학)춘해학원`): extract hospital name from title
     m_br = re.search(r"\[([^\]]*(?:종합병원|병원|의료원|의원|클리닉|검진센터)[^\]]*)\]", raw_title)
@@ -214,7 +216,23 @@ def canonicalize_display_org(org: str, title: str = "") -> str:
         if _norm_match_key(fk) in comp:
             return hv
 
-    return cleaned or raw_org
+    return re.sub(r"^의료법인\s+(?=\S+의료재단$)", "", cleaned) or raw_org
+
+
+_REGION_ORGS = {("부민병원", "서울"): "서울 부민병원"}  # 같은 재단의 다른 지역 병원과 이름이 같은 곳
+
+
+def region_org(org: str, region: str) -> str:
+    return _REGION_ORGS.get((org, region), org)
+
+
+def _city_named(org: str, title: str) -> str:
+    """'우리병원'처럼 짧게 적힌 이름은, 제목에 '포천우리병원'이 있으면 그쪽을 쓴다."""
+    if len(org) <= 5 and org.endswith("병원"):
+        for city in _CITY_TO_REGION:
+            if re.search(rf"(?<![가-힣]){city}{re.escape(org)}", title):
+                return city + org
+    return org
 
 
 def _get_rules() -> Dict[str, Any]:
@@ -291,6 +309,34 @@ def _jobkorea_period_ends(page: str) -> Dict[str, str]:
         if m:
             ends[part.split('"', 1)[0]] = "2099-12-31" if m.group(1) >= "2070" else m.group(1)
     return ends
+
+
+def _jobkorea_employment(page: str) -> Dict[str, str]:
+    """잡코리아 검색 페이지 데이터의 {공고번호: 고용형태}. 코드 1=정규직, 2=계약직만 쓴다(나머지는 상세 페이지에서 읽는다)."""
+    out: Dict[str, str] = {}
+    for part in re.split(r'"id":"(?=\d+","legacyJobNo")', page.replace('\\"', '"'))[1:]:
+        m = re.search(r'"employmentTypeCodeList":\[([^\]]*)\]', part)
+        kinds = [{"1": "정규직", "2": "계약직"}.get(c, "") for c in re.findall(r'"(\d+)/', m.group(1))] if m else []
+        if any(kinds):
+            out[part.split('"', 1)[0]] = "·".join(dict.fromkeys(k for k in kinds if k))
+    return out
+
+
+REGION_LOOKUPS = 12  # 한 번에 상세 주소까지 열어 보는 공고 수
+
+
+def _fill_missing_regions(jobs: List[RawJob]) -> None:
+    """목록에 지역이 없는 사람인 공고는 상세 페이지의 근무지에서 읽는다."""
+    for j in [x for x in jobs if x.region_override in ("", "전국") and "rec_idx=" in x.url and not x.closed][:REGION_LOOKUPS]:
+        try:
+            text = _clean_text(fetch(j.url.replace("/jobs/relay/view?", "/jobs/view?"), timeout=8, retries=0).text)
+        except Exception:
+            continue
+        for m in re.finditer(r"근무지(?:위치|역)?\s*[:：]?\s*(?:\(\d{5}\)\s*)?([^•※]{2,40})", text):
+            region, place = _extract_region("", prefer_text=m.group(1))
+            if region != "전국":
+                j.region_override, j.place_override = region, place
+                break
 
 
 def _parse_mmdd_deadline(text: str) -> Optional[str]:
@@ -689,6 +735,7 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
     seen_ids = set()
     for resp in responses:
         periods = _jobkorea_period_ends(resp.text)
+        emps = _jobkorea_employment(resp.text)
         for card in resp.text.split('data-sentry-component="CardJob"')[1:]:
             # 태그 중간에서 잘리면 class="px-2.5" 같은 값이 글로 남아 2월 5일로 읽힌다
             card_chunk = re.sub(r"<[^<>]*$", "", card[:4000])
@@ -761,6 +808,7 @@ def scrape_jobkorea(portal: Dict[str, Any]) -> List[RawJob]:
                     place_override=place,
                     salary=salary_lbl,
                     salary_est=salary_est,
+                    emp=emps.get(m_url.group(1), ""),
                 )
             )
     return jobs
@@ -831,6 +879,7 @@ def scrape_incruit(portal: Dict[str, Any]) -> List[RawJob]:
                     place_override=place,
                     salary=salary_lbl,
                     salary_est=salary_est,
+                    emp=loc_hint,
                 )
             )
     return jobs
@@ -893,6 +942,7 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
                         place_override=place,
                         salary=sal_lbl,
                         salary_est=sal_est,
+                        emp=str((pos.get("job-type") or {}).get("name") or ""),
                     )
                 )
         return jobs
@@ -969,8 +1019,10 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
                     place_override=place,
                     salary=sal_lbl,
                     salary_est=sal_est,
+                    emp=cond_txt,
                 )
             )
+    _fill_missing_regions(jobs)
     return jobs
 
 
@@ -1049,8 +1101,9 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
 
             # Extract salary directly from list card (`방사선사 연봉 4,200 ~ 4,500만원`, `방사선사 월급 360 ~ 360만원`)
             sal_lbl, sal_est = _extract_salary_from_text(row_clean)
-            # 목록의 고용형태 칸(파트타임·임시직)은 제목에 안 적힌 경우가 많아 note 에 남긴다
-            if re.search(r"파트타임\(시간제\)|\s임시직[\s,]", row_clean):
+            # 고용형태 칸은 제목 뒤에만 있다(제목 속 '정규직 전환' 같은 말과 섞이지 않게)
+            emp = row_clean.split(title, 1)[-1]
+            if site_employment(emp) in ("파트타임", "임시직"):
                 note += " · 파트타임"
             jobs.append(
                 RawJob(
@@ -1066,6 +1119,7 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
                     place_override=place,
                     salary=sal_lbl,
                     salary_est=sal_est,
+                    emp=emp,
                 )
             )
     return jobs
@@ -1173,6 +1227,9 @@ def scrape_work24(portal: Dict[str, Any]) -> List[RawJob]:
     return jobs
 
 
+_STALE_POST = re.compile(r"(?:(?:[7-9]|1\d)\s*달|\d+\s*년)\s*전\s*등록")
+
+
 def scrape_nursejob(portal: Dict[str, Any]) -> List[RawJob]:
     """널스잡 방사선사 직종관 (nursejob.co.kr w_jik[]=5012 — 병·의원 급여 표본 다수)."""
     jobs: List[RawJob] = []
@@ -1180,7 +1237,7 @@ def scrape_nursejob(portal: Dict[str, Any]) -> List[RawJob]:
     last_err: Optional[Exception] = None
     ok_pages = 0
 
-    for pg in (1, 2, 3):
+    for pg in range(1, 13):  # 빈 쪽이나 오래된 글만 있는 쪽이 나오면 멈춘다
         url = f"https://www.nursejob.co.kr/recruit/list.php?m=jikjong&smode=search&num=5&w_jik%5B%5D=5012&page={pg}"
         try:
             resp = fetch(url, timeout=14, retries=1)
@@ -1190,6 +1247,7 @@ def scrape_nursejob(portal: Dict[str, Any]) -> List[RawJob]:
             continue
 
         trs = [tr for tr in re.findall(r"<tr\b[^>]*>.*?</tr>", resp.text, re.S | re.I) if "recruit_view.php?r_idx=" in tr]
+        trs = [tr for tr in trs if not _STALE_POST.search(_clean_text(tr))]  # 반년 넘게 갱신이 없는 상시 공고는 뺀다
         if not trs:
             break
         for tr in trs:

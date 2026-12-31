@@ -20,6 +20,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
+from src.classifier import site_employment
 from src.detail_readers import detail_html, has_reader
 from src.http_client import DEFAULT_HEADERS, SSL_CTX, fetch
 from src.storage import load_json, save_json
@@ -140,6 +141,39 @@ _NIGHT_SHIFT = re.compile(r"야간\s*(?:근무|조)\s*[:：]?\s*\(?\s*\d{1,2}\s*
 _WEEKEND = re.compile(r"주말\s*근무\s*[:：]?\s*월\s*(\d)(?:\s*[~∼-]\s*(\d))?\s*회")
 _BIWEEKLY = re.compile(r"(?:토요일?|\(토\)|토)[^■○●▪※월]{0,25}?격주|격주\s*\(?\s*토")
 _ANY_CAREER = re.compile(r"경력\s*(?:사항\s*)?[:：]?\s*(?:무관|관계\s*없음)|신입\s*(?:도\s*)?(?:지원\s*)?가능")
+
+
+_EMP_LABEL = re.compile(r"(?:고용|채용|계약|근무)\s*(?:형태|구분|유형)\s*[:：•\-]?\s*(?:고용\s*형태\s*)?")
+_EMP_FIRST = re.compile(r"[\s\[(<]*(?:정규직|무기\s*계약|공무직|계약직|기간제|기간직|비정규직|임시직|촉탁|파트|시간제|아르바이트|프리랜서|기간의\s*정함이)")
+_CONVERT = re.compile(r"정규직\s*(?:으?로\s*)?(?:채용\s*)?(?:전환|검토|기회|심사)|(?:전환|평가)\s*(?:후|시|을 통한)?\s*정규직")
+
+
+def read_emp(head: str, body: str) -> str:
+    """상세 페이지에서 고용형태를 읽는다. '고용형태' 칸이 먼저고, 없으면 본문에 한 가지만 적혀 있을 때만 쓴다."""
+    for text, whole in ((head, True), (body, False)):  # 사이트의 칸은 공고 전체에 걸린다
+        text = re.sub(r"\s+", " ", text or "")
+        multi = not whole and multi_job(text)
+        for m in _EMP_LABEL.finditer(text):
+            tail = text[m.end():m.end() + 24]
+            if not _EMP_FIRST.match(tail) or (multi and other_job_span(text, m.start(), m.end())):
+                continue
+            tail = re.split(r"\s(?:급여|경력|학력|근무|직급|모집|※|•)", tail.strip())[0]
+            kind = site_employment(re.sub(r"\([^)]*(?:\)|$)", " ", tail))
+            if kind:
+                return kind
+    full = re.sub(r"\s+", " ", body or "")
+    text = _CONVERT.sub(" ", full)
+    kinds = set()
+    multi = multi_job(text)
+    for m in re.finditer(r"정규직(?!원(?:과|들))|무기\s*계약직|공무직|계약직|기간제(?!\s*[·․]?\s*(?:근로자\s*법|파견|근로자\s*보호))|기간직|촉탁직", text):
+        if not (multi and other_job_span(text, m.start(), m.end())):
+            kinds.add(site_employment(m.group(0)))
+    if len(kinds) == 1:
+        return kinds.pop()
+    # '1년 후 평가를 거쳐 정규직 전환 기회'는 지금은 계약직이라는 뜻이다
+    if not kinds and any(re.search(r"계약|연장|인턴|평가|\d\s*년|개월", full[max(0, m.start() - 40):m.start()]) for m in _CONVERT.finditer(full)):
+        return "계약직"
+    return ""
 
 
 def auto_req(req: Optional[str]) -> bool:
@@ -1064,7 +1098,7 @@ def update_eligibility(
         title = j.get("field") or ""
         found = grad_ok(title)
         body, unread = "", False
-        if not found or not clinic:  # 제목에 졸예가 적혀 있어도 병원 공고는 근무 조건을 읽으러 간다
+        if not found or not clinic or j.get("type") == "채용공고":  # 제목에 졸예가 적혀 있어도 병원 공고는 근무 조건을 읽으러 간다
             begin(jid)
             try:
                 if reader and custom:
@@ -1105,6 +1139,10 @@ def update_eligibility(
             result = classify_agg(info["career"], body) if info else classify(body, title)
             if result["req"] != UNKNOWN:
                 entry.update(result)
+        if body and j.get("type") == "채용공고" and not entry.get("emp"):  # 제목·목록으로 모르는 고용형태는 본문에서
+            emp = read_emp(info["head"] if info else "", body)
+            if emp:
+                entry["emp"] = emp
         entries[jid] = entry
         done += 1
         finish()

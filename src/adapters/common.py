@@ -25,6 +25,7 @@ class RawJob:
     place_override: str = ""
     salary: str = ""
     salary_est: int = 0
+    emp: str = ""  # 사이트의 고용형태 칸 그대로
 
 
 def _clean_text(s: str) -> str:
@@ -33,7 +34,7 @@ def _clean_text(s: str) -> str:
     s = re.sub(r"<style[^>]*>.*?</style>", " ", s, flags=re.S | re.I)
     s = re.sub(r"</?(?:em|strong|span|b|i|u|mark)\b[^>]*>", "", s, flags=re.I)
     s = re.sub(r"<[^>]+>", " ", s)
-    s = html.unescape(s)
+    s = re.sub(r"[\ufeff\u200b-\u200d\u2060]", "", html.unescape(s))
     return re.sub(r"\s+", " ", s).strip()
 
 

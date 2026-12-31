@@ -54,16 +54,18 @@ function isExperiencedOnly(j){
   return /경력/.test(t) && !/신입|신규|졸업|경력\s*(?:무관|우대|없)/.test(t);
 }
 // 고용형태 박스 하나: 정규직 > 정규직전환 > 계약직(기간제 포함) > 휴직대체·임시직·파트타임
+const BOTH_EMP = "정규직·계약직"; // 한 공고에서 둘 다 뽑는 경우. 정규직·계약직 필터 양쪽에 나온다
 function empKind(j){
   const o = ELIG[j.id] && ELIG[j.id].emp; // 원문에서 확인한 고용형태가 있으면 우선
-  if (o) return [o, o === "정규직" ? "full" : o === "계약직" ? "mid" : "low"];
+  if (o) return [o, /^정규직/.test(o) ? "full" : o === "계약직" ? "mid" : "low"];
   const info = (ELIG[j.id] && ELIG[j.id].info) || ""; // 통합 공고의 방사선사 칸 설명
   if ((j.sub || "").includes("대체") || j.type === "대체" || /휴직\s*대체|육아\s*(?:휴직|대체)|대체\s*(?:인력|근로)/.test(j.field || "")
       || (/(?:휴직|육아)\s*대체/.test(info) && !/정규직|무기/.test(info))) return ["휴직대체","low"];
   if (j.type === "정규직") return ["정규직","full"];
   if (isConvertJob(j)) return ["정규직전환","full"];
+  if (j.type === BOTH_EMP) return [BOTH_EMP,"full"];
   if (j.type === "계약직" || j.type === "기간제") return ["계약직","mid"];
-  if (j.type === "임시직" || j.type === "파트타임") return [j.type,"low"];
+  if (["임시직","파트타임","프리랜서"].includes(j.type)) return [j.type,"low"];
   return null;
 }
 // 응시조건: 원문에서 확인한 것(eligibility.json) + 제목이 경력직인 공고
@@ -268,12 +270,13 @@ function dateSourceMeta(j){
   }
   return { label: "목록 날짜(미확인)", cls: "unverified", tip: "채용사이트 목록에서 읽은 날짜이며 원문 대조 전이에요. 공고를 직접 열어 확인하세요" };
 }
-// 고용형태 필터용 묶음. 형태를 모르는 공고(병원 공고의 2/3)는 '미확인'으로 따로 둔다 (계약직으로 몰면 대형병원 공채가 사라진다)
+// 고용형태 필터용 묶음. 형태를 모르는 공고는 '미확인'으로 따로 둔다 (계약직으로 몰면 대형병원 공채가 사라진다)
 function typeGroup(j){
   const k = (empKind(j) || [])[0] || "";
   if ((j.sub||"").includes("대체") || k === "휴직대체") return "대체";
+  if (k === BOTH_EMP) return BOTH_EMP;
   if (k === "정규직" || k === "정규직전환") return "정규직";
-  if (k === "계약직" || k === "기간제" || k === "임시직" || k === "파트타임") return "계약직";
+  if (k === "계약직" || k === "기간제" || k === "임시직" || k === "파트타임" || k === "프리랜서") return "계약직";
   return "미확인";
 }
 function stageClass(st){
@@ -974,7 +977,7 @@ function renderJobs(){
     if (!alba && typ){
       const g = typeGroup(j);
       // '정규직'은 형태가 안 적힌 공고도 함께 보여 준다 (대형병원 공채는 제목에 형태가 없는 경우가 많다)
-      if (typ === "정규직" ? !(g === "정규직" || g === "미확인") : typ === "정규직!" ? g !== "정규직" : g !== typ) return false;
+      if (g === BOTH_EMP ? typ === "대체" : typ === "정규직" ? !(g === "정규직" || g === "미확인") : typ === "정규직!" ? g !== "정규직" : g !== typ) return false;
     }
     if ($("fBlind").value && !blindMatch(findHospitalIntel(j.org)?.data, $("fBlind").value)) return false;
     if ($("fMod")?.value && !modMatch(findHospitalIntel(j.org)?.data, $("fMod").value)) return false;
@@ -1112,7 +1115,9 @@ function renderJobs(){
       if (j.sub && !["신입","경력","정규직전환형"].includes(j.sub) && !j.sub.includes("대체")) metaParts.push(j.sub);
       if (j.dupCount > 1) metaParts.push(`동일 공고 ${j.dupCount}건 통합`);
       const ek = empKind(j);
-      const regChip = ek ? `<span class="emp-chip ${ek[1]}">${esc(ek[0])}</span>` : "";
+      const regChip = ek ? `<span class="emp-chip ${ek[1]}">${esc(ek[0])}</span>`
+        : ELIG[j.id]?.gv ? `<span class="emp-chip none" title="공고 원문에 정규직·계약직 표시가 없어요. 병원에 물어보세요">고용형태 안 적힘</span>`
+        : `<span class="emp-chip none" title="공고 원문에서 고용형태를 읽지 못했어요. 공고를 열어 확인해 주세요">고용형태 확인 필요</span>`;
       const salBadge = j.tier !== "의원·로컬" ? ""
         : j.salary ? `<span class="sal-badge">${esc(j.salary)}</span>` : '<span class="sal-badge muted">급여 협의</span>';
       const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";

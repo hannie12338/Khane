@@ -93,12 +93,6 @@ def bookmarks_from_sync(data: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def gist_bookmarks(sync_code: str) -> Dict[str, Any]:
-    """폰에서 누른 별표. 앱의 'Mac ↔ 폰 동기화' 코드(RADSYNC1:…)로 비공개 Gist 를 읽는다."""
-    data, _ = gist_sync_payload(sync_code)
-    return bookmarks_from_sync(data)
-
-
 EARLY_CLOSE_HM = "11:00"  # 이 시각 이하 마감은 전날 저녁 조기마감 알림 + 당일 06시부터 알림
 
 

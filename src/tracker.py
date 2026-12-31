@@ -29,13 +29,14 @@ from src.adapters import (
     enrich_job_deadline,
     scrape_portal,
 )
-from src.adapters.aggregators import _CITY_TO_REGION, _extract_salary_from_text, alias_display_org
+from src.adapters.aggregators import _CITY_TO_REGION, _extract_salary_from_text, alias_display_org, region_org
 from src.adapters.platforms import BODY_HAS_RAD, start_body_window
 from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
     KST,
     classify_dept,
-    classify_employment,
+    employment_with_site,
+    oneday_passed,
     days_left,
     extract_job_specs,
     is_ad,
@@ -404,6 +405,9 @@ def _merge_two_agg_jobs(base: Dict[str, Any], other: Dict[str, Any]) -> Dict[str
     if "(" in str(out.get("org") or "") and "(" not in str(other.get("org") or ""):
         out["org"] = other["org"]
 
+    if out.get("type") in ("", "채용공고") and other.get("type"):
+        out["type"] = other["type"]
+
     # Union specs
     merged_specs = list(dict.fromkeys((out.get("specs") or []) + (other.get("specs") or [])))
     out["specs"] = merged_specs
@@ -651,6 +655,20 @@ def _official_closed_key(j: dict, norm_org: str) -> tuple:
     return (norm_org, j.get("dept", ""), j.get("type", ""))
 
 
+def _lend_type(copy: Dict[str, Any], norm_org: str, jobs: List[Dict[str, Any]]) -> None:
+    """버리는 채용사이트 사본에 고용형태가 적혀 있고 병원 공식 공고에는 없으면, 그 값만 공식 공고에 옮긴다."""
+    if copy.get("type") in ("", "채용공고", None):
+        return
+    core = _core_title_key(copy.get("field", ""), copy.get("org", ""))
+    for x in jobs:
+        if x.get("type") != "채용공고" or x.get("closed") or _extract_source_tags(x.get("note", "")) or _norm_org(x.get("org", "")) != norm_org:
+            continue
+        other = _core_title_key(x.get("field", ""), x.get("org", ""))
+        same_due = bool(x.get("deadline")) and x.get("deadline") == copy.get("deadline")
+        if core == other or (same_due and x.get("dept") == copy.get("dept")) or (core and other and _text_bigram_overlap(core, other) >= 0.65):
+            x["type"] = copy["type"]
+
+
 def _copy_of_closed_official(j: dict, norm_org: str, closed: dict) -> bool:
     """병원 공식 공고가 최근 마감됐는데 채용사이트에 더 늦은 마감일로 남아 있는 사본인지."""
     official_dl = closed.get(_official_closed_key(j, norm_org))
@@ -708,6 +726,8 @@ def _sanitize_cached_job(
         return None
     if (not dl or dl >= "2090-01-01") and str(j.get("_verified") or j.get("first_seen") or "")[:10] < carry_cutoff:
         return None  # 마지막으로 목록에서 확인한 날 기준
+    if j.get("type") == "파트타임" and oneday_passed(str(j.get("field") or ""), kst_today()):
+        return None
     out = dict(j)
     out["org"] = canonicalize_display_org(out.get("org", ""), out.get("field", "")) or alias_display_org(out.get("org", ""))
     if isinstance(out.get("field"), str):
@@ -716,7 +736,8 @@ def _sanitize_cached_job(
         reg2, place2 = _extract_region(f"{out.get('org','')} {out.get('place','')} {out.get('field','')}")
         if reg2 and reg2 != "전국":
             out["region"], out["place"] = reg2, place2 or out.get("place", "")
-    norm_org = _norm_org(out.get("org", ""))
+    out["org"] = region_org(out["org"], out.get("region", ""))
+    norm_org = _norm_org(out["org"])
     if norm_org in known_tier_map:
         out["tier"] = known_tier_map[norm_org]
     else:
@@ -892,6 +913,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
             if region_val in ("", "전국"):
                 region_val, place_val = _extract_region(f"{org_name} {raw.title}")
             tier_val = raw.tier_override or hosp["tier"]
+            org_name = region_org(org_name, region_val)
             norm_org = _norm_org(org_name)
             if norm_org in known_tier_map and not any(bad in org_name for bad in ("의원", "클리닉")):
                 tier_val = known_tier_map[norm_org]
@@ -900,7 +922,9 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
                 continue
             seen_in_run.add(jid)
 
-            emp_type, sub = classify_employment(raw.title, raw.note or raw.extra_text)
+            emp_type, sub = employment_with_site(raw.title, raw.note or raw.extra_text, raw.emp)
+            if emp_type == "파트타임" and oneday_passed(raw.title, today):
+                continue  # 날짜가 지난 하루 알바
             dept = classify_dept(raw.title, raw.note or raw.extra_text)
             specs = extract_job_specs(raw.title, raw.note, raw.extra_text)
             cached = prev_clinic_by_id.get(jid, {})
@@ -1389,6 +1413,7 @@ def _run_scan_locked(
                 if city:
                     region_val, place_val = _extract_region(city)
 
+            org_name = region_org(org_name, region_val)
             norm_org = _norm_org(org_name)
             if is_agg and norm_org in known_tier_map and not any(bad in org_name for bad in ("의원", "클리닉")):
                 tier_val = known_tier_map[norm_org]
@@ -1402,7 +1427,9 @@ def _run_scan_locked(
                 continue
             seen_in_run.add(jid)
 
-            emp_type, sub = classify_employment(raw.title, raw.note or raw.extra_text)
+            emp_type, sub = employment_with_site(raw.title, raw.note or raw.extra_text, raw.emp)
+            if emp_type == "파트타임" and oneday_passed(raw.title, today):
+                continue  # 날짜가 지난 하루 알바
             dept = classify_dept(raw.title, raw.note or raw.extra_text)
             specs = extract_job_specs(raw.title, raw.note, raw.extra_text)
 
@@ -1533,7 +1560,7 @@ def _run_scan_locked(
         san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
         if not san:
             continue
-        san["org"] = _stable_org(san["org"], san.get("field", ""))
+        san["org"] = region_org(_stable_org(san["org"], san.get("field", "")), san.get("region", ""))
         # 등급은 수집할 때 원래 이름과 주소까지 보고 정한 값을 쓴다(정리된 이름만으로 다시 정하면 의원으로 바뀌기도 한다)
         san["tier"] = known_tier_map.get(_norm_org(san["org"])) or old.get("tier") or san["tier"]
         if san["tier"] == "의원·로컬" or not job_matches_settings(san, settings):
@@ -1657,14 +1684,17 @@ def _run_scan_locked(
             # 공식 게시판에서 마감된 공고가 채용사이트(잡알리오 등)에 열린 것처럼 남는 경우도 버린다
             if _copy_of_closed_official(j, norm_org, closed_official) or _same_as_official_title(j, norm_org, direct_titles) \
                     or _same_as_official_title(j, norm_org, closed_titles):
+                _lend_type(j, norm_org, all_rad_jobs)
                 continue
             if (norm_org, _core_title_key(j["field"], j["org"]), j["deadline"]) in direct_cores:
+                _lend_type(j, norm_org, all_rad_jobs)
                 continue
             if (
                 sig_exact in direct_job_sigs
                 or (j["deadline"] and sig_dept_dl in direct_job_sigs)
                 or (norm_org, j["dept"], "*") in direct_job_sigs
             ):
+                _lend_type(j, norm_org, all_rad_jobs)
                 continue
             # Merge into existing open aggregator posting if duplicate across portals (`잡코리아, 사람인 수집`)
             if not is_closed:

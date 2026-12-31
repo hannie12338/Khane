@@ -42,7 +42,6 @@ RHO_GE = 0.35
 
 # Cohort/parameter uncertainty (with GPA-TOEIC correlation rho=0.35) & non-quant noise
 SIGMA_COHORT = 0.25
-DEFAULT_SIGMA_NOISE = 0.85
 
 # Experience tier multipliers
 EXP_TIER_MULT = {
