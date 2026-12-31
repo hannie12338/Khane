@@ -177,6 +177,19 @@ def _run_eligibility(jobs: List[Dict[str, Any]], today_iso: str, only_new: bool 
             pass
 
 
+def fill_deadline_from_gojobs(jobs: List[Dict[str, Any]], alt_jobs: List[Dict[str, Any]], today_iso: str) -> None:
+    """국립재활원처럼 마감일이 첨부에만 있는 공고는 나라일터에 올라온 같은 공고의 마감일로 채운다."""
+    squash = lambda s: re.sub(r"\s+", "", str(s or ""))
+    gov = [a for a in alt_jobs if a.get("source") == "나라일터" and str(a.get("deadline") or "") >= today_iso]
+    for j in jobs:
+        if j.get("closed") or j.get("deadline") or j.get("tier") == "의원·로컬":
+            continue
+        org, field = squash(j.get("org")), squash(j.get("field"))
+        hits = {a["deadline"] for a in gov if org and org in squash(a.get("org")) and len(field) >= 10 and field in squash(a.get("title"))}
+        if len(hits) == 1:  # 같은 제목이 여럿이면 어느 공고인지 모른다
+            j["deadline"] = hits.pop()
+
+
 def tag_grad_ok(new_jobs: List[Dict[str, Any]], today_iso: str) -> List[Dict[str, Any]]:
     """새 공고 알림에 '졸예 가능'을 붙이려고 새 공고만 먼저 읽는다. 못 읽으면 표시 없이 그대로 보낸다.
 
@@ -1326,7 +1339,7 @@ def _run_scan_locked(
         is_generic = portal.get("adapter") == "generic_html"
         scan_hist, base_med, base_drop = update_scan_baseline(prev_h, len(raw_items), today.isoformat())
         is_legit_empty = len(raw_items) == 0 and not base_drop and (
-            portal.get("adapter") in ("recruiter", "ninehire")
+            portal.get("adapter") in ("recruiter", "ninehire", "greeting")
             or (bool(prev_h.get("last_ok")) and (not is_generic or consec_empty < 30))
         )
         status_val = "warning" if base_drop else ("ok" if (len(raw_items) > 0 or is_legit_empty) else "warning")
@@ -1971,6 +1984,7 @@ def _run_scan_locked(
                 j[k] = j.get("site") if k == "url" and re.match(r"https?://", str(j.get("site") or ""), re.I) else ""
     # 최종 방어선: 과거 캐시·병합 경로로 들어온 비방사선사 공고가 절대 공개 JSON에 남지 않게 필터링
     all_rad_jobs = [j for j in all_rad_jobs if not is_excluded_non_radiographer_title(j.get("field", ""))]
+    fill_deadline_from_gojobs(all_rad_jobs, active_cache.get("alt_jobs") or [], today_iso)
     # 오늘 마감 공고 중 마감 시각(예: 09:00 마감)이 이미 지난 공고는 즉시 마감(closed=True) 처리
     now_hm_kst = dt.datetime.now(KST).strftime("%H:%M")
     for j in all_rad_jobs:

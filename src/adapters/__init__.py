@@ -28,11 +28,22 @@ from .hospitals import (
     scrape_uuh,
     scrape_yumc,
 )
-from .platforms import scrape_generic_html, scrape_hanheart, scrape_jesus, scrape_kdh, scrape_ninehire, scrape_recruiter
+from .platforms import (
+    scrape_generic_html,
+    scrape_greeting,
+    scrape_hanheart,
+    scrape_jesus,
+    scrape_kdh,
+    scrape_ninehire,
+    scrape_recruiter,
+    scrape_seoulboard,
+)
 
 ADAPTERS: Dict[str, Callable[[Dict[str, Any]], List[RawJob]]] = {
     "recruiter": scrape_recruiter,
     "ninehire": scrape_ninehire,
+    "greeting": scrape_greeting,
+    "seoulboard": scrape_seoulboard,
     "yumc": scrape_yumc,
     "cmc": scrape_cmc,
     "hallym": scrape_hallym,

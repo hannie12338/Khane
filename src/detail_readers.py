@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import html
 import http.cookiejar
 import json
 import re
@@ -18,6 +19,8 @@ from src.http_client import DEFAULT_HEADERS, SSL_CTX
 UUH = "https://recruit.uuh.ulsan.kr:8443/uuhrecruit/"
 SCHMC = "https://jobapplication.schmc.ac.kr"
 CHAMC = "https://recruit.chamc.co.kr"
+SEOUL_BOARDS = {"ephosp": 12633, "childhosp": 11870, "sbhosp": 7005}
+SEOUL = re.compile(r"^https://(ephosp|childhosp|sbhosp)\.seoul\.go\.kr/[^#]*#view/(\d+)$")  # 은평·어린이·서북병원 공용 게시판
 
 Send = Callable[..., str]
 
@@ -121,9 +124,17 @@ def uuh_html(title: str, send: Send) -> str:
     return " ".join(p for p in parts if re.search(r"<(img|p|div|table)\b", p, re.I))
 
 
+def seoul_html(url: str, send: Send) -> str:
+    """서울시 공용 게시판 글: 본문(대개 그림)과 첨부파일 이름."""
+    m = SEOUL.match(url)
+    post = (json.loads(send(f"https://seoulboard.seoul.go.kr/front/{m.group(2)}/bbs.json?bbsNo={SEOUL_BOARDS[m.group(1)]}")).get("bbsTypeVO") or {}) if m else {}
+    names = " ".join(str(f.get("orginlFileNm") or "") for f in post.get("bbsFileList") or [] if isinstance(f, dict))
+    return f"{post.get('cn') or ''} <p>{html.escape(names)}</p>" if post else ""
+
+
 def has_reader(url: str) -> bool:
     return (url.startswith(SCHMC) and "project=" in url) or (url.startswith(CHAMC) and "/announcement/RG" in url) \
-        or url.startswith(UUH)
+        or url.startswith(UUH) or bool(SEOUL.match(url))
 
 
 def detail_html(url: str, title: str = "", send: Optional[Send] = None) -> str:
@@ -135,4 +146,6 @@ def detail_html(url: str, title: str = "", send: Optional[Send] = None) -> str:
         return chamc_html(url, send)
     if url.startswith(UUH):
         return uuh_html(title, send)
+    if SEOUL.match(url):
+        return seoul_html(url, send)
     return ""

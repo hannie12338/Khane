@@ -260,7 +260,8 @@ def canonicalize_url(url: str) -> str:
         filtered.sort()
         new_query = urllib.parse.urlencode(filtered)
         # Preserve SPA job-id fragments (SCHMC #project=..., CHAMC #/recruit/...)
-        frag = parts.fragment if (parts.fragment.startswith("project=") or parts.fragment.startswith("/recruit/")) else ""
+        frag = parts.fragment if (parts.fragment.startswith("project=") or parts.fragment.startswith("/recruit/")
+                                   or parts.fragment.startswith("view/")) else ""  # 서울시립병원 게시판 #view/글번호
         return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, new_query, frag))
     except Exception:
         return u

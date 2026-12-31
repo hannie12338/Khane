@@ -1111,6 +1111,168 @@
       ]
     },
     {
+      "id": "rchseoul",
+      "adapter": "generic_html",
+      "list_url": "https://www.rch.or.kr/web/rchseoul/bbs/employment",
+      "site_url": "https://www.rch.or.kr/web/rchseoul/bbs/employment",
+      "strict": true,
+      "max_age_days": 60,
+      "default_hospital": "서울적십자병원",
+      "hospitals": [
+        {
+          "name": "서울적십자병원",
+          "tier": "공공·의료원",
+          "region": "서울",
+          "place": "서울 종로구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "rchincheon",
+      "adapter": "generic_html",
+      "list_url": "https://www.rch.or.kr/web/rchincheon/bbs/employment",
+      "site_url": "https://www.rch.or.kr/web/rchincheon/bbs/employment",
+      "strict": true,
+      "max_age_days": 60,
+      "default_hospital": "인천적십자병원",
+      "hospitals": [
+        {
+          "name": "인천적십자병원",
+          "tier": "공공·의료원",
+          "region": "인천",
+          "place": "인천 연수구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "pmc",
+      "adapter": "generic_html",
+      "list_url": "http://www.pmc.or.kr/front/bbsList.do?bbsId=BBS_0003",
+      "site_url": "http://www.pmc.or.kr/front/bbsList.do?bbsId=BBS_0003",
+      "strict": true,
+      "max_age_days": 60,
+      "onclick_re": "fnViewArticle\\('(\\d+)'",
+      "onclick_url": "http://www.pmc.or.kr/front/viewAritcle.do?bbsId=BBS_0003&nttId={0}",
+      "default_hospital": "경상북도 포항의료원",
+      "hospitals": [
+        {
+          "name": "경상북도 포항의료원",
+          "tier": "공공·의료원",
+          "region": "경북",
+          "place": "경북 포항시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "ggcomwel",
+      "adapter": "generic_html",
+      "list_url": "https://www.comwel.or.kr/gyeonggi/info/rcrt.jsp",
+      "site_url": "https://www.comwel.or.kr/gyeonggi/info/rcrt.jsp",
+      "strict": true,
+      "max_age_days": 60,
+      "default_hospital": "근로복지공단 경기요양병원",
+      "hospitals": [
+        {
+          "name": "근로복지공단 경기요양병원",
+          "tier": "공공·의료원",
+          "region": "경기",
+          "place": "경기 화성시",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "ntrh",
+      "adapter": "greeting",
+      "list_url": "https://ntrh.career.greetinghr.com/ko/guide",
+      "site_url": "https://ntrh.career.greetinghr.com/ko/guide",
+      "default_hospital": "국립교통재활병원",
+      "hospitals": [
+        {
+          "name": "국립교통재활병원",
+          "tier": "공공·의료원",
+          "region": "경기",
+          "place": "경기 양평군",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "nrc",
+      "adapter": "generic_html",
+      "list_url": "https://www.nrc.go.kr/nrc/board/boardList.do?bn=newsList&menu_cd=01_03&fno=3",
+      "site_url": "https://www.nrc.go.kr/nrc/board/boardList.do?bn=newsList&menu_cd=01_03&fno=3",
+      "strict": true,
+      "max_age_days": 60,
+      "default_hospital": "국립재활원",
+      "hospitals": [
+        {
+          "name": "국립재활원",
+          "tier": "공공·의료원",
+          "region": "서울",
+          "place": "서울 강북구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "ephosp",
+      "adapter": "seoulboard",
+      "list_url": "https://ephosp.seoul.go.kr/introduce/news/employment-examination",
+      "site_url": "https://ephosp.seoul.go.kr/introduce/news/employment-examination",
+      "max_age_days": 60,
+      "board_no": 12633,
+      "default_hospital": "서울특별시 은평병원",
+      "hospitals": [
+        {
+          "name": "서울특별시 은평병원",
+          "tier": "공공·의료원",
+          "region": "서울",
+          "place": "서울 은평구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "childhosp",
+      "adapter": "seoulboard",
+      "list_url": "https://childhosp.seoul.go.kr/hospital-infomation/employment-examination",
+      "site_url": "https://childhosp.seoul.go.kr/hospital-infomation/employment-examination",
+      "max_age_days": 60,
+      "board_no": 11870,
+      "default_hospital": "서울특별시 어린이병원",
+      "hospitals": [
+        {
+          "name": "서울특별시 어린이병원",
+          "tier": "공공·의료원",
+          "region": "서울",
+          "place": "서울 서초구",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "sbhosp",
+      "adapter": "seoulboard",
+      "list_url": "https://sbhosp.seoul.go.kr/recruitment-exam",
+      "site_url": "https://sbhosp.seoul.go.kr/recruitment-exam",
+      "max_age_days": 60,
+      "board_no": 7005,
+      "default_hospital": "서울특별시 서북병원",
+      "hospitals": [
+        {
+          "name": "서울특별시 서북병원",
+          "tier": "공공·의료원",
+          "region": "서울",
+          "place": "서울 은평구",
+          "match": []
+        }
+      ]
+    },
+    {
       "id": "chamc",
       "adapter": "chamc",
       "list_url": "https://recruit.chamc.co.kr/page.ckd",

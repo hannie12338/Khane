@@ -223,10 +223,11 @@ def main():
         test_stable_job_list,
         test_audit_fixes_1231,
         test_grad_tag_in_alert,
+        test_public_hospital_boards,
         test_server_restarts_on_new_code,
     ):
         fn()
-    print("ALL 18 BACKEND UNIT TESTS PASSED")
+    print("ALL 19 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -808,6 +809,63 @@ def test_grad_tag_in_alert():
         e.update_eligibility([{**job, "url": ""}], path=path, getter=lambda u: "", today="2026-12-31", prune=False)
         assert "old" in load_json(path, {})["jobs"]
     print("PASS test_grad_tag_in_alert")
+
+
+def test_public_hospital_boards():
+    """서울시 공용 게시판·그리팅·onclick 게시판 읽기, 나라일터 마감일로 채우기."""
+    import json
+    from types import SimpleNamespace
+    from unittest import mock
+    from src import tracker as t
+    from src.adapters import platforms as p
+    from src.classifier import make_job_id
+    from src.detail_readers import detail_html, has_reader
+
+    today = p.kst_today().isoformat()
+    page = lambda text: SimpleNamespace(text=text, url="http://b.kr/list.do")
+    rows = [{"nttNo": 1, "sj": "기간제(방사선사) 채용 공고", "writngDe": f"{today} 09:00.00", "etcData12": "2099-01-02"},
+            {"nttNo": 2, "sj": "방사선사 채용 공고", "writngDe": "2020-01-01 09:00.00"},
+            {"nttNo": 3, "sj": "방사선사 채용 재공고", "writngDe": f"{today} 09:00.00", "etcData12": "2020-01-01"}]
+    board = json.dumps({"listVO": {"listObject": rows}, "boardEtcDataList": [{"etcIemNo": 12, "etcIemNm": "채용마감일자"}]})
+    site = "https://sbhosp.seoul.go.kr/recruitment-exam"
+    with mock.patch.object(p, "fetch", lambda u, **k: page(board)):
+        jobs = p.scrape_seoulboard({"id": "x", "board_no": 7005, "site_url": site})
+    assert [(j.deadline, j.closed) for j in jobs] == [("2099-01-02", False), ("", True), ("", False)]
+    assert has_reader(jobs[0].url) and make_job_id("x", jobs[0].url, "가") != make_job_id("x", jobs[1].url, "가")
+    asked = []
+    detail = json.dumps({"bbsTypeVO": {"cn": "<p>본문</p>", "bbsFileList": [{"orginlFileNm": "방사선사 공고.hwpx"}]}})
+    assert "방사선사 공고" in detail_html(jobs[0].url, send=lambda u, *a: asked.append(u) or detail)
+    assert asked == ["https://seoulboard.seoul.go.kr/front/1/bbs.json?bbsNo=7005"]
+
+    def greeting(openings):
+        q = [{"queryKey": ["openings"], "state": {"data": openings}}] if openings is not None else []
+        body = json.dumps({"props": {"pageProps": {"dehydratedState": {"queries": q}}}})
+        with mock.patch.object(p, "fetch", lambda u, **k: page(f'<script id="__NEXT_DATA__" type="application/json">{body}</script>')):
+            return p.scrape_greeting({"list_url": "https://a.career.greetinghr.com/ko/guide"})
+
+    job = greeting([{"openingId": 7, "title": "방사선사 모집", "deploy": True, "openDate": "2026-12-30T15:30:00Z", "dueDate": "2027-01-05T09:00:00Z"}])[0]
+    assert (job.start, job.deadline, job.note, job.url) == ("2026-12-31", "2027-01-05", "18:00 마감", "https://a.career.greetinghr.com/ko/o/7")
+    assert greeting([]) == []
+    try:
+        greeting(None)
+        raise AssertionError("목록이 없으면 오류여야 한다")
+    except ValueError:
+        pass
+
+    html_rows = "<tr><td><a href=\"javascript:void(0);\" onclick=\"fnView('28', 'B');\">방사선사 채용 공고</a></td><td>" + today + "</td></tr>" \
+                "<tr><td><a href=\"/v.do;jsessionid=AB12?no=3\">방사선사 모집 재공고</a></td><td>" + today + "</td></tr>"
+    with mock.patch.object(p, "fetch", lambda u, **k: page(html_rows)):
+        got = p.scrape_generic_html({"id": "y", "list_url": "http://b.kr", "site_url": "http://b.kr/list.do", "strict": True,
+                                     "onclick_re": r"fnView\('(\d+)'", "onclick_url": "http://b.kr/v.do?n={0}"})
+    assert [j.url for j in got] == ["http://b.kr/v.do?n=28", "http://b.kr/v.do?no=3"]
+
+    mine = {"org": "국립재활원", "field": "한시임기제 공무원(방사선사) 채용시험 재공고", "tier": "공공·의료원", "deadline": ""}
+    gov = {"org": "보건복지부 국립재활원", "title": "국립재활원 한시임기제 공무원(방사선사) 채용시험 재공고", "source": "나라일터", "deadline": "2027-01-06"}
+    a, b = dict(mine), dict(mine)
+    t.fill_deadline_from_gojobs([a], [gov], "2026-12-31")
+    t.fill_deadline_from_gojobs([b], [gov, {**gov, "deadline": "2027-01-09"}], "2026-12-31")
+    assert a["deadline"] == "2027-01-06" and b["deadline"] == ""
+    print("PASS test_public_hospital_boards")
 
 
 if __name__ == "__main__":

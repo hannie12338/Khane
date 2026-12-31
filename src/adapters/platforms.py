@@ -92,7 +92,9 @@ def _generic_body_has_rad(url: str) -> Optional[bool]:
 
     if _body_deadline[0] and time.monotonic() > _body_deadline[0]:
         return None
-    raw = fetch(url, timeout=10, retries=1).text
+    from ..detail_readers import detail_html, has_reader
+
+    raw = detail_html(url) if has_reader(url) else fetch(url, timeout=10, retries=1).text
     cleaned_raw = _strip_chrome_and_neighbors(raw)
     text = page_text(cleaned_raw)
     if _RAD_IN_BODY.search(text):
@@ -349,6 +351,75 @@ def scrape_hanheart(portal: Dict[str, Any]) -> List[RawJob]:
     return jobs
 
 
+def scrape_seoulboard(portal: Dict[str, Any]) -> List[RawJob]:
+    """서울시 공용 게시판(은평·어린이·서북병원 채용시험). 화면이 부르는 공개 목록을 그대로 읽는다."""
+    from ..classifier import is_radiographer_job, is_result_notice
+
+    oldest = (kst_today() - dt.timedelta(days=int(portal.get("max_age_days") or 60))).isoformat()
+    jobs: List[RawJob] = []
+    seen = set()
+    for page in (1, 2):
+        data = json.loads(fetch(f"https://seoulboard.seoul.go.kr/front/bbs.json?bbsNo={portal['board_no']}&curPage={page}").text)
+        rows = (data.get("listVO") or {}).get("listObject")
+        if rows is None:
+            raise ValueError("서울시 게시판 목록 없음")
+        due_key = next((f"etcData{e.get('etcIemNo')}" for e in data.get("boardEtcDataList") or [] if "마감" in str(e.get("etcIemNm"))), "")
+        for x in rows:
+            title, no = _clean_text(str(x.get("sj") or "")), x.get("nttNo")
+            if not title or not no or no in seen:
+                continue
+            seen.add(no)
+            posted = str(x.get("writngDe") or "")[:10]
+            deadline = parse_date_str(str(x.get(due_key) or "")) or ""
+            if deadline and deadline < posted:
+                deadline = ""  # 게시일보다 앞선 마감일은 잘못 적은 값
+            url = f"{portal['site_url']}#view/{no}"
+            closed, text = not deadline and posted < oldest, title
+            if not closed and not is_result_notice(title) and _needs_body_check(title) and not is_radiographer_job(title, ""):
+                key = f"gh:{url}"
+                if key not in BODY_HAS_RAD:
+                    try:
+                        found = _generic_body_has_rad(url)
+                        if found is not None:
+                            BODY_HAS_RAD[key] = found
+                    except Exception as e:
+                        print(f"[seoulboard body] {portal.get('id')} {no}: {e}")
+                if BODY_HAS_RAD.get(key):
+                    text = f"{text} {BODY_CONFIRMED}"
+            jobs.append(RawJob(title=title, url=url, start=posted, deadline=deadline, closed=closed, extra_text=text))
+    return jobs
+
+
+def scrape_greeting(portal: Dict[str, Any]) -> List[RawJob]:
+    """그리팅(greetinghr.com) 채용 페이지. 공고가 0건이어도 목록 칸이 있어야 정상으로 본다."""
+    resp = fetch(portal["list_url"])
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', resp.text, re.S)
+    queries = (json.loads(m.group(1))["props"]["pageProps"].get("dehydratedState") or {}).get("queries") or [] if m else []
+    lists = [q["state"].get("data") for q in queries if (q.get("queryKey") or [""])[0] == "openings"]
+    if not lists or not isinstance(lists[0], list):
+        raise ValueError("그리팅 공고 목록 없음")
+
+    def kst(value: Any) -> Optional[dt.datetime]:
+        try:
+            return dt.datetime.strptime(str(value)[:16], "%Y-%m-%dT%H:%M") + dt.timedelta(hours=9)
+        except ValueError:
+            return None
+
+    origin = "/".join(portal["list_url"].split("/")[:3])
+    jobs: List[RawJob] = []
+    for x in lists[0]:
+        title = _clean_text(str(x.get("title") or ""))
+        if not title or x.get("deploy") is False or "인재풀" in title:
+            continue
+        opened, due = kst(x.get("openDate")), kst(x.get("dueDate"))
+        roles = " ".join(str((p.get(k) or {}).get(n) or "") for p in (x.get("openingJobPosition") or {}).get("openingJobPositions") or []
+                         for k, n in (("workspaceOccupation", "occupation"), ("workspaceJob", "job")))
+        jobs.append(RawJob(title=title, url=f"{origin}/ko/o/{x.get('openingId')}", start=opened.date().isoformat() if opened else "",
+                           deadline=due.date().isoformat() if due else "", closed=False,
+                           note=f"{due:%H:%M} 마감" if due else "", extra_text=f"{title} {roles}".strip()))
+    return jobs
+
+
 def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
     """Generic HTML <tr>/<li> notice-board scraper."""
     resp = fetch(portal["list_url"])
@@ -391,7 +462,11 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
                 title = cand
                 raw_href_clean = html.unescape(raw_href).strip()
                 if raw_href_clean and not raw_href_clean.lower().startswith(("javascript", "#", "mailto:")):
-                    href = urllib.parse.urljoin(resp.url, raw_href_clean)
+                    href = re.sub(r";jsessionid=[^?#]*", "", urllib.parse.urljoin(resp.url, raw_href_clean), flags=re.I)
+                elif portal.get("onclick_re"):  # 글 번호가 onclick 에만 있는 게시판
+                    m_no = re.search(portal["onclick_re"], block)
+                    if m_no:
+                        href = portal["onclick_url"].format(m_no.group(1))
                 break
 
         if not title:
