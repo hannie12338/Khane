@@ -437,7 +437,7 @@ function renderClinicBanner(show){
 }
 
 // ── 공고 지도 (대한민국 17개 시·도 + 250개 시·군·구 벡터 + 한국어 상세도로 + 마커 클러스터링) ──
-var JOB_VIEW = "list", JOB_MAP_LIST = [], JOB_MAP = null, JOB_MAP_POLY = null, JOB_MAP_SGG = null, JOB_MAP_PROV_LBLS = null, JOB_MAP_SGG_LBLS = null, JOB_MAP_STREET = null, JOB_MAP_STREET_REF = null, JOB_MAP_LAYER = null, JOB_MAP_MARKERS = {}, JOB_MAP_SGG_COUNTS = {}, JOB_GEO = null, JOB_KR_GEO = null, JOB_SGG_GEO = null, JOB_MAP_LOADING = null, JOB_MAP_FIT = "", JOB_MAP_REGION = "all", JOB_MAP_MODE = "vector", JOB_MAP_SEL_KEY = "";
+var JOB_VIEW = "list", JOB_MAP_LIST = [], JOB_MAP = null, JOB_MAP_POLY = null, JOB_MAP_SGG = null, JOB_MAP_PROV_LBLS = null, JOB_MAP_SGG_LBLS = null, JOB_MAP_STREET = null, JOB_MAP_LAYER = null, JOB_MAP_MARKERS = {}, JOB_MAP_SGG_COUNTS = {}, JOB_GEO = null, JOB_KR_GEO = null, JOB_SGG_GEO = null, JOB_MAP_LOADING = null, JOB_MAP_FIT = "", JOB_MAP_REGION = "all", JOB_MAP_MODE = "vector", JOB_MAP_SEL_KEY = "";
 
 const KR_MAX_BOUNDS = [[32.85, 124.55], [38.75, 131.05]];
 const KR_REGION_VIEWS = {
@@ -523,16 +523,11 @@ function krProvOutlineStyle(){
 
 function syncMapStreetLayers(){
   if (!JOB_MAP) return;
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
   const wantStreet = JOB_MAP_MODE === "street";
   if (JOB_MAP_STREET){ JOB_MAP.removeLayer(JOB_MAP_STREET); JOB_MAP_STREET = null; }
-  if (JOB_MAP_STREET_REF){ JOB_MAP.removeLayer(JOB_MAP_STREET_REF); JOB_MAP_STREET_REF = null; }
   if (wantStreet){
-    const baseUrl = dark
-      ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-      : "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-    const attr = dark ? "&copy; OpenStreetMap &copy; CARTO" : "&copy; OpenStreetMap";
-    JOB_MAP_STREET = L.tileLayer(baseUrl, { maxZoom: 18, subdomains: "abcd", attribution: attr }).addTo(JOB_MAP);
+    // 키 없이 쓰는 지도. 다크 테마에서는 index.html 의 CSS 필터로 어둡게 보인다
+    JOB_MAP_STREET = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(JOB_MAP);
     JOB_MAP_STREET.bringToBack();
   }
   if (JOB_MAP_SGG) JOB_MAP_SGG.setStyle(f => krSggStyle(false, f));
