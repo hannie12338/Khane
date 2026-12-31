@@ -121,7 +121,7 @@ def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
         sub = "정규직전환형"
     elif re.search(r"신입", t):
         sub = "신입"
-    elif re.search(r"경력", t):
+    elif re.search(r"경력(?!\s*경쟁)", t):  # 경력경쟁채용은 공무원 채용 방식 이름
         sub = "경력"
 
     if re.search(r"정규직|무기계약|공무직", t) and not re.search(r"비정규직|정규직\s*전환|전환\s*조건", t):
@@ -150,7 +150,7 @@ _SPEC_RULES = [
     ("C-arm", re.compile(r"C-?arm|씨암|시암", re.I)),
     ("유방·골밀도", re.compile(r"맘모|유방촬영|BMD|골밀도", re.I)),
     ("신입", re.compile(r"신입|신규\s*채용")),
-    ("경력", re.compile(r"경력")),
+    ("경력", re.compile(r"경력(?!\s*경쟁)")),
     ("전환형", re.compile(r"전환\s*조건|전환형|정규직\s*전환")),
     ("야간·당직", re.compile(r"야간\s*전담|야간\s*근무|당직|교대\s*근무")),
     ("단시간", re.compile(r"단시간|초단시간|4시간|시간제|파트타임|오전\s*근무|오후\s*근무")),

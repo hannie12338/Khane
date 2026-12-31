@@ -45,6 +45,8 @@ def test_classifier_role_emp_dept():
     assert classify_employment("영상의학과(정규직전환조건)") == ("계약직", "정규직전환형")
     assert classify_employment("방사선사 육아대체 채용") == ("계약직", "휴직대체")
     assert classify_employment("공무직(방사선사) 채용")[0] == "정규직"
+    assert classify_employment("한시임기제 공무원(방사선사) 경력경쟁채용시험") == ("기간제", "")
+    assert classify_employment("방사선사 경력직 채용")[1] == "경력"
     # Expanded dept matching
     assert classify_dept("정형외과 C-arm 방사선사") == "영상의학과"
     assert classify_dept("방사선실 맘모·BMD 담당") == "영상의학과"

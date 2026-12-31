@@ -50,7 +50,7 @@ function isConvertJob(j){
   return j.sub === "정규직전환형" || (j.specs || []).includes("전환형");
 }
 function isExperiencedOnly(j){
-  const t = String(j.field || "");
+  const t = String(j.field || "").replace(/경력\s*경쟁/g, ""); // '경력경쟁채용'은 공무원 채용 방식 이름이라 경력 조건이 아니다
   return /경력/.test(t) && !/신입|신규|졸업|경력\s*(?:무관|우대|없)/.test(t);
 }
 // 고용형태 박스 하나: 정규직 > 정규직전환 > 계약직(기간제 포함) > 휴직대체·임시직·파트타임
