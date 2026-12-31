@@ -201,6 +201,12 @@ def employment_with_site(title: str, note: str, site_emp: str) -> Tuple[str, str
 _ONEDAY = re.compile(r"(?<![\d./])(\d{1,2})\s*(?:월|/)\s*(\d{1,2})(?!\s*(?:회|시|명|만|세|개월|\d|/))((?:\s*일?\s*(?:\([^)]*\))?\s*[,~∼·-]\s*(?:\d{1,2}\s*월\s*)?\d{1,2}(?=\s*일(?!간)))*)")
 
 
+def last_year_post(title: str, deadline: str, today: dt.date) -> bool:
+    """'2025년 … 채용'처럼 지난 연도로 시작하는 '채용시 마감' 공고. 내리지 않고 남겨 둔 글이다. 1~3월에는 작년 말에 낸 공고가 아직 살아 있을 수 있어 한 해 더 봐준다."""
+    m = re.match(r"\W*(20\d{2})\s*년", title or "")
+    return bool(m) and (deadline or "2099") >= "2090" and int(m.group(1)) < today.year - (1 if today.month <= 3 else 0)
+
+
 ONLY_THAT_DAY_RE = re.compile(r"당일\s*만|하루\s*만")  # 고용형태가 안 적혀도 하루짜리인 제목
 
 

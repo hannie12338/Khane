@@ -142,6 +142,13 @@ def canonicalize_display_org(org: str, title: str = "") -> str:
         return _EXTRA_ORG_ALIASES[raw_org]
     if alias_display_org(raw_org) != raw_org:
         return alias_display_org(raw_org)
+    m_as = PUBLIC_ASSOC_RE.match(raw_org)
+    if m_as:  # '대한결핵협회서울시지부' = '대한결핵협회 서울특별시지부'
+        full = {"건강관리협회": "한국건강관리협회", "산업보건협회": "대한산업보건협회", "결핵협회": "대한결핵협회"}
+        branch = re.sub(r"\s*[．.ㆍ・]\s*", "·", m_as.group(2).strip()).replace("서울시지부", "서울특별시지부")
+        if re.fullmatch(r"[가-힣]{2,6}", branch) and not re.search(r"(?:지부|지회|본부|센터|의원|원|국|소)$", branch):
+            branch += "지부"
+        return f"{full.get(m_as.group(1), m_as.group(1))} {branch}".strip()
     # Strip welfare/religious foundation prefix like "(복)양친사회복지회 성남중앙병원"
     m_bok = re.match(r"^\(복\)\s*[가-힣A-Za-z0-9]+(?:회|재단)\s+(.+(?:병원|의료원))$", raw_org)
     if m_bok:
@@ -526,6 +533,11 @@ _UNIV_DENTAL_RE = re.compile(
     r"(?:서울|연세|경희|단국|원광|조선|부산|전남|전북|경북|강원|강릉원주)대(?:학교)?\s*(?:치과대학\s*)?(?:대전|산본|죽전|세종)?\s*치과(?:대학)?(?:치과)?병원"
 )
 _ORIENTAL_RE = re.compile(r"한방\s*(?:병원|의료원|메디컬)|한방\S{0,8}병원")
+# 법정·공익 보건협회, 보건소, 공립(시립·군립 등) 병원은 이름에 '의원'·'요양병원'이 있어도 공공으로 본다
+PUBLIC_ASSOC_RE = re.compile(r"^(?:㈔|\(사\)|사단법인)?\s*((?:한국)?건강관리협회|(?:대한)?산업보건협회|(?:대한)?결핵협회|인구보건복지협회)\s*(.*)$")
+_PUBLIC_ORG_RE = re.compile(
+    r"보건(?:소|지소|진료소|의료원)\s*(?:\(|$)|(?:국|공|시|군|구|도)립\s*[가-힣]{0,8}(?:병원|의료원)|울주군\s*울주병원"
+)
 # 요양·정신·치과·안과 등도 '방사선사'라고 적힌 공고면 의원·로컬로 모은다. 치과재료·안과장비 회사는 기관 이름 꼴이 아니라 걸리지 않는다
 _SPECIALTY_CLINIC_RE = re.compile(
     r"요양\s*병원|노인\s*(?:전문\s*)?병원|정신\s*병원|(?:치과|안과)\s*(?:병원|의원)"
@@ -557,6 +569,9 @@ def _classify_aggregator_org(
 
     if _VET_RE.search(combined_raw):
         return "동물병원" if "방사선사" in title and not any(s in title for s in _EXCLUDE_SALES_TITLE) else None
+
+    if "방사선사" in title and (PUBLIC_ASSOC_RE.match(org_clean) or _PUBLIC_ORG_RE.search(org_clean)):
+        return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "공공·의료원"
 
     # 한방병원은 양방 협진으로 방사선사를 뽑는다(사람인·잡코리아 등). 대학 한방병원도 의원·로컬에 모은다.
     if _ORIENTAL_RE.search(org_clean) or ("한방병원" in title and "방사선사" in title):
@@ -618,7 +633,7 @@ def _classify_aggregator_org(
 
     # 5. Clinics & Local Specialty Hospitals (HIRA 종별 21/31) -> non-alert salary benchmark tier
     if any(k in org_clean or k in title for k in _CLINIC_ALLOW) \
-            or ("방사선사" in title and re.search(r"의료재단|보건소|(?:건강관리|결핵|산업보건|보건복지)\s*협회", org_clean)):
+            or ("방사선사" in title and re.search(r"의료재단", org_clean)):
         return "의원·로컬"
     return None
 

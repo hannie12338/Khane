@@ -970,10 +970,25 @@ def test_employment_and_names():
     assert not e.site_dates(ext % "", url, "2026-12-31").get("site_closed")
     gone = {"org": "가나의원", "field": "(12월 28일 당일만) 방사선사 구함", "type": "채용공고", "tier": "의원·로컬", "deadline": "2099-12-31", "_verified": "2099-01-01"}
     assert t.ONLY_THAT_DAY_RE.search(gone["field"]) and oneday_passed(gone["field"], today)
+    # 보건협회·보건소·공립병원은 의원·로컬이 아니라 공공이다
+    pub = lambda org: a._classify_aggregator_org(org, "방사선사 채용", "")
+    for org in ("한국건강관리협회 대구지부", "㈔한국건강관리협회 부산서부", "대한산업보건협회 대구지역본부", "대한결핵협회서울시지부", "인구보건복지협회 울산광역시지회 가족보건의원",
+                "강남구보건소", "가나군보건의료원", "울산광역시립노인병원", "칠곡군립노인요양병원", "울산광역시 울주군 울주병원"):
+        assert pub(org) == "공공·의료원", org
+    for org in ("보건소앞내과의원", "연세국민건강내과의원", "가나검진의원", "가나요양병원", "한국의학연구소"):
+        assert pub(org) == "의원·로컬", org
+    assert name("대한결핵협회서울시지부", "") == name("대한결핵협회 서울특별시지부", "") == "대한결핵협회 서울특별시지부"
+    assert name("한국건강관리협회 부산서부", "") == "한국건강관리협회 부산서부지부"
+    official = {"org": "대한결핵협회", "region": "서울", "deadline": "2027-01-03"}
+    assert t._assoc_key(official) == t._assoc_key({**official, "org": "대한결핵협회 서울특별시지부"}) != t._assoc_key({**official, "region": "경기"})
+    assert t._assoc_key({**official, "deadline": "2099-12-31"}) is None and t._assoc_key({**official, "org": "가나의원"}) is None
+    from src.classifier import last_year_post
+    assert last_year_post("2025년 가나시보건소 방사선사 채용", "2099-12-31", today) and not last_year_post("2026년 방사선사 채용", "2099-12-31", dt.date(2027, 2, 1))
+    assert not last_year_post("2025년 방사선사 채용", "2027-01-08", today)
     # 요양·치과·안과·이비인후과·외과 등도 '방사선사' 공고면 의원·로컬로 모은다
     tier = lambda org, title: a._classify_aggregator_org(org, title, "")
     for org, title in (("가나요양병원", "방사선사 구인"), ("가나 유 외과", "방사선사 정규직 모집"), ("가나치과병원", "방사선사 모집"),
-                       ("가나이비인후과", "방사선사 채용"), ("가나안과병원", "방사선사 모집"), ("(주) 가나의료재단 군립노인요양병원", "방사선사 모집"),
+                       ("가나이비인후과", "방사선사 채용"), ("가나안과병원", "방사선사 모집"), ("(주) 가나의료재단 다라노인요양병원", "방사선사 모집"),
                        ("(의)가나의료재단", "다라요양병원에서 방사선사 구인")):
         assert tier(org, title) == "의원·로컬", org
     for org, title in (("가나요양병원", "간호조무사 모집"), ("가나치과의원", "치과위생사 모집"), ("가나치과재료(주)", "방사선사 우대"),

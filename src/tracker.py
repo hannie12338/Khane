@@ -29,7 +29,7 @@ from src.adapters import (
     enrich_job_deadline,
     scrape_portal,
 )
-from src.adapters.aggregators import _CITY_TO_REGION, _extract_salary_from_text, alias_display_org, region_org
+from src.adapters.aggregators import PUBLIC_ASSOC_RE, _CITY_TO_REGION, _extract_salary_from_text, alias_display_org, region_org
 from src.adapters.platforms import BODY_HAS_RAD, start_body_window
 from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
@@ -47,6 +47,7 @@ from src.classifier import (
     is_result_notice,
     kst_now_str,
     kst_today,
+    last_year_post,
     make_job_id,
 )
 from src.config import job_matches_settings, load_secrets, load_settings
@@ -656,6 +657,15 @@ def _official_closed_key(j: dict, norm_org: str) -> tuple:
     return (norm_org, j.get("dept", ""), j.get("type", ""))
 
 
+def _assoc_key(j: Dict[str, Any]) -> Optional[Tuple[str, str, str]]:
+    """건강관리협회·결핵협회 등은 공식 게시판엔 협회 이름으로, 채용사이트엔 지부 이름으로 올라온다. 협회+지역+마감일로 같은 공고인지 본다."""
+    m = PUBLIC_ASSOC_RE.match(str(j.get("org") or ""))
+    dl = str(j.get("deadline") or "")
+    if not m or not "2000-01-01" <= dl < "2090-01-01" or j.get("region") in (None, "", "전국"):
+        return None
+    return m.group(1), str(j["region"]), dl
+
+
 def _lend_type(copy: Dict[str, Any], norm_org: str, jobs: List[Dict[str, Any]]) -> None:
     """버리는 채용사이트 사본에 고용형태가 적혀 있고 병원 공식 공고에는 없으면, 그 값만 공식 공고에 옮긴다."""
     if copy.get("type") in ("", "채용공고", None):
@@ -728,6 +738,8 @@ def _sanitize_cached_job(
     if (not dl or dl >= "2090-01-01") and str(j.get("_verified") or j.get("first_seen") or "")[:10] < carry_cutoff:
         return None  # 마지막으로 목록에서 확인한 날 기준
     if (j.get("type") == "파트타임" or ONLY_THAT_DAY_RE.search(str(j.get("field") or ""))) and oneday_passed(str(j.get("field") or ""), kst_today()):
+        return None
+    if last_year_post(str(j.get("field") or ""), dl, kst_today()):
         return None
     out = dict(j)
     out["org"] = canonicalize_display_org(out.get("org", ""), out.get("field", "")) or alias_display_org(out.get("org", ""))
@@ -1234,6 +1246,8 @@ def _run_scan_locked(
             # Backfill fingerprints from already-published docs/jobs.json so local --dry-run / renamed orgs never re-alert on GHA!
             if state.get("initialized") and pj.get("tier") != "의원·로컬" and pj.get("org") and pj.get("field"):
                 seen_fps.setdefault(make_job_fingerprint(str(pj["org"]), str(pj["field"])), str(pj.get("first_seen") or now_str))
+    # 이미 화면에 있던 공고는 등급만 바뀌어도(의원·로컬 -> 공공 등) 새 공고로 알리지 않는다
+    published_ids = {j.get("id") for j in prev_docs.get("jobs") or [] if isinstance(j, dict) and not j.get("unalerted")}
     prev_first = {j.get("id"): str(j["first_seen"]) for j in prev_docs.get("jobs") or [] if isinstance(j, dict) and j.get("first_seen")}
     agg_carried_jobs: List[Dict[str, Any]] = []
     is_github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
@@ -1613,6 +1627,7 @@ def _run_scan_locked(
     candidates = [
         j for j in candidates
         if not is_result_notice(j["field"]) and not is_excluded_non_radiographer_title(j["field"])
+        and not (j["_is_agg"] and last_year_post(j["field"], j["deadline"], today))
     ]  # 이어받은 예전 항목 포함
 
     # 그림 공고처럼 자동으로 못 읽는 마감일은 eligibility.json 의 손 입력 항목(auto=false)을 쓴다
@@ -1630,6 +1645,7 @@ def _run_scan_locked(
     portal_rank = {p["id"]: i for i, p in enumerate(ordered_portals)}
     candidates.sort(key=lambda j: (
         (1, j["id"] not in shown_ids, portal_rank.get(j["_portal_id"], 999), j["id"]) if j["_is_agg"] else (0, False, 0, "")))
+    official_assoc = {_assoc_key(j) for j in [c for c in candidates if not c["_is_agg"]] + geo_carried_jobs if not j.get("closed")} - {None}
 
     for j in candidates:
         dl_left = days_left(j["deadline"])
@@ -1682,6 +1698,8 @@ def _run_scan_locked(
                 closed_official[key] = max(j["deadline"], closed_official.get(key, ""))
                 closed_titles.setdefault(_full_title_key(j["field"]), set()).add(norm_org)
         else:
+            if _assoc_key(j) in official_assoc:
+                continue
             # 공식 게시판에서 마감된 공고가 채용사이트(잡알리오 등)에 열린 것처럼 남는 경우도 버린다
             if _copy_of_closed_official(j, norm_org, closed_official) or _same_as_official_title(j, norm_org, direct_titles) \
                     or _same_as_official_title(j, norm_org, closed_titles):
@@ -1724,7 +1742,7 @@ def _run_scan_locked(
         if not is_closed:
             portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
             fp = make_job_fingerprint(clean_job["org"], clean_job["field"])
-            if clean_job["id"] not in seen_jobs and fp not in seen_fps:
+            if clean_job["id"] not in seen_jobs and fp not in seen_fps and clean_job["id"] not in published_ids:
                 new_jobs.append(clean_job)
 
         # Detect deadline extension / shortening / early close on previously-seen open postings
@@ -1863,9 +1881,14 @@ def _run_scan_locked(
                 # Promoted by updated HIRA whitelist!
                 sig = (_norm_org(clean_c["org"]), _norm_title_key(clean_c["field"]))
                 dsig = (_norm_org(clean_c["org"]), clean_c.get("dept", "기타"), "*")
-                if sig not in direct_job_sigs and dsig not in direct_job_sigs and sig not in agg_seen_sigs:
+                if sig not in direct_job_sigs and dsig not in direct_job_sigs and sig not in agg_seen_sigs and _assoc_key(clean_c) not in official_assoc:
                     agg_seen_sigs.add(sig)
-                    all_rad_jobs.append(clean_c)
+                    twin = next((i for i, ex in enumerate(all_rad_jobs) if not ex.get("closed") and ex.get("tier") == clean_c["tier"]
+                                 and _extract_source_tags(ex.get("note", "")) and _are_duplicate_agg_jobs(ex, clean_c)), -1)
+                    if twin >= 0:
+                        all_rad_jobs[twin] = _merge_two_agg_jobs(all_rad_jobs[twin], clean_c)
+                    else:
+                        all_rad_jobs.append(clean_c)
 
     # 접속이 막힌 채용사이트에서 이어받은 공고 중 캐시에 없던 것을 더한다. 위에서 이미 거르거나 합친 것은 되살리지 않는다
     have_ids = have_cand | {j.get("id") for j in all_rad_jobs}
