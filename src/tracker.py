@@ -259,6 +259,19 @@ def _text_bigram_overlap(a: str, b: str) -> float:
     return len(sa & sb) / min(len(sa), len(sb))
 
 
+_COVER_RE = re.compile(r"대체|휴직|출산|육아")
+
+
+def _stable_org(org: str, title: str) -> str:
+    """병원 이름을 더 바뀌지 않을 때까지 정리한다. 새로 받은 공고와 캐시에서 꺼낸 공고의 이름이 다르면 합치기 결과가 달라진다."""
+    for _ in range(3):
+        nxt = canonicalize_display_org(org, title) or alias_display_org(org)
+        if nxt == org:
+            break
+        org = nxt
+    return org
+
+
 def _are_duplicate_agg_jobs(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     """Decide whether two aggregator postings from the SAME normalized org represent the same opening."""
     na, nb = _norm_org(a.get("org", "")), _norm_org(b.get("org", ""))
@@ -271,6 +284,11 @@ def _are_duplicate_agg_jobs(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
         pa, pb = (re.findall(r"\(([^)]*)\)", str(x.get("field") or "")) for x in (a, b))
         if pa != pb:  # 같은 게시판에 부서·마감일이 다르게 올라온 별개 공고
             return False
+    # 휴직 대체 자리와 일반 채용은 마감일도 다르면 서로 다른 공고다
+    da, db = days_left(str(a.get("deadline") or "")), days_left(str(b.get("deadline") or ""))
+    if da is not None and db is not None and abs(da - db) > 3 \
+            and bool(_COVER_RE.search(str(a.get("field") or ""))) != bool(_COVER_RE.search(str(b.get("field") or ""))):
+        return False
     # Never merge part-time/alba with full-time postings
     if _is_parttime_job(a) != _is_parttime_job(b):
         return False
@@ -355,8 +373,11 @@ def _merge_two_agg_jobs(base: Dict[str, Any], other: Dict[str, Any]) -> Dict[str
     return out
 
 
-def _merge_duplicate_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Merge cross-aggregator duplicate postings while keeping direct hospital portal jobs intact."""
+def _merge_duplicate_jobs(jobs: List[Dict[str, Any]], originals: Optional[Dict[str, Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """Merge cross-aggregator duplicate postings while keeping direct hospital portal jobs intact.
+
+    originals: 합치기 전 대표 공고(id 기준). 합치며 바뀐 마감일·출처로 비교하면 합치는 순서에 따라 결과가 달라진다."""
+    originals = originals or {}
     jobs = [x for x in jobs if not is_ad(str(x.get("field") or ""), str(x.get("org") or ""))]
     # Final safety: never merge closed jobs into open jobs
     open_only = [j for j in jobs if not j.get("closed")]
@@ -373,7 +394,7 @@ def _merge_duplicate_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                 continue
             if existing.get("tier") != j.get("tier"):
                 continue
-            if _are_duplicate_agg_jobs(existing, j):
+            if _are_duplicate_agg_jobs(originals.get(existing.get("id"), existing), originals.get(j.get("id"), j)):
                 hit_idx = idx
                 break
         if hit_idx >= 0:
@@ -822,6 +843,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
             org_name = canonicalize_display_org(raw_org, raw.title)
             if not org_name:
                 continue
+            org_name = _stable_org(org_name, raw.title)
             region_val = raw.region_override or hosp["region"]
             place_val = raw.place_override or hosp["place"]
             if region_val in ("", "전국"):
@@ -941,7 +963,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
                     fresh_deep_hosps.append(san)
 
     fresh_clinics = _dedup_prefer_salary(fresh_clinics)
-    fresh_deep_hosps = _dedup_prefer_salary(fresh_deep_hosps)
+    # 병원 공고는 합치지 않고 그대로 캐시에 둔다. 다음 실행에서 새로 받은 공고와 한꺼번에 합쳐야 결과가 매번 같다
 
     # Also refresh non-hospital / alternative career postings (fail-safe: carry over previous if empty)
     try:
@@ -1311,6 +1333,7 @@ def _run_scan_locked(
                 org_name = canonicalize_display_org(org_name, raw.title)
                 if not org_name:
                     continue
+                org_name = _stable_org(org_name, raw.title)
             tier_val = raw.tier_override or hosp["tier"]
             region_val = raw.region_override or hosp["region"]
             place_val = raw.place_override or hosp["place"]
@@ -1433,14 +1456,60 @@ def _run_scan_locked(
                     j["note"] = f"{j['note']} · {hint}".strip(" ·")
         _mark(f"enrich {len(enriched)}/{len(need_enrich)}", started)
 
+    # 이번에 목록에서 못 본 채용사이트 공고(깊은 수집에서만 보이거나 접속이 막힌 곳)를 캐시에서 꺼내
+    # 새로 받은 공고와 똑같은 절차로 거르고 합친다. 따로 합치면 맥과 서버의 결과가 달라 공고가 들락거린다
+    have_cand = {j["id"] for j in candidates}
+    cache_members: Dict[str, Dict[str, Any]] = {}
+    still_open: Dict[str, str] = {}
+    if do_deep:
+        # 채용사이트 검색은 아직 접수 중인 공고도 가끔 빠뜨린다. 목록에서 사라진 것은 상세 페이지에 남은 마감일이 있으면 둔다
+        cand_urls = {j.get("url") for j in candidates}
+        gone = [o for o in prev_cache.get("deep_hospital_jobs") or []
+                if o.get("id") not in have_cand and o.get("url") not in cand_urls
+                and o.get("_source_portal") not in kr_failed_deep_pids and (days_left(o.get("deadline")) or 0) >= 0][:40]
+        checked = _run_bounded({o["id"]: functools.partial(enrich_job_deadline, o["url"]) for o in gone if o.get("url")}, 10, ENRICH_BUDGET_SEC)
+        for oid, (dl, _hint, is_cl, _lbl, _est) in checked.items():
+            if not is_cl and dl and dl < "2090" and (days_left(dl) or 0) >= 0:
+                still_open[oid] = dl
+        _mark(f"recheck {len(still_open)}/{len(gone)}", started)
+    for old in prev_cache.get("deep_hospital_jobs") or []:
+        oid = old.get("id")
+        if not oid or oid in dismissed_ids or (do_deep and oid not in still_open and old.get("_source_portal") not in kr_failed_deep_pids):
+            continue
+        if oid in still_open:
+            old = {**old, "deadline": still_open[oid], "_verified": now_str}
+        cache_members[oid] = old
+        if oid in have_cand:
+            continue
+        san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
+        if not san:
+            continue
+        san["org"] = _stable_org(san["org"], san.get("field", ""))
+        # 등급은 수집할 때 원래 이름과 주소까지 보고 정한 값을 쓴다(정리된 이름만으로 다시 정하면 의원으로 바뀌기도 한다)
+        san["tier"] = known_tier_map.get(_norm_org(san["org"])) or old.get("tier") or san["tier"]
+        if san["tier"] == "의원·로컬" or not job_matches_settings(san, settings):
+            continue
+        have_cand.add(oid)
+        candidates.append({
+            **san,
+            "closed": False,
+            "_portal_id": old.get("_source_portal") or "",
+            "_source_portal": old.get("_source_portal") or "",
+            "_hosp_count_key": san["org"],
+            "_is_agg": True,
+            "_norm_org": _norm_org(san["org"]),
+            "_salary_checked": bool(old.get("_salary_checked")),
+            "_cached": old,
+        })
+
     # Phase 3: Finalize closed status, cross-source deduplication, per-hospital counts, new_jobs & seen_jobs
     all_rad_jobs: List[Dict[str, Any]] = []
     fresh_clinic_cache_items: List[Dict[str, Any]] = []
-    fresh_deep_hosp_cache_items: List[Dict[str, Any]] = []
     new_jobs: List[Dict[str, Any]] = []
     deadline_changes: List[Dict[str, Any]] = []
     portal_rad_by_hosp: Dict[str, int] = {}
     agg_seen_sigs: set = set()
+    rep_originals: Dict[str, Dict[str, Any]] = {}
     direct_cores: set = set()  # (병원, 괄호 뺀 제목 핵심, 마감일)
     closed_official: dict = {}
     direct_titles: dict = {}
@@ -1463,7 +1532,11 @@ def _run_scan_locked(
             if m.get("dl_ocr") and "그림 판독" not in (j.get("note") or ""):
                 j["note"] = f"{j.get('note') or ''} · 마감일 그림 판독(원문 확인)".strip(" ·")
 
-    candidates.sort(key=lambda j: bool(j["_is_agg"]))  # 병원 공식 공고를 먼저 등록
+    # 병원 공식 공고를 먼저 등록한다. 채용사이트끼리는 지금 화면에 있는 공고가 먼저(대표가 실행마다 바뀌지 않게)
+    shown_ids = {j.get("id") for j in prev_docs.get("jobs") or [] if isinstance(j, dict) and not j.get("closed")}
+    portal_rank = {p["id"]: i for i, p in enumerate(ordered_portals)}
+    candidates.sort(key=lambda j: (
+        (1, j["id"] not in shown_ids, portal_rank.get(j["_portal_id"], 999), j["id"]) if j["_is_agg"] else (0, False, 0, "")))
 
     for j in candidates:
         dl_left = days_left(j["deadline"])
@@ -1485,6 +1558,21 @@ def _run_scan_locked(
                     "_salary_checked": j["_salary_checked"],
                 })
             continue
+
+        if j["_is_agg"] and j["_portal_id"] != "alio_public":  # 합치기 전 원본을 다음 실행용으로 남긴다
+            if is_closed:
+                cache_members.pop(j["id"], None)
+            else:
+                old = j.get("_cached") or cache_members.get(j["id"])
+                if old and (j.get("_cached") or (not do_deep and old.get("deadline") == j["deadline"])):
+                    cache_members[j["id"]] = old
+                else:
+                    cache_members[j["id"]] = {
+                        **{k: v for k, v in j.items() if not k.startswith("_")},
+                        "_source_portal": j["_source_portal"],
+                        "_verified": now_str,
+                        "_salary_checked": j["_salary_checked"],
+                    }
 
         if not j["_is_agg"]:
             if not is_closed:
@@ -1519,7 +1607,7 @@ def _run_scan_locked(
                 dup_idx = -1
                 for idx_e, ex in enumerate(all_rad_jobs):
                     if not ex.get("closed") and ex.get("tier") == clean_tmp["tier"] and _extract_source_tags(ex.get("note", "")):
-                        if _are_duplicate_agg_jobs(ex, clean_tmp):
+                        if _are_duplicate_agg_jobs(rep_originals.get(ex["id"], ex), clean_tmp):
                             dup_idx = idx_e
                             break
                 if dup_idx >= 0:
@@ -1527,18 +1615,14 @@ def _run_scan_locked(
                     agg_seen_sigs.add(sig_exact)
                     continue
                 agg_seen_sigs.add(sig_exact)
+                rep_originals[j["id"]] = dict(clean_tmp)
 
         count_key = j["_hosp_count_key"]
         clean_job = {k: v for k, v in j.items() if not k.startswith("_")}
         all_rad_jobs.append(clean_job)
 
-        if do_deep and j["_is_agg"] and not is_closed and j["_portal_id"] != "alio_public":
-            fresh_deep_hosp_cache_items.append({
-                **clean_job,
-                "_source_portal": j["_source_portal"],
-                "_verified": now_str,
-                "_salary_checked": j["_salary_checked"],
-            })
+        if j.get("_cached"):
+            continue  # 새로 본 것이 아니라서 알림·마감 변경·이력에는 세지 않는다
 
         if not is_closed:
             portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
@@ -1618,14 +1702,8 @@ def _run_scan_locked(
                     san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
                     if san and san.get("tier") == "의원·로컬":
                         fresh_clinic_cache_items.append(san)
-            for old in prev_cache.get("deep_hospital_jobs") or []:
-                if old.get("_source_portal") in kr_failed_deep_pids:
-                    san = _sanitize_cached_job(old, known_tier_map, carry_cutoff)
-                    if san and san.get("tier") != "의원·로컬":
-                        fresh_deep_hosp_cache_items.append(san)
 
         dedup_clinics = _dedup_prefer_salary(fresh_clinic_cache_items)
-        dedup_deep_hosps = _dedup_prefer_salary(fresh_deep_hosp_cache_items)
         daily_health = {
             pid: portal_health[pid]
             for pid in portal_health
@@ -1638,7 +1716,7 @@ def _run_scan_locked(
             "runner": "gha" if is_github_actions else "local",
             "portal_health": daily_health,
             "clinic_jobs": dedup_clinics,
-            "deep_hospital_jobs": dedup_deep_hosps,
+            "deep_hospital_jobs": sorted(cache_members.values(), key=lambda x: str(x.get("id"))),
         }
         # 타직종 공고도 같이 갱신 (빠뜨리면 캐시에서 지워져 '타직종 공고 0건'이 된다)
         alt = _run_bounded({"alt": scrape_all_alt_jobs}, 1, ALT_BUDGET_SEC).get("alt") or []
@@ -1661,6 +1739,11 @@ def _run_scan_locked(
                 active_cache["alt_synced_ts"] = int(time.time())
                 if not dry_run or write_docs:
                     save_json(CLINIC_CACHE_PATH, active_cache)
+        members = sorted(cache_members.values(), key=lambda x: str(x.get("id")))
+        if members != sorted(prev_cache.get("deep_hospital_jobs") or [], key=lambda x: str(x.get("id"))):
+            active_cache["deep_hospital_jobs"] = members
+            if not dry_run or write_docs:
+                save_json(CLINIC_CACHE_PATH, active_cache)
         # Fast 15-min run: merge surviving cached clinics + deep general hospitals cleanly without re-scraping
         for cached_c in prev_cache.get("clinic_jobs") or []:
             if cached_c.get("id") in dismissed_ids:
@@ -1679,16 +1762,12 @@ def _run_scan_locked(
                     agg_seen_sigs.add(sig)
                     all_rad_jobs.append(clean_c)
 
-    # 접속이 막힌 채용사이트에서 이어받은 공고와 캐시의 병원 공고를 더한다(깊은 수집 때도)
-    carried_ids = {id(x) for x in agg_carried_jobs}
-    have_ids = {j.get("id") for j in all_rad_jobs}
-    for cached_dh in agg_carried_jobs + list(active_cache.get("deep_hospital_jobs") or []):
+    # 접속이 막힌 채용사이트에서 이어받은 공고 중 캐시에 없던 것을 더한다. 위에서 이미 거르거나 합친 것은 되살리지 않는다
+    have_ids = have_cand | {j.get("id") for j in all_rad_jobs}
+    for cached_dh in agg_carried_jobs:
         if cached_dh.get("id") in dismissed_ids or cached_dh.get("id") in have_ids:
             continue
-        san = cached_dh if id(cached_dh) in carried_ids else _sanitize_cached_job(cached_dh, known_tier_map, carry_cutoff)
-        if not san or san.get("tier") == "의원·로컬":
-            continue
-        clean_dh = {k: v for k, v in san.items() if not k.startswith("_")}
+        clean_dh = {k: v for k, v in cached_dh.items() if not k.startswith("_")}
         if not job_matches_settings(clean_dh, settings):
             continue
         sig = (_norm_org(clean_dh["org"]), _norm_title_key(clean_dh["field"]))
@@ -1781,7 +1860,7 @@ def _run_scan_locked(
                     }
                 )
 
-    all_rad_jobs = _drop_portal_copies(_merge_duplicate_jobs(all_rad_jobs))
+    all_rad_jobs = _drop_portal_copies(_merge_duplicate_jobs(all_rad_jobs, rep_originals))
     kept_ids = {j["id"] for j in all_rad_jobs}
     new_jobs = [j for j in new_jobs if j["id"] in kept_ids]
     for j in all_rad_jobs:

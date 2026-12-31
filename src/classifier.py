@@ -287,6 +287,7 @@ def strip_volatile_title(title: str) -> str:
 def strip_view_count(title: str) -> str:
     """제목 끝에 붙은 게시판 조회수를 뗀다. 조회수가 오를 때마다 다른 공고로 세지 않게."""
     s = re.sub(r"\s*조회\s*수?\s*:?\s*[\d,]+\s*$", "", title or "")
+    s = re.sub(r"(?<=[\s)\]])(?:총무|인사|행정|원무|관리|경영)[가-힣]{0,4}(?:팀|과|부|실)\s+[\d,]{1,7}$", "", s).strip()  # '총무팀 92'
     return re.sub(r"(20\d\d[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2}\.?)\s+\d{1,6}$", r"\1", s).strip() or (title or "").strip()
 
 

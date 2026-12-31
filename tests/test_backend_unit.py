@@ -220,10 +220,11 @@ def main():
         test_closing_time_reminders,
         test_audit_fixes_1230,
         test_run_failure_alert,
+        test_stable_job_list,
         test_server_restarts_on_new_code,
     ):
         fn()
-    print("ALL 15 BACKEND UNIT TESTS PASSED")
+    print("ALL 16 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -686,6 +687,41 @@ def test_run_failure_alert():
             assert f.main() == 0
     assert len(sent) == 1 and "NameError" in sent[0][1]["text"] and sent[0][1]["reply_markup"]["inline_keyboard"][0][0]["url"].endswith("/runs/5")
     print("PASS test_run_failure_alert")
+
+
+def test_stable_job_list():
+    """맥과 서버가 같은 공고를 다르게 보지 않게: 마감 판정, 조회수 제목, 이름 정리, 합치는 순서."""
+    import itertools
+    from src.adapters.aggregators import _CLOSED_DETAIL_RE as closed, _JS_CLOSED_RE as js
+    from src.classifier import strip_view_count
+    from src import tracker as t
+
+    # 모든 페이지에 있는 메뉴·버튼 안내는 마감이 아니다
+    for live in ("마감 임박 공고 마감된 채용공고 온라인 문의", "6. 마감된 채용정보 본 정보는 인크루트의 동의 없이"):
+        assert not closed.search(live), live
+    for live in ("alert('삭제되었습니다.')", 'alert("즐겨찾기를 삭제했습니다.")'):
+        assert not js.search(live), live
+    for dead in ("접수기간/방법 마감된 공고입니다.", "접수기간 · 방법 마감되었습니다", "삭제된 공고"):
+        assert closed.search(dead), dead
+    assert js.search('alert("마감된 지원입니다.")') and js.search("alert('존재하지 않는 페이지입니다')")
+
+    assert strip_view_count("초음파사 채용 (출산휴가 대체) 총무팀 92") == strip_view_count("초음파사 채용 (출산휴가 대체) 총무팀 1,086")
+    assert strip_view_count("영상의학과 방사선사 2명 채용") == "영상의학과 방사선사 2명 채용"
+    org = t._stable_org("H+양지병원", "영상의학팀 방사선사 모집")
+    assert org == t._stable_org(org, "영상의학팀 방사선사 모집")
+
+    def job(i, field, dl, src):
+        return {"id": i, "org": "가나병원", "tier": "일반종합", "region": "광주", "dept": "영상의학과", "field": field, "deadline": dl, "note": f"{src} 수집"}
+    far, near = (t.kst_today() + t.dt.timedelta(days=n) for n in (25, 5))
+    cover = job("a", "영상의학실 방사선사 구인 (육아휴직 대체)", far.isoformat(), "잡코리아")
+    plain = job("b", "영상의학실 방사선사 채용", near.isoformat(), "사람인")
+    assert not t._are_duplicate_agg_jobs(cover, plain)
+    # 대표가 정해져 있으면 나머지 순서가 달라도 결과가 같다
+    rest = [plain, job("c", "영상의학실 방사선사 채용", near.isoformat(), "고용24"), job("d", "영상의학실 방사선사 구인 (육아휴직 대체)", far.isoformat(), "메디잡")]
+    base = {j["id"]: j for j in [cover] + rest}
+    seen = {tuple(sorted(j["field"] + j["deadline"] for j in t._merge_duplicate_jobs([dict(cover)] + [dict(x) for x in o], base))) for o in itertools.permutations(rest)}
+    assert len(seen) == 1 and len(next(iter(seen))) == 2, seen
+    print("PASS test_stable_job_list")
 
 
 if __name__ == "__main__":
