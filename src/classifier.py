@@ -112,14 +112,64 @@ def classify_dept(title: str, note: str = "") -> str:
 
 
 BOTH_EMP = "정규직·계약직"  # 한 공고에서 정규직과 계약직을 함께 뽑는 경우
+
+# '탄력적근로시간제', '선택적근로시간제', '유연근무시간제' 등 정규/계약 근무제도 표기와
+# '대진의료재단', '주말근무X' 같은 오탐 표현을 알바 판별 전에 제거한다.
+_NON_ALBA_WORK_SYSTEM = re.compile(
+    r"(?:탄력적?|선택적?|유연|단축|교대|시차)?\s*(?:근로|근무|출퇴근)?\s*(?:탄력|선택|유연|근로|근무|교대)\s*시간제"
+    r"|대진\s*(?:의료|병원|재단|대학|고등)"
+    r"|주말\s*근무\s*(?:X|x|없음|없|안함|안|휴무|제외|무|NO)\b",
+    re.I,
+)
+_ALBA_EXPLICIT = re.compile(
+    r"알바|아르바이트|파트\s*타임|시간제|초?단시간|대진(?!\s*(?:의료|병원|재단|대학))",
+    re.I,
+)
+_ALBA_SCHEDULE = re.compile(
+    r"주\s*[12]\s*[회일](?!\s*(?:휴|야간|당직|off))|격\s*주\s*토요일"
+    r"|매주\s*[월화수목금토일]요일"
+    r"|주말\s*(?:알바|아르바이트|만|전담|파트)"
+    r"|토요일?\s*(?:만|알바|아르바이트|근무자|파트)"
+    r"|(?<![~∼])(?<![~∼]\s)\d{1,2}\s*(?:/|월)\s*\d{1,2}\s*일?\s*\(\s*[월화수목금토일]\s*\)(?!\s*(?:까지|마감))",
+    re.I,
+)
 _ALBA_WORD = re.compile(
-    r"파트\s*타임|시간제|단시간|아르바이트|알바|대진|단기|주\s*[12]\s*[회일](?!\s*(?:휴|야간|당직|off))|격\s*주\s*토요일"
-    r"|매주\s*[월화수목금토일]요일|(?<![~∼])(?<![~∼]\s)\d{1,2}\s*(?:/|월)\s*\d{1,2}\s*일?\s*\(\s*[월화수목금토일]\s*\)(?!\s*(?:까지|마감))", re.I)
+    r"파트\s*타임|시간제|단시간|아르바이트|알바|대진(?!\s*(?:의료|병원|재단|대학))|단기(?!\s*(?:계약|임시|대체|휴직))|주\s*[12]\s*[회일](?!\s*(?:휴|야간|당직|off))|격\s*주\s*토요일"
+    r"|매주\s*[월화수목금토일]요일|(?<![~∼])(?<![~∼]\s)\d{1,2}\s*(?:/|월)\s*\d{1,2}\s*일?\s*\(\s*[월화수목금토일]\s*\)(?!\s*(?:까지|마감))",
+    re.I,
+)
+
+
+def strip_non_alba_terms(text: str) -> str:
+    """알바 키워드 매칭 전에 '탄력적근로시간제', '대진의료재단', '주말근무X' 등 비알바 표현을 제거한다."""
+    return _NON_ALBA_WORK_SYSTEM.sub(" ", text or "")
+
+
+def is_alba_title(title: str, *, emp_type: str = "") -> bool:
+    """제목이 실제 알바·파트타임·단시간·대진 자리인지 판별한다 (탄력적근로시간제 등 오탐 방지)."""
+    clean = strip_non_alba_terms(title)
+    if _ALBA_EXPLICIT.search(clean):
+        return True
+    if _ALBA_SCHEDULE.search(clean):
+        return True
+    # '주말 근무' 단독 표기는 정규직/계약직이 아닐 때만 알바로 본다
+    if emp_type not in ("정규직", "계약직", BOTH_EMP, "임시직", "기간제") and re.search(r"주말\s*근무", clean):
+        return True
+    return False
+
+
+def is_alba_job(job: dict) -> bool:
+    """공고 dict가 알바 탭 대상인지 판별하는 단일 진실 공급원."""
+    emp = str(job.get("type") or "")
+    if emp == "파트타임":
+        return True
+    return is_alba_title(str(job.get("field") or ""), emp_type=emp)
 
 
 def site_employment(text: str) -> str:
     """채용사이트의 고용형태 칸('정규직·계약직', '계약직,협의', '기간의 정함이 없는 근로계약')을 우리 분류로. 모르면 빈 문자열."""
-    t = re.sub(r"비\s*정규직", "계약직", text or "")
+    t = strip_non_alba_terms(text or "")
+    t = re.sub(r"비\s*정규직", "계약직", t)
     t = re.sub(r"정규직\s*(?:으?로\s*)?(?:전환|채용\s*전환|검토)", " ", t)
     regular = bool(re.search(r"정규직(?!원(?:과|들))|무기\s*계약|공무직|기간의\s*정함이\s*없는", t))
     contract = bool(re.search(r"(?<!무기)(?<!무기 )계약직|기간제|기간직|촉탁|기간의\s*정함이\s*있는", t))
@@ -138,9 +188,10 @@ def employment_with_site(title: str, note: str, site_emp: str) -> Tuple[str, str
     """제목에 적힌 고용형태가 먼저고, 제목으로 알 수 없으면 사이트의 고용형태 칸을 쓴다."""
     emp_type, sub = classify_employment(title, note)
     known = site_employment(site_emp)
+    clean_title = strip_non_alba_terms(title)
     # '오후근무자 모집'은 근무 시간 이야기일 수 있다. 알바라고 적힌 게 아니면 사이트 칸을 믿는다
-    guessed = emp_type == "파트타임" and not _ALBA_WORD.search(title)
-    if emp_type == "채용공고" and _ALBA_WORD.search(title):
+    guessed = emp_type == "파트타임" and not _ALBA_WORD.search(clean_title)
+    if emp_type == "채용공고" and _ALBA_WORD.search(clean_title):
         emp_type = "파트타임"  # 하루·주 1~2회 자리는 사이트에 '정규직'으로 올라와도 알바다
     elif known and (emp_type == "채용공고" or guessed):
         emp_type = known
@@ -190,9 +241,10 @@ def classify_employment(title: str, note: str = "") -> Tuple[str, str]:
     elif re.search(r"경력(?!\s*경쟁)", t):  # 경력경쟁채용은 공무원 채용 방식 이름
         sub = "경력"
 
+    t_clean = strip_non_alba_terms(t)
     if re.search(r"정규직|무기계약|공무직", t) and not re.search(r"비정규직|정규직\s*전환|전환\s*조건", t):
         emp_type = "정규직"
-    elif re.search(r"파트타임|(?<!탄력적근로)(?<!탄력적 근로)(?<!탄력근로)(?<!유연근무)(?<!선택적근로)시간제|단시간|아르바이트|오전근무|오후근무", t):
+    elif re.search(r"파트\s*타임|시간제|초?단시간|아르바이트|알바|오전\s*근무|오후\s*근무", t_clean):
         emp_type = "파트타임"
     elif re.search(r"임시직", t):
         emp_type = "임시직"
@@ -219,16 +271,18 @@ _SPEC_RULES = [
     ("경력", re.compile(r"경력(?!\s*경쟁)")),
     ("전환형", re.compile(r"전환\s*조건|전환형|정규직\s*전환")),
     ("야간·당직", re.compile(r"야간\s*전담|야간\s*근무|당직|교대\s*근무")),
-    ("단시간", re.compile(r"단시간|초단시간|4시간|시간제|파트타임|오전\s*근무|오후\s*근무")),
+    ("단시간", re.compile(r"초?단시간|4시간|시간제|파트\s*타임|(?<!월\s)오전\s*근무(?!\s*\d+\s*회)|오후\s*근무")),
 ]
 
 
 def extract_job_specs(title: str, note: str = "", extra: str = "") -> List[str]:
     """Extract concise modality & work-condition micro-badges for fast scanning."""
     hay = f"{title} {note} {extra}"
+    hay_clean = strip_non_alba_terms(hay)
     specs: List[str] = []
     for label, pat in _SPEC_RULES:
-        if pat.search(hay) and label not in specs:
+        target = hay_clean if label == "단시간" else hay
+        if pat.search(target) and label not in specs:
             specs.append(label)
     return specs[:5]
 

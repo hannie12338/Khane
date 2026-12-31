@@ -40,6 +40,7 @@ from src.classifier import (
     days_left,
     extract_job_specs,
     is_ad,
+    is_alba_job,
     is_excluded_non_radiographer_title,
     is_radiographer_job,
     is_result_notice,
@@ -286,8 +287,7 @@ def _format_merged_note(sources: List[str], *, is_ongoing: bool = False, fallbac
 
 
 def _is_parttime_job(j: Dict[str, Any]) -> bool:
-    hay = f"{j.get('field', '')} {j.get('type', '')} {j.get('sub', '')}"
-    return any(k in hay for k in ("알바", "아르바이트", "파트타임", "파트", "초단시간", "토요일", "주말", "오전"))
+    return is_alba_job(j) or any(k in f"{j.get('field', '')} {j.get('sub', '')}" for k in ("오전근무", "오후근무", "토요일", "주말"))
 
 
 def _text_bigram_overlap(a: str, b: str) -> float:

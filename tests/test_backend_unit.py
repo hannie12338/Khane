@@ -258,9 +258,21 @@ def test_review_fixes_1228():
     for t in ("MRI 1.5T 경력 우대", "경력 2.5년 이상", "4.5 만점 3.5 이상", "연봉 3.2천"):
         assert _parse_mmdd_deadline(t) is None, t
     assert _parse_mmdd_deadline("MRI 1.5T 01/09(금)").endswith("-01-09")
-    # D6: 탄력적근로시간제는 파트타임이 아니다
+    # D6: 탄력적근로시간제·선택적근로시간제·대진의료재단·주말근무X 등은 파트타임/알바가 아니다
+    from src.classifier import extract_job_specs, is_alba_job
     assert classify_employment("[계약직:탄력적근로시간제] 영상의학팀 방사선사")[0] == "계약직"
     assert classify_employment("시간제 방사선사 모집")[0] == "파트타임"
+    sev_title = "[일반-신촌] 방사선사(계약직:탄력적근로시간제) 세브)영상의학팀 26.12 모집"
+    assert classify_employment(sev_title)[0] == "계약직"
+    assert "단시간" not in extract_job_specs(sev_title)
+    assert not is_alba_job({"tier": "상급종합", "type": "계약직", "field": sev_title})
+    assert not is_alba_job({"tier": "상급종합", "type": "정규직", "field": "선택적근로시간제 영상의학과 방사선사"})
+    assert not is_alba_job({"tier": "일반종합", "type": "정규직", "field": "[대진의료재단 분당제생병원] 영상의학과 방사선사 모집"})
+    assert not is_alba_job({"tier": "의원·로컬", "type": "계약직", "field": "●[채용 시 부터~주4일/주말근무X]● 방사선사 계약직 모집"})
+    assert not is_alba_job({"tier": "의원·로컬", "type": "정규직", "field": "강남역 재활의학센터 방사선사 추가 채용 (주4일, 주말근무)"})
+    assert is_alba_job({"tier": "의원·로컬", "type": "채용공고", "field": "시간제 방사선사 모집"})
+    assert is_alba_job({"tier": "일반종합", "type": "파트타임", "field": "[오산세종병원] (토요일 고정알바)"})
+    assert is_alba_job({"tier": "의원·로컬", "type": "채용공고", "field": "방사선사 대진 구합니다"})
     # M4: 졸업예정자 '불가'는 적혀 있을 때만
     assert grad_no("졸업예정자 지원 불가") and not grad_no("방사선사 면허 소지자")
     assert grad_ok("면허 취득예정자 지원 가능") and not grad_no("면허 취득예정자 지원 가능")

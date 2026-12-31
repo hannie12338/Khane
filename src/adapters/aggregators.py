@@ -10,7 +10,7 @@ import urllib.error
 import urllib.parse
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
-from ..classifier import KST, extract_date_range, parse_date_str, site_employment
+from ..classifier import KST, extract_date_range, is_alba_title, parse_date_str, site_employment
 from ..http_client import HttpResponse, fetch
 from ..storage import ROOT, load_json
 from .common import RawJob, _clean_text, _is_closed_text
@@ -558,7 +558,7 @@ def _classify_aggregator_org(
         return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "의원·로컬"
 
     # 알바는 요양·정신병원 것도 모은다(주말 일자리가 많다). 종합병원 목록에는 섞이지 않게 의원·로컬로 둔다.
-    if re.search(r"요양병원|노인병원|정신병원", combined_raw) and re.search(r"알바|아르바이트|파트\s*타임|시간제|단시간|대진|주말|토요", title):
+    if re.search(r"요양병원|노인병원|정신병원", combined_raw) and is_alba_title(title):
         return None if any(s in title for s in _EXCLUDE_SALES_TITLE) else "의원·로컬"
 
     # 1. Exclude non-radiographer / sales / agency / nursing / dental / oriental facilities

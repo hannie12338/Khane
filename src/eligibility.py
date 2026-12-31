@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-from src.classifier import site_employment
+from src.classifier import is_alba_job, site_employment
 from src.detail_readers import detail_html, has_reader
 from src.http_client import DEFAULT_HEADERS, SSL_CTX, fetch
 from src.storage import load_json, save_json
@@ -1194,9 +1194,6 @@ def update_eligibility(
     return done + checked_sites
 
 
-_PART = re.compile(r"알바|아르바이트|파트\s*타임|시간제|단시간|대진|주말\s*(?:근무|알바|만)|토요일?\s*(?:만|알바|근무자)")
-
-
 def weekend_days(title: str, body: str) -> str:
     """알바 공고의 근무 요일 중 토·일. '토요일 휴무' 처럼 쉰다는 말은 뺀다."""
     found = set()
@@ -1233,7 +1230,7 @@ def update_weekend(
             break
         if jid in wk or j.get("closed") or not url.startswith("http"):
             continue
-        if not (j.get("type") == "파트타임" or _PART.search(title)):
+        if not is_alba_job(j):
             continue
         host = urllib.parse.urlsplit(url).netloc
         if fails.get(host, 0) >= 2 or dead.get(url):

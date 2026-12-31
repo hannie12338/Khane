@@ -99,6 +99,27 @@ def test_public_privacy_clean() -> None:
     assert not leaks, f"Privacy leak pattern found in public docs/: {leaks}"
 
 
+def test_alba_classification_no_false_positives() -> None:
+    """탄력적근로시간제·대진의료재단·주말근무X 등이 알바 탭에 섞이지 않도록 Python·JS 양쪽을 검증한다."""
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from src.classifier import is_alba_job
+
+    jobs_js = (DOCS / "js" / "jobs.js").read_text(encoding="utf-8")
+    assert "NON_ALBA_WORK_RE" in jobs_js, "jobs.js missing NON_ALBA_WORK_RE guard"
+    assert "const mainList = alba ? list" in jobs_js, "jobs.js must not fold ongoing jobs separately in alba tab"
+
+    docs = json.loads((DOCS / "jobs.json").read_text(encoding="utf-8"))
+    bad = [
+        (j.get("org"), j.get("field"))
+        for j in docs.get("jobs", [])
+        if not j.get("closed")
+        and re.search(r"탄력적?\s*근로\s*시간제|선택적?\s*근로\s*시간제|주말\s*근무\s*X", str(j.get("field") or ""), re.I)
+        and is_alba_job(j)
+    ]
+    assert not bad, f"Non-alba jobs falsely classified as alba: {bad}"
+
+
 def main() -> None:
     tests = [
         test_json_files_valid,
@@ -106,6 +127,7 @@ def main() -> None:
         test_geo_coords_within_south_korea,
         test_frontend_assets_and_app_server_routes,
         test_public_privacy_clean,
+        test_alba_classification_no_false_positives,
     ]
     for fn in tests:
         fn()

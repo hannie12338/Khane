@@ -71,7 +71,17 @@ function empKind(j){
 // 응시조건: 원문에서 확인한 것(eligibility.json) + 제목이 경력직인 공고
 let ELIG = {}, WK = {}, JOB_KIND = "job";
 // 알바(파트타임·주말·대진) 판별과 토·일 근무 표시 (본문에서 읽은 값은 eligibility.json 의 wk)
-const isAlba = j => j.type === "파트타임" || /알바|아르바이트|파트\s*타임|시간제|단시간|대진|주말\s*(?:근무|알바|만)|토요일?\s*(?:만|알바|근무자)/.test(j.field || "");
+// '탄력적근로시간제'·'선택적근로시간제'·'유연근무시간제', '대진의료재단', '주말근무X' 등은 알바 오탐 방지
+const NON_ALBA_WORK_RE = /(?:탄력적?|선택적?|유연|단축|교대|시차)?\s*(?:근로|근무|출퇴근)?\s*(?:탄력|선택|유연|근로|근무|교대)\s*시간제|대진\s*(?:의료|병원|재단|대학|고등)|주말\s*근무\s*(?:X|x|없음|없|안함|안|휴무|제외|무|NO)\b/gi;
+const ALBA_EXPLICIT_RE = /알바|아르바이트|파트\s*타임|시간제|초?단시간|대진(?!\s*(?:의료|병원|재단|대학))|주말\s*(?:알바|아르바이트|만|전담|파트)|토요일?\s*(?:만|알바|아르바이트|근무자|파트)|주\s*[12]\s*[회일](?!\s*(?:휴|야간|당직|off))|격\s*주\s*토요일/i;
+function isAlba(j){
+  if (j.type === "파트타임") return true;
+  const clean = String(j.field || "").replace(NON_ALBA_WORK_RE, " ");
+  if (ALBA_EXPLICIT_RE.test(clean)) return true;
+  // '주말 근무' 단독 표기는 정규직·계약직·임시직·기간제가 아닐 때만 알바로 본다
+  if (!["정규직","계약직",BOTH_EMP,"임시직","기간제"].includes(j.type || "") && /주말\s*근무/.test(clean)) return true;
+  return false;
+}
 function weekendDays(j){
   if (WK[j.id]) return WK[j.id];
   const t = `${j.field || ""} ${j.note || ""}`;
@@ -1066,9 +1076,10 @@ function renderJobs(){
   });
 
   // 제목에 '상시공고'라고 적힌 글은 마감일이 있어도 상시 쪽에 둔다 (마감일 표시는 유지)
+  // 단, 알바 탭에서는 상시 공고를 따로 접지 않고 전체를 한 번에 표시한다
   const isRolling = j => isOngoing(j) || /상시\s*(?:공고|채용|모집)/.test(j.field || "");
-  const mainList = list.filter(j => isBookmarked(getBookmark(j.id)) || !isRolling(j));
-  const ongoingList = list.filter(j => !isBookmarked(getBookmark(j.id)) && isRolling(j));
+  const mainList = alba ? list : list.filter(j => isBookmarked(getBookmark(j.id)) || !isRolling(j));
+  const ongoingList = alba ? [] : list.filter(j => !isBookmarked(getBookmark(j.id)) && isRolling(j));
   const grouped = sort === "tier";
   const jobById = {};
 
