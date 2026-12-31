@@ -3917,7 +3917,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806045",
       "sver": 1,
       "sd_for": "2027-01-06",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "010709d9f4b49c0a": {
       "req": "",
@@ -4301,7 +4305,11 @@
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804671",
       "sver": 1,
-      "sd_for": "2027-03-21"
+      "sd_for": "2027-03-21",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "dd5d017b9db1e979": {
       "req": "",
@@ -4343,7 +4351,11 @@
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3806011",
       "sver": 1,
-      "sd_for": "2027-03-26"
+      "sd_for": "2027-03-26",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8385fe56e9b3afdc": {
       "auto": true,
@@ -7204,7 +7216,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "rv": 4
+      "rv": 4,
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "8cee7733ea0ea71f": {
       "req": "",
@@ -7481,7 +7497,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "rv": 4
+      "rv": 4,
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "1e450974a81aeab0": {
       "req": "",
@@ -8663,7 +8683,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55748661",
       "sver": 1,
       "sd_for": "2026-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a9a85162278e0bf3": {
       "req": "",
@@ -9272,7 +9296,11 @@
       "td": "2099-12-31",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "55084d668bb154af": {
       "req": "",
@@ -9285,7 +9313,11 @@
       "td": "2099-12-31",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "be392a3558797ebd": {
       "req": "",
@@ -9367,7 +9399,11 @@
       "td": "2099-12-31",
       "sdl": "2099-12-31",
       "sday": "2026-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d57e1fa09eefb4c0": {
       "req": "",
@@ -9464,7 +9500,11 @@
       "sd_for": "2027-01-20",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "362908ed01d63a12": {
       "req": "",
@@ -9979,7 +10019,11 @@
       "sd_for": "2027-01-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0f30378e54571bb6": {
       "req": "",
@@ -10025,7 +10069,11 @@
       "sd_for": "2027-02-01",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "1aa64e2753fd0278": {
       "req": "",
@@ -10037,7 +10085,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55777631",
       "sver": 1,
       "sd_for": "2027-02-06",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "0890928dca2c750b": {
       "req": "",
@@ -10083,7 +10135,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55838116",
       "sver": 1,
       "sd_for": "2027-02-13",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "1eddc55222929e4a": {
       "req": "",
@@ -10095,7 +10151,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55871626",
       "sver": 1,
       "sd_for": "2027-02-16",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "45e7bfd6e32731eb": {
       "req": "",
@@ -10126,7 +10186,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55909796",
       "sver": 1,
       "sd_for": "2027-02-21",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "86b5f275d4e7a108": {
       "req": "공고 경력란: 경력무관",
@@ -10293,7 +10357,11 @@
       "sd_for": "2027-01-29",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "171b35de6f1ecfbb": {
       "req": "",
@@ -10386,7 +10454,11 @@
       "sver": 1,
       "sd_for": "2027-03-23",
       "tv": 3,
-      "td": "2027-03-23"
+      "td": "2027-03-23",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9f09cb20ca5d63c0": {
       "req": "",
@@ -10399,7 +10471,11 @@
       "sver": 1,
       "sd_for": "2027-03-24",
       "tv": 3,
-      "td": "2027-03-24"
+      "td": "2027-03-24",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a77c0afcb65b3b34": {
       "req": "",
@@ -10412,7 +10488,11 @@
       "sver": 1,
       "sd_for": "2027-03-28",
       "tv": 3,
-      "td": "2027-03-28"
+      "td": "2027-03-28",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7b0547cac87817cc": {
       "req": "",
@@ -10425,7 +10505,11 @@
       "sver": 1,
       "sd_for": "2027-03-29",
       "tv": 3,
-      "td": "2027-03-29"
+      "td": "2027-03-29",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3516d4c1dc85daf5": {
       "req": "",
@@ -10438,7 +10522,11 @@
       "sver": 1,
       "sd_for": "2027-03-29",
       "tv": 3,
-      "td": "2027-03-29"
+      "td": "2027-03-29",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "91f14605dc0a77fe": {
       "req": "",
@@ -10475,7 +10563,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "rv": 4
+      "rv": 4,
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "04f081860540f25b": {
       "req": "",
@@ -11496,7 +11588,11 @@
       "td": "2099-12-31",
       "time": "",
       "sdl": "2099-12-31",
-      "sday": "2026-12-31"
+      "sday": "2026-12-31",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "99f11e98214979b4": {
       "req": "",
@@ -11521,7 +11617,11 @@
       "td": "2099-12-31",
       "time": "",
       "sdl": "2099-12-31",
-      "sday": "2026-12-31"
+      "sday": "2026-12-31",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "ad27b9f76f11ea87": {
       "req": "",
@@ -15708,7 +15808,11 @@
       "sver": 1,
       "sd_for": "2027-01-28",
       "sday": "2026-12-30",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "78fa62af9e722045": {
       "req": "",
@@ -15827,7 +15931,11 @@
       "sver": 1,
       "sd_for": "2027-02-27",
       "sday": "2026-12-30",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7e5f94323ec94cce": {
       "req": "",
@@ -16271,7 +16379,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "5248acaec93fb3e8": {
       "req": "",
@@ -16362,7 +16474,11 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": "",
-      "sdl": "2099-12-31"
+      "sdl": "2099-12-31",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "05e6d13f5ddff4bd": {
       "req": "",
@@ -16622,7 +16738,11 @@
       "sday": "2026-12-31",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "41edcb43ec1c4ac2": {
       "req": "",
