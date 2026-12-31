@@ -1,6 +1,7 @@
 """Adapter registry & public interface for all hospital and aggregator scrapers."""
 from __future__ import annotations
 
+import re
 from typing import Any, Callable, Dict, List
 
 from .aggregators import (
@@ -57,7 +58,17 @@ ADAPTERS: Dict[str, Callable[[Dict[str, Any]], List[RawJob]]] = {
 def scrape_portal(portal: Dict[str, Any]) -> List[RawJob]:
     adapter_name = portal.get("adapter", "generic_html")
     fn = ADAPTERS.get(adapter_name, scrape_generic_html)
-    return fn(portal)
+    jobs = fn(portal)
+    if portal.get("branch_region"):  # 전국 지부가 한 게시판에 올리는 기관: 지부 이름으로 지역을 정한다
+        for j in jobs:
+            m = re.search(r"([가-힣·]{2,12}지부)", j.extra_text or "")
+            hay = f"{m.group(1) if m else ''} {j.title}"
+            if m and m.group(1) not in j.title:
+                j.title = f"[{m.group(1)}] {j.title}"
+            r = re.search(r"서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주", hay)
+            if r:
+                j.region_override = j.place_override = r.group(0)
+    return jobs
 
 
 __all__ = ["RawJob", "ADAPTERS", "scrape_portal", "enrich_job_deadline", "_classify_aggregator_org", "_extract_region", "canonicalize_display_org"]

@@ -1056,8 +1056,8 @@
       "id": "smc_cw",
       "adapter": "generic_html",
       "geo_restricted_kr": true,
-      "list_url": "https://smc.skku.edu/recruit/main/main.do?mId=1",
-      "site_url": "https://smc.skku.edu/recruit/main/main.do?mId=1",
+      "list_url": "https://smc.skku.edu/recruit/recruit/recruitInfo/list.do?mId=42&schPosition=",
+      "site_url": "https://smc.skku.edu/recruit/recruit/recruitInfo/list.do?mId=42&schPosition=",
       "default_hospital": "성균관대학교 삼성창원병원",
       "hospitals": [
         {
@@ -1070,12 +1070,62 @@
       ]
     },
     {
+      "id": "knta",
+      "adapter": "generic_html",
+      "list_url": "https://recruit.knta.or.kr/",
+      "more_pages": [
+        "https://recruit.knta.or.kr/index.php?Page=2&startpage=1&search="
+      ],
+      "site_url": "https://recruit.knta.or.kr/",
+      "strict": true,
+      "branch_region": true,
+      "max_age_days": 60,
+      "default_hospital": "대한결핵협회",
+      "hospitals": [
+        {
+          "name": "대한결핵협회",
+          "tier": "공공·의료원",
+          "region": "전국",
+          "place": "전국",
+          "match": []
+        }
+      ]
+    },
+    {
+      "id": "kahp",
+      "adapter": "generic_html",
+      "list_url": "https://www.kahp.or.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1066",
+      "site_url": "https://www.kahp.or.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1066",
+      "strict": true,
+      "branch_region": true,
+      "max_age_days": 60,
+      "default_hospital": "한국건강관리협회",
+      "hospitals": [
+        {
+          "name": "한국건강관리협회",
+          "tier": "공공·의료원",
+          "region": "전국",
+          "place": "전국",
+          "match": []
+        }
+      ]
+    },
+    {
       "id": "chamc",
       "adapter": "chamc",
       "list_url": "https://recruit.chamc.co.kr/page.ckd",
       "site_url": "https://recruit.chamc.co.kr/page.ckd#/recruit/announcement",
       "default_hospital": "분당차병원",
       "hospitals": [
+        {
+          "name": "차움의원",
+          "tier": "의원·로컬",
+          "region": "서울",
+          "place": "서울 강남구",
+          "match": [
+            "차움"
+          ]
+        },
         {
           "name": "분당차병원",
           "tier": "상급종합",
@@ -3808,8 +3858,8 @@
     {
       "id": "gunmed",
       "adapter": "generic_html",
-      "list_url": "https://www.kunmed.or.kr/board/bbs/board.php?bo_table=online01&lnb=6020",
-      "site_url": "https://www.kunmed.or.kr/board/bbs/board.php?bo_table=online01&lnb=6020",
+      "list_url": "https://www.kunmed.or.kr/board/bbs/board.php?bo_table=recruit&lnb=602020",
+      "site_url": "https://www.kunmed.or.kr/board/bbs/board.php?bo_table=recruit&lnb=602020",
       "strict": true,
       "max_age_days": 60,
       "default_hospital": "전북특별자치도 군산의료원",

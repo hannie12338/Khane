@@ -41,3 +41,15 @@ data/dismissed_local.json
 
 # 진로 탭 참고 후기(톡방 정보, 맥 앱에만)
 data/alt_private.json
+
+# 이 맥에만 두는 메모·개인 자료·임시 백업
+HANDOFF.md
+/spec_samples.csv
+/private_full_info.md
+data/private_*
+data/*_private.json
+data/secrets*
+data/.*.tmp
+*.bak
+*.bak-*
+*.corrupt

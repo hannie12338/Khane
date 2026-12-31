@@ -268,6 +268,8 @@ function stageClass(st){
 
 
 function getBookmark(id){ return (APP.bookmarks && APP.bookmarks[id]) || {}; }
+// '지원 예정·지원' 숫자와 모아보기에는 별표·상태가 있는 것만 센다 (메모만 적은 공고는 빼고)
+function isPlanned(bm){ return !!(bm && (bm.starred || bm.stage)); }
 function isBookmarked(bm){ return !!(bm && (bm.starred || bm.stage || bm.memo)); }
 async function saveBookmark(id, patch, fromSync=false){
   const cur = {...getBookmark(id), ...patch};
@@ -341,13 +343,13 @@ function syncJobTierPills(){
   });
 }
 
-function drawDeptChips(){
+// 분야별 숫자는 분야만 빼고 다른 필터를 모두 거친 목록(renderJobs 가 넘겨준다)으로 센다
+let DEPT_BASE = [];
+function drawDeptChips(base){
   const sel = $("fDept");
   if (!sel) return;
-  const allOpen = (APP.docs.jobs || []).filter(j => dleft(j) >= 0);
-  const baseJobs = JOB_TIERS.size > 0
-    ? allOpen.filter(j => tierOn(j.tier))
-    : allOpen.filter(j => j.tier !== "의원·로컬");
+  if (base) DEPT_BASE = base;
+  const baseJobs = DEPT_BASE;
   const cnt = {};
   baseJobs.forEach(j => { const d = j.dept || "기타"; cnt[d] = (cnt[d]||0) + 1; });
   const opts = [
@@ -408,13 +410,13 @@ var JOB_VIEW = "list", JOB_MAP_LIST = [], JOB_MAP = null, JOB_MAP_POLY = null, J
 const KR_MAX_BOUNDS = [[32.85, 124.55], [38.75, 131.05]];
 const KR_REGION_VIEWS = {
   all:         { bounds: [[33.15, 125.75], [38.45, 129.65]], label: "대한민국 전체" },
-  capital:     { bounds: [[37.05, 126.45], [37.90, 127.60]], label: "수도권" },
-  chungcheong: { bounds: [[35.98, 126.35], [37.15, 128.05]], label: "충청·대전" },
-  daegu:       { bounds: [[35.55, 128.05], [36.95, 129.60]], label: "대구·경북" },
-  busan:       { bounds: [[34.80, 127.75], [35.85, 129.50]], label: "부산·울산·경남" },
-  honam:       { bounds: [[34.55, 126.25], [36.08, 127.75]], label: "광주·호남" },
-  gangwon:     { bounds: [[37.05, 127.55], [38.35, 129.35]], label: "강원" },
-  jeju:        { bounds: [[33.15, 126.15], [33.58, 126.98]], label: "제주" },
+  capital:     { regions: ["서울","경기","인천"], bounds: [[37.05, 126.45], [37.90, 127.60]], label: "수도권" },
+  chungcheong: { regions: ["대전","세종","충북","충남"], bounds: [[35.98, 126.35], [37.15, 128.05]], label: "충청·대전" },
+  daegu:       { regions: ["대구","경북"], bounds: [[35.55, 128.05], [36.95, 129.60]], label: "대구·경북" },
+  busan:       { regions: ["부산","울산","경남"], bounds: [[34.80, 127.75], [35.85, 129.50]], label: "부산·울산·경남" },
+  honam:       { regions: ["광주","전북","전남"], bounds: [[34.55, 126.25], [36.08, 127.75]], label: "광주·호남" },
+  gangwon:     { regions: ["강원"], bounds: [[37.05, 127.55], [38.35, 129.35]], label: "강원" },
+  jeju:        { regions: ["제주"], bounds: [[33.15, 126.15], [33.58, 126.98]], label: "제주" },
 };
 const KR_LABEL_POS = {
   "서울":[37.56,126.98],"인천":[37.45,126.62],"경기":[37.33,127.35],"강원":[37.75,128.38],
@@ -423,11 +425,24 @@ const KR_LABEL_POS = {
   "대구":[35.87,128.60],"경남":[35.34,128.28],"부산":[35.18,129.08],"울산":[35.54,129.31],"제주":[33.37,126.54]
 };
 
+// 중구·동구처럼 여러 도시에 있는 이름은 시·도까지 붙여서 센다
+let SGG_DUP = null;
+function sggKey(region, name){ return SGG_DUP?.has(name) ? `${region} ${name}` : name; }
+function sggFeatKey(f){
+  const n = f?.properties?.n || "", c = f?.properties?.c;
+  if (!SGG_DUP && JOB_SGG_GEO){
+    const seen = new Set(); SGG_DUP = new Set();
+    (JOB_SGG_GEO.features || []).forEach(x => { const k = x.properties?.n; if (seen.has(k)) SGG_DUP.add(k); seen.add(k); });
+  }
+  if (!n || !c || !SGG_DUP?.has(n)) return n;
+  const near = Object.entries(KR_LABEL_POS).sort((a, b) => Math.hypot(a[1][0]-c[0], a[1][1]-c[1]) - Math.hypot(b[1][0]-c[0], b[1][1]-c[1]))[0];
+  return `${near[0]} ${n}`;
+}
 function krSggStyle(hover=false, feat=null){
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
   const street = JOB_MAP_MODE === "street";
   const nm = feat?.properties?.n || "";
-  const cnt = nm ? (JOB_MAP_SGG_COUNTS[nm] || 0) : 0;
+  const cnt = nm ? (JOB_MAP_SGG_COUNTS[sggFeatKey(feat)] || 0) : 0;
   if (street){
     return {
       fillColor: hover ? "#3b82f6" : "transparent",
@@ -568,6 +583,7 @@ function mapPins(list, geo){
     const pin = pins.get(key);
     if (!pin.orgs.has(j.org)) pin.orgs.set(j.org, []);
     pin.orgs.get(j.org).push(j);
+    pin.region = pin.region || j.region || "";
     pin.totalJobs++;
     pin.left = Math.min(pin.left, j.left);
   });
@@ -589,8 +605,10 @@ function mapPopupHtml(pin){
 
 function pinInRegion(pin, regKey){
   if (!regKey || regKey === "all") return true;
-  const b = KR_REGION_VIEWS[regKey]?.bounds;
+  const v = KR_REGION_VIEWS[regKey], b = v?.bounds;
   if (!b) return true;
+  // 네모 좌표로 가르면 옆 시·도가 섞인다. 공고에 적힌 지역이 있으면 그걸로 가른다
+  if (pin.region && pin.region !== "전국") return v.regions.includes(pin.region);
   return pin.at[0] >= b[0][0] && pin.at[0] <= b[1][0] && pin.at[1] >= b[0][1] && pin.at[1] <= b[1][1];
 }
 
@@ -674,7 +692,7 @@ function drawJobMap(){
       onEachFeature: (feat, layer) => {
         const nm = feat.properties?.n || feat.properties?.short || feat.properties?.name || "";
         if (nm) layer.bindTooltip(() => {
-          const c = JOB_MAP_SGG_COUNTS[nm] || 0;
+          const c = JOB_MAP_SGG_COUNTS[sggFeatKey(feat)] || 0;
           return c ? `${esc(nm)} · 공고 ${c}건` : esc(nm);
         }, { sticky: true, direction: "top", opacity: 0.9 });
         layer.on("mouseover", () => layer.setStyle(krSggStyle(true, feat)));
@@ -725,14 +743,17 @@ function drawJobMap(){
 
   // 시군구별 공고 밀도 집계 → 벡터 코로플레스 음영 & 라벨 강조 갱신
   const sggCounts = {};
+  sggFeatKey(null);
   JOB_MAP_LIST.filter(j => j.left >= 0).forEach(j => {
     const parts = String(j.place || "").trim().split(/\s+/);
     const sgg = parts.length >= 2 ? parts[1] : "";
     if (sgg){
-      sggCounts[sgg] = (sggCounts[sgg] || 0) + 1;
+      const key = sggKey(parts[0], sgg);
+      sggCounts[key] = (sggCounts[key] || 0) + 1;
       if (!/[시군구]$/.test(sgg)){
         sggCounts[sgg + "시"] = (sggCounts[sgg + "시"] || 0) + 1;
-        sggCounts[sgg + "군"] = (sggCounts[sgg + "군"] || 0) + 1;
+        const gun = sggKey(parts[0], sgg + "군");
+        sggCounts[gun] = (sggCounts[gun] || 0) + 1;
       }
     }
   });
@@ -743,7 +764,7 @@ function drawJobMap(){
     (JOB_SGG_GEO.features || []).forEach(f => {
       const nm = f.properties?.n || "", c = f.properties?.c;
       if (!nm || !c) return;
-      const cnt = sggCounts[nm] || 0;
+      const cnt = sggCounts[sggFeatKey(f)] || 0;
       L.marker(c, {
         interactive: false,
         icon: L.divIcon({
@@ -898,9 +919,11 @@ function renderJobs(){
   const openHospList = list.filter(j => j.left >= 0 && j.tier !== "의원·로컬" && !isAlba(j));
   const newSinceCnt = PREV_VISIT_AT ? openHospList.filter(isNewSinceVisit).length : 0;
   if ($("onlyNewWrap")) $("onlyNewWrap").hidden = newSinceCnt === 0;
+  if (newSinceCnt === 0 && $("onlyNew")) $("onlyNew").checked = false;  // 칸이 숨으면 끌 수 없으니 같이 끈다
   if ($("newSinceCnt")) $("newSinceCnt").textContent = newSinceCnt;
   const favSet = new Set((typeof loadFavHospitals === "function" ? loadFavHospitals() : []).map(normOrgKey));
   if ($("onlyFavWrap")) $("onlyFavWrap").hidden = favSet.size === 0;
+  if (favSet.size === 0 && $("onlyFav")) $("onlyFav").checked = false;
   const soonCount = openHospList.filter(j => j.left <= 3).length;
   $("sOpen").textContent = openHospList.length + "건";
   $("sOpenSub").textContent = soonCount > 0 ? `3일내 마감 ${soonCount}건` : "접수 중";
@@ -909,6 +932,7 @@ function renderJobs(){
   if ($("mOpen")) $("mOpen").textContent = openHospList.length + "건";
   if ($("mSoon")) $("mSoon").textContent = soonCount + "건";
   if ($("mStarBtn")) $("mStarBtn").setAttribute("aria-pressed", String(STAR_ONLY));
+  $("cStar").setAttribute("aria-pressed", String(STAR_ONLY));
   updateMobFilterCount();
 
   renderClinicBanner(JOB_TIERS.has("의원·로컬"));
@@ -917,7 +941,7 @@ function renderJobs(){
   list = list.filter(j => {
     const bm = getBookmark(j.id);
     if (!STAR_ONLY && hiddenJobs.has(j.id)) return false;
-    if (STAR_ONLY && !isBookmarked(bm)) return false;
+    if (STAR_ONLY && !isPlanned(bm)) return false;
     if (hide && j.left < 0) return false;
     if (!STAR_ONLY && isAlba(j) !== alba) return false;
     if (alba && $("onlyWk").checked && !weekendDays(j)) return false;
@@ -929,7 +953,6 @@ function renderJobs(){
       }
     }
     if (reg && j.region !== reg) return false;
-    if (DEPT && (j.dept||"기타") !== DEPT) return false;
     if (!alba && typ){
       const g = typeGroup(j);
       // '정규직'은 형태가 안 적힌 공고도 함께 보여 준다 (대형병원 공채는 제목에 형태가 없는 경우가 많다)
@@ -942,7 +965,7 @@ function renderJobs(){
     if ($("onlyFav")?.checked && !favSet.has(normOrgKey(j.org))) return false;
     if (q){
       const hay = `${j.org} ${j.field} ${j.place} ${deptLabel(j.dept)} ${j.type} ${j.salary||""} ${(j.specs||[]).join(" ")} ${j.note||""} ${ELIG[j.id]?.info||""} ${bm.memo||""} ${bm.stage||""}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+      if (!textHit(hay, q)) return false;
     }
     return true;
   });
@@ -967,6 +990,8 @@ function renderJobs(){
   });
   list = [...dedupMap.values()];
 
+  drawDeptChips($("onlyGrad").checked ? list.filter(gradOk) : list);
+  if (DEPT) list = list.filter(j => (j.dept||"기타") === DEPT);
   const gradMatchList = list.filter(gradOk);
   if ($("gradOkCnt")) $("gradOkCnt").textContent = gradMatchList.length;
   if ($("onlyGrad").checked) list = gradMatchList;
@@ -1069,7 +1094,7 @@ function renderJobs(){
       if (j.sub && !["신입","경력","정규직전환형"].includes(j.sub) && !j.sub.includes("대체")) metaParts.push(j.sub);
       if (j.dupCount > 1) metaParts.push(`동일 공고 ${j.dupCount}건 통합`);
       const ek = empKind(j);
-      const regChip = ek ? `<span class="emp-chip ${ek[1]}">${ek[0]}</span>` : "";
+      const regChip = ek ? `<span class="emp-chip ${ek[1]}">${esc(ek[0])}</span>` : "";
       const salBadge = j.tier !== "의원·로컬" ? ""
         : j.salary ? `<span class="sal-badge">${esc(j.salary)}</span>` : '<span class="sal-badge muted">급여 협의</span>';
       const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
@@ -1172,7 +1197,7 @@ function renderJobs(){
   const draft = draftIds.map(id => { const el = $(id); return el ? { id, v: el.value, focus: document.activeElement === el, at: el.selectionStart } : null; }).filter(Boolean);
   $("rows").innerHTML = buildJobRowsHtml(mainList, grouped);
   $("emptyJobs").textContent = STAR_ONLY
-    ? "별표(★)한 지원 예정 공고나 지원한 공고가 없습니다."
+    ? (q ? "별표한 공고 중에 검색어와 맞는 것이 없습니다." : "별표(★)한 지원 예정 공고나 지원한 공고가 없습니다.")
     : (ongoingList.length > 0 ? "마감일이 지정된 공고가 없습니다. 아래 상시 채용 공고를 확인하세요." : "조건에 맞는 접수 중 공고가 없습니다.");
   $("emptyJobs").hidden = mainList.length > 0;
   // 필터 때문에 아무것도 안 보일 때 한 번에 풀 수 있게
@@ -1229,7 +1254,7 @@ function setupJobTableDelegation(){
       toast("지원 현황에 전형 결과가 있어서 '지원함'으로 뒀어요. 결과는 지원 현황에서 고쳐 주세요.", "ok");
       return;
     }
-    const prevStage = stageOf(getBookmark(id));
+    const prevStage = stageOf(getBookmark(id)), wasPlanned = isPlanned(getBookmark(id));
     await saveBookmark(id, { starred: !!stage, stage, memo });
     if (stage === "지원완료" || stage === "지원예정") warnConflictIfAny((window._JOB_BY_ID || {})[id]?.org);
     if (stage === "지원완료") apFromJob(id, stage, prevStage !== "지원완료");
@@ -1237,7 +1262,9 @@ function setupJobTableDelegation(){
       if (rec && !rec.del && rec.applied) apPut("j:" + id, { ...rec, applied: "", s: ["","","",""], term: apTermOf(rec.due) });
       apOnStar(id, stage === "지원예정");
     }
-    toast(stage === "지원완료" ? "지원함(서류 결과 대기)으로 저장하고 지원일을 오늘로 반영했어요." : stage === "지원예정" ? "지원 예정으로 저장했어요." : "상태를 비우고 별표를 뺐어요. 지원 현황에서도 뺐어요.", "ok");
+    toast(stage === "지원완료" ? "지원함(서류 결과 대기)으로 저장하고 지원일을 오늘로 반영했어요." : stage === "지원예정" ? "지원 예정으로 저장했어요."
+      : wasPlanned ? `상태를 비우고 별표를 뺐어요. 지원 현황에서도 뺐어요.${memo ? " 메모는 남겼어요." : ""}`
+      : memo ? "메모를 저장했어요." : "저장했어요.", "ok");
   }
   ["rows", "ongoingRows"].forEach(cid => {
     const el = $(cid);
@@ -1308,10 +1335,21 @@ function setupJobTableDelegation(){
   });
 }
 
+// 모아보기를 끄면 켜기 전에 쓰던 필터로 돌아간다
+const STAR_SEL = ["fDept","fRegion","fType","fBlind","fMod","sort"], STAR_CHK = ["hideCond","onlyGrad","onlyNew","onlyFav","onlyWk"];
+let STAR_BACK = null;
 function toggleStarOnly(){
   setTab("jobs");
   STAR_ONLY = !STAR_ONLY;
+  if (!STAR_ONLY && STAR_BACK){
+    STAR_SEL.forEach(id => { if ($(id)) $(id).value = STAR_BACK[id] || ""; });
+    STAR_CHK.forEach(id => { if ($(id)) $(id).checked = !!STAR_BACK[id]; });
+    DEPT = STAR_BACK.fDept || ""; STAR_BACK = null;
+  }
   if (STAR_ONLY){
+    STAR_BACK = {};
+    STAR_SEL.forEach(id => { STAR_BACK[id] = $(id)?.value || ""; });
+    STAR_CHK.forEach(id => { STAR_BACK[id] = !!$(id)?.checked; });
     DEPT = ""; $("fDept").value = ""; $("fRegion").value = ""; $("fType").value = ""; $("fBlind").value = ""; if ($("fMod")) $("fMod").value = "";
     ["hideCond","onlyGrad","onlyNew","onlyFav","onlyWk"].forEach(id => { if ($(id)) $(id).checked = false; });
     if ($("sort").value === "salary") $("sort").value = "deadline";
@@ -1356,7 +1394,8 @@ document.querySelectorAll("#jobMapRegions [data-mreg]").forEach(btn => btn.addEv
   document.querySelectorAll("#jobMapRegions [data-mreg]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
   if (JOB_MAP){
     const rv = KR_REGION_VIEWS[JOB_MAP_REGION] || KR_REGION_VIEWS.all;
-    JOB_MAP.fitBounds(rv.bounds, { padding: [14, 14], maxZoom: 12, animate: true });
+    JOB_MAP.stop();  // 앞선 이동이 남아 있으면 새 이동이 무시된다
+    JOB_MAP.fitBounds(rv.bounds, { padding: [14, 14], maxZoom: 12, animate: false });
     JOB_MAP_FIT = JOB_MAP_REGION + "|" + JOB_MAP_LIST.length;
     const { pins } = mapPins(JOB_MAP_LIST, JOB_GEO || {});
     renderMapSidebar(pins);
@@ -1380,8 +1419,9 @@ document.querySelectorAll("#jobViewSeg [data-jview]").forEach(btn => btn.addEven
 }));
 
 setupJobTableDelegation();
-$("tJobs").addEventListener("click", () => { setTab("jobs"); syncJobTierPills(); renderJobs(); });
+$("tJobs").addEventListener("click", () => { if (STAR_ONLY && !$("pJobs").hidden){ toggleStarOnly(); return; } setTab("jobs"); syncJobTierPills(); renderJobs(); });
 $("cStar").addEventListener("click", toggleStarOnly);
+$("cStar").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleStarOnly(); } });
 if ($("mStarBtn")) $("mStarBtn").addEventListener("click", toggleStarOnly);
 if ($("btnMobFilter")) $("btnMobFilter").addEventListener("click", () => {
   const box = $("jobFilterExtras");

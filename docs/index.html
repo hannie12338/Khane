@@ -361,7 +361,8 @@
   .strip-cell.primary{background:transparent;box-shadow:none}
   .strip-cell.err{background:transparent;box-shadow:none}
   .strip-cell.clickable{cursor:pointer}
-  .strip-cell.clickable:hover{background:var(--row-hover)}
+  .strip-cell.clickable:hover,.strip-cell[aria-pressed="true"]{background:var(--row-hover)}
+  .strip-cell[aria-pressed="true"]{box-shadow:inset 0 -2px 0 var(--amber)}
   .strip-cell.clickable::after{
     content:"";position:absolute;right:14px;top:16px;width:6px;height:6px;
     border-right:1.5px solid var(--faint);border-top:1.5px solid var(--faint);
@@ -1923,7 +1924,7 @@
         <div class="strip-val" id="sHealth">-</div>
         <div class="strip-sub" id="sHealthSub">최근 확인 대기</div>
       </div>
-      <div class="strip-cell clickable" id="cStar" title="★ 지원 예정·지원한 공고만 보기">
+      <div class="strip-cell clickable" id="cStar" role="button" tabindex="0" aria-pressed="false" title="★ 지원 예정·지원한 공고만 보기">
         <div class="strip-head">
           <span class="kpi-icon amber" id="iStar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -3205,8 +3206,20 @@ function setStatusBox(id, msg, kind=""){
   el.textContent = msg;
 }
 
+// 검색: 띄어 쓴 낱말이 모두 들어 있으면 찾는다. '서울대병원'으로 '서울대학교병원'도 찾는다
+function textHit(hay, q){
+  const tight = s => s.replace(/\s+/g, "").replace(/대학교/g, "대");
+  const th = tight(hay);
+  return String(q || "").split(/\s+/).filter(Boolean).every(w => hay.includes(w) || th.includes(tight(w)));
+}
+const TAB_SCROLL = {};
 function setTab(name){
   const map = {jobs:["tJobs","pJobs"], apps:["tApps","pApps"], alt:["tAlt","pAlt"], prep:["tPrep","pPrep"], hosp:["tHosp","pHosp"], intel:["tIntel","pIntel"], sim:["tSim","pSim"], set:["tSet","pSet"], guide:["tGuide","pGuide"]};
+  const from = Object.keys(map).find(k => $(map[k][1]) && !$(map[k][1]).hidden);
+  if (from && from !== name){
+    TAB_SCROLL[from] = window.scrollY;
+    requestAnimationFrame(() => window.scrollTo(0, TAB_SCROLL[name] || 0));  // 다른 탭의 위치가 넘어오지 않게
+  }
   Object.entries(map).forEach(([k,[t,p]]) => {
     if (!$(t) || !$(p)) return;
     $(t).setAttribute("aria-selected", String(k===name));
@@ -3534,7 +3547,7 @@ function updateSummaryCards(){
   if ($("bIntel") && intelCnt) $("bIntel").textContent = intelCnt;
 
   const openIds = new Set((APP.docs.jobs || []).filter(j => dleft(j) >= 0).map(j => j.id));
-  const openBms = Object.entries(APP.bookmarks || {}).filter(([id, b]) => openIds.has(id) && isBookmarked(b)).map(([, b]) => b);
+  const openBms = Object.entries(APP.bookmarks || {}).filter(([id, b]) => openIds.has(id) && isPlanned(b)).map(([, b]) => b);
   const starTotal = openBms.length;
   const appliedCnt = openBms.filter(b => b.stage === "지원완료" || b.stage === "서류합격" || b.stage === "면접").length;
   $("sStar").textContent = starTotal + "건";

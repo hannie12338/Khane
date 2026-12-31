@@ -94,9 +94,11 @@ def cycle(work):
     new = read(work / "docs/jobs.json")
 
     open_count = lambda d: sum(not j.get("closed") for j in d.get("jobs") or [])
-    if open_count(new) * 10 < open_count(base) * 7:
-        log(f"중단: 공고가 {open_count(base)} -> {open_count(new)} 건으로 크게 줄었어요")
-        return True
+    hosp_count = lambda d: sum(not j.get("closed") and j.get("tier") != "의원·로컬" for j in d.get("jobs") or [])
+    for name, cnt in (("전체", open_count), ("병원", hosp_count)):  # 의원이 훨씬 많아서 병원만 사라진 것을 따로 본다
+        if cnt(new) * 10 < cnt(base) * 7:
+            log(f"중단: {name} 공고가 {cnt(base)} -> {cnt(new)} 건으로 크게 줄었어요")
+            return True
 
     all_kr_portals = [p for p in read(work / "data/hospitals.json").get("portals") or [] if p.get("geo_restricted_kr")]
     portals = [p for p in all_kr_portals if not p.get("is_aggregator")]

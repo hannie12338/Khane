@@ -31,6 +31,7 @@ _CITY_TO_REGION = {
     "군포": "경기", "오산": "경기", "이천": "경기", "안성": "경기", "포천": "경기", "동두천": "경기",
     "하남": "경기", "여주": "경기", "양주": "경기", "의왕": "경기", "과천": "경기", "양평": "경기",
     "목포": "전남", "완도": "전남", "순천": "전남", "여수": "전남", "광양": "전남", "나주": "전남",
+    "영암": "전남", "함평": "전남", "담양": "전남", "곡성": "전남", "구례": "전남", "보성": "전남", "강진": "전남", "장성": "전남", "진도": "전남",
     "해남": "전남", "영광": "전남", "고흥": "전남", "무안": "전남", "장흥": "전남", "화순": "전남",
     "전주": "전북", "군산": "전북", "익산": "전북", "정읍": "전북", "남원": "전북", "고창": "전북", "부안": "전북",
     "포항": "경북", "구미": "경북", "안동": "경북", "경주": "경북", "경산": "경북", "김천": "경북",
@@ -46,7 +47,7 @@ _CITY_TO_REGION = {
 }
 
 _COUNTY_STEMS = {
-    "완도", "고창", "부안", "해남", "영광", "고흥", "합천", "홍성", "영월",
+    "영암", "함평", "담양", "곡성", "구례", "보성", "강진", "장성", "진도", "완도", "고창", "부안", "해남", "영광", "고흥", "합천", "홍성", "영월",
     "칠곡", "분당", "일산", "오송", "무안", "장흥", "화순", "예산", "부여",
     "진천", "옥천", "음성", "홍천", "양평", "거창",
 }
@@ -93,6 +94,10 @@ _FOUNDATION_TO_HOSPITAL = {
     "박애의료재단": "박애병원",
     "동해동인의료재단": "동해동인병원",
     "인화재단한국병원": "청주한국병원",
+    "영동의료재단": "의정부백병원",
+    "청언의료재단": "순천제일병원",
+    "성념의료재단": "맑은샘병원",
+    "선덕의료재단": "횡성대성병원",
 }
 
 
@@ -116,6 +121,10 @@ _EXTRA_ORG_ALIASES = {
     "검단 탑 종합병원": "검단탑병원",
     "메디필드 한강병원": "메디필드한강병원",
     "천성원 한일병원": "한일병원",
+    "인화재단한국병원": "청주 한국병원",
+    "CM병원": "씨엠병원",
+    "부민서울병원": "서울 부민병원",
+    "윌스기념병원(수원)": "수원 윌스기념병원",
     "동두천 중앙성모병원": "동두천중앙성모병원",
 }
 _NON_HOSPITAL_HEADHUNTERS = frozenset({"가치컨설팅"})
@@ -247,9 +256,13 @@ def _extract_region(text: str, *, prefer_text: str = "") -> Tuple[str, str]:
     for hay in candidates:
         # Handle Medijob arrow format like `경기 > 안양시 동안구` or `서울 > 강서구`
         hay_norm = re.sub(r"\s*>\s*", " ", hay)
+        # 채용 사이트는 '전남광주 서구', '전남광주통합특별시 순천시' 로 적는다. 구는 광주, 시·군은 전남이다
+        hay_norm = re.sub(r"전남\s*광주(?:통합특별시|특별시)?\s+(?=[동서남북]구|광산구)", "광주 ", hay_norm)
+        hay_norm = re.sub(r"전남\s*광주(?:통합특별시|특별시)?\s+(?=[가-힣]{2,4}[시군])", "전남 ", hay_norm)
+        hay_norm = re.sub(r"([가-힣]{2})전체", r"\1 ", hay_norm)
         # Pass 1: explicit `<시/도> <시/군/구>`
         for pat, code in _REGION_MAP:
-            m = re.search(rf"{pat}(?:특별시|광역시|특별자치시|특별자치도|도)?\s+([가-힣]{{2,5}}[시군구])", hay_norm)
+            m = re.search(rf"{pat}(?:특별시|광역시|특별자치시|특별자치도|도)?\s+([중동서남북]구|[가-힣]{{2,5}}[시군구])", hay_norm)
             if m:
                 sigungu = m.group(1)
                 city_stem = re.sub(r"[시군구]$", "", sigungu)
@@ -399,7 +412,7 @@ def _extract_salary_from_text(text: str) -> Tuple[str, int]:
             return lbl, est
 
     # 4. Bare annual range or single value: 3,600~4,200만원 / 3,910만원
-    m_sr_rng = re.search(r"(?<!\d)([2-9],?\d{3})\s*~\s*([2-9],?\d{3}|1[0-2],?\d{3})\s*만\s*원?", text)
+    m_sr_rng = re.search(r"(?<![\d,])([2-9],?\d{3})\s*~\s*([2-9],?\d{3}|1[0-2],?\d{3})\s*만\s*원?", text)
     if m_sr_rng:
         lo = int(m_sr_rng.group(1).replace(",", ""))
         hi = int(m_sr_rng.group(2).replace(",", ""))
@@ -407,14 +420,14 @@ def _extract_salary_from_text(text: str) -> Tuple[str, int]:
             est = (lo + hi) // 2
             return f"연봉 {lo:,}~{hi:,}만", est
 
-    m_sr = re.search(r"(?<!\d)([2-9],?\d{3})\s*만\s*원", text)
+    m_sr = re.search(r"(?<![\d,])([2-9],?\d{3})\s*만\s*원", text)
     if m_sr:
         val = int(m_sr.group(1).replace(",", ""))
         if 2000 <= val <= 12000:
             return f"연봉 {val:,}만", val
 
     # 5. Bare monthly range or single value: 300~350만원 / 330 만원
-    m_srm_rng = re.search(r"(?<!\d)([2-8]\d{2})\s*~\s*([2-8]\d{2})\s*만\s*원?", text)
+    m_srm_rng = re.search(r"(?<![\d,])([2-8]\d{2})\s*~\s*([2-8]\d{2})\s*만\s*원?", text)
     if m_srm_rng:
         lo = int(m_srm_rng.group(1))
         hi = int(m_srm_rng.group(2))
@@ -422,7 +435,7 @@ def _extract_salary_from_text(text: str) -> Tuple[str, int]:
             est = ((lo + hi) // 2) * 12
             return f"월 {lo}~{hi}만 (연 ~{est:,}만)", est
 
-    m_srm = re.search(r"(?<!\d)([2-8]\d{2})\s*만\s*원", text)
+    m_srm = re.search(r"(?<![\d,])([2-8]\d{2})\s*만\s*원", text)
     if m_srm:
         val = int(m_srm.group(1))
         if 200 <= val <= 850:
@@ -551,7 +564,8 @@ def _classify_aggregator_org(
                     return "일반종합"
 
     # 5. Clinics & Local Specialty Hospitals (HIRA 종별 21/31) -> non-alert salary benchmark tier
-    if any(k in org_clean or k in title for k in _CLINIC_ALLOW):
+    if any(k in org_clean or k in title for k in _CLINIC_ALLOW) \
+            or ("방사선사" in title and re.search(r"의료재단|보건소|(?:건강관리|결핵|산업보건|보건복지)\s*협회", org_clean)):
         return "의원·로컬"
     return None
 
@@ -1288,7 +1302,8 @@ def enrich_job_deadline(url: str) -> Tuple[Optional[str], Optional[str], bool, s
 
     sal_lbl, sal_est = _extract_salary_from_jsonld(raw)
     if not sal_lbl:
-        sal_lbl, sal_est = _extract_salary_from_text(clean)
+        # 인크루트 회사 소개의 '평균 6,785만원'은 이 공고의 급여가 아니다
+        sal_lbl, sal_est = _extract_salary_from_text(re.sub(r"평균\s*(?:연봉|급여)?\s*[\d,]+\s*만\s*원?", " ", clean))
 
     if _CLOSED_DETAIL_RE.search(clean) or _JS_CLOSED_RE.search(raw):
         return None, None, True, sal_lbl, sal_est

@@ -49,11 +49,22 @@ def save_json(path: Path, data: Any, *, chmod_mode: Optional[int] = None) -> Non
 
 
 def load_bookmarks() -> Dict[str, Dict[str, Any]]:
-    data = load_json(BOOKMARKS_PATH, {})
+    """별표. 파일이 깨졌으면 원본을 옆에 남겨 두고 직전 저장본을 쓴다(빈 목록으로 덮어쓰지 않게)."""
+    bak = BOOKMARKS_PATH.with_name(BOOKMARKS_PATH.name + ".bak")
+    data = load_json(BOOKMARKS_PATH, None)
+    if not isinstance(data, dict):
+        if BOOKMARKS_PATH.exists():
+            os.replace(BOOKMARKS_PATH, BOOKMARKS_PATH.with_name(BOOKMARKS_PATH.name + ".corrupt"))
+        data = load_json(bak, {})
+        if isinstance(data, dict) and data:
+            save_json(BOOKMARKS_PATH, data)
     return data if isinstance(data, dict) else {}
 
 
 def save_bookmarks(data: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    old = load_json(BOOKMARKS_PATH, None)
+    if isinstance(old, dict) and old:
+        save_json(BOOKMARKS_PATH.with_name(BOOKMARKS_PATH.name + ".bak"), old)
     save_json(BOOKMARKS_PATH, data)
     return data
 

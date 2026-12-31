@@ -21,6 +21,7 @@ def merge_jobs(mine: dict, theirs: dict) -> dict:
         if h.get("status") == "kr_only" and h.get("site")
     }
 
+    mine_titles = {(j.get("org"), j.get("field")) for j in my_jobs}
     for tj in theirs.get("jobs") or []:
         jid = tj.get("id")
         if not jid or is_excluded_non_radiographer_title(tj.get("field", "")):
@@ -31,7 +32,8 @@ def merge_jobs(mine: dict, theirs: dict) -> dict:
             continue
         else:
             # Keep open KR-only jobs or clinic jobs pushed by Mac that GHA couldn't reach
-            if not tj.get("closed") and (tj.get("site") in my_kr_sites or tj.get("tier") == "의원·로컬"):
+            if not tj.get("closed") and (tj.get("site") in my_kr_sites or tj.get("tier") == "의원·로컬"
+                                          or (tj.get("unalerted") and (tj.get("org"), tj.get("field")) not in mine_titles)):  # 아직 안 알린 새 공고
                 my_jobs.append(tj)
                 by_id[jid] = len(my_jobs) - 1
 

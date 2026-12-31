@@ -37,7 +37,7 @@ def count_streak(runs, run_id: str) -> int:
 
 def last_error(log: str, secrets=()) -> str:
     """로그의 마지막 오류 한 줄. 토큰 같은 비밀값은 가린다."""
-    hits = re.findall(r"^[\w.]*(?:Error|Exception|Interrupt|Exit)\b.*$", log, re.M)
+    hits = re.findall(r"^[\w.]*(?:Error|Exception|Interrupt|Exit|Expired)\b.*$", log, re.M)
     line = hits[-1].strip() if hits else ""
     for s in secrets:
         if s:

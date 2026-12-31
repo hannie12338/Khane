@@ -215,7 +215,7 @@ def scrape_ninehire(portal: Dict[str, Any]) -> List[RawJob]:
 
     def walk(node: Any) -> None:
         if isinstance(node, dict):
-            if "title" in node and ("addressKey" in node or "deadlineType" in node or "reception" in node or "jobPostingIsActive" in node):
+            if ("title" in node or "externalTitle" in node) and ("addressKey" in node or "deadlineType" in node or "reception" in node or "jobPostingIsActive" in node):
                 raw_list.append(node)
             for v in node.values():
                 walk(v)
@@ -387,7 +387,7 @@ def scrape_generic_html(portal: Dict[str, Any]) -> List[RawJob]:
         href = portal["site_url"]
         for raw_href, a_inner in anchors:
             cand = _clean_text(a_inner)
-            if len(cand) >= 5 and cand not in ("자세히 보기", "자세히보기", "지원하기", "공고보기", "상세보기", "바로가기", "더보기"):
+            if len(cand) >= 5 and cand not in ("자세히 보기", "자세히보기", "지원하기", "공고보기", "상세보기", "바로가기", "더보기", "온라인접수"):
                 title = cand
                 raw_href_clean = html.unescape(raw_href).strip()
                 if raw_href_clean and not raw_href_clean.lower().startswith(("javascript", "#", "mailto:")):

@@ -870,7 +870,7 @@ function renderSimResults(){
     if (tier && r.tier !== tier) return false;
     if (reg && r.region !== reg) return false;
     if (grade && r.data_grade !== grade) return false;
-    if (q && !(r.name.toLowerCase().includes(q) || (r.region||"").toLowerCase().includes(q))) return false;
+    if (q && !textHit(`${r.name} ${r.region||""}`.toLowerCase(), q)) return false;
     return true;
   });
 

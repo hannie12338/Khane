@@ -29,7 +29,7 @@ from src.adapters import (
     enrich_job_deadline,
     scrape_portal,
 )
-from src.adapters.aggregators import _extract_salary_from_text, alias_display_org
+from src.adapters.aggregators import _CITY_TO_REGION, _extract_salary_from_text, alias_display_org
 from src.adapters.platforms import BODY_HAS_RAD, start_body_window
 from src.alt_jobs import scrape_all_alt_jobs
 from src.classifier import (
@@ -716,7 +716,8 @@ def mac_silent_hours(ping_at: str, now: dt.datetime) -> float:
 
 def mac_down(ping_at: str, now: dt.datetime) -> bool:
     hrs = mac_silent_hours(ping_at, now)
-    return hrs >= 8 or (8 <= now.hour < 23 and hrs >= 3)
+    # 밤(23~7시)에는 맥이 신호를 안 보낸다. 22:43 이 마지막이어도 06:44 에 멈춘 것으로 보지 않게 여유를 둔다
+    return hrs >= 9 or (8 <= now.hour < 23 and hrs >= 3)
 
 
 def update_scan_baseline(prev_h: Dict[str, Any], scanned: int, today_str: str) -> Tuple[Dict[str, int], Optional[float], bool]:
@@ -967,7 +968,7 @@ def _run_clinic_sweep_locked(*, write_docs: bool = True) -> Dict[str, Any]:
 
     # Also refresh non-hospital / alternative career postings (fail-safe: carry over previous if empty)
     try:
-        fresh_alt_jobs = scrape_all_alt_jobs()
+        fresh_alt_jobs = scrape_all_alt_jobs(prev_cache.get("alt_jobs") or [])
     except Exception:
         fresh_alt_jobs = []
     if not fresh_alt_jobs:
@@ -1321,6 +1322,8 @@ def _run_scan_locked(
         }
 
         if not raw_items and (base_drop or consec_empty <= 2):
+            if is_agg:
+                kr_failed_deep_pids.add(pid)  # 캐시에 있던 공고도 지우지 않는다
             (carry_agg if is_agg else carry_previous)(portal)  # 목록이 갑자기 0건이면 두 번까지는 지난 공고를 둔다
 
         for raw in raw_items:
@@ -1339,6 +1342,10 @@ def _run_scan_locked(
             place_val = raw.place_override or hosp["place"]
             if is_agg and region_val in ("", "전국"):
                 region_val, place_val = _extract_region(f"{org_name} {raw.title}")
+            if is_agg and place_val == region_val:  # '대구'로만 적힌 경산중앙병원처럼, 이름 앞의 도시가 더 정확하다
+                city = next((c for c in _CITY_TO_REGION if org_name.startswith(c)), "")
+                if city:
+                    region_val, place_val = _extract_region(city)
 
             norm_org = _norm_org(org_name)
             if is_agg and norm_org in known_tier_map and not any(bad in org_name for bad in ("의원", "클리닉")):
@@ -1466,8 +1473,8 @@ def _run_scan_locked(
         cand_urls = {j.get("url") for j in candidates}
         gone = [o for o in prev_cache.get("deep_hospital_jobs") or []
                 if o.get("id") not in have_cand and o.get("url") not in cand_urls
-                and o.get("_source_portal") not in kr_failed_deep_pids and (days_left(o.get("deadline")) or 0) >= 0][:40]
-        checked = _run_bounded({o["id"]: functools.partial(enrich_job_deadline, o["url"]) for o in gone if o.get("url")}, 10, ENRICH_BUDGET_SEC)
+                and o.get("_source_portal") not in kr_failed_deep_pids and (days_left(o.get("deadline")) or 0) >= 0][:80]
+        checked = _run_bounded({o["id"]: functools.partial(enrich_job_deadline, o["url"]) for o in gone if o.get("url")}, 10, 60)
         for oid, (dl, _hint, is_cl, _lbl, _est) in checked.items():
             if not is_cl and dl and dl < "2090" and (days_left(dl) or 0) >= 0:
                 still_open[oid] = dl
@@ -1507,6 +1514,22 @@ def _run_scan_locked(
     fresh_clinic_cache_items: List[Dict[str, Any]] = []
     new_jobs: List[Dict[str, Any]] = []
     deadline_changes: List[Dict[str, Any]] = []
+
+    def track_carried(job: Dict[str, Any]) -> None:
+        """직접 읽지 않고 이어받은 공고(맥이 읽은 국내 전용 병원, 캐시)의 마감 변경도 알린다. 처음 볼 때는 기준만 잡는다."""
+        info = seen_jobs.get(job["id"])
+        info = info if isinstance(info, dict) else {}
+        closed, new_dl, old_dl = bool(job.get("closed")), str(job.get("deadline") or ""), str(info.get("deadline") or "")
+        if info.get("cv") and not info.get("closed") and "2000" < old_dl < "2090":
+            if closed and old_dl > today_iso:
+                deadline_changes.append({"job": job, "kind": "조기마감", "old_deadline": old_dl, "new_deadline": "조기마감"})
+            elif not closed and "2000" < new_dl < "2090" and new_dl != old_dl:
+                deadline_changes.append({"job": job, "kind": "마감연장" if new_dl > old_dl else "마감변경", "old_deadline": old_dl, "new_deadline": new_dl})
+        elif closed and not info:
+            return
+        base = info or {"org": job.get("org", ""), "field": job.get("field", ""), "first_seen": job.get("first_seen") or now_str}
+        seen_jobs[job["id"]] = {**base, "deadline": new_dl or old_dl, "closed": closed, "last_seen": now_str, "cv": 1}
+
     portal_rad_by_hosp: Dict[str, int] = {}
     agg_seen_sigs: set = set()
     rep_originals: Dict[str, Dict[str, Any]] = {}
@@ -1622,7 +1645,8 @@ def _run_scan_locked(
         all_rad_jobs.append(clean_job)
 
         if j.get("_cached"):
-            continue  # 새로 본 것이 아니라서 알림·마감 변경·이력에는 세지 않는다
+            track_carried(clean_job)
+            continue  # 새로 본 것이 아니라서 새 공고 알림·이력에는 세지 않는다
 
         if not is_closed:
             portal_rad_by_hosp[count_key] = portal_rad_by_hosp.get(count_key, 0) + 1
@@ -1635,8 +1659,7 @@ def _run_scan_locked(
         if prev_info and not prev_info.get("closed"):
             old_dl = str(prev_info.get("deadline") or "")
             new_dl = str(clean_job.get("deadline") or "")
-            is_watched = clean_job.get("tier") in sound_tiers_cfg or clean_job["id"] in bookmarks
-            if is_watched and "2000-01-01" <= old_dl < "2090-01-01":
+            if "2000-01-01" <= old_dl < "2090-01-01":
                 if is_closed and old_dl > today_iso:
                     deadline_changes.append({"job": clean_job, "kind": "조기마감", "old_deadline": old_dl, "new_deadline": "조기마감"})
                 elif not is_closed and "2000-01-01" <= new_dl < "2090-01-01" and new_dl != old_dl:
@@ -1682,6 +1705,7 @@ def _run_scan_locked(
             "closed": is_closed,
             "first_seen": clean_job["first_seen"],
             "last_seen": now_str,
+            "cv": 1,
         }
 
     # Merge carried-over open jobs from KR-only direct portals during GitHub Actions runs
@@ -1691,7 +1715,15 @@ def _run_scan_locked(
             if cj.get("id") not in existing_ids:
                 all_rad_jobs.append(cj)
                 existing_ids.add(cj["id"])
+                track_carried(cj)
                 portal_rad_by_hosp[cj["org"]] = portal_rad_by_hosp.get(cj["org"], 0) + 1
+
+    if is_github_actions:  # 맥이 '마감'으로 올린 국내 전용 병원 공고
+        geo_sites = {p.get("site_url") for p in ordered_portals if p.get("geo_restricted_kr") and not p.get("is_aggregator")}
+        now_ids = {j["id"] for j in all_rad_jobs} | dismissed_ids
+        for pj in prev_docs.get("jobs") or []:
+            if isinstance(pj, dict) and pj.get("closed") and pj.get("site") in geo_sites and pj.get("id") not in now_ids:
+                track_carried(pj)
 
     # Phase 3.5: Daily Clinic Cache Update (if do_deep) OR Cache Merge (if fast 15-min run)
     active_cache: Dict[str, Any] = dict(prev_cache)
@@ -1719,11 +1751,10 @@ def _run_scan_locked(
             "deep_hospital_jobs": sorted(cache_members.values(), key=lambda x: str(x.get("id"))),
         }
         # 타직종 공고도 같이 갱신 (빠뜨리면 캐시에서 지워져 '타직종 공고 0건'이 된다)
-        alt = _run_bounded({"alt": scrape_all_alt_jobs}, 1, ALT_BUDGET_SEC).get("alt") or []
+        alt = _run_bounded({"alt": functools.partial(scrape_all_alt_jobs, prev_cache.get("alt_jobs") or [])}, 1, ALT_BUDGET_SEC).get("alt") or []
         _mark(f"alt {len(alt)}", started)
         active_cache["alt_jobs"] = alt or prev_cache.get("alt_jobs") or []
-        if alt:
-            active_cache["alt_synced_ts"] = int(time.time())
+        active_cache["alt_synced_ts"] = int(time.time()) - (0 if alt else ALT_REFRESH_SEC - 3600)
         if not dry_run or write_docs:
             save_json(CLINIC_CACHE_PATH, active_cache)
 
@@ -1732,11 +1763,12 @@ def _run_scan_locked(
     else:
         # 타직종(대한항공 RI 등)은 의원 캐시와 달리 3시간마다 새로 받는다
         if time.time() - float(prev_cache.get("alt_synced_ts") or 0) > ALT_REFRESH_SEC:
-            alt = _run_bounded({"alt": scrape_all_alt_jobs}, 1, ALT_BUDGET_SEC).get("alt") or []
+            alt = _run_bounded({"alt": functools.partial(scrape_all_alt_jobs, prev_cache.get("alt_jobs") or [])}, 1, ALT_BUDGET_SEC).get("alt") or []
             _mark(f"alt {len(alt)}", started)
-            if alt:
-                active_cache["alt_jobs"] = alt
-                active_cache["alt_synced_ts"] = int(time.time())
+            if alt or prev_cache.get("alt_jobs"):
+                active_cache["alt_jobs"] = alt or prev_cache["alt_jobs"]
+                # 전부 실패했으면 매번이 아니라 1시간 뒤에 다시 받는다
+                active_cache["alt_synced_ts"] = int(time.time()) - (0 if alt else ALT_REFRESH_SEC - 3600)
                 if not dry_run or write_docs:
                     save_json(CLINIC_CACHE_PATH, active_cache)
         members = sorted(cache_members.values(), key=lambda x: str(x.get("id")))
@@ -2058,11 +2090,22 @@ def _run_scan_locked(
                                     failed_alert_ids.add(j["id"])
                                     print(f"[Telegram job alert error] {j['org']}: {e}")
 
+            # 상급종합·2차대학과, 맥이나 폰에서 별표한 공고만 알린다
+            tok = secrets.get("telegram_bot_token") or ""
+            star_keys = set(load_json(ROOT / "data" / "reminders.json", {}).get("keys") or [])
+            starred = {**bookmarks, **bookmarks_from_sync(sync_payload)}
+            deadline_changes = [c for c in deadline_changes if c["job"].get("tier") in sound_tiers_cfg
+                                or c["job"]["id"] in starred or remote_bookmark(c["job"]["id"], star_keys, tok)]
             if deadline_changes and was_initialized and settings.get("alert_on_new_job", True):
                 try:
                     if notifier.notify_deadline_changes(deadline_changes):
                         alerts_sent += 1
+                    elif notifier.enabled:
+                        raise RuntimeError("전송 실패")
                 except Exception as e:
+                    for c in deadline_changes:  # 예전 마감일로 되돌려 두면 다음 실행에서 다시 알린다
+                        if c["job"]["id"] in seen_jobs:
+                            seen_jobs[c["job"]["id"]].update({"deadline": c["old_deadline"], "closed": False})
                     print(f"[Telegram deadline change error] {e}")
 
             if settings.get("alert_on_failure", True):
@@ -2133,7 +2176,11 @@ def _run_scan_locked(
 
             # 지원 기록 일정(events[]) D-1 저녁 / 당일 아침 텔레그램 리마인드 (2-1)
             reminded_evs: Dict[str, str] = dict(state.get("reminded_app_events") or {})
-            due_evs = [ev for ev in extract_app_events(sync_payload.get("apps") or {}, now_kst) if ev["key"] not in reminded_evs]
+            due_evs = [ev for ev in extract_app_events(sync_payload.get("apps") or {}, now_kst)]
+            # state.json 은 공개 저장소에 올라간다. 병원·직무·면접일이 보이지 않게 표식으로만 적는다
+            for ev in due_evs:
+                ev["key"] = reminder_key(ev["key"], "event", token)
+            due_evs = [ev for ev in due_evs if ev["key"] not in reminded_evs]
             if due_evs and settings.get("alert_on_new_job", True):
                 try:
                     due_evs = due_evs[:10]
@@ -2144,7 +2191,7 @@ def _run_scan_locked(
                 except Exception as e:
                     print(f"[Telegram app event reminder error] {e}")
             ev_cutoff = (kst_today() - dt.timedelta(days=14)).isoformat()
-            state["reminded_app_events"] = {k: v for k, v in reminded_evs.items() if str(v)[:10] >= ev_cutoff}
+            state["reminded_app_events"] = {k: v for k, v in reminded_evs.items() if ":" not in k and str(v)[:10] >= ev_cutoff}
             if settings.get("alert_on_new_job", True) and (bookmarks or remote_keys or phone_bms):
                 due_reminders = collect_due_bookmark_reminders(
                     open_jobs + clinic_open_jobs,

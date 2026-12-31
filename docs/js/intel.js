@@ -7,7 +7,9 @@ const ORG_ALIAS = {
   "천주교부산교구메리놀병원": "메리놀병원",
   "H+양지병원": "에이치플러스양지병원",
   "부민서울병원": "서울 부민병원",
-  "정병원": "성남정병원"
+  "정병원": "성남정병원",
+  "동아대학교의료원": "동아대학교병원",
+  "CM병원": "씨엠병원"
 };
 
 // 병원 정보 전체를 아직 안 받았으면 받아 온다 (상세창·병원정보·취준 탭에서 부른다)
@@ -981,7 +983,7 @@ function renderIntelTab(){
         const cvTxt = h.core_values ? `${h.core_values.mission||""} ${(h.core_values.values||[]).join(" ")} ${(h.core_values.issues||[]).join(" ")}` : "";
         const amTxt = `${h.blind ? BLIND_LABEL[h.blind.type] : ""} ${h.group_policy||""} ${Object.values(h.apply_meta||{}).join(" ")} ${Object.values(h.infra||{}).join(" ")}`;
         const hay = (h.name + " " + (h.place||"") + " " + (h.region||"") + " " + (h.summary||"") + " " + (h.desc||"") + " " + eqTxt + " " + cvTxt + " " + amTxt + " " + INTEL_CATS.map(([k]) => (h[k]||[]).map(x => `${x.text} ${x.tag||""}`).join(" ")).join(" ")).toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (!textHit(hay, q)) return false;
       }
       return true;
     });

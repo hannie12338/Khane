@@ -334,7 +334,7 @@ function renderApps(){
       ? `<span class="ap-step" style="border-color:var(--amber-line);color:var(--amber);background:var(--amber-soft)">서류 ${docS.need}건 미준비 (D-${dueLeft})</span>` : "";
     const evCnt = apGetEvents(r).filter(e => e.date >= apToday()).length;
     const esCnt = (essaysAll[id]?.items || []).length;
-    return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span class="ap-qlinks">${linkedJob?.url ? `<a class="ap-qlink" href="${esc(safeUrl(linkedJob.url))}" target="_blank" rel="noopener" data-stop="1">공고 ↗</a>` : ""}${hasIntel ? `<button type="button" class="ap-qlink" data-ap-intel="${esc(r.org)}">병원 ›</button>` : ""}</span><span>${esc(apProgress(r))}</span></div>
+    return `<div class="ap-item" data-ap="${esc(id)}" tabindex="0"><div class="ap-h"><b>${esc(r.org)}</b><span class="ap-qlinks">${(linkedJob?.url || r.url) ? `<a class="ap-qlink" href="${esc(safeUrl(linkedJob?.url || r.url))}" target="_blank" rel="noopener" data-stop="1">공고 ↗</a>` : ""}${hasIntel ? `<button type="button" class="ap-qlink" data-ap-intel="${esc(r.org)}">병원 ›</button>` : ""}</span><span>${esc(apProgress(r))}</span></div>
       <div class="ap-sub">${[AP_TERM && r.term !== AP_TERM ? r.term : "", r.role, r.type, r.size, r.exam && r.exam !== "없음" ? "전형 " + r.exam : "", r.applied ? `지원 ${r.applied.slice(5).replace("-",".")}${days >= 0 ? ` (${days}일 경과)` : ""}` : "", r.due ? "마감 " + r.due.slice(5).replace("-",".") + (apBlank(r) ? (dueLeft > 0 ? ` (D-${dueLeft})` : dueLeft === 0 ? " (오늘)" : " (지남)") : "") : "", evCnt ? `일정 ${evCnt}건` : "", esCnt ? `자소서 ${esCnt}문항` : ""].filter(Boolean).map(esc).join(" · ")}</div>
       <div class="ap-steps">${activeSlots.map(sl => {
         const curV = (r.s||[])[sl.idx] || "";
@@ -554,7 +554,20 @@ function apSetFormMode(applied){
   if ($("apModePlan")) $("apModePlan").setAttribute("aria-pressed", String(!applied));
   if ($("apModeApplied")) $("apModeApplied").setAttribute("aria-pressed", String(!!applied));
 }
+// 쓰던 내용이 있는데 다른 기록을 열거나 닫으면 한 번 물어본다 (맥 앱 창에서는 confirm()이 안 뜬다)
+let AP_OPEN_STATE = "", AP_DROP_AT = 0;
+function apFormState(){
+  return JSON.stringify([[...AP_FIELDS, "apS0", "apS1", "apS2", "apS3"].map(f => $(f)?.value || ""), AP_FORM_EVENTS, AP_FORM_DOCS, AP_FORM_ESSAYS]);
+}
+function apKeepDraft(){
+  if ($("apForm").hidden || apFormState() === AP_OPEN_STATE) return false;
+  if (Date.now() - AP_DROP_AT < 6000){ AP_DROP_AT = 0; return false; }
+  AP_DROP_AT = Date.now();
+  toast("저장하지 않은 내용이 있어요. 한 번 더 누르면 버려요.", "err");
+  return true;
+}
 function apOpen(id){
+  if (apKeepDraft()) return;
   // 이미 열려 있는 같은 기록(또는 신규 폼)을 한 번 더 누르면 바로 닫는다
   if (!$("apForm").hidden && AP_EDIT === (id || null)){
     $("apForm").hidden = true;
@@ -585,12 +598,13 @@ function apOpen(id){
   if ($("apFormLinks")){
     const linkedJob = id && id.startsWith("j:") ? apJob(id.slice(2)) : null;
     const intelHit = r.org ? findHospitalIntel(r.org) : null;
-    $("apFormLinks").innerHTML = (linkedJob?.url ? `<a class="btn sm" href="${esc(safeUrl(linkedJob.url))}" target="_blank" rel="noopener">원래 공고 ↗</a>` : "") +
+    $("apFormLinks").innerHTML = ((linkedJob?.url || r.url) ? `<a class="btn sm" title="${esc(linkedJob?.field || r.title || "")}" href="${esc(safeUrl(linkedJob?.url || r.url))}" target="_blank" rel="noopener">원래 공고 ↗</a>` : "") +
       (intelHit ? `<button type="button" class="btn sm" id="apOpenIntelBtn">병원 상세 ›</button>` : "");
     $("apOpenIntelBtn")?.addEventListener("click", () => openIntelSheet(r.org));
   }
   $("apDel").hidden = !id;
   $("apDel").textContent = "삭제"; delete $("apDel").dataset.sure;
+  AP_OPEN_STATE = apFormState(); AP_DROP_AT = 0;
   $("apForm").hidden = false;
   $("apForm").scrollIntoView({ block: "nearest" });
 }
@@ -647,7 +661,7 @@ function apTypeOf(j){
 function apNewRec(j){
   const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
   const { defExam } = apStageSlots(j.org, {});
-  return { org: j.org, size, role: apRoleOf(j), type: apTypeOf(j), exam: defExam || "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "", at: Date.now() };
+  return { org: j.org, size, role: apRoleOf(j), type: apTypeOf(j), exam: defExam || "", s: ["","","",""], applied: "", due: apDue(j), term: apTermOf(apDue(j)), memo: "", at: Date.now(), url: j.url || "", title: j.field || "" };
 }
 // 별표 = 지원 예정. 지원일은 비워 두고, 지원 전 기록은 별표를 빼면 같이 지운다 (지원한 기록은 남긴다)
 function apOnStar(jobId, on){
@@ -697,6 +711,7 @@ function apFromStars(){
     }
     if (!id.startsWith("j:")) return;
     const due = apDue(j);
+    if (j?.url && !r.url){ r.url = j.url; r.title = j.field || ""; changed = true; }  // 공고가 목록에서 빠져도 다시 열 수 있게
     if (due && r.due !== due){ r.due = due; changed = true; }
     if (!r.at){ r.at = Date.parse(String(APP.bookmarks?.[id.slice(2)]?.updated || "").replace(" ", "T")) || Date.now(); changed = true; }
     // 예전에 공고 제목이 그대로 들어간 기록은 양식 값으로 고친다
@@ -883,7 +898,7 @@ $("apEssayCopyFrom")?.addEventListener("change", () => {
   }
   $("apEssayCopyFrom").value = "";
 });
-$("apCancel").addEventListener("click", () => { $("apForm").hidden = true; });
+$("apCancel").addEventListener("click", () => { if (apKeepDraft()) return; $("apForm").hidden = true; });
 $("apForm").addEventListener("submit", e => {
   e.preventDefault();
   const prev = AP_EDIT ? loadApps()[AP_EDIT] : null;

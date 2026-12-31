@@ -54,7 +54,7 @@
       "scoring_formula": "면허 + 공인영어성적(TOEIC 600 이상 등) 필수 자격 확인 → 필기 → 면접",
       "official_toeic_cut": 600,
       "cutoff": -1.5436,
-      "toeic_alt_speak": "IM2",
+      "toeic_alt_speak": "IM1",
       "beds": 1051,
       "stages": [
         "서류",
@@ -1321,9 +1321,26 @@
       "stage_note": "2024~2026 보건직(방사선사) 기준: 공인영어(토익) 필수 컷 없음(우대사항) · 서류 → AI·인성 → 1·2차 면접"
     },
     "양산부산대학교병원": {
-      "official_toeic_cut": 700,
-      "toeic_alt_speak": "IM2",
-      "toeic_cut_regular_only": true
+      "official_toeic_cut": 600,
+      "toeic_alt_speak": "IM1",
+      "toeic_cut_regular_only": true,
+      "stage_note": "2026 보건직 기준: 토익 600+(토스 IM1) 필수, 서류 적부 → 전공 필기(방사선이론) → 인성·면접. 방사선종양학과는 방사선치료학 이수도 필수"
+    },
+    "충남대학교병원": {
+      "stage_note": "2026 하반기 보건직 기준: 토익 600+(TOEIC-S IL·NEW TEPS 227·TOEFL 68) 필수, 서류 적부 → 전공 필기 → 면접 (AI역량검사는 행정사무만)",
+      "stages": [
+        "서류",
+        "필기",
+        "면접"
+      ]
+    },
+    "세종충남대학교병원": {
+      "stage_note": "2026 하반기 보건직 기준: 토익 600+(TOEIC-S IL·NEW TEPS 227·TOEFL 68) 필수, 서류 적부 → 전공 필기 → 면접 (AI역량검사는 행정사무만)",
+      "stages": [
+        "서류",
+        "필기",
+        "면접"
+      ]
     }
   }
 }

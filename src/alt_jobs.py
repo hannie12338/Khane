@@ -14,7 +14,7 @@ import json
 import re
 import urllib.parse
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from .adapters.aggregators import _extract_region, _extract_salary_from_text, enrich_job_deadline
 from .adapters.common import _clean_text, _epoch_ms_to_kst_date, _is_closed_text
@@ -85,6 +85,11 @@ def _classify_alt_cat(org: str, title: str, source: str) -> str:
     return "의료기기·CAS/FSE"
 
 
+def _ri_hint(text: str) -> str:
+    """RI·감독자 면허가 걸린 공고. 'MRI' 속의 RI 는 빼고 'SRI' 는 넣는다."""
+    return "RI 필요/우대" if re.search(r"(?<![A-Za-z])S?RI(?![A-Za-z])|방사성\s*동위원소|안전\s*관리자|취급\s*감독|원자력", text or "", re.I) else ""
+
+
 def _scrape_gojobs() -> List[Dict[str, Any]]:
     """Scrape 나라일터 (gojobs.go.kr) for radiographer/medical-tech/X-ray/med-device civil & public postings."""
     out: List[Dict[str, Any]] = []
@@ -92,14 +97,20 @@ def _scrape_gojobs() -> List[Dict[str, Any]]:
     keywords = ("방사선", "의료기술", "X-ray", "의료기기")
     today_iso = kst_today().isoformat()
 
-    for kw in keywords:
-        url = (
-            "https://www.gojobs.go.kr/apmList.do"
-            f"?menuNo=401&mngrMenuYn=N&selMenuNo=400&pageIndex=1&searchKeyword={urllib.parse.quote(kw)}"
-        )
+    def page(kw: str):
         try:
-            resp = fetch(url, timeout=14)
+            return fetch(
+                "https://www.gojobs.go.kr/apmList.do"
+                f"?menuNo=401&mngrMenuYn=N&selMenuNo=400&pageIndex=1&searchKeyword={urllib.parse.quote(kw)}",
+                timeout=20, retries=1,
+            )
         except Exception:
+            return None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:  # 느린 곳이라 차례로 받으면 100초가 넘기도 한다
+        pages = list(ex.map(page, keywords))
+    for kw, resp in zip(keywords, pages):
+        if resp is None:
             continue
 
         # Parse table rows
@@ -180,7 +191,7 @@ def _scrape_gojobs() -> List[Dict[str, Any]]:
                 "source": "나라일터",
                 "salary": sal_lbl,
                 "salary_est": sal_est,
-                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자|취급감독", title, re.I) else "",
+                "ri_hint": _ri_hint(title),
             })
     return out
 
@@ -236,10 +247,11 @@ def _scrape_alio_alt() -> List[Dict[str, Any]]:
                         deadline = dl
                         break
             if not deadline:
-                dates = re.findall(r"20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}", " ".join(tds))
-                if dates:
-                    deadline = parse_date_str(dates[-1]) or ""
-            if deadline and deadline < today_iso:
+                # 마감 칸은 "27.01.15 D-14", 등록일 칸은 "2026.12.30" 이다. 등록일을 마감으로 읽지 않는다
+                m_end = next((m for m in (re.match(r"(\d{2})\.(\d{1,2})\.(\d{1,2})(?!\d)", td) for td in tds) if m), None)
+                if m_end:
+                    deadline = f"20{m_end.group(1)}-{int(m_end.group(2)):02d}-{int(m_end.group(3)):02d}"
+            if tds[-1] == "마감" or deadline and deadline < today_iso:
                 continue
             if _is_closed_text(title):
                 continue
@@ -263,7 +275,7 @@ def _scrape_alio_alt() -> List[Dict[str, Any]]:
                 "source": "잡알리오",
                 "salary": sal_lbl,
                 "salary_est": sal_est,
-                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리|취급감독|원자력", f"{org} {title}", re.I) else "",
+                "ri_hint": _ri_hint(f"{org} {title}"),
             })
     return out
 
@@ -319,6 +331,10 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
                 re.S | re.I,
             )
             org = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_corp.group(1)))) if m_corp else ""
+            if not org:  # 새 화면은 같은 공고 링크가 로고 → 제목 → 회사명 순서로 나온다
+                same = re.findall(rf'GI_Read/{gi_id}[^"]*"[^>]*>(.*?)</a>', resp.text[m.end():m.end() + 6000], re.S | re.I)
+                names = [_clean_text(re.sub(r"<[^>]+>", " ", html.unescape(x))) for x in same]
+                org = next((x for x in names if x and x != title), "")
             is_inhouse = bool(org) and _is_corp_inhouse_rad(org, title)
             if not org or (not is_inhouse and _HOSPITAL_ORG_RE.search(org)):
                 continue
@@ -354,7 +370,7 @@ def _scrape_jobkorea_alt() -> List[Dict[str, Any]]:
                 "source": "잡코리아",
                 "salary": sal_lbl,
                 "salary_est": sal_est,
-                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자", title, re.I) else "",
+                "ri_hint": _ri_hint(title),
             })
     return out
 
@@ -416,7 +432,7 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
             if m_dl:
                 from .adapters.aggregators import _parse_mmdd_deadline
                 dl_txt = _clean_text(re.sub(r"<[^>]+>", " ", html.unescape(m_dl.group(1))))
-                deadline = parse_date_str(dl_txt) or _parse_mmdd_deadline(dl_txt) or ""
+                deadline = today_iso if re.search(r"오늘\s*마감", dl_txt) else parse_date_str(dl_txt) or _parse_mmdd_deadline(dl_txt) or ""
             if deadline and deadline < today_iso:
                 continue
 
@@ -438,7 +454,7 @@ def _scrape_saramin_alt() -> List[Dict[str, Any]]:
                 "source": "사람인",
                 "salary": sal_lbl,
                 "salary_est": sal_est,
-                "ri_hint": "RI 필요/우대" if re.search(r"\bRI\b|방사성동위원소|안전관리자", title, re.I) else "",
+                "ri_hint": _ri_hint(title),
             })
     return out
 
@@ -681,18 +697,36 @@ def _enrich_alt_jobs(jobs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     ]
 
 
-def scrape_all_alt_jobs() -> List[Dict[str, Any]]:
-    """Run all 4 alt-career scrapers in parallel + enrich salaries/deadlines (fail-safe: never raises)."""
-    fns = (_scrape_gojobs, _scrape_alio_alt, _scrape_jobkorea_alt, _scrape_saramin_alt, _scrape_corp_sites,
-           _scrape_naver_careers, _scrape_sk_careers)
+SITE_BUDGET_SEC = 45
+
+
+def scrape_all_alt_jobs(prev: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """타직종 사이트를 동시에 읽는다. 한 곳이 느리거나 막혀도 나머지는 쓰고, 그곳은 지난 결과(prev) 중 마감 전인 것을 둔다."""
+    fns = {
+        "나라일터": _scrape_gojobs, "잡알리오": _scrape_alio_alt, "잡코리아": _scrape_jobkorea_alt, "사람인": _scrape_saramin_alt,
+        "기업": _scrape_corp_sites, "네이버": _scrape_naver_careers, "SK": _scrape_sk_careers,
+    }
     all_jobs: List[Dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
-        futs = [ex.submit(fn) for fn in fns]
-        for f in concurrent.futures.as_completed(futs):
-            try:
-                all_jobs.extend(f.result())
-            except Exception:
-                continue
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=7)
+    futs = {ex.submit(fn): name for name, fn in fns.items()}
+    done, _late = concurrent.futures.wait(futs, timeout=SITE_BUDGET_SEC)
+    ex.shutdown(wait=False)
+    got = set()
+    for f in done:
+        try:
+            res = f.result()
+        except Exception:
+            continue
+        if res:
+            got.add(futs[f])
+            all_jobs.extend(res)
+    if not all_jobs:
+        return []
+    today_iso = kst_today().isoformat()
+    for j in prev or []:
+        src = str(j.get("source") or "")
+        if src in fns and src not in got and str(j.get("deadline") or "") >= today_iso:
+            all_jobs.append({**j, "days_left": days_left(j["deadline"])})
     deduped = _dedup_alt_jobs(all_jobs)
     return _sort_alt_jobs(_enrich_alt_jobs(deduped))
 

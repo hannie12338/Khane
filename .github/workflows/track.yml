@@ -50,6 +50,7 @@ jobs:
 
       - name: Install Korean OCR (image-only postings)
         continue-on-error: true
+        timeout-minutes: 4  # 느린 날 설치가 수집 시간까지 잡아먹지 않게
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor

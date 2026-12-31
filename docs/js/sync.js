@@ -354,7 +354,8 @@ async function mergeRemoteSync(remote){
     const locActive = isBookmarked(loc);
     const remActive = isBookmarked(rem);
 
-    if (rem && (remTs > locTs || (!locActive && remActive && locTs === 0))){
+    // 이 기기에서 지웠다면 지운 시각이 서버보다 늦다. 시각이 같은데 여기만 비었으면 저장소가 날아간 것이라 되살린다
+    if (rem && (remTs > locTs || (!locActive && remActive && (locTs === 0 || locTs === remTs)))){
       const changed = (!!loc?.starred !== !!rem.starred) || ((loc?.stage||"") !== (rem.stage||"")) || ((loc?.memo||"") !== (rem.memo||""));
       if (remActive){
         curBms[id] = { starred: !!rem.starred, stage: rem.stage || "", memo: rem.memo || "", updated: new Date(remTs || Date.now()).toISOString() };

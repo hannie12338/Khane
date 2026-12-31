@@ -221,10 +221,11 @@ def main():
         test_audit_fixes_1230,
         test_run_failure_alert,
         test_stable_job_list,
+        test_audit_fixes_1231,
         test_server_restarts_on_new_code,
     ):
         fn()
-    print("ALL 16 BACKEND UNIT TESTS PASSED")
+    print("ALL 17 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -722,6 +723,51 @@ def test_stable_job_list():
     seen = {tuple(sorted(j["field"] + j["deadline"] for j in t._merge_duplicate_jobs([dict(cover)] + [dict(x) for x in o], base))) for o in itertools.permutations(rest)}
     assert len(seen) == 1 and len(next(iter(seen))) == 2, seen
     print("PASS test_stable_job_list")
+
+
+def test_audit_fixes_1231():
+    """12/31 전체 점검에서 고친 것: 지역·급여·졸예·경력 판독, 별표 파일 보호, 마감 변경 알림, 병합."""
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+    from src import eligibility as e, storage as st
+    from src.adapters import aggregators as a
+    from src.alt_jobs import _ri_hint
+    from src.reminders import reminder_key
+    from scripts.merge_jobs import merge_jobs
+
+    for text, want in (("전남광주 서구", ("광주", "광주 서구")), ("전남광주통합특별시 순천시", ("전남", "전남 순천시")), ("전남광주 영암군", ("전남", "전남 영암군")),
+                       ("부산전체", ("부산", "부산")), ("서울 > 강남구", ("서울", "서울 강남구")), ("서울 중구", ("서울", "서울 중구")), ("광주 북구", ("광주", "광주 북구"))):
+        assert a._extract_region(text) == want, (text, a._extract_region(text))
+    assert a._extract_salary_from_text("연봉 1,000~1,500만원")[1] != 6000 and a._extract_salary_from_text("1,800만원")[1] == 0
+    assert a._extract_salary_from_text("월 350만원")[1] == 4200
+    assert a.canonicalize_display_org("의료법인 청언의료재단", "영상의학과 방사선사 모집") == "순천제일병원"
+
+    assert e.grad_ok("방사선사 면허증 소지자 (27년 2월 졸업자 가능)") and not e.grad_ok("방사선사 면허증 소지자")
+    assert e.grad_ok("방사선사 면허증 소지자 또는 국가시험 합격자") and e.grad_ok("방사선사 면허증 소지자 또는 국가고시 합격확인서")
+    assert e.parse_period_end("1. 접수기간 : 2027.01.04.( 월 ) 12:00 까지 2. 접수방법") == "2027-01-04"
+    assert e.parse_period_end("접수기간 : 2026.12.28 ~ 01.05") == "2027-01-05"
+    assert not e.classify_agg("경력", "자격요건 방사선사 면허 경력자 우대(연수 무관)")["block"]
+    assert e.classify("지원자격 방사선사 면허증 소지자, 방사선 치료 경력 보유자")["block"]
+    assert not e.classify("지원자격 방사선사 면허증 소지자. 우대사항 방사선 치료 경력 보유자")["block"]
+
+    assert not _ri_hint("MRI솔루션 영업") and _ri_hint("SRI 면허 필수") and _ri_hint("RI 면허 우대")
+    assert "병원" not in reminder_key("i:가나병원|영상:면접:2027-01-05:d1", "event", "T")
+
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "bookmarks.json"
+        with mock.patch.object(st, "BOOKMARKS_PATH", path):
+            assert st.load_bookmarks() == {}
+            st.save_bookmarks({"a": {"starred": True}})
+            st.save_bookmarks({"a": {"starred": True}, "b": {"starred": True}})
+            path.write_text('{"a": {"sta', encoding="utf-8")
+            assert st.load_bookmarks() == {"a": {"starred": True}}
+            assert path.with_name("bookmarks.json.corrupt").exists()
+
+    new = {"id": "n", "org": "다병원", "field": "방사선사 모집", "tier": "일반종합", "site": "m", "unalerted": True}
+    assert [j["id"] for j in merge_jobs({"jobs": []}, {"jobs": [new]})["jobs"]] == ["n"]
+    assert not merge_jobs({"jobs": []}, {"jobs": [{**new, "unalerted": False}]})["jobs"]
+    print("PASS test_audit_fixes_1231")
 
 
 if __name__ == "__main__":
