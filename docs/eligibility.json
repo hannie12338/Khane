@@ -1127,7 +1127,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55913330",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "d13ed3d841abf322": {
       "req": "",
@@ -1901,7 +1905,11 @@
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50584234",
       "sver": 1,
       "sd_for": "2027-02-05",
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "28952679c07b3553": {
       "req": "방사선사 1명(방사선종양학과·휴직대체) · 경력 조건 없음",
@@ -2093,7 +2101,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55916210",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9deaed96a19a3685": {
       "req": "",
@@ -2106,7 +2118,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55918665",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "65519c213239a048": {
       "req": "",
@@ -2119,7 +2135,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55918650",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "dd53b454f89c2fb4": {
       "req": "",
@@ -2132,7 +2152,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55914156",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "e5090ec549f37e16": {
       "req": "",
@@ -2614,7 +2638,12 @@
       "time_site": true,
       "su": "https://www.jobkorea.co.kr/Recruit/GI_Read/50582894",
       "sver": 1,
-      "sd_for": "2027-01-21"
+      "sd_for": "2027-01-21",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "3a44a4ea77944956": {
       "req": "",
@@ -3121,7 +3150,11 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55922131",
       "sver": 1,
-      "sd_for": "2027-01-23"
+      "sd_for": "2027-01-23",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "279b7d02bbfe7d8d": {
       "req": "",
@@ -3134,7 +3167,11 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55923298",
       "sver": 1,
-      "sd_for": "2027-01-23"
+      "sd_for": "2027-01-23",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "1f8a460c9accb9ec": {
       "req": "",
@@ -3147,7 +3184,11 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55907647",
       "sver": 1,
-      "sd_for": "2027-01-23"
+      "sd_for": "2027-01-23",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "abe544c380498c14": {
       "req": "",
@@ -3728,7 +3769,11 @@
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3805245",
       "sver": 1,
-      "sd_for": "2027-01-08"
+      "sd_for": "2027-01-08",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4258e0e35e4cc3c7": {
       "req": "",
@@ -3809,7 +3854,11 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55934904",
       "sver": 1,
-      "sd_for": "2027-01-25"
+      "sd_for": "2027-01-25",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "4263d4887c39547b": {
       "req": "",
@@ -3822,7 +3871,11 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55934804",
       "sver": 1,
-      "sd_for": "2027-01-25"
+      "sd_for": "2027-01-25",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "32bedd1fea9f02a4": {
       "req": "",
@@ -3848,7 +3901,11 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55925763",
       "sver": 1,
       "sd_for": "2027-01-22",
-      "sdl": "2027-01-23"
+      "sdl": "2027-01-23",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "3a2125a1cd8fa8eb": {
       "req": "",
@@ -3861,7 +3918,11 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55934598",
       "sver": 1,
-      "sd_for": "2027-01-25"
+      "sd_for": "2027-01-25",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "7476b7719fc1c97a": {
       "req": "",
@@ -3874,7 +3935,11 @@
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55935105",
       "sver": 1,
-      "sd_for": "2027-01-25"
+      "sd_for": "2027-01-25",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "937aea608443e75b": {
       "req": "",
@@ -3986,7 +4051,11 @@
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804482",
       "sver": 1,
-      "sd_for": "2027-01-23"
+      "sd_for": "2027-01-23",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "59aa5b2bfefbb44d": {
       "req": "",
@@ -3999,7 +4068,11 @@
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3804865",
       "sver": 1,
-      "sd_for": "2027-01-23"
+      "sd_for": "2027-01-23",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "88b47dbc4d7b2a3e": {
       "req": "",
@@ -4012,7 +4085,11 @@
       "time_site": true,
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3805353",
       "sver": 1,
-      "sd_for": "2027-01-24"
+      "sd_for": "2027-01-24",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "a9f49b2d167ba79a": {
       "req": "",
@@ -6843,7 +6920,11 @@
       "sd_for": "2027-01-25",
       "tv": 3,
       "td": "2027-01-25",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "cfc9a8ce528131aa": {
       "req": "",
@@ -9290,7 +9371,11 @@
       "sver": 1,
       "sd_for": "2027-01-22",
       "tv": 3,
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "cdfcdc0e37613bb1": {
       "req": "",
@@ -9303,7 +9388,11 @@
       "sver": 1,
       "sd_for": "2027-01-22",
       "tv": 3,
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "6466e5a169245308": {
       "req": "",
@@ -9316,7 +9405,11 @@
       "sver": 1,
       "sd_for": "2027-01-23",
       "tv": 3,
-      "td": "2027-01-24"
+      "td": "2027-01-24",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "2186766282104429": {
       "req": "",
@@ -9341,7 +9434,11 @@
       "sver": 1,
       "sd_for": "2027-01-23",
       "tv": 3,
-      "td": "2027-01-23"
+      "td": "2027-01-23",
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "6f0851469b71e191": {
       "req": "",
@@ -9355,7 +9452,11 @@
       "tv": 3,
       "td": "2027-01-24",
       "sdl": "2027-01-24",
-      "sday": "2026-12-30"
+      "sday": "2026-12-30",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "8b4242b8b28173ef": {
       "req": "",
@@ -9368,7 +9469,12 @@
       "tv": 3,
       "td": "2027-01-25",
       "sdl": "2027-01-25",
-      "sday": "2026-12-30"
+      "sday": "2026-12-30",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "roll": true
     },
     "7200bd428df52759": {
       "req": "",
@@ -9381,7 +9487,11 @@
       "sver": 1,
       "sd_for": "2027-01-25",
       "tv": 3,
-      "td": "2027-01-25"
+      "td": "2027-01-25",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "b5d9dd8a3e4dd45b": {
       "req": "",
@@ -9394,7 +9504,11 @@
       "sver": 1,
       "sd_for": "2027-01-25",
       "tv": 3,
-      "td": "2027-01-25"
+      "td": "2027-01-25",
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9
     },
     "dbc9957bcd8899bf": {
       "req": "",
@@ -15529,7 +15643,11 @@
       "sd_for": "2027-01-22",
       "sday": "2026-12-31",
       "tv": 3,
-      "td": "2027-01-22"
+      "td": "2027-01-22",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "6ee85f72b858ed41": {
       "req": "",
@@ -16064,7 +16182,11 @@
       "sd_for": "2027-01-24",
       "sday": "2026-12-31",
       "tv": 3,
-      "td": "2027-01-24"
+      "td": "2027-01-24",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "78102bf225e2c86f": {
       "req": "",
