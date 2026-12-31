@@ -118,6 +118,7 @@ ENRICH_BUDGET_SEC = 150
 ALT_BUDGET_SEC = 90
 ALT_REFRESH_SEC = 3 * 3600  # 타직종 공고는 하루 한 번이 아니라 3시간마다 새로 받는다
 ELIGIBILITY_BUDGET_SEC = 150
+ELIGIBILITY_NEW_SEC = 60  # 알림 보내기 전에 새 공고만 읽는 시간
 
 _PORTAL_SOURCE_LABELS = {
     "jobkorea_general": "잡코리아",
@@ -145,7 +146,7 @@ def _run_bounded(calls: Dict[Any, Any], workers: int, budget_sec: float) -> Dict
     return out
 
 
-def _run_eligibility(jobs: List[Dict[str, Any]], today_iso: str) -> str:
+def _run_eligibility(jobs: List[Dict[str, Any]], today_iso: str, only_new: bool = False) -> str:
     """응시 조건 읽기(그림 판독 포함)는 따로 띄운 프로세스에서 한다.
 
     같은 프로세스의 스레드로 돌리면 정규식이 큰 페이지에서 멈췄을 때 시간 상한도 못 지키고
@@ -156,19 +157,47 @@ def _run_eligibility(jobs: List[Dict[str, Any]], today_iso: str) -> str:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(jobs, f, ensure_ascii=False, default=str)
         res = subprocess.run(
-            [sys.executable, "-m", "src.eligibility", name, today_iso],
+            [sys.executable, "-m", "src.eligibility", name, today_iso] + (["--new"] if only_new else []),
             cwd=str(ROOT),
-            timeout=ELIGIBILITY_BUDGET_SEC,
+            timeout=ELIGIBILITY_NEW_SEC if only_new else ELIGIBILITY_BUDGET_SEC,
             check=False,
         )
         return "ok" if res.returncode == 0 else f"exit {res.returncode}"
     except subprocess.TimeoutExpired:
+        if only_new:  # 짧게 끊은 것이라 '읽다 멈춘 공고'로 세지 않는다
+            from src import eligibility
+            data = load_json(eligibility.PATH, {})
+            if data.pop("inflight", None):
+                save_json(eligibility.PATH, data)
         return "timeout (강제 종료)"
     finally:
         try:
             os.unlink(name)
         except OSError:
             pass
+
+
+def tag_grad_ok(new_jobs: List[Dict[str, Any]], today_iso: str) -> List[Dict[str, Any]]:
+    """새 공고 알림에 '졸예 가능'을 붙이려고 새 공고만 먼저 읽는다. 못 읽으면 표시 없이 그대로 보낸다.
+
+    표시는 알림용 사본에만 넣는다(공개 jobs.json 에는 남기지 않는다)."""
+    from src import eligibility
+
+    def entries() -> Dict[str, Any]:
+        return load_json(eligibility.PATH, {}).get("jobs") or {}
+
+    try:
+        known = entries()
+        unread = [j for j in new_jobs if not known.get(j["id"], {}).get("gm")
+                  and known.get(j["id"], {}).get("gv", 0) < eligibility.GRAD_VER]
+        if unread:
+            print(f"[eligibility] 알림 전 {len(unread)}건: {_run_eligibility(unread, today_iso, only_new=True)}")
+            known = entries()
+        return [{**j, "grad_ok": True} if known.get(j["id"], {}).get("grad") is True or eligibility.grad_ok(j.get("field") or "") else j
+                for j in new_jobs]
+    except Exception as e:
+        print(f"[eligibility] 알림 전 졸예 확인 실패: {e}")
+        return new_jobs
 
 
 def _mark(label: str, started: float) -> None:
@@ -2031,6 +2060,8 @@ def _run_scan_locked(
                         print(f"[Telegram first-run error] {e}")
                 else:
                     new_jobs.sort(key=_job_sort_key)
+                    if new_jobs and notifier.enabled:
+                        new_jobs = tag_grad_ok(new_jobs, today_iso)
                     sound_tiers = set(settings.get("alert_sound_tiers") or ["상급종합", "2차대학"])
                     digest_threshold = max(2, int(settings.get("digest_threshold") or 4))
 

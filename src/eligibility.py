@@ -711,8 +711,11 @@ def update_eligibility(
     image_getter: Callable[[str], bytes] = fetch_bytes,
     today: str = "",
     budget_sec: float = 120,
+    prune: bool = True,
 ) -> int:
-    """아직 없는 공고만 최대 limit 건 읽는다. 다음 실행에서 이어서 채워진다."""
+    """아직 없는 공고만 최대 limit 건 읽는다. 다음 실행에서 이어서 채워진다.
+
+    prune=False: 공고 일부만 넘길 때. 목록에 없는 공고의 기록을 지우지 않는다."""
     getter = getter or _get_page
     data = load_json(path, {"jobs": {}})
     entries: Dict[str, Any] = data.get("jobs") or {}
@@ -1040,6 +1043,8 @@ def update_eligibility(
 
     # 사라진 공고의 자동 항목만 정리
     alive = {j.get("id") for j in jobs}
+    if not prune:
+        alive |= set(entries) | set(stuck) | set(data.get("wk") or {})
     stale = [k for k, v in entries.items() if v.get("auto") and k not in alive]
     for k in stale:
         del entries[k]
@@ -1120,7 +1125,8 @@ def update_weekend(
 
 
 if __name__ == "__main__":
-    # tracker.py 가 따로 띄우는 응시 조건 읽기. 사용법: python -m src.eligibility 공고목록.json 오늘날짜
+    # tracker.py 가 따로 띄우는 응시 조건 읽기. 사용법: python -m src.eligibility 공고목록.json 오늘날짜 [--new]
+    # --new: 알림 보내기 전에 새 공고 몇 건만 짧게 읽는다
     import faulthandler
     import json
     import sys
@@ -1129,8 +1135,10 @@ if __name__ == "__main__":
     faulthandler.dump_traceback_later(130, exit=False)
     with open(sys.argv[1], encoding="utf-8") as f:
         _jobs = json.load(f)
-    _n = update_eligibility(_jobs, limit=30, budget_sec=90, today=sys.argv[2] if len(sys.argv) > 2 else "")
+    _new = "--new" in sys.argv
+    _n = update_eligibility(_jobs, limit=30, budget_sec=25 if _new else 90, today=sys.argv[2] if len(sys.argv) > 2 else "", prune=not _new)
     print(f"[eligibility] 응시 조건 {_n}건 확인", flush=True)
-    print(f"[weekend] 알바 근무 요일 {update_weekend(_jobs)}건 확인", flush=True)
+    if not _new:
+        print(f"[weekend] 알바 근무 요일 {update_weekend(_jobs)}건 확인", flush=True)
     sys.stdout.flush()
     os._exit(0)

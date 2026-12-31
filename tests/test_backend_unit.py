@@ -222,10 +222,11 @@ def main():
         test_run_failure_alert,
         test_stable_job_list,
         test_audit_fixes_1231,
+        test_grad_tag_in_alert,
         test_server_restarts_on_new_code,
     ):
         fn()
-    print("ALL 17 BACKEND UNIT TESTS PASSED")
+    print("ALL 18 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -768,6 +769,45 @@ def test_audit_fixes_1231():
     assert [j["id"] for j in merge_jobs({"jobs": []}, {"jobs": [new]})["jobs"]] == ["n"]
     assert not merge_jobs({"jobs": []}, {"jobs": [{**new, "unalerted": False}]})["jobs"]
     print("PASS test_audit_fixes_1231")
+
+
+def test_grad_tag_in_alert():
+    """새 공고 텔레그램: 졸예 가능일 때만 표시하고, 못 읽어도 알림은 그대로 나간다."""
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+    from src import eligibility as e, tracker as t
+    from src.notifier import TelegramNotifier
+    from src.storage import load_json, save_json
+
+    n = TelegramNotifier(token="x", chat_id="1")
+    sent = []
+    n.send_message = lambda text, **k: sent.append(text) or True
+    job = {"id": "a", "org": "가병원", "field": "방사선사 모집", "tier": "일반종합", "deadline": "2027-01-05", "url": "https://a.kr"}
+    n.notify_new_job(job); n.notify_new_job({**job, "grad_ok": True})
+    n.notify_new_jobs_digest([job]); n.notify_new_jobs_digest([{**job, "grad_ok": True}])
+    assert ["졸예" in x for x in sent] == [False, True, False, True]
+    assert sent[1].replace("  |  <b>졸예 가능</b>", "") == sent[0] and sent[3].replace(" · <b>졸예 가능</b>", "") == sent[2]
+
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "e.json"
+        save_json(path, {"jobs": {"a": {"grad": True, "gv": e.GRAD_VER, "auto": True}, "old": {"grad": True, "auto": True}}})
+        jobs = [job, {**job, "id": "b"}, {**job, "id": "c", "field": "방사선사 모집(졸업예정자 가능)"}]
+        asked = []
+
+        def fake(js, day, only_new=False):
+            asked.append(([j["id"] for j in js], only_new))
+            return "ok"
+
+        with mock.patch.object(e, "PATH", path), mock.patch.object(t, "_run_eligibility", fake):
+            out = t.tag_grad_ok(jobs, "2026-12-31")
+            assert [bool(j.get("grad_ok")) for j in out] == [True, False, True] and "grad_ok" not in job
+            assert asked == [(["b", "c"], True)]
+        with mock.patch.object(e, "PATH", path), mock.patch.object(t, "_run_eligibility", side_effect=RuntimeError("x")):
+            assert [j["id"] for j in t.tag_grad_ok(jobs, "2026-12-31")] == ["a", "b", "c"]
+        e.update_eligibility([{**job, "url": ""}], path=path, getter=lambda u: "", today="2026-12-31", prune=False)
+        assert "old" in load_json(path, {})["jobs"]
+    print("PASS test_grad_tag_in_alert")
 
 
 if __name__ == "__main__":

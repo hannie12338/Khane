@@ -131,6 +131,8 @@ class TelegramNotifier:
         if meta:
             detail_parts.append(f"<code>{meta}</code>")
         detail_parts.append(f"마감 <b>{dl_text}</b>")
+        if job.get("grad_ok"):
+            detail_parts.append("<b>졸예 가능</b>")
 
         lines = [
             header,
@@ -185,6 +187,8 @@ class TelegramNotifier:
                 else:
                     item_head = f"• <b>{org}</b> — {fld}"
                 sub_line = f"  {meta} · {dl}" if meta else f"  {dl}"
+                if j.get("grad_ok"):
+                    sub_line += " · <b>졸예 가능</b>"
                 lines.append(item_head)
                 lines.append(sub_line)
                 shown += 1
