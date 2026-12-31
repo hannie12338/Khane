@@ -1048,6 +1048,36 @@ def scrape_saramin(portal: Dict[str, Any]) -> List[RawJob]:
     return jobs
 
 
+STALE_POST_DAYS = 183
+_MEDIJOB_UPDATED = re.compile(r"최근\s*업데이트일(?:\s|<[^>]+>)*(20\d\d)\.(\d\d)\.(\d\d)")
+
+
+def _older_than_half_year(ymd: str, today: dt.date) -> bool:
+    try:
+        return (today - dt.date(int(ymd[:4]), int(ymd[4:6]), int(ymd[6:8]))).days > STALE_POST_DAYS
+    except ValueError:
+        return False
+
+
+def _drop_stale_medijob(jobs: List[RawJob], registered: Dict[str, str], today: dt.date) -> List[RawJob]:
+    """등록도 수정도 반년이 넘은 '채용시 마감' 공고를 뺀다. 수정일은 상세 페이지에만 있어 오래된 글만 열어 보고, 못 읽으면 남긴다."""
+    import concurrent.futures
+
+    def abandoned(j: RawJob) -> bool:
+        try:
+            m = _MEDIJOB_UPDATED.search(fetch(j.url, timeout=10, retries=1).text)
+        except Exception:
+            return False
+        return bool(m) and _older_than_half_year("".join(m.groups()), today)
+
+    old = [j for j in jobs if (j.deadline or "2099") >= "2090" and _older_than_half_year(registered.get(j.url, ""), today)]
+    if not old:
+        return jobs
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        gone = {j.url for j, bad in zip(old, pool.map(abandoned, old)) if bad}
+    return [j for j in jobs if j.url not in gone]
+
+
 def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
     """메디잡 방사선사 직종관 (medijob.cc/rec/cag/rec_cag_101 — MJ001AC02 전수 수집, 목록에서 연봉·월급 직접 파싱)."""
     import concurrent.futures
@@ -1088,6 +1118,7 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
 
     jobs: List[RawJob] = []
     seen_ids = set()
+    registered: Dict[str, str] = {}
     for resp in responses:
         for li in re.findall(r'<li\s+id="(\d+)"[^>]*>(.*?)</li>', resp.text, re.S):
             seq, blk = li[0], li[1]
@@ -1095,6 +1126,8 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
                 continue
             seen_ids.add(seq)
             job_url = f"https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno={seq}"
+            m_reg = re.search(r'data-prevword="(20\d{6})', blk)
+            registered[job_url] = m_reg.group(1) if m_reg else ""
 
             m_org = re.search(r'class="[^"]*text-caption-bold[^"]*"[^>]*>(.*?)</a>', blk, re.S)
             m_tit = re.search(r'class="[^"]*text-card-title[^"]*"[^>]*>(.*?)</span>', blk, re.S)
@@ -1144,7 +1177,7 @@ def scrape_medijob(portal: Dict[str, Any]) -> List[RawJob]:
                     emp=emp,
                 )
             )
-    return jobs
+    return _drop_stale_medijob(jobs, registered, dt.datetime.now(KST).date())
 
 
 def scrape_work24(portal: Dict[str, Any]) -> List[RawJob]:

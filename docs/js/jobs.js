@@ -948,9 +948,8 @@ function renderJobs(){
   const alba = JOB_KIND === "alba";
   $("albaCnt").textContent = list.filter(j => j.left >= 0 && isAlba(j)).length;
   $("onlyWkWrap").hidden = !alba;
-  // '전체'이거나 의원·로컬을 골랐으면 위쪽 숫자에도 의원을 함께 센다. 병원 등급만 골랐을 때는 병원만 센다
-  const withClinics = JOB_TIERS.size === 0 || JOB_TIERS.has("의원·로컬");
-  const openHospList = list.filter(j => j.left >= 0 && (withClinics || j.tier !== "의원·로컬") && !isAlba(j));
+  // 위쪽 숫자(접수 중·3일내 마감·새 공고)는 고른 등급만 센다. 아무것도 안 고르면('전체') 의원·로컬까지 모두 센다
+  const openHospList = list.filter(j => j.left >= 0 && (JOB_TIERS.size === 0 || tierOn(j.tier)) && !isAlba(j));
   const newSinceCnt = PREV_VISIT_AT ? openHospList.filter(isNewSinceVisit).length : 0;
   if ($("onlyNewWrap")) $("onlyNewWrap").hidden = newSinceCnt === 0;
   if (newSinceCnt === 0 && $("onlyNew")) $("onlyNew").checked = false;  // 칸이 숨으면 끌 수 없으니 같이 끈다

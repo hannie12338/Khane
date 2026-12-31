@@ -982,6 +982,17 @@ def test_employment_and_names():
     official = {"org": "대한결핵협회", "region": "서울", "deadline": "2027-01-03"}
     assert t._assoc_key(official) == t._assoc_key({**official, "org": "대한결핵협회 서울특별시지부"}) != t._assoc_key({**official, "region": "경기"})
     assert t._assoc_key({**official, "deadline": "2099-12-31"}) is None and t._assoc_key({**official, "org": "가나의원"}) is None
+    # 메디잡: 등록도 수정도 반년 넘은 '채용시 마감' 글만 뺀다. 최근에 고친 글과 상세를 못 읽은 글은 남긴다
+    from types import SimpleNamespace as NS
+    dates = {"old": "2025.02.17", "renewed": "2026.12.30", "dated": "2025.02.17"}
+    posts = [a.RawJob(title=k, url=k, deadline="2027-01-31" if k == "dated" else "2099-12-31") for k in ("old", "renewed", "dated", "broken", "recent")]
+    real_fetch = a.fetch
+    a.fetch = lambda url, **kw: NS(text=f"최근 업데이트일 <b>{dates[url]}</b>")  # broken 은 KeyError = 읽기 실패
+    try:
+        kept = a._drop_stale_medijob(posts, {"old": "20250217", "renewed": "20250217", "dated": "20250217", "broken": "20250217", "recent": "20261201"}, today)
+    finally:
+        a.fetch = real_fetch
+    assert [j.url for j in kept] == ["renewed", "dated", "broken", "recent"]
     from src.classifier import last_year_post
     assert last_year_post("2025년 가나시보건소 방사선사 채용", "2099-12-31", today) and not last_year_post("2026년 방사선사 채용", "2099-12-31", dt.date(2027, 2, 1))
     assert not last_year_post("2025년 방사선사 채용", "2027-01-08", today)
