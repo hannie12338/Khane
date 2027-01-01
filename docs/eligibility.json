@@ -344,7 +344,7 @@
       "sver": 1,
       "sd_for": "2027-01-02",
       "td": "2027-01-02",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "grad": true,
       "gno": false,
       "lic": false,
@@ -362,7 +362,7 @@
       "sver": 1,
       "sd_for": "2027-01-02",
       "td": "2027-01-02",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "grad": false,
       "gno": false,
       "lic": false,
@@ -380,7 +380,7 @@
       "sver": 1,
       "sd_for": "2027-01-02",
       "td": "2027-01-02",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "grad": false,
       "gno": false,
       "lic": false,
@@ -2103,7 +2103,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55746097",
       "sver": 1,
       "sd_for": "2027-01-02",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "grad": false,
       "gno": false,
       "lic": false,
@@ -2121,7 +2121,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55480084",
       "sver": 1,
       "sd_for": "2027-01-03",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "grad": true,
       "gno": false,
       "lic": false,
@@ -2143,8 +2143,8 @@
       "gno": false,
       "lic": false,
       "gv": 9,
-      "sdl": "2027-01-04",
-      "sday": "2027-01-01"
+      "sday": "2027-01-02",
+      "sdl": "2027-01-04"
     },
     "61c932fe2fc02b03": {
       "req": "",
@@ -2153,7 +2153,6 @@
       "time": "23:59",
       "tv": 3,
       "td": "2027-01-05",
-      "sdl": "2027-01-05",
       "time_site": true,
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55765502",
       "sver": 1,
@@ -2161,7 +2160,9 @@
       "grad": true,
       "gno": false,
       "lic": false,
-      "gv": 9
+      "gv": 9,
+      "sdl": "2027-01-05",
+      "sday": "2027-01-02"
     },
     "2e0c1795749b6d9e": {
       "req": "",
@@ -4428,7 +4429,7 @@
       "gt": 4,
       "gtd": "2026-12-31",
       "lic": false,
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "cond": "경력 무관",
       "sdl": "2027-01-03"
     },
@@ -4449,7 +4450,7 @@
       "gtd": "2027-01-01",
       "gt_srv": 5,
       "gtd_srv": "2027-01-02",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "cv": 1,
       "rv": 4,
       "sdl": "2027-01-03"
@@ -5461,11 +5462,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3792120",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 5,
+      "gt_srv": 6,
       "gtd": "2027-01-01",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "gtd_srv": "2027-01-01"
+      "gtd_srv": "2027-01-02"
     },
     "a35480dd67b21708": {
       "req": "공고 경력란: 신입/경력",
@@ -5484,8 +5485,8 @@
       "gtd": "2027-01-01",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "gt_srv": 4,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 5,
+      "gtd_srv": "2027-01-02",
       "cond": "당직 있음 · 토요일 격주"
     },
     "b4da4ab816a01f5d": {
@@ -5524,8 +5525,8 @@
       "gtd": "2027-01-01",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "gt_srv": 4,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 5,
+      "gtd_srv": "2027-01-02",
       "cv": 1,
       "rv": 4
     },
@@ -5558,11 +5559,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3679590",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 5,
+      "gt_srv": 6,
       "gtd": "2027-01-01",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "gtd_srv": "2027-01-01"
+      "gtd_srv": "2027-01-02"
     },
     "ded0481d66898543": {
       "req": "공고 경력란: 경력무관",
@@ -5632,11 +5633,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3720663",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 5,
+      "gt_srv": 6,
       "gtd": "2027-01-01",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "gtd_srv": "2027-01-01"
+      "gtd_srv": "2027-01-02"
     },
     "6f5b3b4d9a450de5": {
       "auto": true,
@@ -5684,8 +5685,8 @@
       "gtd": "2027-01-01",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "gt_srv": 4,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 5,
+      "gtd_srv": "2027-01-02",
       "cond": "경력 무관"
     },
     "add3485cb691498c": {
@@ -5770,11 +5771,11 @@
       "su": "https://www.medijob.cc/com/cpn/com_cpn_100_view_02?recruitSeqno=3770005",
       "sver": 1,
       "sd_for": "2099-12-31",
-      "gt_srv": 5,
+      "gt_srv": 6,
       "gtd": "2027-01-01",
       "sdl": "2099-12-31",
       "sday": "2026-12-30",
-      "gtd_srv": "2027-01-01"
+      "gtd_srv": "2027-01-02"
     },
     "e978675740a8090d": {
       "req": "",
@@ -8074,7 +8075,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55742659",
       "sver": 1,
       "sd_for": "2027-01-02",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "grad": true,
       "gno": false,
       "lic": false,
@@ -8096,8 +8097,8 @@
       "gno": false,
       "lic": false,
       "gv": 9,
-      "sdl": "2027-01-04",
-      "sday": "2027-01-01"
+      "sday": "2027-01-02",
+      "sdl": "2027-01-04"
     },
     "9a9d5429815676c6": {
       "req": "",
@@ -14219,8 +14220,8 @@
       "sday": "2026-12-30",
       "gt": 4,
       "gtd": "2027-01-01",
-      "gt_srv": 4,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 5,
+      "gtd_srv": "2027-01-02",
       "cond": "경력 무관 · 계약 1년 · 콜 근무 있음 · 토요일 격주"
     },
     "fb901630c9599a2a": {
@@ -14238,8 +14239,8 @@
       "sday": "2026-12-30",
       "gt": 4,
       "gtd": "2027-01-01",
-      "gt_srv": 4,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 5,
+      "gtd_srv": "2027-01-02",
       "cond": "경력 무관"
     },
     "7ee59e44f05717ec": {
@@ -14276,8 +14277,8 @@
       "sday": "2026-12-30",
       "gt": 4,
       "gtd": "2027-01-01",
-      "gt_srv": 4,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 5,
+      "gtd_srv": "2027-01-02",
       "cond": "경력 무관 · 계약 1년"
     },
     "1e9b5f1b3392b2d1": {
@@ -15560,7 +15561,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55754954",
       "sver": 1,
       "sd_for": "2027-01-03",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "tv": 3,
       "td": "2027-01-03",
       "grad": false,
@@ -15576,7 +15577,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55954606",
       "sver": 1,
       "sd_for": "2027-01-03",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "tv": 3,
       "td": "2027-01-03",
       "grad": false,
@@ -16479,8 +16480,8 @@
       "time": "",
       "cv": 1,
       "rv": 4,
-      "gt_srv": 4,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 5,
+      "gtd_srv": "2027-01-02",
       "gt": 4,
       "gtd": "2027-01-01"
     },
@@ -16491,7 +16492,7 @@
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55853082",
       "sver": 1,
       "sd_for": "2027-01-04",
-      "sday": "2027-01-01",
+      "sday": "2027-01-02",
       "tv": 3,
       "td": "2027-01-04",
       "grad": false,
@@ -17864,8 +17865,8 @@
       "time": "",
       "cv": 1,
       "rv": 4,
-      "gt_srv": 3,
-      "gtd_srv": "2027-01-01",
+      "gt_srv": 4,
+      "gtd_srv": "2027-01-02",
       "gt": 3,
       "gtd": "2027-01-01"
     },
@@ -18239,11 +18240,26 @@
       "gv": 9
     },
     "44c550732eb86de7": {
-      "req": "",
+      "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
       "gt_srv": 2,
-      "gtd_srv": "2027-01-02"
+      "gtd_srv": "2027-01-02",
+      "sdl": "2027-01-27",
+      "time": "23:59",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55942247",
+      "sver": 1,
+      "sd_for": "2027-01-27",
+      "sday": "2027-01-02",
+      "tv": 3,
+      "td": "2027-01-27",
+      "cv": 1,
+      "rv": 4,
+      "grad": false,
+      "gno": false,
+      "lic": true,
+      "gv": 9,
+      "cond": "경력 무관"
     }
   },
   "wk": {
