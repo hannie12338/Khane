@@ -18357,7 +18357,9 @@
       "cv": 1,
       "rv": 4,
       "gt_srv": 1,
-      "gtd_srv": "2027-01-01"
+      "gtd_srv": "2027-01-01",
+      "gt": 1,
+      "gtd": "2027-01-01"
     },
     "41edcb43ec1c4ac2": {
       "req": "",
@@ -18373,24 +18375,6 @@
       "tv": 3,
       "td": "2027-01-15",
       "grad": false,
-      "gno": false,
-      "lic": false,
-      "gv": 9
-    },
-    "b27d978667126c02": {
-      "req": "",
-      "block": false,
-      "auto": true,
-      "sdl": "2027-01-27",
-      "time": "23:59",
-      "time_site": true,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55943958",
-      "sver": 1,
-      "sd_for": "2027-01-27",
-      "sday": "2027-01-01",
-      "tv": 3,
-      "td": "2027-01-27",
-      "grad": true,
       "gno": false,
       "lic": false,
       "gv": 9
