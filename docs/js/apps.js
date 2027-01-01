@@ -315,7 +315,7 @@ function renderApps(){
   if (!$("apIo").hidden) renderSafety();
   const cnt = (i, v) => rows.filter(([, r]) => (r.s || [])[i] === v).length;
   const rate = i => { const p = cnt(i,"합격"), t = p + cnt(i,"불합격"); return t ? `${Math.round(p / t * 100)}%` : "-"; };
-  renderApBoard(all);
+  renderApBoard(all, inView);
   $("apStats").innerHTML = `<div><b>${rows.length - planned}</b>지원${planned ? ` · 예정 ${planned}` : ""}</div>` + AP_STAGES.map((n, i) => `<div><b>${cnt(i,"합격")}</b>${n} 합격 · ${rate(i)}</div>`).join("");
   $("apOrgs").innerHTML = Object.keys(APP.intel?.hospitals || {}).map(n => `<option value="${esc(n)}">`).join("");
   const cls = v => v === "합격" ? "ok" : v === "불합격" ? "no" : v === "대기" ? "wait" : v === "미응시" ? "skip" : "";
@@ -412,7 +412,7 @@ document.addEventListener("click", closeApStepMenu);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeApStepMenu(); });
 window.addEventListener("scroll", closeApStepMenu, { passive: true, capture: true });
 // 다가오는 일정: 지원 예정 공고의 마감일과, 지원한 곳에 적어 둔 events[] 전체를 날짜순으로 3주치 모아 보여준다
-function renderApBoard(all){
+function renderApBoard(all, inView){
   const box = $("apBoard"); if (!box) return;
   const today = apToday(), dayMs = 86400000;
   const dd = d => Math.round((Date.parse(d) - Date.parse(today)) / dayMs);
@@ -425,8 +425,8 @@ function renderApBoard(all){
     });
   });
   ev.sort((a, b) => a.d.localeCompare(b.d) || (a.time || "").localeCompare(b.time || "") || a.org.localeCompare(b.org));
-  // 결과를 기다리는 곳 (다가오는 일정이 안 적힌 것만)
-  const waiting = all.filter(([, r]) => !apBlank(r) && /대기/.test(apProgress(r)) && !apGetEvents(r).some(e => e.date && dd(e.date) >= 0))
+  // 결과를 기다리는 곳 (고른 시기 기록 중 다가오는 일정이 안 적힌 것만)
+  const waiting = all.filter(([, r]) => inView(r) && !apBlank(r) && /대기/.test(apProgress(r)) && !apGetEvents(r).some(e => e.date && dd(e.date) >= 0))
     .map(([id, r]) => ({ id, org: r.org, step: apProgress(r).replace(" 대기", "").replace("결과 ", ""), days: r.applied ? dd(r.applied) * -1 : null }));
   const asks = all.filter(([id, r]) => isAskPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null));
   if (!ev.length && !waiting.length && !asks.length){ box.hidden = true; box.innerHTML = ""; return; }
