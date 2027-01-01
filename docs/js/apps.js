@@ -295,9 +295,8 @@ function renderApps(){
   if (AP_PICK && !terms.includes(AP_PICK)) AP_PICK = null;
   AP_TERM = AP_PICK === null ? now : AP_PICK;
   // 자동 보기에서는 다음 반기 마감인 지원 예정도 함께 보여준다 (별표했는데 안 보이는 일이 없게)
-  // 반기가 바뀌어도(1월·7월) 결과가 아직 안 끝난 지난 기록은 자동 보기에 남긴다
-  const apOpenEnded = r => !apBlank(r) && !/탈락|최종 합격|미응시/.test(apProgress(r));
-  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM) || (apOpenEnded(r) && r.term < AP_TERM)));
+  // 지원한 기록은 지원한 시기에만 나온다. 지난 시기는 위에서 시기를 바꿔 본다
+  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM)));
   $("apTerm").innerHTML = `<option value="">전체 시기</option>` + terms.map(t => `<option${t === AP_TERM ? " selected" : ""}>${esc(t)}</option>`).join("");
   // 최신 지원/추가 병원이 항상 맨 위에 오도록 지원일(없으면 추가일) 내림차순 정렬 (엑셀 내보내기는 정반대 오름차순으로 맨 밑에 추가)
   const rows = all
@@ -677,6 +676,15 @@ function apTypeOf(j){
   if (/계약|휴직|대체|기간제|임시/.test(t)) return "계약직";
   return /정규|일반직/.test(t) ? "정규직" : "";
 }
+function apTeamOf(title){ return (String(title || "").match(/([가-힣]+?)\s*(?:팀|과|센터|실)(?=[\s()\[\],·]|$)/) || [])[1] || ""; }
+// 같은 병원이 같은 날 마감하는 다른 공고(영상의학팀·핵의학팀 등)를 지원한 것으로 보지 않게 직무·고용형태·팀까지 맞춘다
+function apSameJob(r, j){
+  const due = apDue(j);
+  if (!r || r.del || !due || r.due !== due || normOrgKey(r.org) !== normOrgKey(j.org)) return false;
+  if (r.role && r.role !== apRoleOf(j)) return false;
+  const type = apTypeOf(j), a = apTeamOf(r.title), b = apTeamOf(j.field);
+  return !(r.type && type && r.type !== type) && !(a && b && a !== b);
+}
 function apNewRec(j){
   const size = { "상급종합":"상급종합병원", "2차대학":"대학병원", "일반종합":"종합병원", "공공·의료원":"공공의료기관" }[j.tier] || "";
   const { defExam } = apStageSlots(j.org, {});
@@ -712,7 +720,7 @@ function apFromStars(){
       return;
     }
     if (!j || all[key]) return;
-    if (live.some(r => r.org === j.org && apDue(j) && r.due === apDue(j))) return;
+    if (live.some(r => apSameJob(r, j))) return;
     all[key] = { ...apNewRec(j), at: Date.parse(String(b.updated || "").replace(" ", "T")) || Date.now(), ts: 1 }; changed = true;
   });
   Object.entries(all).forEach(([id, r]) => {
@@ -747,8 +755,7 @@ function apFromJob(jobId, stage, justApplied=false){
   const all = loadApps();
   let key = "j:" + jobId, old = all[key];
   if (!old || old.del){
-    const due = apDue(j), orgK = normOrgKey(j.org);
-    const match = Object.entries(all).find(([, r]) => r && !r.del && normOrgKey(r.org) === orgK && due && r.due === due);
+    const match = Object.entries(all).find(([, r]) => apSameJob(r, j));
     if (match){ key = match[0]; old = match[1]; }
   }
   const r = old && !old.del ? { ...old } : apNewRec(j);
@@ -816,8 +823,7 @@ function xlsxSet(xml, ref, value){
 }
 async function apXlsxExport(){
   // B6: 화면 목록(inView)과 동일한 기준으로 필터링하고, 지원일 오름차순으로 정렬해 새 기록이 맨 밑에 추가되게 한다
-  const apOpenEnded = r => !apBlank(r) && !/탈락|최종 합격|미응시/.test(apProgress(r));
-  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM) || (apOpenEnded(r) && r.term < AP_TERM)));
+  const inView = r => !AP_TERM || r.term === AP_TERM || (AP_PICK === null && ((apBlank(r) && r.term > AP_TERM)));
   const rows = Object.entries(loadApps())
     .map(([id, r], idx) => [id, r, idx])
     .filter(([id, r]) => r && !r.del && !isExpiredPlan(r, id.startsWith("j:") ? apJob(id.slice(2)) : null) && inView(r))

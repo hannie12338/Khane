@@ -802,7 +802,13 @@
   .hist-reg{background:var(--accent);width:100%}
   .hist-oth{background:var(--amber);width:100%}
   .hist-m{font-size:10px;color:var(--faint)}
-  .hist-rec{margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--ink-2);line-height:1.55}
+  .hist-rec{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;color:var(--ink-2)}
+  .hist-rec li{display:grid;grid-template-columns:minmax(0,1.2fr) 34px minmax(0,1.4fr);gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);line-height:1.45}
+  .hist-rec b{font-weight:500;color:var(--muted)}
+  .hist-rec b.reg{font-weight:700;color:var(--accent)}
+  .hist-rec .hr-n{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .hist-rec .hr-m,.hist-more{color:var(--muted);font-size:12px}
+  .hist-more{margin-top:6px}
   .cmp-bar{position:sticky;bottom:14px;z-index:20;margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--accent-line);box-shadow:0 6px 20px rgba(0,0,0,.18)}
   .cmp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
   .cmp-tbl th,.cmp-tbl td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -893,22 +899,61 @@
   }
   .toast.show{opacity:1;transform:translateY(0)}
 
-  /* Alt Careers Tab — Clean Editorial Readability */
-  .alt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:14px}
-  .acard{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:17px 19px;box-shadow:none;cursor:pointer;
-    display:flex;flex-direction:column;gap:10px;transition:border-color .14s, background .14s;
+  /* 공공·타직종: 상자 대신 이름, 가능 여부, 시기가 세로로 맞는 목록 */
+  .alt-spec-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:4px 0 20px}
+  .alt-spec-left{min-width:0;flex:1 1 320px}
+  .alt-spec-title{font-size:15px;font-weight:500;color:var(--ink);line-height:1.5}
+  .alt-spec-title b{font-weight:750}
+  .alt-spec-meta,.alt-roi-row{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .alt-roi-row{flex:1 0 100%}
+  .alt-spec-acts{display:flex;align-items:center;gap:6px;flex:none}
+  .alt-spec-bar .alt-profile-warn{flex:1 0 100%;margin:0 0 4px}
+  .ac-link{
+    -webkit-appearance:none;appearance:none;border:0;background:none;padding:2px 0;margin:0;cursor:pointer;
+    font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);white-space:nowrap;
   }
-  .acard:hover{border-color:var(--line-strong);background:var(--row-hover)}
-  .acard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .acard-sub{
-    margin-top:auto;padding-top:10px;border-top:1px solid var(--line);
-    font-size:12.3px;color:var(--ink-2);line-height:1.5;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  .ac-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .ac-link.quiet{color:var(--muted);font-weight:500}
+  .ac-link.quiet[aria-pressed="true"]{color:var(--accent);font-weight:700}
+  .alt-tt{margin:0 0 22px}
+  .alt-tt h3,.alt-sec-head h3{margin:0;font-size:15px;font-weight:750;color:var(--ink);letter-spacing:-0.015em}
+  .alt-tt-soon{list-style:none;margin:6px 0 0;padding:0}
+  .alt-tt-soon li{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.15fr) auto;gap:14px;align-items:baseline;padding:7px 0;cursor:pointer;font-size:13.5px}
+  .alt-tt-soon li:hover .tn-name,.acard:hover h3{color:var(--accent)}
+  .alt-tt-soon b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .tn-name{font-weight:600;color:var(--ink)}
+  .tn-when{font-size:12.5px;color:var(--muted)}
+  .alt-tt-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
+  .alt-tt-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .alt-sec-head{display:flex;align-items:baseline;gap:7px;margin:28px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line-strong)}
+  .alt-sec-head:first-child{margin-top:8px}
+  .alt-sec-head .n{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .acard{
+    display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.25fr) 62px;gap:4px 22px;align-items:start;
+    padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;
+  }
+  .acard:focus-visible,.alt-tt-soon li:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .acard h3{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-0.015em;line-height:1.42}
+  .acard p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .acard small{display:block;margin-top:3px;font-size:12px;color:var(--muted);line-height:1.5}
+  .ac-fit{font-size:13px;line-height:1.5}
+  .ac-fit b{font-weight:650;color:var(--ok)}
+  .ac-fit.apply b{color:var(--ink)}
+  .ac-fit.boost b{color:var(--amber)}
+  .ac-fit.inelig b{color:var(--warn)}
+  .ac-when{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .ac-when span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ac-act{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  .jo-sub{font-weight:500;color:var(--faint)}
+  @media (max-width:780px){
+    .acard{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px}
+    .ac-main{grid-column:1}
+    .ac-act{grid-column:2;grid-row:1}
+    .ac-fit,.ac-when{grid-column:1 / -1}
+    .alt-tt-soon li{grid-template-columns:48px minmax(0,1fr) auto;gap:2px 10px}
+    .tn-when{grid-column:2 / -1;grid-row:2}
   }
   .guide-card.in-sheet{border:0;box-shadow:none;background:none;padding:0;margin:0}
-  .acard-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .ri-pill{
     font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;line-height:16px;
     background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
@@ -918,23 +963,6 @@
   .ri-pill.req{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong);font-weight:700}
   .fresh-pill{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);line-height:16px}
   .fresh-pill.exp{background:var(--surface-2);color:var(--faint);border-color:var(--line)}
-  .acard h3{
-    margin:0;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;line-height:1.38;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  }
-  .acard-req{
-    display:flex;flex-direction:column;gap:6px;margin-top:2px;padding:10px 0 2px;
-    background:transparent;border:none;border-top:1px solid var(--line);
-    border-radius:0;font-size:12.8px;line-height:1.55;
-  }
-  .acard-req-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start}
-  .acard-req .rk{font-size:11.5px;font-weight:650;color:var(--muted);white-space:nowrap;line-height:19px}
-  .acard-req .rv{color:var(--ink);font-weight:450;line-height:19px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  @media (min-width:781px){
-    .acard-top{min-height:42px}
-    .acard-badges{min-height:24px;align-content:flex-start}
-    .acard-req-row{min-height:38px}
-  }
   .alt-hero-req{
     background:var(--surface-2);border:none;
     border-radius:var(--r-md);padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;
@@ -981,21 +1009,6 @@
   .alt-job-main{flex:1 1 320px;min-width:0}
   .alt-job-org{font-size:12px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
   .alt-job-title{font-size:14px;font-weight:650;color:var(--ink);line-height:1.38}
-  .alt-tt{
-    background:var(--elevated);border:1px solid var(--line-strong);border-radius:var(--r-lg);
-    padding:14px 16px;margin:0 0 14px;box-shadow:none;
-  }
-  .alt-tt-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-  .alt-tt-head h3{margin:0;font-size:14px;font-weight:750;color:var(--ink)}
-  .alt-tt-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
-  .alt-tt-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
-  .alt-tt-soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .alt-tt-next{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font:inherit;color:var(--ink)}
-  .alt-tt-next:hover{border-color:var(--accent)}
-  .alt-tt-next-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .alt-tt-next b{font-size:12px;color:var(--accent)}
-  .alt-tt-next span{font-size:13px;font-weight:700;line-height:1.35}
-  .alt-tt-next small{font-size:11.5px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .alt-ics-btn{
     -webkit-appearance:none;appearance:none;font-family:inherit;
     font-size:10.5px;font-weight:650;padding:1.5px 6px;border-radius:5px;
@@ -1003,20 +1016,6 @@
     transition:border-color .12s,color .12s;
   }
   .alt-ics-btn:hover{border-color:var(--accent);color:var(--accent)}
-  .alt-roi-row{
-    flex:1 0 100%;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
-    padding-top:10px;margin-top:2px;border-top:1px solid var(--line);
-  }
-  .alt-roi-k{font-size:11.5px;font-weight:700;color:var(--muted);margin-right:2px;white-space:nowrap}
-  .alt-roi-pill{
-    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
-    display:inline-flex;align-items:center;gap:5px;padding:3.5px 9px;border-radius:6px;
-    background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font-size:11.5px;
-    transition:border-color .12s,background .12s;
-  }
-  .alt-roi-pill:hover{border-color:var(--accent-line);background:var(--accent-soft)}
-  .alt-roi-pill b{font-weight:650}
-  .alt-roi-pill span{font-size:11px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
   .alt-tt-all{margin-top:8px}
   .alt-tt-all>summary{cursor:pointer;font-size:12px;color:var(--muted);padding:4px 0}
   .alt-tt-all .alt-tt-legend{margin:6px 0}
@@ -1039,12 +1038,6 @@
   }
   .alt-tt-m.on{background:var(--accent-soft);color:var(--accent);font-weight:750}
   .alt-tt-m.exam{background:var(--accent-fill, var(--accent));color:#fff;font-weight:800}
-  .alt-sec-head{
-    display:flex;align-items:center;gap:8px;margin:22px 0 12px;padding-bottom:8px;
-    border-bottom:1px solid var(--line);
-  }
-  .alt-sec-head:first-child{margin-top:4px}
-  .alt-sec-head h3{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-0.015em}
   .insider-callout{
     background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);
     border-radius:var(--r-md);padding:12px 14px;
@@ -1305,15 +1298,9 @@
     .intel-banner{padding:10px 12px;gap:8px}
     .intel-banner .seg,#altModeSeg{display:flex;width:100%}
     .intel-banner .seg button,#altModeSeg button{flex:1 0 auto;justify-content:center;padding:0 7px;height:30px;font-size:11.5px;gap:3px;white-space:nowrap}
-    .alt-tt{padding:12px}
-    .alt-tt-soon{gap:6px}
-    .alt-tt-next{padding:8px}
-    .alt-tt-next span{font-size:12px}
-    .alt-tt-next small{display:none}
     .alt-tt-row{grid-template-columns:1fr;gap:7px;padding:9px 2px}
     .alt-tt-m{font-size:9.5px;padding:3px 0}
     .pros-cons{grid-template-columns:1fr}
-    .alt-grid{grid-template-columns:1fr}
     .tg-desc{display:none}
     #kpiStrip{display:none}
     .mob-kpi-line{
@@ -1462,17 +1449,6 @@
   }
   .sim-ext-flag input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}
   .sim-ext-flag:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
-  .alt-spec-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:14px 17px;margin:0 0 12px;box-shadow:none;
-  }
-  .alt-spec-left{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 320px}
-  .alt-spec-title{font-size:13px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .alt-sum-stat{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
-  .alt-sum-stat b{color:var(--ink);font-weight:750}
-  .alt-spec-meta{font-size:12.3px;color:var(--muted);line-height:1.5}
-  .alt-spec-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
   .alt-fit-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line);white-space:nowrap}
   .alt-fit-pill.apply,.alt-fit-pill.part{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
   .alt-fit-pill.boost,.alt-fit-pill.extra{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
@@ -1526,18 +1502,6 @@
   .alt-diag-tag{font-size:10px;font-weight:700;padding:0.5px 5px;border-radius:4px;margin-left:4px;vertical-align:middle}
   .alt-diag-tag.req{background:var(--warn-soft);color:var(--warn)}
   .alt-diag-tag.cut{background:var(--amber-soft);color:var(--amber)}
-  .alt-live-btn{
-    border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);
-    font:inherit;font-size:11px;font-weight:700;padding:1.5px 8px;border-radius:999px;cursor:pointer;
-    transition:all .12s;
-  }
-  .alt-live-btn:hover{background:var(--accent);color:#fff}
-  .alt-cmp-btn{
-    flex:none;border:1px solid var(--line-strong);background:var(--surface-subtle);color:var(--muted);
-    font:inherit;font-size:11px;font-weight:650;padding:2px 8px;border-radius:6px;cursor:pointer;transition:all .12s;
-  }
-  .alt-cmp-btn:hover{border-color:var(--accent-line);color:var(--accent)}
-  .alt-cmp-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .alt-cmp-box{
     background:var(--elevated);border:1px solid var(--accent-line);border-radius:var(--r-lg);
     padding:13px 15px;margin:0 0 14px;box-shadow:none;
@@ -1919,6 +1883,7 @@
       <button type="button" class="chip" data-jtier="공공·의료원" aria-pressed="false">공공·의료원</button>
       <button type="button" class="chip" data-jtier="일반종합" aria-pressed="false">일반종합</button>
       <button type="button" class="chip" data-jtier="의원·로컬" aria-pressed="false">의원·로컬</button>
+      <button type="button" class="chip" data-jtier="요양병원" aria-pressed="false">요양병원</button>
       <button type="button" class="chip" data-jtier="동물병원" aria-pressed="false">동물병원</button>
     </div>
     <div class="controls">
@@ -1961,7 +1926,7 @@
           <option value="deadline" selected>마감 임박순 (기본)</option>
           <option value="eligible">지원 가능 우선</option>
           <option value="tier">병원 등급순</option>
-          <option value="salary">급여순 (의원·로컬)</option>
+          <option value="salary">급여순 (의원·로컬·요양)</option>
           <option value="seen">최근 발견순</option>
           <option value="org">병원명순</option>
         </select>
@@ -2677,6 +2642,7 @@
               <label class="pill-check"><input type="checkbox" name="setJobTier" value="일반종합"><span>일반종합</span></label>
               <label class="pill-check"><input type="checkbox" name="setJobTier" value="동물병원"><span>동물병원</span></label>
               <label class="pill-check"><input type="checkbox" name="setJobTier" value="의원·로컬"><span>의원·로컬</span></label>
+              <label class="pill-check"><input type="checkbox" name="setJobTier" value="요양병원"><span>요양병원</span></label>
             </div>
             <div class="pref-actions">
               <button type="button" class="btn sm" id="btnResetJobTiers">기본값 (상급·2차·공공)</button>
@@ -3067,7 +3033,15 @@ const ALL_DEPTS = ["영상의학과","초음파","혈관조영","핵의학과","
 const STAGES = ["", "지원예정", "지원완료"];
 // 예전에 저장한 단계(관심·서류합격 등)는 세 가지로 맞춰 보여준다. 전형 결과는 지원 현황에서 기록한다
 function stageOf(bm){ const s = (bm && bm.stage) || ""; return !s ? (bm && bm.starred ? "지원예정" : "") : (s === "관심" || s === "지원예정" ? "지원예정" : "지원완료"); }
-const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원","동물병원":"동물병원","의원·로컬":"의원·로컬 (알림없음·시세 참고)"};
+const TIER_LABELS = {"상급종합":"상급종합병원","2차대학":"2차 대학병원","공공·의료원":"공공·의료원·보훈","일반종합":"일반 종합병원","동물병원":"동물병원","의원·로컬":"의원·로컬 (알림없음·시세 참고)","요양병원":"요양병원"};
+const isLocalTier = t => t === "의원·로컬" || t === "요양병원";
+// 요양·노인병원은 공공·의료원이나 의원·로컬에 섞지 않고 따로 모은다. 재단 이름으로 올린 공고는 제목으로 알아본다
+const CARE_RE = /요양\s*병원|노인\s*(?:전문\s*)?병원/;
+function splitCareTier(jobs){
+  (jobs || []).forEach(j => {
+    if (["의원·로컬", "공공·의료원"].includes(j.tier) && (CARE_RE.test(j.org || "") || (!/병원|의원/.test(j.org || "") && CARE_RE.test(j.field || "")))) j.tier = "요양병원";
+  });
+}
 
 let LOCAL_MODE = false;
 let APP = { docs:{jobs:[],alt_jobs:[],hospitals:[],summary:{}}, settings:{}, bookmarks:{}, intel:{hospitals:{},general:[],stats:{}}, all_hospitals:[] };
@@ -3105,7 +3079,7 @@ function syncJobTierSettingsUi(){
   const sum = $("setJobTierSummary");
   if (sum){
     sum.textContent = JOB_TIERS.size === 0
-      ? "현재 표시: 전체 (모든 병원 + 의원·로컬)"
+      ? "현재 표시: 전체 (모든 병원 + 의원·로컬·요양병원)"
       : `현재 동시 선택 (${JOB_TIERS.size}개): ${[...JOB_TIERS].join(" · ")}`;
   }
 }
@@ -3231,13 +3205,14 @@ function isNewJob(j){
   return diff >= -3600000 && diff <= DAY;
 }
 function deptLabel(d){ return (!d || d === "기타") ? "부서 미기재" : d; }
-function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : t === "동물병원" ? 4 : 5; }
+function tierOrder(t){ return t === "상급종합" ? 0 : t === "2차대학" ? 1 : t === "공공·의료원" ? 2 : t === "일반종합" ? 3 : t === "동물병원" ? 4 : t === "의원·로컬" ? 5 : 6; }
 function tierMeta(t){
   if (t === "상급종합") return { cls:"t1", desc:"보건복지부 지정 47개 상급종합" };
   if (t === "2차대학") return { cls:"t2", desc:"전국 2차 대학·부속병원" };
   if (t === "공공·의료원") return { cls:"t3", desc:"국공립 · 지방의료원 · 보훈병원" };
   if (t === "동물병원") return { cls:"t4", desc:"수의대 동물병원 · 동물의료센터 방사선사 공고" };
   if (t === "의원·로컬") return { cls:"t5", desc:"종합병원 제외 · 매일 09:00 자동 갱신 · 텔레그램 알림 OFF" };
+  if (t === "요양병원") return { cls:"t5", desc:"요양병원 · 노인병원 방사선사 공고" };
   return { cls:"t4", desc:"일반 종합병원 · 무음 알림" };
 }
 function deadlineBucket(j){ const dl = j.deadline || ""; return !dl ? 2 : dl >= "2090-01-01" ? 1 : 0; }
@@ -3302,7 +3277,7 @@ function normOrgKey(s){
 }
 
 function jobSpecFitBadge(j, profArg){
-  if (!SIM_PARAMS || !j || j.tier === "의원·로컬" || j.left < 0) return "";
+  if (!SIM_PARAMS || !j || isLocalTier(j.tier) || j.left < 0) return "";
   const im = findHospitalIntel(j.org);
   const hp = (SIM_PARAMS.hospitals || {})[im ? im.name : j.org] || (SIM_PARAMS.hospitals || {})[j.org];
   if (!hp) return "";
@@ -3675,7 +3650,7 @@ async function refreshIfStale(){
     if (!d.updated || d.updated === APP.docs?.updated){ await refresh(); renderDataFresh(); return; }
     const before = new Set((APP.docs?.jobs || []).map(j => j.id));
     await refresh();
-    const added = (APP.docs.jobs || []).filter(j => !before.has(j.id) && dleft(j) >= 0 && j.tier !== "의원·로컬").length;
+    const added = (APP.docs.jobs || []).filter(j => !before.has(j.id) && dleft(j) >= 0 && !isLocalTier(j.tier)).length;
     toast(added ? `새 공고 ${added}건이 들어왔어요` : "공고 목록을 새로 받았어요", "ok");
   } catch (e) {}
 }

@@ -268,6 +268,7 @@ function cleanDocTitles(){
       }
       j.field = cleanTitle(j.field);
     }));
+  splitCareTier(APP.docs && APP.docs.jobs);
 }
 function sourceRank(j){ const n = j.note || ""; return ["잡코리아 수집","인크루트 수집","사람인 수집","메디잡 수집","고용24 수집","널스잡 수집"].some(k => n.includes(k)) ? 1 : 0; }
 function dateSourceMeta(j){
@@ -1024,7 +1025,9 @@ function renderJobs(){
   const liveMap = apLiveMap();
   const liveByOrgDue = new Map();
   Object.values(liveMap).forEach(r => {
-    if (r && !r.del && r.org && r.due) liveByOrgDue.set(normOrgKey(r.org) + "|" + r.due, r);
+    if (!r || r.del || !r.org || !r.due) return;
+    const k = normOrgKey(r.org) + "|" + r.due;
+    liveByOrgDue.set(k, [...(liveByOrgDue.get(k) || []), r]);
   });
 
   list.sort((a,b) => {
@@ -1121,7 +1124,7 @@ function renderJobs(){
       const regChip = ek ? `<span class="emp-chip ${ek[1]}">${esc(ek[0])}</span>`
         : ELIG[j.id]?.gv ? `<span class="emp-chip none" title="공고 원문에 정규직·계약직 표시가 없어요. 병원에 물어보세요">고용형태 안 적힘</span>`
         : `<span class="emp-chip none" title="공고 원문에서 고용형태를 읽지 못했어요. 공고를 열어 확인해 주세요">고용형태 확인 필요</span>`;
-      const salBadge = j.tier !== "의원·로컬" ? ""
+      const salBadge = !isLocalTier(j.tier) ? ""
         : j.salary ? `<span class="sal-badge">${esc(j.salary)}</span>` : '<span class="sal-badge muted">급여 협의</span>';
       const newBadge = isNewJob(j) ? '<span class="badge-new">NEW</span>' : "";
       const nameTier = `<span class="tier-micro ${tm.cls}">${esc(j.tier)}</span>`;
@@ -1131,7 +1134,7 @@ function renderJobs(){
       });
       // 지원 현황에 기록이 있으면 그 진행 상황(서류 결과 대기·서류 합격 등)을 그대로 보여준다
       const dueKey = apDue(j);
-      const apRec = liveMap["j:" + j.id] || (dueKey ? liveByOrgDue.get(normOrgKey(j.org) + "|" + dueKey) : null);
+      const apRec = liveMap["j:" + j.id] || (dueKey ? (liveByOrgDue.get(normOrgKey(j.org) + "|" + dueKey) || []).find(r => apSameJob(r, j)) : null);
       const apTxt = apRec && !apRec.del && !apBlank(apRec) ? apProgress(apRec) : "";
       const stTxt = apTxt || (stageOf(bm) === "지원예정" ? "지원 예정" : stageOf(bm) === "지원완료" ? "서류 결과 대기" : "");
       const stCls = apTxt ? (/탈락|미응시/.test(apTxt) ? "s-drop" : /합격/.test(apTxt) ? "s-pass" : "s-applied") : stageClass(stageOf(bm));
@@ -1401,9 +1404,9 @@ let TIER_HOLD = false;
 function applyTierChange(){
   saveJobTiers();
   syncJobTierPills();
-  const clinicOnly = JOB_TIERS.size === 1 && JOB_TIERS.has("의원·로컬");
+  const clinicOnly = JOB_TIERS.size > 0 && [...JOB_TIERS].every(isLocalTier);
   if (clinicOnly) $("sort").value = "salary";
-  else if (JOB_TIERS.size > 0 && !JOB_TIERS.has("의원·로컬") && $("sort").value === "salary") $("sort").value = "deadline";
+  else if (JOB_TIERS.size > 0 && ![...JOB_TIERS].some(isLocalTier) && $("sort").value === "salary") $("sort").value = "deadline";
   drawDeptChips(); renderJobs();
 }
 function toggleTier(t){ if (JOB_TIERS.has(t)) JOB_TIERS.delete(t); else JOB_TIERS.add(t); }

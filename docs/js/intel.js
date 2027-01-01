@@ -167,15 +167,28 @@ function renderHistorySection(hist){
     const othPx = tot ? Math.max(0, hPx - regPx) : 0;
     return `<div class="hist-col" title="${m}월: 정규 ${reg}건 · 계약/기타 ${oth}건"><div class="hist-stk" style="height:${hPx}px">${regPx ? `<div class="hist-reg" style="height:${regPx}px"></div>` : ""}${othPx ? `<div class="hist-oth" style="height:${othPx}px"></div>` : ""}</div><span class="hist-m">${m}</span></div>`;
   }).join("");
-  const rec = hist.recent || [];
-  return `<div class="sheet-sec"><h3 class="sheet-sec-title">채용 이력 <span style="color:var(--faint);font-weight:500">(최근 1년 ${hist.total}건 · 정규 ${hist.regular || 0}건)</span></h3>
+  // 같은 부서·고용형태는 한 줄로 묶고 몇 월에 나왔는지만 보여 준다
+  const rec = hist.recent || [], groups = new Map();
+  rec.forEach(r => {
+    const reg = r.type === "정규직";
+    const dept = r.dept && !["기타", "방사선사"].includes(r.dept) ? r.dept : "부서 안 적힘";
+    const kind = !r.type || r.type === "채용공고" ? "고용형태 안 적힘" : r.type;
+    const k = dept + "|" + kind, g = groups.get(k) || { dept, kind, reg, n: 0, months: new Map() };
+    g.n++; g.months.set(r.month || "", (g.months.get(r.month || "") || 0) + 1);
+    groups.set(k, g);
+  });
+  const monTxt = g => [...g.months].sort((a, b) => b[0].localeCompare(a[0])).filter(([m]) => m)
+    .map(([m, n]) => `${Number(m.slice(5, 7))}월${n > 1 ? `(${n})` : ""}`).join(", ");
+  const rows = [...groups.values()].sort((a, b) => b.reg - a.reg || b.n - a.n)
+    .map(g => `<li><span class="hr-name">${esc(g.dept)} <b class="${g.reg ? "reg" : ""}">${esc(g.kind)}</b></span><span class="hr-n">${g.n}회</span><span class="hr-m">${esc(monTxt(g))}</span></li>`).join("");
+  return `<div class="sheet-sec"><h3 class="sheet-sec-title">채용 이력</h3>
     <div class="exam-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--faint);margin-bottom:4px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);margin-bottom:4px">
         <span>${esc(historyPeakLine(hist))}</span>
-        <span><span style="color:var(--accent)">■</span> 정규 · <span style="color:var(--amber)">■</span> 계약/기타</span>
+        <span><span style="color:var(--accent)">■</span> 정규 <span style="color:var(--amber);margin-left:6px">■</span> 계약/기타</span>
       </div>
       <div class="hist-bars">${bars}</div>
-      ${rec.length ? `<ul class="hist-rec">${rec.map(r => `<li><b>${esc(r.month || "-")}</b> ${r.type ? `[${esc(r.type)}] ` : ""}${esc(r.field || "")}${r.src ? ` <a href="${esc(safeUrl(r.src))}" target="_blank" rel="noopener">출처</a>` : ""}</li>`).join("")}</ul>` : ""}
+      ${rows ? `<ul class="hist-rec">${rows}</ul>${hist.total > rec.length ? `<div class="hist-more">최근 ${rec.length}건만 묶은 목록이에요</div>` : ""}` : ""}
     </div></div>`;
 }
 

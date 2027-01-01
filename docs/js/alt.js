@@ -788,7 +788,7 @@ function renderAltTab(){
           <div class="alt-tt-title">
             <span>${esc(item.name)}</span>
             <span class="alt-tt-badge st-${esc(st)}">${esc(item.status_label || "")}</span>
-            <button type="button" class="alt-ics-btn" data-tt-ics="${esc(item.track_id || "")}" title="2027 예상 일정 캘린더(.ics) 저장">.ics</button>
+            <button type="button" class="alt-ics-btn" data-tt-ics="${esc(item.track_id || "")}" title="2027 예상 일정을 캘린더 파일로 저장">캘린더</button>
           </div>
           <div class="alt-tt-sched">${esc(item.schedule || "")}</div>
           ${item.note ? `<div class="alt-tt-note">${esc(item.note)}</div>` : ""}
@@ -806,17 +806,18 @@ function renderAltTab(){
       .map(i => ({ i, n: nextOf(i) }))
       .sort((a, b) => a.n.d - b.n.d || (a.i.status === "announced" ? 0 : 1) - (b.i.status === "announced" ? 0 : 1))
       .slice(0, 3);
-    const soonHtml = soon.map(({ i, n }) => `<div class="alt-tt-next st-${esc(i.status || "expected")}" data-alt-track="${esc(i.track_id || "")}" role="button" tabindex="0">
-        <div class="alt-tt-next-top"><b>${n.d === 0 ? "이번 달" : n.m + "월"}</b><button type="button" class="alt-ics-btn" data-tt-ics="${esc(i.track_id || "")}" title="캘린더(.ics) 추가">.ics</button></div>
-        <span>${esc(i.name)}</span>
-        <small>${esc(i.schedule || "")}</small>
-      </div>`).join("");
+    const soonHtml = soon.map(({ i, n }) => `<li data-alt-track="${esc(i.track_id || "")}" role="button" tabindex="0">
+        <b>${n.d === 0 ? "이번 달" : n.m + "월"}</b>
+        <span class="tn-name">${esc(i.name)}</span>
+        <span class="tn-when">${esc(i.schedule || "")}</span>
+        <button type="button" class="ac-link" data-tt-ics="${esc(i.track_id || "")}" title="내 캘린더에 넣을 일정 파일을 받습니다">캘린더에 추가</button>
+      </li>`).join("");
     const wasOpen = !!ttEl.querySelector("details[open]");
     ttEl.innerHTML = `
-      <div class="alt-tt-head"><h3>다가오는 공채 (2027 예상)</h3></div>
-      <div class="alt-tt-soon">${soonHtml}</div>
+      <h3>곧 열리는 공채</h3>
+      <ul class="alt-tt-soon">${soonHtml}</ul>
       <details class="alt-tt-all"${wasOpen ? " open" : ""}>
-        <summary>전체 ${ttList.length}개 보기</summary>
+        <summary>1년 일정 모두 보기 (${ttList.length}개)</summary>
         <div class="alt-tt-legend">
           <span><i style="background:var(--ok)"></i>2027 일정 공개</span>
           <span><i style="background:var(--accent)"></i>2026 기준 예상 (진한 칸: 필기)</span>
@@ -832,7 +833,9 @@ function renderAltTab(){
       if (it) downloadAltTimetableIcs(it);
     }));
     ttEl.querySelectorAll("[data-alt-track]").forEach(el => {
-      if (el.dataset.altTrack) el.addEventListener("click", () => openAltDetail(el.dataset.altTrack));
+      if (!el.dataset.altTrack) return;
+      el.addEventListener("click", () => openAltDetail(el.dataset.altTrack));
+      el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) openAltDetail(el.dataset.altTrack); });
     });
   } else if (ttEl) {
     ttEl.hidden = true;
@@ -857,24 +860,19 @@ function renderAltTab(){
     const certSummary = heldList.length ? ` · ${heldList.join(" · ")}` : " · 추가 자격 미입력";
     const toeicStr = userCtx.toeicExpired ? `${userCtx.rawToeic}(만료)` : (userCtx.toeic || "미입력");
     const unconfNote = !userCtx.configured
-      ? `<div class="alt-profile-warn">아직 내 스펙이 입력되지 않아 기본 예시(4년제 · 3.85 · 토익 800)로 표시 중입니다. 오른쪽 <b>내 스펙·자격 수정</b>에서 본인 스펙을 입력하세요.</div>`
+      ? `<div class="alt-profile-warn">아직 내 스펙이 입력되지 않아 기본 예시(4년제 · 3.85 · 토익 800)로 표시 중입니다. <b>내 스펙 수정</b>에서 본인 스펙을 입력하세요.</div>`
       : "";
     const roiTop = computeAltCertRoi(tracks, userCtx);
     const roiHtml = roiTop.length
-      ? `<div class="alt-roi-row"><span class="alt-roi-k">취득 추천 ROI</span>${roiTop.map((r, i) => `<button type="button" class="alt-roi-pill" data-roi-go="1"><b>${i+1}. ${esc(r.label)}</b><span>${r.upgraded ? `+${r.upgraded}곳 상승` : `+${r.ptsGain}점`}</span></button>`).join("")}</div>` : "";
+      ? `<div class="alt-roi-row">따면 도움 되는 자격: ${roiTop.map(r => `<button type="button" class="ac-link" data-roi-go="1">${esc(r.label)}</button> <span>${r.upgraded ? `${r.upgraded}곳 더 유리` : `${r.ptsGain}점 더`}</span>`).join(", ")}</div>` : "";
     specBar.innerHTML = `${unconfNote}
       <div class="alt-spec-left">
-        <div class="alt-spec-title">
-          <span class="alt-sum-stat"><i class="ap-dot ok"></i>서류 안정 <b>${stableCnt}</b></span>
-          ${applyCnt ? `<span class="alt-sum-stat"><i class="ap-dot wait"></i>지원 가능 <b>${applyCnt}</b></span>` : ""}
-          ${boostCnt ? `<span class="alt-sum-stat"><i class="ap-dot warn"></i>보강 필요 <b>${boostCnt}</b></span>` : ""}
-          ${ineligCnt ? `<span class="alt-sum-stat"><i class="ap-dot no"></i>응시 불가 <b>${ineligCnt}</b></span>` : ""}
-        </div>
+        <div class="alt-spec-title">내 스펙으로 <b>${stableCnt + applyCnt}곳</b> 지원 가능${stableCnt ? ` (그중 ${stableCnt}곳은 서류 안정)` : ""}, ${boostCnt}곳은 보강 필요, ${ineligCnt}곳은 응시 불가</div>
         <div class="alt-spec-meta">${esc(userCtx.prof.degree || "4년제")} · 학점 ${userCtx.gpa ? userCtx.gpa.toFixed(2) : "미입력"} · 토익 ${toeicStr} · ${userCtx.isFresh ? "무경력" : `${esc(userCtx.prof.exp_tier)} ${userCtx.expMonths}개월`}${esc(certSummary)}</div>
       </div>
       <div class="alt-spec-acts">
-        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">지원 가능만 (${stableCnt + applyCnt})</button>
-        <button type="button" class="btn sm primary" id="btnAltGoSim">내 스펙·자격 수정 &#8594;</button>
+        <button type="button" class="chip" id="btnAltFitOnly" aria-pressed="${ALT_FIT_ONLY}">지원 가능만</button>
+        <button type="button" class="btn sm" id="btnAltGoSim">내 스펙 수정</button>
       </div>
       ${roiHtml}`;
     $("btnAltFitOnly").addEventListener("click", () => { ALT_FIT_ONLY = !ALT_FIT_ONLY; renderAltTab(); });
@@ -1023,46 +1021,26 @@ function renderAltTab(){
     const live = trackLiveInfo(t);
     const inCmp = ALT_CMP_IDS.includes(t.id);
     const eligTxt = t.elig_short || (t.eligibility || [])[0] || "";
-    const qBar = fitInfo.quant ? (() => {
-      const pct = Math.min(100, Math.round(fitInfo.quant.score / fitInfo.quant.max * 100));
-      const bCls = fitInfo.quant.score >= fitInfo.quant.safe ? " ok" : fitInfo.quant.score < fitInfo.quant.border ? " low" : "";
-      const miss = (fitInfo.quant.missing || []).slice(0, 2).join("·");
-      return `<div class="alt-qscore">
-        <div class="alt-qscore-top"><b>${fitInfo.quant.score}<span>/${fitInfo.quant.max}점</span></b>${miss ? `<small>${esc(miss)} 보강</small>` : `<small class="ok">컷 충족</small>`}</div>
-        <div class="alt-qscore-bar${bCls}"><i style="width:${pct}%"></i></div>
-      </div>`;
-    })() : "";
-    const shortFitLbl = fitInfo.quant ? fitInfo.label.replace(/\s*·\s*\d+\/\d+점.*$/, "") : fitInfo.label;
-    const salShort = String(t.salary || "").split("/")[0].replace(/\s*\([^)]*\)/g, "").trim();
-    const footMeta = [salShort, t.hiring_season].filter(Boolean).join(" · ");
-    return `<div class="acard" data-alt-track="${esc(t.id)}">
-      <div class="acard-top">
-        <h3>${esc(t.name)}</h3>
-        <button type="button" class="alt-cmp-btn" data-alt-cmp="${esc(t.id)}" aria-pressed="${inCmp}">${inCmp ? "비교중" : "+ 비교"}</button>
-      </div>
-      <div class="acard-badges">
-        <span class="alt-fit-pill${fitCls}">${esc(shortFitLbl)}</span>
-        ${riPill(t)}
-        ${live.count > 0 ? `<button type="button" class="alt-live-btn" data-alt-live="${esc(live.cat)}">공고 ${live.count}건 &#8599;</button>` : ""}
-      </div>
-      ${qBar}
-      <div class="acard-req">
-        <div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(eligTxt)}</span></div>
-      </div>
-      <div class="acard-sub">${esc(footMeta)}</div>
+    const q = fitInfo.quant;
+    const fitLbl = q ? fitInfo.label.replace(/\s*·\s*\d+\/\d+점.*$/, "") : fitInfo.label;
+    const miss = q ? (q.missing || []).slice(0, 2).join("·") : "";
+    const fitNote = [q ? `${q.score}/${q.max}점${miss ? `, ${miss} 보강` : ""}` : "", t.ri_status === "none" ? "" : (t.ri_short || (t.ri_status === "optional" ? "RI 우대" : "RI 필수"))].filter(Boolean).join(", ");
+    const sal = String(t.salary || "").split("/")[0].replace(/\s*\([^)]*\)/g, "").trim();
+    return `<div class="acard" data-alt-track="${esc(t.id)}" role="button" tabindex="0">
+      <div class="ac-main"><h3>${esc(t.name)}</h3><p>${esc(eligTxt)}</p></div>
+      <div class="ac-fit${fitCls}"><b>${esc(fitLbl)}</b>${fitNote ? `<small>${esc(fitNote)}</small>` : ""}</div>
+      <div class="ac-when"><span>${esc(t.hiring_season || "")}</span>${sal ? `<small>${esc(sal)}</small>` : ""}</div>
+      <div class="ac-act">${live.count > 0 ? `<button type="button" class="ac-link" data-alt-live="${esc(live.cat)}">공고 ${live.count}건</button>` : ""}<button type="button" class="ac-link quiet" data-alt-cmp="${esc(t.id)}" aria-pressed="${inCmp}">${inCmp ? "비교 중" : "비교"}</button></div>
     </div>`;
   };
   const renderAbroad = c => {
     const abEv = evalAbroadFit(c);
     const abCls = altStatusClass(abEv.status);
-    return `<div class="acard" data-abroad="${c.id}">
-      <div class="acard-top"><h3>${esc(c.name)}</h3></div>
-      <div class="acard-badges">
-        <span class="alt-fit-pill${abCls}">${esc(abEv.label)}</span>
-        <span class="fresh-pill ${c.fresh ? "" : "exp"}">${c.fresh ? "신졸 도전 가능" : "경력·현지요건"}</span>
-      </div>
-      ${c.elig ? `<div class="acard-req"><div class="acard-req-row"><span class="rk">응시자격</span><span class="rv">${esc(c.elig)}</span></div></div>` : ""}
-      ${c.cut ? `<div class="acard-sub">${esc(c.cut)}</div>` : ""}
+    return `<div class="acard" data-abroad="${c.id}" role="button" tabindex="0">
+      <div class="ac-main"><h3>${esc(c.name)}</h3><p>${esc(c.elig || "")}</p></div>
+      <div class="ac-fit${abCls}"><b>${esc(abEv.label)}</b><small>${c.fresh ? "신졸 도전 가능" : "경력·현지 요건 있음"}</small></div>
+      <div class="ac-when"><span>${esc(c.cut || "")}</span></div>
+      <div class="ac-act"></div>
     </div>`;
   };
   const shownAbroad = abroad.filter(c => {
@@ -1073,7 +1051,7 @@ function renderAltTab(){
     return true;
   });
   const abroadHtml = shownAbroad.length
-    ? `<div class="alt-sec-head"><h3>해외 이민</h3><span class="badge">${shownAbroad.length}</span></div>` +
+    ? `<div class="alt-sec-head"><h3>해외 이민</h3><span class="n">${shownAbroad.length}</span></div>` +
       (q ? "" : `<div class="guide-note">${$("abroadNote").innerHTML}</div>`) +
       `<div class="alt-grid">${shownAbroad.map(renderAbroad).join("")}</div>`
     : "";
@@ -1082,7 +1060,7 @@ function renderAltTab(){
     const groupedHtml = cats.filter(c => c.id !== "all").map(c => {
       const groupItems = shownTracks.filter(t => t.category === c.id);
       if (!groupItems.length) return "";
-      return `<div class="alt-sec-head"><h3>${esc(c.label)}</h3><span class="badge">${groupItems.length}</span></div>` +
+      return `<div class="alt-sec-head"><h3>${esc(c.label)}</h3><span class="n">${groupItems.length}</span></div>` +
         `<div class="alt-grid">${groupItems.map(renderCard).join("")}</div>`;
     }).join("");
     $("altTrackGrid").innerHTML = groupedHtml + abroadHtml;
@@ -1090,6 +1068,7 @@ function renderAltTab(){
     $("altTrackGrid").innerHTML = `<div class="alt-grid">${shownTracks.map(renderCard).join("")}</div>` + abroadHtml;
   }
   $("altTrackGrid").querySelectorAll("[data-alt-track]").forEach(el => el.addEventListener("click", () => openAltDetail(el.dataset.altTrack)));
+  $("altTrackGrid").querySelectorAll(".acard").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === el) el.click(); }));
   $("altTrackGrid").querySelectorAll("[data-alt-cmp]").forEach(btn => btn.addEventListener("click", e => {
     e.stopPropagation();
     const id = btn.dataset.altCmp;
@@ -1148,16 +1127,15 @@ function renderAltTab(){
     return `<div class="alt-job-row">
       <div class="alt-job-main">
         <div class="alt-job-org">
-          <span class="icat-tag">${esc(j.category)}</span>
           <span>${esc(j.org)}</span>
-          ${regTxt ? `<span style="color:var(--faint)">· ${esc(regTxt)}</span>` : ""}
+          <span class="jo-sub">${esc([regTxt, j.category].filter(Boolean).join(", "))}</span>
           ${j.ri_hint ? `<span class="ri-pill req">${esc(j.ri_hint === "RI 필요/우대" ? "RI 우대·필수" : j.ri_hint)}</span>` : ""}
         </div>
         <div class="alt-job-title">${esc(j.title)} ${j.salary ? `<span class="sal-badge" style="margin-left:6px">${esc(j.salary)}</span>` : ""}</div>
       </div>
       <div class="alt-job-right">
         ${dlBadge}
-        <a class="btn sm primary" style="text-decoration:none" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">공고 &#8599;</a>
+        <a class="btn sm" style="text-decoration:none" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">공고 &#8599;</a>
       </div>
     </div>`;
   }).join("");
