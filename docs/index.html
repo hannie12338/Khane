@@ -37,11 +37,9 @@
     --accent-fill:#3182f6;
     --accent-fill-2:#1b64da;
     --accent-soft:rgba(49,130,246,0.10);
-    --accent-wash:none;
     --accent-line:rgba(49,130,246,0.26);
 
     --ok:#0ca678;
-    --ok-fill:#0ca678;
     --ok-soft:rgba(12,166,120,0.10);
     --ok-line:rgba(12,166,120,0.25);
 
@@ -49,7 +47,6 @@
     --danger:var(--warn);
     --warn-fill:#f04452;
     --warn-soft:rgba(240,68,82,0.10);
-    --warn-wash:none;
     --warn-line:rgba(240,68,82,0.25);
 
     --amber:#d97706;
@@ -59,20 +56,15 @@
     --star:#ffb800;
     --star-ink:#ca8a04;
     --star-soft:rgba(255,184,0,0.14);
-    --star-line:rgba(255,184,0,0.40);
 
     /* Calm 4-Tier Palette */
-    --t1:#3182f6; --t1-bg:#f9fafb; --t1-pill:rgba(49,130,246,0.10); --t1-line:rgba(49,130,246,0.22);
-    --t2:#0ca678; --t2-bg:#f9fafb; --t2-pill:rgba(12,166,120,0.10); --t2-line:rgba(12,166,120,0.22);
-    --t3:#5c7cfa; --t3-bg:#f9fafb; --t3-pill:rgba(92,124,250,0.10); --t3-line:rgba(92,124,250,0.22);
-    --t4:#6b7684; --t4-bg:#f9fafb; --t4-pill:rgba(107,118,132,0.10); --t4-line:rgba(107,118,132,0.20);
+    --t1:#3182f6; --t1-pill:rgba(49,130,246,0.10);
+    --t2:#0ca678; --t2-pill:rgba(12,166,120,0.10);
+    --t3:#5c7cfa; --t3-pill:rgba(92,124,250,0.10); --t3-line:rgba(92,124,250,0.22);
+    --t4:#6b7684; --t4-pill:rgba(107,118,132,0.10);
 
     --r-sm:8px; --r-md:10px; --r-lg:14px;
     --shadow-sm:none;
-    --shadow-card:none;
-    --shadow-hover:none;
-    --shadow-btn:none;
-    --shadow-primary:none;
     --shadow-pop:0 12px 32px rgba(25,31,40,0.14);
     --toast-bg:#191f28;
     --toast-ink:#f9fafb;
@@ -105,11 +97,9 @@
     --accent-fill:#3182f6;
     --accent-fill-2:#2272eb;
     --accent-soft:rgba(69,147,252,0.14);
-    --accent-wash:none;
     --accent-line:rgba(69,147,252,0.30);
 
     --ok:#34d399;
-    --ok-fill:#0ca678;
     --ok-soft:rgba(52,211,153,0.12);
     --ok-line:rgba(52,211,153,0.28);
 
@@ -117,7 +107,6 @@
     --danger:var(--warn);
     --warn-fill:#f04452;
     --warn-soft:rgba(255,107,114,0.14);
-    --warn-wash:none;
     --warn-line:rgba(255,107,114,0.30);
 
     --amber:#ffb800;
@@ -127,18 +116,13 @@
     --star:#ffb800;
     --star-ink:#ffb800;
     --star-soft:rgba(255,184,0,0.14);
-    --star-line:rgba(255,184,0,0.32);
 
-    --t1:#64a6ff; --t1-bg:#1d1d24; --t1-pill:rgba(69,147,252,0.16); --t1-line:rgba(69,147,252,0.28);
-    --t2:#34d399; --t2-bg:#1d1d24; --t2-pill:rgba(52,211,153,0.14); --t2-line:rgba(52,211,153,0.26);
-    --t3:#818cf8; --t3-fill:#4f46e5; --t3-bg:#1d1d24; --t3-pill:rgba(129,140,248,0.16); --t3-line:rgba(129,140,248,0.26);
-    --t4:#9ca3af; --t4-bg:#1d1d24; --t4-pill:rgba(156,163,175,0.14); --t4-line:rgba(156,163,175,0.22);
+    --t1:#64a6ff; --t1-pill:rgba(69,147,252,0.16);
+    --t2:#34d399; --t2-pill:rgba(52,211,153,0.14);
+    --t3:#818cf8; --t3-fill:#4f46e5; --t3-pill:rgba(129,140,248,0.16); --t3-line:rgba(129,140,248,0.26);
+    --t4:#9ca3af; --t4-pill:rgba(156,163,175,0.14);
 
     --shadow-sm:none;
-    --shadow-card:none;
-    --shadow-hover:none;
-    --shadow-btn:none;
-    --shadow-primary:none;
     --shadow-pop:0 16px 40px rgba(0,0,0,0.55);
     --toast-bg:#f2f4f6;
     --toast-ink:#17171c;
@@ -1248,13 +1232,13 @@
   .sim-foot-note{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
 
   [hidden]{display:none !important}
-  /* 넓은 화면: 가장 긴 병원명 + 분류 배지가 한 줄에 들어가는 열 폭 */
+  /* 넓은 화면: 공고 제목 칸이 가장 넓게. 긴 병원명은 줄을 바꾼다 */
   @media (min-width:1100px){
-    .job-table col:first-child{width:350px !important}
-    .job-table col:nth-child(4){width:205px !important}
+    .job-table col:first-child{width:27% !important}
+    .job-table col:nth-child(4){width:170px !important}
     .job-table .dl-main{flex-wrap:nowrap;white-space:nowrap}
-    .job-table tr.job-row .org-head{flex-wrap:nowrap}
-    .job-table .org-head .org-name,.job-table .org-head .org-name-btn,.job-table .org-head .tier-micro{white-space:nowrap}
+    .job-table tr.job-row .org-head{flex-wrap:wrap}
+    .job-table .org-head .tier-micro{white-space:nowrap}
   }
 
   @media (max-width:780px){
@@ -1454,11 +1438,6 @@
   .alt-fit-pill.boost,.alt-fit-pill.extra{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
   .alt-fit-pill.inelig,.alt-fit-pill.miss{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
   .alt-qscore{margin-top:2px;display:flex;flex-direction:column;gap:4px}
-  .alt-qscore-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
-  .alt-qscore-top b{font-size:12.5px;font-weight:750;color:var(--ink)}
-  .alt-qscore-top b span{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:1px}
-  .alt-qscore-top small{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .alt-qscore-top small.ok{color:var(--ok);font-weight:600}
   .alt-qscore-bar{width:100%;height:4px;border-radius:999px;background:var(--surface-2);overflow:hidden}
   .prep-notes-acc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
   .prep-notes-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;font-size:13.5px;font-weight:700;color:var(--ink)}

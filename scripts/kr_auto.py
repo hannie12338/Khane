@@ -86,6 +86,13 @@ def cycle(work):
     weekends = lambda: set(read(work / "docs/eligibility.json").get("wk") or {})
     before_weekends = weekends()
 
+    def unread():
+        """안 열리거나 그림을 못 읽은 기록. 올려 두지 않으면 15분마다 같은 공고를 다시 읽는다."""
+        d = read(work / "docs/eligibility.json")
+        return {(u, day) for u, day in (d.get("dead") or {}).items()} | \
+               {(i, e["dl_day"]) for i, e in (d.get("jobs") or {}).items() if e.get("dl_day")}
+    before_unread = unread()
+
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB_", "TELEGRAM_"))}
     cache_ts = float(read(work / "data/clinic_cache.json").get("kr_synced_ts") or 0)  # 서버(해외 IP)의 반쪽 수집은 치지 않는다
     deep = (time.time() - cache_ts) > DEEP_EVERY_SEC
@@ -114,7 +121,7 @@ def cycle(work):
 
     key = lambda jobs: {i: j.get("deadline") for i, j in jobs.items()}
     jobs_changed = key(before) != key(after)
-    elig_changed = before_images != image_deadlines() or before_grads != grads() or bool(weekends() - before_weekends)
+    elig_changed = before_images != image_deadlines() or before_grads != grads() or bool(weekends() - before_weekends) or bool(unread() - before_unread)
     send_data = deep or jobs_changed or commit_age("국내 IP 수집") > REFRESH_AFTER_SEC
     starred_changed = sync_reminders(work)
     if starred_changed:

@@ -36,6 +36,8 @@ REQ_VER = 4  # 응시 조건 읽는 방식이 바뀌면 올린다. 조건 없음
 # 3: 여러 직종을 한 번에 뽑는 공고에서 다른 직종(간호사 등) 칸의 조건을 방사선사 것으로 읽지 않는다
 TIME_VER = 3  # 마감 시각 읽는 방식이 바뀌면 올린다. 시각이 빈 항목을 다시 읽는다.
 # 3: 병원 홈페이지·그림 공고·메디잡에서도 시각을 읽는다
+# 그림에서 글을 못 읽은 날. 그날은 다시 읽지 않는다.
+DL_DAY_KEY = "dl_day" if sys.platform == "darwin" else "dl_day_srv"
 SITE_VER = 1  # 채용사이트 상세 페이지에서 마감일·시각을 확인하는 방식
 SITE_LIMIT = 40  # 한 번 실행에서 새로 확인하는 공고 수
 DEAD_KEY = "dead" if sys.platform == "darwin" else "dead_srv"  # 안 열리는 공고 {주소: 마지막 시도일}
@@ -1035,6 +1037,7 @@ def update_eligibility(
             raw = getter(url)
         except Exception as e:  # 한 곳이 실패해도 수집은 계속
             print(f"[eligibility] {j.get('org')}: {e}")
+            failed_read(url, urllib.parse.urlsplit(url).netloc, e)
             failed = True
         if failed and recheck:
             continue
@@ -1084,7 +1087,8 @@ def update_eligibility(
         url, jid = j.get("url") or "", j.get("id")
         reader = has_reader(url)
         clinic = j.get("tier") not in TIERS  # 의원은 채용 사이트 본문 글만 읽는다(그림은 안 읽음)
-        if clinic and (not any(k in url for k in TIME_SITES) or dead.get(url)):
+        host = urllib.parse.urlsplit(url).netloc
+        if clinic and (not any(k in url for k in TIME_SITES) or dead.get(url) or fails.get(host, 0) >= 2):
             continue
         if j.get("closed") or not url.startswith("http") \
                 or (url == j.get("site") and not reader) or stuck.get(jid, 0) >= MAX_STUCK:
@@ -1115,7 +1119,12 @@ def update_eligibility(
                     body = f"{body} {seen}"
             except Exception as e:
                 print(f"[eligibility 졸예] {j.get('org')}: {e}")
+                failed_read(url, host, e)
                 body = ""
+                if clinic and not found:  # 못 읽은 의원 공고를 '졸예 언급 없음'으로 굳히지 않는다
+                    checked += 1
+                    finish()
+                    continue
             found = found or grad_ok(body)
             checked += 1
             lic = license_only(body)
@@ -1158,15 +1167,20 @@ def update_eligibility(
         if jid not in entries and j.get("tier") != "일반종합":
             continue
         entry = dict(entries.get(jid) or {"req": "", "block": False, "auto": True})
-        if entry.get("deadline") or entry.get(DL_TRIES_KEY, 0) >= MAX_TRIES:
+        if entry.get("deadline") or entry.get(DL_TRIES_KEY, 0) >= MAX_TRIES \
+                or entry.get(DL_DAY_KEY) == day_now or dead.get(url):
             continue
         try:
             info = agg_detail(url, getter)
             text = ocr_images(image_urls(info["raw"] if info else getter(url), url), image_getter)
         except Exception as e:
             print(f"[eligibility 그림] {j.get('org')}: {e}")
+            failed_read(url, urllib.parse.urlsplit(url).netloc, e)
+            finish()
             continue
-        if not text:  # 문자인식이 없는 환경이거나 그림이 없음
+        if not text:  # 문자인식이 없는 환경이거나 그림이 없음: 내일 다시 본다
+            entries[jid] = {**entry, DL_DAY_KEY: day_now}
+            finish()
             continue
         fill_image_deadline(entry, text, str(j.get("start") or j.get("first_seen") or ""))
         entries[jid] = entry

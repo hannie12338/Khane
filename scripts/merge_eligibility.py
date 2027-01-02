@@ -25,6 +25,9 @@ def merge(mine, theirs):
             merged["emp"] = old["emp"]
         if old.get("cond") and not merged.get("cond"):
             merged["cond"] = old["cond"]
+        for k in ("dl_day", "dl_day_srv"):  # 오늘 이미 읽어 본 기록. 잃으면 같은 공고를 또 읽는다
+            if (old.get(k) or "") > (merged.get(k) or ""):
+                merged[k] = old[k]
         if (old.get("sver", 0), old.get("sday") or "") > (merged.get("sver", 0), merged.get("sday") or ""):
             for k in ("su", "sver", "sd_for", "sday", "sdl", "site_closed", "time", "time_site", "tv", "td"):
                 if k in old:
@@ -35,7 +38,8 @@ def merge(mine, theirs):
             if "gno" in old:
                 merged["gno"] = old["gno"]
         jobs[jid] = merged
-    return {**mine, "jobs": jobs, "wk": {**(theirs.get("wk") or {}), **(mine.get("wk") or {})}}
+    dead = {k: {**(theirs.get(k) or {}), **(mine.get(k) or {})} for k in ("dead", "dead_srv") if theirs.get(k) or k in mine}
+    return {**mine, **dead, "jobs": jobs, "wk": {**(theirs.get("wk") or {}), **(mine.get("wk") or {})}}
 
 
 if __name__ == "__main__":

@@ -229,9 +229,10 @@ def main():
         test_server_restarts_on_new_code,
         test_work_terms,
         test_employment_and_names,
+        test_unread_jobs_rest_for_a_day,
     ):
         fn()
-    print("ALL 22 BACKEND UNIT TESTS PASSED")
+    print("ALL 23 BACKEND UNIT TESTS PASSED")
 
 
 def test_review_fixes_1228():
@@ -1009,6 +1010,55 @@ def test_employment_and_names():
     from src.classifier import is_radiographer_job
     assert is_radiographer_job("정밀/입체 초음파 기사 모집") and not is_radiographer_job("초음파 기사장비 관리 간호사")
     print("PASS test_employment_and_names")
+
+
+def test_unread_jobs_rest_for_a_day():
+    """안 열리는 공고는 그날 다시 읽지 않고, 못 읽은 의원 공고를 '졸예 언급 없음'으로 굳히지 않는다."""
+    import tempfile
+    from unittest import mock
+    from urllib.error import HTTPError
+    from src import eligibility as e
+    asked = []
+
+    def missing(url):
+        asked.append(url)
+        raise HTTPError(url, 404, "Not Found", {}, None)
+
+    def run(path, job, getter, day="2026-12-31"):
+        asked.clear()
+        e.update_eligibility([job], path=path, getter=getter, image_getter=lambda u: b"", today=day)
+        return e.load_json(path, {})
+
+    with tempfile.TemporaryDirectory() as td:
+        base = {"deadline": "2027-01-20", "closed": False, "site": "https://h.example/list", "field": "방사선사 채용"}
+        hosp = {**base, "id": "h", "org": "가", "tier": "상급종합", "url": "https://h.example/1"}
+        path = Path(td) / "h.json"
+        run(path, hosp, missing)
+        run(path, hosp, missing)
+        assert not [u for u in asked if u == hosp["url"]][e.MAX_TRIES:] and hosp["url"] in e.load_json(path, {})[e.DEAD_KEY]
+        clinic = {**base, "id": "c", "org": "나의원", "tier": "의원·로컬", "url": "https://www.medijob.cc/1"}
+        path = Path(td) / "c.json"
+        e.save_json(path, {"jobs": {"c": {"req": "", "block": False, "auto": True, "time": "18:00", "tv": e.TIME_VER, "td": clinic["deadline"],
+                                            "su": clinic["url"], "sver": e.SITE_VER, "sdl": clinic["deadline"], "sday": "2026-12-31"}}})
+        got = run(path, clinic, missing)
+        assert asked and "gv" not in got["jobs"]["c"], got
+        run(path, clinic, missing)
+        assert not asked  # 같은 날은 쉰다
+        run(path, clinic, missing, day="2027-01-01")
+        assert asked  # 다음 날 다시 본다
+        # 마감일 없는 그림 공고: 글을 못 읽으면 그날은 그만
+        picture = {**hosp, "id": "p", "deadline": "", "tier": "일반종합"}
+        path = Path(td) / "p.json"
+        e.save_json(path, {"jobs": {"p": {"req": "경력 무관", "block": False, "auto": True, "cv": 1, "rv": e.REQ_VER, "time": "", "tv": e.TIME_VER, "gv": e.GRAD_VER}}})
+        page = lambda u: asked.append(u) or "<p>그림 공고</p>"
+        with mock.patch.object(e, "ocr_images", lambda *a, **k: ""):
+            got = run(path, picture, page)
+            assert asked and got["jobs"]["p"][e.DL_DAY_KEY] == "2026-12-31"
+            run(path, picture, page)
+            assert not asked
+    both = merge_elig({"dead": {"a": "1"}, "jobs": {"x": {"auto": True}}}, {"dead": {"b": "1"}, "jobs": {"x": {"auto": True, "dl_day": "2026-12-31"}}})
+    assert both["dead"] == {"a": "1", "b": "1"} and both["jobs"]["x"]["dl_day"] == "2026-12-31"
+    print("PASS test_unread_jobs_rest_for_a_day")
 
 
 if __name__ == "__main__":

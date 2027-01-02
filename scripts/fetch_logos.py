@@ -160,7 +160,7 @@ def unwhite(im, holes=None, seeds=None):
 
 def to_logo(raw, holes=None, keep=None, flat=False):
     """(확장자, 바이트). 쓸 수 없으면 ValueError."""
-    from PIL import Image, ImageChops, ImageDraw  # --raw(맥)에서는 필요 없다
+    from PIL import Image  # --raw(맥)에서는 필요 없다
     head = raw[:600].lstrip().lower()
     if head.startswith(b"<?xml") or head.startswith(b"<svg") or b"<svg" in head:
         text = decode(raw)
