@@ -3355,7 +3355,8 @@
       "roll": true,
       "cv": 1,
       "rv": 4,
-      "dl_day": "2027-01-02"
+      "dl_day": "2027-01-02",
+      "dl_day_srv": "2027-01-02"
     },
     "e9c018d7ca95156e": {
       "req": "",
@@ -16621,7 +16622,7 @@
       "req": "공고 경력란: 경력무관",
       "block": false,
       "auto": true,
-      "gt_srv": 2,
+      "gt_srv": 3,
       "gtd_srv": "2027-01-02",
       "sdl": "2099-12-31",
       "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55872447",
@@ -17112,7 +17113,7 @@
       "cv": 1,
       "gt": 2,
       "gtd": "2027-01-02",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gtd_srv": "2027-01-02"
     },
     "6f3a25b1b71c25d4": {
@@ -17126,7 +17127,7 @@
       "cv": 1,
       "gt": 2,
       "gtd": "2027-01-02",
-      "gt_srv": 1,
+      "gt_srv": 2,
       "gtd_srv": "2027-01-02"
     },
     "da5410fa19a4a4f3": {
@@ -17485,25 +17486,6 @@
       "td": "2099-12-31",
       "time": ""
     },
-    "38b5ee664923fe78": {
-      "auto": true,
-      "sdl": "2027-01-03",
-      "time": "23:59",
-      "time_site": true,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55927299",
-      "sver": 1,
-      "sd_for": "",
-      "sday": "2027-01-02",
-      "tv": 3,
-      "td": "2027-01-03",
-      "req": "공고 경력란: 경력무관",
-      "block": false,
-      "rv": 4,
-      "grad": false,
-      "gno": false,
-      "lic": false,
-      "gv": 9
-    },
     "0d70b2e0c31d3b06": {
       "req": "",
       "block": false,
@@ -17723,7 +17705,11 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "9a2038f20c0e3a12": {
       "req": "",
@@ -17763,6 +17749,77 @@
       "tv": 3,
       "td": "2099-12-31",
       "time": ""
+    },
+    "b9581f231c8e3178": {
+      "auto": true,
+      "sdl": "2027-01-03",
+      "time": "23:59",
+      "time_site": true,
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55920647",
+      "sver": 1,
+      "sd_for": "",
+      "sday": "2027-01-02",
+      "tv": 3,
+      "td": "2027-01-03",
+      "req": "공고 경력란: 경력무관",
+      "block": false,
+      "rv": 4,
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
+    },
+    "94eb2727e87824d3": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55924662&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "sday": "2027-01-02",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "0cce092a6e9ef6d1": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55625955&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "sday": "2027-01-02",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": ""
+    },
+    "dc66585ed0e5ac39": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "sdl": "2099-12-31",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55903949",
+      "sver": 1,
+      "sd_for": "2099-12-31",
+      "sday": "2027-01-02",
+      "tv": 3,
+      "td": "2099-12-31",
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
+    },
+    "21ca62f3c84f8c45": {
+      "req": "",
+      "block": false,
+      "auto": true,
+      "grad": true,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     }
   },
   "wk": {
