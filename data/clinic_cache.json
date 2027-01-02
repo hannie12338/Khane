@@ -10,10 +10,10 @@
       "consecutive_empty": 0,
       "alerted": false,
       "last_error": "",
-      "last_checked": "2027-01-02 14:30",
-      "last_ok": "2027-01-02 14:30",
+      "last_checked": "2027-01-02 12:33",
+      "last_ok": "2027-01-02 12:33",
       "total_scanned": 82,
-      "elapsed_sec": 7.66,
+      "elapsed_sec": 39.18,
       "scan_hist": {
         "2026-12-30": 16,
         "2026-12-31": 18,
@@ -29,10 +29,10 @@
       "consecutive_empty": 0,
       "alerted": false,
       "last_error": "",
-      "last_checked": "2027-01-02 14:30",
-      "last_ok": "2027-01-02 14:30",
+      "last_checked": "2027-01-02 12:33",
+      "last_ok": "2027-01-02 12:33",
       "total_scanned": 75,
-      "elapsed_sec": 10.12,
+      "elapsed_sec": 20.09,
       "scan_hist": {
         "2026-12-30": 32,
         "2026-12-31": 33,
@@ -43,39 +43,33 @@
       "last_rad_seen": "2027-01-02"
     },
     "saramin_general": {
-      "status": "ok",
-      "consecutive_failures": 0,
-      "consecutive_empty": 0,
-      "alerted": false,
-      "last_error": "",
-      "last_checked": "2027-01-02 14:30",
-      "last_ok": "2027-01-02 14:30",
-      "total_scanned": 587,
-      "elapsed_sec": 19.01,
       "scan_hist": {
         "2026-12-30": 34,
         "2026-12-31": 36,
         "2027-01-01": 589,
-        "2027-01-02": 587
+        "2027-01-02": 33
       },
       "baseline_median": 36,
-      "last_rad_seen": "2027-01-02"
+      "last_rad_seen": "2027-01-02",
+      "consecutive_empty": 0,
+      "status": "kr_only",
+      "consecutive_failures": 0,
+      "alerted": false,
+      "last_error": "timeout: 시간 초과로 이번 실행은 건너뜀",
+      "last_checked": "2027-01-02 12:33",
+      "last_ok": "2027-01-02 06:24",
+      "total_scanned": 0,
+      "elapsed_sec": 420
     },
     "medijob_daily": {
-      "status": "ok",
+      "status": "kr_only",
       "consecutive_failures": 0,
-      "consecutive_empty": 0,
       "alerted": false,
-      "last_error": "",
-      "last_checked": "2027-01-02 14:30",
-      "last_ok": "2027-01-02 14:30",
-      "total_scanned": 704,
-      "elapsed_sec": 16.49,
-      "scan_hist": {
-        "2027-01-02": 704
-      },
-      "baseline_median": 0,
-      "last_rad_seen": "2027-01-02"
+      "last_error": "해외 IP 차단 (로컬 Mac 앱에서 정상 수집)",
+      "last_checked": "2027-01-02 12:33",
+      "last_ok": "2027-01-01 23:17",
+      "total_scanned": 0,
+      "elapsed_sec": 0.43
     },
     "work24_daily": {
       "status": "ok",
@@ -83,10 +77,10 @@
       "consecutive_empty": 0,
       "alerted": false,
       "last_error": "",
-      "last_checked": "2027-01-02 14:30",
-      "last_ok": "2027-01-02 14:30",
+      "last_checked": "2027-01-02 12:33",
+      "last_ok": "2027-01-02 12:33",
       "total_scanned": 140,
-      "elapsed_sec": 2.02,
+      "elapsed_sec": 5.4,
       "scan_hist": {
         "2026-12-30": 121,
         "2027-01-01": 140,
@@ -96,20 +90,14 @@
       "last_rad_seen": "2027-01-02"
     },
     "nursejob_daily": {
-      "status": "ok",
+      "status": "kr_only",
       "consecutive_failures": 0,
-      "consecutive_empty": 0,
       "alerted": false,
-      "last_error": "",
-      "last_checked": "2027-01-02 14:30",
-      "last_ok": "2027-01-02 14:30",
-      "total_scanned": 106,
-      "elapsed_sec": 5.69,
-      "scan_hist": {
-        "2027-01-02": 106
-      },
-      "baseline_median": 0,
-      "last_rad_seen": "2027-01-02"
+      "last_error": "timeout: 시간 초과로 이번 실행은 건너뜀",
+      "last_checked": "2027-01-02 12:33",
+      "last_ok": "2027-01-01 23:17",
+      "total_scanned": 0,
+      "elapsed_sec": 420
     }
   },
   "clinic_jobs": [
