@@ -412,7 +412,7 @@ document.addEventListener("click", closeApStepMenu);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeApStepMenu(); });
 window.addEventListener("scroll", closeApStepMenu, { passive: true, capture: true });
 // 다가오는 일정: 지원 예정 공고의 마감일과, 지원한 곳에 적어 둔 events[] 전체를 날짜순으로 3주치 모아 보여준다
-function renderApBoard(all, inView){
+function renderApBoard(all, inView = () => true){
   const box = $("apBoard"); if (!box) return;
   const today = apToday(), dayMs = 86400000;
   const dd = d => Math.round((Date.parse(d) - Date.parse(today)) / dayMs);

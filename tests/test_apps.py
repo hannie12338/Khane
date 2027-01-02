@@ -160,6 +160,11 @@ with sync_playwright() as p:
     txt = v.evaluate("$('apBoard').textContent")
     assert "가까운병원" in txt and "먼병원" not in txt and txt.index("면접병원") < txt.index("가까운병원"), txt
     print("ok 다가오는 일정은 3주 안의 것을 날짜순으로 보여준다")
+    v.evaluate("""() => renderApBoard([["n", {org:"이번병원", s:["대기"], applied:"2027-01-01", term:"이번"}],
+                                        ["o", {org:"지난병원", s:["대기"], applied:"2026-12-01", term:"지난"}]], r => r.term === "이번")""")
+    txt = v.evaluate("$('apBoard').textContent")
+    assert "이번병원" in txt and "지난병원" not in txt, txt
+    print("ok 결과 기다리는 중은 고른 시기의 기록만 보여준다")
 
     v.evaluate("openIntelSheet('세브란스병원')"); v.wait_for_selector(".sheet-sec.is-fold")
     v.locator(".sheet-sec.is-fold .sheet-sec-title").first.click()
