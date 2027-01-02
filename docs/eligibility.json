@@ -16634,7 +16634,7 @@
       "time": "",
       "cv": 1,
       "rv": 4,
-      "gt": 2,
+      "gt": 3,
       "gtd": "2027-01-02"
     },
     "3a49f718ce1f0415": {
@@ -18073,7 +18073,11 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "de2c44271c6c75c5": {
       "req": "",
@@ -18086,7 +18090,12 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9,
+      "emp": "정규직"
     },
     "b55108fe673df7a0": {
       "req": "",
@@ -18112,7 +18121,11 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "449ced20c97a95ed": {
       "req": "",
@@ -18125,7 +18138,11 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "97e25e1099ae0b8b": {
       "req": "",
@@ -18138,7 +18155,11 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "445492f36fa42683": {
       "req": "",
@@ -18164,7 +18185,11 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
     "c2d34cf1bf7e2c82": {
       "req": "",
@@ -18190,14 +18215,18 @@
       "sday": "2027-01-02",
       "tv": 3,
       "td": "2099-12-31",
-      "time": ""
+      "time": "",
+      "grad": false,
+      "gno": false,
+      "lic": false,
+      "gv": 9
     },
-    "b9581f231c8e3178": {
+    "38b5ee664923fe78": {
       "auto": true,
       "sdl": "2027-01-03",
       "time": "23:59",
       "time_site": true,
-      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55920647",
+      "su": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55927299",
       "sver": 1,
       "sd_for": "",
       "sday": "2027-01-02",
@@ -18206,7 +18235,7 @@
       "req": "공고 경력란: 경력무관",
       "block": false,
       "rv": 4,
-      "grad": true,
+      "grad": false,
       "gno": false,
       "lic": false,
       "gv": 9
